@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -32,8 +33,11 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+private const val FADE_WIDTH = 0.4F
+private const val FADE_SLOPE = 0.4F
+
 private val BannerHeight = 116.dp
-private val CloseScrim = Color.Black.copy(alpha = 0.4F)
+private val CloseScrim = Color.Black.copy(alpha = 0.66F)
 private val TaglineColor = Color.White.copy(alpha = 0.7F)
 
 @Composable
@@ -56,18 +60,21 @@ internal fun YearInReviewCompactBanner(
             modifier = Modifier
                 .align(Alignment.CenterEnd)
                 .fillMaxHeight()
-                .fillMaxWidth(0.55F)
+                .fillMaxWidth(0.5F)
                 .clipToBounds()
                 .alphaMask {
-                    val (startX, endX) = when (layoutDirection) {
-                        LayoutDirection.Ltr -> 0F to size.width
-                        LayoutDirection.Rtl -> size.width to 0F
+                    val (startX, sign) = when (layoutDirection) {
+                        LayoutDirection.Ltr -> 0F to 1F
+                        LayoutDirection.Rtl -> size.width to -1F
                     }
-                    Brush.horizontalGradient(
+                    // Scaled so the fade still spans FADE_WIDTH of the width at mid-height.
+                    val length = size.width * FADE_WIDTH / (1F + FADE_SLOPE * FADE_SLOPE)
+                    val start = Offset(startX, size.height / 2F)
+                    Brush.linearGradient(
                         0F to Color.Transparent,
-                        0.4F to Color.Black,
-                        startX = startX,
-                        endX = endX,
+                        1F to Color.Black,
+                        start = start,
+                        end = start + Offset(sign * length, -FADE_SLOPE * length),
                     )
                 },
         )
