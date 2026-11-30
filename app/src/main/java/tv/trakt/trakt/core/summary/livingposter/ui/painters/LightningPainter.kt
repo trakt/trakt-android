@@ -31,8 +31,8 @@ import kotlin.math.floor
 private const val STRIKES = 36
 private const val FIRST_STRIKE = 1.2F
 private const val STRIKE_SECONDS = 1.4F
-private const val RISE_SECONDS = 0.012F
-private const val DECAY_SECONDS = 0.065F
+private const val RISE_SECONDS = 0.06F
+private const val DECAY_SECONDS = 0.12F
 private const val AFTERGLOW = 0.12F
 private const val AFTERGLOW_SECONDS = 0.45F
 private const val FAR_LEVEL = 0.35F
@@ -92,7 +92,7 @@ internal class LightningPainter(
     private val seed: Int,
 ) : EffectPainter {
     private val plan = planStrikes(SeededRandom(seed))
-    private val strength = effect.intensity * 2F
+    private val strength = effect.intensity * 1.4F
     private val sky: ImageBitmap by lazy { createSkyTexture(seed) }
     private val glowSprite by lazy { createRadialSprite(skyColor, SpriteProfile.Soft) }
 
@@ -130,9 +130,9 @@ internal class LightningPainter(
 
     override fun planeFilter(seconds: Float): ColorFilter? {
         val flash = flashAt(seconds) ?: return null
-        val brightness = 1F + flash.lit * 0.6F
+        val brightness = 1F + flash.lit * 0.35F
         val matrix = ColorMatrix().apply {
-            setToSaturation(1F - flash.level * 0.3F)
+            setToSaturation(1F - flash.level * 0.2F)
             timesAssign(ColorMatrix().apply { setToScale(brightness, brightness, brightness, 1F) })
         }
 
@@ -255,7 +255,7 @@ private fun planStrikes(random: SeededRandom): StrikePlan {
         val isFar = random.next() < 0.3F
         val strokes = if (isFar) 1 + floor(random.next() * 2F).toInt() else 2 + floor(random.next() * 3F).toInt()
         val offsets = (1 until strokes).runningFold(0F) { last, _ -> last + 0.05F + random.next() * 0.11F }
-        val amplitudes = offsets.indices.map { index -> if (index == 0) 1F else 0.55F + random.next() * 0.45F }
+        val amplitudes = offsets.indices.map { index -> if (index == 0) 1F else 0.3F + random.next() * 0.3F }
         val centerX = 0.15F + random.next() * 0.7F
         val bolt = if (!isFar && random.next() < 0.6F) createBolt(random, centerX) else null
 
