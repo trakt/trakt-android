@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -38,7 +39,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private const val FADE_WIDTH = 0.5F
 private const val FADE_SLOPE = 0.33F
 
-private val BannerHeight = 120.dp
+private val BannerHeight = 132.dp
 private val CloseScrim = Color.Black.copy(alpha = 0.75F)
 private val TaglineColor = Color.White.copy(alpha = 0.7F)
 
@@ -111,7 +112,9 @@ internal fun YearInReviewCompactBanner(
                 VipChip(
                     text = stringResource(R.string.badge_text_get_vip),
                     onClick = onClick,
-                    modifier = Modifier.padding(top = 4.dp),
+                    modifier = Modifier
+                        .widthIn(min = 92.dp)
+                        .padding(top = 6.dp),
                 )
             }
         }
