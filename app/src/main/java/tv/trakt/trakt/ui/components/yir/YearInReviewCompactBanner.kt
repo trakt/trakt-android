@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -91,10 +90,7 @@ internal fun YearInReviewCompactBanner(
                 .padding(start = 20.dp),
         ) {
             Text(
-                text = when {
-                    upsell -> stringResource(R.string.header_year_in_review_upsell_banner, year)
-                    else -> stringResource(R.string.header_year_in_review_banner, year)
-                },
+                text = stringResource(R.string.header_year_in_review_banner, year),
                 style = TraktTheme.typography.heading5,
                 color = Color.White,
                 maxLines = 2,
@@ -102,10 +98,7 @@ internal fun YearInReviewCompactBanner(
             )
 
             Text(
-                text = when {
-                    upsell -> stringResource(R.string.text_year_in_review_upsell_banner_tagline)
-                    else -> stringResource(R.string.text_year_in_review_banner_tagline)
-                },
+                text = stringResource(R.string.text_year_in_review_banner_tagline),
                 style = TraktTheme.typography.paragraphSmaller.copy(
                     fontSize = 12.sp,
                 ),
@@ -116,11 +109,9 @@ internal fun YearInReviewCompactBanner(
 
             if (upsell) {
                 VipChip(
-                    text = stringResource(R.string.button_text_year_in_review_upsell, year),
+                    text = stringResource(R.string.badge_text_get_vip),
                     onClick = onClick,
-                    modifier = Modifier
-                        .padding(top = 4.dp)
-                        .wrapContentWidth(align = Alignment.Start, unbounded = true),
+                    modifier = Modifier.padding(top = 4.dp),
                 )
             }
         }
