@@ -56,6 +56,27 @@ internal class GetTodayOverviewUseCase(
         }
     }
 
+    /** Refetches only the user's own releases, reusing the stored friend activity of the day. */
+    suspend fun refreshForYou(
+        day: TodayDayKind,
+        now: ZonedDateTime,
+    ): TodayOverview {
+        val range = TodayRange.forDay(day, now)
+        val forYou = getForYouUseCase.getForYou(window = range.start..range.end)
+        val activities = localSource.getOverviewActivities()
+
+        localSource.setOverview(
+            activities = activities,
+            forYou = forYou,
+        )
+
+        return TodayOverview.from(
+            activities = activities,
+            forYou = forYou,
+            zone = now.zone,
+        )
+    }
+
     suspend fun getDayCounts(now: ZonedDateTime): ImmutableMap<TodayDayKind, Int> {
         return coroutineScope {
             val rangesByDay = TodayDayKind.entries.associateWith { TodayRange.countRanges(it, now) }

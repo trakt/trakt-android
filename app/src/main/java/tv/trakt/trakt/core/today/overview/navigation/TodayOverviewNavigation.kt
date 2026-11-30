@@ -8,6 +8,7 @@ import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.today.overview.TodayOverviewScreen
+import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 
 @Serializable
 internal data object TodayOverviewDestination
@@ -18,7 +19,7 @@ internal fun NavGraphBuilder.todayOverviewScreen(
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToEpisode: (showId: TraktId, episode: Episode) -> Unit,
     onNavigateToUser: (User) -> Unit,
-    onNavigateToStories: (startKey: String) -> Unit,
+    onNavigateToStories: (startKey: String, day: TodayDayKind) -> Unit,
 ) {
     composable<TodayOverviewDestination> {
         TodayOverviewScreen(

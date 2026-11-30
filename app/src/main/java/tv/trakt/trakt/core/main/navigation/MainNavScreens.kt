@@ -188,7 +188,7 @@ internal fun NavGraphBuilder.homeScreens(
                     currentUserId = userId,
                 )
             },
-            onNavigateToStories = { navigateToTodayStories(startKey = it, fromOverview = true) },
+            onNavigateToStories = { key, day -> navigateToTodayStories(startKey = key, overviewDay = day) },
         )
 
         homeUpNextScreen(

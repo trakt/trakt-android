@@ -1,3 +1,5 @@
+@file:OptIn(FlowPreview::class)
+
 package tv.trakt.trakt.core.today.overview
 
 import androidx.lifecycle.ViewModel
@@ -5,15 +7,19 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
+import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.firebase.analytics.Analytics
@@ -30,11 +36,13 @@ import tv.trakt.trakt.core.today.overview.model.TodayGrouping
 import tv.trakt.trakt.core.today.overview.model.TodayOverview
 import tv.trakt.trakt.core.today.usecases.GetTodayOverviewUseCase
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
+import kotlin.time.Duration.Companion.milliseconds
 
 @Suppress("UNCHECKED_CAST")
 internal class TodayOverviewViewModel(
     private val getOverviewUseCase: GetTodayOverviewUseCase,
     private val analytics: Analytics,
+    private val dataChanges: DataChanges,
     navigationFactory: MediaNavigationDelegate.Factory,
 ) : ViewModel() {
     private val now = nowLocal()
@@ -49,10 +57,12 @@ internal class TodayOverviewViewModel(
     private val navigation = navigationFactory.create(viewModelScope)
 
     private var loadJob: Job? = null
+    private var refreshJob: Job? = null
 
     init {
         loadData()
         loadDayCounts()
+        observeChanges()
 
         analytics.logScreenView(
             screenName = "today",
@@ -61,6 +71,7 @@ internal class TodayOverviewViewModel(
 
     private fun loadData() {
         loadJob?.cancel()
+        refreshJob?.cancel()
         loadJob = viewModelScope.launch {
             loadingState.update { Loading }
             try {
@@ -75,6 +86,31 @@ internal class TodayOverviewViewModel(
             } finally {
                 if (isActive) {
                     loadingState.update { Done }
+                }
+            }
+        }
+    }
+
+    private fun observeChanges() {
+        viewModelScope.launch {
+            dataChanges.observe(Kind.Watchlist, Kind.History, Kind.CheckIn)
+                .debounce(200.milliseconds)
+                .collect { refreshForYou() }
+        }
+    }
+
+    private fun refreshForYou() {
+        if (loadJob?.isActive == true) return
+
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            try {
+                val overview = getOverviewUseCase.refreshForYou(dayState.value, now)
+                overviewState.update { overview }
+                watchedState.update { getOverviewUseCase.getWatchedKeys(overview.titles) }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
                 }
             }
         }

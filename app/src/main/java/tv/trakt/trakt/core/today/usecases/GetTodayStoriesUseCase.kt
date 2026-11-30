@@ -10,17 +10,20 @@ import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.data.remote.TodayRemoteSource
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.core.today.data.local.TodayLocalSource
 import tv.trakt.trakt.core.today.model.TodayStoryGroup
 import tv.trakt.trakt.core.today.model.TodayTitleStory
+import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 
 internal class GetTodayStoriesUseCase(
     private val remoteSource: TodayRemoteSource,
     private val localSource: TodayLocalSource,
     private val getForYouUseCase: GetTodayForYouUseCase,
+    private val getOverviewUseCase: GetTodayOverviewUseCase,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
     suspend fun getLocalStories(mode: MediaMode): ImmutableList<TodayStoryGroup> {
@@ -31,8 +34,22 @@ internal class GetTodayStoriesUseCase(
         )
     }
 
-    /** Stories of the day picked on the Today page, as it last loaded them. */
-    suspend fun getOverviewStories(mode: MediaMode): ImmutableList<TodayStoryGroup> {
+    /**
+     * Stories of the day picked on the Today page, as it last loaded them.
+     * The day is refetched when the in-memory snapshot is gone, for example after process death.
+     */
+    suspend fun getOverviewStories(
+        mode: MediaMode,
+        day: TodayDayKind,
+    ): ImmutableList<TodayStoryGroup> {
+        val stored = getStoredOverviewStories(mode)
+        if (stored.isNotEmpty()) return stored
+
+        getOverviewUseCase.getOverview(day, nowLocal())
+        return getStoredOverviewStories(mode)
+    }
+
+    private suspend fun getStoredOverviewStories(mode: MediaMode): ImmutableList<TodayStoryGroup> {
         return toStoryGroups(
             forYou = localSource.getOverviewForYou(),
             activities = localSource.getOverviewActivities(),

@@ -99,7 +99,7 @@ internal fun TodayOverviewScreen(
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToEpisode: (showId: TraktId, episode: Episode) -> Unit,
     onNavigateToUser: (User) -> Unit,
-    onNavigateToStories: (startKey: String) -> Unit,
+    onNavigateToStories: (startKey: String, day: TodayDayKind) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -131,7 +131,7 @@ internal fun TodayOverviewScreen(
         onBackClick = onNavigateBack,
         onDayClick = viewModel::selectDay,
         onGroupingClick = viewModel::selectGrouping,
-        onPlayClick = onNavigateToStories,
+        onPlayClick = { onNavigateToStories(it, state.day) },
         onMediaClick = viewModel::navigateToMedia,
         onForYouClick = viewModel::navigateToForYou,
         onUserClick = onNavigateToUser,
@@ -142,7 +142,7 @@ internal fun TodayOverviewScreen(
     TodayTitleSheet(
         story = state.overview?.titles?.firstOrNull { it.key == openStoryKey },
         onMediaClick = viewModel::navigateToMedia,
-        onPlayClick = { onNavigateToStories(it.key) },
+        onPlayClick = { onNavigateToStories(it.key, state.day) },
         onDismiss = { openStoryKey = null },
     )
 
