@@ -21,4 +21,5 @@ internal data class ProfileState(
     val hasLeaderboard: Boolean = false,
     val leaderboardUsers: ImmutableList<User> = persistentListOf(),
     val followingCount: Int? = null,
+    val yearInReviewUrl: String? = null,
 )

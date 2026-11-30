@@ -42,9 +42,13 @@ import tv.trakt.trakt.core.profile.sections.leaderboard.usecases.GetLeaderboardU
 import tv.trakt.trakt.core.profile.sections.thismonth.model.AllTimeStats
 import tv.trakt.trakt.core.profile.sections.thismonth.model.ProfileStats
 import tv.trakt.trakt.core.profile.sections.thismonth.usecases.GetProfileStatsUseCase
+import tv.trakt.trakt.core.profile.sections.yir.usecases.PROFILE_YEAR_IN_REVIEW_YEAR
+import tv.trakt.trakt.core.profile.sections.yir.usecases.ProfileYearInReviewBannerUseCase
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val LEADERBOARD_PREVIEW_LIMIT = 3
+private const val YEAR_IN_REVIEW_BANNER_ID = "year-in-review"
+private const val YEAR_IN_REVIEW_LINK_SOURCE = "yir-banner"
 
 @OptIn(FlowPreview::class)
 @Suppress("UNCHECKED_CAST")
@@ -52,6 +56,7 @@ internal class ProfileViewModel(
     private val sessionManager: SessionManager,
     private val getProfileStatsUseCase: GetProfileStatsUseCase,
     private val getLeaderboardUseCase: GetLeaderboardUseCase,
+    private val yearInReviewBannerUseCase: ProfileYearInReviewBannerUseCase,
     private val checkInManager: CheckInManager,
     private val filterManager: GlobalFilterManager,
     private val dataChanges: DataChanges,
@@ -72,6 +77,7 @@ internal class ProfileViewModel(
     private val hasLeaderboardState = MutableStateFlow(initialState.hasLeaderboard)
     private val leaderboardUsersState = MutableStateFlow(initialState.leaderboardUsers)
     private val followingCountState = MutableStateFlow(initialState.followingCount)
+    private val yearInReviewUrlState = MutableStateFlow(initialState.yearInReviewUrl)
 
     private var latestAllTime: AllTimeStats? = null
 
@@ -79,6 +85,7 @@ internal class ProfileViewModel(
         loadMonthBackground()
         loadData()
         loadLeaderboard()
+        loadYearInReview()
 
         observeUser()
         observeMode()
@@ -96,6 +103,7 @@ internal class ProfileViewModel(
             .onEach {
                 loadData(showLoading = false)
                 loadLeaderboard()
+                loadYearInReview()
             }
             .launchIn(viewModelScope)
     }
@@ -146,6 +154,20 @@ internal class ProfileViewModel(
     private fun loadMonthBackground() {
         val configUrl = Firebase.remoteConfig.getString(MOBILE_THIS_MONTH_IMAGE_URL)
         monthBackgroundState.update { configUrl }
+    }
+
+    private fun loadYearInReview() {
+        viewModelScope.launch {
+            try {
+                yearInReviewUrlState.update {
+                    yearInReviewBannerUseCase.loadBannerUrl()
+                }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
     }
 
     private fun loadData(showLoading: Boolean = true) {
@@ -232,6 +254,30 @@ internal class ProfileViewModel(
         analytics.logLink(source = "all-time-stats", target = target)
     }
 
+    fun logYearInReviewOpen() {
+        analytics.logLink(
+            source = YEAR_IN_REVIEW_LINK_SOURCE,
+            target = "/users/me/year/$PROFILE_YEAR_IN_REVIEW_YEAR",
+        )
+    }
+
+    fun dismissYearInReview() {
+        yearInReviewUrlState.update { null }
+        viewModelScope.launch {
+            try {
+                yearInReviewBannerUseCase.dismissBanner()
+                analytics.logBannerDismiss(
+                    id = YEAR_IN_REVIEW_BANNER_ID,
+                    value = PROFILE_YEAR_IN_REVIEW_YEAR.toString(),
+                )
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
+    }
+
     fun onVipUpsellSeen(source: VipUpsellSource) {
         upsellImpressions.log(source)
     }
@@ -252,6 +298,7 @@ internal class ProfileViewModel(
         leaderboardUsersState,
         followingCountState,
         loadingAllTimeStatsState,
+        yearInReviewUrlState,
     ) { state ->
         ProfileState(
             monthStats = state[0] as ProfileStats?,
@@ -265,6 +312,7 @@ internal class ProfileViewModel(
             leaderboardUsers = state[8] as ImmutableList<User>,
             followingCount = state[9] as Int?,
             loadingAllTimeStats = state[10] as LoadingState,
+            yearInReviewUrl = state[11] as String?,
         )
     }.stateIn(
         scope = viewModelScope,
