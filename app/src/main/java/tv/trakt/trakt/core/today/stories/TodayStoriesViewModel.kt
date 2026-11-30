@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.core.today.model.TodayMedia
+import tv.trakt.trakt.common.core.tutorials.TutorialsManager
+import tv.trakt.trakt.common.core.tutorials.model.TutorialKey
 import tv.trakt.trakt.common.data.local.TodaySeenLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
@@ -50,6 +52,7 @@ internal class TodayStoriesViewModel(
     savedStateHandle: SavedStateHandle,
     private val getTodayStoriesUseCase: GetTodayStoriesUseCase,
     private val seenSource: TodaySeenLocalSource,
+    private val tutorials: TutorialsManager,
     private val analytics: Analytics,
     navigationFactory: MediaNavigationDelegate.Factory,
 ) : ViewModel() {
@@ -61,6 +64,7 @@ internal class TodayStoriesViewModel(
     private val groupsState = MutableStateFlow(initialState.groups)
     private val positionState = MutableStateFlow(initialState.position)
     private val loadingState = MutableStateFlow(initialState.loading)
+    private val flipHintState = MutableStateFlow(initialState.showFlipHint)
     private val navigation = navigationFactory.create(viewModelScope)
 
     private var openedAt: Instant? = null
@@ -73,6 +77,7 @@ internal class TodayStoriesViewModel(
 
     init {
         loadData()
+        loadFlipHint()
 
         analytics.logScreenView(
             screenName = "today_stories",
@@ -267,6 +272,20 @@ internal class TodayStoriesViewModel(
         }
     }
 
+    private fun loadFlipHint() {
+        viewModelScope.launch {
+            flipHintState.update { !tutorials.get(TutorialKey.TODAY_FLIP_HINT) }
+        }
+    }
+
+    fun acknowledgeFlipHint() {
+        if (!flipHintState.value) return
+        flipHintState.update { false }
+        viewModelScope.launch {
+            tutorials.acknowledge(TutorialKey.TODAY_FLIP_HINT)
+        }
+    }
+
     private fun current(): TodayStoriesState {
         return TodayStoriesState(
             groups = groupsState.value,
@@ -280,6 +299,7 @@ internal class TodayStoriesViewModel(
         loadingState,
         navigation.show,
         navigation.movie,
+        flipHintState,
     ) { state ->
         TodayStoriesState(
             groups = state[0] as ImmutableList<TodayStoryGroup>,
@@ -287,6 +307,7 @@ internal class TodayStoriesViewModel(
             loading = state[2] as LoadingState,
             navigateShow = state[3] as TraktId?,
             navigateMovie = state[4] as TraktId?,
+            showFlipHint = state[5] as Boolean,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -21,6 +21,7 @@ internal data class TodayStoriesState(
     val loading: LoadingState = LoadingState.Idle,
     val navigateShow: TraktId? = null,
     val navigateMovie: TraktId? = null,
+    val showFlipHint: Boolean = false,
 ) {
     /** Unknown keys fall back to the first group, matching web. */
     val groupIndex: Int = groups

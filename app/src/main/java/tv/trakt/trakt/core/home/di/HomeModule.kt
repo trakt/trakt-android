@@ -25,7 +25,6 @@ import tv.trakt.trakt.core.home.sections.activity.data.local.personal.HomePerson
 import tv.trakt.trakt.core.home.sections.activity.features.all.personal.AllActivityPersonalViewModel
 import tv.trakt.trakt.core.home.sections.activity.features.all.social.AllActivitySocialViewModel
 import tv.trakt.trakt.core.home.sections.activity.features.history.HomeHistoryViewModel
-import tv.trakt.trakt.core.home.sections.activity.features.social.HomeSocialViewModel
 import tv.trakt.trakt.core.home.sections.activity.usecases.GetPersonalActivityUseCase
 import tv.trakt.trakt.core.home.sections.activity.usecases.GetSocialActivityUseCase
 import tv.trakt.trakt.core.home.sections.activity.usecases.RateActivityItemUseCase
@@ -104,7 +103,6 @@ internal val homeModule = module {
 
     viewModelOf(::HomeViewModel)
     viewModelOf(::HomeNudgeViewModel)
-    viewModelOf(::HomeSocialViewModel)
     viewModelOf(::HomeHistoryViewModel)
     viewModelOf(::AllActivityPersonalViewModel)
     viewModelOf(::AllActivitySocialViewModel)

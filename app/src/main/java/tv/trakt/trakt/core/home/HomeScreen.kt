@@ -400,18 +400,6 @@ private fun HomeScreenContent(
                     )
                 }
             }
-
-//            item {
-//                HomeSocialView(
-//                    headerPadding = sectionPadding,
-//                    contentPadding = sectionPadding,
-//                    onMoreClick = onMoreSocialClick,
-//                    onShowClick = onShowClick,
-//                    onEpisodeClick = onEpisodeClick,
-//                    onMovieClick = onMovieClick,
-//                    onUserClick = onUserClick,
-//                )
-//            }
         }
 
         HomeScreenHeader(
