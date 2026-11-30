@@ -33,7 +33,7 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private const val FADE_WIDTH = 0.4F
+private const val FADE_WIDTH = 0.5F
 private const val FADE_SLOPE = 0.4F
 
 private val BannerHeight = 116.dp
@@ -67,9 +67,9 @@ internal fun YearInReviewCompactBanner(
                         LayoutDirection.Ltr -> 0F to 1F
                         LayoutDirection.Rtl -> size.width to -1F
                     }
-                    // Scaled so the fade still spans FADE_WIDTH of the width at mid-height.
+                    // Starts at the top corner so the clipped start edge is fully transparent at every height.
                     val length = size.width * FADE_WIDTH / (1F + FADE_SLOPE * FADE_SLOPE)
-                    val start = Offset(startX, size.height / 2F)
+                    val start = Offset(startX, 0F)
                     Brush.linearGradient(
                         0F to Color.Transparent,
                         1F to Color.Black,
