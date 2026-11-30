@@ -9,6 +9,8 @@ internal class TodayLocalSource {
     private val mutex = Mutex()
     private var storage: List<FollowingActivity> = emptyList()
     private var forYouStorage: List<TodayForYouItem> = emptyList()
+    private var overviewStorage: List<FollowingActivity> = emptyList()
+    private var overviewForYouStorage: List<TodayForYouItem> = emptyList()
 
     // Watched items stay hidden until the next fetch, which no longer returns them.
     private var watchedForYouKeys: Set<String> = emptySet()
@@ -50,9 +52,33 @@ internal class TodayLocalSource {
         }
     }
 
+    suspend fun setOverview(
+        activities: List<FollowingActivity>,
+        forYou: List<TodayForYouItem>,
+    ) {
+        mutex.withLock {
+            overviewStorage = activities
+            overviewForYouStorage = forYou
+        }
+    }
+
+    suspend fun getOverviewActivities(): List<FollowingActivity> {
+        return mutex.withLock {
+            overviewStorage
+        }
+    }
+
+    suspend fun getOverviewForYou(): List<TodayForYouItem> {
+        return mutex.withLock {
+            overviewForYouStorage
+        }
+    }
+
     fun clear() {
         storage = emptyList()
         forYouStorage = emptyList()
+        overviewStorage = emptyList()
+        overviewForYouStorage = emptyList()
         watchedForYouKeys = emptySet()
     }
 }

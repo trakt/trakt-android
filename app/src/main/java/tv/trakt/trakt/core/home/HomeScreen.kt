@@ -82,7 +82,7 @@ internal fun HomeScreen(
     onNavigateToAllUpNext: () -> Unit,
     onNavigateToAllWatchlist: () -> Unit,
     onNavigateToAllPersonal: () -> Unit,
-    onNavigateToAllSocial: () -> Unit,
+    onNavigateToTodayOverview: () -> Unit,
     onNavigateToAllRecommended: () -> Unit,
     onNavigateToVip: (VipUpsellSource) -> Unit,
     onNavigateToCalendar: (CalendarView) -> Unit,
@@ -128,7 +128,7 @@ internal fun HomeScreen(
         onMoreUpNextClick = onNavigateToAllUpNext,
         onMoreWatchlistClick = onNavigateToAllWatchlist,
         onMorePersonalClick = onNavigateToAllPersonal,
-        onMoreSocialClick = onNavigateToAllSocial,
+        onTodayViewAllClick = onNavigateToTodayOverview,
         onMoreRecommendedClick = onNavigateToAllRecommended,
         onCalendarClick = { onNavigateToCalendar(state.calendarView) },
         onVipClick = onNavigateToVip,
@@ -186,7 +186,7 @@ private fun HomeScreenContent(
     onMoreUpNextClick: () -> Unit = {},
     onMoreWatchlistClick: () -> Unit = {},
     onMorePersonalClick: () -> Unit = {},
-    onMoreSocialClick: () -> Unit = {},
+    onTodayViewAllClick: () -> Unit = {},
     onMoreRecommendedClick: () -> Unit = {},
     onShowClick: (TraktId) -> Unit = {},
     onShowsClick: () -> Unit = {},
@@ -412,7 +412,7 @@ private fun HomeScreenContent(
             onFiltersClick = onFiltersClick,
             onWhatsNewClick = onWhatsNewClick,
             onTodayClick = onTodayClick,
-            onTodayViewAllClick = onMoreSocialClick,
+            onTodayViewAllClick = onTodayViewAllClick,
         )
     }
 }

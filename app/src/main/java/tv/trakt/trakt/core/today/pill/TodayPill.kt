@@ -202,7 +202,7 @@ private fun TodayPillMenu(
             )
         }
         TodayPillMenuItem(
-            text = stringResource(R.string.page_title_social_activity),
+            text = stringResource(R.string.button_label_view_all_today),
             iconRes = R.drawable.ic_person_double,
             onClick = {
                 onDismiss()

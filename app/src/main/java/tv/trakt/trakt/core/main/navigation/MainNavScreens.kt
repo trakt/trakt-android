@@ -29,9 +29,7 @@ import tv.trakt.trakt.core.discover.sections.all.navigation.navigateToDiscoverAl
 import tv.trakt.trakt.core.home.navigation.homeScreen
 import tv.trakt.trakt.core.home.navigation.navigateToHome
 import tv.trakt.trakt.core.home.sections.activity.features.all.navigation.homeActivityPersonalScreen
-import tv.trakt.trakt.core.home.sections.activity.features.all.navigation.homeActivitySocialScreen
 import tv.trakt.trakt.core.home.sections.activity.features.all.navigation.navigateToAllActivityPersonal
-import tv.trakt.trakt.core.home.sections.activity.features.all.navigation.navigateToAllActivitySocial
 import tv.trakt.trakt.core.home.sections.upnext.features.all.navigation.homeUpNextScreen
 import tv.trakt.trakt.core.home.sections.upnext.features.all.navigation.navigateToAllUpNext
 import tv.trakt.trakt.core.home.sections.watchlist.features.all.navigation.homeWatchlistScreen
@@ -120,6 +118,8 @@ import tv.trakt.trakt.core.summary.shows.navigation.navigateToShow
 import tv.trakt.trakt.core.summary.shows.navigation.showDetailsScreen
 import tv.trakt.trakt.core.summary.soundtrack.all.navigation.allSoundtrackScreen
 import tv.trakt.trakt.core.summary.soundtrack.all.navigation.navigateToAllSoundtrack
+import tv.trakt.trakt.core.today.overview.navigation.navigateToTodayOverview
+import tv.trakt.trakt.core.today.overview.navigation.todayOverviewScreen
 import tv.trakt.trakt.core.today.stories.navigation.navigateToTodayStories
 import tv.trakt.trakt.core.today.stories.navigation.todayStoriesScreen
 import tv.trakt.trakt.core.trivia.navigation.navigateToTrivia
@@ -151,7 +151,7 @@ internal fun NavGraphBuilder.homeScreens(
             onNavigateToEpisode = ::navigateToEpisode,
             onNavigateToAllUpNext = ::navigateToAllUpNext,
             onNavigateToAllPersonal = { navigateToAllActivityPersonal(filtersEnabled = true) },
-            onNavigateToAllSocial = ::navigateToAllActivitySocial,
+            onNavigateToTodayOverview = ::navigateToTodayOverview,
             onNavigateToAllWatchlist = ::navigateToAllHomeWatchlist,
             onNavigateToAllRecommended = { navigateToDiscoverAll(DiscoverSection.Recommended) },
             onNavigateToVip = { navigateToBilling(source = it) },
@@ -170,9 +170,25 @@ internal fun NavGraphBuilder.homeScreens(
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToSocial = {
                 popBackStack()
-                navigateToAllActivitySocial()
+                navigateToTodayOverview()
             },
             onNavigateBack = { popBackStack() },
+        )
+
+        todayOverviewScreen(
+            onNavigateBack = { popBackStack() },
+            onNavigateToShow = { navigateToShow(it) },
+            onNavigateToMovie = { navigateToMovie(it) },
+            onNavigateToEpisode = { showId, episode ->
+                navigateToEpisode(showId, episode)
+            },
+            onNavigateToUser = { user ->
+                navigateToUserProfile(
+                    user = user,
+                    currentUserId = userId,
+                )
+            },
+            onNavigateToStories = { navigateToTodayStories(startKey = it, fromOverview = true) },
         )
 
         homeUpNextScreen(
@@ -197,21 +213,6 @@ internal fun NavGraphBuilder.homeScreens(
                 navigateToEpisode(showId, episode)
             },
             onNavigateToMovie = { navigateToMovie(it) },
-            onNavigateBack = { popBackStack() },
-        )
-
-        homeActivitySocialScreen(
-            onNavigateToShow = { navigateToShow(it) },
-            onNavigateToEpisode = { showId, episode ->
-                navigateToEpisode(showId, episode)
-            },
-            onNavigateToMovie = { navigateToMovie(it) },
-            onNavigateToUser = {
-                navigateToUserProfile(
-                    user = it,
-                    currentUserId = userId,
-                )
-            },
             onNavigateBack = { popBackStack() },
         )
     }

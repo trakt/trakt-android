@@ -2,9 +2,11 @@ package tv.trakt.trakt.common.firebase.analytics.implementation.hal
 
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_ACTION
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_DAY
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_ERROR
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_FLOW
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_FRAME
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_GROUPING
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_MATCHED_ON
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_PLAN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_POSITION
@@ -46,6 +48,8 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_STREAM_ON
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_TODAY_ACTION
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_TODAY_CLOSE
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_TODAY_DAY
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_TODAY_GROUPING
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_TODAY_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_TODAY_STORY
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_TRAILER
@@ -318,6 +322,14 @@ internal class HalAnalyticsToday(
         frame: String,
     ) {
         events.track(EVENT_TODAY_ACTION, dims = mapOf(DIM_ACTION to action, DIM_FRAME to frame))
+    }
+
+    override fun logGrouping(grouping: String) {
+        events.track(EVENT_TODAY_GROUPING, dims = mapOf(DIM_GROUPING to grouping))
+    }
+
+    override fun logDay(day: String) {
+        events.track(EVENT_TODAY_DAY, dims = mapOf(DIM_DAY to day))
     }
 }
 

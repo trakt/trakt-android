@@ -153,7 +153,6 @@ internal val profileModule = module {
             localUpNext = get(),
             localWatchlistUpNext = get(),
             localUpcoming = get(),
-            localSocial = get(),
             localPersonal = get(),
             localToday = get(),
             localTodaySeen = get(),

@@ -31,6 +31,15 @@ internal class GetTodayStoriesUseCase(
         )
     }
 
+    /** Stories of the day picked on the Today page, as it last loaded them. */
+    suspend fun getOverviewStories(mode: MediaMode): ImmutableList<TodayStoryGroup> {
+        return toStoryGroups(
+            forYou = localSource.getOverviewForYou(),
+            activities = localSource.getOverviewActivities(),
+            mode = mode,
+        )
+    }
+
     suspend fun getStories(mode: MediaMode): ImmutableList<TodayStoryGroup> {
         return coroutineScope {
             val forYou = async { getForYou() }

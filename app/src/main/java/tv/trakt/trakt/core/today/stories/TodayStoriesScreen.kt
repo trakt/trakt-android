@@ -181,7 +181,6 @@ internal fun TodayStoriesScreen(
             onNavigateToSocial()
         },
         onRevealSpoiler = viewModel::logSpoilerReveal,
-        onFlip = viewModel::acknowledgeFlipHint,
         onClose = onNavigateBack,
     )
 }
@@ -199,7 +198,6 @@ private fun TodayStoriesContent(
     onMediaClick: (TodayMedia) -> Unit = {},
     onSocialClick: () -> Unit = {},
     onRevealSpoiler: () -> Unit = {},
-    onFlip: () -> Unit = {},
     onClose: () -> Unit = {},
 ) {
     val background = TraktTheme.colors.backgroundPrimary
@@ -216,11 +214,6 @@ private fun TodayStoriesContent(
         var isFlipped by remember(frame.key) { mutableStateOf(false) }
         var isHeld by remember(group.key) { mutableStateOf(false) }
         var isConfirming by remember(group.key) { mutableStateOf(false) }
-
-        val toggleFlip = {
-            isFlipped = !isFlipped
-            onFlip()
-        }
 
         val pagerState = rememberPagerState(initialPage = state.groupIndex) { state.groups.size }
 
@@ -269,7 +262,7 @@ private fun TodayStoriesContent(
                         pagerState = pagerState,
                     )
                 },
-                onDetailsClick = toggleFlip,
+                onDetailsClick = { isFlipped = !isFlipped },
                 onSocialClick = onSocialClick,
                 onClose = onClose,
                 modifier = Modifier.padding(
@@ -295,8 +288,7 @@ private fun TodayStoriesContent(
                 TodayStoryFrameContent(
                     frame = storyFrame,
                     isFlipped = isActive && isFlipped,
-                    showFlipHint = state.showFlipHint && (!isActive || state.frameIndex == 0),
-                    onFlip = { if (isActive) toggleFlip() },
+                    onFlip = { if (isActive) isFlipped = !isFlipped },
                     onNext = { if (isActive) onNext() },
                     onPrevious = { if (isActive) onPrevious() },
                     onHeldChange = { if (isActive) isHeld = it },

@@ -35,6 +35,8 @@ private const val PARAMETER_DURATION = "duration_ms"
 private const val PARAMETER_FRAMES = "frames"
 private const val PARAMETER_GROUPS = "groups"
 private const val PARAMETER_FRAME = "frame"
+private const val PARAMETER_GROUPING = "grouping"
+private const val PARAMETER_DAY = "day"
 private const val PARAMETER_THEME = "theme"
 private const val PARAMETER_SETTINGS = "settings"
 private const val PARAMETER_ID = "id"
@@ -1122,10 +1124,12 @@ internal class FirebaseAnalyticsToday(
         const val TODAY_STORY = "today_story"
         const val TODAY_CLOSE = "today_close"
         const val TODAY_ACTION = "today_action"
+        const val TODAY_GROUPING = "today_grouping"
+        const val TODAY_DAY = "today_day"
     }
 
     init {
-        requireEventNames(TODAY_OPEN, TODAY_STORY, TODAY_CLOSE, TODAY_ACTION)
+        requireEventNames(TODAY_OPEN, TODAY_STORY, TODAY_CLOSE, TODAY_ACTION, TODAY_GROUPING, TODAY_DAY)
     }
 
     override fun logOpen(
@@ -1175,6 +1179,20 @@ internal class FirebaseAnalyticsToday(
                 PARAMETER_ACTION to action,
                 PARAMETER_FRAME to frame,
             ),
+        )
+    }
+
+    override fun logGrouping(grouping: String) {
+        firebase.logEvent(
+            eventName(TODAY_GROUPING),
+            bundleOf(PARAMETER_GROUPING to grouping),
+        )
+    }
+
+    override fun logDay(day: String) {
+        firebase.logEvent(
+            eventName(TODAY_DAY),
+            bundleOf(PARAMETER_DAY to day),
         )
     }
 }

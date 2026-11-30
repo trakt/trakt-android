@@ -1,0 +1,96 @@
+package tv.trakt.trakt.core.today.usecases
+
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.toImmutableMap
+import kotlinx.collections.immutable.toImmutableSet
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import timber.log.Timber
+import tv.trakt.trakt.common.core.today.model.TodayForYouItem
+import tv.trakt.trakt.common.core.today.model.TodayMedia
+import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
+import tv.trakt.trakt.common.data.local.UserProgressLocalSource
+import tv.trakt.trakt.common.data.remote.TodayRemoteSource
+import tv.trakt.trakt.common.helpers.extensions.recordError
+import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.core.today.data.local.TodayLocalSource
+import tv.trakt.trakt.core.today.model.TodayTitleStory
+import tv.trakt.trakt.core.today.overview.model.TodayDayKind
+import tv.trakt.trakt.core.today.overview.model.TodayOverview
+import tv.trakt.trakt.core.today.overview.model.TodayRange
+import java.time.ZonedDateTime
+
+internal class GetTodayOverviewUseCase(
+    private val remoteSource: TodayRemoteSource,
+    private val localSource: TodayLocalSource,
+    private val progressLocalSource: UserProgressLocalSource,
+    private val getForYouUseCase: GetTodayForYouUseCase,
+    private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
+) {
+    /** Loads the day and keeps it for the stories viewer opened from the Today page. */
+    suspend fun getOverview(
+        day: TodayDayKind,
+        now: ZonedDateTime,
+    ): TodayOverview {
+        return coroutineScope {
+            val forYou = async { getForYou(TodayRange.forDay(day, now)) }
+            val activities = TodayRange.activityRanges(day, now)
+                .map { range -> async { remoteSource.getFollowingActivities(range.window) } }
+                .awaitAll()
+                .flatten()
+                .distinctBy { it.key }
+                .let { getLocalizedTitlesUseCase.localizeFollowingActivities(it) }
+
+            localSource.setOverview(
+                activities = activities,
+                forYou = forYou.await(),
+            )
+
+            TodayOverview.from(
+                activities = activities,
+                forYou = forYou.await(),
+                zone = now.zone,
+            )
+        }
+    }
+
+    suspend fun getDayCounts(now: ZonedDateTime): ImmutableMap<TodayDayKind, Int> {
+        return coroutineScope {
+            val rangesByDay = TodayDayKind.entries.associateWith { TodayRange.countRanges(it, now) }
+            val counts = rangesByDay.values
+                .flatten()
+                .distinct()
+                .associateWith { range -> async { remoteSource.getFollowingActivitiesCount(range.window) } }
+
+            rangesByDay
+                .mapValues { (_, ranges) -> ranges.sumOf { counts.getValue(it).await() } }
+                .toImmutableMap()
+        }
+    }
+
+    suspend fun getWatchedKeys(titles: List<TodayTitleStory>): ImmutableSet<String> {
+        return titles
+            .map { it.media }
+            .filter { media ->
+                when (media) {
+                    is TodayMedia.MovieMedia -> progressLocalSource.containsMovie(media.ids.trakt)
+                    is TodayMedia.ShowMedia -> progressLocalSource.containsShow(media.ids.trakt)
+                }
+            }
+            .map { it.key }
+            .toImmutableSet()
+    }
+
+    private suspend fun getForYou(range: TodayRange): List<TodayForYouItem> {
+        return try {
+            getForYouUseCase.getForYou(window = range.start..range.end)
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+            emptyList()
+        }
+    }
+}

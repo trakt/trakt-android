@@ -16,10 +16,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,9 +35,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
@@ -79,15 +75,11 @@ private val PosterShape = RoundedCornerShape(16.dp)
 private val FooterMinGap = 16.dp
 private val PosterElevation = 2.dp
 private val MilestoneBorder = 2.dp
-private val HintInset = 8.dp
-private val HintShape = RoundedCornerShape(12.dp)
-private const val HINT_ALPHA = 0.7F
 
 @Composable
 internal fun TodayStoryFrameContent(
     frame: TodayStoryFrame,
     isFlipped: Boolean,
-    showFlipHint: Boolean,
     modifier: Modifier = Modifier,
     onFlip: () -> Unit,
     onNext: () -> Unit,
@@ -103,7 +95,6 @@ internal fun TodayStoryFrameContent(
             TodayStoryPoster(
                 frame = frame,
                 isFlipped = isFlipped,
-                showFlipHint = showFlipHint,
                 onFlip = onFlip,
                 onNext = onNext,
                 onPrevious = onPrevious,
@@ -161,7 +152,6 @@ internal fun TodayStoryFrameContent(
 private fun TodayStoryPoster(
     frame: TodayStoryFrame,
     isFlipped: Boolean,
-    showFlipHint: Boolean,
     modifier: Modifier = Modifier,
     onFlip: () -> Unit,
     onNext: () -> Unit,
@@ -219,7 +209,6 @@ private fun TodayStoryPoster(
             TodayFlipPoster(
                 frame = frame,
                 isFlipped = isFlipped,
-                showFlipHint = showFlipHint,
                 onMediaClick = onMediaClick,
                 modifier = Modifier.width(posterWidth),
             )
@@ -231,7 +220,6 @@ private fun TodayStoryPoster(
 private fun TodayFlipPoster(
     frame: TodayStoryFrame,
     isFlipped: Boolean,
-    showFlipHint: Boolean,
     modifier: Modifier = Modifier,
     onMediaClick: (TodayMedia) -> Unit,
 ) {
@@ -308,19 +296,6 @@ private fun TodayFlipPoster(
                 .background(TraktTheme.colors.placeholderContainer),
         )
 
-        if (showFlipHint && !isFlipped) {
-            // Capped to the middle of the poster so the hint never sits under the paging zones.
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth(1F - TAP_EDGE * 2)
-                    .padding(bottom = HintInset),
-            ) {
-                TodayFlipHint()
-            }
-        }
-
 //        if (rating != null && !isFlipped) {
 //            TodayRatingTag(
 //                rating10 = rating,
@@ -329,30 +304,6 @@ private fun TodayFlipPoster(
 //                    .padding(8.dp),
 //            )
 //        }
-    }
-}
-
-@Composable
-private fun TodayFlipHint(modifier: Modifier = Modifier) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(4.dp),
-        modifier = modifier
-            .background(Color.Black.copy(alpha = HINT_ALPHA), HintShape)
-            .padding(horizontal = 10.dp, vertical = 4.dp),
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_info),
-            contentDescription = null,
-            tint = Color.White,
-            modifier = Modifier.size(14.dp),
-        )
-        Text(
-            text = stringResource(R.string.tag_today_tap_details),
-            style = TraktTheme.typography.meta,
-            color = Color.White,
-            textAlign = TextAlign.Center,
-        )
     }
 }
 
@@ -482,7 +433,6 @@ private fun Preview() {
         TodayStoryFrameContent(
             frame = TodayStoryFrame.Friend(story, action),
             isFlipped = false,
-            showFlipHint = true,
             onFlip = {},
             onNext = {},
             onPrevious = {},

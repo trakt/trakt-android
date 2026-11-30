@@ -29,16 +29,18 @@ internal class GetTodayForYouUseCase(
     private val watchlistSource: UserWatchlistRemoteSource,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
-    suspend fun getForYou(): List<TodayForYouItem> {
-        val now = nowUtcInstant()
-        val window = now.minus(TodayWindow.toJavaDuration())..now
-
+    suspend fun getForYou(window: ClosedRange<Instant> = todayWindow()): List<TodayForYouItem> {
         return coroutineScope {
             val upNext = async { getUpNext(window) }
             val watchlist = async { getWatchlist(window) }
 
             getLocalizedTitlesUseCase.localizeTodayForYouItems(upNext.await() + watchlist.await())
         }
+    }
+
+    private fun todayWindow(): ClosedRange<Instant> {
+        val now = nowUtcInstant()
+        return now.minus(TodayWindow.toJavaDuration())..now
     }
 
     private suspend fun getUpNext(window: ClosedRange<Instant>): List<TodayForYouItem> {

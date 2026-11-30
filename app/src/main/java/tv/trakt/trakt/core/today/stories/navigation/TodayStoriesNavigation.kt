@@ -12,6 +12,7 @@ import tv.trakt.trakt.core.today.stories.TodayStoriesScreen
 @Serializable
 internal data class TodayStoriesDestination(
     val startKey: String,
+    val fromOverview: Boolean = false,
 )
 
 internal fun NavGraphBuilder.todayStoriesScreen(
@@ -33,6 +34,14 @@ internal fun NavGraphBuilder.todayStoriesScreen(
     }
 }
 
-internal fun NavController.navigateToTodayStories(startKey: String) {
-    navigate(route = TodayStoriesDestination(startKey = startKey))
+internal fun NavController.navigateToTodayStories(
+    startKey: String,
+    fromOverview: Boolean = false,
+) {
+    navigate(
+        route = TodayStoriesDestination(
+            startKey = startKey,
+            fromOverview = fromOverview,
+        ),
+    )
 }

@@ -23,10 +23,8 @@ import tv.trakt.trakt.common.model.activity.HomeActivityItem
 import tv.trakt.trakt.core.home.HomeViewModel
 import tv.trakt.trakt.core.home.sections.activity.data.local.personal.HomePersonalLocalSource
 import tv.trakt.trakt.core.home.sections.activity.features.all.personal.AllActivityPersonalViewModel
-import tv.trakt.trakt.core.home.sections.activity.features.all.social.AllActivitySocialViewModel
 import tv.trakt.trakt.core.home.sections.activity.features.history.HomeHistoryViewModel
 import tv.trakt.trakt.core.home.sections.activity.usecases.GetPersonalActivityUseCase
-import tv.trakt.trakt.core.home.sections.activity.usecases.GetSocialActivityUseCase
 import tv.trakt.trakt.core.home.sections.activity.usecases.RateActivityItemUseCase
 import tv.trakt.trakt.core.home.sections.activity.views.context.ActivityItemContextViewModel
 import tv.trakt.trakt.core.home.sections.monthreview.usecases.MonthReviewBannerUseCase
@@ -80,7 +78,6 @@ internal val homeModule = module {
     factoryOf(::GetHomeShowsWatchlistUseCase)
     factoryOf(::GetHomeMoviesWatchlistUseCase)
     factoryOf(::AddHomeHistoryUseCase)
-    factoryOf(::GetSocialActivityUseCase)
     factoryOf(::GetPersonalActivityUseCase)
     factoryOf(::RateActivityItemUseCase)
     factoryOf(::GetUpcomingUseCase)
@@ -105,7 +102,6 @@ internal val homeModule = module {
     viewModelOf(::HomeNudgeViewModel)
     viewModelOf(::HomeHistoryViewModel)
     viewModelOf(::AllActivityPersonalViewModel)
-    viewModelOf(::AllActivitySocialViewModel)
     viewModel { (item: HomeActivityItem) ->
         ActivityItemContextViewModel(
             item = item,

@@ -34,6 +34,7 @@ private val WEB_ROUTES = mapOf(
     "history_analysis" to "/settings/advanced",
     "billing" to "/vip",
     "vip_usage" to "/vip",
+    "today" to "/today",
     "today_stories" to "/today",
     "game_rated_higher" to "/play/rated-higher",
 )

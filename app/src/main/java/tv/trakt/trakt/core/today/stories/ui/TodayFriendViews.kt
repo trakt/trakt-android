@@ -209,7 +209,7 @@ private fun starsText(rating10: Float): String {
 }
 
 @Composable
-private fun friendActionLabel(action: TodayFriendAction): String {
+internal fun friendActionLabel(action: TodayFriendAction): String {
     val item = friendItemLabel(action)
 
     return when (val detail = action.detail) {
@@ -251,9 +251,49 @@ private fun friendItemLabel(action: TodayFriendAction): String? {
     return null
 }
 
+/** The action label with its time, as one line. */
+@Composable
+internal fun friendActionText(action: TodayFriendAction): String {
+    val time = friendActionTime(action.activityAt)
+    val item = friendItemLabel(action)
+
+    return when (val detail = action.detail) {
+        Detail.Watch -> when {
+            action.episodeCount > 1 -> stringResource(
+                R.string.text_today_watched_episodes_at,
+                action.episodeCount,
+                time,
+            )
+            action.rating != null && action.episode != null && item != null -> stringResource(
+                R.string.text_today_watched_rated_episode_at,
+                item,
+                time,
+            )
+            action.rating != null -> stringResource(R.string.text_today_watched_rated_at, time)
+            action.episode != null && item != null -> stringResource(
+                R.string.text_today_watched_episode_at,
+                item,
+                time,
+            )
+            else -> stringResource(R.string.text_today_watched_at, time)
+        }
+
+        is Detail.Rating -> when (item) {
+            null -> stringResource(R.string.text_today_rated_at, time)
+            else -> stringResource(R.string.text_today_rated_item_at, item, time)
+        }
+
+        is Detail.Comment -> when {
+            detail.isReview -> stringResource(R.string.text_today_reviewed_at, time)
+            item != null -> stringResource(R.string.text_today_commented_item_at, item, time)
+            else -> stringResource(R.string.text_today_commented_at, time)
+        }
+    }
+}
+
 /** Clock time for today, prefixed with the relative day otherwise. */
 @Composable
-private fun friendActionTime(activityAt: Instant): String {
+internal fun friendActionTime(activityAt: Instant): String {
     val local = activityAt.toLocal()
     val time = local.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
 
