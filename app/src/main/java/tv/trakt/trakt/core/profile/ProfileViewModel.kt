@@ -42,12 +42,14 @@ import tv.trakt.trakt.core.profile.sections.leaderboard.usecases.GetLeaderboardU
 import tv.trakt.trakt.core.profile.sections.thismonth.model.AllTimeStats
 import tv.trakt.trakt.core.profile.sections.thismonth.model.ProfileStats
 import tv.trakt.trakt.core.profile.sections.thismonth.usecases.GetProfileStatsUseCase
+import tv.trakt.trakt.core.profile.sections.yir.model.ProfileYearInReview
 import tv.trakt.trakt.core.profile.sections.yir.usecases.PROFILE_YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.core.profile.sections.yir.usecases.ProfileYearInReviewBannerUseCase
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val LEADERBOARD_PREVIEW_LIMIT = 3
 private const val YEAR_IN_REVIEW_BANNER_ID = "year-in-review"
+private const val YEAR_IN_REVIEW_UPSELL_BANNER_ID = "yir-2026"
 private const val YEAR_IN_REVIEW_LINK_SOURCE = "yir-banner"
 
 @OptIn(FlowPreview::class)
@@ -77,7 +79,7 @@ internal class ProfileViewModel(
     private val hasLeaderboardState = MutableStateFlow(initialState.hasLeaderboard)
     private val leaderboardUsersState = MutableStateFlow(initialState.leaderboardUsers)
     private val followingCountState = MutableStateFlow(initialState.followingCount)
-    private val yearInReviewUrlState = MutableStateFlow(initialState.yearInReviewUrl)
+    private val yearInReviewState = MutableStateFlow(initialState.yearInReview)
 
     private var latestAllTime: AllTimeStats? = null
 
@@ -85,9 +87,9 @@ internal class ProfileViewModel(
         loadMonthBackground()
         loadData()
         loadLeaderboard()
-        loadYearInReview()
 
         observeUser()
+        observeYearInReview()
         observeMode()
         observeCheckIn()
         observeSocial()
@@ -156,11 +158,22 @@ internal class ProfileViewModel(
         monthBackgroundState.update { configUrl }
     }
 
+    private fun observeYearInReview() {
+        userState
+            .map { it?.isAnyVip }
+            .distinctUntilChanged()
+            .onEach { loadYearInReview() }
+            .launchIn(viewModelScope)
+    }
+
     private fun loadYearInReview() {
         viewModelScope.launch {
             try {
-                yearInReviewUrlState.update {
-                    yearInReviewBannerUseCase.loadBannerUrl()
+                val user = userState.value
+                yearInReviewState.update {
+                    user?.let {
+                        yearInReviewBannerUseCase.loadBanner(isVip = it.isAnyVip)
+                    }
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -262,12 +275,16 @@ internal class ProfileViewModel(
     }
 
     fun dismissYearInReview() {
-        yearInReviewUrlState.update { null }
+        val banner = yearInReviewState.value ?: return
+        yearInReviewState.update { null }
         viewModelScope.launch {
             try {
-                yearInReviewBannerUseCase.dismissBanner()
+                yearInReviewBannerUseCase.dismissBanner(banner)
                 analytics.logBannerDismiss(
-                    id = YEAR_IN_REVIEW_BANNER_ID,
+                    id = when (banner) {
+                        is ProfileYearInReview.Review -> YEAR_IN_REVIEW_BANNER_ID
+                        ProfileYearInReview.Upsell -> YEAR_IN_REVIEW_UPSELL_BANNER_ID
+                    },
                     value = PROFILE_YEAR_IN_REVIEW_YEAR.toString(),
                 )
             } catch (error: Exception) {
@@ -298,7 +315,7 @@ internal class ProfileViewModel(
         leaderboardUsersState,
         followingCountState,
         loadingAllTimeStatsState,
-        yearInReviewUrlState,
+        yearInReviewState,
     ) { state ->
         ProfileState(
             monthStats = state[0] as ProfileStats?,
@@ -312,7 +329,7 @@ internal class ProfileViewModel(
             leaderboardUsers = state[8] as ImmutableList<User>,
             followingCount = state[9] as Int?,
             loadingAllTimeStats = state[10] as LoadingState,
-            yearInReviewUrl = state[11] as String?,
+            yearInReview = state[11] as ProfileYearInReview?,
         )
     }.stateIn(
         scope = viewModelScope,

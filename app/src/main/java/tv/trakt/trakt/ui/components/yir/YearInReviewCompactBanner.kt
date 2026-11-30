@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -31,6 +32,7 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.vip.VipChip
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -44,6 +46,7 @@ private val TaglineColor = Color.White.copy(alpha = 0.7F)
 @Composable
 internal fun YearInReviewCompactBanner(
     year: Int,
+    upsell: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
     onCloseClick: () -> Unit = {},
@@ -88,7 +91,10 @@ internal fun YearInReviewCompactBanner(
                 .padding(start = 20.dp),
         ) {
             Text(
-                text = stringResource(R.string.header_year_in_review_banner, year),
+                text = when {
+                    upsell -> stringResource(R.string.header_year_in_review_upsell_banner, year)
+                    else -> stringResource(R.string.header_year_in_review_banner, year)
+                },
                 style = TraktTheme.typography.heading5,
                 color = Color.White,
                 maxLines = 2,
@@ -96,14 +102,27 @@ internal fun YearInReviewCompactBanner(
             )
 
             Text(
-                text = stringResource(R.string.text_year_in_review_banner_tagline),
+                text = when {
+                    upsell -> stringResource(R.string.text_year_in_review_upsell_banner_tagline)
+                    else -> stringResource(R.string.text_year_in_review_banner_tagline)
+                },
                 style = TraktTheme.typography.paragraphSmaller.copy(
                     fontSize = 12.sp,
                 ),
                 color = TaglineColor,
-                maxLines = 2,
+                maxLines = if (upsell) 1 else 2,
                 overflow = TextOverflow.Ellipsis,
             )
+
+            if (upsell) {
+                VipChip(
+                    text = stringResource(R.string.button_text_year_in_review_upsell, year),
+                    onClick = onClick,
+                    modifier = Modifier
+                        .padding(top = 4.dp)
+                        .wrapContentWidth(align = Alignment.Start, unbounded = true),
+                )
+            }
         }
 
         Icon(
@@ -125,11 +144,20 @@ internal fun YearInReviewCompactBanner(
 @Composable
 private fun Preview() {
     TraktThemePreview {
-        YearInReviewCompactBanner(
-            year = 2026,
-            modifier = Modifier
-                .padding(16.dp)
-                .fillMaxWidth(),
-        )
+        Column(
+            verticalArrangement = spacedBy(16.dp),
+            modifier = Modifier.padding(16.dp),
+        ) {
+            YearInReviewCompactBanner(
+                year = 2026,
+                upsell = false,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            YearInReviewCompactBanner(
+                year = 2026,
+                upsell = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }

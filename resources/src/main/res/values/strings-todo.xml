@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="button_text_year_in_review_upsell">Get VIP &amp; reveal your %d</string>
+  <string name="header_year_in_review_upsell_banner">Your %d Year in Review is ready.</string>
   <string name="tag_text_user_tier_elite">Elite</string>
   <string name="tag_text_user_tier_legend">Legend</string>
   <string name="tag_text_user_tier_pro">Pro</string>
   <string name="tag_text_user_tier_veteran">Veteran</string>
+  <string name="text_year_in_review_upsell_banner_tagline">Explore, share, celebrate.</string>
 </resources>
