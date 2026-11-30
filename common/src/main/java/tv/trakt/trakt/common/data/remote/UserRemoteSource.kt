@@ -17,6 +17,7 @@ import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.model.YearReviewStats
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.pagination.Pagination
 import tv.trakt.trakt.common.networking.CommentAllDto
@@ -76,6 +77,18 @@ class UserRemoteSource(
         ).body()
 
         return response.stats.all.playCounts.total.toInt()
+    }
+
+    suspend fun getYearReviewStats(
+        userSlug: String,
+        year: Int,
+    ): YearReviewStats {
+        val response = usersApi.getUsersYearInReview(
+            id = userSlug,
+            year = year,
+        ).body()
+
+        return YearReviewStats.fromDto(response)
     }
 
     suspend fun getWatchingNow(): UserWatchingDto? {

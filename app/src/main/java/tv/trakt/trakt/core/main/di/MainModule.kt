@@ -134,6 +134,7 @@ internal val mainModule = module {
     factory {
         YearInReviewBannerUseCase(
             mainDataStore = get(named(MAIN_PREFERENCES)),
+            userRemoteSource = get(),
         )
     }
 

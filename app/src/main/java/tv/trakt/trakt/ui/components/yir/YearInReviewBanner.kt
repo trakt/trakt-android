@@ -1,6 +1,7 @@
 package tv.trakt.trakt.ui.components.yir
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -55,6 +56,8 @@ import androidx.compose.ui.unit.min
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.extensions.rememberThousandsFormat
+import tv.trakt.trakt.common.model.YearReviewStats
 import tv.trakt.trakt.common.ui.theme.colors.Shade930
 import tv.trakt.trakt.helpers.extensions.rememberAnimationsDisabled
 import tv.trakt.trakt.resources.R
@@ -73,10 +76,17 @@ private val DotSize = 1.5.dp
 private const val POSTER_RATIO = 1200F / 1680F
 private const val RIBBON_ROTATION = -6F
 private const val RIBBON_CYCLE_MILLIS = 200_000
+private const val STATS_COLUMNS = 3
 
 private data class Poster(
     @param:DrawableRes val drawable: Int,
     val rotation: Float,
+)
+
+private data class StatItem(
+    @param:DrawableRes val icon: Int,
+    val value: Int,
+    @param:StringRes val label: Int,
 )
 
 private val TopRibbon = persistentListOf(
@@ -96,8 +106,11 @@ private val BottomRibbon = persistentListOf(
 @Composable
 internal fun YearInReviewBanner(
     year: Int,
+    isVip: Boolean,
+    stats: YearReviewStats?,
     modifier: Modifier = Modifier,
     onCheckClick: () -> Unit = {},
+    onUpgradeClick: () -> Unit = {},
     onCloseClick: () -> Unit = {},
 ) {
     Column(
@@ -144,7 +157,7 @@ internal fun YearInReviewBanner(
 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = spacedBy(48.dp),
+            verticalArrangement = spacedBy(32.dp),
             modifier = Modifier.padding(
                 start = 24.dp,
                 end = 24.dp,
@@ -152,30 +165,138 @@ internal fun YearInReviewBanner(
                 bottom = 32.dp,
             ),
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = spacedBy(8.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.header_year_in_review_banner, year),
-                    style = TraktTheme.typography.heading2,
-                    color = TraktTheme.colors.textPrimary,
-                    textAlign = TextAlign.Center,
+            if (isVip) {
+                RecapContent(
+                    year = year,
+                    stats = stats,
                 )
-
-                Text(
-                    text = stringResource(R.string.text_year_in_review_banner_tagline),
-                    style = TraktTheme.typography.paragraphSmall,
-                    color = TraktTheme.colors.textSecondary,
-                    textAlign = TextAlign.Center,
-                )
+            } else {
+                UpsellContent(year = year)
             }
 
             PrimaryButton(
-                text = stringResource(R.string.button_text_continue),
-                onClick = onCheckClick,
+                text = when {
+                    isVip -> stringResource(R.string.button_text_year_in_review_check_out, year)
+                    else -> stringResource(R.string.button_text_year_in_review_upgrade, year)
+                },
+                onClick = if (isVip) onCheckClick else onUpgradeClick,
                 contentColor = Color.White,
                 modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
+private fun RecapContent(
+    year: Int,
+    stats: YearReviewStats?,
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = spacedBy(24.dp),
+    ) {
+        Headline(
+            title = stringResource(R.string.header_year_in_review_banner, year),
+            subtitle = stringResource(R.string.text_year_in_review_banner_tagline).takeIf { stats == null },
+        )
+
+        stats?.let { StatsGrid(it) }
+    }
+}
+
+@Composable
+private fun UpsellContent(year: Int) {
+    Headline(
+        title = stringResource(R.string.header_year_in_review_upsell, year),
+        subtitle = stringResource(R.string.text_year_in_review_upsell_tagline),
+    )
+}
+
+@Composable
+private fun Headline(
+    title: String,
+    subtitle: String?,
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = spacedBy(8.dp),
+    ) {
+        Text(
+            text = title,
+            style = TraktTheme.typography.heading2,
+            color = TraktTheme.colors.textPrimary,
+            textAlign = TextAlign.Center,
+        )
+
+        subtitle?.let {
+            Text(
+                text = it,
+                style = TraktTheme.typography.paragraphSmall,
+                color = TraktTheme.colors.textSecondary,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+@Composable
+private fun StatsGrid(stats: YearReviewStats) {
+    val items = persistentListOf(
+        StatItem(R.drawable.ic_play, stats.plays, R.string.label_stats_plays),
+        StatItem(R.drawable.ic_clock, stats.hours, R.string.label_stats_hours),
+        StatItem(R.drawable.ic_star, stats.ratings, R.string.label_stats_ratings),
+        StatItem(R.drawable.ic_library_check, stats.library, R.string.text_library),
+        StatItem(R.drawable.ic_comment, stats.comments, R.string.label_stats_comments),
+        StatItem(R.drawable.ic_lists_on, stats.lists, R.string.stat_text_lists),
+    )
+
+    Column(
+        verticalArrangement = spacedBy(16.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        items.chunked(STATS_COLUMNS).forEach { row ->
+            Row(modifier = Modifier.fillMaxWidth()) {
+                row.forEach { item ->
+                    StatView(
+                        item = item,
+                        modifier = Modifier.weight(1F),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatView(
+    item: StatItem,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(8.dp, Alignment.CenterHorizontally),
+        modifier = modifier,
+    ) {
+        Icon(
+            painter = painterResource(item.icon),
+            contentDescription = null,
+            tint = TraktTheme.colors.textPrimary,
+            modifier = Modifier.size(20.dp),
+        )
+
+        Column {
+            Text(
+                text = rememberThousandsFormat(item.value),
+                style = TraktTheme.typography.paragraph,
+                color = TraktTheme.colors.textPrimary,
+                maxLines = 1,
+            )
+            Text(
+                text = stringResource(item.label),
+                style = TraktTheme.typography.meta,
+                color = TraktTheme.colors.textSecondary,
+                maxLines = 1,
             )
         }
     }
@@ -323,8 +444,31 @@ private fun PosterRibbon(
 
 @Preview(device = "id:pixel_5")
 @Composable
-private fun Preview() {
+private fun RecapPreview() {
     TraktTheme {
-        YearInReviewBanner(year = 2026)
+        YearInReviewBanner(
+            year = 2026,
+            isVip = true,
+            stats = YearReviewStats(
+                plays = 1284,
+                hours = 912,
+                ratings = 341,
+                library = 156,
+                comments = 27,
+                lists = 12,
+            ),
+        )
+    }
+}
+
+@Preview(device = "id:pixel_5")
+@Composable
+private fun UpsellPreview() {
+    TraktTheme {
+        YearInReviewBanner(
+            year = 2026,
+            isVip = false,
+            stats = null,
+        )
     }
 }

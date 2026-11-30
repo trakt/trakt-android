@@ -23,10 +23,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import tv.trakt.trakt.common.model.YearReviewStats
+import tv.trakt.trakt.core.main.usecases.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.ui.components.yir.YearInReviewBanner
 import tv.trakt.trakt.ui.theme.TraktTheme
-
-private const val YEAR_IN_REVIEW_YEAR = 2026
 
 private val ScrimColor = Color.Black.copy(alpha = 0.9F)
 private val BannerShape = RoundedCornerShape(20.dp)
@@ -35,7 +35,11 @@ private val BannerShape = RoundedCornerShape(20.dp)
 internal fun MainYearInReviewView(
     visible: Boolean,
     url: String?,
+    isVip: Boolean,
+    stats: YearReviewStats?,
     modifier: Modifier = Modifier,
+    onOpen: () -> Unit = {},
+    onUpgrade: () -> Unit = {},
     onDismiss: () -> Unit = {},
 ) {
     val uriHandler = LocalUriHandler.current
@@ -61,10 +65,13 @@ internal fun MainYearInReviewView(
         ) {
             YearInReviewBanner(
                 year = YEAR_IN_REVIEW_YEAR,
+                isVip = isVip,
+                stats = stats,
                 onCheckClick = {
                     url?.let(uriHandler::openUri)
-                    onDismiss()
+                    onOpen()
                 },
+                onUpgradeClick = onUpgrade,
                 onCloseClick = onDismiss,
                 modifier = Modifier
                     .animateEnterExit(
@@ -84,6 +91,8 @@ private fun Preview() {
         MainYearInReviewView(
             visible = true,
             url = null,
+            isVip = false,
+            stats = null,
         )
     }
 }

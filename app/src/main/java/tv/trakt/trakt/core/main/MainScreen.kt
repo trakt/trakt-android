@@ -284,6 +284,13 @@ internal fun MainScreen(
     val yearInReviewVisible = state.yearInReviewUrl != null &&
         state.user != null &&
         !state.welcome.isActive
+    val yearInReviewVip = state.user?.isAnyVip == true
+
+    LaunchedEffect(yearInReviewVisible, yearInReviewVip) {
+        if (yearInReviewVisible && yearInReviewVip) {
+            viewModel.loadYearInReviewStats()
+        }
+    }
 
     val startMixtape = remember(navController) {
         { type: MediaType, id: TraktId ->
@@ -321,6 +328,13 @@ internal fun MainScreen(
         MainYearInReviewView(
             visible = yearInReviewVisible,
             url = state.yearInReviewUrl,
+            isVip = yearInReviewVip,
+            stats = state.yearInReviewStats,
+            onOpen = viewModel::openYearInReview,
+            onUpgrade = {
+                viewModel.upgradeFromYearInReview()
+                navController.navigateToBilling(source = VipUpsellSource.YearInReview)
+            },
             onDismiss = viewModel::dismissYearInReview,
         )
     }

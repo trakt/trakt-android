@@ -46,6 +46,7 @@ import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.model.YearReviewStats
 import tv.trakt.trakt.core.auth.ConfigAuth
 import tv.trakt.trakt.core.auth.model.AuthorizationException
 import tv.trakt.trakt.core.auth.model.toLoginFailureCode
@@ -61,6 +62,7 @@ import tv.trakt.trakt.core.featureflags.usecases.FeatureFlagsUseCase
 import tv.trakt.trakt.core.home.sections.monthreview.usecases.MonthReviewBannerUseCase
 import tv.trakt.trakt.core.main.usecases.DismissWelcomeUseCase
 import tv.trakt.trakt.core.main.usecases.InstallPromptUseCase
+import tv.trakt.trakt.core.main.usecases.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.core.main.usecases.YearInReviewBannerUseCase
 import tv.trakt.trakt.core.notifications.data.work.ScheduleNotificationsWorker
 import tv.trakt.trakt.core.notifications.data.work.mir.ScheduleMonthReviewNotificationWorker
@@ -78,6 +80,8 @@ import java.time.temporal.ChronoUnit.MINUTES
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val MONTH_REVIEW_NOTIFICATION_SOURCE = "mir-notification"
+private const val YEAR_REVIEW_LINK_SOURCE = "yir-banner"
+private const val YEAR_REVIEW_BANNER_ID = "year-in-review"
 
 @OptIn(FlowPreview::class)
 internal class MainViewModel(
@@ -117,6 +121,7 @@ internal class MainViewModel(
     private val reviewState = MutableStateFlow(initialState.review)
     private val installPromptState = MutableStateFlow(initialState.installPrompt)
     private val yearInReviewState = MutableStateFlow(initialState.yearInReviewUrl)
+    private val yearInReviewStatsState = MutableStateFlow(initialState.yearInReviewStats)
     private val paywallState = MutableStateFlow(initialState.paywall)
     private val updateState = MutableStateFlow(initialState.update)
     private val errorState = MutableStateFlow(initialState.error)
@@ -410,6 +415,22 @@ internal class MainViewModel(
         }
     }
 
+    fun loadYearInReviewStats() {
+        if (yearInReviewStatsState.value != null) return
+
+        viewModelScope.launch {
+            try {
+                yearInReviewStatsState.update {
+                    yearInReviewBannerUseCase.loadStats()
+                }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
+    }
+
     private fun loadRatePrompt() {
         viewModelScope.launch {
             try {
@@ -508,10 +529,36 @@ internal class MainViewModel(
         }
     }
 
+    fun openYearInReview() {
+        analytics.logLink(
+            source = YEAR_REVIEW_LINK_SOURCE,
+            target = "/users/me/year/$YEAR_IN_REVIEW_YEAR",
+        )
+        hideYearInReview()
+    }
+
+    fun upgradeFromYearInReview() {
+        hideYearInReview()
+    }
+
     fun dismissYearInReview() {
+        analytics.logBannerDismiss(
+            id = YEAR_REVIEW_BANNER_ID,
+            value = YEAR_IN_REVIEW_YEAR.toString(),
+        )
+        hideYearInReview()
+    }
+
+    private fun hideYearInReview() {
         yearInReviewState.update { null }
         viewModelScope.launch {
-            yearInReviewBannerUseCase.dismissBanner()
+            try {
+                yearInReviewBannerUseCase.dismissBanner()
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
         }
     }
 
@@ -566,6 +613,7 @@ internal class MainViewModel(
         errorState,
         yearInReviewState,
         userTiersState,
+        yearInReviewStatsState,
     ) { state ->
         MainState(
             user = state[0] as User?,
@@ -581,6 +629,7 @@ internal class MainViewModel(
             error = state[10] as Exception?,
             yearInReviewUrl = state[11] as String?,
             userTiers = state[12] as UserTierState,
+            yearInReviewStats = state[13] as YearReviewStats?,
         )
     }.stateIn(
         scope = viewModelScope,
