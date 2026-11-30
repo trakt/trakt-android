@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.coroutines.flow.first
+import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.YIR_2026_BANNER_ENABLED
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.YIR_2026_URL
 
 internal const val PROFILE_YEAR_IN_REVIEW_YEAR = 2026
@@ -20,6 +21,10 @@ internal class ProfileYearInReviewBannerUseCase(
     private val remoteConfig = Firebase.remoteConfig
 
     suspend fun loadBannerUrl(): String? {
+        if (!remoteConfig.getBoolean(YIR_2026_BANNER_ENABLED)) {
+            return null
+        }
+
         val url = remoteConfig.getString(YIR_2026_URL)
         if (url.isBlank()) {
             return null
