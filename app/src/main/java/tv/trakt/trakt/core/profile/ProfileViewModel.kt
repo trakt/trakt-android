@@ -116,7 +116,7 @@ internal class ProfileViewModel(
         }
         sessionManager.observeProfile()
             .distinctUntilChanged()
-            .debounce(200)
+            .debounce(200.milliseconds)
             .onEach { user ->
                 userState.update { user }
             }

@@ -328,7 +328,7 @@ private fun ProfileScreen(
                                 .animateItem()
                                 .fillMaxWidth(cardWidthFraction)
                                 .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
-                                .padding(bottom = TraktTheme.spacing.mainSectionVerticalSpace / 2),
+                                .padding(bottom = TraktTheme.spacing.mainSectionVerticalSpace - 10.dp),
                         )
                     }
                 }

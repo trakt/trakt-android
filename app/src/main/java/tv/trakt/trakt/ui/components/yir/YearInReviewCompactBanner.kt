@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -34,10 +35,10 @@ import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val FADE_WIDTH = 0.5F
-private const val FADE_SLOPE = 0.4F
+private const val FADE_SLOPE = 0.33F
 
-private val BannerHeight = 116.dp
-private val CloseScrim = Color.Black.copy(alpha = 0.66F)
+private val BannerHeight = 120.dp
+private val CloseScrim = Color.Black.copy(alpha = 0.75F)
 private val TaglineColor = Color.White.copy(alpha = 0.7F)
 
 @Composable
@@ -96,7 +97,9 @@ internal fun YearInReviewCompactBanner(
 
             Text(
                 text = stringResource(R.string.text_year_in_review_banner_tagline),
-                style = TraktTheme.typography.paragraphSmaller,
+                style = TraktTheme.typography.paragraphSmaller.copy(
+                    fontSize = 12.sp,
+                ),
                 color = TaglineColor,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
