@@ -34,6 +34,12 @@ internal class GetTodayOverviewUseCase(
         day: TodayDayKind,
         now: ZonedDateTime,
     ): TodayOverview {
+        // Drop the previous day first, so stories opened mid-load refetch the requested day.
+        localSource.setOverview(
+            activities = emptyList(),
+            forYou = emptyList(),
+        )
+
         return coroutineScope {
             val forYou = async { getForYou(TodayRange.forDay(day, now)) }
             val activities = TodayRange.activityRanges(day, now)

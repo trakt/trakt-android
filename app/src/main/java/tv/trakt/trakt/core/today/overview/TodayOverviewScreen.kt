@@ -85,7 +85,6 @@ private const val GRID_COLUMNS = 2
 private const val CARD_SKELETON_COUNT = 6
 private const val REFRESHING_ALPHA = 0.5F
 
-private val SectionGap = 32.dp
 private val CardShape = RoundedCornerShape(16.dp)
 private val HeroSkeletonHeight = 220.dp
 
@@ -225,7 +224,7 @@ private fun TodayOverviewContent(
                     onDayClick = onDayClick,
                     modifier = Modifier
                         .padding(horizontal = horizontalPadding)
-                        .padding(top = 8.dp, bottom = SectionGap),
+                        .padding(top = 8.dp, bottom = TraktTheme.spacing.mainSectionVerticalSpace),
                 )
             }
 
@@ -254,7 +253,7 @@ private fun TodayOverviewContent(
                         onMediaClick = onMediaClick,
                         modifier = bodyModifier
                             .fillMaxWidth()
-                            .padding(top = 8.dp, bottom = SectionGap),
+                            .padding(top = 8.dp, bottom = TraktTheme.spacing.mainSectionVerticalSpace),
                     )
                 }
             }
@@ -279,7 +278,7 @@ private fun TodayOverviewContent(
                     )
                 }
                 item(key = "for-you-gap") {
-                    Box(Modifier.height(SectionGap))
+                    Box(Modifier.height(TraktTheme.spacing.mainSectionVerticalSpace))
                 }
             }
 
@@ -388,7 +387,10 @@ private fun TodayOverviewContent(
                 item(key = "most-active-heading") {
                     TodayOverviewHeading(
                         text = stringResource(R.string.text_today_most_active),
-                        modifier = bodyModifier.padding(top = SectionGap, bottom = 8.dp),
+                        modifier = bodyModifier.padding(
+                            top = TraktTheme.spacing.mainSectionVerticalSpace,
+                            bottom = 8.dp,
+                        ),
                     )
                 }
                 item(key = "most-active") {
@@ -432,7 +434,7 @@ private fun LazyListScope.skeletonItems(
     item(key = "skeleton-hero") {
         Column(
             verticalArrangement = spacedBy(8.dp),
-            modifier = modifier.padding(bottom = SectionGap),
+            modifier = modifier.padding(bottom = TraktTheme.spacing.mainSectionVerticalSpace),
         ) {
             TodayOverviewHeading(text = stringResource(R.string.text_today_top_story))
             Box(
