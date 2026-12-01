@@ -18,7 +18,6 @@ import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
-import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.relativePastDateString
 import tv.trakt.trakt.common.helpers.extensions.rememberAppLocale
 import tv.trakt.trakt.common.helpers.extensions.toLocal
@@ -37,7 +36,6 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 import java.time.LocalDate
 import java.time.format.TextStyle
 
@@ -115,15 +113,13 @@ internal fun TodayFeedEntry(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Box(modifier = Modifier.weight(1F)) {
-                        pastDayLabel(action.activityAt)?.let {
-                            Text(
-                                text = it,
-                                style = TraktTheme.typography.cardSubtitle,
-                                color = TraktTheme.colors.textSecondary,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+                        Text(
+                            text = action.activityAt.toLocal().relativePastDateString(),
+                            style = TraktTheme.typography.cardSubtitle,
+                            color = TraktTheme.colors.textSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
 
                     Column(
@@ -148,14 +144,6 @@ internal fun TodayFeedEntry(
             TodayCommentBubble(comment = it)
         }
     }
-}
-
-/** Section headings already place an entry within its day, so only older days are labelled. */
-@Composable
-private fun pastDayLabel(activityAt: Instant): String? {
-    val local = activityAt.toLocal()
-    if (local.toLocalDate() == nowLocalDay()) return null
-    return local.relativePastDateString()
 }
 
 private val PreviewComment = FollowingActivity.Detail.Comment(
