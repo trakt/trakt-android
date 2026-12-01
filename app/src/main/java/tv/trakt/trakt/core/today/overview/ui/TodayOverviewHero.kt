@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -44,14 +45,14 @@ import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private const val BACKDROP_ALPHA = 0.66F
+private const val BACKDROP_ALPHA = 0.75F
 
 private val HeroShape = DefaultCardShape
 private val BorderWidth = 1.dp
-private val PlayButtonHeight = 36.dp
+private val PlayButtonHeight = 32.dp
 
-// Padding, faces row, one-line title, subtitle and play button, so the loaded hero does not shift the page.
-private val SkeletonHeight = 180.dp
+// Height of the TodayFaces row in the hero header.
+private val FacesHeight = 36.dp
 
 @Composable
 internal fun TodayOverviewHero(
@@ -145,7 +146,7 @@ internal fun TodayOverviewHero(
                         else -> ""
                     },
                     style = TraktTheme.typography.cardSubtitle,
-                    color = TraktTheme.colors.textSecondary,
+                    color = TraktTheme.colors.textPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -156,6 +157,7 @@ internal fun TodayOverviewHero(
                     text = stringResource(R.string.button_text_play_story),
                     icon = painterResource(R.drawable.ic_play),
                     iconSize = 14.dp,
+                    iconSpace = 6.dp,
                     height = PlayButtonHeight,
                     textStyle = TraktTheme.typography.buttonTertiary,
                     onClick = onPlayClick,
@@ -179,11 +181,23 @@ internal fun TodayOverviewHeroSkeleton(modifier: Modifier = Modifier) {
             label = "todayHeroShimmerColor",
         )
 
-    Box(
-        modifier = modifier
-            .height(SkeletonHeight)
-            .background(color, HeroShape),
-    )
+    Box(modifier = modifier.background(color, HeroShape)) {
+        Column(
+            verticalArrangement = spacedBy(12.dp),
+            modifier = Modifier.padding(16.dp),
+        ) {
+            Spacer(Modifier.height(FacesHeight))
+            Column(verticalArrangement = spacedBy(4.dp)) {
+                Text(text = "", style = TraktTheme.typography.heading5)
+                Text(text = "", style = TraktTheme.typography.cardSubtitle)
+                Spacer(
+                    Modifier
+                        .padding(top = 16.dp)
+                        .height(PlayButtonHeight),
+                )
+            }
+        }
+    }
 }
 
 @PreviewTraktLightDark
