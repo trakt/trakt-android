@@ -43,6 +43,11 @@
     <value>https://app.trakt.tv/users/me/year/2026</value>
   </entry>
 
+  <entry>
+    <key>mobile_https_auth_callback_enabled_2</key>
+    <value>true</value>
+  </entry>
+
   <!-- TV -->
 
   <entry>
