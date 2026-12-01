@@ -462,7 +462,10 @@ private fun LazyListScope.skeletonItems(
             key = { "skeleton-card-$it" },
             modifier = modifier,
         ) { _, width ->
-            TodayTileSkeleton(width = width)
+            TodayTileSkeleton(
+                width = width,
+                isTitle = grouping == TodayGrouping.Title,
+            )
         }
     }
 }

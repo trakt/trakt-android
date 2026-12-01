@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -23,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -37,9 +39,12 @@ import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 
-// Defaults of VerticalMediaCard, which the tiles render through.
 private val TileChipSpacing = 8.dp
-private val TileShape = RoundedCornerShape(15.dp)
+private val TitleTileCorner = 18.dp
+private val PersonTileCorner = 15.dp
+private val TitleTileFooterOffset = 2.dp
+private val TileTitleSize = 13.sp
+private val TileSubtitleSize = 10.sp
 private val LineShape = RoundedCornerShape(100)
 
 @Composable
@@ -58,7 +63,8 @@ internal fun TodayTitleTile(
         width = width,
         more = false,
         watched = isWatchedToo,
-        corner = 18.dp,
+        corner = TitleTileCorner,
+        chipSpacing = TileChipSpacing,
         onClick = onClick,
         onLongClick = onClick,
         cardContentAlignment = Alignment.TopEnd,
@@ -77,7 +83,9 @@ internal fun TodayTitleTile(
                     else -> ""
                 },
                 rating10 = story.averageRating,
-                modifier = it.onClick(onClick = onClick),
+                modifier = it
+                    .padding(top = TitleTileFooterOffset)
+                    .onClick(onClick = onClick),
             )
         },
         modifier = modifier,
@@ -101,6 +109,8 @@ internal fun TodayPersonTile(
         width = width,
         more = false,
         watched = isWatchedToo,
+        corner = PersonTileCorner,
+        chipSpacing = TileChipSpacing,
         onClick = onClick,
         onLongClick = onClick,
         cardContentAlignment = Alignment.TopEnd,
@@ -121,10 +131,10 @@ internal fun TodayPersonTile(
     )
 }
 
-/** Mirrors the tile layout, with real text styles for the footer lines, so loading does not shift rows. */
 @Composable
 internal fun TodayTileSkeleton(
     width: Dp,
+    isTitle: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val color by rememberInfiniteTransition(label = "todayTileShimmer")
@@ -146,19 +156,25 @@ internal fun TodayTileSkeleton(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(VerticalImageAspectRatio)
-                .background(color, TileShape),
+                .background(
+                    color = color,
+                    shape = RoundedCornerShape(if (isTitle) TitleTileCorner else PersonTileCorner),
+                ),
         )
-        Column(verticalArrangement = spacedBy(1.dp)) {
+        Column(
+            verticalArrangement = spacedBy(1.dp),
+            modifier = Modifier.padding(top = if (isTitle) TitleTileFooterOffset else 0.dp),
+        ) {
             Text(
                 text = "",
-                style = TraktTheme.typography.cardTitle,
+                style = TraktTheme.typography.cardTitle.copy(fontSize = TileTitleSize),
                 modifier = Modifier
                     .fillMaxWidth(0.66F)
                     .background(color, LineShape),
             )
             Text(
                 text = "",
-                style = TraktTheme.typography.cardSubtitle,
+                style = TraktTheme.typography.cardSubtitle.copy(fontSize = TileSubtitleSize),
                 modifier = Modifier
                     .fillMaxWidth(0.4F)
                     .background(color, LineShape),
@@ -185,14 +201,14 @@ private fun TodayTileFooter(
         ) {
             Text(
                 text = title,
-                style = TraktTheme.typography.cardTitle,
+                style = TraktTheme.typography.cardTitle.copy(fontSize = TileTitleSize),
                 color = TraktTheme.colors.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = subtitle,
-                style = TraktTheme.typography.cardSubtitle,
+                style = TraktTheme.typography.cardSubtitle.copy(fontSize = TileSubtitleSize),
                 color = TraktTheme.colors.textSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -221,6 +237,23 @@ private fun Preview() {
                 group = PreviewTodayPersonGroup,
                 isWatchedToo = false,
                 width = 140.dp,
+            )
+        }
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SkeletonPreview() {
+    TraktThemePreview {
+        Row(horizontalArrangement = spacedBy(16.dp)) {
+            TodayTileSkeleton(
+                width = 140.dp,
+                isTitle = true,
+            )
+            TodayTileSkeleton(
+                width = 140.dp,
+                isTitle = false,
             )
         }
     }
