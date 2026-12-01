@@ -423,7 +423,7 @@ private fun TodayActionPanel(
         end = 16.dp,
         bottom = 12.dp,
     ),
-    footerPadding: Dp = 12.dp,
+    footerPadding: Dp = 14.dp,
     lead: @Composable () -> Unit,
 ) {
     Row(

@@ -163,7 +163,10 @@ private fun TodayDayLinks(
                         else -> Text(
                             text = " • ${numberFormat.format(count)}",
                             style = TraktTheme.typography.buttonTertiary,
-                            color = TraktTheme.colors.textPrimaryOnAccent,
+                            color = when (day) {
+                                selected -> TraktTheme.colors.textPrimaryOnAccent
+                                else -> TraktTheme.colors.textPrimary
+                            },
                         )
                     }
                 },
