@@ -35,12 +35,14 @@ import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.overview.model.TodayGrouping
 import tv.trakt.trakt.core.today.overview.model.TodayOverview
 import tv.trakt.trakt.core.today.usecases.GetTodayOverviewUseCase
+import tv.trakt.trakt.core.today.usecases.TodayGroupingUseCase
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
 import kotlin.time.Duration.Companion.milliseconds
 
 @Suppress("UNCHECKED_CAST")
 internal class TodayOverviewViewModel(
     private val getOverviewUseCase: GetTodayOverviewUseCase,
+    private val groupingUseCase: TodayGroupingUseCase,
     private val analytics: Analytics,
     private val dataChanges: DataChanges,
     navigationFactory: MediaNavigationDelegate.Factory,
@@ -60,6 +62,7 @@ internal class TodayOverviewViewModel(
     private var refreshJob: Job? = null
 
     init {
+        loadGrouping()
         loadData()
         loadDayCounts()
         observeChanges()
@@ -67,6 +70,19 @@ internal class TodayOverviewViewModel(
         analytics.logScreenView(
             screenName = "today",
         )
+    }
+
+    private fun loadGrouping() {
+        viewModelScope.launch {
+            try {
+                val stored = groupingUseCase.getGrouping() ?: return@launch
+                groupingState.compareAndSet(initialState.grouping, stored)
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.w(error, "Failed to load today grouping")
+                }
+            }
+        }
     }
 
     private fun loadData() {
@@ -142,6 +158,15 @@ internal class TodayOverviewViewModel(
 
         analytics.today.logGrouping(grouping.value)
         groupingState.update { grouping }
+        viewModelScope.launch {
+            try {
+                groupingUseCase.setGrouping(grouping)
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.w(error, "Failed to save today grouping")
+                }
+            }
+        }
     }
 
     fun navigateToMedia(media: TodayMedia) {
