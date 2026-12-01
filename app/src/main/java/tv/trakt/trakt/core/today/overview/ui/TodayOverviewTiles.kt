@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.home.sections.activity.views.ActivityItemRating
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.overview.model.TodayPersonGroup
@@ -54,8 +55,10 @@ internal fun TodayTitleTile(
     width: Dp,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
+    onUserClick: (User) -> Unit = {},
 ) {
     val latest = story.actions.firstOrNull()
+    val onlyUser = story.users.singleOrNull()
 
     VerticalMediaCard(
         title = story.media.title,
@@ -69,7 +72,12 @@ internal fun TodayTitleTile(
         onLongClick = onClick,
         cardContentAlignment = Alignment.TopEnd,
         cardContent = {
-            TodayFaces(users = story.users)
+            TodayFaces(
+                users = story.users,
+                modifier = Modifier.onClick(enabled = onlyUser != null) {
+                    onlyUser?.let(onUserClick)
+                },
+            )
         },
         chipContent = {
             TodayTileFooter(
@@ -99,6 +107,7 @@ internal fun TodayPersonTile(
     width: Dp,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
+    onUserClick: (User) -> Unit = {},
 ) {
     val latest = group.latest
     val titleCount = group.titleCount
@@ -115,7 +124,10 @@ internal fun TodayPersonTile(
         onLongClick = onClick,
         cardContentAlignment = Alignment.TopEnd,
         cardContent = {
-            TodayFaces(users = persistentListOf(group.user))
+            TodayFaces(
+                users = persistentListOf(group.user),
+                modifier = Modifier.onClick { onUserClick(group.user) },
+            )
         },
         chipContent = {
             TodayTileFooter(

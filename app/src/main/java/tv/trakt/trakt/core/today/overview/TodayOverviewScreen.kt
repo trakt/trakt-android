@@ -345,6 +345,7 @@ private fun TodayOverviewContent(
                             isWatchedToo = story.key in state.watchedKeys,
                             width = width,
                             onClick = { onTitleClick(story) },
+                            onUserClick = onUserClick,
                         )
                     }
 
@@ -358,6 +359,7 @@ private fun TodayOverviewContent(
                             isWatchedToo = group.latest?.media?.key in state.watchedKeys,
                             width = width,
                             onClick = { onPersonClick(group) },
+                            onUserClick = onUserClick,
                         )
                     }
                 }
