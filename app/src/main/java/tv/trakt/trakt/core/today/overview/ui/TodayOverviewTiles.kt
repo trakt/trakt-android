@@ -29,7 +29,6 @@ import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.User
-import tv.trakt.trakt.core.home.sections.activity.views.ActivityItemRating
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.overview.model.TodayPersonGroup
 import tv.trakt.trakt.core.today.stories.ui.TodayFaces
@@ -91,6 +90,7 @@ internal fun TodayTitleTile(
                     else -> ""
                 },
                 rating10 = story.averageRating,
+                isAverageRating = story.isAverageRating,
                 modifier = it
                     .padding(top = TitleTileFooterOffset)
                     .onClick(onClick = onClick),
@@ -201,6 +201,7 @@ private fun TodayTileFooter(
     subtitle: String,
     modifier: Modifier = Modifier,
     rating10: Float? = null,
+    isAverageRating: Boolean = false,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -227,9 +228,9 @@ private fun TodayTileFooter(
             )
         }
         rating10?.let {
-            ActivityItemRating(
+            TodayStoryRating(
                 rating10 = it,
-                starSize = 14.dp,
+                isAverage = isAverageRating,
             )
         }
     }

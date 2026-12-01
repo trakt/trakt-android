@@ -187,9 +187,9 @@ private fun TodayTitleSheetView(
                     horizontalArrangement = spacedBy(12.dp),
                 ) {
                     story.averageRating?.let {
-                        ActivityItemRating(
+                        TodayStoryRating(
                             rating10 = it,
-                            starSize = 14.dp,
+                            isAverage = story.isAverageRating,
                         )
                     }
                     story.milestone?.let {

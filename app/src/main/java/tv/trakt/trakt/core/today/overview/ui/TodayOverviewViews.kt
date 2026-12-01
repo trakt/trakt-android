@@ -21,8 +21,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.core.home.sections.activity.views.ActivityItemRating
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -140,6 +142,32 @@ internal fun TodayWatchedTooTag(
     }
 }
 
+@Composable
+internal fun TodayStoryRating(
+    rating10: Float,
+    isAverage: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(4.dp),
+        modifier = modifier,
+    ) {
+        if (isAverage) {
+            Text(
+                text = stringResource(R.string.label_stats_average),
+                style = TraktTheme.typography.meta.copy(fontSize = 13.sp),
+                color = TraktTheme.colors.textSecondary,
+                maxLines = 1,
+            )
+        }
+        ActivityItemRating(
+            rating10 = rating10,
+            starSize = 14.dp,
+        )
+    }
+}
+
 @PreviewTraktLightDark
 @Composable
 private fun Preview() {
@@ -157,6 +185,8 @@ private fun Preview() {
             )
             TodayWatchedTooTag(full = true)
             TodayWatchedTooTag()
+            TodayStoryRating(rating10 = 8F, isAverage = false)
+            TodayStoryRating(rating10 = 7F, isAverage = true)
         }
     }
 }
