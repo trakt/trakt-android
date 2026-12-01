@@ -297,12 +297,15 @@ private fun TodayOverviewContent(
                 }
 
                 when (state.grouping) {
-                    TodayGrouping.Time -> overview.feedSections.forEach { section ->
+                    TodayGrouping.Time -> overview.feedSections.forEachIndexed { index, section ->
                         item(key = "section-${section.key}") {
                             TodayFeedSectionHeading(
                                 section = section,
                                 today = state.now.toLocalDate(),
-                                modifier = bodyModifier.padding(top = 16.dp, bottom = 4.dp),
+                                modifier = bodyModifier.padding(
+                                    top = if (index == 0) 0.dp else 16.dp,
+                                    bottom = 4.dp,
+                                ),
                             )
                         }
                         items(
