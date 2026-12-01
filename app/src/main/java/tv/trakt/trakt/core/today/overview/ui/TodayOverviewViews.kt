@@ -45,40 +45,35 @@ internal fun TodayOverviewHeading(
             .fillMaxWidth()
             .heightIn(min = HeadingMinHeight),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = spacedBy(6.dp),
+        Text(
+            text = text,
+            style = TraktTheme.typography.heading5,
+            color = TraktTheme.colors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1F, fill = false),
-        ) {
-            Text(
-                text = text,
-                style = TraktTheme.typography.heading5,
-                color = TraktTheme.colors.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1F, fill = false),
-            )
-            if (count != null && count > 0) {
-                Text(
-                    text = count.toString(),
-                    style = TraktTheme.typography.meta,
-                    color = TraktTheme.colors.textPrimary,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .background(TraktTheme.colors.accent.copy(alpha = 0.16F), PillShape)
-                        .defaultMinSize(minWidth = CountMinWidth)
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                )
-            }
-        }
+        )
 
-        end?.let {
+        val hasCount = count != null && count > 0
+        if (end != null || hasCount) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = spacedBy(8.dp),
                 modifier = Modifier.padding(start = 12.dp),
             ) {
-                it()
+                end?.invoke()
+                if (hasCount) {
+                    Text(
+                        text = count.toString(),
+                        style = TraktTheme.typography.meta,
+                        color = TraktTheme.colors.textPrimaryOnAccent,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .background(TraktTheme.colors.accent, PillShape)
+                            .defaultMinSize(minWidth = CountMinWidth)
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                    )
+                }
             }
         }
     }
