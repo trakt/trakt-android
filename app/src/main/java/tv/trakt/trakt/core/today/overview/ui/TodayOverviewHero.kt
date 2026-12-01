@@ -1,5 +1,10 @@
 package tv.trakt.trakt.core.today.overview.ui
 
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.spacedBy
@@ -7,9 +12,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -20,6 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -40,6 +48,9 @@ private const val BACKDROP_ALPHA = 0.66F
 private val HeroShape = DefaultCardShape
 private val BorderWidth = 1.dp
 private val PlayButtonHeight = 36.dp
+
+// Padding, faces row, one-line title, subtitle and play button, so the loaded hero does not shift the page.
+private val SkeletonHeight = 180.dp
 
 @Composable
 internal fun TodayOverviewHero(
@@ -97,7 +108,7 @@ internal fun TodayOverviewHero(
                     Text(
                         text = onlyUser?.displayName
                             ?: stringResource(R.string.text_today_friends_other, story.users.size),
-                        style = TraktTheme.typography.cardTitle,
+                        style = TraktTheme.typography.cardTitle.copy(fontSize = 14.sp),
                         color = TraktTheme.colors.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -142,11 +153,31 @@ internal fun TodayOverviewHero(
                     height = PlayButtonHeight,
                     textStyle = TraktTheme.typography.buttonTertiary,
                     onClick = onPlayClick,
-                    modifier = Modifier.padding(top = 8.dp),
+                    modifier = Modifier.padding(top = 16.dp),
                 )
             }
         }
     }
+}
+
+@Composable
+internal fun TodayOverviewHeroSkeleton(modifier: Modifier = Modifier) {
+    val color by rememberInfiniteTransition(label = "todayHeroShimmer")
+        .animateColor(
+            initialValue = TraktTheme.colors.skeletonContainer,
+            targetValue = TraktTheme.colors.skeletonShimmer,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1000),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "todayHeroShimmerColor",
+        )
+
+    Box(
+        modifier = modifier
+            .height(SkeletonHeight)
+            .background(color, HeroShape),
+    )
 }
 
 @PreviewTraktLightDark
@@ -168,5 +199,13 @@ private fun NoMilestonePreview() {
             story = PreviewTodayStory.copy(milestone = null),
             isWatchedToo = false,
         )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SkeletonPreview() {
+    TraktThemePreview {
+        TodayOverviewHeroSkeleton(modifier = Modifier.fillMaxWidth())
     }
 }

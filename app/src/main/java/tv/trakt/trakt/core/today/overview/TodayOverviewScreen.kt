@@ -1,10 +1,5 @@
 package tv.trakt.trakt.core.today.overview
 
-import androidx.compose.animation.animateColor
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -70,6 +65,7 @@ import tv.trakt.trakt.core.today.overview.ui.TodayFeedSectionHeading
 import tv.trakt.trakt.core.today.overview.ui.TodayForYouRow
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewHeading
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewHero
+import tv.trakt.trakt.core.today.overview.ui.TodayOverviewHeroSkeleton
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewMasthead
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewTitleBar
 import tv.trakt.trakt.core.today.overview.ui.TodayPersonSheet
@@ -94,9 +90,6 @@ private const val CARD_SKELETON_COUNT = 6
 private const val REFRESHING_ALPHA = 0.5F
 
 private val CardShape = RoundedCornerShape(16.dp)
-
-// Hero padding, faces row, one-line title, subtitle and play button, so the loaded hero does not shift the page.
-private val HeroSkeletonHeight = 172.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -430,7 +423,7 @@ private fun LazyListScope.skeletonItems(
         )
     }
     item(key = "hero") {
-        TodayHeroSkeleton(
+        TodayOverviewHeroSkeleton(
             modifier = modifier
                 .fillMaxWidth()
                 .padding(top = 8.dp, bottom = TraktTheme.spacing.mainListVerticalSpace),
@@ -469,26 +462,6 @@ private fun LazyListScope.skeletonItems(
             )
         }
     }
-}
-
-@Composable
-private fun TodayHeroSkeleton(modifier: Modifier = Modifier) {
-    val color by rememberInfiniteTransition(label = "todayHeroShimmer")
-        .animateColor(
-            initialValue = TraktTheme.colors.skeletonContainer,
-            targetValue = TraktTheme.colors.skeletonShimmer,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 1000),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "todayHeroShimmerColor",
-        )
-
-    Box(
-        modifier = modifier
-            .height(HeroSkeletonHeight)
-            .background(color, CardShape),
-    )
 }
 
 @Composable
