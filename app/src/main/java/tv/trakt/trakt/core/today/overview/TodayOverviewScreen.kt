@@ -634,6 +634,14 @@ private fun QuietDayPreview() {
 
 @PreviewTraktLightDark
 @Composable
+private fun QuietCardPreview() {
+    TraktThemePreview {
+        QuietCard(onYesterdayClick = {})
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
 private fun EmptyTodayPreview() {
     PreviewContent(
         TodayOverviewState(
