@@ -38,21 +38,26 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.collections.immutable.persistentSetOf
 import org.koin.compose.viewmodel.koinViewModel
 import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.overview.model.TodayDayKind
+import tv.trakt.trakt.core.today.overview.model.TodayDayPart
+import tv.trakt.trakt.core.today.overview.model.TodayFeedSection
 import tv.trakt.trakt.core.today.overview.model.TodayGrouping
 import tv.trakt.trakt.core.today.overview.model.TodayOverview
 import tv.trakt.trakt.core.today.overview.model.TodayPersonGroup
+import tv.trakt.trakt.core.today.overview.ui.PreviewTodayPersonAction
 import tv.trakt.trakt.core.today.overview.ui.PreviewTodayPersonGroup
 import tv.trakt.trakt.core.today.overview.ui.PreviewTodayStory
 import tv.trakt.trakt.core.today.overview.ui.TodayFeedEntry
@@ -75,6 +80,8 @@ import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
+import java.time.Instant
+import java.time.LocalDate
 
 private const val GRID_COLUMNS = 2
 private const val CARD_SKELETON_COUNT = 6
@@ -522,32 +529,151 @@ private fun summary(
     return stringResource(R.string.text_today_summary, activities, people)
 }
 
-@PreviewTraktLightDark
+private val PreviewForYou = persistentListOf(
+    TodayForYouItem.UpNext(
+        show = PreviewData.show1,
+        episode = PreviewData.episode1,
+        releasedAt = Instant.now(),
+    ),
+    TodayForYouItem.StartWatching(
+        media = TodayMedia.MovieMedia(PreviewData.movie1),
+        releasedAt = Instant.now(),
+    ),
+)
+
+private val PreviewDayCounts = persistentMapOf(
+    TodayDayKind.Today to 9,
+    TodayDayKind.Yesterday to 8,
+    TodayDayKind.Week to 49,
+)
+
+private val PreviewOverview = TodayOverview(
+    titles = persistentListOf(PreviewTodayStory),
+    forYou = PreviewForYou,
+    firstStoryKey = PreviewTodayStory.key,
+    hero = PreviewTodayStory,
+    actionCount = 9,
+    feedSections = persistentListOf(
+        TodayFeedSection(
+            key = "evening",
+            part = TodayDayPart.Evening,
+            day = LocalDate.now().minusDays(1),
+            entries = persistentListOf(PreviewTodayPersonAction),
+        ),
+        TodayFeedSection(
+            key = "afternoon",
+            part = TodayDayPart.Afternoon,
+            day = LocalDate.now().minusDays(1),
+            entries = persistentListOf(PreviewTodayPersonAction),
+        ),
+    ),
+    personGroups = persistentListOf(PreviewTodayPersonGroup),
+)
+
 @Composable
-private fun Preview() {
+private fun PreviewContent(state: TodayOverviewState) {
     TraktThemePreview {
-        TodayOverviewContent(
-            state = TodayOverviewState(
-                overview = TodayOverview(
-                    titles = persistentListOf(PreviewTodayStory),
-                    firstStoryKey = PreviewTodayStory.key,
-                    hero = PreviewTodayStory,
-                    actionCount = 1,
-                    personGroups = persistentListOf(PreviewTodayPersonGroup),
-                ),
-                dayCounts = persistentMapOf(),
-                loading = LoadingState.Done,
-            ),
-        )
+        TodayOverviewContent(state = state)
     }
 }
 
 @PreviewTraktLightDark
 @Composable
-private fun LoadingPreview() {
-    TraktThemePreview {
-        TodayOverviewContent(
-            state = TodayOverviewState(loading = LoadingState.Loading),
-        )
-    }
+private fun ByTitlePreview() {
+    PreviewContent(
+        TodayOverviewState(
+            overview = PreviewOverview,
+            watchedKeys = persistentSetOf(PreviewTodayStory.key),
+            dayCounts = PreviewDayCounts,
+            loading = LoadingState.Done,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun ByPersonWithoutTopStoryPreview() {
+    PreviewContent(
+        TodayOverviewState(
+            grouping = TodayGrouping.Person,
+            overview = PreviewOverview.copy(hero = null),
+            dayCounts = PreviewDayCounts,
+            loading = LoadingState.Done,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun ByTimeYesterdayPreview() {
+    PreviewContent(
+        TodayOverviewState(
+            day = TodayDayKind.Yesterday,
+            grouping = TodayGrouping.Time,
+            overview = PreviewOverview.copy(forYou = persistentListOf()),
+            dayCounts = PreviewDayCounts,
+            loading = LoadingState.Done,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun QuietDayPreview() {
+    PreviewContent(
+        TodayOverviewState(
+            overview = PreviewOverview.copy(
+                forYou = persistentListOf(),
+                actionCount = 2,
+            ),
+            dayCounts = PreviewDayCounts,
+            loading = LoadingState.Done,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun EmptyTodayPreview() {
+    PreviewContent(
+        TodayOverviewState(
+            overview = TodayOverview(),
+            dayCounts = PreviewDayCounts,
+            loading = LoadingState.Done,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun EmptyPastDayPreview() {
+    PreviewContent(
+        TodayOverviewState(
+            day = TodayDayKind.Week,
+            overview = TodayOverview(),
+            dayCounts = PreviewDayCounts,
+            loading = LoadingState.Done,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun FirstLoadPreview() {
+    PreviewContent(
+        TodayOverviewState(loading = LoadingState.Loading),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun RefreshingPreview() {
+    PreviewContent(
+        TodayOverviewState(
+            day = TodayDayKind.Yesterday,
+            overview = PreviewOverview,
+            dayCounts = PreviewDayCounts,
+            loading = LoadingState.Loading,
+        ),
+    )
 }
