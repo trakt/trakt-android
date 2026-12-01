@@ -10,8 +10,6 @@ import tv.trakt.trakt.core.today.model.TodayStoryGroup
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import java.time.ZoneId
 
-private const val MAX_MOST_ACTIVE = 5
-
 @Immutable
 internal data class TodayOverview(
     val titles: ImmutableList<TodayTitleStory> = EmptyImmutableList,
@@ -21,7 +19,6 @@ internal data class TodayOverview(
     val actionCount: Int = 0,
     val feedSections: ImmutableList<TodayFeedSection> = EmptyImmutableList,
     val personGroups: ImmutableList<TodayPersonGroup> = EmptyImmutableList,
-    val mostActive: ImmutableList<TodayPersonGroup> = EmptyImmutableList,
 ) {
     val isEmpty: Boolean
         get() = titles.isEmpty() && forYou.isEmpty()
@@ -48,10 +45,6 @@ internal data class TodayOverview(
                     zone = zone,
                 ),
                 personGroups = personGroups,
-                mostActive = personGroups
-                    .sortedByDescending { it.actions.size }
-                    .take(MAX_MOST_ACTIVE)
-                    .toImmutableList(),
             )
         }
 

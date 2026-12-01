@@ -58,7 +58,6 @@ import tv.trakt.trakt.core.today.overview.ui.PreviewTodayStory
 import tv.trakt.trakt.core.today.overview.ui.TodayFeedEntry
 import tv.trakt.trakt.core.today.overview.ui.TodayFeedSectionHeading
 import tv.trakt.trakt.core.today.overview.ui.TodayForYouRow
-import tv.trakt.trakt.core.today.overview.ui.TodayMostActive
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewHeading
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewHero
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewMasthead
@@ -376,25 +375,6 @@ private fun TodayOverviewContent(
                     )
                 }
             }
-
-            if (overview.mostActive.isNotEmpty()) {
-                item(key = "most-active-heading") {
-                    TodayOverviewHeading(
-                        text = stringResource(R.string.text_today_most_active),
-                        modifier = bodyModifier.padding(
-                            top = TraktTheme.spacing.mainListVerticalSpace,
-                            bottom = 8.dp,
-                        ),
-                    )
-                }
-                item(key = "most-active") {
-                    TodayMostActive(
-                        groups = overview.mostActive,
-                        onClick = onPersonClick,
-                        modifier = bodyModifier,
-                    )
-                }
-            }
         }
     }
 }
@@ -551,7 +531,6 @@ private fun Preview() {
                     hero = PreviewTodayStory,
                     actionCount = 1,
                     personGroups = persistentListOf(PreviewTodayPersonGroup),
-                    mostActive = persistentListOf(PreviewTodayPersonGroup),
                 ),
                 dayCounts = persistentMapOf(),
                 loading = LoadingState.Done,
