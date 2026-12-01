@@ -48,7 +48,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private const val BACKDROP_ALPHA = 0.75F
 
 private val HeroShape = DefaultCardShape
-private val BorderWidth = 1.dp
+private val BorderWidth = 1.5.dp
 private val PlayButtonHeight = 32.dp
 
 // Height of the TodayFaces row in the hero header.

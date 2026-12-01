@@ -91,20 +91,17 @@ internal fun TodayPlayButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val color = when (TraktTheme.colors.isLight) {
-        true -> TraktTheme.colors.accent
-        false -> TraktTheme.colors.accentPalette.shade400
-    }
+    val color = TraktTheme.colors.textPrimary
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(4.dp),
+        horizontalArrangement = spacedBy(0.dp),
         modifier = modifier.onClick(onClick = onClick),
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_play),
+            painter = painterResource(R.drawable.ic_play_round),
             contentDescription = null,
             tint = color,
-            modifier = Modifier.size(14.dp),
+            modifier = Modifier.size(22.dp),
         )
         Text(
             text = text,
@@ -140,7 +137,7 @@ internal fun TodayWatchedTooTag(
                 color = TraktTheme.colors.tagChipContent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(vertical = 1.dp),
+                modifier = Modifier.padding(vertical = 2.dp),
             )
         }
     }
