@@ -48,13 +48,13 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.core.home.sections.activity.views.ActivityItemRating
 import tv.trakt.trakt.core.today.model.TodayFriendAction
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.overview.model.TodayPersonGroup
 import tv.trakt.trakt.core.today.stories.ui.TodayCommentBubble
 import tv.trakt.trakt.core.today.stories.ui.TodayFaces
 import tv.trakt.trakt.core.today.stories.ui.TodayMilestoneChip
-import tv.trakt.trakt.core.today.stories.ui.TodayRatingTag
 import tv.trakt.trakt.core.today.stories.ui.friendActionLabel
 import tv.trakt.trakt.core.today.stories.ui.friendActionTime
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -178,7 +178,12 @@ private fun TodayTitleSheetView(
             lead = { TodaySheetPoster(url = story.media.images?.getPosterUrl(), width = HeaderPosterWidth) },
             badges = {
                 TodayFaces(users = story.users)
-                story.averageRating?.let { TodayRatingTag(rating10 = it) }
+                story.averageRating?.let {
+                    ActivityItemRating(
+                        rating10 = it,
+                        starSize = 14.dp,
+                    )
+                }
                 story.milestone?.let { TodayMilestoneChip(milestone = it) }
             },
         )
@@ -432,7 +437,7 @@ private fun TodayActionPanel(
                     )
                 }
                 action.rating?.let {
-                    TodayRatingTag(rating10 = it.toFloat())
+                    ActivityItemRating(rating10 = it.toFloat())
                 }
             }
             action.comment?.let {
