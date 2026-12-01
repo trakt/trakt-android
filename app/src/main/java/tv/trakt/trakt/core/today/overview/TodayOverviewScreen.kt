@@ -428,7 +428,7 @@ private fun LazyListScope.skeletonItems(
     item(key = "skeleton-hero") {
         Column(
             verticalArrangement = spacedBy(8.dp),
-            modifier = modifier.padding(bottom = 10.dp),
+            modifier = modifier.padding(bottom = TraktTheme.spacing.mainListVerticalSpace),
         ) {
             TodayOverviewHeading(text = stringResource(R.string.text_today_top_story))
             Box(
@@ -471,7 +471,7 @@ private fun TodayGroupingFilters(
     modifier: Modifier = Modifier,
 ) {
     FilterChipGroup(
-        paddingVertical = PaddingValues(top = 4.dp, bottom = 12.dp),
+        paddingVertical = PaddingValues(top = 4.dp, bottom = 10.dp),
         modifier = modifier,
     ) {
         TodayGrouping.entries.forEach { grouping ->

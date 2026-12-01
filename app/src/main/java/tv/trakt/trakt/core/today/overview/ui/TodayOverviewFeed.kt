@@ -54,14 +54,14 @@ internal fun TodayFeedSectionHeading(
     )
 
     Text(
-        text = when (section.day) {
-            today -> part
-            else -> stringResource(
-                R.string.text_today_section_day_part,
-                section.day.dayOfWeek.getDisplayName(TextStyle.FULL, locale),
-                part,
-            )
-        },
+        text = stringResource(
+            R.string.text_today_section_day_part,
+            when (section.day) {
+                today -> stringResource(R.string.option_text_today_day_today)
+                else -> section.day.dayOfWeek.getDisplayName(TextStyle.FULL, locale)
+            },
+            part,
+        ),
         style = TraktTheme.typography.heading6,
         color = TraktTheme.colors.textSecondary,
         modifier = modifier,
@@ -103,7 +103,9 @@ internal fun TodayFeedEntry(
                         modifier = Modifier.weight(1F),
                     ) {
                         action.milestone?.let {
-                            TodayMilestoneChip(milestone = it)
+                            TodayMilestoneChip(
+                                milestone = it,
+                            )
                         }
                         Text(
                             text = friendActionTime(action.activityAt),
