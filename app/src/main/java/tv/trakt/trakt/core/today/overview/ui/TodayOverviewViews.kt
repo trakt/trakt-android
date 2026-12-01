@@ -69,7 +69,13 @@ internal fun TodayOverviewHeading(
                         color = TraktTheme.colors.textPrimaryOnAccent,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
-                            .background(TraktTheme.colors.accent, PillShape)
+                            .background(
+                                when (TraktTheme.colors.isLight) {
+                                    true -> TraktTheme.colors.accent
+                                    false -> TraktTheme.colors.accentPalette.shade400
+                                },
+                                PillShape,
+                            )
                             .defaultMinSize(minWidth = CountMinWidth)
                             .padding(horizontal = 6.dp, vertical = 2.dp),
                     )
@@ -85,6 +91,10 @@ internal fun TodayPlayButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
+    val color = when (TraktTheme.colors.isLight) {
+        true -> TraktTheme.colors.accent
+        false -> TraktTheme.colors.accentPalette.shade400
+    }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = spacedBy(4.dp),
@@ -93,13 +103,13 @@ internal fun TodayPlayButton(
         Icon(
             painter = painterResource(R.drawable.ic_play),
             contentDescription = null,
-            tint = TraktTheme.colors.accent,
+            tint = color,
             modifier = Modifier.size(14.dp),
         )
         Text(
             text = text,
             style = TraktTheme.typography.buttonTertiary,
-            color = TraktTheme.colors.accent,
+            color = color,
             maxLines = 1,
         )
     }
@@ -130,6 +140,7 @@ internal fun TodayWatchedTooTag(
                 color = TraktTheme.colors.tagChipContent,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(vertical = 1.dp),
             )
         }
     }

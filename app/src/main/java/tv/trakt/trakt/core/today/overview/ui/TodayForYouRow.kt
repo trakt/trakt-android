@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -35,8 +36,7 @@ import java.time.Instant
 
 private const val POSTER_RATIO = 2F / 3F
 
-private val PosterWidth = 48.dp
-private val PosterShape = RoundedCornerShape(8.dp)
+private val PosterShape = RoundedCornerShape(12.dp)
 
 @Composable
 internal fun TodayForYouRow(
@@ -61,7 +61,7 @@ internal fun TodayForYouRow(
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .width(PosterWidth)
+                    .width(TraktTheme.size.verticalMediumMediaCardSize - 1.dp)
                     .aspectRatio(POSTER_RATIO)
                     .clip(PosterShape)
                     .background(TraktTheme.colors.placeholderContainer),
@@ -83,7 +83,7 @@ internal fun TodayForYouRow(
                 )
                 Text(
                     text = item.media.title,
-                    style = TraktTheme.typography.cardTitle,
+                    style = TraktTheme.typography.cardTitle.copy(fontSize = 16.sp),
                     color = TraktTheme.colors.textPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

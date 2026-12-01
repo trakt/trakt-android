@@ -27,8 +27,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight.Companion.W400
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -47,10 +49,10 @@ import java.text.NumberFormat
 import java.time.ZoneId
 
 private val SkeletonShape = RoundedCornerShape(100)
-private val SummarySkeletonWidth = 120.dp
+private val SummarySkeletonWidth = 140.dp
 private val SummarySkeletonHeight = 14.dp
 private val CountSkeletonWidth = 24.dp
-private val CountSkeletonHeight = 10.dp
+private val CountSkeletonHeight = 12.dp
 
 @Composable
 internal fun TodayOverviewTitleBar(
@@ -83,7 +85,10 @@ internal fun TodayOverviewTitleBar(
         when {
             summary != null -> Text(
                 text = summary,
-                style = TraktTheme.typography.paragraphSmaller,
+                style = TraktTheme.typography.meta.copy(
+                    fontWeight = W400,
+                    lineHeight = 1.2.em,
+                ),
                 color = TraktTheme.colors.textSecondary,
                 textAlign = TextAlign.End,
                 maxLines = 1,
@@ -148,7 +153,7 @@ private fun TodayDayLinks(
                                     .size(CountSkeletonWidth, CountSkeletonHeight)
                                     .background(
                                         color = rememberShimmerColor(
-                                            initial = chipContentColor.copy(alpha = 0.3F),
+                                            initial = chipContentColor.copy(alpha = 0.33F),
                                             target = chipContentColor.copy(alpha = 0.12F),
                                         ),
                                         shape = SkeletonShape,

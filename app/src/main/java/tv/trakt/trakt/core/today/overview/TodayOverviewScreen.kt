@@ -261,7 +261,7 @@ private fun TodayOverviewContent(
                         onMediaClick = onMediaClick,
                         modifier = bodyModifier
                             .fillMaxWidth()
-                            .padding(top = 8.dp, bottom = TraktTheme.spacing.mainSectionVerticalSpace),
+                            .padding(top = 8.dp, bottom = TraktTheme.spacing.mainListVerticalSpace),
                     )
                 }
             }
@@ -282,11 +282,11 @@ private fun TodayOverviewContent(
                     TodayForYouRow(
                         item = item,
                         onClick = { onForYouClick(item) },
-                        modifier = bodyModifier.padding(vertical = 6.dp),
+                        modifier = bodyModifier.padding(vertical = 4.dp),
                     )
                 }
                 item(key = "for-you-gap") {
-                    Box(Modifier.height(TraktTheme.spacing.mainSectionVerticalSpace))
+                    Box(Modifier.height(TraktTheme.spacing.mainListVerticalSpace - 4.dp))
                 }
             }
 
@@ -433,7 +433,7 @@ private fun LazyListScope.skeletonItems(
         TodayHeroSkeleton(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(top = 8.dp, bottom = TraktTheme.spacing.mainSectionVerticalSpace),
+                .padding(top = 8.dp, bottom = TraktTheme.spacing.mainListVerticalSpace),
         )
     }
     item(key = "friends-heading") {
