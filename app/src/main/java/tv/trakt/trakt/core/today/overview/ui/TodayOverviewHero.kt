@@ -75,7 +75,7 @@ internal fun TodayOverviewHero(
 
     Box(
         modifier = modifier
-            .shadow(TraktTheme.colors.shadowDynamicDefault, HeroShape)
+            .shadow(TraktTheme.colors.shadowDynamicSmall, HeroShape)
             .clip(HeroShape)
             .background(container)
             .border(BorderWidth, TraktTheme.colors.accent, HeroShape),
