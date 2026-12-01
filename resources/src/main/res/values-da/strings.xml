@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Aktiver kontroller til at skjule eller vise konfigurerbare sektioner i hele appen.</string>
   <string name="preview_feature_description_insights_card">Viser, hvor hypet en titel er, og hvor godt den matcher din smag i sektionen Indsigt på film- og seriesider.</string>
   <string name="preview_feature_description_living_poster">Toptitler får en plakat, der vipper med din markør, med lag, der bevæger sig i forskellige dybder, og omgivelseseffekter såsom tåge, gløder og sne.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Viser dit Månedsresumé i dets nye design for gratis- og VIP-medlemmer.</string>
   <string name="preview_feature_description_movie_lore">Tilføjer en \"Før du ser\"-brik til en filmside. Den forklarer præmissen uden at spoile filmen, fortæller om du skal se de tidligere film først, og opsummerer dem.</string>
   <string name="preview_feature_description_personalized_related">Sorterer de relaterede titler på film- og seriesider efter, hvad du kan lide. Skift mellem Til dig og Standard over listen.</string>
   <string name="preview_feature_description_rewatch">Start gensynssessioner for serier, du allerede har set, tjek ind eller marker sete episoder direkte fra sessionsskuffen.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Redigeringstilstand</string>
   <string name="preview_feature_title_insights_card">Hype- og matchmålere</string>
   <string name="preview_feature_title_living_poster">Levende plakater</string>
-  <string name="preview_feature_title_month_in_review_redesign">Nyt Månedsresumé</string>
   <string name="preview_feature_title_movie_lore">Før du ser</string>
   <string name="preview_feature_title_personalized_related">Relaterede titler til dig</string>
   <string name="preview_feature_title_rewatch">Gensyn</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Timer</string>
   <string name="yir_2024_stats_card_plays">%s Visninger</string>
   <string name="yir_2024_stats_intro_movies">I %d så du</string>
-  <string name="yir_2024_stats_intro_movies_monthly">I %s så du</string>
   <string name="yir_2024_stats_intro_shows">I %d så du</string>
-  <string name="yir_2024_stats_intro_shows_monthly">I %s så du</string>
-  <string name="yir_2024_stats_most_active_day">Din mest aktive dag var <b>%1$s</b> med <b>%2$s afspilninger</b>.</string>
   <string name="yir_2024_stats_most_active_week">Din mest aktive uge var <b>%1$s - %2$s</b> med <b>%3$s afspilninger</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Det mest populære tidspunkt, du så, var <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Pr. dag</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Timer</string>
   <string name="yir_2024_stats_tooltip_plays">%s Visninger</string>
   <string name="yir_2024_stats_tooltip_week_label">Uge %s</string>
-  <string name="yir_2024_streaming_intro">Tilgængelighed på</string>
-  <string name="yir_2024_streaming_service_count">Antal tjenester</string>
-  <string name="yir_2024_streaming_title">Streamingtjenester</string>
   <string name="yir_2024_studio_count">Antal studier}]}``` 24641: </string>
   <string name="yir_2024_thanks_copy_directed">Du instruerede <b>%1$d</b> på en episk måde. Her er til en endnu bedre efterfølger i <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Fortsæt din rejse. Prøv at se en af disse populære serier eller film.</string>

@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Aktivieren Sie Steuerelemente zum Ausblenden oder Anzeigen konfigurierbarer Abschnitte in der gesamten App.</string>
   <string name="preview_feature_description_insights_card">Zeigt im Insights-Bereich von Film- und Serienseiten, wie gehypt ein Titel ist und wie gut er zu deinem Geschmack passt.</string>
   <string name="preview_feature_description_living_poster">Top-Titel erhalten ein Poster, das sich mit dem Mauszeiger neigt, mit Ebenen, die sich in unterschiedlichen Tiefen bewegen, und Umgebungseffekten wie Nebel, Glut und Schnee.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Zeigt deinen Monatsrückblick im neuen Design für kostenlose und VIP-Mitglieder.</string>
   <string name="preview_feature_description_movie_lore">Fügt einer Filmseite den Button „Bevor du schaust“ hinzu. Er erklärt die Ausgangslage ohne Spoiler, verrät, ob du frühere Filme zuerst sehen solltest, und fasst diese zusammen.</string>
   <string name="preview_feature_description_personalized_related">Sortiert ähnliche Titel auf Film- und Serienseiten nach deinem Geschmack. Wechsle oberhalb der Liste zwischen „Für dich“ und „Standard“.</string>
   <string name="preview_feature_description_rewatch">Starten Sie Wiederholungssitzungen für bereits gesehene Serien, checken Sie Episoden ein oder markieren Sie diese direkt aus dem Sitzungs-Drawer als gesehen.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Bearbeitungsmodus</string>
   <string name="preview_feature_title_insights_card">Hype- und Match-Meter</string>
   <string name="preview_feature_title_living_poster">Lebendige Poster</string>
-  <string name="preview_feature_title_month_in_review_redesign">Neuer Monatsrückblick</string>
   <string name="preview_feature_title_movie_lore">Bevor du schaust</string>
   <string name="preview_feature_title_personalized_related">Ähnliche Titel für dich</string>
   <string name="preview_feature_title_rewatch">Wiederholung</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Stunden</string>
   <string name="yir_2024_stats_card_plays">%s Wiedergaben</string>
   <string name="yir_2024_stats_intro_movies">Im Jahr %d hast du dir angesehen</string>
-  <string name="yir_2024_stats_intro_movies_monthly">Im %s hast du dir angesehen</string>
   <string name="yir_2024_stats_intro_shows">Im Jahr %d hast du dir angesehen</string>
-  <string name="yir_2024_stats_intro_shows_monthly">Im %s hast du dir angesehen</string>
-  <string name="yir_2024_stats_most_active_day">Dein aktivster Tag war <b>%1$s</b> mit <b>%2$s Wiedergaben</b>.</string>
   <string name="yir_2024_stats_most_active_week">Deine aktivste Woche war <b>%1$s - %2$s</b> mit <b>%3$s Wiedergaben</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Die beliebteste Zeit, in der du geschaut hast, war <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Pro Tag</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Stunden</string>
   <string name="yir_2024_stats_tooltip_plays">%s Wiedergaben</string>
   <string name="yir_2024_stats_tooltip_week_label">Woche %s</string>
-  <string name="yir_2024_streaming_intro">Verfügbarkeit auf</string>
-  <string name="yir_2024_streaming_service_count">Anzahl der Dienste</string>
-  <string name="yir_2024_streaming_title">Streaming-Dienste</string>
   <string name="yir_2024_studio_count">Studio-Anzahl</string>
   <string name="yir_2024_thanks_copy_directed">Du hast <b>%1$d</b> großartig \"inszeniert\". Auf eine noch bessere Fortsetzung in <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Setze deine Entdeckungsreise fort. Sieh dir eine dieser beliebten Serien oder Filme an.</string>

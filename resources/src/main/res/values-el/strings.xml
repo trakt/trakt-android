@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Ενεργοποιήστε τα χειριστήρια για απόκρυψη ή εμφάνιση διαμορφώσιμων ενοτήτων σε όλη την εφαρμογή.</string>
   <string name="preview_feature_description_insights_card">Δείχνει πόσο hype υπάρχει για έναν τίτλο και πόσο καλά ταιριάζει στις προτιμήσεις σας στην ενότητα Insights των σελίδων ταινιών και σειρών.</string>
   <string name="preview_feature_description_living_poster">Οι κορυφαίοι τίτλοι αποκτούν μια αφίσα που παίρνει κλίση με τον δείκτη σας, με επίπεδα που κινούνται σε διαφορετικά βάθη και ατμοσφαιρικά εφέ, όπως ομίχλη, σπίθες και χιόνι.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Εμφανίζει τη Μηνιαία Ανασκόπηση με τη νέα σχεδίαση, για δωρεάν μέλη και μέλη VIP.</string>
   <string name="preview_feature_description_movie_lore">Προσθέτει μια ένδειξη «Πριν το δείτε» στη σελίδα μιας ταινίας. Εξηγεί την υπόθεση χωρίς spoilers, αναφέρει αν χρειάζεται να δείτε πρώτα τις προηγούμενες ταινίες και κάνει μια ανακεφαλαίωσή τους.</string>
   <string name="preview_feature_description_personalized_related">Ταξινομεί τους σχετικούς τίτλους στις σελίδες ταινιών και σειρών με βάση τις προτιμήσεις σας. Κάντε εναλλαγή μεταξύ «Για εσάς» και «Τυπικά» πάνω από τη λίστα.</string>
   <string name="preview_feature_description_rewatch">Ξεκινήστε συνεδρίες επανάληψης παρακολούθησης για εκπομπές που έχετε ήδη δει, κάντε check-in ή επισημάνετε επεισόδια ως παρακολουθημένα απευθείας από το συρτάρι συνεδριών.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Λειτουργία επεξεργασίας</string>
   <string name="preview_feature_title_insights_card">Μετρητές hype και ταιριάσματος</string>
   <string name="preview_feature_title_living_poster">Ζωντανές αφίσες</string>
-  <string name="preview_feature_title_month_in_review_redesign">Νέα Μηνιαία Ανασκόπηση</string>
   <string name="preview_feature_title_movie_lore">Πριν το δείτε</string>
   <string name="preview_feature_title_personalized_related">Σχετικοί τίτλοι για εσάς</string>
   <string name="preview_feature_title_rewatch">Επανάληψη</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Ώρες</string>
   <string name="yir_2024_stats_card_plays">%s Προβολές</string>
   <string name="yir_2024_stats_intro_movies">Το %d, παρακολουθήσατε</string>
-  <string name="yir_2024_stats_intro_movies_monthly">Το %s, παρακολουθήσατε</string>
   <string name="yir_2024_stats_intro_shows">Το %d, παρακολουθήσατε</string>
-  <string name="yir_2024_stats_intro_shows_monthly">Το %s, παρακολουθήσατε</string>
-  <string name="yir_2024_stats_most_active_day">Η πιο ενεργή ημέρα σας ήταν <b>%1$s</b> με <b>%2$s προβολές</b>.</string>
   <string name="yir_2024_stats_most_active_week">Η πιο ενεργή εβδομάδα σας ήταν <b>%1$s - %2$s</b> με <b>%3$s προβολές</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Η πιο δημοφιλής ώρα που παρακολουθήσατε ήταν <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Ανά ημέρα</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Ώρες</string>
   <string name="yir_2024_stats_tooltip_plays">%s Προβολές</string>
   <string name="yir_2024_stats_tooltip_week_label">Εβδομάδα %s</string>
-  <string name="yir_2024_streaming_intro">Διαθεσιμότητα σε</string>
-  <string name="yir_2024_streaming_service_count">Πλήθος Υπηρεσιών</string>
-  <string name="yir_2024_streaming_title">Υπηρεσίες Ροής</string>
   <string name="yir_2024_studio_count">Πλήθος στούντιο</string>
   <string name="yir_2024_thanks_copy_directed">Κάνατε καταπληκτική δουλειά σκηνοθετώντας το <b>%1$d</b>. Ας έχουμε μια ακόμα καλύτερη συνέχεια το <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Συνεχίστε το ταξίδι σας. Δοκιμάστε να παρακολουθήσετε μία από αυτές τις δημοφιλείς εκπομπές ή ταινίες.</string>

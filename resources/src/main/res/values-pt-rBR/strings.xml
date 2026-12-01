@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Ative os controles para ocultar ou exibir seções configuráveis em todo o aplicativo.</string>
   <string name="preview_feature_description_insights_card">Mostra o nível de hype de um título e o quanto ele combina com seu gosto na seção Insights das páginas de filmes e séries.</string>
   <string name="preview_feature_description_living_poster">Os principais títulos ganham um pôster que se inclina com o seu cursor, com camadas que se movem em diferentes profundidades e efeitos ambientais como névoa, brasas e neve.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Mostra sua Retrospectiva do Mês com o novo visual, para membros gratuitos e VIP.</string>
   <string name="preview_feature_description_movie_lore">Adiciona a pílula Antes de assistir à página de um filme. Ela explica a premissa sem dar spoilers do filme, informa se você precisa ver os filmes anteriores primeiro e traz uma recapitulação deles.</string>
   <string name="preview_feature_description_personalized_related">Ordena os títulos relacionados nas páginas de filmes e séries de acordo com o que você gosta. Alterne entre Para você e Padrão acima da lista.</string>
   <string name="preview_feature_description_rewatch">Comece sessões de reassistência para séries que você já assistiu, faça check-in ou marque episódios como assistidos diretamente na gaveta da sessão.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Modo de edição</string>
   <string name="preview_feature_title_insights_card">Medidores de hype e afinidade</string>
   <string name="preview_feature_title_living_poster">Pôsteres vivos</string>
-  <string name="preview_feature_title_month_in_review_redesign">Nova Retrospectiva do Mês</string>
   <string name="preview_feature_title_movie_lore">Antes de assistir</string>
   <string name="preview_feature_title_personalized_related">Títulos relacionados para você</string>
   <string name="preview_feature_title_rewatch">Reassistir</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Horas</string>
   <string name="yir_2024_stats_card_plays">%s Reproduções</string>
   <string name="yir_2024_stats_intro_movies">Em %d, você assistiu</string>
-  <string name="yir_2024_stats_intro_movies_monthly">Em %s, você assistiu</string>
   <string name="yir_2024_stats_intro_shows">Em %d, você assistiu</string>
-  <string name="yir_2024_stats_intro_shows_monthly">Em %s, você assistiu</string>
-  <string name="yir_2024_stats_most_active_day">Seu dia mais ativo foi <b>%1$s</b> com <b>%2$s reproduções</b>.</string>
   <string name="yir_2024_stats_most_active_week">Sua semana mais ativa foi <b>%1$s - %2$s</b> com <b>%3$s reproduções</b>.</string>
   <string name="yir_2024_stats_most_popular_time">O horário mais popular que você assistiu foi <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Por dia</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Horas</string>
   <string name="yir_2024_stats_tooltip_plays">%s Reproduções</string>
   <string name="yir_2024_stats_tooltip_week_label">Semana %s</string>
-  <string name="yir_2024_streaming_intro">Disponibilidade em</string>
-  <string name="yir_2024_streaming_service_count">Contagem de Serviços</string>
-  <string name="yir_2024_streaming_title">Serviços de Streaming</string>
   <string name="yir_2024_studio_count">Contagem de estúdios</string>
   <string name="yir_2024_thanks_copy_directed">Você fez um trabalho épico dirigindo <b>%1$d</b>. Que venha uma sequência ainda melhor em <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Continue sua jornada. Experimente assistir a um destes programas ou filmes populares.</string>

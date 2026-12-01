@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Włącz sterowanie ukrywaniem lub pokazywaniem konfigurowalnych sekcji w całej aplikacji.</string>
   <string name="preview_feature_description_insights_card">Pokazuje, jak duży hype ma dany tytuł i jak dobrze pasuje do Twojego gustu w sekcji Statystyki na stronach filmów i seriali.</string>
   <string name="preview_feature_description_living_poster">Najpopularniejsze tytuły otrzymują plakat, który przechyla się wraz z ruchem kursora, z warstwami poruszającymi się na różnych głębokościach oraz efektami otoczenia, takimi jak mgła, iskry i śnieg.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Wyświetla podsumowanie miesiąca w nowym wyglądzie, dla użytkowników darmowych i VIP.</string>
   <string name="preview_feature_description_movie_lore">Dodaje plakietkę „Zanim obejrzysz” na stronie filmu. Przedstawia zarys fabuły bez spoilerów, informuje, czy musisz najpierw obejrzeć wcześniejsze filmy, oraz je podsumowuje.</string>
   <string name="preview_feature_description_personalized_related">Sortuje powiązane tytuły na stronach filmów i seriali według Twoich upodobań. Przełączaj między opcjami Dla Ciebie a Standardowe nad listą.</string>
   <string name="preview_feature_description_rewatch">Rozpocznij sesje ponownego oglądania dla programów, które już widziałeś, melduj się lub oznaczaj obejrzane odcinki bezpośrednio z szuflady sesji.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Tryb edycji</string>
   <string name="preview_feature_title_insights_card">Wskaźniki hype\'u i dopasowania</string>
   <string name="preview_feature_title_living_poster">Żywe plakaty</string>
-  <string name="preview_feature_title_month_in_review_redesign">Nowe podsumowanie miesiąca</string>
   <string name="preview_feature_title_movie_lore">Zanim obejrzysz</string>
   <string name="preview_feature_title_personalized_related">Powiązane tytuły dla Ciebie</string>
   <string name="preview_feature_title_rewatch">Ponowne oglądanie</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Godzin</string>
   <string name="yir_2024_stats_card_plays">%s Odtworzeń</string>
   <string name="yir_2024_stats_intro_movies">W %d oglądałeś</string>
-  <string name="yir_2024_stats_intro_movies_monthly">W %s obejrzałeś</string>
   <string name="yir_2024_stats_intro_shows">W %d oglądałeś</string>
-  <string name="yir_2024_stats_intro_shows_monthly">W %s obejrzałeś</string>
-  <string name="yir_2024_stats_most_active_day">Twój najbardziej aktywny dzień to <b>%1$s</b> z <b>%2$s odtworzeniami</b></string>
   <string name="yir_2024_stats_most_active_week">Twój najbardziej aktywny tydzień to <b>%1$s - %2$s</b> z <b>%3$s odtworzeniami</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Najczęściej oglądałeś o <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Na dzień</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Godzin</string>
   <string name="yir_2024_stats_tooltip_plays">%s Odtworzeń</string>
   <string name="yir_2024_stats_tooltip_week_label">Tydzień %s</string>
-  <string name="yir_2024_streaming_intro">Dostępność na</string>
-  <string name="yir_2024_streaming_service_count">Liczba usług</string>
-  <string name="yir_2024_streaming_title">Usługi streamingowe</string>
   <string name="yir_2024_studio_count">Liczba studiów</string>
   <string name="yir_2024_thanks_copy_directed">Wykonałeś epicką robotę reżyserując <b>%1$d</b>. Oby <b>%2$d</b> przyniósł jeszcze lepszy sequel.</string>
   <string name="yir_2024_thanks_copy_recommend">Kontynuuj swoją podróż. Spróbuj obejrzeć jeden z tych popularnych programów lub filmów.</string>

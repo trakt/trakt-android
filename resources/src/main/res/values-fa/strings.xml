@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">کنترل‌هایی را برای پنهان کردن یا نمایش بخش‌های قابل تنظیم در سراسر برنامه فعال کنید.</string>
   <string name="preview_feature_description_insights_card">در بخش بینش‌های صفحه‌های فیلم و سریال نشان می‌دهد که یک عنوان چقدر پر تب‌وتاب است و چقدر با سلیقه شما هم‌خوانی دارد.</string>
   <string name="preview_feature_description_living_poster">عناوین برتر پوستری دریافت می‌کنند که با نشانگر شما متمایل می‌شود، همراه با لایه‌هایی که در عمق‌های مختلف حرکت می‌کنند و جلوه‌های محیطی مانند مه، اخگر و برف.</string>
-  <string name="preview_feature_description_month_in_review_redesign">مرور ماه شما را با طراحی جدیدش نشان می‌دهد، برای اعضای رایگان و VIP.</string>
   <string name="preview_feature_description_movie_lore">یک نشان «قبل از تماشا» را به صفحه فیلم اضافه می‌کند. این بخش پیش‌زمینه را بدون لو دادن داستان فیلم توضیح می‌دهد، مشخص می‌کند که آیا ابتدا باید فیلم‌های قبلی را ببینید یا خیر، و خلاصه‌ای از آن‌ها ارائه می‌دهد.</string>
   <string name="preview_feature_description_personalized_related">عناوین مرتبط در صفحات فیلم و سریال را بر اساس سلیقه شما مرتب می‌کند. در بالای فهرست بین «برای شما» و «استاندارد» جابه‌جا شوید.</string>
   <string name="preview_feature_description_rewatch">جلسات بازتماشا را برای سریال‌هایی که قبلاً دیده‌اید شروع کنید، قسمت‌های تماشا شده را مستقیماً از کشوی جلسه ثبت کنید یا علامت بزنید.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">حالت ویرایش</string>
   <string name="preview_feature_title_insights_card">سنجش‌گرهای تب‌وتاب و هم‌خوانی</string>
   <string name="preview_feature_title_living_poster">پوسترهای زنده</string>
-  <string name="preview_feature_title_month_in_review_redesign">مرور ماه جدید</string>
   <string name="preview_feature_title_movie_lore">قبل از تماشا</string>
   <string name="preview_feature_title_personalized_related">عناوین مرتبط برای شما</string>
   <string name="preview_feature_title_rewatch">بازتماشا</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s ساعت</string>
   <string name="yir_2024_stats_card_plays">%s بازدید</string>
   <string name="yir_2024_stats_intro_movies">در %d، شما تماشا کردید</string>
-  <string name="yir_2024_stats_intro_movies_monthly">در %s، شما تماشا کردید</string>
   <string name="yir_2024_stats_intro_shows">در %d، شما تماشا کردید</string>
-  <string name="yir_2024_stats_intro_shows_monthly">در %s، شما تماشا کردید</string>
-  <string name="yir_2024_stats_most_active_day">فعال‌ترین روز شما <b>%1$s</b> با <b>%2$s بازدید</b> بود.</string>
   <string name="yir_2024_stats_most_active_week">فعال‌ترین هفته شما <b>%1$s - %2$s</b> با <b>%3$s بازدید</b> بود.</string>
   <string name="yir_2024_stats_most_popular_time">پرطرفدارترین زمان تماشای شما <b>%s</b> بود.</string>
   <string name="yir_2024_stats_per_day">در هر روز</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s ساعت</string>
   <string name="yir_2024_stats_tooltip_plays">%s بازدید</string>
   <string name="yir_2024_stats_tooltip_week_label">هفته %s</string>
-  <string name="yir_2024_streaming_intro">دسترسی در</string>
-  <string name="yir_2024_streaming_service_count">تعداد سرویس</string>
-  <string name="yir_2024_streaming_title">سرویس‌های پخش</string>
   <string name="yir_2024_studio_count">تعداد استودیوها</string>
   <string name="yir_2024_thanks_copy_directed">شما در کارگردانی <b>%1$d</b> فوق‌العاده عمل کردید. به امید یک دنباله حتی بهتر در <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">سفر خود را ادامه دهید. یکی از این سریال‌ها یا فیلم‌های محبوب را تماشا کنید.</string>

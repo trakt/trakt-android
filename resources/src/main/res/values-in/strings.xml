@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Aktifkan kontrol untuk menyembunyikan atau menampilkan bagian yang dapat dikonfigurasi di seluruh aplikasi.</string>
   <string name="preview_feature_description_insights_card">Menampilkan seberapa hype suatu judul dan seberapa cocok dengan selera Anda di bagian Wawasan pada halaman film dan acara TV.</string>
   <string name="preview_feature_description_living_poster">Judul-judul teratas mendapatkan poster yang miring mengikuti penunjuk Anda, dengan lapisan yang bergerak di kedalaman berbeda dan efek ambien seperti kabut, bara api, dan salju.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Menampilkan Kilas Balik Bulanan Anda dalam desain baru, untuk anggota gratis dan VIP.</string>
   <string name="preview_feature_description_movie_lore">Menambahkan pil Sebelum menonton ke halaman film. Menjelaskan premis tanpa membocorkan filmnya, memberi tahu apakah Anda perlu menonton film sebelumnya terlebih dahulu, dan merangkumnya.</string>
   <string name="preview_feature_description_personalized_related">Mengurutkan judul terkait di halaman film dan acara sesuai dengan yang Anda sukai. Beralih antara Untuk Anda dan Standar di atas daftar.</string>
   <string name="preview_feature_description_rewatch">Mulai sesi menonton ulang untuk acara yang sudah Anda tonton, check-in atau tandai episode yang sudah ditonton langsung dari panel sesi.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Mode Edit</string>
   <string name="preview_feature_title_insights_card">Meter hype dan kecocokan</string>
   <string name="preview_feature_title_living_poster">Poster hidup</string>
-  <string name="preview_feature_title_month_in_review_redesign">Kilas Balik Bulanan Baru</string>
   <string name="preview_feature_title_movie_lore">Sebelum menonton</string>
   <string name="preview_feature_title_personalized_related">Judul terkait untuk Anda</string>
   <string name="preview_feature_title_rewatch">Tonton Ulang</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Jam</string>
   <string name="yir_2024_stats_card_plays">%s Tontonan</string>
   <string name="yir_2024_stats_intro_movies">Di %d, Anda menonton</string>
-  <string name="yir_2024_stats_intro_movies_monthly">Di %s, Anda menonton</string>
   <string name="yir_2024_stats_intro_shows">Di %d, Anda menonton</string>
-  <string name="yir_2024_stats_intro_shows_monthly">Di %s, Anda menonton</string>
-  <string name="yir_2024_stats_most_active_day">Hari paling aktif Anda adalah <b>%1$s</b> dengan <b>%2$s tontonan</b>.</string>
   <string name="yir_2024_stats_most_active_week">Minggu paling aktif Anda adalah <b>%1$s - %2$s</b> dengan <b>%3$s tontonan</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Waktu paling populer Anda menonton adalah <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Per Hari</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Jam</string>
   <string name="yir_2024_stats_tooltip_plays">%s Tontonan</string>
   <string name="yir_2024_stats_tooltip_week_label">Minggu %s</string>
-  <string name="yir_2024_streaming_intro">Ketersediaan di</string>
-  <string name="yir_2024_streaming_service_count">Jumlah Layanan</string>
-  <string name="yir_2024_streaming_title">Layanan Streaming</string>
   <string name="yir_2024_studio_count">Jumlah Studio</string>
   <string name="yir_2024_thanks_copy_directed">Anda melakukan pekerjaan luar biasa mengarahkan <b>%1$d</b>. Semoga sekuelnya lebih baik lagi di <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Lanjutkan perjalanan Anda. Coba tonton salah satu acara atau film populer ini.</string>

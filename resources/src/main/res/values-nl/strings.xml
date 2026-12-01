@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Schakel besturingselementen in voor het verbergen of weergeven van configureerbare secties in de app.</string>
   <string name="preview_feature_description_insights_card">Toont hoe gehypet een titel is en hoe goed deze bij je smaak past in het gedeelte Inzichten op film- en seriepagina\'s.</string>
   <string name="preview_feature_description_living_poster">Toptitels krijgen een poster die meekantelt met je cursor, met lagen die op verschillende dieptes bewegen en omgevingseffecten zoals mist, sintels en sneeuw.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Toont je maandoverzicht in het nieuwe ontwerp, voor gratis en VIP-leden.</string>
   <string name="preview_feature_description_movie_lore">Voegt een \'Voordat je kijkt\'-badge toe aan een filmpagina. Het legt de opzet uit zonder de film te verklappen, geeft aan of je eerst de eerdere films moet zien en vat deze samen.</string>
   <string name="preview_feature_description_personalized_related">Sorteert de gerelateerde titels op film- en seriepagina\'s op basis van wat je leuk vindt. Schakel boven de lijst tussen Voor jou en Standaard.</string>
   <string name="preview_feature_description_rewatch">Start nieuwe kijkbeurten voor series die je al hebt gezien, check in of markeer afleveringen als bekeken, direct vanuit het sessiepaneel.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Bewerkmodus</string>
   <string name="preview_feature_title_insights_card">Hype- en matchmeters</string>
   <string name="preview_feature_title_living_poster">Levende posters</string>
-  <string name="preview_feature_title_month_in_review_redesign">Nieuw maandoverzicht</string>
   <string name="preview_feature_title_movie_lore">Voordat je kijkt</string>
   <string name="preview_feature_title_personalized_related">Gerelateerde titels voor jou</string>
   <string name="preview_feature_title_rewatch">Opnieuw bekijken</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Uur</string>
   <string name="yir_2024_stats_card_plays">%s Weergaven</string>
   <string name="yir_2024_stats_intro_movies">In %d heb je gekeken naar</string>
-  <string name="yir_2024_stats_intro_movies_monthly">In %s heb je gekeken naar</string>
   <string name="yir_2024_stats_intro_shows">In %d heb je gekeken naar</string>
-  <string name="yir_2024_stats_intro_shows_monthly">In %s heb je gekeken naar</string>
-  <string name="yir_2024_stats_most_active_day">Je meest actieve dag was <b>%1$s</b> met <b>%2$s weergaven</b>.</string>
   <string name="yir_2024_stats_most_active_week">Je meest actieve week was <b>%1$s - %2$s</b> met <b>%3$s weergaven</b>.</string>
   <string name="yir_2024_stats_most_popular_time">De populairste kijktijd was <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Per dag</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Uur</string>
   <string name="yir_2024_stats_tooltip_plays">%s Weergaven</string>
   <string name="yir_2024_stats_tooltip_week_label">Week %s</string>
-  <string name="yir_2024_streaming_intro">Beschikbaarheid op</string>
-  <string name="yir_2024_streaming_service_count">Aantal diensten</string>
-  <string name="yir_2024_streaming_title">Streamingdiensten</string>
   <string name="yir_2024_studio_count">Aantal studio\'s</string>
   <string name="yir_2024_thanks_copy_directed">Je hebt fantastisch werk geleverd bij het regisseren van <b>%1$d</b>. Op naar een nog beter vervolg in <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Zet je reis voort. Probeer een van deze populaire series of films te bekijken.</string>

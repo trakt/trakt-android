@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Включите элементы управления для скрытия или отображения настраиваемых разделов во всем приложении.</string>
   <string name="preview_feature_description_insights_card">Показывает уровень хайпа вокруг тайтла и то, насколько он соответствует вашему вкусу, в разделе «Инсайты» на страницах фильмов и сериалов.</string>
   <string name="preview_feature_description_living_poster">Популярные проекты получают постер, который наклоняется вслед за курсором, со слоями, двигающимися на разной глубине, и атмосферными эффектами, такими как туман, тлеющие угли и снег.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Показывает ваш «Обзор месяца» в новом дизайне — доступно для бесплатных пользователей и участников VIP.</string>
   <string name="preview_feature_description_movie_lore">Добавляет плашку «Перед просмотром» на страницу фильма. Она описывает завязку сюжета без спойлеров, подсказывает, нужно ли сначала смотреть предыдущие части, и кратко пересказывает их.</string>
   <string name="preview_feature_description_personalized_related">Сортирует похожие проекты на страницах фильмов и сериалов с учётом ваших предпочтений. Переключайтесь между «Для вас» и «Стандарт» над списком.</string>
   <string name="preview_feature_description_rewatch">Начните сеансы пересмотра для шоу, которые вы уже видели, отмечайте просмотр или помечайте эпизоды как просмотренные прямо из панели сеанса.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Режим редактирования</string>
   <string name="preview_feature_title_insights_card">Шкалы хайпа и совпадения</string>
   <string name="preview_feature_title_living_poster">Живые постеры</string>
-  <string name="preview_feature_title_month_in_review_redesign">Новый «Обзор месяца»</string>
   <string name="preview_feature_title_movie_lore">Перед просмотром</string>
   <string name="preview_feature_title_personalized_related">Похожие проекты для вас</string>
   <string name="preview_feature_title_rewatch">Пересмотр</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Часов</string>
   <string name="yir_2024_stats_card_plays">%s Просмотров</string>
   <string name="yir_2024_stats_intro_movies">В %d году вы посмотрели</string>
-  <string name="yir_2024_stats_intro_movies_monthly">В %s вы посмотрели</string>
   <string name="yir_2024_stats_intro_shows">В %d году вы посмотрели</string>
-  <string name="yir_2024_stats_intro_shows_monthly">В %s вы посмотрели</string>
-  <string name="yir_2024_stats_most_active_day">Ваш самый активный день был <b>%1$s</b> с <b>%2$s просмотрами</b>.</string>
   <string name="yir_2024_stats_most_active_week">Ваша самая активная неделя была <b>%1$s - %2$s</b> с <b>%3$s просмотрами</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Самое популярное время просмотра — <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">В день</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Часов</string>
   <string name="yir_2024_stats_tooltip_plays">%s Просмотров</string>
   <string name="yir_2024_stats_tooltip_week_label">Неделя %s</string>
-  <string name="yir_2024_streaming_intro">Доступность на</string>
-  <string name="yir_2024_streaming_service_count">Количество сервисов</string>
-  <string name="yir_2024_streaming_title">Стриминговые сервисы</string>
   <string name="yir_2024_studio_count">Количество студий</string>
   <string name="yir_2024_thanks_copy_directed">Вы проделали грандиозную работу, режиссируя <b>%1$d</b>. За еще более успешное продолжение в <b>%2$d</b> году.</string>
   <string name="yir_2024_thanks_copy_recommend">Продолжайте свое путешествие. Попробуйте посмотреть одно из этих популярных шоу или фильмов.</string>

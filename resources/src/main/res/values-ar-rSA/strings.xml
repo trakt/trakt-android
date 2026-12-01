@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">تمكين عناصر التحكم لإخفاء الأقسام القابلة للتكوين أو إظهارها عبر التطبيق.</string>
   <string name="preview_feature_description_insights_card">يُظهر مدى الترقب لعملٍ ما ومدى توافقه مع ذوقك في قسم الرؤى بصفحات الأفلام والمسلسلات.</string>
   <string name="preview_feature_description_living_poster">تحصل أبرز الأعمال على ملصق يميل مع حركة المؤشر، بطبقات تتحرك بأعماق مختلفة وتأثيرات محيطية مثل الضباب والجمر والثلج.</string>
-  <string name="preview_feature_description_month_in_review_redesign">يعرض مراجعة الشهر الخاصة بك بتصميمها الجديد، للأعضاء المجانيين وأعضاء VIP.</string>
   <string name="preview_feature_description_movie_lore">يضيف شارة \"قبل المشاهدة\" إلى صفحة الفيلم. يوضح التمهيد دون حرق أحداث الفيلم، ويوضح ما إذا كنت بحاجة لمشاهدة الأفلام السابقة أولاً، ويلخصها.</string>
   <string name="preview_feature_description_personalized_related">يرتّب العناوين ذات الصلة في صفحات الأفلام والمسلسلات وفقاً لما يعجبك. بدّل بين \"لك\" و\"قياسي\" أعلى القائمة.</string>
   <string name="preview_feature_description_rewatch">ابدأ في إعادة مشاهدة الجلسات للعروض التي شاهدتها بالفعل، أو قم بتسجيل الدخول أو وضع علامة على الحلقات التي تمت مشاهدتها مباشرة من درج الجلسة.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">تعديل الوضع</string>
   <string name="preview_feature_title_insights_card">مقاييس الترقب والتوافق</string>
   <string name="preview_feature_title_living_poster">ملصقات حية</string>
-  <string name="preview_feature_title_month_in_review_redesign">حصاد الشهر الجديد</string>
   <string name="preview_feature_title_movie_lore">قبل المشاهدة</string>
   <string name="preview_feature_title_personalized_related">عناوين ذات صلة لك</string>
   <string name="preview_feature_title_rewatch">إعادة المشاهدة</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s ساعة</string>
   <string name="yir_2024_stats_card_plays">%s مشاهدة</string>
   <string name="yir_2024_stats_intro_movies">في %d شاهدت</string>
-  <string name="yir_2024_stats_intro_movies_monthly">في %s شاهدت</string>
   <string name="yir_2024_stats_intro_shows">في %d، شاهدت</string>
-  <string name="yir_2024_stats_intro_shows_monthly">في %s شاهدت</string>
-  <string name="yir_2024_stats_most_active_day">كان يومك الأكثر نشاطًا هو <b>%1$s</b> مع <b>%2$s مرات تشغيل</b>.</string>
   <string name="yir_2024_stats_most_active_week">كان الأسبوع الأكثر نشاطًا بالنسبة لك هو <b>%1$s - %2$s</b> مع <b>%3$s مرات تشغيل</b>.</string>
   <string name="yir_2024_stats_most_popular_time">الوقت الأكثر شيوعًا الذي شاهدته كان <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">في اليوم</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s ساعة</string>
   <string name="yir_2024_stats_tooltip_plays">%s مشاهدة</string>
   <string name="yir_2024_stats_tooltip_week_label">الأسبوع %s</string>
-  <string name="yir_2024_streaming_intro">التوفر على</string>
-  <string name="yir_2024_streaming_service_count">عدد الخدمات</string>
-  <string name="yir_2024_streaming_title">خدمات البث</string>
   <string name="yir_2024_studio_count">عدد الاستوديو</string>
   <string name="yir_2024_thanks_copy_directed">لقد قمت بعمل رائع في الإخراج <b>%1$d</b>. إليك تكملة أفضل في <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">استمر في رحلتك. حاول مشاهدة أحد هذه العروض أو الأفلام الشهيرة.</string>

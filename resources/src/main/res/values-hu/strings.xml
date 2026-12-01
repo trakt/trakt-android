@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Engedélyezze a vezérlőket a konfigurálható szakaszok elrejtéséhez vagy megjelenítéséhez az alkalmazásban.</string>
   <string name="preview_feature_description_insights_card">Megmutatja, mekkora felhajtás övezi a címet, és mennyire illik az ízlésedhez a film- és sorozatoldalak Betekintések szakaszában.</string>
   <string name="preview_feature_description_living_poster">A legnépszerűbb címek olyan posztert kapnak, amely a mutató mozgásával együtt dől, különböző mélységekben mozgó rétegekkel és olyan környezeti effektekkel, mint a köd, a parázs és a hó.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Megjeleníti a havi összefoglalót az új felületen, ingyenes és VIP-tagok számára.</string>
   <string name="preview_feature_description_movie_lore">Egy „Mielőtt megnéznéd” gombot helyez el a film oldalán. Spoilerek nélkül elmagyarázza az alaphelyzetet, jelzi, hogy szükséges-e megnézned a korábbi filmeket, és összefoglalja azokat.</string>
   <string name="preview_feature_description_personalized_related">Az ízlésednek megfelelően rendezi a kapcsolódó címeket a filmek és sorozatok adatlapján. A lista felett válthatsz a Neked és a Standard beállítás között.</string>
   <string name="preview_feature_description_rewatch">Indíts újra nézési munkameneteket olyan műsorokhoz, amiket már láttál, jelentkezz be, vagy jelölj meg nézett epizódokat közvetlenül a munkamenet fiókból.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Szerkesztési mód</string>
   <string name="preview_feature_title_insights_card">Hype- és egyezésmérők</string>
   <string name="preview_feature_title_living_poster">Élő poszterek</string>
-  <string name="preview_feature_title_month_in_review_redesign">Új havi összefoglaló</string>
   <string name="preview_feature_title_movie_lore">Mielőtt megnéznéd</string>
   <string name="preview_feature_title_personalized_related">Kapcsolódó címek neked</string>
   <string name="preview_feature_title_rewatch">Újra nézés</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s óra</string>
   <string name="yir_2024_stats_card_plays">%s lejátszás</string>
   <string name="yir_2024_stats_intro_movies">%d évi megtekintések:</string>
-  <string name="yir_2024_stats_intro_movies_monthly">%s hónapban nézted:</string>
   <string name="yir_2024_stats_intro_shows">%d évi megtekintések:</string>
-  <string name="yir_2024_stats_intro_shows_monthly">%s hónapban nézted:</string>
-  <string name="yir_2024_stats_most_active_day">A legaktívabb napod <b>%1$s</b> volt, <b>%2$s lejátszással</b>.</string>
   <string name="yir_2024_stats_most_active_week">A legaktívabb heted a <b>%1$s - %2$s</b> időszak volt, <b>%3$s lejátszással</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Legnépszerűbb időszakod: <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Naponta</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s óra</string>
   <string name="yir_2024_stats_tooltip_plays">%s lejátszás</string>
   <string name="yir_2024_stats_tooltip_week_label">%s. hét</string>
-  <string name="yir_2024_streaming_intro">Elérhetőség</string>
-  <string name="yir_2024_streaming_service_count">Szolgáltatások száma</string>
-  <string name="yir_2024_streaming_title">Streaming szolgáltatások</string>
   <string name="yir_2024_studio_count">Stúdiók száma</string>
   <string name="yir_2024_thanks_copy_directed">Epikus munkát végeztél <b>%1$d</b> rendezésében. Kívánjuk, hogy a(z) <b>%2$d</b> év még jobb folytatás legyen.</string>
   <string name="yir_2024_thanks_copy_recommend">Folytasd az utazásod. Próbálj meg megnézni egyet ezek közül a népszerű sorozatok vagy filmek közül.</string>

@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Activează controale pentru ascunderea sau afișarea secțiunilor configurabile în întreaga aplicație.</string>
   <string name="preview_feature_description_insights_card">Arată cât de mult hype are un titlu și cât de bine se potrivește cu gusturile tale în secțiunea Statistici a paginilor de filme și seriale.</string>
   <string name="preview_feature_description_living_poster">Titlurile de top primesc un poster care se înclină odată cu cursorul, cu straturi care se deplasează la adâncimi diferite și efecte ambientale precum ceață, jar și zăpadă.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Afișează Retrospectiva Lunii în noul design, pentru membrii cu cont gratuit și VIP.</string>
   <string name="preview_feature_description_movie_lore">Adaugă o pastilă „Înainte să vizionezi” pe pagina filmului. Explică premisa fără spoilere, menționează dacă trebuie să vezi filmele anterioare mai întâi și le recapitulează.</string>
   <string name="preview_feature_description_personalized_related">Sortează titlurile similare de pe paginile filmelor și serialelor în funcție de preferințele tale. Comută între „Pentru tine” și „Standard” deasupra listei.</string>
   <string name="preview_feature_description_rewatch">Începeți sesiuni de revizionare pentru emisiunile pe care le-ați văzut deja, înregistrați-vă sau marcați episoadele vizionate direct din panoul de sesiune.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Mod editare</string>
   <string name="preview_feature_title_insights_card">Indicatori de hype și potrivire</string>
   <string name="preview_feature_title_living_poster">Postere vii</string>
-  <string name="preview_feature_title_month_in_review_redesign">Noua Retrospectivă a Lunii</string>
   <string name="preview_feature_title_movie_lore">Înainte să vizionezi</string>
   <string name="preview_feature_title_personalized_related">Titluri similare pentru tine</string>
   <string name="preview_feature_title_rewatch">Revizionare</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Ore</string>
   <string name="yir_2024_stats_card_plays">%s Vizionări</string>
   <string name="yir_2024_stats_intro_movies">În %d, ai vizionat</string>
-  <string name="yir_2024_stats_intro_movies_monthly">În %s, ai vizionat</string>
   <string name="yir_2024_stats_intro_shows">În %d, ai vizionat</string>
-  <string name="yir_2024_stats_intro_shows_monthly">În %s, ai vizionat</string>
-  <string name="yir_2024_stats_most_active_day">Ziua ta cea mai activă a fost <b>%1$s</b> cu <b>%2$s vizionări</b>.</string>
   <string name="yir_2024_stats_most_active_week">Săptămâna ta cea mai activă a fost <b>%1$s - %2$s</b> cu <b>%3$s vizionări</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Cel mai popular interval orar de vizionare a fost <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Pe zi</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Ore</string>
   <string name="yir_2024_stats_tooltip_plays">%s Vizionări</string>
   <string name="yir_2024_stats_tooltip_week_label">Săptămâna %s</string>
-  <string name="yir_2024_streaming_intro">Disponibilitate pe</string>
-  <string name="yir_2024_streaming_service_count">Număr de servicii</string>
-  <string name="yir_2024_streaming_title">Servicii de streaming</string>
   <string name="yir_2024_studio_count">Număr de studiouri</string>
   <string name="yir_2024_thanks_copy_directed">Ai făcut o treabă epică regizând <b>%1$d</b>. Să avem o continuare și mai bună în <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Continuă-ți călătoria. Încearcă să vizionezi una dintre aceste emisiuni sau filme populare.</string>
