@@ -208,12 +208,8 @@ private fun dateLine(
     range: TodayRange,
 ): String {
     val zone = ZoneId.systemDefault()
-    if (day != TodayDayKind.Week) {
-        val date = when (day) {
-            TodayDayKind.Yesterday -> range.start
-            else -> range.end
-        }
-        return date.atZone(zone).format(fullDayFormat())
+    if (day == TodayDayKind.Yesterday) {
+        return range.start.atZone(zone).format(fullDayFormat())
     }
 
     val format = dayMonthFormat()
