@@ -252,6 +252,7 @@ private fun TodayOverviewContent(
                         isWatchedToo = hero.key in state.watchedKeys,
                         onPlayClick = { onPlayClick(hero.key) },
                         onMediaClick = onMediaClick,
+                        onUserClick = onUserClick,
                         modifier = bodyModifier
                             .fillMaxWidth()
                             .padding(top = 8.dp, bottom = TraktTheme.spacing.mainListVerticalSpace),

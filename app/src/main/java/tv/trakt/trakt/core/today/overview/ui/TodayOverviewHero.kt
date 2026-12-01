@@ -33,6 +33,7 @@ import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Images
+import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.stories.ui.TodayFaces
 import tv.trakt.trakt.core.today.stories.ui.TodayMilestoneChip
@@ -59,6 +60,7 @@ internal fun TodayOverviewHero(
     modifier: Modifier = Modifier,
     onPlayClick: () -> Unit = {},
     onMediaClick: (TodayMedia) -> Unit = {},
+    onUserClick: (User) -> Unit = {},
 ) {
     val container = TraktTheme.colors.panelCardContainer
     val latest = story.actions.firstOrNull()
@@ -102,7 +104,11 @@ internal fun TodayOverviewHero(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = spacedBy(8.dp),
-                    modifier = Modifier.weight(1F),
+                    modifier = Modifier
+                        .weight(1F)
+                        .onClick(enabled = onlyUser != null) {
+                            onlyUser?.let(onUserClick)
+                        },
                 ) {
                     TodayFaces(users = story.users)
                     Text(
