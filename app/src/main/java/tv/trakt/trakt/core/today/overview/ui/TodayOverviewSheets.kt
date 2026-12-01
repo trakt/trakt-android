@@ -1,14 +1,16 @@
 package tv.trakt.trakt.core.today.overview.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement.SpaceBetween
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -55,20 +58,24 @@ import tv.trakt.trakt.core.today.stories.ui.friendActionTime
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
+import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.components.usertier.AvatarVariant
 import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val POSTER_RATIO = 2F / 3F
 private const val MAX_GENRES = 3
-private const val BACKDROP_ALPHA = 0.4F
+private const val BACKDROP_ALPHA = 0.5F
 
-private val HeaderShape = RoundedCornerShape(16.dp)
+private val BackdropHeight = 260.dp
+private val PanelShape = RoundedCornerShape(16.dp)
+private val HandleShape = RoundedCornerShape(100)
 private val PosterShape = RoundedCornerShape(8.dp)
 private val HeaderPosterWidth = 56.dp
 private val RowPosterWidth = 40.dp
 private val AvatarSize = 40.dp
 private val HeaderAvatarSize = 56.dp
+private val PlayButtonHeight = 40.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,6 +106,7 @@ internal fun TodayTitleSheet(
     TraktBottomSheet(
         sheetState = state,
         contentWindowInsets = { WindowInsets() },
+        handle = false,
         onDismiss = onDismiss,
     ) {
         TodayTitleSheetView(
@@ -138,6 +146,7 @@ internal fun TodayPersonSheet(
     TraktBottomSheet(
         sheetState = state,
         contentWindowInsets = { WindowInsets() },
+        handle = false,
         onDismiss = onDismiss,
     ) {
         TodayPersonSheetView(
@@ -155,9 +164,11 @@ private fun TodayTitleSheetView(
     onHeaderClick: () -> Unit = {},
     onPlayClick: () -> Unit = {},
 ) {
-    TodaySheetColumn(modifier = modifier) {
+    TodaySheetColumn(
+        backdropUrl = story.media.images?.getFanartUrl(Images.Size.MEDIUM),
+        modifier = modifier,
+    ) {
         TodaySheetHeader(
-            coverUrl = story.media.images?.getFanartUrl(Images.Size.MEDIUM),
             title = story.media.title,
             meta = mediaMeta(story.media),
             onClick = onHeaderClick,
@@ -169,46 +180,36 @@ private fun TodayTitleSheetView(
             },
         )
 
-        story.actions.forEach { action ->
-            TodayActionRow(
-                title = action.user.displayName,
-                action = action,
-                lead = {
-                    UserAvatar(
-                        user = action.user,
-                        variant = AvatarVariant.Thumb,
-                        modifier = Modifier.size(AvatarSize),
-                    )
-                },
-            )
+        TodayPanels {
+            story.actions.forEach { action ->
+                TodayActionPanel(
+                    title = action.user.displayName,
+                    action = action,
+                    lead = {
+                        UserAvatar(
+                            user = action.user,
+                            variant = AvatarVariant.Thumb,
+                            modifier = Modifier.size(AvatarSize),
+                        )
+                    },
+                )
+            }
         }
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = SpaceBetween,
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(TraktTheme.colors.dialogOnContainer, HeaderShape)
-                .onClick(onClick = onPlayClick)
-                .padding(
-                    start = 16.dp,
-                    end = 10.dp,
-                    top = 12.dp,
-                    bottom = 12.dp,
-                ),
-        ) {
-            Text(
-                text = stringResource(R.string.button_text_play_story),
-                style = TraktTheme.typography.buttonTertiary,
-                color = TraktTheme.colors.textPrimary,
-            )
-            Icon(
-                painter = painterResource(R.drawable.ic_play_round),
-                contentDescription = null,
-                tint = TraktTheme.colors.textPrimary,
-                modifier = Modifier.size(26.dp),
-            )
-        }
+        PrimaryButton(
+            text = stringResource(R.string.button_text_play_story),
+            icon = painterResource(R.drawable.ic_play),
+            iconSize = 14.dp,
+            iconSpace = 8.dp,
+            height = PlayButtonHeight,
+            contentPadding = 20.dp,
+            textStyle = TraktTheme.typography.buttonTertiary,
+            border = BorderStroke(1.dp, TraktTheme.colors.chipContainer),
+            containerColor = Color.Transparent,
+            contentColor = TraktTheme.colors.textPrimary,
+            onClick = onPlayClick,
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+        )
     }
 }
 
@@ -221,9 +222,11 @@ private fun TodayPersonSheetView(
 ) {
     val count = group.actions.size
 
-    TodaySheetColumn(modifier = modifier) {
+    TodaySheetColumn(
+        backdropUrl = group.latest?.media?.images?.getFanartUrl(Images.Size.MEDIUM),
+        modifier = modifier,
+    ) {
         TodaySheetHeader(
-            coverUrl = group.latest?.media?.images?.getFanartUrl(Images.Size.MEDIUM),
             title = group.user.displayName,
             meta = when (count) {
                 1 -> stringResource(R.string.text_today_stories_one)
@@ -238,132 +241,150 @@ private fun TodayPersonSheetView(
             },
         )
 
-        group.actions.forEach { entry ->
-            TodayActionRow(
-                title = entry.media.title,
-                action = entry.action,
-                lead = {
-                    TodaySheetPoster(
-                        url = entry.media.images?.getPosterUrl(),
-                        width = RowPosterWidth,
-                        modifier = Modifier.onClick { onMediaClick(entry.media) },
-                    )
-                },
-            )
+        TodayPanels {
+            group.actions.forEach { entry ->
+                TodayActionPanel(
+                    title = entry.media.title,
+                    action = entry.action,
+                    lead = {
+                        TodaySheetPoster(
+                            url = entry.media.images?.getPosterUrl(),
+                            width = RowPosterWidth,
+                            modifier = Modifier.onClick { onMediaClick(entry.media) },
+                        )
+                    },
+                )
+            }
         }
     }
 }
 
 @Composable
 private fun TodaySheetColumn(
+    backdropUrl: String?,
     modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        verticalArrangement = spacedBy(20.dp),
-        modifier = modifier
-            .verticalScroll(
-                state = rememberScrollState(),
-                overscrollEffect = null,
-            )
-            .padding(horizontal = 24.dp)
-            .padding(top = 8.dp, bottom = 24.dp)
-            .navigationBarsPadding(),
+    val container = TraktTheme.colors.dialogContainer
+
+    Box(
+        modifier = modifier.verticalScroll(
+            state = rememberScrollState(),
+            overscrollEffect = null,
+        ),
     ) {
-        content()
+        AsyncImage(
+            model = backdropUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(BackdropHeight)
+                .alpha(BACKDROP_ALPHA),
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(BackdropHeight)
+                .background(
+                    Brush.verticalGradient(
+                        0F to container.copy(alpha = 0F),
+                        1F to container,
+                    ),
+                ),
+        )
+
+        Column(
+            verticalArrangement = spacedBy(20.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(top = 8.dp, bottom = 24.dp)
+                .navigationBarsPadding(),
+        ) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .size(36.dp, 4.dp)
+                    .background(TraktTheme.colors.dialogContent, HandleShape),
+            )
+            content()
+        }
     }
 }
 
 @Composable
 private fun TodaySheetHeader(
-    coverUrl: String?,
     title: String,
     meta: String,
     onClick: () -> Unit,
     lead: @Composable () -> Unit,
     badges: (@Composable () -> Unit)? = null,
 ) {
-    val container = TraktTheme.colors.dialogOnContainer
-
-    Box(
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(HeaderShape)
-            .background(container)
             .onClick(onClick = onClick),
     ) {
-        AsyncImage(
-            model = coverUrl,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .matchParentSize()
-                .alpha(BACKDROP_ALPHA),
-        )
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .background(
-                    Brush.horizontalGradient(
-                        0F to container,
-                        1F to container.copy(alpha = 0.3F),
-                    ),
-                ),
-        )
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = spacedBy(12.dp),
-            modifier = Modifier.padding(12.dp),
+        lead()
+        Column(
+            verticalArrangement = spacedBy(4.dp),
+            modifier = Modifier.weight(1F),
         ) {
-            lead()
-            Column(
-                verticalArrangement = spacedBy(4.dp),
-                modifier = Modifier.weight(1F),
-            ) {
-                Text(
-                    text = title,
-                    style = TraktTheme.typography.heading6,
-                    color = TraktTheme.colors.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = meta,
-                    style = TraktTheme.typography.cardSubtitle,
-                    color = TraktTheme.colors.textSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                badges?.let {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = spacedBy(6.dp),
-                        modifier = Modifier.padding(top = 4.dp),
-                    ) {
-                        it()
-                    }
+            Text(
+                text = title,
+                style = TraktTheme.typography.heading5,
+                color = TraktTheme.colors.textPrimary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = meta,
+                style = TraktTheme.typography.cardSubtitle,
+                color = TraktTheme.colors.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            badges?.let {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = spacedBy(6.dp),
+                    modifier = Modifier.padding(top = 4.dp),
+                ) {
+                    it()
                 }
             }
-            Icon(
-                painter = painterResource(R.drawable.ic_chevron_right),
-                contentDescription = null,
-                tint = TraktTheme.colors.textPrimary,
-                modifier = Modifier.size(16.dp),
-            )
         }
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = TraktTheme.colors.textPrimary,
+            modifier = Modifier.size(16.dp),
+        )
     }
 }
 
 @Composable
-private fun TodayActionRow(
+private fun TodayPanels(content: @Composable () -> Unit) {
+    Column(verticalArrangement = spacedBy(TraktTheme.spacing.mainListVerticalSpace)) {
+        content()
+    }
+}
+
+@Composable
+private fun TodayActionPanel(
     title: String,
     action: TodayFriendAction,
     lead: @Composable () -> Unit,
 ) {
     Row(
         horizontalArrangement = spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(TraktTheme.colors.dialogOnContainer, PanelShape)
+            .padding(10.dp),
     ) {
         lead()
         Column(
