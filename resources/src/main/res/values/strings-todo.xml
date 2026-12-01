@@ -4,4 +4,5 @@
   <string name="tag_text_user_tier_legend">Legend</string>
   <string name="tag_text_user_tier_pro">Pro</string>
   <string name="tag_text_user_tier_veteran">Veteran</string>
+  <string name="text_today_date_range">%1$s - %2$s</string>
 </resources>

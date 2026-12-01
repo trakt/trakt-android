@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,11 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.ui.theme.colors.HalloweenDarkColors
@@ -40,6 +42,7 @@ private val TooltipShape = RoundedCornerShape(8.dp)
 internal fun TodayMilestoneChip(
     milestone: TodayMilestone,
     modifier: Modifier = Modifier,
+    height: Dp = Dp.Unspecified,
 ) {
     val scope = rememberCoroutineScope()
     val tooltipState = rememberTooltipState(isPersistent = true)
@@ -66,6 +69,7 @@ internal fun TodayMilestoneChip(
     ) {
         TodayMilestoneChipContent(
             milestone = milestone,
+            height = height,
             modifier = Modifier.onClick {
                 if (tooltipState.isVisible) {
                     tooltipState.dismiss()
@@ -83,6 +87,7 @@ internal fun TodayMilestoneChip(
 private fun TodayMilestoneChipContent(
     milestone: TodayMilestone,
     modifier: Modifier = Modifier,
+    height: Dp = Dp.Unspecified,
 ) {
     val isFinale = milestone.type == Type.SeasonEnd || milestone.type == Type.SeriesEnd
 
@@ -93,7 +98,18 @@ private fun TodayMilestoneChipContent(
         ),
         modifier = modifier
             .background(TraktTheme.colors.accent, ChipShape)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .then(
+                when {
+                    height.isSpecified -> {
+                        Modifier
+                            .height(height)
+                            .padding(horizontal = 8.dp)
+                    }
+                    else -> {
+                        Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                    }
+                },
+            ),
     ) {
         Icon(
             painter = painterResource(

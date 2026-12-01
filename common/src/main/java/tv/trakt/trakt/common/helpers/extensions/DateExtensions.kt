@@ -1,6 +1,7 @@
 package tv.trakt.trakt.common.helpers.extensions
 
 import android.icu.text.RelativeDateTimeFormatter
+import android.text.format.DateFormat
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -68,6 +69,18 @@ fun fullDayFormat(): DateTimeFormatter {
         DateTimeFormatter
             .ofPattern("EEEE,  d MMM")
             .withLocale(appLocale)
+    }
+}
+
+@Composable
+fun dayMonthFormat(): DateTimeFormatter {
+    val appLocale = rememberAppLocale()
+
+    return remember(appLocale) {
+        DateTimeFormatter.ofPattern(
+            DateFormat.getBestDateTimePattern(appLocale, "dMMM"),
+            appLocale,
+        )
     }
 }
 

@@ -7,11 +7,13 @@ import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.stories.TodayStoriesScreen
 
 @Serializable
 internal data class TodayStoriesDestination(
     val startKey: String,
+    val overviewDay: TodayDayKind? = null,
 )
 
 internal fun NavGraphBuilder.todayStoriesScreen(
@@ -33,6 +35,14 @@ internal fun NavGraphBuilder.todayStoriesScreen(
     }
 }
 
-internal fun NavController.navigateToTodayStories(startKey: String) {
-    navigate(route = TodayStoriesDestination(startKey = startKey))
+internal fun NavController.navigateToTodayStories(
+    startKey: String,
+    overviewDay: TodayDayKind? = null,
+) {
+    navigate(
+        route = TodayStoriesDestination(
+            startKey = startKey,
+            overviewDay = overviewDay,
+        ),
+    )
 }

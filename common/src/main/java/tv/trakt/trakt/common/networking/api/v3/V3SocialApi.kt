@@ -86,6 +86,22 @@ class V3SocialApi(
         return response.body()
     }
 
+    suspend fun getFollowingActivitiesCount(window: ClosedRange<Instant>? = null): Int {
+        val response = client.get("${baseV3Url}users/me/following/activities") {
+            parameter("page", 1)
+            parameter("limit", 1)
+            window?.let {
+                parameter("start_at", it.start.toString())
+                parameter("end_at", it.endInclusive.toString())
+            }
+        }
+        if (response.status == HttpStatusCode.NoContent) {
+            return 0
+        }
+        return response.headers["x-pagination-item-count"]?.toIntOrNull()
+            ?: response.body<List<V3FollowingActivityResponse>>().size
+    }
+
     suspend fun postShareClick(request: V3ShareClickRequest): V3ShareClickResponse {
         val response = client.post("${baseV3Url}shares/click") {
             setBody(request)

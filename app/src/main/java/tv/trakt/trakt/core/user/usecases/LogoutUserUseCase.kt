@@ -11,7 +11,6 @@ import org.openapitools.client.infrastructure.ApiClient
 import tv.trakt.trakt.common.auth.TokenProvider
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.auth.work.RevokeTokenWorker
-import tv.trakt.trakt.common.data.local.HomeSocialLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpcomingLocalSource
 import tv.trakt.trakt.common.data.local.HomeWatchlistLocalSource
@@ -67,7 +66,6 @@ internal class LogoutUserUseCase(
     private val localUpNext: HomeUpNextLocalSource,
     private val localWatchlistUpNext: HomeWatchlistLocalSource,
     private val localUpcoming: HomeUpcomingLocalSource,
-    private val localSocial: HomeSocialLocalSource,
     private val localPersonal: HomePersonalLocalSource,
     private val localToday: TodayLocalSource,
     private val localTodaySeen: TodaySeenLocalSource,
@@ -118,7 +116,6 @@ internal class LogoutUserUseCase(
         localUpNext.clear()
         localWatchlistUpNext.clear()
         localUpcoming.clear()
-        localSocial.clear()
         localPersonal.clear()
         localToday.clear()
         localTodaySeen.clear()

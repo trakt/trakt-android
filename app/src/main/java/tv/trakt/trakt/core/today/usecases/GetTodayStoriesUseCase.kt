@@ -1,6 +1,7 @@
 package tv.trakt.trakt.core.today.usecases
 
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import timber.log.Timber
@@ -10,23 +11,45 @@ import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.data.remote.TodayRemoteSource
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.core.today.data.local.TodayLocalSource
 import tv.trakt.trakt.core.today.model.TodayStoryGroup
 import tv.trakt.trakt.core.today.model.TodayTitleStory
+import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 
 internal class GetTodayStoriesUseCase(
     private val remoteSource: TodayRemoteSource,
     private val localSource: TodayLocalSource,
     private val getForYouUseCase: GetTodayForYouUseCase,
+    private val getOverviewUseCase: GetTodayOverviewUseCase,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
     suspend fun getLocalStories(mode: MediaMode): ImmutableList<TodayStoryGroup> {
         return toStoryGroups(
             forYou = localSource.getForYou(),
             activities = localSource.getActivities(),
+            mode = mode,
+        )
+    }
+
+    /**
+     * Stories of the day picked on the Today page, as it last loaded them.
+     * The day is refetched when the in-memory snapshot is gone, for example after process death.
+     */
+    suspend fun getOverviewStories(
+        mode: MediaMode,
+        day: TodayDayKind,
+    ): ImmutableList<TodayStoryGroup> {
+        val snapshot = localSource.getOverview(day)
+            ?: getOverviewUseCase.getOverview(day, nowLocal()).let { localSource.getOverview(day) }
+            ?: return persistentListOf()
+
+        return toStoryGroups(
+            forYou = snapshot.forYou,
+            activities = snapshot.activities,
             mode = mode,
         )
     }

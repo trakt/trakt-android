@@ -22,6 +22,9 @@ internal data class TodayTitleStory(
     val key: String
         get() = media.key
 
+    val isAverageRating: Boolean
+        get() = titleRatings(actions).size > 1
+
     companion object {
         /** Groups activities by title, newest title first. */
         fun fromActivities(activities: List<FollowingActivity>): List<TodayTitleStory> {
@@ -121,13 +124,17 @@ internal data class TodayTitleStory(
         }
 
         private fun averageRating(actions: List<TodayFriendAction>): Float? {
-            val ratings = actions
-                .filter { it.isTitleRating }
-                .distinctBy { it.user.ids.trakt }
-                .mapNotNull { it.rating }
+            val ratings = titleRatings(actions)
 
             if (ratings.isEmpty()) return null
             return ratings.average().toFloat()
+        }
+
+        private fun titleRatings(actions: List<TodayFriendAction>): List<Int> {
+            return actions
+                .filter { it.isTitleRating }
+                .distinctBy { it.user.ids.trakt }
+                .mapNotNull { it.rating }
         }
     }
 }

@@ -20,7 +20,6 @@ import tv.trakt.trakt.common.data.local.AllActivityLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedMoviesLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedShowsLocalSource
 import tv.trakt.trakt.common.data.local.EpisodeLocalSource
-import tv.trakt.trakt.common.data.local.HomeSocialLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpcomingLocalSource
 import tv.trakt.trakt.common.data.local.HomeWatchlistLocalSource
@@ -80,7 +79,6 @@ private const val SMART_LIST_TEMPLATES_PREFERENCES = "smart_list_templates"
 val localSourcesModule = module {
     singleOf(::AllActivityLocalSource)
     singleOf(::EpisodeLocalSource)
-    singleOf(::HomeSocialLocalSource)
     singleOf(::HomeUpNextLocalSource)
     singleOf(::HomeUpcomingLocalSource)
     singleOf(::HomeWatchlistLocalSource)

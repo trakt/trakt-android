@@ -87,6 +87,7 @@ internal fun VerticalMediaCard(
     fallbackImageUrl: String? = null,
     chipContent: @Composable (Modifier) -> Unit = {},
     cardContent: @Composable (() -> Unit)? = null,
+    cardContentAlignment: Alignment = Alignment.BottomStart,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = {},
 ) {
@@ -213,7 +214,7 @@ internal fun VerticalMediaCard(
                 Box(
                     modifier = Modifier
                         .padding(6.dp)
-                        .align(Alignment.BottomStart),
+                        .align(cardContentAlignment),
                 ) {
                     cardContent()
                 }

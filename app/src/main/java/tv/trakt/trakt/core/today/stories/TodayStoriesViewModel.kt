@@ -28,13 +28,15 @@ import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.today.model.TodayStoryGroup
 import tv.trakt.trakt.core.today.model.analyticsType
+import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.stories.navigation.TodayStoriesDestination
 import tv.trakt.trakt.core.today.usecases.GetTodayStoriesUseCase
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
 import java.time.Duration
 import java.time.Instant
 
-private const val OPEN_SOURCE = "navbar"
+private const val OPEN_SOURCE_NAVBAR = "navbar"
+private const val OPEN_SOURCE_OVERVIEW = "overview"
 
 private const val CLOSE_REASON_CLOSE = "close"
 private const val CLOSE_REASON_END = "end"
@@ -83,12 +85,19 @@ internal class TodayStoriesViewModel(
     private fun loadData() {
         viewModelScope.launch {
             try {
-                val groups = getTodayStoriesUseCase
-                    .getLocalStories(MediaMode.Media)
-                    .ifEmpty {
-                        loadingState.update { Loading }
-                        getTodayStoriesUseCase.getStories(MediaMode.Media)
+                val groups = when (val day = destination.overviewDay) {
+                    null -> {
+                        getTodayStoriesUseCase
+                            .getLocalStories(MediaMode.Media)
+                            .ifEmpty {
+                                loadingState.update { Loading }
+                                getTodayStoriesUseCase.getStories(MediaMode.Media)
+                            }
                     }
+                    else -> {
+                        getTodayStoriesUseCase.getOverviewStories(MediaMode.Media, day)
+                    }
+                }
 
                 groupsState.update { groups }
 
@@ -101,7 +110,11 @@ internal class TodayStoriesViewModel(
                 val seenAt = seenSource.observeSeen().first()
                 startTracking(hasUnseen = groups.any { !it.isSeen(seenAt) })
                 enterGroup(group)
-                markAllSeen(groups)
+
+                // Seen keys are shared with the navbar's current stories, so past days must not touch them.
+                if (destination.overviewDay in listOf(null, TodayDayKind.Today)) {
+                    markAllSeen(groups)
+                }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.recordError(error)
@@ -217,7 +230,7 @@ internal class TodayStoriesViewModel(
     private fun startTracking(hasUnseen: Boolean) {
         openedAt = nowUtcInstant()
         analytics.today.logOpen(
-            source = OPEN_SOURCE,
+            source = if (destination.overviewDay != null) OPEN_SOURCE_OVERVIEW else OPEN_SOURCE_NAVBAR,
             hasUnseen = hasUnseen,
         )
     }

@@ -480,6 +480,14 @@ internal class DebugAnalyticsToday : Analytics.Today {
     ) {
         Timber.d("logTodayAction: action=%s, frame=%s", action, frame)
     }
+
+    override fun logGrouping(grouping: String) {
+        Timber.d("logTodayGrouping: grouping=%s", grouping)
+    }
+
+    override fun logDay(day: String) {
+        Timber.d("logTodayDay: day=%s", day)
+    }
 }
 
 internal class DebugAnalyticsMixtape : Analytics.Mixtape {

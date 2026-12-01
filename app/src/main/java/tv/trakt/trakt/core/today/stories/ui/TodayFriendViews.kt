@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.today.stories.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,7 +45,7 @@ private const val MAX_FACES = 5
 
 private val AvatarSize = 52.dp
 private val FaceSize = 36.dp
-private val FaceOverlap = 12.dp
+private val FaceOverlap = 14.dp
 private val InlineStarSize = 14.dp
 
 @Composable
@@ -153,32 +151,6 @@ internal fun TodayFaces(
 }
 
 @Composable
-internal fun TodayRatingTag(
-    rating10: Float,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(2.dp),
-        modifier = modifier
-            .background(TraktTheme.colors.tagChipContainer, RoundedCornerShape(50))
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_star_trakt_on),
-            contentDescription = null,
-            tint = TraktTheme.colors.tagChipContent,
-            modifier = Modifier.size(14.dp),
-        )
-        Text(
-            text = starsText(rating10),
-            style = TraktTheme.typography.meta,
-            color = TraktTheme.colors.tagChipContent,
-        )
-    }
-}
-
-@Composable
 private fun TodayInlineRating(rating10: Float) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -209,7 +181,7 @@ private fun starsText(rating10: Float): String {
 }
 
 @Composable
-private fun friendActionLabel(action: TodayFriendAction): String {
+internal fun friendActionLabel(action: TodayFriendAction): String {
     val item = friendItemLabel(action)
 
     return when (val detail = action.detail) {
@@ -251,9 +223,49 @@ private fun friendItemLabel(action: TodayFriendAction): String? {
     return null
 }
 
+/** The action label with its time, as one line. */
+@Composable
+internal fun friendActionText(action: TodayFriendAction): String {
+    val time = friendActionTime(action.activityAt)
+    val item = friendItemLabel(action)
+
+    return when (val detail = action.detail) {
+        Detail.Watch -> when {
+            action.episodeCount > 1 -> stringResource(
+                R.string.text_today_watched_episodes_at,
+                action.episodeCount,
+                time,
+            )
+            action.rating != null && action.episode != null && item != null -> stringResource(
+                R.string.text_today_watched_rated_episode_at,
+                item,
+                time,
+            )
+            action.rating != null -> stringResource(R.string.text_today_watched_rated_at, time)
+            action.episode != null && item != null -> stringResource(
+                R.string.text_today_watched_episode_at,
+                item,
+                time,
+            )
+            else -> stringResource(R.string.text_today_watched_at, time)
+        }
+
+        is Detail.Rating -> when (item) {
+            null -> stringResource(R.string.text_today_rated_at, time)
+            else -> stringResource(R.string.text_today_rated_item_at, item, time)
+        }
+
+        is Detail.Comment -> when {
+            detail.isReview -> stringResource(R.string.text_today_reviewed_at, time)
+            item != null -> stringResource(R.string.text_today_commented_item_at, item, time)
+            else -> stringResource(R.string.text_today_commented_at, time)
+        }
+    }
+}
+
 /** Clock time for today, prefixed with the relative day otherwise. */
 @Composable
-private fun friendActionTime(activityAt: Instant): String {
+internal fun friendActionTime(activityAt: Instant): String {
     val local = activityAt.toLocal()
     val time = local.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
 
@@ -442,18 +454,5 @@ private fun FacesPreview() {
         TodayFaces(users = persistentListOf(previewUser))
         TodayFaces(users = persistentListOf(previewUser, PreviewData.user1, previewUser))
         TodayFaces(users = List(8) { previewUser }.toImmutableList())
-    }
-}
-
-@Preview(
-    showBackground = true,
-    backgroundColor = 0xFF131517,
-)
-@Composable
-private fun RatingTagPreview() {
-    PreviewColumn {
-        TodayRatingTag(rating10 = 10F)
-        TodayRatingTag(rating10 = 7F)
-        TodayRatingTag(rating10 = 6.4F)
     }
 }

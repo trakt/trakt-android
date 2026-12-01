@@ -594,6 +594,18 @@ interface Analytics {
             action: String,
             frame: String,
         )
+
+        /**
+         * Logs changing how the Today page groups activity.
+         * @param grouping The grouping picked (time, title, person).
+         */
+        fun logGrouping(grouping: String)
+
+        /**
+         * Logs picking a day on the Today page.
+         * @param day The day picked (today, yesterday, week).
+         */
+        fun logDay(day: String)
     }
 
     interface Mixtape {

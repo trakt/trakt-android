@@ -145,6 +145,19 @@ internal fun ActivityItemRating(
     modifier: Modifier = Modifier,
     starSize: Dp = 16.dp,
 ) {
+    ActivityItemRating(
+        rating10 = rating.rating.toFloat(),
+        modifier = modifier,
+        starSize = starSize,
+    )
+}
+
+@Composable
+internal fun ActivityItemRating(
+    rating10: Float,
+    modifier: Modifier = Modifier,
+    starSize: Dp = 16.dp,
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = spacedBy(2.dp),
@@ -157,7 +170,7 @@ internal fun ActivityItemRating(
             tint = TraktTheme.colors.textPrimary,
         )
         Text(
-            text = rating.rating5Scale,
+            text = UserRating.toRating5Scale(rating10),
             color = TraktTheme.colors.textPrimary,
             style = TraktTheme.typography.meta.copy(fontSize = 13.sp),
         )

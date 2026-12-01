@@ -501,6 +501,14 @@ private class CompositeToday(
     ) {
         targets.forEach { it.logAction(action, frame) }
     }
+
+    override fun logGrouping(grouping: String) {
+        targets.forEach { it.logGrouping(grouping) }
+    }
+
+    override fun logDay(day: String) {
+        targets.forEach { it.logDay(day) }
+    }
 }
 
 private class CompositeMixtape(
