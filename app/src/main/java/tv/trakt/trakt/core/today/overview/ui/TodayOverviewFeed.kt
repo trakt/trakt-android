@@ -104,6 +104,7 @@ internal fun TodayFeedEntry(
                     TodayMilestoneChip(
                         milestone = milestone,
                         height = UserChipHeight,
+                        modifier = Modifier.padding(start = 8.dp),
                     )
                 }
             },
