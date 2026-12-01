@@ -7,6 +7,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -96,17 +97,18 @@ internal fun TodayOverviewHero(
             verticalArrangement = spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(16.dp)
+                .onClick { onMediaClick(story.media) },
         ) {
             Row(
                 verticalAlignment = Alignment.Top,
-                horizontalArrangement = spacedBy(8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = spacedBy(8.dp),
                     modifier = Modifier
-                        .weight(1F)
                         .onClick(enabled = onlyUser != null) {
                             onlyUser?.let(onUserClick)
                         },
@@ -134,7 +136,6 @@ internal fun TodayOverviewHero(
                     color = TraktTheme.colors.textPrimary,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.onClick { onMediaClick(story.media) },
                 )
                 Text(
                     text = when {
@@ -157,7 +158,7 @@ internal fun TodayOverviewHero(
                     text = stringResource(R.string.button_text_play_story),
                     icon = painterResource(R.drawable.ic_play),
                     iconSize = 14.dp,
-                    iconSpace = 6.dp,
+                    iconSpace = 4.dp,
                     height = PlayButtonHeight,
                     textStyle = TraktTheme.typography.buttonTertiary,
                     onClick = onPlayClick,
