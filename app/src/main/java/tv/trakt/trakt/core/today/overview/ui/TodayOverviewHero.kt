@@ -162,7 +162,7 @@ internal fun TodayOverviewHero(
                     latestRating?.let {
                         ActivityItemRating(
                             rating10 = it.toFloat(),
-                            starSize = 14.dp,
+                            starSize = 13.dp,
                         )
                     }
                 }
