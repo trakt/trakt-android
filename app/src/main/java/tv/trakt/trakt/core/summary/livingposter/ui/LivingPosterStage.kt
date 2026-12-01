@@ -44,6 +44,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import tv.trakt.trakt.common.model.livingposter.LivingPoster
 import tv.trakt.trakt.common.model.livingposter.LivingPosterEffect
+import tv.trakt.trakt.core.summary.livingposter.model.LayerMotion
 import tv.trakt.trakt.core.summary.livingposter.model.LivingPosterStackItem
 import tv.trakt.trakt.core.summary.livingposter.model.Spring
 import tv.trakt.trakt.core.summary.livingposter.model.Tilt
@@ -51,6 +52,8 @@ import tv.trakt.trakt.core.summary.livingposter.model.toStack
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.EffectPainter
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.EffectScene
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.EffectSources
+import tv.trakt.trakt.core.summary.livingposter.ui.painters.LayerMotionShader
+import tv.trakt.trakt.core.summary.livingposter.ui.painters.MotionSources
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.SkySample
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.UNIT_WIDTH
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.createEffectPainter
@@ -99,11 +102,21 @@ internal fun LivingPosterStage(
     val shadowStates = shadowPainters.mapValues { (_, painter) -> painter.state.collectAsState().value }
     val readyShadows = shadowPainters.filterKeys { shadowStates[it] is AsyncImagePainter.State.Success }
 
+    val motionMapUrl = remember(stack) { stack.firstNotNullOfOrNull { it.motion?.mapUrl } }
+    val motionMapState = motionMapUrl
+        ?.let { url -> key(url) { rememberLayerPainter(url).state.collectAsState().value } }
+    val motionMapSettled = motionMapState == null ||
+        motionMapState is AsyncImagePainter.State.Success ||
+        motionMapState is AsyncImagePainter.State.Error
+
     val paintersPrepared by produceState(initialValue = false, painters) {
         withContext(Dispatchers.Default) { painters.values.forEach { it.prepare() } }
         value = true
     }
-    val ready = layersLoaded && masksSettled && paintersPrepared
+    val motionShaders by produceState<Map<String, LayerMotionShader>?>(initialValue = null, stack) {
+        value = withContext(Dispatchers.Default) { stack.toMotionShaders() }
+    }
+    val ready = layersLoaded && masksSettled && motionMapSettled && paintersPrepared && motionShaders != null
     val currentOnReady by rememberUpdatedState(onReady)
     LaunchedEffect(ready) { currentOnReady(ready) }
     DisposableEffect(Unit) { onDispose { currentOnReady(false) } }
@@ -115,6 +128,17 @@ internal fun LivingPosterStage(
     val backdropBitmap = remember(backdropState) { backdropState?.result?.image?.toBitmap() }
     val sky by rememberSkySample(stack, backdropState)
     val motion = rememberLivingPosterMotion(tiltEnabled)
+    val motionStart by produceState<Float?>(initialValue = null, ready) {
+        value = if (ready) motion.seconds else null
+    }
+    val motionLayerBitmaps = remember(layerStates, motionShaders) {
+        motionShaders.orEmpty().keys.associateWith { itemKey ->
+            (layerStates[itemKey] as? AsyncImagePainter.State.Success)?.result?.image?.toBitmap()
+        }
+    }
+    val motionMapBitmap = remember(motionMapState) {
+        (motionMapState as? AsyncImagePainter.State.Success)?.result?.image?.toBitmap()
+    }
     val planeScale = if (tiltEnabled) PLANE_SCALE else 1F
 
     Canvas(
@@ -140,6 +164,12 @@ internal fun LivingPosterStage(
             painters = painters,
             backdropBitmap = backdropBitmap,
             sky = sky,
+            motion = MotionPainting(
+                shaders = motionShaders.orEmpty(),
+                layers = motionLayerBitmaps,
+                map = motionMapBitmap,
+                elapsedSeconds = frame.seconds - (motionStart ?: frame.seconds),
+            ),
         )
         val planeFilter = painters.values.firstNotNullOfOrNull { it.planeFilter(frame.seconds) }
 
@@ -164,6 +194,14 @@ private class StackPainting(
     val painters: Map<Int, EffectPainter>,
     val backdropBitmap: Bitmap?,
     val sky: SkySample,
+    val motion: MotionPainting,
+)
+
+private class MotionPainting(
+    val shaders: Map<String, LayerMotionShader>,
+    val layers: Map<String, Bitmap?>,
+    val map: Bitmap?,
+    val elapsedSeconds: Float,
 )
 
 private fun DrawScope.drawStack(
@@ -181,7 +219,12 @@ private fun DrawScope.drawStack(
             when (item) {
                 is LivingPosterStackItem.Layer -> {
                     painting.shadows[item.key]?.let { drawCastShadow(it, frame) }
-                    painting.layers[item.key]?.let { drawCover(it) }
+                    val layer = painting.layers[item.key] ?: return@translate
+                    if (!drawMotion(item.key, painting)) drawCover(layer)
+                }
+
+                is LivingPosterStackItem.Steam -> {
+                    drawMotion(item.key, painting)
                 }
 
                 is LivingPosterStackItem.Effect -> {
@@ -225,6 +268,24 @@ private fun DrawScope.drawPainted(
     if (item.isScreen) withLayer(blendMode = BlendMode.Screen) { paintAll() } else paintAll()
 }
 
+/** Draws the moving version of the item at [key], or returns false so the still one is drawn. */
+private fun DrawScope.drawMotion(
+    key: String,
+    painting: StackPainting,
+): Boolean {
+    val motion = painting.motion
+    val shader = motion.shaders[key] ?: return false
+    val brush = shader.brush(
+        sources = MotionSources(image = motion.layers[key], field = motion.map),
+        canvasSize = size,
+        seconds = painting.frame.seconds,
+        elapsedSeconds = motion.elapsedSeconds,
+    ) ?: return false
+
+    drawRect(brush = brush)
+    return true
+}
+
 private fun DrawScope.drawCastShadow(
     shadow: Painter,
     frame: LivingPosterFrame,
@@ -242,6 +303,18 @@ private fun ImmutableList<LivingPosterStackItem>.toPainters(): Map<Int, EffectPa
         .flatMap { it.effects }
         .distinctBy { it.seed }
         .mapNotNull { seeded -> createEffectPainter(seeded)?.let { seeded.seed to it } }
+        .toMap()
+}
+
+private val LivingPosterStackItem.motion: LayerMotion?
+    get() = when (this) {
+        is LivingPosterStackItem.Layer -> motion
+        is LivingPosterStackItem.Steam -> motion
+        is LivingPosterStackItem.Effect, is LivingPosterStackItem.Painted -> null
+    }
+
+private fun ImmutableList<LivingPosterStackItem>.toMotionShaders(): Map<String, LayerMotionShader> {
+    return mapNotNull { item -> item.motion?.let(LayerMotionShader::create)?.let { item.key to it } }
         .toMap()
 }
 

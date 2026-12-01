@@ -15,6 +15,7 @@ data class LivingPosterManifestDto(
     val v: Int? = null,
     val layers: List<JsonElement>? = null,
     val mask: String? = null,
+    val motion: String? = null,
     val effects: List<JsonElement>? = null,
     val cut: String? = null,
 )

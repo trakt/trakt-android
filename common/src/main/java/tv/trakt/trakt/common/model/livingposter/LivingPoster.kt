@@ -18,6 +18,7 @@ private val cutStampPattern = Regex("^[0-9a-f]{6,40}$")
 data class LivingPoster(
     val layers: ImmutableList<Layer>,
     val mask: String?,
+    val motion: String?,
     val effects: ImmutableList<LivingPosterEffect>,
 ) {
     /** [shift] is the layer depth: negative layers move against the tilt, positive ones with it. */
@@ -42,6 +43,7 @@ data class LivingPoster(
         ): LivingPoster? {
             if (dto.v != SUPPORTED_VERSION) return null
             if (dto.mask != null && !fileNamePattern.matches(dto.mask)) return null
+            if (dto.motion != null && !fileNamePattern.matches(dto.motion)) return null
             if (dto.cut != null && !cutStampPattern.matches(dto.cut)) return null
 
             val rawLayers = dto.layers.orEmpty()
@@ -56,7 +58,8 @@ data class LivingPoster(
             }
 
             val hasMask = dto.mask != null
-            val effects = dto.effects.orEmpty()
+            val hasMotionMap = dto.motion != null
+            val parsedEffects = dto.effects.orEmpty()
                 .mapNotNull(LivingPosterEffect::fromDto)
                 .filter {
                     when (it.mask) {
@@ -65,6 +68,9 @@ data class LivingPoster(
                         MaskSource.Title -> parsedLayers.size > 1
                     }
                 }
+                .filter { !it.isMappedMotion || hasMotionMap }
+            val firstMotion = parsedEffects.firstOrNull { it.isMotion }
+            val effects = parsedEffects.filter { !it.isMotion || it === firstMotion }
 
             return LivingPoster(
                 layers = parsedLayers
@@ -76,6 +82,7 @@ data class LivingPoster(
                     }
                     .toImmutableList(),
                 mask = dto.mask?.let(::toUrl),
+                motion = dto.motion?.let(::toUrl),
                 effects = effects.toImmutableList(),
             )
         }
