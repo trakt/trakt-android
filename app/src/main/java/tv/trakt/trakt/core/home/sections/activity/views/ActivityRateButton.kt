@@ -146,7 +146,7 @@ internal fun ActivityItemRating(
     starSize: Dp = 16.dp,
 ) {
     ActivityItemRating(
-        rating10 = rating.rating,
+        rating10 = rating.rating.toFloat(),
         modifier = modifier,
         starSize = starSize,
     )
@@ -154,7 +154,7 @@ internal fun ActivityItemRating(
 
 @Composable
 internal fun ActivityItemRating(
-    rating10: Int,
+    rating10: Float,
     modifier: Modifier = Modifier,
     starSize: Dp = 16.dp,
 ) {

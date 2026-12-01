@@ -132,7 +132,7 @@ internal fun TodayFeedEntry(
                         modifier = Modifier.padding(start = 12.dp),
                     ) {
                         action.rating?.let {
-                            ActivityItemRating(rating10 = it)
+                            ActivityItemRating(rating10 = it.toFloat())
                         }
                         AllActivityUserChip(
                             user = action.user,

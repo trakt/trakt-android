@@ -6,7 +6,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement.SpaceBetween
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,10 +26,10 @@ import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.core.home.sections.activity.views.ActivityItemRating
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.overview.model.TodayPersonGroup
 import tv.trakt.trakt.core.today.stories.ui.TodayFaces
-import tv.trakt.trakt.core.today.stories.ui.TodayRatingTag
 import tv.trakt.trakt.core.today.stories.ui.friendActionText
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -63,18 +62,7 @@ internal fun TodayTitleTile(
         onLongClick = onClick,
         cardContentAlignment = Alignment.TopEnd,
         cardContent = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = SpaceBetween,
-                modifier = Modifier.width(width - 12.dp),
-            ) {
-                Box {
-                    story.averageRating?.let {
-                        TodayRatingTag(rating10 = it)
-                    }
-                }
-                TodayFaces(users = story.users)
-            }
+            TodayFaces(users = story.users)
         },
         chipContent = {
             TodayTileFooter(
@@ -87,6 +75,7 @@ internal fun TodayTitleTile(
                     latest != null -> friendActionText(latest)
                     else -> ""
                 },
+                rating10 = story.averageRating,
                 modifier = it.onClick(onClick = onClick),
             )
         },
@@ -182,6 +171,7 @@ private fun TodayTileFooter(
     title: String,
     subtitle: String,
     modifier: Modifier = Modifier,
+    rating10: Float? = null,
 ) {
     Column(
         verticalArrangement = spacedBy(1.dp),
@@ -194,13 +184,25 @@ private fun TodayTileFooter(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        Text(
-            text = subtitle,
-            style = TraktTheme.typography.cardSubtitle,
-            color = TraktTheme.colors.textSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = spacedBy(6.dp),
+        ) {
+            Text(
+                text = subtitle,
+                style = TraktTheme.typography.cardSubtitle,
+                color = TraktTheme.colors.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1F, fill = false),
+            )
+            rating10?.let {
+                ActivityItemRating(
+                    rating10 = it,
+                    starSize = 14.dp,
+                )
+            }
+        }
     }
 }
 

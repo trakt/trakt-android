@@ -21,11 +21,11 @@ data class UserRating(
         get() = "${mediaType.value}-${mediaId.value}"
 
     val rating5Scale: String
-        get() = toRating5Scale(rating)
+        get() = toRating5Scale(rating.toFloat())
             .removeSuffix(",0")
 
     companion object {
-        fun toRating5Scale(rating10: Int): String {
+        fun toRating5Scale(rating10: Float): String {
             return "%.1f"
                 .format(Locale.US, rating10 / 2f)
                 .removeSuffix(".0")
