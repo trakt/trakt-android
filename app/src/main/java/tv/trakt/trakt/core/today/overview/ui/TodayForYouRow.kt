@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -21,10 +22,16 @@ import coil3.compose.AsyncImage
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.common.core.today.model.TodayForYouItem
+import tv.trakt.trakt.common.core.today.model.TodayMedia
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.core.today.stories.watched.TodayWatchedButton
+import tv.trakt.trakt.core.today.stories.watched.TodayWatchedButtonContent
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
+import java.time.Instant
 
 private const val POSTER_RATIO = 2F / 3F
 
@@ -93,13 +100,59 @@ internal fun TodayForYouRow(
             }
         }
 
-        TodayWatchedButton(
-            item = item,
-            viewModel = koinViewModel(
-                key = "today-watched-${item.key}",
-                parameters = { parametersOf(item) },
+        if (LocalInspectionMode.current) {
+            TodayWatchedButtonContent(isWatched = false, onClick = {})
+        } else {
+            TodayWatchedButton(
+                item = item,
+                viewModel = koinViewModel(
+                    key = "today-watched-${item.key}",
+                    parameters = { parametersOf(item) },
+                ),
+                onConfirmVisibleChange = {},
+            )
+        }
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun NewEpisodePreview() {
+    TraktThemePreview {
+        TodayForYouRow(
+            item = TodayForYouItem.UpNext(
+                show = PreviewData.show1,
+                episode = PreviewData.episode1,
+                releasedAt = Instant.now(),
             ),
-            onConfirmVisibleChange = {},
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun ReleasedMoviePreview() {
+    TraktThemePreview {
+        TodayForYouRow(
+            item = TodayForYouItem.StartWatching(
+                media = TodayMedia.MovieMedia(PreviewData.movie1),
+                releasedAt = Instant.now(),
+            ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun ReleasedShowLongTitlePreview() {
+    TraktThemePreview {
+        TodayForYouRow(
+            item = TodayForYouItem.StartWatching(
+                media = TodayMedia.ShowMedia(
+                    PreviewData.show1.copy(title = "A very long show title that does not fit on one line"),
+                ),
+                releasedAt = Instant.now(),
+            ),
         )
     }
 }

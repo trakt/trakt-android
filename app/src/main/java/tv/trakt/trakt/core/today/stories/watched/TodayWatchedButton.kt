@@ -132,7 +132,7 @@ private fun TodayForYouItem.historyTitle(): String {
 }
 
 @Composable
-private fun TodayWatchedButtonContent(
+internal fun TodayWatchedButtonContent(
     isWatched: Boolean,
     modifier: Modifier = Modifier,
     loading: Boolean = false,
