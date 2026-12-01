@@ -2,6 +2,7 @@ package tv.trakt.trakt.core.today.overview.ui
 
 import androidx.compose.foundation.layout.Arrangement.SpaceBetween
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,12 +26,12 @@ import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.home.sections.activity.features.all.views.AllActivityUserChip
+import tv.trakt.trakt.core.home.sections.activity.views.ActivityItemRating
 import tv.trakt.trakt.core.today.overview.model.TodayDayPart
 import tv.trakt.trakt.core.today.overview.model.TodayFeedSection
 import tv.trakt.trakt.core.today.overview.model.TodayPersonAction
 import tv.trakt.trakt.core.today.stories.ui.TodayCommentBubble
 import tv.trakt.trakt.core.today.stories.ui.TodayMilestoneChip
-import tv.trakt.trakt.core.today.stories.ui.TodayRatingTag
 import tv.trakt.trakt.core.today.stories.ui.friendActionLabel
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -39,6 +40,9 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.Instant
 import java.time.LocalDate
 import java.time.format.TextStyle
+
+// Height of AllActivityUserChip, so the milestone chip lines up with the user pill.
+private val UserChipHeight = 26.dp
 
 @Composable
 internal fun TodayFeedSectionHeading(
@@ -95,21 +99,21 @@ internal fun TodayFeedEntry(
             watched = isWatchedToo,
             onClick = { onMediaClick(entry.media) },
             onImageClick = { onMediaClick(entry.media) },
+            topEndContent = action.milestone?.let { milestone ->
+                {
+                    TodayMilestoneChip(
+                        milestone = milestone,
+                        height = UserChipHeight,
+                    )
+                }
+            },
             footerContent = {
                 Row(
                     verticalAlignment = Alignment.Bottom,
                     horizontalArrangement = SpaceBetween,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Column(
-                        verticalArrangement = spacedBy(6.dp),
-                        modifier = Modifier.weight(1F),
-                    ) {
-                        action.milestone?.let {
-                            TodayMilestoneChip(
-                                milestone = it,
-                            )
-                        }
+                    Box(modifier = Modifier.weight(1F)) {
                         pastDayLabel(action.activityAt)?.let {
                             Text(
                                 text = it,
@@ -127,7 +131,7 @@ internal fun TodayFeedEntry(
                         modifier = Modifier.padding(start = 12.dp),
                     ) {
                         action.rating?.let {
-                            TodayRatingTag(rating10 = it.toFloat())
+                            ActivityItemRating(rating10 = it)
                         }
                         AllActivityUserChip(
                             user = action.user,

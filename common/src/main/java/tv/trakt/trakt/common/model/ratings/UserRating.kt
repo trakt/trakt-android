@@ -21,12 +21,16 @@ data class UserRating(
         get() = "${mediaType.value}-${mediaId.value}"
 
     val rating5Scale: String
-        get() = "%.1f"
-            .format(Locale.US, rating / 2f)
-            .removeSuffix(".0")
+        get() = toRating5Scale(rating)
             .removeSuffix(",0")
 
     companion object {
+        fun toRating5Scale(rating10: Int): String {
+            return "%.1f"
+                .format(Locale.US, rating10 / 2f)
+                .removeSuffix(".0")
+        }
+
         fun scaleTo10(rating: Float): Int {
             require(rating in 0.5F..5F) { "Rating must be between 0.5 and 5" }
             return (rating * 2).toInt()

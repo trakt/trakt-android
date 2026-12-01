@@ -86,6 +86,7 @@ internal fun PanelMediaCard(
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     onImageClick: (() -> Unit)? = null,
+    topEndContent: @Composable (() -> Unit)? = null,
     footerContent: @Composable (() -> Unit)? = null,
 ) {
     val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -328,6 +329,12 @@ internal fun PanelMediaCard(
                             maxLines = subtitleMaxLines,
                             overflow = TextOverflow.Ellipsis,
                         )
+                    }
+
+                    topEndContent?.let {
+                        Box(modifier = Modifier.padding(start = 8.dp)) {
+                            it()
+                        }
                     }
 
                     if (more) {
