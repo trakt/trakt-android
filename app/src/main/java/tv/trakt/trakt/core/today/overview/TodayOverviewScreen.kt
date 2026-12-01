@@ -71,7 +71,6 @@ import tv.trakt.trakt.core.today.overview.ui.TodayTitleTile
 import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
@@ -173,6 +172,7 @@ private fun TodayOverviewContent(
     val bodyModifier = Modifier
         .padding(horizontal = horizontalPadding)
         .alpha(if (state.isLoading && !state.isFirstLoad) REFRESHING_ALPHA else 1F)
+
     val playAll: (@Composable () -> Unit)? = overview.firstStoryKey?.let { key ->
         {
             TodayPlayButton(
@@ -188,10 +188,6 @@ private fun TodayOverviewContent(
             .background(TraktTheme.colors.backgroundPrimary)
             .nestedScroll(listScrollConnection),
     ) {
-        ScrollableBackdropImage(
-            translation = listScrollConnection.resultOffset,
-        )
-
         LazyColumn(
             state = listState,
             cacheWindow = rememberCacheWindow(0.5F),
@@ -222,7 +218,7 @@ private fun TodayOverviewContent(
                     onDayClick = onDayClick,
                     modifier = Modifier
                         .padding(horizontal = horizontalPadding)
-                        .padding(top = 8.dp, bottom = TraktTheme.spacing.mainSectionVerticalSpace),
+                        .padding(top = 8.dp, bottom = 10.dp),
                 )
             }
 
@@ -319,7 +315,7 @@ private fun TodayOverviewContent(
                                 isWatchedToo = entry.media.key in state.watchedKeys,
                                 onMediaClick = onMediaClick,
                                 onUserClick = onUserClick,
-                                modifier = bodyModifier.padding(vertical = 8.dp),
+                                modifier = bodyModifier.padding(vertical = 6.dp),
                             )
                         }
                     }
@@ -386,7 +382,7 @@ private fun TodayOverviewContent(
                     TodayOverviewHeading(
                         text = stringResource(R.string.text_today_most_active),
                         modifier = bodyModifier.padding(
-                            top = TraktTheme.spacing.mainSectionVerticalSpace,
+                            top = TraktTheme.spacing.mainListVerticalSpace,
                             bottom = 8.dp,
                         ),
                     )
@@ -432,7 +428,7 @@ private fun LazyListScope.skeletonItems(
     item(key = "skeleton-hero") {
         Column(
             verticalArrangement = spacedBy(8.dp),
-            modifier = modifier.padding(bottom = TraktTheme.spacing.mainSectionVerticalSpace),
+            modifier = modifier.padding(bottom = 10.dp),
         ) {
             TodayOverviewHeading(text = stringResource(R.string.text_today_top_story))
             Box(

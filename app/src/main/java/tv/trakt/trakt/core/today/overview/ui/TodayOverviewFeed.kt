@@ -13,9 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.collections.immutable.persistentListOf
+import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.rememberAppLocale
+import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.home.sections.activity.features.all.views.AllActivityUserChip
@@ -135,13 +138,140 @@ internal fun TodayFeedEntry(
     }
 }
 
+private val PreviewComment = FollowingActivity.Detail.Comment(
+    id = 1,
+    text = "That finale was something else. Did not see the twist coming at all.",
+    gifUrl = null,
+    isSpoiler = false,
+    isReview = false,
+    likeCount = 0,
+    replyCount = 0,
+)
+
+private val PreviewMovieWatch = TodayPersonAction(
+    action = PreviewTodayAction.copy(
+        key = "2",
+        target = FollowingActivity.Target.MovieTarget(PreviewData.movie1),
+        milestone = null,
+        watchRating = null,
+    ),
+    media = TodayMedia.MovieMedia(PreviewData.movie1),
+)
+
+private val PreviewShowRating = TodayPersonAction(
+    action = PreviewTodayAction.copy(
+        key = "3",
+        target = FollowingActivity.Target.ShowTarget(PreviewData.show1),
+        detail = FollowingActivity.Detail.Rating(rating = 9),
+        milestone = null,
+        watchRating = null,
+    ),
+    media = PreviewTodayPersonAction.media,
+)
+
+private val PreviewEpisodeComment = TodayPersonAction(
+    action = PreviewTodayAction.copy(
+        key = "4",
+        detail = PreviewComment,
+        milestone = null,
+        watchRating = null,
+    ),
+    media = PreviewTodayPersonAction.media,
+)
+
+private val PreviewSpoilerReview = TodayPersonAction(
+    action = PreviewTodayAction.copy(
+        key = "5",
+        target = FollowingActivity.Target.MovieTarget(PreviewData.movie1),
+        detail = PreviewComment.copy(isSpoiler = true, isReview = true),
+        milestone = null,
+        watchRating = null,
+    ),
+    media = TodayMedia.MovieMedia(PreviewData.movie1),
+)
+
 @PreviewTraktLightDark
 @Composable
-private fun Preview() {
+private fun SectionHeadingsPreview() {
+    val today = LocalDate.now()
+
+    TraktThemePreview {
+        Column(verticalArrangement = spacedBy(8.dp)) {
+            TodayDayPart.entries.forEach { part ->
+                TodayFeedSectionHeading(
+                    section = TodayFeedSection(
+                        key = part.name,
+                        part = part,
+                        day = today,
+                        entries = persistentListOf(),
+                    ),
+                    today = today,
+                )
+            }
+            TodayFeedSectionHeading(
+                section = TodayFeedSection(
+                    key = "yesterday",
+                    part = TodayDayPart.Evening,
+                    day = today.minusDays(1),
+                    entries = persistentListOf(),
+                ),
+                today = today,
+            )
+        }
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun WatchMilestoneRatingPreview() {
     TraktThemePreview {
         TodayFeedEntry(
             entry = PreviewTodayPersonAction,
             isWatchedToo = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun MovieWatchPreview() {
+    TraktThemePreview {
+        TodayFeedEntry(
+            entry = PreviewMovieWatch,
+            isWatchedToo = false,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun RatingPreview() {
+    TraktThemePreview {
+        TodayFeedEntry(
+            entry = PreviewShowRating,
+            isWatchedToo = false,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun CommentPreview() {
+    TraktThemePreview {
+        TodayFeedEntry(
+            entry = PreviewEpisodeComment,
+            isWatchedToo = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SpoilerReviewPreview() {
+    TraktThemePreview {
+        TodayFeedEntry(
+            entry = PreviewSpoilerReview,
+            isWatchedToo = false,
         )
     }
 }
