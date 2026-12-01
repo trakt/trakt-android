@@ -61,6 +61,7 @@ internal fun TodayTitleTile(
         watched = isWatchedToo,
         onClick = onClick,
         onLongClick = onClick,
+        cardContentAlignment = Alignment.TopStart,
         cardContent = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -110,6 +111,7 @@ internal fun TodayPersonTile(
         watched = isWatchedToo,
         onClick = onClick,
         onLongClick = onClick,
+        cardContentAlignment = Alignment.TopStart,
         cardContent = {
             TodayFaces(users = persistentListOf(group.user))
         },
