@@ -173,35 +173,35 @@ private fun TodayTileFooter(
     modifier: Modifier = Modifier,
     rating10: Float? = null,
 ) {
-    Column(
-        verticalArrangement = spacedBy(1.dp),
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(6.dp),
         modifier = modifier.fillMaxWidth(),
     ) {
-        Text(
-            text = title,
-            style = TraktTheme.typography.cardTitle,
-            color = TraktTheme.colors.textPrimary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = spacedBy(6.dp),
+        Column(
+            verticalArrangement = spacedBy(1.dp),
+            modifier = Modifier.weight(1F),
         ) {
+            Text(
+                text = title,
+                style = TraktTheme.typography.cardTitle,
+                color = TraktTheme.colors.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             Text(
                 text = subtitle,
                 style = TraktTheme.typography.cardSubtitle,
                 color = TraktTheme.colors.textSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1F, fill = false),
             )
-            rating10?.let {
-                ActivityItemRating(
-                    rating10 = it,
-                    starSize = 14.dp,
-                )
-            }
+        }
+        rating10?.let {
+            ActivityItemRating(
+                rating10 = it,
+                starSize = 14.dp,
+            )
         }
     }
 }
