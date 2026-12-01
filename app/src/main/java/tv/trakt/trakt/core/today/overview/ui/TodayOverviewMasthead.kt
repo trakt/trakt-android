@@ -51,7 +51,7 @@ import java.time.ZoneId
 private val SkeletonShape = RoundedCornerShape(100)
 private val SummarySkeletonWidth = 140.dp
 private val SummarySkeletonHeight = 14.dp
-private val CountSkeletonWidth = 24.dp
+private val CountSkeletonWidth = 16.dp
 private val CountSkeletonHeight = 12.dp
 
 @Composable

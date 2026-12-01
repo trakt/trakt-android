@@ -58,6 +58,7 @@ internal fun TodayTitleTile(
         width = width,
         more = false,
         watched = isWatchedToo,
+        corner = 18.dp,
         onClick = onClick,
         onLongClick = onClick,
         cardContentAlignment = Alignment.TopEnd,

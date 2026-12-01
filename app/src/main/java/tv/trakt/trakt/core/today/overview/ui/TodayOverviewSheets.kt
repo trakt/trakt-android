@@ -190,7 +190,12 @@ private fun TodayTitleSheetView(
                 .fillMaxWidth()
                 .background(TraktTheme.colors.dialogOnContainer, HeaderShape)
                 .onClick(onClick = onPlayClick)
-                .padding(16.dp),
+                .padding(
+                    start = 16.dp,
+                    end = 10.dp,
+                    top = 12.dp,
+                    bottom = 12.dp,
+                ),
         ) {
             Text(
                 text = stringResource(R.string.button_text_play_story),
@@ -198,10 +203,10 @@ private fun TodayTitleSheetView(
                 color = TraktTheme.colors.textPrimary,
             )
             Icon(
-                painter = painterResource(R.drawable.ic_play),
+                painter = painterResource(R.drawable.ic_play_round),
                 contentDescription = null,
-                tint = TraktTheme.colors.accent,
-                modifier = Modifier.size(16.dp),
+                tint = TraktTheme.colors.textPrimary,
+                modifier = Modifier.size(26.dp),
             )
         }
     }
