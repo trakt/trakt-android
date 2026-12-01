@@ -407,7 +407,7 @@ private fun <T> LazyListScope.gridItems(
         key = { row -> row.joinToString(separator = "|", transform = key) },
     ) { row ->
         BoxWithConstraints(modifier = modifier.padding(vertical = 8.dp)) {
-            val gap = TraktTheme.spacing.mainGridHorizontalSpace
+            val gap = 12.dp
             val width = (maxWidth - gap * (GRID_COLUMNS - 1)) / GRID_COLUMNS
 
             Row(horizontalArrangement = spacedBy(gap)) {
