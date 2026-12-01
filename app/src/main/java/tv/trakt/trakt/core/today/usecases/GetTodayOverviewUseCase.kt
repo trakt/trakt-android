@@ -16,6 +16,7 @@ import tv.trakt.trakt.common.data.remote.TodayRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.core.today.data.local.TodayLocalSource
+import tv.trakt.trakt.core.today.data.local.TodayOverviewSnapshot
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.overview.model.TodayOverview
@@ -29,16 +30,22 @@ internal class GetTodayOverviewUseCase(
     private val getForYouUseCase: GetTodayForYouUseCase,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
-    /** Loads the day and keeps it for the stories viewer opened from the Today page. */
+    /**
+     * Loads the day once per page load, identified by [now], and keeps it for switching back to it
+     * and for the stories viewer opened from the Today page.
+     */
     suspend fun getOverview(
         day: TodayDayKind,
         now: ZonedDateTime,
     ): TodayOverview {
-        // Drop the previous day first, so stories opened mid-load refetch the requested day.
-        localSource.setOverview(
-            activities = emptyList(),
-            forYou = emptyList(),
-        )
+        val cached = localSource.getOverview(day)?.takeIf { it.loadedAt == now }
+        if (cached != null) {
+            return TodayOverview.from(
+                activities = cached.activities,
+                forYou = cached.forYou,
+                zone = now.zone,
+            )
+        }
 
         return coroutineScope {
             val forYou = async { getForYou(TodayRange.forDay(day, now)) }
@@ -50,8 +57,12 @@ internal class GetTodayOverviewUseCase(
                 .let { getLocalizedTitlesUseCase.localizeFollowingActivities(it) }
 
             localSource.setOverview(
-                activities = activities,
-                forYou = forYou.await(),
+                day = day,
+                snapshot = TodayOverviewSnapshot(
+                    loadedAt = now,
+                    activities = activities,
+                    forYou = forYou.await(),
+                ),
             )
 
             TodayOverview.from(
@@ -62,18 +73,25 @@ internal class GetTodayOverviewUseCase(
         }
     }
 
-    /** Refetches only the user's own releases, reusing the stored friend activity of the day. */
+    /**
+     * Refetches only the user's own releases, reusing the stored friend activity of the day.
+     * Other cached days are dropped, so switching to them reloads with the change.
+     */
     suspend fun refreshForYou(
         day: TodayDayKind,
         now: ZonedDateTime,
     ): TodayOverview {
+        val cached = localSource.getOverview(day)?.takeIf { it.loadedAt == now }
+            ?: return getOverview(day, now)
+
         val range = TodayRange.forDay(day, now)
         val forYou = getForYouUseCase.getForYou(window = range.start..range.end)
-        val activities = localSource.getOverviewActivities()
+        val activities = cached.activities
 
+        localSource.retainOverview(day)
         localSource.setOverview(
-            activities = activities,
-            forYou = forYou,
+            day = day,
+            snapshot = cached.copy(forYou = forYou),
         )
 
         return TodayOverview.from(

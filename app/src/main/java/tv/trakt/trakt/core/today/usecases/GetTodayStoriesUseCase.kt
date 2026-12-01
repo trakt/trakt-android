@@ -1,6 +1,7 @@
 package tv.trakt.trakt.core.today.usecases
 
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import timber.log.Timber
@@ -42,17 +43,13 @@ internal class GetTodayStoriesUseCase(
         mode: MediaMode,
         day: TodayDayKind,
     ): ImmutableList<TodayStoryGroup> {
-        val stored = getStoredOverviewStories(mode)
-        if (stored.isNotEmpty()) return stored
+        val snapshot = localSource.getOverview(day)
+            ?: getOverviewUseCase.getOverview(day, nowLocal()).let { localSource.getOverview(day) }
+            ?: return persistentListOf()
 
-        getOverviewUseCase.getOverview(day, nowLocal())
-        return getStoredOverviewStories(mode)
-    }
-
-    private suspend fun getStoredOverviewStories(mode: MediaMode): ImmutableList<TodayStoryGroup> {
         return toStoryGroups(
-            forYou = localSource.getOverviewForYou(),
-            activities = localSource.getOverviewActivities(),
+            forYou = snapshot.forYou,
+            activities = snapshot.activities,
             mode = mode,
         )
     }
