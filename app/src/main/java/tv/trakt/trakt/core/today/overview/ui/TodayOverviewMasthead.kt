@@ -129,6 +129,11 @@ private fun TodayDayLinks(
             .horizontalScroll(rememberScrollState()),
     ) {
         TodayDayKind.entries.forEach { day ->
+            val chipContentColor = when (day) {
+                selected -> TraktTheme.colors.textPrimaryOnAccent
+                else -> TraktTheme.colors.textPrimary
+            }
+
             FilterChip(
                 selected = day == selected,
                 text = dayName(day),
@@ -141,7 +146,13 @@ private fun TodayDayLinks(
                                 modifier = Modifier
                                     .padding(start = 6.dp)
                                     .size(CountSkeletonWidth, CountSkeletonHeight)
-                                    .background(rememberShimmerColor(), SkeletonShape),
+                                    .background(
+                                        color = rememberShimmerColor(
+                                            initial = chipContentColor.copy(alpha = 0.3F),
+                                            target = chipContentColor.copy(alpha = 0.12F),
+                                        ),
+                                        shape = SkeletonShape,
+                                    ),
                             )
                         }
                         else -> Text(
@@ -158,11 +169,14 @@ private fun TodayDayLinks(
 }
 
 @Composable
-private fun rememberShimmerColor(): Color {
+private fun rememberShimmerColor(
+    initial: Color = TraktTheme.colors.skeletonContainer,
+    target: Color = TraktTheme.colors.skeletonShimmer,
+): Color {
     val color by rememberInfiniteTransition(label = "todayMastheadShimmer")
         .animateColor(
-            initialValue = TraktTheme.colors.skeletonContainer,
-            targetValue = TraktTheme.colors.skeletonShimmer,
+            initialValue = initial,
+            targetValue = target,
             animationSpec = infiniteRepeatable(
                 animation = tween(durationMillis = 1000),
                 repeatMode = RepeatMode.Reverse,
