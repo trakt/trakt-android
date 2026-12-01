@@ -337,13 +337,25 @@ private fun TodaySheetHeader(
             verticalArrangement = spacedBy(4.dp),
             modifier = Modifier.weight(1F),
         ) {
-            Text(
-                text = title,
-                style = TraktTheme.typography.heading5,
-                color = TraktTheme.colors.textPrimary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = spacedBy(6.dp),
+            ) {
+                Text(
+                    text = title,
+                    style = TraktTheme.typography.heading5,
+                    color = TraktTheme.colors.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1F, fill = false),
+                )
+                Icon(
+                    painter = painterResource(R.drawable.ic_chevron_right),
+                    contentDescription = null,
+                    tint = TraktTheme.colors.textPrimary,
+                    modifier = Modifier.size(16.dp),
+                )
+            }
             Text(
                 text = meta,
                 style = TraktTheme.typography.cardSubtitle,
@@ -361,12 +373,6 @@ private fun TodaySheetHeader(
                 }
             }
         }
-        Icon(
-            painter = painterResource(R.drawable.ic_chevron_right),
-            contentDescription = null,
-            tint = TraktTheme.colors.textPrimary,
-            modifier = Modifier.size(16.dp),
-        )
     }
 }
 
