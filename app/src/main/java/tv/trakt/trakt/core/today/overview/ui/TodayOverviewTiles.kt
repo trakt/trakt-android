@@ -1,13 +1,23 @@
 package tv.trakt.trakt.core.today.overview.ui
 
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.SpaceBetween
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -26,6 +36,12 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
+import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
+
+// Defaults of VerticalMediaCard, which the tiles render through.
+private val TileChipSpacing = 8.dp
+private val TileShape = RoundedCornerShape(15.dp)
+private val LineShape = RoundedCornerShape(100)
 
 @Composable
 internal fun TodayTitleTile(
@@ -109,6 +125,52 @@ internal fun TodayPersonTile(
         },
         modifier = modifier,
     )
+}
+
+/** Mirrors the tile layout, with real text styles for the footer lines, so loading does not shift rows. */
+@Composable
+internal fun TodayTileSkeleton(
+    width: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val color by rememberInfiniteTransition(label = "todayTileShimmer")
+        .animateColor(
+            initialValue = TraktTheme.colors.skeletonContainer,
+            targetValue = TraktTheme.colors.skeletonShimmer,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1000),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "todayTileShimmerColor",
+        )
+
+    Column(
+        verticalArrangement = spacedBy(TileChipSpacing),
+        modifier = modifier.width(width),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(VerticalImageAspectRatio)
+                .background(color, TileShape),
+        )
+        Column(verticalArrangement = spacedBy(1.dp)) {
+            Text(
+                text = "",
+                style = TraktTheme.typography.cardTitle,
+                modifier = Modifier
+                    .fillMaxWidth(0.66F)
+                    .background(color, LineShape),
+            )
+            Text(
+                text = "",
+                style = TraktTheme.typography.cardSubtitle,
+                modifier = Modifier
+                    .fillMaxWidth(0.4F)
+                    .background(color, LineShape),
+            )
+        }
+    }
 }
 
 @Composable

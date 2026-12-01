@@ -71,6 +71,7 @@ import tv.trakt.trakt.core.today.overview.ui.TodayOverviewTitleBar
 import tv.trakt.trakt.core.today.overview.ui.TodayPersonSheet
 import tv.trakt.trakt.core.today.overview.ui.TodayPersonTile
 import tv.trakt.trakt.core.today.overview.ui.TodayPlayButton
+import tv.trakt.trakt.core.today.overview.ui.TodayTileSkeleton
 import tv.trakt.trakt.core.today.overview.ui.TodayTitleSheet
 import tv.trakt.trakt.core.today.overview.ui.TodayTitleTile
 import tv.trakt.trakt.helpers.SimpleScrollConnection
@@ -80,7 +81,6 @@ import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
-import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.Instant
 import java.time.LocalDate
@@ -457,10 +457,7 @@ private fun LazyListScope.skeletonItems(
             key = { "skeleton-card-$it" },
             modifier = modifier,
         ) { _, width ->
-            VerticalMediaSkeletonCard(
-                width = width,
-                secondaryChip = true,
-            )
+            TodayTileSkeleton(width = width)
         }
     }
 }
