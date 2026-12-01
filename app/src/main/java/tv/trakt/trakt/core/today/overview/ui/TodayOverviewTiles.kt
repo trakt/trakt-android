@@ -44,7 +44,7 @@ private val TitleTileCorner = 18.dp
 private val PersonTileCorner = 15.dp
 private val TitleTileFooterOffset = 2.dp
 private val TileTitleSize = 13.sp
-private val TileSubtitleSize = 10.sp
+private val TileSubtitleSize = 11.sp
 private val LineShape = RoundedCornerShape(100)
 
 @Composable

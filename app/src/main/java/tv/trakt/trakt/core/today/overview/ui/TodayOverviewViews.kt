@@ -70,10 +70,7 @@ internal fun TodayOverviewHeading(
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .background(
-                                when (TraktTheme.colors.isLight) {
-                                    true -> TraktTheme.colors.accent
-                                    false -> TraktTheme.colors.accentPalette.shade400
-                                },
+                                TraktTheme.colors.accent,
                                 PillShape,
                             )
                             .defaultMinSize(minWidth = CountMinWidth)

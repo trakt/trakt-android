@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.today.overview
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -90,7 +89,6 @@ import java.time.Instant
 import java.time.LocalDate
 
 private const val GRID_COLUMNS = 2
-private val GroupingIconSize = 14.dp
 private const val CARD_SKELETON_COUNT = 6
 private const val REFRESHING_ALPHA = 0.5F
 
@@ -190,6 +188,7 @@ private fun TodayOverviewContent(
             TodayPlayButton(
                 text = stringResource(R.string.button_text_play_all_stories),
                 onClick = { onPlayClick(key) },
+                modifier = Modifier.padding(end = 1.dp),
             )
         }
     }
@@ -230,7 +229,7 @@ private fun TodayOverviewContent(
                     onDayClick = onDayClick,
                     modifier = Modifier
                         .padding(horizontal = horizontalPadding)
-                        .padding(top = 8.dp, bottom = 10.dp),
+                        .padding(top = 8.dp, bottom = 9.dp),
                 )
             }
 
@@ -260,7 +259,7 @@ private fun TodayOverviewContent(
                         onUserClick = onUserClick,
                         modifier = bodyModifier
                             .fillMaxWidth()
-                            .padding(top = 8.dp, bottom = TraktTheme.spacing.mainListVerticalSpace),
+                            .padding(top = 4.dp, bottom = TraktTheme.spacing.mainListVerticalSpace),
                     )
                 }
             }
@@ -432,7 +431,7 @@ private fun LazyListScope.skeletonItems(
         TodayOverviewHeroSkeleton(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(top = 8.dp, bottom = TraktTheme.spacing.mainListVerticalSpace),
+                .padding(top = 4.dp, bottom = TraktTheme.spacing.mainListVerticalSpace),
         )
     }
     item(key = "friends-heading") {
@@ -483,39 +482,37 @@ private fun TodayGroupingFilters(
         TodayGrouping.entries.forEach { grouping ->
             FilterChip(
                 selected = grouping == value,
-                text = groupingName(grouping),
+                text = stringResource(
+                    when (grouping) {
+                        TodayGrouping.Title -> R.string.option_text_today_by_title
+                        TodayGrouping.Person -> R.string.option_text_today_by_person
+                        TodayGrouping.Time -> R.string.option_text_today_by_time
+                    },
+                ),
                 leadingContent = {
                     Icon(
-                        painter = painterResource(groupingIcon(grouping)),
+                        painter = painterResource(
+                            when (grouping) {
+                                TodayGrouping.Title -> R.drawable.ic_shows_movies
+                                TodayGrouping.Person -> R.drawable.ic_person
+                                TodayGrouping.Time -> R.drawable.ic_clock
+                            },
+                        ),
                         contentDescription = null,
                         tint = TraktTheme.colors.textPrimaryOnAccent,
-                        modifier = Modifier.size(GroupingIconSize),
+                        modifier = Modifier.size(
+                            when (grouping) {
+                                TodayGrouping.Title -> 14.dp
+                                TodayGrouping.Person -> 16.dp
+                                TodayGrouping.Time -> 15.dp
+                            },
+                        ),
                     )
                 },
                 onClick = { onChange(grouping) },
             )
         }
     }
-}
-
-@DrawableRes
-private fun groupingIcon(grouping: TodayGrouping): Int {
-    return when (grouping) {
-        TodayGrouping.Title -> R.drawable.ic_shows_movies
-        TodayGrouping.Person -> R.drawable.ic_person
-        TodayGrouping.Time -> R.drawable.ic_clock
-    }
-}
-
-@Composable
-private fun groupingName(grouping: TodayGrouping): String {
-    return stringResource(
-        when (grouping) {
-            TodayGrouping.Title -> R.string.option_text_today_by_title
-            TodayGrouping.Person -> R.string.option_text_today_by_person
-            TodayGrouping.Time -> R.string.option_text_today_by_time
-        },
-    )
 }
 
 @Composable
@@ -630,20 +627,6 @@ private fun ByPersonWithoutTopStoryPreview() {
         TodayOverviewState(
             grouping = TodayGrouping.Person,
             overview = PreviewOverview.copy(hero = null),
-            dayCounts = PreviewDayCounts,
-            loading = LoadingState.Done,
-        ),
-    )
-}
-
-@PreviewTraktLightDark
-@Composable
-private fun ByTimeYesterdayPreview() {
-    PreviewContent(
-        TodayOverviewState(
-            day = TodayDayKind.Yesterday,
-            grouping = TodayGrouping.Time,
-            overview = PreviewOverview.copy(forYou = persistentListOf()),
             dayCounts = PreviewDayCounts,
             loading = LoadingState.Done,
         ),
