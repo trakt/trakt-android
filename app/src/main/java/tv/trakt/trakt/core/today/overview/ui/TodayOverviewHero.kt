@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -73,6 +75,7 @@ internal fun TodayOverviewHero(
 
     Box(
         modifier = modifier
+            .shadow(TraktTheme.colors.shadowDynamicDefault, HeroShape)
             .clip(HeroShape)
             .background(container)
             .border(BorderWidth, TraktTheme.colors.accent, HeroShape),
@@ -143,6 +146,7 @@ internal fun TodayOverviewHero(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = spacedBy(6.dp),
+                    modifier = Modifier.heightIn(min = 16.dp),
                 ) {
                     Text(
                         text = when {

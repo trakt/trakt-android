@@ -30,7 +30,7 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val HeadingMinHeight = 40.dp
-private val CountMinWidth = 20.dp
+private val CountMinWidth = 26.dp
 private val PillShape = RoundedCornerShape(50)
 
 @Composable
@@ -68,11 +68,11 @@ internal fun TodayOverviewHeading(
                     Text(
                         text = count.toString(),
                         style = TraktTheme.typography.meta,
-                        color = TraktTheme.colors.textPrimaryOnAccent,
+                        color = TraktTheme.colors.chipContent,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .background(
-                                TraktTheme.colors.accent,
+                                TraktTheme.colors.chipContainer,
                                 PillShape,
                             )
                             .defaultMinSize(minWidth = CountMinWidth)

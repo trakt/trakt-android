@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
@@ -63,6 +64,7 @@ internal fun TodayForYouRow(
                 modifier = Modifier
                     .width(TraktTheme.size.verticalMediumMediaCardSize - 1.dp)
                     .aspectRatio(POSTER_RATIO)
+                    .shadow(TraktTheme.colors.shadowDynamicSmall, PosterShape)
                     .clip(PosterShape)
                     .background(TraktTheme.colors.placeholderContainer),
             )
