@@ -303,7 +303,7 @@ private fun TodayOverviewContent(
                                 section = section,
                                 today = state.now.toLocalDate(),
                                 modifier = bodyModifier.padding(
-                                    top = if (index == 0) 0.dp else 16.dp,
+                                    top = if (index == 0) 6.dp else 16.dp,
                                     bottom = 4.dp,
                                 ),
                             )
