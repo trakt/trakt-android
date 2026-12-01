@@ -1,5 +1,10 @@
 package tv.trakt.trakt.core.today.overview
 
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -78,6 +83,7 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
+import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.Instant
@@ -88,7 +94,9 @@ private const val CARD_SKELETON_COUNT = 6
 private const val REFRESHING_ALPHA = 0.5F
 
 private val CardShape = RoundedCornerShape(16.dp)
-private val HeroSkeletonHeight = 220.dp
+
+// Hero padding, faces row, gap and poster height, so the loaded hero does not shift the page.
+private val HeroSkeletonHeight = 236.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -415,43 +423,72 @@ private fun LazyListScope.skeletonItems(
     modifier: Modifier,
     onGroupingClick: (TodayGrouping) -> Unit,
 ) {
-    item(key = "skeleton-hero") {
-        Column(
-            verticalArrangement = spacedBy(8.dp),
-            modifier = modifier.padding(bottom = TraktTheme.spacing.mainListVerticalSpace),
-        ) {
-            TodayOverviewHeading(text = stringResource(R.string.text_today_top_story))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(HeroSkeletonHeight)
-                    .background(TraktTheme.colors.skeletonContainer, CardShape),
-            )
-        }
+    item(key = "hero-heading") {
+        TodayOverviewHeading(
+            text = stringResource(R.string.text_today_top_story),
+            modifier = modifier,
+        )
     }
-    item(key = "skeleton-friends-heading") {
+    item(key = "hero") {
+        TodayHeroSkeleton(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp, bottom = TraktTheme.spacing.mainSectionVerticalSpace),
+        )
+    }
+    item(key = "friends-heading") {
         TodayOverviewHeading(
             text = stringResource(R.string.text_today_from_friends),
             modifier = modifier,
         )
     }
-    item(key = "skeleton-friends-grouping") {
+    item(key = "friends-grouping") {
         TodayGroupingFilters(
             value = grouping,
             onChange = onGroupingClick,
             modifier = modifier,
         )
     }
-    gridItems(
-        items = (0 until CARD_SKELETON_COUNT).map { it.toString() },
-        key = { "skeleton-card-$it" },
-        modifier = modifier,
-    ) { _, width ->
-        VerticalMediaSkeletonCard(
-            width = width,
-            secondaryChip = true,
-        )
+    when (grouping) {
+        TodayGrouping.Time -> items(
+            count = CARD_SKELETON_COUNT,
+            key = { "skeleton-feed-$it" },
+        ) {
+            PanelMediaSkeletonCard(
+                modifier = modifier.padding(vertical = 6.dp),
+            )
+        }
+        TodayGrouping.Title, TodayGrouping.Person -> gridItems(
+            items = (0 until CARD_SKELETON_COUNT).map { it.toString() },
+            key = { "skeleton-card-$it" },
+            modifier = modifier,
+        ) { _, width ->
+            VerticalMediaSkeletonCard(
+                width = width,
+                secondaryChip = true,
+            )
+        }
     }
+}
+
+@Composable
+private fun TodayHeroSkeleton(modifier: Modifier = Modifier) {
+    val color by rememberInfiniteTransition(label = "todayHeroShimmer")
+        .animateColor(
+            initialValue = TraktTheme.colors.skeletonContainer,
+            targetValue = TraktTheme.colors.skeletonShimmer,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1000),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "todayHeroShimmerColor",
+        )
+
+    Box(
+        modifier = modifier
+            .height(HeroSkeletonHeight)
+            .background(color, CardShape),
+    )
 }
 
 @Composable
