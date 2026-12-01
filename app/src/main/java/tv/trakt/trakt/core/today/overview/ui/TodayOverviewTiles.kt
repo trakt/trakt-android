@@ -40,8 +40,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 
 private val TileChipSpacing = 8.dp
-private val TitleTileCorner = 18.dp
-private val PersonTileCorner = 15.dp
+private val TileCorner = 18.dp
 private val TitleTileFooterOffset = 2.dp
 private val TileTitleSize = 13.sp
 private val TileSubtitleSize = 11.sp
@@ -65,7 +64,7 @@ internal fun TodayTitleTile(
         width = width,
         more = false,
         watched = isWatchedToo,
-        corner = TitleTileCorner,
+        corner = TileCorner,
         chipSpacing = TileChipSpacing,
         onClick = onClick,
         onLongClick = onClick,
@@ -118,7 +117,7 @@ internal fun TodayPersonTile(
         width = width,
         more = false,
         watched = isWatchedToo,
-        corner = PersonTileCorner,
+        corner = TileCorner,
         chipSpacing = TileChipSpacing,
         onClick = onClick,
         onLongClick = onClick,
@@ -170,7 +169,7 @@ internal fun TodayTileSkeleton(
                 .aspectRatio(VerticalImageAspectRatio)
                 .background(
                     color = color,
-                    shape = RoundedCornerShape(if (isTitle) TitleTileCorner else PersonTileCorner),
+                    shape = RoundedCornerShape(TileCorner),
                 ),
         )
         Column(

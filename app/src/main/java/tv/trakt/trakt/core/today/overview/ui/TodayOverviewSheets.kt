@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -78,8 +79,8 @@ private val GrayscaleFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setT
 private val HandleShape = RoundedCornerShape(100)
 private val PosterShape = RoundedCornerShape(12.dp)
 private val HeaderPosterWidth = 80.dp
-private val RowPosterWidth = 40.dp
-private val AvatarSize = 48.dp
+private val RowPosterWidth = 52.dp
+private val AvatarSize = 52.dp
 private val HeaderAvatarSize = 56.dp
 private val PlayButtonHeight = 40.dp
 
@@ -178,7 +179,13 @@ private fun TodayTitleSheetView(
             title = story.media.title,
             meta = mediaMeta(story.media),
             onClick = onHeaderClick,
-            lead = { TodaySheetPoster(url = story.media.images?.getPosterUrl(), width = HeaderPosterWidth) },
+            lead = {
+                TodaySheetPoster(
+                    url = story.media.images?.getPosterUrl(),
+                    width = HeaderPosterWidth,
+                    shadow = TraktTheme.colors.shadowLarge,
+                )
+            },
             badges = {
                 TodayFaces(users = story.users)
                 Spacer(modifier = Modifier.weight(1F))
@@ -204,6 +211,7 @@ private fun TodayTitleSheetView(
                 TodayActionPanel(
                     title = action.user.displayName,
                     action = action,
+                    footerPadding = 1.dp,
                     lead = {
                         UserAvatar(
                             user = action.user,
@@ -265,6 +273,12 @@ private fun TodayPersonSheetView(
                 TodayActionPanel(
                     title = entry.media.title,
                     action = entry.action,
+                    padding = PaddingValues(
+                        start = 7.dp,
+                        top = 7.dp,
+                        end = 16.dp,
+                        bottom = 7.dp,
+                    ),
                     lead = {
                         TodaySheetPoster(
                             url = entry.media.images?.getPosterUrl(),
@@ -403,6 +417,13 @@ private fun TodayPanels(content: @Composable () -> Unit) {
 private fun TodayActionPanel(
     title: String,
     action: TodayFriendAction,
+    padding: PaddingValues = PaddingValues(
+        start = 12.dp,
+        top = 12.dp,
+        end = 16.dp,
+        bottom = 12.dp,
+    ),
+    footerPadding: Dp = 12.dp,
     lead: @Composable () -> Unit,
 ) {
     Row(
@@ -412,12 +433,7 @@ private fun TodayActionPanel(
             .fillMaxWidth()
             .shadow(TraktTheme.colors.shadowDynamicSmall, PanelShape)
             .background(TraktTheme.colors.dialogOnContainer, PanelShape)
-            .padding(
-                start = 12.dp,
-                top = 12.dp,
-                end = 16.dp,
-                bottom = 12.dp,
-            ),
+            .padding(padding),
     ) {
         lead()
         Column(
@@ -454,6 +470,7 @@ private fun TodayActionPanel(
                         color = TraktTheme.colors.textSecondary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = footerPadding),
                     )
                 }
                 action.rating?.let {
@@ -469,9 +486,10 @@ private fun TodayActionPanel(
 
 @Composable
 private fun TodaySheetPoster(
+    modifier: Modifier = Modifier,
     url: String?,
     width: Dp,
-    modifier: Modifier = Modifier,
+    shadow: Dp = 0.dp,
 ) {
     AsyncImage(
         model = url,
@@ -480,7 +498,7 @@ private fun TodaySheetPoster(
         modifier = modifier
             .width(width)
             .aspectRatio(POSTER_RATIO)
-            .shadow(TraktTheme.colors.shadowLarge, PosterShape)
+            .shadow(shadow, PosterShape)
             .clip(PosterShape)
             .background(TraktTheme.colors.placeholderContainer),
     )

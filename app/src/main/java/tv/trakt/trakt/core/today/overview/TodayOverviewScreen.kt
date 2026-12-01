@@ -389,7 +389,8 @@ private fun TodayOverviewContent(
                         ),
                         style = TraktTheme.typography.paragraphSmall,
                         color = TraktTheme.colors.textSecondary,
-                        modifier = bodyModifier,
+                        modifier = bodyModifier
+                            .padding(top = 4.dp),
                     )
                 }
             }
