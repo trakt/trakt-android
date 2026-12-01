@@ -79,6 +79,8 @@ internal fun createEffectPainter(seeded: SeededEffect): EffectPainter? {
         Kind.Fog -> FogPainter(effect)
         Kind.Flare -> FlarePainter(effect, seed)
         Kind.Lightning -> LightningPainter(effect, seed)
-        Kind.Haze, Kind.Flicker, Kind.Glow, Kind.Bulbs, Kind.Shimmer, Kind.Foil -> null
+        Kind.Haze, Kind.Flicker, Kind.Glow, Kind.Bulbs, Kind.Shimmer, Kind.Foil,
+        Kind.Wind, Kind.Water, Kind.Steam, Kind.Neon, Kind.Energy, Kind.Light,
+        -> null
     }
 }

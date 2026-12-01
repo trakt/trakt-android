@@ -55,7 +55,8 @@ internal fun DrawScope.drawEffect(
         Kind.Foil -> mask?.let { drawFoil(it, intensity, frame) }
         Kind.Shimmer -> mask?.let { drawShimmer(it, intensity, frame) }
         Kind.Embers, Kind.Rain, Kind.Twinkle, Kind.Snow, Kind.Fireflies, Kind.Dust,
-        Kind.Fog, Kind.Lightning, Kind.Flare,
+        Kind.Fog, Kind.Lightning, Kind.Flare, Kind.Wind, Kind.Water, Kind.Steam, Kind.Neon,
+        Kind.Energy, Kind.Light,
         -> Unit
     }
 }

@@ -27,6 +27,7 @@ data class LivingPosterEffect(
         val value: String,
         val hasColor: Boolean = false,
         val hasBox: Boolean = false,
+        val motion: Motion? = null,
     ) {
         Embers("embers", hasColor = true, hasBox = true),
         Rain("rain"),
@@ -43,6 +44,18 @@ data class LivingPosterEffect(
         Flare("flare"),
         Shimmer("shimmer"),
         Foil("foil"),
+        Wind("wind", motion = Motion.Mapped),
+        Water("water", motion = Motion.Mapped),
+        Steam("steam", motion = Motion.Mapped),
+        Neon("neon", motion = Motion.Mapped),
+        Energy("energy", motion = Motion.Mapped),
+        Light("light", hasColor = true, motion = Motion.Unmapped),
+    }
+
+    /** Motion effects move the poster layers; [Mapped] ones need the poster's motion map. */
+    enum class Motion {
+        Mapped,
+        Unmapped,
     }
 
     enum class MaskSource(
@@ -73,6 +86,12 @@ data class LivingPosterEffect(
     val isMasked: Boolean
         get() = kind == Kind.Shimmer || kind == Kind.Foil
 
+    val isMotion: Boolean
+        get() = kind.motion != null
+
+    val isMappedMotion: Boolean
+        get() = kind.motion == Motion.Mapped
+
     companion object {
         /** Parses one `[kind, color, intensity, box, extra]` manifest tuple. Unknown kinds give null. */
         fun fromDto(tuple: JsonElement): LivingPosterEffect? {
@@ -98,7 +117,7 @@ data class LivingPosterEffect(
                     if (points.isEmpty()) null else effect.copy(points = points)
                 }
 
-                Kind.Flare -> {
+                Kind.Flare, Kind.Light -> {
                     val at = extra.toPoint() ?: return null
                     effect.copy(at = at)
                 }
@@ -111,6 +130,7 @@ data class LivingPosterEffect(
 
                 Kind.Embers, Kind.Rain, Kind.Lightning, Kind.Twinkle, Kind.Fog, Kind.Haze,
                 Kind.Snow, Kind.Fireflies, Kind.Dust, Kind.Flicker, Kind.Glow,
+                Kind.Wind, Kind.Water, Kind.Steam, Kind.Neon, Kind.Energy,
                 -> {
                     effect
                 }

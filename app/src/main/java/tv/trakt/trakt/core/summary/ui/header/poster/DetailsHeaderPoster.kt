@@ -137,7 +137,7 @@ fun DetailsHeaderPoster(
                 val overlayAlpha = remember { Animatable(0F) }
 
                 LaunchedEffect(overlayReady) {
-                    val overlaySpec = tween<Float>(1000, easing = FastOutSlowInEasing)
+                    val overlaySpec = tween<Float>(1200, easing = FastOutSlowInEasing)
                     when {
                         !overlayReady -> {
                             overlayAlpha.animateTo(0F, overlaySpec)

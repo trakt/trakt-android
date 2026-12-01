@@ -18,6 +18,7 @@ private const val FLARE_SHIFT = -0.6F
 private const val FRONT_SHIFT = 1F
 private const val PAINTED_BASE_SEED = 42
 private const val PAINTED_SEED_STEP = 101
+private const val TITLE_SHIFT = 0.99F
 
 /** Where a painted effect draws: over the background, behind the figures, on their edges or in front of them. */
 internal enum class EffectPlane {
@@ -45,6 +46,13 @@ internal data class EffectSourceKeys(
     val figures: String?,
 )
 
+/** A motion effect and the poster's motion map, which [LivingPosterEffect.isMappedMotion] effects read. */
+@Immutable
+internal data class LayerMotion(
+    val effect: LivingPosterEffect,
+    val mapUrl: String?,
+)
+
 @Immutable
 internal sealed interface LivingPosterStackItem {
     val key: String
@@ -56,6 +64,14 @@ internal sealed interface LivingPosterStackItem {
         override val shift: Float,
         val url: String,
         val isCutout: Boolean,
+        val motion: LayerMotion? = null,
+    ) : LivingPosterStackItem
+
+    @Immutable
+    data class Steam(
+        override val key: String,
+        override val shift: Float,
+        val motion: LayerMotion,
     ) : LivingPosterStackItem
 
     @Immutable
@@ -143,6 +159,34 @@ private fun isCutoutLayer(
 
 private fun layerKey(index: Int): String = "layer-$index"
 
+private fun LivingPoster.toLayerMotion(): LayerMotion? {
+    val effect = effects.firstOrNull { it.isMotion } ?: return null
+    if (effect.isMappedMotion && motion == null) return null
+
+    return LayerMotion(
+        effect = effect,
+        mapUrl = if (effect.isMappedMotion) motion else null,
+    )
+}
+
+/** Wind, water and energy move every layer but the title; neon lights all signs, light only the background. */
+private fun motionLayerIndexes(
+    kind: Kind,
+    shifts: List<Float>,
+): Set<Int> {
+    val indexes = shifts.indices
+
+    return when (kind) {
+        Kind.Light -> indexes.take(1).toSet()
+        Kind.Neon -> indexes.toSet()
+        Kind.Wind, Kind.Water, Kind.Energy -> indexes.filter { shifts[it] < TITLE_SHIFT }.toSet()
+        Kind.Steam, Kind.Embers, Kind.Rain, Kind.Lightning, Kind.Twinkle, Kind.Fog, Kind.Haze,
+        Kind.Snow, Kind.Fireflies, Kind.Dust, Kind.Flicker, Kind.Glow, Kind.Bulbs, Kind.Flare,
+        Kind.Shimmer, Kind.Foil,
+        -> emptySet()
+    }
+}
+
 private fun LivingPoster.toEffectItem(
     effect: LivingPosterEffect,
     key: String,
@@ -195,7 +239,23 @@ internal fun LivingPoster.toStack(): ImmutableList<LivingPosterStackItem> {
     val (flares, unshifted) = painted.partition { it.effect.kind == Kind.Flare }
     val ambient = effects.filter { it.isAmbientBehind }
     val onBackground = effects.filter { it.isOnBackground }
-    val front = effects.filter { !it.isPainted && !it.isAmbientBehind && !it.isOnBackground }
+    val front = effects.filter {
+        !it.isPainted && !it.isAmbientBehind && !it.isOnBackground && !it.isMotion
+    }
+
+    val motion = toLayerMotion()
+    val motionLayers = motion
+        ?.let { motionLayerIndexes(it.effect.kind, layers.map(LivingPoster.Layer::shift)) }
+        .orEmpty()
+    val steam = motion
+        ?.takeIf { it.effect.kind == Kind.Steam }
+        ?.let {
+            LivingPosterStackItem.Steam(
+                key = "steam",
+                shift = (layers.getOrNull(1) ?: layers.firstOrNull())?.shift ?: 0F,
+                motion = it,
+            )
+        }
 
     val figuresIndex = layers.indexOfFirst {
         LivingPosterLayerRole.fromShift(it.shift) == LivingPosterLayerRole.Figures
@@ -250,9 +310,10 @@ internal fun LivingPoster.toStack(): ImmutableList<LivingPosterStackItem> {
             shift = layer.shift,
             url = layer.url,
             isCutout = isCutoutLayer(layer.shift, index, layers.size),
+            motion = motion?.takeIf { index in motionLayers },
         )
         val backgroundEffects = when (index) {
-            0 -> backdrop + onBackground.mapIndexed { position, effect ->
+            0 -> backdrop + listOfNotNull(steam) + onBackground.mapIndexed { position, effect ->
                 toEffectItem(effect, key = "background-${effect.kind.value}-$position", shift = backgroundShift)
             }
 
