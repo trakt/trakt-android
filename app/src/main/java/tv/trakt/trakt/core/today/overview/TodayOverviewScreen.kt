@@ -302,7 +302,7 @@ private fun TodayOverviewContent(
                             TodayFeedSectionHeading(
                                 section = section,
                                 today = state.now.toLocalDate(),
-                                modifier = bodyModifier.padding(top = 8.dp, bottom = 4.dp),
+                                modifier = bodyModifier.padding(top = 16.dp, bottom = 4.dp),
                             )
                         }
                         items(

@@ -17,7 +17,10 @@ import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
+import tv.trakt.trakt.common.helpers.extensions.relativePastDateString
 import tv.trakt.trakt.common.helpers.extensions.rememberAppLocale
+import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.User
@@ -29,11 +32,11 @@ import tv.trakt.trakt.core.today.stories.ui.TodayCommentBubble
 import tv.trakt.trakt.core.today.stories.ui.TodayMilestoneChip
 import tv.trakt.trakt.core.today.stories.ui.TodayRatingTag
 import tv.trakt.trakt.core.today.stories.ui.friendActionLabel
-import tv.trakt.trakt.core.today.stories.ui.friendActionTime
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
+import java.time.Instant
 import java.time.LocalDate
 import java.time.format.TextStyle
 
@@ -54,14 +57,14 @@ internal fun TodayFeedSectionHeading(
     )
 
     Text(
-        text = stringResource(
-            R.string.text_today_section_day_part,
-            when (section.day) {
-                today -> stringResource(R.string.option_text_today_day_today)
-                else -> section.day.dayOfWeek.getDisplayName(TextStyle.FULL, locale)
-            },
-            part,
-        ),
+        text = when (section.day) {
+            today -> part
+            else -> stringResource(
+                R.string.text_today_section_day_part,
+                section.day.dayOfWeek.getDisplayName(TextStyle.FULL, locale),
+                part,
+            )
+        },
         style = TraktTheme.typography.heading6,
         color = TraktTheme.colors.textSecondary,
         modifier = modifier,
@@ -107,13 +110,15 @@ internal fun TodayFeedEntry(
                                 milestone = it,
                             )
                         }
-                        Text(
-                            text = friendActionTime(action.activityAt),
-                            style = TraktTheme.typography.cardSubtitle,
-                            color = TraktTheme.colors.textSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                        pastDayLabel(action.activityAt)?.let {
+                            Text(
+                                text = it,
+                                style = TraktTheme.typography.cardSubtitle,
+                                color = TraktTheme.colors.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
 
                     Column(
@@ -138,6 +143,14 @@ internal fun TodayFeedEntry(
             TodayCommentBubble(comment = it)
         }
     }
+}
+
+/** Section headings already place an entry within its day, so only older days are labelled. */
+@Composable
+private fun pastDayLabel(activityAt: Instant): String? {
+    val local = activityAt.toLocal()
+    if (local.toLocalDate() == nowLocalDay()) return null
+    return local.relativePastDateString()
 }
 
 private val PreviewComment = FollowingActivity.Detail.Comment(
