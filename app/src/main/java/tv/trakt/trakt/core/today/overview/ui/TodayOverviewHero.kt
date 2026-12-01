@@ -31,11 +31,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.core.home.sections.activity.views.ActivityItemRating
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.stories.ui.TodayFaces
 import tv.trakt.trakt.core.today.stories.ui.TodayMilestoneChip
@@ -67,6 +69,7 @@ internal fun TodayOverviewHero(
     val container = TraktTheme.colors.panelCardContainer
     val latest = story.actions.firstOrNull()
     val onlyUser = story.users.singleOrNull()
+    val latestRating = latest?.rating.takeIf { onlyUser != null }
 
     Box(
         modifier = modifier
@@ -137,20 +140,32 @@ internal fun TodayOverviewHero(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    text = when {
-                        story.users.size > 1 -> stringResource(
-                            R.string.text_today_friends_watched,
-                            story.users.size,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = spacedBy(6.dp),
+                ) {
+                    Text(
+                        text = when {
+                            story.users.size > 1 -> stringResource(
+                                R.string.text_today_friends_watched,
+                                story.users.size,
+                            )
+                            latest != null -> friendActionText(latest)
+                            else -> ""
+                        },
+                        style = TraktTheme.typography.cardSubtitle,
+                        color = TraktTheme.colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1F, fill = false),
+                    )
+                    latestRating?.let {
+                        ActivityItemRating(
+                            rating10 = it.toFloat(),
+                            starSize = 14.dp,
                         )
-                        latest != null -> friendActionText(latest)
-                        else -> ""
-                    },
-                    style = TraktTheme.typography.cardSubtitle,
-                    color = TraktTheme.colors.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                    }
+                }
                 if (isWatchedToo) {
                     TodayWatchedTooTag(full = true, modifier = Modifier.padding(top = 4.dp))
                 }
@@ -217,7 +232,10 @@ private fun Preview() {
 private fun NoMilestonePreview() {
     TraktThemePreview {
         TodayOverviewHero(
-            story = PreviewTodayStory.copy(milestone = null),
+            story = PreviewTodayStory.copy(
+                actions = persistentListOf(PreviewTodayAction.copy(watchRating = null)),
+                milestone = null,
+            ),
             isWatchedToo = false,
         )
     }
