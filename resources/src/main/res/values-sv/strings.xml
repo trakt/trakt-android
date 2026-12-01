@@ -1175,10 +1175,10 @@
   <string name="hype_tier_cant_wait">Kan inte vänta</string>
   <string name="hype_tier_looking_good">Ser lovande ut</string>
   <string name="image_alt_comment_gif">GIF bifogad till kommentaren</string>
-  <string name="image_alt_hype_score">%d %% hype för dig</string>
+  <string name="image_alt_hype_score">%d % hype för dig</string>
   <string name="image_alt_hype_unknown">Ingen hype-poäng för dig än</string>
   <string name="image_alt_list_preview_poster">Affisch för ett objekt i %s</string>
-  <string name="image_alt_match_score">%d %% matchning för dig</string>
+  <string name="image_alt_match_score">%d % matchning för dig</string>
   <string name="image_alt_match_unknown">Ingen matchningspoäng för dig än</string>
   <string name="image_alt_media_poster">\"%s\" affisch</string>
   <string name="image_alt_person_headshot">Porträtt av %s</string>
@@ -1586,7 +1586,7 @@
   <string name="match_label_soulmates">Själsfränder</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Matchning:</string>
-  <string name="match_pill_aria_label">%1$d%% match, %2$s. Öppna matchningsdetaljer.</string>
+  <string name="match_pill_aria_label">%1$d% match, %2$s. Öppna matchningsdetaljer.</string>
   <string name="match_pill_loading_aria_label">Beräknar kompatibilitetspoäng</string>
   <string name="match_tier_good_fit">Bra match</string>
   <string name="match_tier_maybe">Kanske</string>
@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Aktivera kontroller för att dölja eller visa konfigurerbara sektioner i hela appen.</string>
   <string name="preview_feature_description_insights_card">Visar hur hypad en titel är och hur väl den matchar din smak i sektionen Insikter på film- och seriesidor.</string>
   <string name="preview_feature_description_living_poster">Topptitlar får en affisch som lutar med din pekare, med lager som rör sig på olika djup och atmosfäriska effekter såsom dimma, glöd och snö.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Visar din månadsöversikt i dess nya design, för gratis- och VIP-medlemmar.</string>
   <string name="preview_feature_description_movie_lore">Lägger till en \"Innan du tittar\"-knapp på en filmsida. Den förklarar förutsättningarna utan att avslöja handlingen, anger om du behöver se de tidigare filmerna först och sammanfattar dem.</string>
   <string name="preview_feature_description_personalized_related">Sorterar relaterade titlar på film- och seriesidor efter vad du gillar. Växla mellan För dig och Standard ovanför listan.</string>
   <string name="preview_feature_description_rewatch">Starta omtittningssessioner för serier du redan har sett, checka in eller markera avsnitt som sedda direkt från sessionslådan.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Redigeringsläge</string>
   <string name="preview_feature_title_insights_card">Hype- och matchningsmätare</string>
   <string name="preview_feature_title_living_poster">Levande affischer</string>
-  <string name="preview_feature_title_month_in_review_redesign">Ny månadsöversikt</string>
   <string name="preview_feature_title_movie_lore">Innan du tittar</string>
   <string name="preview_feature_title_personalized_related">Relaterade titlar för dig</string>
   <string name="preview_feature_title_rewatch">Omtittning</string>
@@ -1912,7 +1910,7 @@
   <string name="tag_media_sync_webhook_only">Endast Webhook</string>
   <string name="tag_mixtape_different_mood">Annan känsla</string>
   <string name="tag_mixtape_kept">Behållen</string>
-  <string name="tag_mixtape_match">%s%% matchning</string>
+  <string name="tag_mixtape_match">%s% matchning</string>
   <string name="tag_mixtape_tap_details">Tryck för detaljer</string>
   <string name="tag_text_award_nominee">Nominerad</string>
   <string name="tag_text_award_pending">Nominerad</string>
@@ -2220,7 +2218,7 @@
   <string name="text_history_sync_filter">Synkroniserings-ID %d</string>
   <string name="text_history_sync_filter_with_source">Synkroniserings-ID %1$d (%2$s)</string>
   <string name="text_hype_lists">En av de mest listade kommande titlarna</string>
-  <string name="text_hype_lists_badge">Topp %s%%</string>
+  <string name="text_hype_lists_badge">Topp %s%</string>
   <string name="text_hype_lists_detail">Folk fortsätter lägga till den på sina listor</string>
   <string name="text_hype_out_on">Släpps %s</string>
   <string name="text_hype_series_about">Ungefär som du brukar</string>
@@ -2312,7 +2310,7 @@
   <string name="text_match_basis_free">Din poäng är gratis. Skälen bakom är en VIP-funktion.</string>
   <string name="text_match_basis_history">Baserat på vad du sett, betygsatt och favoritmarkerat.</string>
   <string name="text_match_because_liked">Eftersom du gillade</string>
-  <string name="text_match_better_than">Bättre matchning för dig än %d %% av titlarna</string>
+  <string name="text_match_better_than">Bättre matchning för dig än %d % av titlarna</string>
   <string name="text_match_not_enough_data">Inte tillräckligt med data för att matcha detta med dig än.</string>
   <string name="text_match_rating_liked">Gillad på Trakt</string>
   <string name="text_match_rating_loved">Älskad på Trakt</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Timmar</string>
   <string name="yir_2024_stats_card_plays">%s Visningar</string>
   <string name="yir_2024_stats_intro_movies">Under %d tittade du på</string>
-  <string name="yir_2024_stats_intro_movies_monthly">Under %s tittade du på</string>
   <string name="yir_2024_stats_intro_shows">Under %d tittade du på</string>
-  <string name="yir_2024_stats_intro_shows_monthly">Under %s tittade du på</string>
-  <string name="yir_2024_stats_most_active_day">Din mest aktiva dag var <b>%1$s</b> med <b>%2$s visningar</b></string>
   <string name="yir_2024_stats_most_active_week">Din mest aktiva vecka var <b>%1$s - %2$s</b> med <b>%3$s visningar</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Den mest populära tiden du tittade var <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Per dag</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Timmar</string>
   <string name="yir_2024_stats_tooltip_plays">%s Visningar</string>
   <string name="yir_2024_stats_tooltip_week_label">Vecka %s</string>
-  <string name="yir_2024_streaming_intro">Tillgänglighet på</string>
-  <string name="yir_2024_streaming_service_count">Antal tjänster</string>
-  <string name="yir_2024_streaming_title">Streamingtjänster</string>
   <string name="yir_2024_studio_count">Antal studior</string>
   <string name="yir_2024_thanks_copy_directed">Du gjorde ett episkt jobb med att regissera <b>%1$d</b>. Här är en ännu bättre uppföljare under <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Fortsätt din resa. Prova att titta på en av dessa populära serier eller filmer.</string>
@@ -3325,7 +3317,7 @@
   <string name="yir_2026_preview_runner_none">Ingen (ingen hybrid)</string>
   <string name="yir_2026_preview_runner_up">Andraplats</string>
   <string name="yir_2026_preview_title">Personaförhandsvisning</string>
-  <string name="yir_2026_rarity">Endast %1$d%% är %2$s</string>
+  <string name="yir_2026_rarity">Endast %1$d% är %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Litegrann %s</string>
   <string name="yir_2026_reel_and_you_are">Och du är</string>
   <string name="yir_2026_reel_but_mostly">Men mestadels</string>

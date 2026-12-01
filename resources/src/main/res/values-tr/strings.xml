@@ -1175,10 +1175,10 @@
   <string name="hype_tier_cant_wait">Sabırsızlıkla bekleniyor</string>
   <string name="hype_tier_looking_good">İyi görünüyor</string>
   <string name="image_alt_comment_gif">Yoruma eklenmiş GIF</string>
-  <string name="image_alt_hype_score">Sizin için %d%% beklenti</string>
+  <string name="image_alt_hype_score">Sizin için %d% beklenti</string>
   <string name="image_alt_hype_unknown">Sizin için henüz beklenti puanı yok</string>
   <string name="image_alt_list_preview_poster">%s listesindeki bir öğenin afişi</string>
-  <string name="image_alt_match_score">Sizin için %d%% eşleşme</string>
+  <string name="image_alt_match_score">Sizin için %d% eşleşme</string>
   <string name="image_alt_match_unknown">Sizin için henüz eşleşme puanı yok</string>
   <string name="image_alt_media_poster">\"%s\" afişi</string>
   <string name="image_alt_person_headshot">%s baş fotoğrafı</string>
@@ -1586,7 +1586,7 @@
   <string name="match_label_soulmates">Ruh Eşleri</string>
   <string name="match_label_spin_off">Yan Ürün</string>
   <string name="match_pill_anchor">Uyum:</string>
-  <string name="match_pill_aria_label">%1$d%% eşleşme, %2$s. Eşleşme detaylarını aç.</string>
+  <string name="match_pill_aria_label">%1$d% eşleşme, %2$s. Eşleşme detaylarını aç.</string>
   <string name="match_pill_loading_aria_label">Eşleşme puanı hesaplanıyor</string>
   <string name="match_tier_good_fit">İyi seçim</string>
   <string name="match_tier_maybe">Belki</string>
@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Uygulama genelinde yapılandırılabilir bölümleri gizleme veya gösterme kontrollerini etkinleştirin.</string>
   <string name="preview_feature_description_insights_card">Film ve dizi sayfalarındaki İçgörüler bölümünde bir yapımın ne kadar heyecanla beklendiğini ve zevklerinizle ne kadar iyi eşleştiğini gösterir.</string>
   <string name="preview_feature_description_living_poster">En popüler yapımlar; imlecinizle birlikte eğilen, farklı derinliklerde hareket eden katmanlara ve sis, köz ve kar gibi ortam efektlerine sahip bir postere sahip olur.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Ücretsiz ve VIP üyeler için Ayın İncelemesi\'ni yeni tasarımıyla gösterir.</string>
   <string name="preview_feature_description_movie_lore">Film sayfasına bir \"İzlemeden önce\" rozeti ekler. Filmin konusunu spoiler vermeden açıklar, önceki filmleri önce izlemeniz gerekip gerekmediğini belirtir ve bunları özetler.</string>
   <string name="preview_feature_description_personalized_related">Film ve dizi sayfalarındaki ilgili yapımları beğenilerine göre sıralar. Listenin üstünden Sana Özel ve Standart arasında geçiş yap.</string>
   <string name="preview_feature_description_rewatch">Halihazırda izlediğiniz diziler için yeniden izleme oturumları başlatın, izlenen bölümleri doğrudan oturum çekmecesinden kaydedin veya izlendi olarak işaretleyin.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Düzenleme Modu</string>
   <string name="preview_feature_title_insights_card">Beklenti ve eşleşme ölçerleri</string>
   <string name="preview_feature_title_living_poster">Canlı posterler</string>
-  <string name="preview_feature_title_month_in_review_redesign">Yeni Ayın İncelemesi</string>
   <string name="preview_feature_title_movie_lore">İzlemeden önce</string>
   <string name="preview_feature_title_personalized_related">Sana özel ilgili yapımlar</string>
   <string name="preview_feature_title_rewatch">Yeniden İzleme</string>
@@ -1912,7 +1910,7 @@
   <string name="tag_media_sync_webhook_only">Yalnızca Webhook</string>
   <string name="tag_mixtape_different_mood">Farklı Ruh Hali</string>
   <string name="tag_mixtape_kept">Saklandı</string>
-  <string name="tag_mixtape_match">%s%% eşleşme</string>
+  <string name="tag_mixtape_match">%s% eşleşme</string>
   <string name="tag_mixtape_tap_details">Detaylar için dokun</string>
   <string name="tag_text_award_nominee">Aday</string>
   <string name="tag_text_award_pending">Aday gösterildi</string>
@@ -2220,7 +2218,7 @@
   <string name="text_history_sync_filter">Senkronizasyon Kimliği %d</string>
   <string name="text_history_sync_filter_with_source">Senkronizasyon Kimliği %1$d (%2$s)</string>
   <string name="text_hype_lists">Listelere en çok eklenen yaklaşan yapımlardan biri</string>
-  <string name="text_hype_lists_badge">İlk %s%%</string>
+  <string name="text_hype_lists_badge">İlk %s%</string>
   <string name="text_hype_lists_detail">İnsanlar listelerine eklemeye devam ediyor</string>
   <string name="text_hype_out_on">Çıkış: %s</string>
   <string name="text_hype_series_about">Genelde verdiğiniz düzeyde</string>
@@ -2312,7 +2310,7 @@
   <string name="text_match_basis_free">Puanınız ücretsizdir. Arkasındaki nedenler bir VIP özelliğidir.</string>
   <string name="text_match_basis_history">İzlediklerinize, puanladıklarınıza ve favorilerinize göre.</string>
   <string name="text_match_because_liked">Beğendiğiniz için</string>
-  <string name="text_match_better_than">Sizin için yapımların %d%%\'inden daha iyi bir eşleşme</string>
+  <string name="text_match_better_than">Sizin için yapımların %d%\'inden daha iyi bir eşleşme</string>
   <string name="text_match_not_enough_data">Bunu sizinle eşleştirmek için henüz yeterli veri yok.</string>
   <string name="text_match_rating_liked">Trakt\'ta beğenildi</string>
   <string name="text_match_rating_loved">Trakt\'ta çok sevildi</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Saat</string>
   <string name="yir_2024_stats_card_plays">%s Oynatma</string>
   <string name="yir_2024_stats_intro_movies">%d yılında izledin</string>
-  <string name="yir_2024_stats_intro_movies_monthly">%s ayında izlediniz</string>
   <string name="yir_2024_stats_intro_shows">%d yılında izledin</string>
-  <string name="yir_2024_stats_intro_shows_monthly">%s ayında izlediniz</string>
-  <string name="yir_2024_stats_most_active_day">En aktif gününüz <b>%1$s</b> idi, <b>%2$s oynatma</b> ile.</string>
   <string name="yir_2024_stats_most_active_week">En aktif haftanız <b>%1$s - %2$s</b> idi, <b>%3$s oynatma</b> ile.</string>
   <string name="yir_2024_stats_most_popular_time">En popüler izleme saatiniz <b>%s</b> idi.</string>
   <string name="yir_2024_stats_per_day">Günlük</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Saat</string>
   <string name="yir_2024_stats_tooltip_plays">%s Oynatma</string>
   <string name="yir_2024_stats_tooltip_week_label">Hafta %s</string>
-  <string name="yir_2024_streaming_intro">Mevcut Olduğu Yerler</string>
-  <string name="yir_2024_streaming_service_count">Hizmet Sayısı</string>
-  <string name="yir_2024_streaming_title">Akış Hizmetleri</string>
   <string name="yir_2024_studio_count">Stüdyo Sayısı</string>
   <string name="yir_2024_thanks_copy_directed"><b>%1$d</b> yılını yönetmede destansı bir iş çıkardın. İşte <b>%2$d</b>\'de daha da iyi bir devam filmi için.</string>
   <string name="yir_2024_thanks_copy_recommend">Yolculuğunuza devam edin. Bu popüler dizilerden veya filmlerden birini izlemeyi deneyin.</string>
@@ -3325,7 +3317,7 @@
   <string name="yir_2026_preview_runner_none">Yok (hibrit yok)</string>
   <string name="yir_2026_preview_runner_up">İkinci</string>
   <string name="yir_2026_preview_title">Kişilik önizlemesi</string>
-  <string name="yir_2026_rarity">Sadece %1$d%% %2$s.</string>
+  <string name="yir_2026_rarity">Sadece %1$d% %2$s.</string>
   <string name="yir_2026_reel_a_little_bit">Biraz %s</string>
   <string name="yir_2026_reel_and_you_are">Ve siz</string>
   <string name="yir_2026_reel_but_mostly">Ama çoğunlukla</string>

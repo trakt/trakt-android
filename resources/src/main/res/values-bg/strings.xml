@@ -1175,10 +1175,10 @@
   <string name="hype_tier_cant_wait">Нямам търпение</string>
   <string name="hype_tier_looking_good">Изглежда добре</string>
   <string name="image_alt_comment_gif">GIF, прикачен към коментара</string>
-  <string name="image_alt_hype_score">%d%% очакване за вас</string>
+  <string name="image_alt_hype_score">%d% очакване за вас</string>
   <string name="image_alt_hype_unknown">Все още няма оценка за очакване за вас</string>
   <string name="image_alt_list_preview_poster">Плакат за запис в %s</string>
-  <string name="image_alt_match_score">%d%% съвпадение за вас</string>
+  <string name="image_alt_match_score">%d% съвпадение за вас</string>
   <string name="image_alt_match_unknown">Все още няма оценка за съвпадение за вас</string>
   <string name="image_alt_media_poster">Плакат на \"%s\"</string>
   <string name="image_alt_person_headshot">Портретна снимка на %s</string>
@@ -1586,7 +1586,7 @@
   <string name="match_label_soulmates">Сродни души</string>
   <string name="match_label_spin_off">Спин-оф</string>
   <string name="match_pill_anchor">Съвпадение:</string>
-  <string name="match_pill_aria_label">%1$d%% съвпадение, %2$s. Отворете подробности за съвпадението.</string>
+  <string name="match_pill_aria_label">%1$d% съвпадение, %2$s. Отворете подробности за съвпадението.</string>
   <string name="match_pill_loading_aria_label">Изчисляване на резултат за съвпадение</string>
   <string name="match_tier_good_fit">Добро съвпадение</string>
   <string name="match_tier_maybe">Може би</string>
@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Активирайте контроли за скриване или показване на конфигурируеми секции в цялото приложение.</string>
   <string name="preview_feature_description_insights_card">Показва нивото на интерес към дадено заглавие и доколко то отговаря на вкуса ви в секцията Insights на страниците за филми и сериали.</string>
   <string name="preview_feature_description_living_poster">Най-популярните заглавия получават плакат, който се накланя с курсора ви, със слоеве, движещи се на различна дълбочина, и атмосферни ефекти като мъгла, жарава и сняг.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Показва вашия Месечен преглед с новия му дизайн за безплатни и VIP потребители.</string>
   <string name="preview_feature_description_movie_lore">Добавя значка „Преди да гледате“ към страницата на филма. Обяснява завръзката без спойлери за филма, показва дали първо трябва да изгледате предходните филми и предлага обобщение за тях.</string>
   <string name="preview_feature_description_personalized_related">Сортира свързаните заглавия на страниците на филми и сериали според предпочитанията ви. Превключвайте между „За вас“ и „Стандартно“ над списъка.</string>
   <string name="preview_feature_description_rewatch">Започнете сесии за повторно гледане на предавания, които вече сте гледали, отбележете гледани епизоди директно от прозореца на сесията.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Режим на редактиране</string>
   <string name="preview_feature_title_insights_card">Индикатори за интерес и съвпадение</string>
   <string name="preview_feature_title_living_poster">Живи плакати</string>
-  <string name="preview_feature_title_month_in_review_redesign">Нов Месечен преглед</string>
   <string name="preview_feature_title_movie_lore">Преди да гледате</string>
   <string name="preview_feature_title_personalized_related">Свързани заглавия за вас</string>
   <string name="preview_feature_title_rewatch">Преглед</string>
@@ -1912,7 +1910,7 @@
   <string name="tag_media_sync_webhook_only">Само Webhook</string>
   <string name="tag_mixtape_different_mood">Различно усещане</string>
   <string name="tag_mixtape_kept">Запазено</string>
-  <string name="tag_mixtape_match">%s%% съвпадение</string>
+  <string name="tag_mixtape_match">%s% съвпадение</string>
   <string name="tag_mixtape_tap_details">Докоснете за подробности</string>
   <string name="tag_text_award_nominee">Номинация</string>
   <string name="tag_text_award_pending">Номиниран</string>
@@ -2220,7 +2218,7 @@
   <string name="text_history_sync_filter">ID на синхронизация %d</string>
   <string name="text_history_sync_filter_with_source">ID на синхронизация %1$d (%2$s)</string>
   <string name="text_hype_lists">Едно от най-добавяните предстоящи заглавия</string>
-  <string name="text_hype_lists_badge">Топ %s%%</string>
+  <string name="text_hype_lists_badge">Топ %s%</string>
   <string name="text_hype_lists_detail">Хората продължават да го добавят в списъците си</string>
   <string name="text_hype_out_on">Излиза на %s</string>
   <string name="text_hype_series_about">Около обичайното за вас</string>
@@ -2312,7 +2310,7 @@
   <string name="text_match_basis_free">Резултатът ви е безплатен. Причините за него са VIP функция.</string>
   <string name="text_match_basis_history">Въз основа на това, което сте гледали, оценили и добавили в любими.</string>
   <string name="text_match_because_liked">Защото харесахте</string>
-  <string name="text_match_better_than">По-добро съвпадение за вас от %d%% от заглавията</string>
+  <string name="text_match_better_than">По-добро съвпадение за вас от %d% от заглавията</string>
   <string name="text_match_not_enough_data">Все още няма достатъчно данни, за да определим съвпадението за вас.</string>
   <string name="text_match_rating_liked">Харесвано в Trakt</string>
   <string name="text_match_rating_loved">Обожавано в Trakt</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Часа</string>
   <string name="yir_2024_stats_card_plays">%s Гледания</string>
   <string name="yir_2024_stats_intro_movies">През %d, гледахте</string>
-  <string name="yir_2024_stats_intro_movies_monthly">През %s, гледахте</string>
   <string name="yir_2024_stats_intro_shows">През %d, гледахте</string>
-  <string name="yir_2024_stats_intro_shows_monthly">През %s, гледахте</string>
-  <string name="yir_2024_stats_most_active_day">Най-активният ви ден беше <b>%1$s</b> с <b>%2$s гледания</b>.</string>
   <string name="yir_2024_stats_most_active_week">Най-активната ви седмица беше <b>%1$s - %2$s</b> с <b>%3$s гледания</b>.</string>
   <string name="yir_2024_stats_most_popular_time">Най-популярното време, в което гледахте, беше <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">На ден</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Часа</string>
   <string name="yir_2024_stats_tooltip_plays">%s Гледания</string>
   <string name="yir_2024_stats_tooltip_week_label">Седмица %s</string>
-  <string name="yir_2024_streaming_intro">Наличност в</string>
-  <string name="yir_2024_streaming_service_count">Брой услуги</string>
-  <string name="yir_2024_streaming_title">Услуги за стрийминг</string>
   <string name="yir_2024_studio_count">Брой студия</string>
   <string name="yir_2024_thanks_copy_directed">Свършихте страхотна работа, режисирайки <b>%1$d</b>. Нека <b>%2$d</b> да е още по-добро продължение.</string>
   <string name="yir_2024_thanks_copy_recommend">Продължете своето пътешествие. Опитайте да гледате някое от тези популярни предавания или филми.</string>
@@ -3325,7 +3317,7 @@
   <string name="yir_2026_preview_runner_none">Няма (без хибрид)</string>
   <string name="yir_2026_preview_runner_up">Подгласник</string>
   <string name="yir_2026_preview_title">Предварителен преглед на персона</string>
-  <string name="yir_2026_rarity">Само %1$d%% са %2$s</string>
+  <string name="yir_2026_rarity">Само %1$d% са %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Малко %s</string>
   <string name="yir_2026_reel_and_you_are">И вие сте</string>
   <string name="yir_2026_reel_but_mostly">Но предимно</string>

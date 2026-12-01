@@ -1175,10 +1175,10 @@
   <string name="hype_tier_cant_wait">迫不及待</string>
   <string name="hype_tier_looking_good">值得期待</string>
   <string name="image_alt_comment_gif">评论附带的GIF</string>
-  <string name="image_alt_hype_score">你的期待度为 %d%%</string>
+  <string name="image_alt_hype_score">你的期待度为 %d%</string>
   <string name="image_alt_hype_unknown">暂无期待度分数</string>
   <string name="image_alt_list_preview_poster">%s 中的条目海报</string>
-  <string name="image_alt_match_score">与你的匹配度为 %d%%</string>
+  <string name="image_alt_match_score">与你的匹配度为 %d%</string>
   <string name="image_alt_match_unknown">暂无匹配分数</string>
   <string name="image_alt_media_poster">“%s”海报</string>
   <string name="image_alt_person_headshot">%s 的大头照</string>
@@ -1586,7 +1586,7 @@
   <string name="match_label_soulmates">灵魂伴侣</string>
   <string name="match_label_spin_off">衍生作品</string>
   <string name="match_pill_anchor">匹配:</string>
-  <string name="match_pill_aria_label">%1$d%% 匹配，%2$s。打开匹配详情。</string>
+  <string name="match_pill_aria_label">%1$d% 匹配，%2$s。打开匹配详情。</string>
   <string name="match_pill_loading_aria_label">正在计算匹配度</string>
   <string name="match_tier_good_fit">契合喜好</string>
   <string name="match_tier_maybe">或许喜欢</string>
@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">启用控件，用于隐藏或显示应用程序中可配置的部分。</string>
   <string name="preview_feature_description_insights_card">在电影和剧集页面的“洞察”板块中展示作品的热度以及与你品味的匹配度。</string>
   <string name="preview_feature_description_living_poster">热门作品拥有可随指针倾斜的海报，图层可在不同深度移动，并伴有薄雾、余烬和雪花等氛围特效。</string>
-  <string name="preview_feature_description_month_in_review_redesign">为普通会员和 VIP 会员以全新设计展示月度回顾。</string>
   <string name="preview_feature_description_movie_lore">在电影页面添加“观前指南”标签。在不剧透的情况下解释故事背景，说明是否需要先观看前作，并回顾前作剧情。</string>
   <string name="preview_feature_description_personalized_related">根据你的喜好对电影和剧集页面的相关作品进行排序。可在列表上方切换“为你推荐”和“标准”。</string>
   <string name="preview_feature_description_rewatch">开始重温您已看过的节目，直接从会话抽屉中签到或标记已观看剧集。</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">编辑模式</string>
   <string name="preview_feature_title_insights_card">热度与匹配度指数</string>
   <string name="preview_feature_title_living_poster">动态海报</string>
-  <string name="preview_feature_title_month_in_review_redesign">全新月度回顾</string>
   <string name="preview_feature_title_movie_lore">观前指南</string>
   <string name="preview_feature_title_personalized_related">为你推荐的相关作品</string>
   <string name="preview_feature_title_rewatch">重温</string>
@@ -1912,7 +1910,7 @@
   <string name="tag_media_sync_webhook_only">仅限 Webhook</string>
   <string name="tag_mixtape_different_mood">风格不符</string>
   <string name="tag_mixtape_kept">已保留</string>
-  <string name="tag_mixtape_match">%s%% 匹配</string>
+  <string name="tag_mixtape_match">%s% 匹配</string>
   <string name="tag_mixtape_tap_details">轻触查看详情</string>
   <string name="tag_text_award_nominee">提名</string>
   <string name="tag_text_award_pending">已提名</string>
@@ -2220,7 +2218,7 @@
   <string name="text_history_sync_filter">同步 ID %d</string>
   <string name="text_history_sync_filter_with_source">同步 ID %1$d (%2$s)</string>
   <string name="text_hype_lists">被加入列表最多的待推出作品之一</string>
-  <string name="text_hype_lists_badge">前 %s%%</string>
+  <string name="text_hype_lists_badge">前 %s%</string>
   <string name="text_hype_lists_detail">大家不断将其加入列表</string>
   <string name="text_hype_out_on">%s 推出</string>
   <string name="text_hype_series_about">与您的平时评分相当</string>
@@ -2312,7 +2310,7 @@
   <string name="text_match_basis_free">匹配分数免费提供，匹配原因为 VIP 专属功能。</string>
   <string name="text_match_basis_history">基于你看过、评分和收藏的内容。</string>
   <string name="text_match_because_liked">因为您喜欢</string>
-  <string name="text_match_better_than">比 %d%% 的影视内容更适合你</string>
+  <string name="text_match_better_than">比 %d% 的影视内容更适合你</string>
   <string name="text_match_not_enough_data">目前数据不足，暂无法为你计算匹配度。</string>
   <string name="text_match_rating_liked">在 Trakt 上颇受欢迎</string>
   <string name="text_match_rating_loved">在 Trakt 上备受喜爱</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s 小时</string>
   <string name="yir_2024_stats_card_plays">%s 次播放</string>
   <string name="yir_2024_stats_intro_movies">在 %d 年，您观看了</string>
-  <string name="yir_2024_stats_intro_movies_monthly">在 %s，您观看了</string>
   <string name="yir_2024_stats_intro_shows">在 %d 年，您观看了</string>
-  <string name="yir_2024_stats_intro_shows_monthly">在 %s，您观看了</string>
-  <string name="yir_2024_stats_most_active_day">您最活跃的一天是 <b>%1$s</b>，共有 <b>%2$s 次播放</b></string>
   <string name="yir_2024_stats_most_active_week">您最活跃的一周是 <b>%1$s - %2$s</b>，共 <b>%3$s 次播放</b>。</string>
   <string name="yir_2024_stats_most_popular_time">您最受欢迎的观看时间是 <b>%s</b>。</string>
   <string name="yir_2024_stats_per_day">每天</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s 小时</string>
   <string name="yir_2024_stats_tooltip_plays">%s 次播放</string>
   <string name="yir_2024_stats_tooltip_week_label">第 %s 周</string>
-  <string name="yir_2024_streaming_intro">可用性</string>
-  <string name="yir_2024_streaming_service_count">服务数量</string>
-  <string name="yir_2024_streaming_title">流媒体服务</string>
   <string name="yir_2024_studio_count">工作室数量</string>
   <string name="yir_2024_thanks_copy_directed">您在执导<b>%1$d</b>方面表现出色。期待<b>%2$d</b>有更精彩的续集。</string>
   <string name="yir_2024_thanks_copy_recommend">继续您的旅程。尝试观看以下热门节目或电影之一。</string>
@@ -3325,7 +3317,7 @@
   <string name="yir_2026_preview_runner_none">无（非混合）</string>
   <string name="yir_2026_preview_runner_up">第二名</string>
   <string name="yir_2026_preview_title">角色预览</string>
-  <string name="yir_2026_rarity">仅有 %1$d%% 是 %2$s</string>
+  <string name="yir_2026_rarity">仅有 %1$d% 是 %2$s</string>
   <string name="yir_2026_reel_a_little_bit">有点 %s</string>
   <string name="yir_2026_reel_and_you_are">而您是</string>
   <string name="yir_2026_reel_but_mostly">但主要是</string>

@@ -1175,10 +1175,10 @@
   <string name="hype_tier_cant_wait">Non vedo l\'ora</string>
   <string name="hype_tier_looking_good">Promette bene</string>
   <string name="image_alt_comment_gif">GIF allegata al commento</string>
-  <string name="image_alt_hype_score">%d%% di hype per te</string>
+  <string name="image_alt_hype_score">%d% di hype per te</string>
   <string name="image_alt_hype_unknown">Ancora nessun punteggio di hype per te</string>
   <string name="image_alt_list_preview_poster">Locandina per una voce in %s</string>
-  <string name="image_alt_match_score">%d%% di affinità per te</string>
+  <string name="image_alt_match_score">%d% di affinità per te</string>
   <string name="image_alt_match_unknown">Ancora nessun punteggio di affinità per te</string>
   <string name="image_alt_media_poster">Locandina di \"%s\"</string>
   <string name="image_alt_person_headshot">Primo piano di %s</string>
@@ -1586,7 +1586,7 @@
   <string name="match_label_soulmates">Anime gemelle</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Corrispondenza:</string>
-  <string name="match_pill_aria_label">%1$d%% di corrispondenza, %2$s. Apri dettagli corrispondenza.</string>
+  <string name="match_pill_aria_label">%1$d% di corrispondenza, %2$s. Apri dettagli corrispondenza.</string>
   <string name="match_pill_loading_aria_label">Calcolo del punteggio di corrispondenza</string>
   <string name="match_tier_good_fit">Adatto a te</string>
   <string name="match_tier_maybe">Forse</string>
@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">Abilita i controlli per nascondere o mostrare sezioni configurabili in tutta l\'app.</string>
   <string name="preview_feature_description_insights_card">Mostra il livello di hype di un titolo e quanto corrisponde ai tuoi gusti nella sezione Insights delle pagine di film e serie TV.</string>
   <string name="preview_feature_description_living_poster">I titoli più popolari hanno una locandina che si inclina con il puntatore, con livelli che si muovono a diverse profondità ed effetti ambientali come nebbia, braci e neve.</string>
-  <string name="preview_feature_description_month_in_review_redesign">Mostra il tuo Riepilogo del mese con il nuovo design, per gli utenti gratuiti e i membri VIP.</string>
   <string name="preview_feature_description_movie_lore">Aggiunge il pulsante Prima di guardare alla pagina di un film. Spiega la premessa senza spoilerare il film, indica se è necessario guardare prima i film precedenti e ne fa un riassunto.</string>
   <string name="preview_feature_description_personalized_related">Ordina i titoli correlati nelle pagine di film e serie TV in base ai tuoi gusti. Alterna tra Per te e Standard sopra l\'elenco.</string>
   <string name="preview_feature_description_rewatch">Avvia sessioni di riguardato per le serie TV che hai già visto, registrando la visione o contrassegnando gli episodi come guardati direttamente dal pannello della sessione.</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">Modalità di modifica</string>
   <string name="preview_feature_title_insights_card">Indicatori di hype e affinità</string>
   <string name="preview_feature_title_living_poster">Locandine animate</string>
-  <string name="preview_feature_title_month_in_review_redesign">Nuovo Riepilogo del mese</string>
   <string name="preview_feature_title_movie_lore">Prima di guardare</string>
   <string name="preview_feature_title_personalized_related">Titoli correlati per te</string>
   <string name="preview_feature_title_rewatch">Riguarda</string>
@@ -1912,7 +1910,7 @@
   <string name="tag_media_sync_webhook_only">Solo Webhook</string>
   <string name="tag_mixtape_different_mood">Atmosfera diversa</string>
   <string name="tag_mixtape_kept">Conservato</string>
-  <string name="tag_mixtape_match">%s%% di corrispondenza</string>
+  <string name="tag_mixtape_match">%s% di corrispondenza</string>
   <string name="tag_mixtape_tap_details">Tocca per i dettagli</string>
   <string name="tag_text_award_nominee">Candidato</string>
   <string name="tag_text_award_pending">In lizza</string>
@@ -2220,7 +2218,7 @@
   <string name="text_history_sync_filter">ID sincronizzazione %d</string>
   <string name="text_history_sync_filter_with_source">ID sincronizzazione %1$d (%2$s)</string>
   <string name="text_hype_lists">Uno dei titoli in uscita più aggiunti alle liste</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">Gli utenti continuano ad aggiungerlo alle loro liste</string>
   <string name="text_hype_out_on">In uscita il %s</string>
   <string name="text_hype_series_about">In linea con il tuo solito</string>
@@ -2312,7 +2310,7 @@
   <string name="text_match_basis_free">Il tuo punteggio è gratuito. I motivi alla base sono una funzionalità VIP.</string>
   <string name="text_match_basis_history">In base a ciò che hai guardato, valutato e aggiunto ai preferiti.</string>
   <string name="text_match_because_liked">Perché ti è piaciuto</string>
-  <string name="text_match_better_than">Più adatto a te rispetto al %d%% dei titoli</string>
+  <string name="text_match_better_than">Più adatto a te rispetto al %d% dei titoli</string>
   <string name="text_match_not_enough_data">Non ci sono ancora abbastanza dati per calcolare l\'affinità con i tuoi gusti.</string>
   <string name="text_match_rating_liked">Apprezzato su Trakt</string>
   <string name="text_match_rating_loved">Amato su Trakt</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s Ore</string>
   <string name="yir_2024_stats_card_plays">%s Riproduzioni</string>
   <string name="yir_2024_stats_intro_movies">Nel %d, hai guardato</string>
-  <string name="yir_2024_stats_intro_movies_monthly">Nel %s, hai guardato</string>
   <string name="yir_2024_stats_intro_shows">Nel %d, hai guardato</string>
-  <string name="yir_2024_stats_intro_shows_monthly">Nel %s, hai guardato</string>
-  <string name="yir_2024_stats_most_active_day">Il tuo giorno più attivo è stato <b>%1$s</b> con <b>%2$s riproduzioni</b>.</string>
   <string name="yir_2024_stats_most_active_week">La tua settimana più attiva è stata <b>%1$s - %2$s</b> con <b>%3$s riproduzioni</b>.</string>
   <string name="yir_2024_stats_most_popular_time">L\'ora più popolare in cui hai guardato è stata le <b>%s</b>.</string>
   <string name="yir_2024_stats_per_day">Al giorno</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s Ore</string>
   <string name="yir_2024_stats_tooltip_plays">%s Riproduzioni</string>
   <string name="yir_2024_stats_tooltip_week_label">Settimana %s</string>
-  <string name="yir_2024_streaming_intro">Disponibilità su</string>
-  <string name="yir_2024_streaming_service_count">Numero di Servizi</string>
-  <string name="yir_2024_streaming_title">Servizi di Streaming</string>
   <string name="yir_2024_studio_count">Numero di studi</string>
   <string name="yir_2024_thanks_copy_directed">Hai fatto un lavoro epico dirigendo <b>%1$d</b>. Brindiamo a un sequel ancora migliore nel <b>%2$d</b>.</string>
   <string name="yir_2024_thanks_copy_recommend">Continua il tuo viaggio. Prova a guardare uno di questi film o serie popolari.</string>
@@ -3325,7 +3317,7 @@
   <string name="yir_2026_preview_runner_none">Nessuno (no ibrido)</string>
   <string name="yir_2026_preview_runner_up">Secondo classificato</string>
   <string name="yir_2026_preview_title">Anteprima personalità</string>
-  <string name="yir_2026_rarity">Solo il %1$d%% sono %2$s</string>
+  <string name="yir_2026_rarity">Solo il %1$d% sono %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Un po\' %s</string>
   <string name="yir_2026_reel_and_you_are">E tu sei</string>
   <string name="yir_2026_reel_but_mostly">Ma soprattutto</string>

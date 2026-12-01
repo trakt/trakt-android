@@ -1175,10 +1175,10 @@
   <string name="hype_tier_cant_wait">待ちきれない</string>
   <string name="hype_tier_looking_good">期待大</string>
   <string name="image_alt_comment_gif">コメントに添付されたGIF</string>
-  <string name="image_alt_hype_score">あなたへの期待度: %d%%</string>
+  <string name="image_alt_hype_score">あなたへの期待度: %d%</string>
   <string name="image_alt_hype_unknown">期待度スコアはまだありません</string>
   <string name="image_alt_list_preview_poster">%sのリスト内のエントリのポスター</string>
-  <string name="image_alt_match_score">あなたへのマッチ度: %d%%</string>
+  <string name="image_alt_match_score">あなたへのマッチ度: %d%</string>
   <string name="image_alt_match_unknown">マッチスコアはまだありません</string>
   <string name="image_alt_media_poster">「%s」のポスター</string>
   <string name="image_alt_person_headshot">%sの顔写真</string>
@@ -1586,7 +1586,7 @@
   <string name="match_label_soulmates">ソウルメイト</string>
   <string name="match_label_spin_off">スピンオフ</string>
   <string name="match_pill_anchor">マッチ:</string>
-  <string name="match_pill_aria_label">%1$d%%一致、%2$s。一致の詳細を開く。</string>
+  <string name="match_pill_aria_label">%1$d%一致、%2$s。一致の詳細を開く。</string>
   <string name="match_pill_loading_aria_label">マッチスコアを計算中</string>
   <string name="match_tier_good_fit">好みに合いそう</string>
   <string name="match_tier_maybe">好みに合うかも</string>
@@ -1773,7 +1773,6 @@
   <string name="preview_feature_description_edit_mode">アプリ全体で設定可能なセクションの表示/非表示を制御する機能を有効にします。</string>
   <string name="preview_feature_description_insights_card">映画や番組ページの「インサイト」セクションで、作品の注目度やあなたの好みにどれだけマッチしているかを表示します。</string>
   <string name="preview_feature_description_living_poster">人気作品のポスターがポインターに合わせて傾き、異なる奥行きで動くレイヤーや、霧、火の粉、雪などのアンビエントエフェクトが楽しめます。</string>
-  <string name="preview_feature_description_month_in_review_redesign">無料メンバーおよびVIPメンバー向けに、新デザインの月間レビューを表示します。</string>
   <string name="preview_feature_description_movie_lore">映画ページに「鑑賞前のガイド」を追加します。ネタバレなしで設定を解説し、過去作を先に観る必要があるかどうかを案内し、過去作のあらすじをおさらいできます。</string>
   <string name="preview_feature_description_personalized_related">映画や番組のページで、関連作品を好みに合わせて並び替えます。リスト上部で「あなた向け」と「標準」を切り替えられます。</string>
   <string name="preview_feature_description_rewatch">既に視聴済みの番組の再視聴セッションを開始し、セッションドロワーから直接エピソードをチェックインまたは視聴済みとしてマークできます。</string>
@@ -1786,7 +1785,6 @@
   <string name="preview_feature_title_edit_mode">編集モード</string>
   <string name="preview_feature_title_insights_card">注目度・マッチ度メーター</string>
   <string name="preview_feature_title_living_poster">リビングポスター</string>
-  <string name="preview_feature_title_month_in_review_redesign">新しい月間レビュー</string>
   <string name="preview_feature_title_movie_lore">鑑賞前のガイド</string>
   <string name="preview_feature_title_personalized_related">あなた向けの関連作品</string>
   <string name="preview_feature_title_rewatch">再視聴</string>
@@ -1912,7 +1910,7 @@
   <string name="tag_media_sync_webhook_only">ウェブフックのみ</string>
   <string name="tag_mixtape_different_mood">別の雰囲気</string>
   <string name="tag_mixtape_kept">キープ済み</string>
-  <string name="tag_mixtape_match">%s%%一致</string>
+  <string name="tag_mixtape_match">%s%一致</string>
   <string name="tag_mixtape_tap_details">タップで詳細</string>
   <string name="tag_text_award_nominee">ノミネート</string>
   <string name="tag_text_award_pending">ノミネート中</string>
@@ -2220,7 +2218,7 @@
   <string name="text_history_sync_filter">同期ID %d</string>
   <string name="text_history_sync_filter_with_source">同期ID %1$d (%2$s)</string>
   <string name="text_hype_lists">最も多くリストに追加されている新作</string>
-  <string name="text_hype_lists_badge">上位%s%%</string>
+  <string name="text_hype_lists_badge">上位%s%</string>
   <string name="text_hype_lists_detail">多くのユーザーがリストに追加しています</string>
   <string name="text_hype_out_on">%s リリース</string>
   <string name="text_hype_series_about">普段どおりの評価</string>
@@ -2312,7 +2310,7 @@
   <string name="text_match_basis_free">スコアの確認は無料です。その理由はVIP限定機能です。</string>
   <string name="text_match_basis_history">視聴、評価、お気に入り登録した作品に基づいています。</string>
   <string name="text_match_because_liked">気に入った作品から</string>
-  <string name="text_match_better_than">%d%%の作品よりもあなたにマッチしています</string>
+  <string name="text_match_better_than">%d%の作品よりもあなたにマッチしています</string>
   <string name="text_match_not_enough_data">あなたとのマッチ度を判定するためのデータがまだ不足しています。</string>
   <string name="text_match_rating_liked">Traktで好評</string>
   <string name="text_match_rating_loved">Traktで大好評</string>
@@ -3222,10 +3220,7 @@
   <string name="yir_2024_stats_card_hours">%s時間</string>
   <string name="yir_2024_stats_card_plays">%s回再生</string>
   <string name="yir_2024_stats_intro_movies">%d年に視聴したのは</string>
-  <string name="yir_2024_stats_intro_movies_monthly">%sに視聴したのは</string>
   <string name="yir_2024_stats_intro_shows">%d年に視聴したのは</string>
-  <string name="yir_2024_stats_intro_shows_monthly">%sに視聴したのは</string>
-  <string name="yir_2024_stats_most_active_day">最もアクティブだった日は<b>%1$s</b>で、<b>%2$s回再生</b>でした。</string>
   <string name="yir_2024_stats_most_active_week">最もアクティブだった週は<b>%1$s - %2$s</b>で、<b>%3$s回再生</b>でした。</string>
   <string name="yir_2024_stats_most_popular_time">最も視聴が多かった時間帯は<b>%s</b>でした。</string>
   <string name="yir_2024_stats_per_day">日間</string>
@@ -3236,9 +3231,6 @@
   <string name="yir_2024_stats_tooltip_hours">%s時間</string>
   <string name="yir_2024_stats_tooltip_plays">%s回再生</string>
   <string name="yir_2024_stats_tooltip_week_label">第%s週</string>
-  <string name="yir_2024_streaming_intro">配信状況</string>
-  <string name="yir_2024_streaming_service_count">サービス数</string>
-  <string name="yir_2024_streaming_title">ストリーミングサービス</string>
   <string name="yir_2024_studio_count">スタジオ数</string>
   <string name="yir_2024_thanks_copy_directed">あなたは<b>%1$d</b>を壮大な形で演出しました。<b>%2$d</b>にはさらに素晴らしい続編を期待しましょう。</string>
   <string name="yir_2024_thanks_copy_recommend">あなたの旅を続けましょう。これらの人気番組や映画を試してみてください。</string>
@@ -3325,7 +3317,7 @@
   <string name="yir_2026_preview_runner_none">なし（ハイブリッドなし）</string>
   <string name="yir_2026_preview_runner_up">次点</string>
   <string name="yir_2026_preview_title">ペルソナプレビュー</string>
-  <string name="yir_2026_rarity">%1$d%%だけが%2$sです</string>
+  <string name="yir_2026_rarity">%1$d%だけが%2$sです</string>
   <string name="yir_2026_reel_a_little_bit">少し%s</string>
   <string name="yir_2026_reel_and_you_are">そしてあなたは</string>
   <string name="yir_2026_reel_but_mostly">しかし、ほとんどは</string>
