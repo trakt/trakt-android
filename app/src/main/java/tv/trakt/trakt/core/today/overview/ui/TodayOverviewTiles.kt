@@ -61,17 +61,19 @@ internal fun TodayTitleTile(
         watched = isWatchedToo,
         onClick = onClick,
         onLongClick = onClick,
-        cardContentAlignment = Alignment.TopStart,
+        cardContentAlignment = Alignment.TopEnd,
         cardContent = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = SpaceBetween,
                 modifier = Modifier.width(width - 12.dp),
             ) {
-                TodayFaces(users = story.users)
-                story.averageRating?.let {
-                    TodayRatingTag(rating10 = it)
+                Box {
+                    story.averageRating?.let {
+                        TodayRatingTag(rating10 = it)
+                    }
                 }
+                TodayFaces(users = story.users)
             }
         },
         chipContent = {
@@ -111,7 +113,7 @@ internal fun TodayPersonTile(
         watched = isWatchedToo,
         onClick = onClick,
         onLongClick = onClick,
-        cardContentAlignment = Alignment.TopStart,
+        cardContentAlignment = Alignment.TopEnd,
         cardContent = {
             TodayFaces(users = persistentListOf(group.user))
         },
