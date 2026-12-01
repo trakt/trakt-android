@@ -1,5 +1,6 @@
 package tv.trakt.trakt.core.today.overview
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -21,6 +23,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -86,6 +90,7 @@ import java.time.Instant
 import java.time.LocalDate
 
 private const val GRID_COLUMNS = 2
+private val GroupingIconSize = 14.dp
 private const val CARD_SKELETON_COUNT = 6
 private const val REFRESHING_ALPHA = 0.5F
 
@@ -476,9 +481,26 @@ private fun TodayGroupingFilters(
             FilterChip(
                 selected = grouping == value,
                 text = groupingName(grouping),
+                leadingContent = {
+                    Icon(
+                        painter = painterResource(groupingIcon(grouping)),
+                        contentDescription = null,
+                        tint = TraktTheme.colors.textPrimaryOnAccent,
+                        modifier = Modifier.size(GroupingIconSize),
+                    )
+                },
                 onClick = { onChange(grouping) },
             )
         }
+    }
+}
+
+@DrawableRes
+private fun groupingIcon(grouping: TodayGrouping): Int {
+    return when (grouping) {
+        TodayGrouping.Title -> R.drawable.ic_shows_movies
+        TodayGrouping.Person -> R.drawable.ic_person
+        TodayGrouping.Time -> R.drawable.ic_clock
     }
 }
 
