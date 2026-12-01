@@ -7,15 +7,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -28,69 +32,77 @@ import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.overview.model.TodayRange
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.text.NumberFormat
 import java.time.ZoneId
 
 private val SkeletonShape = RoundedCornerShape(4.dp)
-private val SummarySkeletonWidth = 200.dp
+private val SummarySkeletonWidth = 120.dp
 private val SummarySkeletonHeight = 14.dp
 private val CountSkeletonWidth = 16.dp
 private val CountSkeletonHeight = 10.dp
 
 @Composable
-internal fun TodayOverviewMasthead(
+internal fun TodayOverviewTitleBar(
     day: TodayDayKind,
     range: TodayRange,
     summary: String?,
     isLoading: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(12.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(TraktTheme.size.titleBarHeight),
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_back_arrow),
+            tint = TraktTheme.colors.textPrimary,
+            contentDescription = null,
+        )
+        TraktHeader(
+            title = when (day) {
+                TodayDayKind.Week -> stringResource(R.string.text_today_headline_week)
+                else -> dayName(day)
+            },
+            subtitle = dateLine(day = day, range = range).uppercase(),
+            modifier = Modifier.weight(1F),
+        )
+        when {
+            summary != null -> Text(
+                text = summary,
+                style = TraktTheme.typography.paragraphSmall,
+                color = TraktTheme.colors.textSecondary,
+                textAlign = TextAlign.End,
+                maxLines = 2,
+                modifier = Modifier.weight(1F, fill = false),
+            )
+            isLoading -> Box(
+                modifier = Modifier
+                    .size(SummarySkeletonWidth, SummarySkeletonHeight)
+                    .background(TraktTheme.colors.skeletonContainer, SkeletonShape),
+            )
+        }
+    }
+}
+
+@Composable
+internal fun TodayOverviewMasthead(
+    day: TodayDayKind,
     dayCounts: ImmutableMap<TodayDayKind, Int>?,
     modifier: Modifier = Modifier,
     onDayClick: (TodayDayKind) -> Unit = {},
 ) {
-    Column(
-        verticalArrangement = spacedBy(12.dp),
+    TodayDayLinks(
+        selected = day,
+        counts = dayCounts,
+        onClick = onDayClick,
         modifier = modifier,
-    ) {
-        Column(verticalArrangement = spacedBy(2.dp)) {
-            Text(
-                text = dateLine(day = day, range = range).uppercase(),
-                style = TraktTheme.typography.meta,
-                color = TraktTheme.colors.textSecondary,
-                maxLines = 1,
-            )
-            Text(
-                text = when (day) {
-                    TodayDayKind.Week -> stringResource(R.string.text_today_headline_week)
-                    else -> dayName(day)
-                },
-                style = TraktTheme.typography.heading3,
-                color = TraktTheme.colors.textPrimary,
-                maxLines = 1,
-            )
-            when {
-                summary != null -> Text(
-                    text = summary,
-                    style = TraktTheme.typography.paragraphSmall,
-                    color = TraktTheme.colors.textSecondary,
-                    maxLines = 2,
-                )
-                isLoading -> Box(
-                    modifier = Modifier
-                        .padding(vertical = 3.dp)
-                        .size(SummarySkeletonWidth, SummarySkeletonHeight)
-                        .background(TraktTheme.colors.skeletonContainer, SkeletonShape),
-                )
-            }
-        }
-
-        TodayDayLinks(
-            selected = day,
-            counts = dayCounts,
-            onClick = onDayClick,
-        )
-    }
+    )
 }
 
 @Composable
@@ -98,13 +110,14 @@ private fun TodayDayLinks(
     selected: TodayDayKind,
     counts: ImmutableMap<TodayDayKind, Int>?,
     onClick: (TodayDayKind) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val locale = rememberAppLocale()
     val numberFormat = remember(locale) { NumberFormat.getInstance(locale) }
 
     Row(
         horizontalArrangement = spacedBy(TraktTheme.spacing.chipsSpace),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState()),
     ) {
@@ -173,17 +186,22 @@ private fun dateLine(
 @Composable
 private fun Preview() {
     TraktThemePreview {
-        TodayOverviewMasthead(
-            day = TodayDayKind.Today,
-            range = TodayRange.forDay(TodayDayKind.Today, nowLocal()),
-            summary = "12 activities from 4 people",
-            isLoading = false,
-            dayCounts = persistentMapOf(
-                TodayDayKind.Today to 12,
-                TodayDayKind.Yesterday to 30,
-                TodayDayKind.Week to 154,
-            ),
-        )
+        Column {
+            TodayOverviewTitleBar(
+                day = TodayDayKind.Yesterday,
+                range = TodayRange.forDay(TodayDayKind.Yesterday, nowLocal()),
+                summary = "7 activities from 4 people",
+                isLoading = false,
+            )
+            TodayOverviewMasthead(
+                day = TodayDayKind.Yesterday,
+                dayCounts = persistentMapOf(
+                    TodayDayKind.Today to 12,
+                    TodayDayKind.Yesterday to 30,
+                    TodayDayKind.Week to 154,
+                ),
+            )
+        }
     }
 }
 
@@ -191,12 +209,17 @@ private fun Preview() {
 @Composable
 private fun LoadingPreview() {
     TraktThemePreview {
-        TodayOverviewMasthead(
-            day = TodayDayKind.Week,
-            range = TodayRange.forDay(TodayDayKind.Week, nowLocal()),
-            summary = null,
-            isLoading = true,
-            dayCounts = null,
-        )
+        Column {
+            TodayOverviewTitleBar(
+                day = TodayDayKind.Week,
+                range = TodayRange.forDay(TodayDayKind.Week, nowLocal()),
+                summary = null,
+                isLoading = true,
+            )
+            TodayOverviewMasthead(
+                day = TodayDayKind.Week,
+                dayCounts = null,
+            )
+        }
     }
 }

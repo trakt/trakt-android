@@ -68,6 +68,7 @@ import tv.trakt.trakt.core.today.overview.ui.TodayMostActive
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewHeading
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewHero
 import tv.trakt.trakt.core.today.overview.ui.TodayOverviewMasthead
+import tv.trakt.trakt.core.today.overview.ui.TodayOverviewTitleBar
 import tv.trakt.trakt.core.today.overview.ui.TodayPersonSheet
 import tv.trakt.trakt.core.today.overview.ui.TodayPersonTile
 import tv.trakt.trakt.core.today.overview.ui.TodayPlayButton
@@ -207,7 +208,11 @@ private fun TodayOverviewContent(
             modifier = Modifier.fillMaxSize(),
         ) {
             item(key = "title") {
-                TitleBar(
+                TodayOverviewTitleBar(
+                    day = state.day,
+                    range = state.range,
+                    summary = summary(state, overview),
+                    isLoading = state.isLoading,
                     modifier = Modifier
                         .padding(horizontal = horizontalPadding)
                         .onClick(onClick = onBackClick),
@@ -217,9 +222,6 @@ private fun TodayOverviewContent(
             item(key = "masthead") {
                 TodayOverviewMasthead(
                     day = state.day,
-                    range = state.range,
-                    summary = summary(state, overview),
-                    isLoading = state.isLoading,
                     dayCounts = state.dayCounts,
                     onDayClick = onDayClick,
                     modifier = Modifier
@@ -465,28 +467,6 @@ private fun LazyListScope.skeletonItems(
         VerticalMediaSkeletonCard(
             width = width,
             secondaryChip = true,
-        )
-    }
-}
-
-@Composable
-private fun TitleBar(modifier: Modifier = Modifier) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(12.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .height(TraktTheme.size.titleBarHeight),
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_back_arrow),
-            tint = TraktTheme.colors.textPrimary,
-            contentDescription = null,
-        )
-        Text(
-            text = stringResource(R.string.page_title_today),
-            color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.heading5,
         )
     }
 }
