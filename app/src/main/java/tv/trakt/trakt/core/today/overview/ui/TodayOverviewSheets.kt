@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -41,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.core.today.model.TodayMedia
@@ -66,17 +69,17 @@ import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val POSTER_RATIO = 2F / 3F
-private const val MAX_GENRES = 3
-private const val BACKDROP_ALPHA = 0.5F
+private const val MAX_GENRES = 2
+private const val BACKDROP_ALPHA = 0.15F
 
-private val BackdropHeight = 260.dp
-private val PanelShape = RoundedCornerShape(16.dp)
+private val BackdropHeight = 168.dp
+private val PanelShape = RoundedCornerShape(20.dp)
 private val GrayscaleFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0F) })
 private val HandleShape = RoundedCornerShape(100)
-private val PosterShape = RoundedCornerShape(8.dp)
-private val HeaderPosterWidth = 56.dp
+private val PosterShape = RoundedCornerShape(12.dp)
+private val HeaderPosterWidth = 80.dp
 private val RowPosterWidth = 40.dp
-private val AvatarSize = 40.dp
+private val AvatarSize = 48.dp
 private val HeaderAvatarSize = 56.dp
 private val PlayButtonHeight = 40.dp
 
@@ -178,13 +181,21 @@ private fun TodayTitleSheetView(
             lead = { TodaySheetPoster(url = story.media.images?.getPosterUrl(), width = HeaderPosterWidth) },
             badges = {
                 TodayFaces(users = story.users)
-                story.averageRating?.let {
-                    ActivityItemRating(
-                        rating10 = it,
-                        starSize = 14.dp,
-                    )
+                Spacer(modifier = Modifier.weight(1F))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = spacedBy(12.dp),
+                ) {
+                    story.averageRating?.let {
+                        ActivityItemRating(
+                            rating10 = it,
+                            starSize = 14.dp,
+                        )
+                    }
+                    story.milestone?.let {
+                        TodayMilestoneChip(milestone = it)
+                    }
                 }
-                story.milestone?.let { TodayMilestoneChip(milestone = it) }
             },
         )
 
@@ -208,7 +219,7 @@ private fun TodayTitleSheetView(
             text = stringResource(R.string.button_text_play_story),
             icon = painterResource(R.drawable.ic_play),
             iconSize = 14.dp,
-            iconSpace = 8.dp,
+            iconSpace = 6.dp,
             height = PlayButtonHeight,
             contentPadding = 20.dp,
             textStyle = TraktTheme.typography.buttonTertiary,
@@ -332,19 +343,19 @@ private fun TodaySheetHeader(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(12.dp),
+        horizontalArrangement = spacedBy(14.dp),
         modifier = Modifier
             .fillMaxWidth()
             .onClick(onClick = onClick),
     ) {
         lead()
         Column(
-            verticalArrangement = spacedBy(4.dp),
+            verticalArrangement = spacedBy(2.dp),
             modifier = Modifier.weight(1F),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(6.dp),
+                horizontalArrangement = spacedBy(4.dp),
             ) {
                 Text(
                     text = title,
@@ -358,7 +369,7 @@ private fun TodaySheetHeader(
                     painter = painterResource(R.drawable.ic_chevron_right),
                     contentDescription = null,
                     tint = TraktTheme.colors.textPrimary,
-                    modifier = Modifier.size(16.dp),
+                    modifier = Modifier.size(14.dp),
                 )
             }
             Text(
@@ -371,8 +382,8 @@ private fun TodaySheetHeader(
             badges?.let {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = spacedBy(6.dp),
-                    modifier = Modifier.padding(top = 4.dp),
+                    horizontalArrangement = spacedBy(8.dp),
+                    modifier = Modifier.padding(top = 16.dp),
                 ) {
                     it()
                 }
@@ -383,7 +394,7 @@ private fun TodaySheetHeader(
 
 @Composable
 private fun TodayPanels(content: @Composable () -> Unit) {
-    Column(verticalArrangement = spacedBy(TraktTheme.spacing.mainListVerticalSpace)) {
+    Column(verticalArrangement = spacedBy(10.dp)) {
         content()
     }
 }
@@ -395,11 +406,18 @@ private fun TodayActionPanel(
     lead: @Composable () -> Unit,
 ) {
     Row(
+        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .shadow(TraktTheme.colors.shadowDynamicSmall, PanelShape)
             .background(TraktTheme.colors.dialogOnContainer, PanelShape)
-            .padding(10.dp),
+            .padding(
+                start = 12.dp,
+                top = 12.dp,
+                end = 16.dp,
+                bottom = 12.dp,
+            ),
     ) {
         lead()
         Column(
@@ -416,7 +434,9 @@ private fun TodayActionPanel(
                 ) {
                     Text(
                         text = title,
-                        style = TraktTheme.typography.cardTitle,
+                        style = TraktTheme.typography.cardTitle.copy(
+                            fontSize = 15.sp,
+                        ),
                         color = TraktTheme.colors.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -460,6 +480,7 @@ private fun TodaySheetPoster(
         modifier = modifier
             .width(width)
             .aspectRatio(POSTER_RATIO)
+            .shadow(TraktTheme.colors.shadowLarge, PosterShape)
             .clip(PosterShape)
             .background(TraktTheme.colors.placeholderContainer),
     )
