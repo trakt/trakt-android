@@ -1,15 +1,13 @@
 package tv.trakt.trakt.core.today.overview.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,14 +32,13 @@ import tv.trakt.trakt.core.today.stories.ui.friendActionText
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
+import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private const val POSTER_RATIO = 2F / 3F
-private const val BACKDROP_ALPHA = 0.5F
+private const val BACKDROP_ALPHA = 0.66F
 
-private val HeroShape = RoundedCornerShape(16.dp)
-private val PosterShape = RoundedCornerShape(12.dp)
-private val PosterWidth = 104.dp
+private val HeroShape = DefaultCardShape
+private val BorderWidth = 1.dp
 private val PlayButtonHeight = 36.dp
 
 @Composable
@@ -59,7 +56,8 @@ internal fun TodayOverviewHero(
     Box(
         modifier = modifier
             .clip(HeroShape)
-            .background(container),
+            .background(container)
+            .border(BorderWidth, TraktTheme.colors.accent, HeroShape),
     ) {
         AsyncImage(
             model = story.media.images?.getFanartUrl(Images.Size.MEDIUM),
@@ -87,78 +85,65 @@ internal fun TodayOverviewHero(
                 .padding(16.dp),
         ) {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.Top,
                 horizontalArrangement = spacedBy(8.dp),
             ) {
-                TodayFaces(users = story.users)
-                Text(
-                    text = onlyUser?.displayName
-                        ?: stringResource(R.string.text_today_friends_other, story.users.size),
-                    style = TraktTheme.typography.cardTitle,
-                    color = TraktTheme.colors.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1F, fill = false),
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = spacedBy(8.dp),
+                    modifier = Modifier.weight(1F),
+                ) {
+                    TodayFaces(users = story.users)
+                    Text(
+                        text = onlyUser?.displayName
+                            ?: stringResource(R.string.text_today_friends_other, story.users.size),
+                        style = TraktTheme.typography.cardTitle,
+                        color = TraktTheme.colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1F, fill = false),
+                    )
+                }
                 story.milestone?.let {
                     TodayMilestoneChip(milestone = it)
                 }
             }
 
-            Row(
-                verticalAlignment = Alignment.Bottom,
-                horizontalArrangement = spacedBy(16.dp),
-            ) {
-                AsyncImage(
-                    model = story.media.images?.getPosterUrl(Images.Size.MEDIUM),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .width(PosterWidth)
-                        .aspectRatio(POSTER_RATIO)
-                        .clip(PosterShape)
-                        .background(TraktTheme.colors.placeholderContainer)
-                        .onClick { onMediaClick(story.media) },
+            Column(verticalArrangement = spacedBy(4.dp)) {
+                Text(
+                    text = story.media.title,
+                    style = TraktTheme.typography.heading5,
+                    color = TraktTheme.colors.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.onClick { onMediaClick(story.media) },
                 )
-
-                Column(
-                    verticalArrangement = spacedBy(4.dp),
-                    modifier = Modifier.weight(1F),
-                ) {
-                    Text(
-                        text = story.media.title,
-                        style = TraktTheme.typography.heading5,
-                        color = TraktTheme.colors.textPrimary,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = when {
-                            story.users.size > 1 -> stringResource(
-                                R.string.text_today_friends_watched,
-                                story.users.size,
-                            )
-                            latest != null -> friendActionText(latest)
-                            else -> ""
-                        },
-                        style = TraktTheme.typography.cardSubtitle,
-                        color = TraktTheme.colors.textSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (isWatchedToo) {
-                        TodayWatchedTooTag(full = true)
-                    }
-                    PrimaryButton(
-                        text = stringResource(R.string.button_text_play_story),
-                        icon = painterResource(R.drawable.ic_play),
-                        iconSize = 14.dp,
-                        height = PlayButtonHeight,
-                        textStyle = TraktTheme.typography.buttonTertiary,
-                        onClick = onPlayClick,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
+                Text(
+                    text = when {
+                        story.users.size > 1 -> stringResource(
+                            R.string.text_today_friends_watched,
+                            story.users.size,
+                        )
+                        latest != null -> friendActionText(latest)
+                        else -> ""
+                    },
+                    style = TraktTheme.typography.cardSubtitle,
+                    color = TraktTheme.colors.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (isWatchedToo) {
+                    TodayWatchedTooTag(full = true, modifier = Modifier.padding(top = 4.dp))
                 }
+                PrimaryButton(
+                    text = stringResource(R.string.button_text_play_story),
+                    icon = painterResource(R.drawable.ic_play),
+                    iconSize = 14.dp,
+                    height = PlayButtonHeight,
+                    textStyle = TraktTheme.typography.buttonTertiary,
+                    onClick = onPlayClick,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
             }
         }
     }
@@ -171,6 +156,17 @@ private fun Preview() {
         TodayOverviewHero(
             story = PreviewTodayStory,
             isWatchedToo = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun NoMilestonePreview() {
+    TraktThemePreview {
+        TodayOverviewHero(
+            story = PreviewTodayStory.copy(milestone = null),
+            isWatchedToo = false,
         )
     }
 }

@@ -95,8 +95,8 @@ private const val REFRESHING_ALPHA = 0.5F
 
 private val CardShape = RoundedCornerShape(16.dp)
 
-// Hero padding, faces row, gap and poster height, so the loaded hero does not shift the page.
-private val HeroSkeletonHeight = 236.dp
+// Hero padding, faces row, one-line title, subtitle and play button, so the loaded hero does not shift the page.
+private val HeroSkeletonHeight = 172.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
