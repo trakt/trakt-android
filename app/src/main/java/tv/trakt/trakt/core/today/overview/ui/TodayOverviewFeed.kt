@@ -63,6 +63,7 @@ internal fun TodayFeedSectionHeading(
             R.string.text_today_section_day_part,
             when (section.day) {
                 today -> stringResource(R.string.option_text_today_day_today)
+                today.minusDays(1) -> stringResource(R.string.option_text_today_day_yesterday)
                 else -> section.day.dayOfWeek.getDisplayName(TextStyle.FULL, locale)
             },
             part,
