@@ -33,6 +33,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -69,6 +71,7 @@ private const val BACKDROP_ALPHA = 0.5F
 
 private val BackdropHeight = 260.dp
 private val PanelShape = RoundedCornerShape(16.dp)
+private val GrayscaleFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0F) })
 private val HandleShape = RoundedCornerShape(100)
 private val PosterShape = RoundedCornerShape(8.dp)
 private val HeaderPosterWidth = 56.dp
@@ -277,6 +280,7 @@ private fun TodaySheetColumn(
             model = backdropUrl,
             contentDescription = null,
             contentScale = ContentScale.Crop,
+            colorFilter = GrayscaleFilter,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(BackdropHeight)
