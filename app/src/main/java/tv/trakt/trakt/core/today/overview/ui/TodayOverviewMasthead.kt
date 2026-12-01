@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -132,13 +133,14 @@ private fun TodayDayLinks(
                         null -> if (counts == null) {
                             Box(
                                 modifier = Modifier
+                                    .padding(start = 6.dp)
                                     .size(CountSkeletonWidth, CountSkeletonHeight)
                                     .background(TraktTheme.colors.skeletonContainer, SkeletonShape),
                             )
                         }
                         else -> Text(
-                            text = numberFormat.format(count),
-                            style = TraktTheme.typography.meta,
+                            text = " • ${numberFormat.format(count)}",
+                            style = TraktTheme.typography.buttonTertiary,
                             color = TraktTheme.colors.textSecondary,
                         )
                     }
