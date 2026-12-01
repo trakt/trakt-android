@@ -1,5 +1,10 @@
 package tv.trakt.trakt.core.today.overview.ui
 
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement.spacedBy
@@ -15,9 +20,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -39,7 +46,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import java.text.NumberFormat
 import java.time.ZoneId
 
-private val SkeletonShape = RoundedCornerShape(4.dp)
+private val SkeletonShape = RoundedCornerShape(100)
 private val SummarySkeletonWidth = 120.dp
 private val SummarySkeletonHeight = 14.dp
 private val CountSkeletonWidth = 16.dp
@@ -70,22 +77,21 @@ internal fun TodayOverviewTitleBar(
                 TodayDayKind.Week -> stringResource(R.string.text_today_headline_week)
                 else -> dayName(day)
             },
-            subtitle = dateLine(day = day, range = range).uppercase(),
+            subtitle = dateLine(day = day, range = range),
             modifier = Modifier.weight(1F),
         )
         when {
             summary != null -> Text(
                 text = summary,
-                style = TraktTheme.typography.paragraphSmall,
+                style = TraktTheme.typography.paragraphSmaller,
                 color = TraktTheme.colors.textSecondary,
                 textAlign = TextAlign.End,
-                maxLines = 2,
-                modifier = Modifier.weight(1F, fill = false),
+                maxLines = 1,
             )
             isLoading -> Box(
                 modifier = Modifier
                     .size(SummarySkeletonWidth, SummarySkeletonHeight)
-                    .background(TraktTheme.colors.skeletonContainer, SkeletonShape),
+                    .background(rememberShimmerColor(), SkeletonShape),
             )
         }
     }
@@ -135,13 +141,13 @@ private fun TodayDayLinks(
                                 modifier = Modifier
                                     .padding(start = 6.dp)
                                     .size(CountSkeletonWidth, CountSkeletonHeight)
-                                    .background(TraktTheme.colors.skeletonContainer, SkeletonShape),
+                                    .background(rememberShimmerColor(), SkeletonShape),
                             )
                         }
                         else -> Text(
                             text = " • ${numberFormat.format(count)}",
                             style = TraktTheme.typography.buttonTertiary,
-                            color = TraktTheme.colors.textSecondary,
+                            color = TraktTheme.colors.textPrimaryOnAccent,
                         )
                     }
                 },
@@ -149,6 +155,21 @@ private fun TodayDayLinks(
             )
         }
     }
+}
+
+@Composable
+private fun rememberShimmerColor(): Color {
+    val color by rememberInfiniteTransition(label = "todayMastheadShimmer")
+        .animateColor(
+            initialValue = TraktTheme.colors.skeletonContainer,
+            targetValue = TraktTheme.colors.skeletonShimmer,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1000),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "todayMastheadShimmerColor",
+        )
+    return color
 }
 
 @Composable
