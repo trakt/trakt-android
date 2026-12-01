@@ -14,17 +14,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,11 +29,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -79,6 +73,8 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
+import tv.trakt.trakt.ui.components.chips.FilterChip
+import tv.trakt.trakt.ui.components.chips.FilterChipGroup
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -292,16 +288,16 @@ private fun TodayOverviewContent(
                             TodayGrouping.Person -> overview.personGroups.size
                             else -> overview.titles.size
                         },
-                        end = {
-                            if (overview.hero == null) {
-                                playAll?.invoke()
-                            }
-                            TodayGroupingDropdown(
-                                value = state.grouping,
-                                onChange = onGroupingClick,
-                            )
-                        },
-                        modifier = bodyModifier.padding(bottom = 8.dp),
+                        end = if (overview.hero == null) playAll else null,
+                        modifier = bodyModifier,
+                    )
+                }
+
+                item(key = "friends-grouping") {
+                    TodayGroupingFilters(
+                        value = state.grouping,
+                        onChange = onGroupingClick,
+                        modifier = bodyModifier,
                     )
                 }
 
@@ -450,13 +446,14 @@ private fun LazyListScope.skeletonItems(
     item(key = "skeleton-friends-heading") {
         TodayOverviewHeading(
             text = stringResource(R.string.text_today_from_friends),
-            end = {
-                TodayGroupingDropdown(
-                    value = grouping,
-                    onChange = onGroupingClick,
-                )
-            },
-            modifier = modifier.padding(bottom = 8.dp),
+            modifier = modifier,
+        )
+    }
+    item(key = "skeleton-friends-grouping") {
+        TodayGroupingFilters(
+            value = grouping,
+            onChange = onGroupingClick,
+            modifier = modifier,
         )
     }
     gridItems(
@@ -472,59 +469,21 @@ private fun LazyListScope.skeletonItems(
 }
 
 @Composable
-private fun TodayGroupingDropdown(
+private fun TodayGroupingFilters(
     value: TodayGrouping,
     onChange: (TodayGrouping) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    var expanded by remember { mutableStateOf(false) }
-
-    Box {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = spacedBy(4.dp),
-            modifier = Modifier
-                .background(TraktTheme.colors.chipContainer, RoundedCornerShape(50))
-                .onClick { expanded = true }
-                .padding(start = 12.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
-        ) {
-            Text(
-                text = groupingName(value),
-                style = TraktTheme.typography.buttonTertiary,
-                color = TraktTheme.colors.chipContent,
-                maxLines = 1,
+    FilterChipGroup(
+        paddingVertical = PaddingValues(top = 4.dp, bottom = 12.dp),
+        modifier = modifier,
+    ) {
+        TodayGrouping.entries.forEach { grouping ->
+            FilterChip(
+                selected = grouping == value,
+                text = groupingName(grouping),
+                onClick = { onChange(grouping) },
             )
-            Icon(
-                painter = painterResource(R.drawable.ic_chevron_down_small),
-                contentDescription = null,
-                tint = TraktTheme.colors.chipContent,
-                modifier = Modifier.size(14.dp),
-            )
-        }
-
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            containerColor = TraktTheme.colors.dialogContainer,
-            shape = RoundedCornerShape(12.dp),
-        ) {
-            TodayGrouping.entries.forEach { grouping ->
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = groupingName(grouping),
-                            style = TraktTheme.typography.buttonTertiary,
-                            color = when (grouping) {
-                                value -> TraktTheme.colors.accent
-                                else -> TraktTheme.colors.textPrimary
-                            },
-                        )
-                    },
-                    onClick = {
-                        expanded = false
-                        onChange(grouping)
-                    },
-                )
-            }
         }
     }
 }
