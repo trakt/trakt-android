@@ -167,7 +167,7 @@ Target per-module setup, once Android Lint is adopted:
 ## Formatting pipeline
 
 Today: the standalone `ktlint` CLI, run from the repo root (`ktlint` to check, `ktlint -F` to fix).
-CI runs the pinned 1.7.1 binary in the `verify-lint` job of `.github/workflows/master.yml`, and
+CI runs a pinned binary in the `verify-lint` job of `.github/workflows/master.yml`, and
 `.githooks/pre-push` mirrors it locally. No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` /
 `ktlintCheck` do not exist.
 

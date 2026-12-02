@@ -11,14 +11,13 @@ applyTo: '**'
 
 Trakt Android codebase. Phone + Android TV, Compose-first, Kotlin 2.x, Gradle KTS with version catalogue, OpenAPI-generated client.
 
-- **Language**: Kotlin 2.3.x. `kotlin.code.style=official` set in `gradle.properties`.
+- **Versions**: `gradle/libs.versions.toml` is the source of truth for Kotlin, AGP, SDK levels, the Compose BOM and every library. This file names major lines only, so read the catalogue for an exact version.
+- **Language**: Kotlin 2. `kotlin.code.style=official` set in `gradle.properties`.
 - **JVM target**: 11 (`jvmToolchain(11)`).
 - **UI**: Jetpack Compose for **everything**. Material 3 + adaptive window size classes. No XML layouts, no Fragments, no `AppCompatActivity` views.
-- **Compose BOM**: `2026.05.00` (Material3 `1.5.0-alpha19`).
-- **Min SDK 28, Compile/Target SDK 37, AGP 9.2.x.**
 - **Async**: Coroutines + Flow. No RxJava, no `LiveData` in new code.
-- **DI**: Koin 4.2.x (module DSL). No Hilt, no Dagger — codebase intentionally standardised on Koin.
-- **Networking**: Ktor 3.4.x client with OkHttp engine. API surface generated from `openapi/openapi.json` via `openapi-generator` Gradle plugin. Generated sources land in `build/generate-resources/`.
+- **DI**: Koin 4 (module DSL). No Hilt, no Dagger — codebase intentionally standardised on Koin.
+- **Networking**: Ktor 3 client with OkHttp engine. API surface generated from `openapi/openapi.json` via `openapi-generator` Gradle plugin. Generated sources land in `build/generate-resources/`.
 - **Persistence**: DataStore (Preferences) + entity caches. No SharedPreferences in new code, no Realm, no SQLDelight.
 - **Images**: Coil 3 (`io.coil-kt.coil3`) with Ktor 3 engine adapter and SVG decoder.
 - **Serialization**: kotlinx.serialization for protobuf and typed navigation routes; Moshi for OpenAPI-generated DTOs.
@@ -132,7 +131,7 @@ chore(i18n): translations updates from CrowdIn
 
 - **Build**: `./gradlew :app:assembleDebug`, `./gradlew :tv:assembleDebug`.
 - **Format**: `ktlint -F` from the repo root (standalone CLI, honours `.editorconfig`). No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` / `ktlintCheck` do not exist.
-- **Lint**: `ktlint` from the repo root. CI runs the pinned 1.7.1 binary in the `verify-lint` job of `.github/workflows/master.yml`; `.githooks/pre-push` mirrors it locally.
+- **Lint**: `ktlint` from the repo root. CI runs a pinned binary in the `verify-lint` job of `.github/workflows/master.yml`; `.githooks/pre-push` mirrors it locally.
 - **Project rules**: `./gradlew -p lint check` runs detekt and the Konsist architecture tests. Run it before calling work done. CI runs it in `.github/workflows/lint.yml`. See "Project rule checks" in `packages.md`.
 - **OpenAPI regeneration**: `./gradlew openApiGenerate` rebuilds client from `openapi/openapi.json` — committed generated sources stay in step.
 - **i18n sync**: Crowdin → `resources/src/main/res/values-*/strings.xml` via `.github/workflows/i18n_sync.yml`.
