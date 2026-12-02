@@ -58,13 +58,7 @@
     <ID>AccessibilitySemantics:WhatsNewIcon.kt:contentDescription = stringResource(R.string.header_whats_new)</ID>
     <ID>AccessibilitySemantics:WidgetMediaCard.kt:contentDescription = title</ID>
     <ID>AccessibilitySemantics:YearInReviewBanner.kt:contentDescription = stringResource(R.string.button_label_close)</ID>
-    <ID>ForbiddenComment:HalContract.kt:HalContract$* Event names and dim keys accepted by HAL, mirroring trakt-web's `AnalyticsEvent.ts`. * HAL refuses the whole batch on an unknown event name, so new names must be allowlisted * in trakt-workers `EVENT_CONTRACTS.ts` before a client emits them.</ID>
     <ID>ForbiddenImport:DefaultCollapsingManager.kt:import kotlinx.coroutines.runBlocking</ID>
-    <ID>FromDtoPurity:SmartListItem.kt:SmartListItem.Companion$w("Smart list item missing media: type=%s", dto.type)</ID>
-    <ID>InvalidPackageDeclaration:GetSyncProgressEpisodesResponse.kt:package org.openapitools.client.models</ID>
-    <ID>LateinitUsage:BillingViewModel.kt:BillingViewModel$private lateinit var billingClient: BillingClient</ID>
-    <ID>PreviewThemeWrapper:EpisodeProgressChip.kt:TraktTheme(colors = if (dark) season.darkColors else season.lightColors) { PreviewChips( modifier = Modifier.background(TraktTheme.colors.backgroundPrimary), ) }</ID>
-    <ID>UnstableStateCollection:YounifyState.kt:YounifyState$val logs: List&lt;String&gt; = emptyList()</ID>
     <ID>ViewModelForbiddenImport:AllHomeUpNextViewModel.kt:import android.content.Context</ID>
     <ID>ViewModelForbiddenImport:AllHomeWatchlistViewModel.kt:import android.content.Context</ID>
     <ID>ViewModelForbiddenImport:AllShowSeasonsViewModel.kt:import android.content.Context</ID>

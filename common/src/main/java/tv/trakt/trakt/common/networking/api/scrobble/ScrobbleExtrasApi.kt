@@ -7,7 +7,7 @@ import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import org.openapitools.client.infrastructure.ApiClient
-import org.openapitools.client.models.GetSyncProgressEpisodesResponse
+import tv.trakt.trakt.common.data.dto.GetSyncProgressEpisodesResponse
 
 class ScrobbleExtrasApi(
     private val baseUrl: String,

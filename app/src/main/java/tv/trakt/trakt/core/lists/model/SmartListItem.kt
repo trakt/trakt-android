@@ -1,7 +1,6 @@
 package tv.trakt.trakt.core.lists.model
 
 import androidx.compose.runtime.Immutable
-import timber.log.Timber
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Movie
@@ -55,7 +54,6 @@ internal sealed interface SmartListItem {
                     MovieItem(movie = Movie.fromDto(movie))
                 }
                 else -> {
-                    Timber.w("Smart list item missing media: type=%s", dto.type)
                     null
                 }
             }

@@ -396,7 +396,7 @@ internal class YounifyViewModel(
             level: LogLevel,
             message: String,
         ) {
-            logsState.update { it.plus(message) }
+            logsState.update { (it + message).toImmutableList() }
             Timber.log(level.value, "Younify: $message")
         }
     }
@@ -428,7 +428,7 @@ internal class YounifyViewModel(
             loading = state[4] as LoadingState,
             info = state[5] as StringResource?,
             error = state[6] as StringResource?,
-            logs = state[7] as List<String>,
+            logs = state[7] as ImmutableList<String>,
         )
     }.stateIn(
         scope = viewModelScope,

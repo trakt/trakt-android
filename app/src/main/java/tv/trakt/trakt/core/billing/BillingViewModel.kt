@@ -87,7 +87,7 @@ internal class BillingViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
 
-    private lateinit var billingClient: BillingClient
+    private var billingClient: BillingClient? = null
     private var pendingPurchaseProduct: PendingPurchaseProduct? = null
 
     private val source = savedStateHandle.toRoute<BillingDestination>().source
@@ -192,7 +192,7 @@ internal class BillingViewModel(
         }
 
         loadingState.update { LoadingState.Loading }
-        billingClient.startConnection(billingStateListener)
+        checkNotNull(billingClient).startConnection(billingStateListener)
         Timber.d("Starting Billing Client connection")
     }
 
@@ -200,7 +200,7 @@ internal class BillingViewModel(
         viewModelScope.launch {
             try {
                 val purchasesResult = withContext(Dispatchers.IO) {
-                    billingClient.queryPurchasesAsync(
+                    checkNotNull(billingClient).queryPurchasesAsync(
                         QueryPurchasesParams.newBuilder()
                             .setProductType(ProductType.SUBS)
                             .build(),
@@ -259,7 +259,7 @@ internal class BillingViewModel(
 
             try {
                 val productDetailsResult = withContext(Dispatchers.IO) {
-                    billingClient.queryProductDetails(params.build())
+                    checkNotNull(billingClient).queryProductDetails(params.build())
                 }
 
                 val responseCode = productDetailsResult.billingResult.responseCode
@@ -321,7 +321,7 @@ internal class BillingViewModel(
             .build()
 
         loadingState.update { LoadingState.Loading }
-        val billingResult = billingClient.launchBillingFlow(activity, billingFlowParams)
+        val billingResult = checkNotNull(billingClient).launchBillingFlow(activity, billingFlowParams)
         val responseCode = billingResult.responseCode
 
         val plan = VipBillingProduct.entries.find { it.sku == product.productId }?.plan
@@ -430,9 +430,7 @@ internal class BillingViewModel(
     }
 
     override fun onCleared() {
-        if (::billingClient.isInitialized) {
-            billingClient.endConnection()
-        }
+        billingClient?.endConnection()
         super.onCleared()
     }
 

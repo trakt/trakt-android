@@ -123,6 +123,8 @@ private fun Preview() {
     }
 }
 
+// Shows every seasonal palette, which TraktThemePreview cannot select.
+@Suppress("PreviewThemeWrapper")
 @PreviewTraktLightDark
 @Composable
 private fun SeasonalPreview() {

@@ -13,7 +13,7 @@
     "unused",
 )
 
-package org.openapitools.client.models
+package tv.trakt.trakt.common.data.dto
 
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.SerialName
