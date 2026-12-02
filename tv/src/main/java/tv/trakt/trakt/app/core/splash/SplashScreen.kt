@@ -33,6 +33,7 @@ import androidx.tv.material3.Text
 import kotlinx.coroutines.delay
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.resources.R
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 internal fun SplashScreen(onDismiss: () -> Unit) {
@@ -62,13 +63,13 @@ private fun SplashScreenContent(
     val currentOnDismiss by rememberUpdatedState(onDismiss)
 
     LaunchedEffect(Unit) {
-        delay(1000)
+        delay(1.seconds)
         enterTransition.value = true
 
-        delay(3500)
+        delay(3.5.seconds)
         exitTransition.value = true
 
-        delay(1000)
+        delay(1.seconds)
         currentOnDismiss()
     }
 
@@ -119,7 +120,7 @@ private fun SplashScreenContent(
             val painter = painterResource(R.drawable.ic_trakt_logo)
             Image(
                 painter = painter,
-                contentDescription = "Trakt",
+                contentDescription = null,
                 modifier = Modifier
                     .height(128.dp)
                     .aspectRatio(painter.intrinsicSize.width / painter.intrinsicSize.height),
