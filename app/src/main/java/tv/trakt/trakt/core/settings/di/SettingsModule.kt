@@ -65,12 +65,7 @@ internal val settingsDataModule = module {
 }
 
 internal val settingsModule = module {
-    factory {
-        UpdateUserSettingsUseCase(
-            remoteSource = get(),
-            sessionManager = get(),
-        )
-    }
+    factoryOf(::UpdateUserSettingsUseCase)
 
     factory {
         EnableNotificationsUseCase(
@@ -104,36 +99,15 @@ internal val settingsModule = module {
         )
     }
 
-    factory {
-        GetYounifyDetailsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetYounifyDetailsUseCase)
 
-    factory {
-        RefreshYounifyTokensUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::RefreshYounifyTokensUseCase)
 
-    factory {
-        RefreshYounifyDataUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::RefreshYounifyDataUseCase)
 
-    factory {
-        UnlinkYounifyServiceUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::UnlinkYounifyServiceUseCase)
 
-    viewModel {
-        BlockedUsersViewModel(
-            getBlockedUsersUseCase = get(),
-            blockUserUseCase = get(),
-        )
-    }
+    viewModelOf(::BlockedUsersViewModel)
 
     viewModelOf(::SettingsViewModel)
     viewModelOf(::GeneralSettingsViewModel)

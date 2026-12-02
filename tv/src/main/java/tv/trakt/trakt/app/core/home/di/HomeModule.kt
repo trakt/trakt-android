@@ -1,6 +1,7 @@
 package tv.trakt.trakt.app.core.home.di
 
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.home.HomeViewModel
 import tv.trakt.trakt.app.core.home.sections.history.HomeHistoryViewModel
@@ -21,154 +22,37 @@ import tv.trakt.trakt.app.core.home.sections.startwatching.usecases.GetHomeShows
 import tv.trakt.trakt.app.core.home.sections.startwatching.viewall.WatchlistViewAllViewModel
 
 internal val homeModule = module {
-    factory {
-        GetHomeMoviesWatchlistItemsUseCase(
-            remoteSyncSource = get(),
-            localMovieSource = get(),
-        )
-    }
+    factoryOf(::GetHomeMoviesWatchlistItemsUseCase)
 
-    factory {
-        GetHomeShowsWatchlistItemsUseCase(
-            remoteSyncSource = get(),
-            localShowsSource = get(),
-        )
-    }
+    factoryOf(::GetHomeShowsWatchlistItemsUseCase)
 
-    factory {
-        GetUpcomingUseCase(
-            remoteUserSource = get(),
-            localShowSource = get(),
-            localMovieSource = get(),
-            localEpisodeSource = get(),
-        )
-    }
+    factoryOf(::GetUpcomingUseCase)
 
-    factory {
-        GetShowsUpNextUseCase(
-            remoteShowsSource = get(),
-            localShowSource = get(),
-            localEpisodeSource = get(),
-        )
-    }
+    factoryOf(::GetShowsUpNextUseCase)
 
-    factory {
-        GetMoviesUpNextUseCase(
-            remoteMoviesSource = get(),
-            localMovieSource = get(),
-        )
-    }
+    factoryOf(::GetMoviesUpNextUseCase)
 
-    factory {
-        GetSocialActivityUseCase(
-            remoteProfileSource = get(),
-        )
-    }
+    factoryOf(::GetSocialActivityUseCase)
 
-    viewModel {
-        HomeViewModel(
-            sessionManager = get(),
-            mediaModeLocalSource = get(),
-            analytics = get(),
-        )
-    }
+    viewModelOf(::HomeViewModel)
 
-    viewModel {
-        HomeWatchlistViewModel(
-            getMoviesUseCase = get(),
-            getShowsUseCase = get(),
-            localMoviesSyncSource = get(),
-            localShowsSyncSource = get(),
-            dataChanges = get(),
-            appLifecycleProvider = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::HomeWatchlistViewModel)
 
-    viewModel {
-        HomeUpcomingViewModel(
-            getUpcomingUseCase = get(),
-            localShowsSyncSource = get(),
-            localMoviesSyncSource = get(),
-            localEpisodesSyncSource = get(),
-            appLifecycleProvider = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::HomeUpcomingViewModel)
 
-    viewModel {
-        HomeUpNextViewModel(
-            getShowsUpNextUseCase = get(),
-            getMoviesUpNextUseCase = get(),
-            localShowsSyncSource = get(),
-            localEpisodesSyncSource = get(),
-            dataChanges = get(),
-            appLifecycleProvider = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::HomeUpNextViewModel)
 
-    viewModel {
-        HomeSocialViewModel(
-            getSocialActivityUseCase = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::HomeSocialViewModel)
 
-    viewModel {
-        UpNextViewAllViewModel(
-            getShowsUpNextUseCase = get(),
-            getMoviesUpNextUseCase = get(),
-            localShowsSyncSource = get(),
-            localEpisodesSyncSource = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::UpNextViewAllViewModel)
 
-    viewModel {
-        WatchlistViewAllViewModel(
-            getShowsUseCase = get(),
-            getMoviesUseCase = get(),
-            localMoviesDataSource = get(),
-            localShowsDataSource = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::WatchlistViewAllViewModel)
 
-    viewModel {
-        SocialViewAllViewModel(
-            getSocialActivityUseCase = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::SocialViewAllViewModel)
 
-    viewModel {
-        HomeHistoryViewModel(
-            getHistoryCase = get(),
-            syncHistoryCase = get(),
-            dataChanges = get(),
-            appLifecycleProvider = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::HomeHistoryViewModel)
 
-    viewModel {
-        HomeRecommendedViewModel(
-            getRecommendedShowsUseCase = get(),
-            getRecommendedMoviesUseCase = get(),
-            sessionManager = get(),
-            collectionStateProvider = get(),
-            appLifecycleProvider = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::HomeRecommendedViewModel)
 
-    viewModel {
-        RecommendedViewAllViewModel(
-            getRecommendedShowsUseCase = get(),
-            getRecommendedMoviesUseCase = get(),
-            collectionStateProvider = get(),
-            mediaModeLocalSource = get(),
-        )
-    }
+    viewModelOf(::RecommendedViewAllViewModel)
 }

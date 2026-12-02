@@ -1,5 +1,6 @@
 package tv.trakt.trakt.app.core.details.show.di
 
+import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.details.show.ShowDetailsViewModel
@@ -17,87 +18,28 @@ import tv.trakt.trakt.app.core.details.show.usecases.collection.GetCollectionUse
 import tv.trakt.trakt.app.core.details.show.usecases.streamings.GetPlexUseCase
 
 internal val showDetailsModule = module {
-    factory {
-        GetShowDetailsUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
-    factory {
-        GetExternalRatingsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetShowDetailsUseCase)
+    factoryOf(::GetExternalRatingsUseCase)
 
-    factory {
-        GetExtraVideosUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetExtraVideosUseCase)
 
-    factory {
-        GetCastCrewUseCase(
-            remoteSource = get(),
-            peopleLocalSource = get(),
-        )
-    }
+    factoryOf(::GetCastCrewUseCase)
 
-    factory {
-        GetRelatedShowsUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetRelatedShowsUseCase)
 
-    factory {
-        GetCommentsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetCommentsUseCase)
 
-    factory {
-        GetCustomListsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetCustomListsUseCase)
 
-    factory {
-        GetPlexUseCase(
-            remoteSyncSource = get(),
-            remoteShowSource = get(),
-            localShowSource = get(),
-        )
-    }
+    factoryOf(::GetPlexUseCase)
 
-    factory {
-        GetCollectionUseCase(
-            remoteSource = get(),
-            syncLocalSource = get(),
-        )
-    }
+    factoryOf(::GetCollectionUseCase)
 
-    factory {
-        ChangeWatchlistUseCase(
-            remoteSource = get(),
-            syncLocalSource = get(),
-        )
-    }
+    factoryOf(::ChangeWatchlistUseCase)
 
-    factory {
-        ChangeHistoryUseCase(
-            remoteSource = get(),
-            syncLocalSource = get(),
-        )
-    }
+    factoryOf(::ChangeHistoryUseCase)
 
-    factory {
-        GetShowSeasonsUseCase(
-            remoteShowsSource = get(),
-            remoteEpisodesSource = get(),
-            localEpisodeSource = get(),
-            loadUserProgressUseCase = get(),
-        )
-    }
+    factoryOf(::GetShowSeasonsUseCase)
 
     viewModel {
         ShowDetailsViewModel(

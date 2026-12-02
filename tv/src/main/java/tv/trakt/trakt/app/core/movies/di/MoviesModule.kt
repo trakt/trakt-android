@@ -1,6 +1,7 @@
 package tv.trakt.trakt.app.core.movies.di
 
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.movies.features.anticipated.MoviesAnticipatedViewAllViewModel
 import tv.trakt.trakt.app.core.movies.features.popular.MoviesPopularViewAllViewModel
@@ -13,65 +14,21 @@ import tv.trakt.trakt.app.core.movies.usecase.GetReleasesMoviesUseCase
 import tv.trakt.trakt.app.core.movies.usecase.GetTrendingMoviesUseCase
 
 internal val moviesModule = module {
-    factory {
-        GetTrendingMoviesUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetTrendingMoviesUseCase)
 
-    factory {
-        GetPopularMoviesUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetPopularMoviesUseCase)
 
-    factory {
-        GetAnticipatedMoviesUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetAnticipatedMoviesUseCase)
 
-    factory {
-        GetRecommendedMoviesUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetRecommendedMoviesUseCase)
 
-    factory {
-        GetReleasesMoviesUseCase(
-            remoteSource = get(),
-            localMovieSource = get(),
-        )
-    }
+    factoryOf(::GetReleasesMoviesUseCase)
 
-    viewModel {
-        MoviesReleasesViewAllViewModel(
-            getItemsUseCase = get(),
-        )
-    }
+    viewModelOf(::MoviesReleasesViewAllViewModel)
 
-    viewModel {
-        MoviesTrendingViewAllViewModel(
-            getItemsUseCase = get(),
-            collectionStateProvider = get(),
-        )
-    }
+    viewModelOf(::MoviesTrendingViewAllViewModel)
 
-    viewModel {
-        MoviesPopularViewAllViewModel(
-            getItemsUseCase = get(),
-            collectionStateProvider = get(),
-        )
-    }
+    viewModelOf(::MoviesPopularViewAllViewModel)
 
-    viewModel {
-        MoviesAnticipatedViewAllViewModel(
-            getItemsUseCase = get(),
-            collectionStateProvider = get(),
-        )
-    }
+    viewModelOf(::MoviesAnticipatedViewAllViewModel)
 }

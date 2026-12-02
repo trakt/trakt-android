@@ -23,6 +23,7 @@ class KoinConstructorDsl(
         val constructor = lambda.bodyExpression?.statements?.singleOrNull() as? KtCallExpression ?: return
         val type = constructor.calleeName?.takeIf { it.first().isUpperCase() } ?: return
         if (constructor.lambdaArguments.isNotEmpty()) return
+        if (constructor.valueArguments.size > MAX_OF_PARAMETERS) return
         if (!constructor.valueArguments.all { it.getArgumentExpression()?.text == "get()" }) return
 
         report(expression, "Use ${definition}Of(::$type) instead of the lambda form.")
@@ -30,5 +31,8 @@ class KoinConstructorDsl(
 
     private companion object {
         val DEFINITIONS = setOf("single", "factory", "viewModel", "worker", "scoped")
+
+        // Koin declares its constructor-reference overloads for up to 22 parameters.
+        const val MAX_OF_PARAMETERS = 22
     }
 }

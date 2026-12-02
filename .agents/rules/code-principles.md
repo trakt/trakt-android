@@ -81,8 +81,9 @@ fun fetch(options: FetchOptions): Response
   - **`viewModel { }`** — every ViewModel.
 - **Prefer the constructor-reference DSL** (`singleOf`, `factoryOf`, `viewModelOf`, `workerOf`) over
   the lambda form, and bind interfaces with `bind`: `singleOf(::FooRepositoryImpl) bind FooRepository::class`.
-  Use the lambda form only for parametrised definitions, qualified params, `get(named(…))` or
-  inline-built values (lint: `KoinConstructorDsl`). Example: `core/lists/di/ListsModule.kt`.
+  Use the lambda form only for parametrised definitions, qualified params, `get(named(…))`,
+  inline-built values or constructors with more than 22 parameters, which the `Of` overloads do
+  not cover (lint: `KoinConstructorDsl`). Example: `core/lists/di/ListsModule.kt`.
 - No mixing Koin with Hilt/Dagger. Codebase standardised on Koin.
 - Compose: ViewModels via `koinViewModel()`. Composables take collaborators as params, never from a
   service locator inside the body (lint: `ForbiddenImport` bans `koinInject` and `GlobalContext`).

@@ -127,6 +127,7 @@ class GeneralRulesTest {
                 single { Store(dataStore = get(named("x"))) }
                 single<Api> { ApiImpl(get()) }
                 singleOf(::Other)
+                viewModel { Large(${List(23) { "get()" }.joinToString()}) }
             }
             """,
         )

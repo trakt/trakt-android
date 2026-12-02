@@ -104,21 +104,7 @@ internal val commentsModule = module {
         )
     }
 
-    viewModel {
-        CommentsViewModel(
-            savedStateHandle = get(),
-            getFilterUseCase = get(),
-            getLanguageUseCase = get(),
-            getCommentsUseCase = get(),
-            getCommentRepliesUseCase = get(),
-            sessionManager = get(),
-            loadProgressUseCase = get(),
-            dataChanges = get(),
-            translationsStore = get(),
-            analytics = get(),
-            reactionsFactory = get(),
-        )
-    }
+    viewModelOf(::CommentsViewModel)
 
     viewModel { (media: CommentsMedia) ->
         MediaCommentsViewModel(
