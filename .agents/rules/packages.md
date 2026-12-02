@@ -143,9 +143,9 @@ build so it runs in seconds, without secrets or Android configuration. It shares
   existing code needs a baseline, a Konsist test otherwise.
 - Android Studio does not index `lint/` from the root project. Open the folder as its own project
   to edit rules.
-- CI: `.github/workflows/lint.yml` runs `./gradlew -p lint check` on every pull request and on
-  `main`. The `check_*.sh` scripts in `.github/scripts/` cover build files, the pull request title,
-  body and branch name, and the session `KEY_VERSION` bump.
+- CI: `.github/workflows/lint.yml` runs `./gradlew -p lint check` and the build file check on every
+  pull request and on `main`. `pull_request_conventions.yml` checks the pull request title, body
+  and branch name, and the session `KEY_VERSION` bump. The scripts live in `.github/scripts/`.
 
 ## Lint
 

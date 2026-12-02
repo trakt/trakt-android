@@ -2,7 +2,6 @@ name: Lint
 
 on:
   pull_request:
-    types: [opened, edited, synchronize, reopened]
   push:
     branches:
       - main
@@ -18,7 +17,6 @@ jobs:
   project-rules:
     name: Project rules
     runs-on: ubuntu-latest
-    if: github.event.action != 'edited'
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
@@ -37,24 +35,3 @@ jobs:
 
       - name: Check build conventions
         run: .github/scripts/check_build_conventions.sh
-
-  pull-request:
-    name: Pull request conventions
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request' && github.head_ref != 'i18n_crowdin_updates'
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-
-      - name: Check title, body and branch
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-          # Branch names are only enforced for branches in this repository, not for forks.
-          PR_BRANCH: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
-        run: .github/scripts/check_pr_conventions.sh
-
-      - name: Check session key version
-        run: .github/scripts/check_session_key_version.sh "origin/${{ github.base_ref }}"
