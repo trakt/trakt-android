@@ -190,7 +190,7 @@ private fun AllStreamingsContentGrid(
     Column(
         verticalArrangement = spacedBy(12.dp),
         modifier = modifier
-            .verticalScroll(scrollState)
+            .verticalScroll(scrollState, overscrollEffect = null)
             .padding(bottom = 32.dp)
             .focusRequester(
                 focusRequesters.getValue("content"),

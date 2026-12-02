@@ -192,6 +192,7 @@ private fun DiscoverScreenContent(
                     top = TraktTheme.spacing.mainContentVerticalSpace + 8.dp,
                     bottom = TraktTheme.spacing.mainContentVerticalSpace,
                 ),
+                overscrollEffect = null,
                 modifier = Modifier.focusGroup(),
             ) {
                 item {

@@ -171,7 +171,7 @@ private fun TvPlexPlayerSubtitlesContent(
             horizontalAlignment = Alignment.Start,
             verticalArrangement = spacedBy(8.dp),
             modifier = Modifier
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState(), overscrollEffect = null)
                 .focusGroup()
                 .focusProperties {
                     left = focusLock

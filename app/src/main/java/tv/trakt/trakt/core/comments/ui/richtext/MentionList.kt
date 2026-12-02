@@ -34,7 +34,7 @@ internal fun MentionList(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(max = MentionListMaxHeight)
-            .verticalScroll(rememberScrollState()),
+            .verticalScroll(rememberScrollState(), overscrollEffect = null),
     ) {
         mentions.forEach { mention ->
             Row(

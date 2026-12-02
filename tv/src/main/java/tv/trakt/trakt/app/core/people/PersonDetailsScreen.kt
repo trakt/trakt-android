@@ -139,7 +139,7 @@ private fun PersonDetailsScreenContent(
                 verticalArrangement = spacedBy(24.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .verticalScroll(scrollState)
+                    .verticalScroll(scrollState, overscrollEffect = null)
                     .padding(bottom = TraktTheme.spacing.mainContentVerticalSpace),
             ) {
                 HeaderContent(

@@ -290,7 +290,7 @@ private fun ShowDetailsScreenContent(
                     verticalArrangement = spacedBy(24.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .verticalScroll(scrollState)
+                        .verticalScroll(scrollState, overscrollEffect = null)
                         .padding(bottom = TraktTheme.spacing.mainContentVerticalSpace)
                         .alpha(if (contentActive) 1F else 0F),
                 ) {

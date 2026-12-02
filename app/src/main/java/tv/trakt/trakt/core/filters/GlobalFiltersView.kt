@@ -56,7 +56,7 @@ internal fun GlobalFiltersView(
             val viewModifier = Modifier
                 .weight(1f, fill = false)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState(), overscrollEffect = null)
                 .padding(horizontal = 24.dp)
                 .padding(
                     bottom = when {

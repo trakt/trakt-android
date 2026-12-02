@@ -85,7 +85,7 @@ internal fun MediaReactionsPickerView(
                 // Keeps the tallest height seen, so the sheet does not shrink while searching.
                 .heightIn(min = with(density) { tallestContentPx.toDp() })
                 .onSizeChanged { tallestContentPx = maxOf(tallestContentPx, it.height) }
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState(), overscrollEffect = null),
         ) {
             if (query.isNotEmpty()) {
                 ReactionsGrid(

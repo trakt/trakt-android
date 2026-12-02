@@ -107,6 +107,7 @@ private fun ShowsWatchlistContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Row(

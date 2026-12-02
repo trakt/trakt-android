@@ -167,7 +167,7 @@ private fun CardBack(
         modifier = modifier
             .fillMaxSize()
             .background(TraktTheme.colors.navigationContainer)
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState(), overscrollEffect = null)
             .padding(20.dp),
     ) {
         Text(

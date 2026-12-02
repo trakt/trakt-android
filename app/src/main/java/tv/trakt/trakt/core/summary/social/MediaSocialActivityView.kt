@@ -92,6 +92,7 @@ private fun MediaSocialActivityContent(
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         contentPadding = PaddingValues(bottom = 12.dp),
+        overscrollEffect = null,
         modifier = modifier.fillMaxWidth(),
     ) {
         item(key = "header") {

@@ -377,6 +377,7 @@ private fun PreviewSeasonInfoSection() {
         val searchState = rememberTextFieldState()
 
         LazyColumn(
+            overscrollEffect = null,
             modifier = Modifier
                 .fillMaxSize()
                 .background(TraktTheme.colors.backgroundPrimary),

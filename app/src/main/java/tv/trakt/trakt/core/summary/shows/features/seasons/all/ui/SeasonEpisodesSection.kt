@@ -154,6 +154,7 @@ private fun PreviewSeasonEpisodesSection() {
             horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
         )
         LazyColumn(
+            overscrollEffect = null,
             modifier = Modifier
                 .fillMaxSize()
                 .background(TraktTheme.colors.backgroundPrimary),

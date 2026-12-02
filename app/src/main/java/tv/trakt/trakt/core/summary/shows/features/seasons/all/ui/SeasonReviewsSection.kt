@@ -255,6 +255,7 @@ private fun PreviewSeasonReviewsSection() {
 
         CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
             LazyColumn(
+                overscrollEffect = null,
                 modifier = Modifier
                     .fillMaxSize()
                     .background(TraktTheme.colors.backgroundPrimary),
@@ -294,6 +295,7 @@ private fun PreviewSeasonReviewsSectionEmptyLanguage() {
         )
 
         LazyColumn(
+            overscrollEffect = null,
             modifier = Modifier
                 .fillMaxSize()
                 .background(TraktTheme.colors.backgroundPrimary),

@@ -129,7 +129,7 @@ internal fun WelcomeView(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState(), overscrollEffect = null),
         ) {
             Row(
                 verticalAlignment = CenterVertically,

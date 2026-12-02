@@ -83,7 +83,7 @@ private fun TodayPosterDetailsContent(
     Column(
         modifier = modifier
             .background(TraktTheme.colors.commentContainer)
-            .verticalScroll(rememberScrollState()),
+            .verticalScroll(rememberScrollState(), overscrollEffect = null),
     ) {
         TodayDetailsHeader(
             media = media,

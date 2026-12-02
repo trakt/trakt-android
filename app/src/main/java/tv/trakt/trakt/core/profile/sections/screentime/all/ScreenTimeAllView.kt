@@ -69,6 +69,7 @@ private fun ScreenTimeAllContent(
         modifier = modifier
             .verticalScroll(
                 state = rememberScrollState(),
+                overscrollEffect = null,
             ),
     ) {
         TraktHeader(

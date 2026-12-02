@@ -116,7 +116,7 @@ internal fun WelcomeScreen(
             modifier = Modifier
                 .fillMaxHeight()
                 .fillMaxWidth()
-                .verticalScroll(scrollState)
+                .verticalScroll(scrollState, overscrollEffect = null)
                 .padding(contentPadding),
         ) {
             Row(
