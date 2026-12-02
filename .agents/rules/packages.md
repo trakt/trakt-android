@@ -115,19 +115,25 @@ Element X Android's [`plugins/`](https://github.com/element-hq/element-x-android
 
 ## Lint
 
-Per-module setup:
+Android Lint is not set up yet: no `lint-baseline.xml`, no `lint.xml`, no lint step in CI. ktlint is
+the only automated check today (see "Formatting pipeline").
 
-- Every Android module owns `lint-baseline.xml` (committed). Baseline lets existing warnings not block new work. **Baseline never grows from PR** — new violations on changed lines must be fixed, not baselined.
+Target per-module setup, once Android Lint is adopted:
+
+- Every Android module owns `lint-baseline.xml` (committed). Baseline lets existing warnings not block new work. **Baseline never grows from PR** - new violations on changed lines must be fixed, not baselined.
 - `lint.xml` overlay exists only when module needs rules differing from project defaults.
 - `trakt.android.lint` convention plugin sets:
   - `xmlReport = true`
   - `sarifReport = true`
   - `checkDependencies = true`
-- CI uploads SARIF output to GitHub Code Scanning — violations appear inline on PR diffs.
+- CI uploads SARIF output to GitHub Code Scanning - violations appear inline on PR diffs.
 
 ## Formatting pipeline
 
-Today: `ktlint` via `./gradlew ktlintFormat` / `ktlintCheck`, wired into CI through `.github/workflows/master.yml`.
+Today: the standalone `ktlint` CLI, run from the repo root (`ktlint` to check, `ktlint -F` to fix).
+CI runs the pinned 1.7.1 binary in the `verify-lint` job of `.github/workflows/master.yml`, and
+`.githooks/pre-push` mirrors it locally. No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` /
+`ktlintCheck` do not exist.
 
 Aspirational: move to **Spotless** — formatting, ktlint, license headers, import ordering in one
 pass (both NIA and Tivi do this). Until migrated, honour `.editorconfig` rules and run ktlint before

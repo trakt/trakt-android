@@ -130,8 +130,8 @@ chore(i18n): translations updates from CrowdIn
 ## Tooling
 
 - **Build**: `./gradlew :app:assembleDebug`, `./gradlew :tv:assembleDebug`.
-- **Format**: `./gradlew ktlintFormat` (where wired; honour `.editorconfig` ktlint rules).
-- **Lint**: `./gradlew ktlintCheck` (gated by `.github/workflows/master.yml` ktlint job).
+- **Format**: `ktlint -F` from the repo root (standalone CLI, honours `.editorconfig`). No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` / `ktlintCheck` do not exist.
+- **Lint**: `ktlint` from the repo root. CI runs the pinned 1.7.1 binary in the `verify-lint` job of `.github/workflows/master.yml`; `.githooks/pre-push` mirrors it locally.
 - **OpenAPI regeneration**: `./gradlew openApiGenerate` rebuilds client from `openapi/openapi.json` — committed generated sources stay in step.
 - **i18n sync**: Crowdin → `resources/src/main/res/values-*/strings.xml` via `.github/workflows/i18n_sync.yml`.
 - **Releases**: Fastlane (`fastlane/`) — 6 lanes covering Firebase distribution + Play Store internal/production tracks.
