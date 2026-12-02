@@ -4,7 +4,6 @@ package tv.trakt.trakt.core.home
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -29,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
@@ -176,7 +176,6 @@ internal fun HomeScreen(
     )
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HomeScreenContent(
     state: HomeState,
@@ -209,6 +208,7 @@ private fun HomeScreenContent(
     onNudgeSeen: () -> Unit = {},
 ) {
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
     val headerState = rememberHeaderState()
     val lazyListState = rememberLazyListState()
 
@@ -305,6 +305,7 @@ private fun HomeScreenContent(
                 item(key = "month_review") {
                     HomeMonthReviewView(
                         month = monthReview,
+                        posters = state.monthReviewPosters,
                         onClick = {
                             uriHandler.openUri(
                                 webMonthReviewUrl(

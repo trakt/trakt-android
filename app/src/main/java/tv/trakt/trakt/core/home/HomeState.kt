@@ -1,6 +1,8 @@
 package tv.trakt.trakt.core.home
 
 import androidx.compose.runtime.Immutable
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.model.MediaMode
@@ -15,6 +17,7 @@ internal data class HomeState(
     val user: UserState = UserState(),
     val welcomeBanner: Boolean = false,
     val monthReview: YearMonth? = null,
+    val monthReviewPosters: ImmutableList<String> = persistentListOf(),
     val collection: UserCollectionState = UserCollectionState.Default,
     val whatsNew: WhatsNew? = null,
     val calendarView: CalendarView = CalendarView.Weekly,
