@@ -42,6 +42,8 @@ internal fun SplashScreen(onDismiss: () -> Unit) {
     )
 }
 
+// Brand tagline, not translated.
+@Suppress("HardcodedComposeText")
 @Composable
 private fun SplashScreenContent(
     modifier: Modifier = Modifier,

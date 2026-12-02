@@ -29,6 +29,8 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+// Version label, not translated.
+@Suppress("HardcodedComposeText")
 @Composable
 internal fun WhatsNewView(
     data: WhatsNew,

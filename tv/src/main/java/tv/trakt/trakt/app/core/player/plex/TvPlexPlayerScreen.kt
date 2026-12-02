@@ -48,6 +48,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -88,6 +89,7 @@ import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.resources.R
 import java.lang.System.currentTimeMillis
 import kotlin.time.Duration.Companion.seconds
 
@@ -582,7 +584,7 @@ internal fun TvPlexPlayerScreen(
                     .focusProperties { canFocus = false },
             ) {
                 Text(
-                    text = "Source URL: $videoUrl",
+                    text = stringResource(R.string.text_player_source_url, videoUrl),
                     color = Color.White,
                 )
                 Text(

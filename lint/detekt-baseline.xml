@@ -129,19 +129,6 @@
     <ID>ForbiddenComment:HalContract.kt:HalContract$* Event names and dim keys accepted by HAL, mirroring trakt-web's `AnalyticsEvent.ts`. * HAL refuses the whole batch on an unknown event name, so new names must be allowlisted * in trakt-workers `EVENT_CONTRACTS.ts` before a client emits them.</ID>
     <ID>ForbiddenImport:DefaultCollapsingManager.kt:import kotlinx.coroutines.runBlocking</ID>
     <ID>FromDtoPurity:SmartListItem.kt:SmartListItem.Companion$w("Smart list item missing media: type=%s", dto.type)</ID>
-    <ID>HardcodedComposeText:CreateSmartListFiltersAdvancedView.kt:"${i}m"</ID>
-    <ID>HardcodedComposeText:GenericErrorView.kt:"Code: ${error.message ?: "Unknown error."}"</ID>
-    <ID>HardcodedComposeText:GlobalFiltersAdvancedView.kt:"${i}m"</ID>
-    <ID>HardcodedComposeText:JustWatchRanksStrip.kt:"JustWatch"</ID>
-    <ID>HardcodedComposeText:ProfileScreen.kt:"v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"</ID>
-    <ID>HardcodedComposeText:QualityOverTimeCard.kt:"S${season.number}"</ID>
-    <ID>HardcodedComposeText:SplashScreen.kt:"discover."</ID>
-    <ID>HardcodedComposeText:SplashScreen.kt:"share."</ID>
-    <ID>HardcodedComposeText:SplashScreen.kt:"track."</ID>
-    <ID>HardcodedComposeText:TraktDateTimePicker.kt:"OK"</ID>
-    <ID>HardcodedComposeText:TvPlexPlayerScreen.kt:"Source URL: $videoUrl"</ID>
-    <ID>HardcodedComposeText:VerticalMediaSkeletonCard.kt:"Text"</ID>
-    <ID>HardcodedComposeText:WhatsNewView.kt:"v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"</ID>
     <ID>InlineTextStyle:ActivityRateButton.kt:fontSize = 13.sp</ID>
     <ID>InlineTextStyle:AddFromListsScreen.kt:fontSize = 12.sp</ID>
     <ID>InlineTextStyle:AddFromListsScreen.kt:fontSize = 14.sp</ID>

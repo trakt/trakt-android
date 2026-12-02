@@ -101,6 +101,8 @@ internal fun ProfileScreen(
     )
 }
 
+// Version label, not translated.
+@Suppress("HardcodedComposeText")
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ProfileScreenContent(

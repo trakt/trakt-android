@@ -696,7 +696,7 @@ private fun RuntimeFilter(
             ) {
                 for (i in 0..500 step 500) {
                     Text(
-                        text = "${i}m",
+                        text = stringResource(R.string.label_minutes_short, i),
                         color = TraktTheme.colors.textSecondary,
                         style = TraktTheme.typography.meta,
                         textAlign = TextAlign.Center,
@@ -710,7 +710,7 @@ private fun RuntimeFilter(
             ) {
                 for (i in 100..400 step 100) {
                     Text(
-                        text = "${i}m",
+                        text = stringResource(R.string.label_minutes_short, i),
                         color = TraktTheme.colors.textSecondary,
                         style = TraktTheme.typography.meta,
                         textAlign = TextAlign.Center,

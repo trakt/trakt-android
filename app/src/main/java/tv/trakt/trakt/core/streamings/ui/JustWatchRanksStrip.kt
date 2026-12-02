@@ -28,6 +28,8 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 import kotlin.math.absoluteValue
 
+// Brand name, not translated.
+@Suppress("HardcodedComposeText")
 @Composable
 internal fun JustWatchRanksStrip(
     ranks: StreamingsResult.Ranks?,
