@@ -116,9 +116,10 @@ Element X Android's [`plugins/`](https://github.com/element-hq/element-x-android
 
 ## Project lint checks (`lint/`)
 
-`lint/` is a standalone Gradle build with its own `settings.gradle.kts`. It stays out of the app
-build so it runs in seconds, without secrets or Android configuration. It shares
-`gradle/libs.versions.toml`.
+`lint/` is a standalone Gradle build with its own `settings.gradle.kts`. Run with `-p lint`, it
+needs no secrets or Android configuration and finishes in seconds. It shares
+`gradle/libs.versions.toml`. The root `settings.gradle.kts` adds it with `includeBuild("lint")`
+only so Android Studio indexes it. No app task depends on it.
 
 ```bash
 ./gradlew -p lint check            # detekt + rule tests + architecture tests
@@ -143,8 +144,6 @@ build so it runs in seconds, without secrets or Android configuration. It shares
   existing code needs a baseline, a Konsist test otherwise.
 - Rule files mark an enforced rule with `(lint: RuleName)`. Keep the rule to one line there: the
   lint message carries the detail. `lint/detekt.yml` lists every active rule.
-- Android Studio does not index `lint/` from the root project. Open the folder as its own project
-  to edit rules.
 - CI: `.github/workflows/lint.yml` runs `./gradlew -p lint check` and the build file check on every
   pull request and on `main`. `pull_request_conventions.yml` checks the pull request title, body
   and branch name, and the session `KEY_VERSION` bump. The scripts live in `.github/scripts/`.

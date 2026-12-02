@@ -33,3 +33,5 @@ include(":app")
 include(":tv")
 include(":common")
 include(":resources")
+
+includeBuild("lint")
