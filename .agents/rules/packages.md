@@ -114,7 +114,7 @@ After migration, each module's `build.gradle.kts` = ~10 lines of convention plug
 
 Element X Android's [`plugins/`](https://github.com/element-hq/element-x-android/tree/develop/plugins) shows alternative: small plugins delegating to `extension/` folder of helpers (`androidConfig`, `composeConfig`, `setupKover`). Either fine; pick one, stay consistent.
 
-## Project rule checks (`lint/`)
+## Project lint checks (`lint/`)
 
 `lint/` is a standalone Gradle build with its own `settings.gradle.kts`. It stays out of the app
 build so it runs in seconds, without secrets or Android configuration. It shares
@@ -167,7 +167,7 @@ Target per-module setup, once Android Lint is adopted:
 ## Formatting pipeline
 
 Today: the standalone `ktlint` CLI, run from the repo root (`ktlint` to check, `ktlint -F` to fix).
-CI runs a pinned binary in the `verify-lint` job of `.github/workflows/master.yml`, and
+CI runs a pinned binary in the `verify-lint` job of `.github/workflows/lint.yml`, and
 `.githooks/pre-push` mirrors it locally. No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` /
 `ktlintCheck` do not exist.
 

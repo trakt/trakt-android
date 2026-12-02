@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Pre-push hook: run ktlint before allowing a push.
-# Mirrors the CI ktlint step in .github/workflows/master.yml.
+# Mirrors the CI ktlint step in .github/workflows/lint.yml.
 #
 # Bypass once with:  git push --no-verify
 
@@ -18,7 +18,7 @@ elif command -v ktlint >/dev/null 2>&1; then
 else
   echo "pre-push: ktlint not found."
   echo "  Install it (brew install ktlint) or drop the CI binary at ./ktlint"
-  echo "  (see .github/workflows/master.yml), or push with --no-verify to skip."
+  echo "  (see .github/workflows/lint.yml), or push with --no-verify to skip."
   exit 1
 fi
 

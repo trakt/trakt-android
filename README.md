@@ -8,7 +8,7 @@
   <a href="https://github.com/trakt/trakt-android/releases"><img src="https://img.shields.io/github/v/tag/trakt/trakt-android?label=version&style=flat" alt="Version"></a>
   <a href="https://github.com/trakt/trakt-android/commits"><img src="https://img.shields.io/github/commit-activity/m/trakt/trakt-android?style=flat" alt="Commits"></a>
   <a href="https://github.com/trakt/trakt-android/stargazers"><img src="https://img.shields.io/github/stars/trakt/trakt-android?style=flat" alt="Stars"></a>
-  <a href="https://github.com/trakt/trakt-android/actions/workflows/master.yml"><img src="https://img.shields.io/github/actions/workflow/status/trakt/trakt-android/master.yml?branch=main&label=lint" alt="Lint"></a>
+  <a href="https://github.com/trakt/trakt-android/actions/workflows/lint.yml"><img src="https://img.shields.io/github/actions/workflow/status/trakt/trakt-android/lint.yml?branch=main&label=lint" alt="Lint"></a>
 </p>
 
 <p align="center">
@@ -81,10 +81,10 @@ The app has two flavors: `playstore` and `internal` (installs side by side with 
 ./gradlew :app:assemblePlaystoreDebug   # Play Store debug build
 ktlint                                  # lint, run before opening a PR
 ktlint -F                               # auto-fix formatting
-./gradlew -p lint check                 # project rule checks (detekt + architecture tests)
+./gradlew -p lint check                 # project lint checks (detekt + architecture tests)
 ```
 
-Lint uses the standalone [ktlint](https://pinterest.github.io/ktlint/) CLI, run from the repo root (`brew install ktlint`). CI pins the version in `.github/workflows/master.yml`.
+Lint uses the standalone [ktlint](https://pinterest.github.io/ktlint/) CLI, run from the repo root (`brew install ktlint`). CI pins the version in `.github/workflows/lint.yml`.
 
 ## Localisation 🌐
 
