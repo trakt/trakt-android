@@ -146,7 +146,7 @@ internal class HomeViewModel(
         viewModelScope.launch {
             try {
                 monthReviewState.update {
-                    if (user?.isAnyVip == true) {
+                    if (user != null) {
                         monthReviewBannerUseCase.getBannerMonth(nowLocalDay())
                     } else {
                         null
