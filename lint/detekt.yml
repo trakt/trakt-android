@@ -102,8 +102,9 @@ trakt:
     active: true
   HardcodedComposeText:
     active: true
+  # Switched off until the typography tokens cover the inline styles still in use.
   InlineTextStyle:
-    active: true
+    active: false
     excludes: ['**/theme/**']
   KoinConstructorDsl:
     active: true

@@ -227,5 +227,6 @@ spacing — use tokens, don't hard-code `64.dp`.
 - [ ] Animations honour reduced-motion
 - [ ] Sheet content: panels, cards and skeletons use sheet tokens, not `panelCardContainer`
 
-Lint covers the rest: inline text styles (`InlineTextStyle`), the preview theme wrapper
-(`PreviewThemeWrapper`), overscroll, content descriptions and banned image libraries.
+Lint covers the rest: the preview theme wrapper (`PreviewThemeWrapper`), overscroll, content
+descriptions and banned image libraries. `InlineTextStyle` is switched off for now, so check
+inline text styles by hand.
