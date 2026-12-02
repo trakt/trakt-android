@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   verify-lint:
+    name: Project Ktlint
     runs-on: ubuntu-latest
     steps:
       - name: Set up JDK 17
