@@ -528,7 +528,7 @@ internal class EpisodeDetailsViewModel(
 
             val episodeRating = episodeUserRatingsState.value?.rating?.rating
             if (episodeRating == newRating) {
-                Timber.d("Rating is already $newRating, skipping update")
+                Timber.d("Rating is already %s, skipping update", newRating)
                 return@launch
             }
 

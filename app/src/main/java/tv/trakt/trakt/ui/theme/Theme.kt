@@ -45,7 +45,7 @@ internal fun TraktTheme(
     val windowClass = currentWindowAdaptiveInfo().windowSizeClass
 
     LaunchedEffect(windowClass.minWidthDp) {
-        Timber.i("Window width: ${windowClass.minWidthDp}dp")
+        Timber.i("Window width: %sdp", windowClass.minWidthDp)
     }
 
     CompositionLocalProvider(

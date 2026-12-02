@@ -96,7 +96,7 @@ internal class RatePromptViewModel(
             }
 
             if (ratingsState.value == newRating) {
-                Timber.d("Rating is already $newRating, skipping update")
+                Timber.d("Rating is already %s, skipping update", newRating)
                 return@launch
             }
 

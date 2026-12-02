@@ -103,7 +103,7 @@ internal class BillingViewModel(
                 val error = VipBillingError.fromBillingResponseCode(result.responseCode)
                 logCheckoutOutcome(error)
                 if (error is CancelledError) {
-                    Timber.d("Purchase cancelled by user: ${it.skuId}")
+                    Timber.d("Purchase cancelled by user: %s", it.skuId)
                 } else {
                     handleError(error = error)
                 }
@@ -214,7 +214,7 @@ internal class BillingViewModel(
                     return@launch
                 }
 
-                Timber.d("Purchases loaded: ${purchasesResult.purchasesList.size} purchases found")
+                Timber.d("Purchases loaded: %s purchases found", purchasesResult.purchasesList.size)
 
                 if (purchasesResult.purchasesList.isEmpty()) {
                     Timber.d("No purchases found")
@@ -264,7 +264,10 @@ internal class BillingViewModel(
 
                 val responseCode = productDetailsResult.billingResult.responseCode
                 if (responseCode == BillingResponseCode.OK) {
-                    Timber.d("Products details loaded: ${productDetailsResult.productDetailsList?.size} products found")
+                    Timber.d(
+                        "Products details loaded: %s products found",
+                        productDetailsResult.productDetailsList?.size,
+                    )
                     if (productDetailsResult.productDetailsList.isNullOrEmpty()) {
                         val error = VipBillingError.fromBillingResponseCode(BillingResponseCode.ITEM_UNAVAILABLE)
                         handleError(error)
@@ -350,13 +353,13 @@ internal class BillingViewModel(
     private suspend fun handlePurchaseAsync(purchase: Purchase) {
         if (purchase.purchaseState == PurchaseState.UNSPECIFIED_STATE) {
             // TODO Handle, inform user?
-            Timber.e("Purchase in unspecified state: ${purchase.products}")
+            Timber.e("Purchase in unspecified state: %s", purchase.products)
             return
         }
 
         if (purchase.purchaseState == PurchaseState.PENDING) {
             // TODO Handle, inform user?
-            Timber.w("Purchase is pending: ${purchase.products}")
+            Timber.w("Purchase is pending: %s", purchase.products)
             return
         }
 
@@ -367,7 +370,7 @@ internal class BillingViewModel(
                 purchase = purchase,
                 pendingPurchaseProduct = pendingPurchaseProduct,
             )
-            Timber.d("Purchase verified successfully: ${purchase.products.firstOrNull()}")
+            Timber.d("Purchase verified successfully: %s", purchase.products.firstOrNull())
         } catch (error: Exception) {
             error.rethrowCancellation {
                 savedStateHandle.remove<String>(KEY_PENDING_PLAN)

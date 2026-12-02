@@ -32,7 +32,7 @@ class RequestAppReviewUseCase(
         }
 
         return (count in requestCounts).also {
-            Timber.d("shouldRequest: $it (count = $count) counts = ${requestCounts.joinToString(", ")}")
+            Timber.d("shouldRequest: %s (count = %s) counts = %s", it, count, requestCounts.joinToString(", "))
         }
     }
 
@@ -41,15 +41,15 @@ class RequestAppReviewUseCase(
      */
     suspend fun incrementCount() {
         val data = mainDataStore.data.first()
-        val appCount = data[KEY_APP_REVIEW_COUNT] ?: 0L
+        val newCount = (data[KEY_APP_REVIEW_COUNT] ?: 0L) + 1
 
         mainDataStore.updateData {
             it.toMutablePreferences().apply {
-                this[KEY_APP_REVIEW_COUNT] = appCount + 1
+                this[KEY_APP_REVIEW_COUNT] = newCount
             }
         }
 
-        Timber.d("incrementCount: count = ${appCount + 1}")
+        Timber.d("incrementCount: count = %s", newCount)
     }
 
     fun observeCount(): Flow<Long?> {

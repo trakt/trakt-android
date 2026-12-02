@@ -120,7 +120,7 @@ internal class UserMatchViewModel(
                         mode = mode,
                     )
                 } else {
-                    Timber.d("User ${user.ids.trakt} is private, skipping match request")
+                    Timber.d("User %s is private, skipping match request", user.ids.trakt)
                     null
                 }
 

@@ -292,7 +292,7 @@ internal class MainActivity : AppCompatActivity() {
                 OAUTH_REDIRECT_URI
             }
         }.also {
-            Timber.d("Using Trakt auth redirect URI: $it")
+            Timber.d("Using Trakt auth redirect URI: %s", it)
         }
     }
 

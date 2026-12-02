@@ -180,7 +180,7 @@ internal fun MovieDetailsScreen(
                         manager.launchReviewFlow(activity, reviewInfo)
                         Timber.d("Review flow launched")
                     } else {
-                        Timber.e("Review flow error: ${request.exception}")
+                        Timber.e("Review flow error: %s", request.exception)
                     }
                 }
             }

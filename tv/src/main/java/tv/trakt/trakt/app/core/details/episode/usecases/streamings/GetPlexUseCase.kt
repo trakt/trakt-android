@@ -93,11 +93,11 @@ internal class GetPlexUseCase(
             }
         } catch (error: Exception) {
             if (error.getHttpCode() == 404) {
-                Timber.w("Plex stream not found for slug: $episodeTraktId")
+                Timber.w("Plex stream not found for slug: %s", episodeTraktId)
                 return null
             }
             if (error !is CancellationException) {
-                Timber.e(error, "Error fetching Plex stream for slug: ${episodeTraktId.value}")
+                Timber.e(error, "Error fetching Plex stream for slug: %s", episodeTraktId.value)
             }
             throw error
         }

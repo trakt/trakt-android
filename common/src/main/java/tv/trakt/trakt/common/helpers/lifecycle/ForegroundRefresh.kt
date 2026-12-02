@@ -17,7 +17,7 @@ fun AppLifecycleProvider.observeForegroundRefresh(minInterval: Duration = 1.minu
         var lastRefresh = TimeSource.Monotonic.markNow()
         observeState(Foreground).collect {
             if (lastRefresh.elapsedNow() < minInterval) {
-                Timber.d("Skipping foreground refresh, last refresh was ${lastRefresh.elapsedNow()} ago")
+                Timber.d("Skipping foreground refresh, last refresh was %s ago", lastRefresh.elapsedNow())
                 return@collect
             }
             lastRefresh = TimeSource.Monotonic.markNow()

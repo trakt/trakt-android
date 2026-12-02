@@ -70,7 +70,7 @@ internal class PostNotificationWorker(
                 )
             }
 
-            Timber.d("Notification scheduled: ${data.mediaType} - ${data.mediaId} at ${data.targetDate.toLocal()}.")
+            Timber.d("Notification scheduled: %s - %s at %s.", data.mediaType, data.mediaId, data.targetDate.toLocal())
         }
     }
 

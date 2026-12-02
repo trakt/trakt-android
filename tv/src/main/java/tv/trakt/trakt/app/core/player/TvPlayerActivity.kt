@@ -184,7 +184,7 @@ private fun TvVideoPlayer(
                         error: PlayerConstants.PlayerError,
                     ) {
                         onOpenVideoExternal(videoUrl)
-                        Timber.e("YouTube Player Error: $error")
+                        Timber.e("YouTube Player Error: %s", error)
                         super.onError(youTubePlayer, error)
                     }
                 }

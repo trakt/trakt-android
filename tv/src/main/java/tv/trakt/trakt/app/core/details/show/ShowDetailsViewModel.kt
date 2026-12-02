@@ -168,7 +168,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading show details: ${error.message}")
+                    Timber.e("Error loading show details: %s", error.message)
                 }
             }
         }
@@ -182,7 +182,7 @@ internal class ShowDetailsViewModel(
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    Timber.e("Error loading translations: ${error.message}")
+                    Timber.e("Error loading translations: %s", error.message)
                 }
             }
         }
@@ -197,7 +197,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading external ratings: ${error.message}")
+                    Timber.e("Error loading external ratings: %s", error.message)
                 }
             }
         }
@@ -212,7 +212,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading extra videos: ${error.message}")
+                    Timber.e("Error loading extra videos: %s", error.message)
                 }
             }
         }
@@ -227,7 +227,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading cast and crew: ${error.message}")
+                    Timber.e("Error loading cast and crew: %s", error.message)
                 }
             }
         }
@@ -245,7 +245,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading seasons: ${error.message}")
+                    Timber.e("Error loading seasons: %s", error.message)
                 }
             }
         }
@@ -287,7 +287,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading season: ${error.message}")
+                    Timber.e("Error loading season: %s", error.message)
                     showSeasonsState.update { it.copy(isSeasonLoading = false) }
                 }
             } finally {
@@ -305,7 +305,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading related shows: ${error.message}")
+                    Timber.e("Error loading related shows: %s", error.message)
                 }
             }
         }
@@ -320,7 +320,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading comments: ${error.message}")
+                    Timber.e("Error loading comments: %s", error.message)
                 }
             }
         }
@@ -341,7 +341,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e(error, "Error loading lists: ${error.message}")
+                    Timber.e(error, "Error loading lists: %s", error.message)
                 }
             }
         }
@@ -392,7 +392,7 @@ internal class ShowDetailsViewModel(
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
                     showStreamingsState.update { StreamingsState() }
-                    Timber.e("Error loading streaming services: ${error.message}")
+                    Timber.e("Error loading streaming services: %s", error.message)
                 }
             }
         }
@@ -485,7 +485,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading collection: ${error.message}")
+                    Timber.e("Error loading collection: %s", error.message)
                     showCollectionState.update { CollectionState() }
                 }
             }
@@ -526,7 +526,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error toggling history: ${error.message}")
+                    Timber.e("Error toggling history: %s", error.message)
                 }
             }
         }
@@ -557,7 +557,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error removing show history: ${error.message}")
+                    Timber.e("Error removing show history: %s", error.message)
                 }
             }
         }
@@ -644,7 +644,7 @@ internal class ShowDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error toggling watchlist: ${error.message}")
+                    Timber.e("Error toggling watchlist: %s", error.message)
                 }
             }
         }

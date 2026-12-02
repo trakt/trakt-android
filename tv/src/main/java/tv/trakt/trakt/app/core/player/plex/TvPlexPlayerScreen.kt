@@ -270,7 +270,7 @@ internal fun TvPlexPlayerScreen(
 
                 val nextIndex = currentUrlIndex.intValue + 1
                 if (nextIndex < allUrls.size) {
-                    Timber.d("Primary URL failed, retrying with secondary URL [$nextIndex]: ${allUrls[nextIndex]}")
+                    Timber.d("Primary URL failed, retrying with secondary URL [%s]: %s", nextIndex, allUrls[nextIndex])
                     currentUrlIndex.intValue = nextIndex
 
                     player.setMediaItem(MediaItem.fromUri(allUrls[nextIndex]))
@@ -302,13 +302,17 @@ internal fun TvPlexPlayerScreen(
 
                 textGroups.forEachIndexed { i, group ->
                     val format = group.getTrackFormat(0)
-                    Timber.d("ExoPlayer text[$i]: lang=${format.language} label=${format.label}")
+                    Timber.d("ExoPlayer text[%s]: lang=%s label=%s", i, format.language, format.label)
                 }
 
                 audioGroups.forEachIndexed { i, group ->
                     val format = group.getTrackFormat(0)
                     Timber.d(
-                        "ExoPlayer audio[$i]: lang=${format.language} label=${format.label} channels=${format.channelCount}",
+                        "ExoPlayer audio[%s]: lang=%s label=%s channels=%s",
+                        i,
+                        format.language,
+                        format.label,
+                        format.channelCount,
                     )
                 }
             }

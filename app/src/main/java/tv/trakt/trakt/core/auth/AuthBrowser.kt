@@ -47,7 +47,7 @@ internal class AuthBrowser(
                 CustomTabsClient.isAuthTabSupported(activity, browser) -> "Auth Tab"
                 else -> "Custom Tab"
             }
-            Timber.d("AuthBrowser: Opening $option for URL: $url")
+            Timber.d("AuthBrowser: Opening %s for URL: %s", option, url)
         }
     }
 

@@ -134,7 +134,7 @@ internal class ListsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
-                    Timber.e(error, "Error loading: ${error.message}")
+                    Timber.e(error, "Error loading: %s", error.message)
                 }
             }
 
@@ -177,7 +177,7 @@ internal class ListsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
-                    Timber.e("Error loading personal lists: ${error.message}")
+                    Timber.e("Error loading personal lists: %s", error.message)
                 }
             } finally {
                 loadingState.update {
@@ -201,7 +201,7 @@ internal class ListsViewModel(
                     if (!reload) {
                         errorState.update { error }
                     }
-                    Timber.e("Error loading liked lists: ${error.message}")
+                    Timber.e("Error loading liked lists: %s", error.message)
                 }
             } finally {
                 marker = cacheMarkerProvider.getMarker()

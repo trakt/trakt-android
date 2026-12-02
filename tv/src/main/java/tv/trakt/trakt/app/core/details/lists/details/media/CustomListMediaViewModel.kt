@@ -101,7 +101,7 @@ internal class CustomListMediaViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
-                    Timber.e(error, "Error loading media for list: ${destination.listId} $error")
+                    Timber.e(error, "Error loading media for list: %s %s", destination.listId, error)
                 }
             } finally {
                 loadingState.update { false }
@@ -122,7 +122,7 @@ internal class CustomListMediaViewModel(
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    Timber.e(error, "Error loading like state for list: ${destination.listId} $error")
+                    Timber.e(error, "Error loading like state for list: %s %s", destination.listId, error)
                 }
             } finally {
                 likeState.update {
@@ -170,7 +170,7 @@ internal class CustomListMediaViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
-                    Timber.e("Error loading next page of media for list: ${destination.listId} $error")
+                    Timber.e("Error loading next page of media for list: %s %s", destination.listId, error)
                 }
             } finally {
                 loadingPageState.update { false }

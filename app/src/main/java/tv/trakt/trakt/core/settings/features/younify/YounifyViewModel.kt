@@ -203,7 +203,7 @@ internal class YounifyViewModel(
                 )
 
                 if (resultSuccess) {
-                    Timber.d("Successfully linked service ${service.name}")
+                    Timber.d("Successfully linked service %s", service.name)
 
                     if (promptSync) {
                         syncDataPromptState.update { service.id }

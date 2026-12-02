@@ -182,7 +182,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading details: ${error.message}")
+                    Timber.e("Error loading details: %s", error.message)
                 }
             }
         }
@@ -255,7 +255,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading external ratings: ${error.message}")
+                    Timber.e("Error loading external ratings: %s", error.message)
                 }
             }
         }
@@ -318,7 +318,7 @@ internal class EpisodeDetailsViewModel(
         } catch (error: Exception) {
             error.rethrowCancellation {
                 showSnackMessage(StaticStringResource(error.toString()))
-                Timber.e("Error loading streaming services: ${error.message}")
+                Timber.e("Error loading streaming services: %s", error.message)
                 episodeStreamingsState.update { StreamingsState() }
             }
         }
@@ -335,7 +335,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading cast and crew: ${error.message}")
+                    Timber.e("Error loading cast and crew: %s", error.message)
                 }
             }
         }
@@ -368,7 +368,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading season: ${error.message}")
+                    Timber.e("Error loading season: %s", error.message)
                 }
             }
         }
@@ -442,7 +442,7 @@ internal class EpisodeDetailsViewModel(
             error.rethrowCancellation {
                 showSnackMessage(StaticStringResource(error.toString()))
                 episodeHistoryState.update { HistoryState() }
-                Timber.e("Error loading history: ${error.message}")
+                Timber.e("Error loading history: %s", error.message)
             }
         }
     }
@@ -458,7 +458,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e(error, "Error loading comments: ${error.message}")
+                    Timber.e(error, "Error loading comments: %s", error.message)
                 }
             }
         }
@@ -472,7 +472,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading related shows: ${error.message}")
+                    Timber.e("Error loading related shows: %s", error.message)
                 }
             }
         }
@@ -505,7 +505,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error adding history: ${error.message}")
+                    Timber.e("Error adding history: %s", error.message)
                 }
             }
         }
@@ -537,7 +537,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error removing history: ${error.message}")
+                    Timber.e("Error removing history: %s", error.message)
                 }
             }
         }
@@ -569,7 +569,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error removing all history: ${error.message}")
+                    Timber.e("Error removing all history: %s", error.message)
                 }
             }
         }
@@ -621,7 +621,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     episodeStreamingsState.update { it.copy(loading = false) }
-                    Timber.e("Error dropping playback: ${error.message}")
+                    Timber.e("Error dropping playback: %s", error.message)
                 }
             }
         }

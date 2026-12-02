@@ -27,7 +27,7 @@ internal class DropPlaybackUseCase(
             }
         } catch (error: Exception) {
             error.rethrowCancellation {
-                Timber.e(error, "Failed to get playback progress for movie ID: ${movieId.value}")
+                Timber.e(error, "Failed to get playback progress for movie ID: %s", movieId.value)
             }
         }
     }
@@ -55,7 +55,9 @@ internal class DropPlaybackUseCase(
             error.rethrowCancellation {
                 Timber.e(
                     error,
-                    "Failed to get playback progress for show ID: ${showId.value}, episode ID: ${episodeId.value}",
+                    "Failed to get playback progress for show ID: %s, episode ID: %s",
+                    showId.value,
+                    episodeId.value,
                 )
             }
         }

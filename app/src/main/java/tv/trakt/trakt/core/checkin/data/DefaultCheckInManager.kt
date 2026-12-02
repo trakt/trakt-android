@@ -114,7 +114,7 @@ internal class DefaultCheckInManager(
         }
 
         state.update { CheckInState.Loading }
-        Timber.d("Checking in episode $seasonEpisode of show: ${showId.value}")
+        Timber.d("Checking in episode %s of show: %s", seasonEpisode, showId.value)
 
         var checkIn: PostCheckinStart201Response? = null
         try {
@@ -156,7 +156,7 @@ internal class DefaultCheckInManager(
                 }
                 dataChanges.notify(Kind.CheckIn, origin = origin)
 
-                Timber.d("Successfully checked in episode: ${dto.title} S${dto.season}E${dto.number}")
+                Timber.d("Successfully checked in episode: %s S%sE%s", dto.title, dto.season, dto.number)
             }
         } catch (error: Exception) {
             error.rethrowCancellation {
@@ -205,7 +205,7 @@ internal class DefaultCheckInManager(
         }
 
         state.update { CheckInState.Loading }
-        Timber.d("Checking in movie with ID: ${movieId.value}")
+        Timber.d("Checking in movie with ID: %s", movieId.value)
 
         var checkIn: PostCheckinStart201Response? = null
         try {
@@ -242,7 +242,7 @@ internal class DefaultCheckInManager(
                 }
                 dataChanges.notify(Kind.CheckIn, origin = origin)
 
-                Timber.d("Successfully checked in movie: ${dto.title} (${dto.year})")
+                Timber.d("Successfully checked in movie: %s (%s)", dto.title, dto.year)
             }
         } catch (error: Exception) {
             error.rethrowCancellation {
@@ -345,7 +345,7 @@ internal class DefaultCheckInManager(
                     }
                     dataChanges.notify(Kind.CheckIn)
 
-                    Timber.d("New active movie check-in found: ${dto.title} (${dto.year})")
+                    Timber.d("New active movie check-in found: %s (%s)", dto.title, dto.year)
                 }
             }
 
@@ -375,7 +375,7 @@ internal class DefaultCheckInManager(
                     }
                     dataChanges.notify(Kind.CheckIn)
 
-                    Timber.d("New active episode check-in found: ${dto.title} S${dto.season}E${dto.number}")
+                    Timber.d("New active episode check-in found: %s S%sE%s", dto.title, dto.season, dto.number)
                 }
             }
         } catch (error: Exception) {
