@@ -190,7 +190,7 @@ internal fun TodayOverviewHero(
                     if (isWatchedToo) {
                         TodayWatchedTooTag(
                             full = true,
-                            modifier = Modifier.padding(top = 5.dp),
+                            modifier = Modifier.padding(top = 6.dp),
                         )
                     }
                 }

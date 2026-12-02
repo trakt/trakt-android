@@ -1,10 +1,8 @@
 package tv.trakt.trakt.core.today.stories.ui
 
 import androidx.compose.foundation.layout.Arrangement.spacedBy
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -132,25 +130,20 @@ internal fun TodayFaces(
     users: ImmutableList<User>,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier = modifier.graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)) {
-        users.take(MAX_FACES).forEachIndexed { index, user ->
+    Row(
+        horizontalArrangement = spacedBy(-FaceOverlap),
+        modifier = modifier.graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen),
+    ) {
+        users.take(MAX_FACES).forEach { user ->
             UserAvatar(
                 user = user,
                 variant = AvatarVariant.Thumb,
                 ringGap = false,
                 modifier = Modifier
-                    .offset(x = (FaceSize - FaceOverlap) * index)
                     .size(FaceSize)
                     .faceCutout(),
             )
         }
-
-        Box(
-            modifier = Modifier.size(
-                width = FaceSize + (FaceSize - FaceOverlap) * (minOf(users.size, MAX_FACES) - 1),
-                height = FaceSize,
-            ),
-        )
     }
 }
 
