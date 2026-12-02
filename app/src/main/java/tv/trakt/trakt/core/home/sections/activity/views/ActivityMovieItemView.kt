@@ -119,7 +119,6 @@ internal fun ActivityMovieItemView(
                 when {
                     onRateClick != null -> ActivityRateButton(
                         rating = itemRating,
-                        title = item.movie.title,
                         onRateClick = onRateClick,
                         modifier = Modifier.padding(start = 8.dp),
                     )

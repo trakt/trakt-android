@@ -274,7 +274,6 @@ private fun CustomListHeader(
                 ) {
                     UserAvatar(
                         user = list.user,
-                        contentDescription = "User avatar",
                     )
                 }
                 Spacer(modifier = Modifier.size(8.dp))

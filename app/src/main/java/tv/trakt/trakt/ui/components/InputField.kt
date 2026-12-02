@@ -111,7 +111,7 @@ internal fun InputField(
                     ) {
                         Icon(
                             painter = icon,
-                            contentDescription = "Icon",
+                            contentDescription = null,
                             tint = TraktTheme.colors.textPrimary,
                             modifier = Modifier.size(20.dp),
                         )

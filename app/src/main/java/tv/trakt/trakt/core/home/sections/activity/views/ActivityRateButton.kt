@@ -32,9 +32,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -80,16 +78,12 @@ private data class RatingCommit(
 @Composable
 internal fun ActivityRateButton(
     rating: UserRating?,
-    title: String,
     onRateClick: (Int?) -> Unit,
     modifier: Modifier = Modifier,
     starSize: Dp = 16.dp,
 ) {
     var popupVisible by remember { mutableStateOf(false) }
     var commit by remember { mutableStateOf<RatingCommit?>(null) }
-
-    val rateDescription = stringResource(R.string.button_label_rate, title)
-    val changeRatingDescription = stringResource(R.string.button_label_change_rating, title)
 
     LaunchedEffect(commit) {
         val current = commit ?: return@LaunchedEffect
@@ -107,14 +101,12 @@ internal fun ActivityRateButton(
             rating != null -> ActivityItemRating(
                 rating = rating,
                 starSize = starSize,
-                modifier = buttonModifier.semantics {
-                    contentDescription = changeRatingDescription
-                },
+                modifier = buttonModifier,
             )
 
             else -> Icon(
                 painter = painterResource(R.drawable.ic_star_trakt_off),
-                contentDescription = rateDescription,
+                contentDescription = null,
                 tint = TraktTheme.colors.textPrimary,
                 modifier = buttonModifier.size(starSize),
             )
@@ -317,7 +309,6 @@ private fun ActivityRateButtonPreview() {
         Row(horizontalArrangement = spacedBy(16.dp)) {
             ActivityRateButton(
                 rating = null,
-                title = "",
                 onRateClick = {},
             )
             ActivityRateButton(
@@ -326,7 +317,6 @@ private fun ActivityRateButtonPreview() {
                     mediaType = MediaType.Movie,
                     rating = 7,
                 ),
-                title = "",
                 onRateClick = {},
             )
         }

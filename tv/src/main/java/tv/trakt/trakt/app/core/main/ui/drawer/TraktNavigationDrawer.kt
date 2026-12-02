@@ -314,7 +314,7 @@ private fun NavigationProfileItem(
                 if (profile.hasAvatar) {
                     AsyncImage(
                         model = profile.images?.avatar?.full,
-                        contentDescription = "User avatar",
+                        contentDescription = null,
                         contentScale = ContentScale.Crop,
                         error = painterResource(R.drawable.ic_person_placeholder),
                         modifier = Modifier

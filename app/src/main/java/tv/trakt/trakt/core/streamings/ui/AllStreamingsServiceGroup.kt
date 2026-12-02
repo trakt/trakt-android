@@ -300,7 +300,7 @@ private fun SourceLogoTile(
         ) {
             AsyncImage(
                 model = remember(service.logo) { context.logoRequest(service.logo) },
-                contentDescription = service.name,
+                contentDescription = null,
                 contentScale = ContentScale.Fit,
                 colorFilter = logoFilter,
                 modifier = Modifier.height(

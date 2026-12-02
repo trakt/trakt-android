@@ -387,7 +387,7 @@ private fun CalendarItemPoster(
                 .data(imageUrl)
                 .crossfade(true)
                 .build(),
-            contentDescription = item.title,
+            contentDescription = null,
             contentScale = Crop,
             onError = { isError = true },
             modifier = Modifier.fillMaxSize(),

@@ -235,7 +235,7 @@ private fun CustomListHeader(
                 if (avatar != null) {
                     AsyncImage(
                         model = avatar,
-                        contentDescription = "User avatar",
+                        contentDescription = null,
                         contentScale = ContentScale.Crop,
                         error = painterResource(R.drawable.ic_person_placeholder),
                         modifier =

@@ -67,7 +67,6 @@ internal fun UserAvatar(
     ringGap: Boolean = true,
     ringColor: Color? = null,
     variant: AvatarVariant = AvatarVariant.Full,
-    contentDescription: String? = null,
 ) {
     val imageUrl = user.images?.avatar?.full
     val imageModel = remember(imageUrl, variant) { imageUrl?.let(variant::resolve) }
@@ -84,7 +83,7 @@ internal fun UserAvatar(
     if (imageModel != null) {
         AsyncImage(
             model = imageModel,
-            contentDescription = contentDescription,
+            contentDescription = null,
             contentScale = ContentScale.Crop,
             error = painterResource(R.drawable.ic_person_placeholder),
             modifier = avatarModifier,
@@ -92,7 +91,7 @@ internal fun UserAvatar(
     } else {
         Image(
             painter = painterResource(R.drawable.ic_person_placeholder),
-            contentDescription = contentDescription,
+            contentDescription = null,
             modifier = avatarModifier,
         )
     }

@@ -242,7 +242,7 @@ private fun DeviceCodeContent(
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_trakt_icon),
-                    contentDescription = "Logo",
+                    contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(42.dp),
                 )

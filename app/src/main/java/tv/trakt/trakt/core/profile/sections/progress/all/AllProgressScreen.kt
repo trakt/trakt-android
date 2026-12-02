@@ -243,7 +243,7 @@ private fun TitleBar(
         if (sortVisible) {
             Icon(
                 painter = painterResource(R.drawable.ic_sort),
-                contentDescription = stringResource(R.string.button_label_sort_list),
+                contentDescription = null,
                 tint = TraktTheme.colors.textPrimary,
                 modifier = Modifier
                     .size(22.dp)

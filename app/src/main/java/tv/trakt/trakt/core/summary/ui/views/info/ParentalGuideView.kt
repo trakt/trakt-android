@@ -19,8 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.tooling.preview.Preview
@@ -106,12 +104,7 @@ private fun ParentalGuideRow(
         verticalArrangement = spacedBy(5.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = RowMinHeight)
-            .clearAndSetSemantics {
-                if (!loading) {
-                    contentDescription = "$categoryLabel: $severityLabel"
-                }
-            },
+            .heightIn(min = RowMinHeight),
     ) {
         Row(
             horizontalArrangement = spacedBy(16.dp),

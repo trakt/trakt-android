@@ -343,7 +343,7 @@ private fun ProfileAvatar(
         if (profile?.hasAvatar == true) {
             AsyncImage(
                 model = profile.images?.avatar?.full,
-                contentDescription = "User avatar",
+                contentDescription = null,
                 contentScale = ContentScale.Crop,
                 error = painterResource(R.drawable.ic_person_placeholder),
                 modifier = Modifier

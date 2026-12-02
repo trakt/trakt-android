@@ -41,7 +41,7 @@ internal fun GenericErrorView(
     ) {
         Icon(
             imageVector = Icons.Rounded.Warning,
-            contentDescription = "Warning",
+            contentDescription = null,
             tint = TraktTheme.colors.accent,
             modifier = Modifier
                 .size(72.dp)

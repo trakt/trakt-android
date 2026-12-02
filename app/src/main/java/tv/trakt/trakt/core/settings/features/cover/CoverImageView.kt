@@ -91,7 +91,7 @@ private fun CoverImageContent(
                     .data(state.mediaImage)
                     .crossfade(true)
                     .build(),
-                contentDescription = "",
+                contentDescription = null,
                 contentScale = ContentScale.Fit,
                 onError = {
                 },

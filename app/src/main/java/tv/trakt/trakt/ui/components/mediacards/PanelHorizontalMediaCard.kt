@@ -126,7 +126,7 @@ internal fun PanelHorizontalMediaCard(
                         .data(contentImageUrl)
                         .crossfade(true)
                         .build(),
-                    contentDescription = "Card image",
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .padding(start = 5.dp)

@@ -340,7 +340,6 @@ private fun CommentHeader(
             ) {
                 UserAvatar(
                     user = comment.user,
-                    contentDescription = "User avatar",
                 )
             }
 

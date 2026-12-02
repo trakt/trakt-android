@@ -428,7 +428,7 @@ private fun CommentFooter(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_comment),
-                            contentDescription = "Replies",
+                            contentDescription = null,
                             tint = TraktTheme.colors.textPrimary,
                             modifier = Modifier.size(18.dp),
                         )

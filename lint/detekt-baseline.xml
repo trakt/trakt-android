@@ -2,62 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>AccessibilitySemantics:ActivityRateButton.kt:contentDescription = rateDescription</ID>
-    <ID>AccessibilitySemantics:ActivityRateButton.kt:semantics { contentDescription = changeRatingDescription }</ID>
-    <ID>AccessibilitySemantics:AllListsScreen.kt:contentDescription = stringResource(R.string.button_label_sort_list)</ID>
-    <ID>AccessibilitySemantics:AllListsScreen.kt:contentDescription = stringResource(R.string.button_text_reorder_lists)</ID>
-    <ID>AccessibilitySemantics:AllProgressScreen.kt:contentDescription = stringResource(R.string.button_label_sort_list)</ID>
-    <ID>AccessibilitySemantics:AllStreamingItemView.kt:contentDescription = "Channel Logo"</ID>
-    <ID>AccessibilitySemantics:AllStreamingItemView.kt:contentDescription = "Flag"</ID>
-    <ID>AccessibilitySemantics:AllStreamingItemView.kt:contentDescription = "Logo"</ID>
-    <ID>AccessibilitySemantics:AllStreamingsServiceGroup.kt:contentDescription = service.name</ID>
-    <ID>AccessibilitySemantics:AttentionIcon.kt:contentDescription = contentDescription</ID>
-    <ID>AccessibilitySemantics:AuthScreen.kt:contentDescription = "Logo"</ID>
-    <ID>AccessibilitySemantics:CalendarMonthView.kt:contentDescription = item.title</ID>
-    <ID>AccessibilitySemantics:CommentCard.kt:contentDescription = "Replies"</ID>
-    <ID>AccessibilitySemantics:CommentCard.kt:contentDescription = "User avatar"</ID>
-    <ID>AccessibilitySemantics:CommentDetailsDialog.kt:contentDescription = "User avatar"</ID>
-    <ID>AccessibilitySemantics:CommentDetailsView.kt:contentDescription = "User avatar"</ID>
-    <ID>AccessibilitySemantics:CommentReplyCard.kt:contentDescription = "User avatar"</ID>
-    <ID>AccessibilitySemantics:CommentsScreen.kt:contentDescription = stringResource(R.string.dialog_title_comment)</ID>
-    <ID>AccessibilitySemantics:ContinueWatchingShowView.kt:contentDescription = context.getString(R.string.button_text_mark_as_watched)</ID>
-    <ID>AccessibilitySemantics:CoverImageView.kt:contentDescription = ""</ID>
-    <ID>AccessibilitySemantics:CustomListCard.kt:contentDescription = "User avatar"</ID>
-    <ID>AccessibilitySemantics:EditCommentView.kt:contentDescription = stringResource(R.string.button_label_add_gif)</ID>
-    <ID>AccessibilitySemantics:GenericErrorView.kt:contentDescription = "Warning"</ID>
-    <ID>AccessibilitySemantics:GifCard.kt:contentDescription = gif.title.ifBlank { null }</ID>
-    <ID>AccessibilitySemantics:HorizontalMediaCard.kt:contentDescription = title</ID>
-    <ID>AccessibilitySemantics:HorizontalViewAllCard.kt:contentDescription = "View All"</ID>
-    <ID>AccessibilitySemantics:InfoChip.kt:contentDescription = text</ID>
-    <ID>AccessibilitySemantics:InputField.kt:contentDescription = "Icon"</ID>
-    <ID>AccessibilitySemantics:ListReorderMediaCard.kt:contentDescription = "Card image"</ID>
-    <ID>AccessibilitySemantics:MediaReactionEmoji.kt:semantics { contentDescription = reaction.displayName this.selected = selected }</ID>
-    <ID>AccessibilitySemantics:MediaReactionsQuickBar.kt:contentDescription = stringResource(R.string.button_label_popup_reactions)</ID>
-    <ID>AccessibilitySemantics:MediaReactionsSummaryCard.kt:clearAndSetSemantics { }</ID>
-    <ID>AccessibilitySemantics:PanelHorizontalMediaCard.kt:contentDescription = "Card image"</ID>
-    <ID>AccessibilitySemantics:PanelMediaCard.kt:contentDescription = "Card image"</ID>
-    <ID>AccessibilitySemantics:ParentalGuideView.kt:clearAndSetSemantics { if (!loading) { contentDescription = "$categoryLabel: $severityLabel" } }</ID>
-    <ID>AccessibilitySemantics:PostCommentView.kt:contentDescription = stringResource(R.string.button_label_add_gif)</ID>
-    <ID>AccessibilitySemantics:PostReplyView.kt:contentDescription = stringResource(R.string.button_label_add_gif)</ID>
-    <ID>AccessibilitySemantics:ProfileCommentItemView.kt:contentDescription = "Replies"</ID>
-    <ID>AccessibilitySemantics:ProfileScreen.kt:contentDescription = "User avatar"</ID>
-    <ID>AccessibilitySemantics:RichTextToolbar.kt:contentDescription = label</ID>
-    <ID>AccessibilitySemantics:RichTextToolbar.kt:semantics { contentDescription = toolbarLabel isTraversalGroup = true }</ID>
-    <ID>AccessibilitySemantics:RichTextToolbar.kt:semantics { role = Role.Button selected = active }</ID>
-    <ID>AccessibilitySemantics:SeasonReviewsSection.kt:contentDescription = stringResource(R.string.dialog_title_comment)</ID>
-    <ID>AccessibilitySemantics:ShareView.kt:contentDescription = ""</ID>
-    <ID>AccessibilitySemantics:SplashCloseButton.kt:contentDescription = stringResource(R.string.button_label_close)</ID>
-    <ID>AccessibilitySemantics:TraktMenuBar.kt:contentDescription = stringResource(id = item.label)</ID>
-    <ID>AccessibilitySemantics:TraktNavigationDrawer.kt:contentDescription = "User avatar"</ID>
-    <ID>AccessibilitySemantics:TraktTextField.kt:contentDescription = "Icon"</ID>
-    <ID>AccessibilitySemantics:UserAvatar.kt:contentDescription = contentDescription</ID>
-    <ID>AccessibilitySemantics:VerticalMediaCard.kt:contentDescription = "Card image"</ID>
-    <ID>AccessibilitySemantics:VerticalMediaCard.kt:contentDescription = title</ID>
-    <ID>AccessibilitySemantics:VerticalViewAllCard.kt:contentDescription = "View All"</ID>
-    <ID>AccessibilitySemantics:WatchNowButton.kt:contentDescription = "Logo"</ID>
-    <ID>AccessibilitySemantics:WhatsNewIcon.kt:contentDescription = stringResource(R.string.header_whats_new)</ID>
-    <ID>AccessibilitySemantics:WidgetMediaCard.kt:contentDescription = title</ID>
-    <ID>AccessibilitySemantics:YearInReviewBanner.kt:contentDescription = stringResource(R.string.button_label_close)</ID>
     <ID>ForbiddenImport:DefaultCollapsingManager.kt:import kotlinx.coroutines.runBlocking</ID>
     <ID>ViewModelForbiddenImport:AllHomeUpNextViewModel.kt:import android.content.Context</ID>
     <ID>ViewModelForbiddenImport:AllHomeWatchlistViewModel.kt:import android.content.Context</ID>

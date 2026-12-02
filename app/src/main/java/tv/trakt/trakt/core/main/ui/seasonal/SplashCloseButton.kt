@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -80,7 +79,7 @@ internal fun SplashCloseButton(
     ) {
         Icon(
             painter = painterResource(R.drawable.ic_close),
-            contentDescription = stringResource(R.string.button_label_close),
+            contentDescription = null,
             tint = color,
             modifier = Modifier.size(16.dp),
         )

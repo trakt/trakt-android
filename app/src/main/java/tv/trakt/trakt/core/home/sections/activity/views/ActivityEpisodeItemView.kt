@@ -141,7 +141,6 @@ internal fun ActivityEpisodeItemView(
                 when {
                     onRateClick != null -> ActivityRateButton(
                         rating = itemRating,
-                        title = item.show.title,
                         onRateClick = onRateClick,
                         modifier = Modifier.padding(start = 12.dp),
                     )

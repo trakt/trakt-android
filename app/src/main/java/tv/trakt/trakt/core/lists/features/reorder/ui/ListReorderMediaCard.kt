@@ -105,7 +105,7 @@ internal fun ListReorderMediaCard(
                         .data(contentImageUrl)
                         .crossfade(true)
                         .build(),
-                    contentDescription = "Card image",
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .padding(start = 4.dp)

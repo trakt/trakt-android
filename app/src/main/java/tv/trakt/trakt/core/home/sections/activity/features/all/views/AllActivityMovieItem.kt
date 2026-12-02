@@ -115,7 +115,6 @@ internal fun AllActivityMovieItem(
                     when {
                         onRateClick != null -> ActivityRateButton(
                             rating = itemRating,
-                            title = item.movie.title,
                             onRateClick = onRateClick,
                             modifier = Modifier.offset(x = 4.dp, y = 4.dp),
                         )

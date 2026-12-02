@@ -188,7 +188,7 @@ private fun TraktMenuBarContent(
                                 painter = painterResource(
                                     if (isSelected) item.iconOn else item.iconOff,
                                 ),
-                                contentDescription = stringResource(id = item.label),
+                                contentDescription = null,
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(

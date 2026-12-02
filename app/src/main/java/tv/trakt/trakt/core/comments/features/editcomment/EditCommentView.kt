@@ -176,7 +176,7 @@ private fun ViewContent(
                     if (selectedGif == null) {
                         Icon(
                             painter = painterResource(R.drawable.ic_gif),
-                            contentDescription = stringResource(R.string.button_label_add_gif),
+                            contentDescription = null,
                             tint = TraktTheme.colors.textPrimary,
                             modifier = Modifier
                                 .graphicsLayer {

@@ -33,12 +33,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.isTraversalGroup
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -110,49 +105,37 @@ private fun FormattingRow(
     onMention: () -> Unit,
     trailing: @Composable () -> Unit,
 ) {
-    val toolbarLabel = stringResource(R.string.toolbar_label_text_formatting)
-
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = spacedBy(4.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .semantics {
-                contentDescription = toolbarLabel
-                isTraversalGroup = true
-            },
+        modifier = Modifier.fillMaxWidth(),
     ) {
         ToolbarButton(
             icon = R.drawable.ic_format_bold,
-            label = stringResource(R.string.button_label_format_bold),
             active = toolbar.bold,
             enabled = enabled,
             onClick = { onInline(RichInlineStyle.Bold) },
         )
         ToolbarButton(
             icon = R.drawable.ic_format_italic,
-            label = stringResource(R.string.button_label_format_italic),
             active = toolbar.italic,
             enabled = enabled,
             onClick = { onInline(RichInlineStyle.Italic) },
         )
         ToolbarButton(
             icon = R.drawable.ic_eye_off,
-            label = stringResource(R.string.button_label_format_spoiler),
             active = toolbar.spoiler,
             enabled = enabled,
             onClick = { onInline(RichInlineStyle.Spoiler) },
         )
         ToolbarButton(
             icon = R.drawable.ic_format_bullet_list,
-            label = stringResource(R.string.button_label_format_bullet_list),
             active = toolbar.bulletList,
             enabled = enabled,
             onClick = { onBlock(RichBlockType.Bullet) },
         )
         ToolbarButton(
             icon = R.drawable.ic_format_quote,
-            label = stringResource(R.string.button_label_format_quote),
             active = toolbar.quote,
             enabled = enabled,
             onClick = { onBlock(RichBlockType.Quote) },
@@ -165,10 +148,6 @@ private fun FormattingRow(
         ) {
             ToolbarButton(
                 icon = R.drawable.ic_mention,
-                label = when {
-                    toolbar.mention -> stringResource(R.string.button_label_format_remove_mention)
-                    else -> stringResource(R.string.button_label_format_mention)
-                },
                 active = toolbar.mention,
                 enabled = enabled,
                 onClick = onMention,
@@ -213,7 +192,6 @@ private fun MentionPicker(
         )
         ToolbarButton(
             icon = R.drawable.ic_close,
-            label = stringResource(R.string.button_label_cancel),
             active = false,
             enabled = true,
             onClick = onClose,
@@ -236,7 +214,6 @@ private fun MentionPicker(
 @Composable
 private fun ToolbarButton(
     @DrawableRes icon: Int,
-    label: String,
     active: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
@@ -249,15 +226,11 @@ private fun ToolbarButton(
             .size(ToolbarButtonSize)
             .clip(RoundedCornerShape(8.dp))
             .background(if (active) accent.copy(alpha = 0.2F) else Color.Transparent)
-            .onClick(enabled = enabled, throttle = false, indication = true, onClick = onClick)
-            .semantics {
-                role = Role.Button
-                selected = active
-            },
+            .onClick(enabled = enabled, throttle = false, indication = true, onClick = onClick),
     ) {
         Icon(
             painter = painterResource(icon),
-            contentDescription = label,
+            contentDescription = null,
             tint = if (active) accent else TraktTheme.colors.textPrimary,
             modifier = Modifier.size(ToolbarIconSize),
         )

@@ -68,7 +68,7 @@ internal fun HorizontalViewAllCard(
             content = {
                 Image(
                     painter = painterResource(R.drawable.ic_view_all_horizontal),
-                    contentDescription = "View All",
+                    contentDescription = null,
                     alignment = Alignment.CenterStart,
                     contentScale = ContentScale.FillHeight,
                     colorFilter = ColorFilter.tint(Purple300),

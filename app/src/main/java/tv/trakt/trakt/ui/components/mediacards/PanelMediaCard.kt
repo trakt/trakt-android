@@ -133,7 +133,7 @@ internal fun PanelMediaCard(
                         .data(displayContentUrl)
                         .crossfade(true)
                         .build(),
-                    contentDescription = "Card image",
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
                     onError = { failedContentUrls += displayContentUrl },
                     modifier = Modifier

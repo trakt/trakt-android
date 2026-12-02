@@ -92,7 +92,7 @@ internal fun TraktTextField(
                 if (!loading && icon != null) {
                     Icon(
                         painter = icon,
-                        contentDescription = "Icon",
+                        contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(20.dp),
                     )

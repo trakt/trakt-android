@@ -124,7 +124,7 @@ internal fun WatchNowButton(
                         Spacer(modifier = Modifier.weight(1F))
                         AsyncImage(
                             model = "https://$logo",
-                            contentDescription = "Logo",
+                            contentDescription = null,
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
                                 .width(48.dp),

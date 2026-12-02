@@ -600,7 +600,7 @@ private fun TitleBar(
             if (actionsVisible) {
                 Icon(
                     painter = painterResource(R.drawable.ic_sort),
-                    contentDescription = stringResource(R.string.button_label_sort_list),
+                    contentDescription = null,
                     tint = TraktTheme.colors.textPrimary,
                     modifier = Modifier
                         .size(22.dp)
@@ -609,7 +609,7 @@ private fun TitleBar(
 
                 Icon(
                     painter = painterResource(R.drawable.ic_reorder),
-                    contentDescription = stringResource(R.string.button_text_reorder_lists),
+                    contentDescription = null,
                     tint = TraktTheme.colors.textPrimary,
                     modifier = Modifier
                         .size(22.dp)

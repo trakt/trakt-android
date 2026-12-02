@@ -120,7 +120,7 @@ internal fun HorizontalMediaCard(
                         if (!isErrorContainer) {
                             AsyncImage(
                                 model = containerImageUrl,
-                                contentDescription = title,
+                                contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 onError = { isContainerError = true },
                                 modifier = Modifier.align(Alignment.Center),
@@ -128,7 +128,7 @@ internal fun HorizontalMediaCard(
                         } else {
                             Image(
                                 painter = painterResource(R.drawable.ic_trakt_icon),
-                                contentDescription = title,
+                                contentDescription = null,
                                 contentScale = ContentScale.Fit,
                                 colorFilter = ColorFilter.tint(TraktTheme.colors.placeholderContent),
                                 modifier = Modifier
@@ -182,7 +182,7 @@ internal fun HorizontalMediaCard(
                                     .data(contentImageUrl)
                                     .crossfade(true)
                                     .build(),
-                                contentDescription = title,
+                                contentDescription = null,
                                 contentScale = ContentScale.Fit,
                                 onError = { isContentError = true },
                                 modifier = Modifier

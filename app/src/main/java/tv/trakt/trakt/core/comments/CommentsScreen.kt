@@ -320,7 +320,7 @@ internal fun CommentsContent(
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_comment_plus),
-                    contentDescription = stringResource(R.string.dialog_title_comment),
+                    contentDescription = null,
                     tint = TraktTheme.colors.textPrimaryOnAccent,
                     modifier = Modifier.size(24.dp),
                 )
