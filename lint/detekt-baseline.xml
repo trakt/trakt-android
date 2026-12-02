@@ -392,7 +392,6 @@
     <ID>ForbiddenImport:ExternalTranslation.kt:import org.koin.compose.koinInject</ID>
     <ID>ForbiddenImport:HeaderBar.kt:import org.koin.compose.koinInject</ID>
     <ID>ForbiddenImport:LivingPosterStage.kt:import androidx.compose.runtime.collectAsState</ID>
-    <ID>ForbiddenImport:MainActivity.kt:import kotlinx.coroutines.runBlocking</ID>
     <ID>ForbiddenImport:TvPlexPlayerScreen.kt:import org.koin.compose.koinInject</ID>
     <ID>ForbiddenImport:UserRatingBar.kt:import org.koin.compose.koinInject</ID>
     <ID>FromDtoPurity:SmartListItem.kt:SmartListItem.Companion$w("Smart list item missing media: type=%s", dto.type)</ID>
@@ -804,12 +803,6 @@
     <ID>NonNullAssertion:SeasonEpisodesSection.kt:state.show!!</ID>
     <ID>NonNullAssertion:TvPlexPlayerScreen.kt:activity!!</ID>
     <ID>PreviewThemeWrapper:EpisodeProgressChip.kt:TraktTheme(colors = if (dark) season.darkColors else season.lightColors) { PreviewChips( modifier = Modifier.background(TraktTheme.colors.backgroundPrimary), ) }</ID>
-    <ID>SwallowedCancellation:DeleteCommentViewModel.kt:DeleteCommentViewModel$catch (error: Exception) { loadingState.update { LoadingState.Done } errorState.update { error } }</ID>
-    <ID>SwallowedCancellation:ListDetailsViewModel.kt:ListDetailsViewModel$catch (error: Exception) { Timber.recordError(error) }</ID>
-    <ID>SwallowedCancellation:LoadWhatsNewUseCase.kt:LoadWhatsNewUseCase$catch (error: Exception) { Timber.recordError(error) return null }</ID>
-    <ID>SwallowedCancellation:PostNotificationWorker.kt:PostNotificationWorker$catch (error: Exception) { Timber.e(error, "Failed to load notification image") }</ID>
-    <ID>SwallowedCancellation:ScheduleNotificationsWorker.kt:ScheduleNotificationsWorker$catch (error: Exception) { Timber.recordError(error) }</ID>
-    <ID>SwallowedCancellation:SearchViewModel.kt:SearchViewModel$catch (error: Exception) { Timber.recordError(error) }</ID>
     <ID>TimberStringTemplate:AuthBrowser.kt:AuthBrowser$d("AuthBrowser: Opening $option for URL: $url")</ID>
     <ID>TimberStringTemplate:BillingViewModel.kt:BillingViewModel$d("Products details loaded: ${productDetailsResult.productDetailsList?.size} products found")</ID>
     <ID>TimberStringTemplate:BillingViewModel.kt:BillingViewModel$d("Purchase cancelled by user: ${it.skuId}")</ID>
@@ -1104,7 +1097,17 @@
     <ID>ViewModelStateIn:ScreenTimeAllViewModel.kt:ScreenTimeAllViewModel$val state = MutableStateFlow( ScreenTimeAllState( rangeStart = nowLocalDay().minusDays(6), data = data, ), ).asStateFlow()</ID>
     <ID>ViewModelStateIn:StreaksViewModel.kt:StreaksViewModel$val state = combine( modeState, dataState, ) { mode, data -&gt; StreaksState( mode = mode, data = data, ) }.stateIn( scope = viewModelScope, started = SharingStarted.WhileSubscribed(5_000), initialValue = StreaksState(), )</ID>
     <ID>ViewModelStateIn:YouTubePlayerViewModel.kt:YouTubePlayerViewModel$val state = combine( videoUrlState, videoIdState, ) { url, id -&gt; YouTubePlayerState( videoUrl = url, videoId = id, ) }.stateIn( scope = viewModelScope, started = SharingStarted.WhileSubscribed(5_000), initialValue = YouTubePlayerState(), )</ID>
-    <ID>ViewModelStateLast:AllDiscoverViewModel.kt:AllDiscoverViewModel$val state = combine( typeState, filterState, collectionStateProvider.stateFlow, itemsState, loadingState, loadingMoreState, sessionManager.observeProfile(), errorState, ) { state -&gt; AllDiscoverState( type = state[0] as DiscoverSection, filter = state[1] as GlobalFilter, collection = state[2] as UserCollectionState, items = state[3] as ImmutableList&lt;DiscoverItem&gt;?, loading = state[4] as LoadingState, loadingMore = state[5] as LoadingState, user = state[6] as? User, error = state[7] as Exception?, ) }.stateIn( scope = viewModelScope, started = SharingStarted.WhileSubscribed(5_000), initialValue = initialState, )</ID>
-    <ID>ViewModelStateLast:HomeRecommendedViewModel.kt:HomeRecommendedViewModel$val state = combine( itemsState, filterState, collapse.state, loadingState, errorState, ) { state -&gt; HomeRecommendedState( items = state[0] as ImmutableList&lt;RecommendedItem&gt;?, filter = state[1] as GlobalFilter?, collapsed = state[2] as Boolean, loading = state[3] as LoadingState, error = state[4] as Exception?, ) }.stateIn( scope = viewModelScope, started = SharingStarted.WhileSubscribed(5_000), initialValue = initialState, )</ID>
+    <ID>ViewModelStateLast:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$@Suppress("UNCHECKED_CAST") val events: Flow&lt;CommentTranslationEvent&gt; field = MutableSharedFlow&lt;CommentTranslationEvent&gt;(replay = 0)</ID>
+    <ID>ViewModelStateLast:AppLinkViewModel.kt:AppLinkViewModel$val events: Flow&lt;AppLinkEvent&gt; field = MutableSharedFlow&lt;AppLinkEvent&gt;(replay = 0)</ID>
+    <ID>ViewModelStateLast:CommentDetailsViewModel.kt:CommentDetailsViewModel$val events: Flow&lt;CommentTranslationEvent&gt; field = MutableSharedFlow&lt;CommentTranslationEvent&gt;(replay = 0)</ID>
+    <ID>ViewModelStateLast:CommentTranslationDownloadViewModel.kt:CommentTranslationDownloadViewModel$val events: Flow&lt;CommentTranslationEvent&gt; field = MutableSharedFlow&lt;CommentTranslationEvent&gt;(replay = 0)</ID>
+    <ID>ViewModelStateLast:CommentsViewModel.kt:CommentsViewModel$val events: Flow&lt;CommentTranslationEvent&gt; field = MutableSharedFlow&lt;CommentTranslationEvent&gt;(replay = 0)</ID>
+    <ID>ViewModelStateLast:ManageCollaboratorsViewModel.kt:ManageCollaboratorsViewModel$val events = eventsFlow.asSharedFlow()</ID>
+    <ID>ViewModelStateLast:MediaCommentsViewModel.kt:MediaCommentsViewModel$val events: Flow&lt;CommentTranslationEvent&gt; field = MutableSharedFlow&lt;CommentTranslationEvent&gt;(replay = 0)</ID>
+    <ID>ViewModelStateLast:MixtapeResultsViewModel.kt:MixtapeResultsViewModel$val events = eventsFlow.asSharedFlow()</ID>
+    <ID>ViewModelStateLast:MixtapeViewModel.kt:MixtapeViewModel$val events = eventsFlow.asSharedFlow()</ID>
+    <ID>ViewModelStateLast:TodayStoriesViewModel.kt:TodayStoriesViewModel$val events: Flow&lt;TodayStoriesEvent&gt; field = MutableSharedFlow&lt;TodayStoriesEvent&gt;(replay = 0)</ID>
+    <ID>ViewModelStateLast:TodayWatchedViewModel.kt:TodayWatchedViewModel$val events = eventsFlow.asSharedFlow()</ID>
+    <ID>ViewModelStateLast:TodayWatchlistViewModel.kt:TodayWatchlistViewModel$val events = eventsFlow.asSharedFlow()</ID>
   </CurrentIssues>
 </SmellBaseline>

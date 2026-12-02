@@ -23,7 +23,7 @@ paths:
 Canonical layout, top to bottom: constructor collaborators, derived
 `private val`s (`destination`, `initialState`), one private `MutableStateFlow`
 per state field, plain `private var` bookkeeping, `init { }`, private loaders,
-public intent functions, and **`state` last**.
+public intent functions, and **`state` last**, with only `events` below it.
 
 ```kotlin
 @Suppress("UNCHECKED_CAST")
@@ -92,8 +92,8 @@ See `core/discover/sections/all/AllDiscoverViewModel.kt` for the live reference.
 
 Non-negotiable shape:
 
-- **`state` is the last declaration in the class**, below `init`, loaders, intent functions and
-  `events` (lint: `ViewModelStateLast`).
+- **`state` is the last declaration in the class**, below `init`, loaders and intent functions.
+  Only `events` may follow it (lint: `ViewModelStateLast`).
 - **No explicit type on `state`**: `val state = combine(…)` (lint: `ViewModelStateExplicitType`).
 - **Always the indexed-cast `combine` form**, even for one or two sources:
   `combine(…) { state -> … }` with `state[n] as Type`. It survives adding a source without a
@@ -152,11 +152,11 @@ Non-negotiable shape:
 ## One-shot events
 
 Navigation effects, snackbars, toasts — not state, so not folded into the
-combine. Declared above `state`, which stays the last member:
+combine. Declared directly below `state`, as the last member (lint: `ViewModelStateLast`):
 
 ```kotlin
-private val eventsFlow = MutableSharedFlow<MovieEvent>(replay = 0)
-val events = eventsFlow.asSharedFlow()
+val events: Flow<MovieEvent>
+    field = MutableSharedFlow<MovieEvent>(replay = 0)
 
 @Composable
 fun MovieSummaryScreen(viewModel: MovieSummaryViewModel = koinViewModel()) {

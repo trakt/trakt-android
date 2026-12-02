@@ -9,8 +9,6 @@ class ViewModelRulesTest {
         class HomeViewModel : ViewModel() {
             private val initialState = HomeState()
             private val itemsState = MutableStateFlow(initialState.items)
-            private val eventsFlow = MutableSharedFlow<Event>(replay = 0)
-            val events = eventsFlow.asSharedFlow()
 
             fun reload() = Unit
 
@@ -21,6 +19,9 @@ class ViewModelRulesTest {
                 started = SharingStarted.WhileSubscribed(5_000),
                 initialValue = initialState,
             )
+
+            val events: Flow<Event>
+                field = MutableSharedFlow<Event>(replay = 0)
         }
     """
 
@@ -59,6 +60,20 @@ class ViewModelRulesTest {
     @Test
     fun `state rules ignore classes that are not view models`() {
         stateRules.forEach { it.assertFindings(0, drifted.replace("HomeViewModel", "HomeHolder")) }
+    }
+
+    @Test
+    fun `events must be declared below state`() {
+        val eventsAbove = """
+            class HomeViewModel : ViewModel() {
+                val events: Flow<Event>
+                    field = MutableSharedFlow<Event>(replay = 0)
+
+                val state = combine(itemsState) { state -> HomeState(items = state[0] as Items) }
+            }
+        """
+
+        ViewModelStateLast(defaults).assertFindings(1, eventsAbove, fileName = "HomeViewModel.kt")
     }
 
     @Test
