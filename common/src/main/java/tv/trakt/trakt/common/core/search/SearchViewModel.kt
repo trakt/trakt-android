@@ -457,19 +457,19 @@ class SearchViewModel internal constructor(
                                     it.show != null -> {
                                         SearchItem.Show(
                                             rank = it.score,
-                                            show = Show.fromDto(it.show!!),
+                                            show = Show.fromDto(requireNotNull(it.show)),
                                         )
                                     }
                                     it.movie != null -> {
                                         SearchItem.Movie(
                                             rank = it.score,
-                                            movie = Movie.fromDto(it.movie!!),
+                                            movie = Movie.fromDto(requireNotNull(it.movie)),
                                         )
                                     }
                                     it.person != null -> {
                                         SearchItem.Person(
                                             rank = it.score,
-                                            person = Person.fromDto(it.person!!),
+                                            person = Person.fromDto(requireNotNull(it.person)),
                                         )
                                     }
                                     it.list != null -> {

@@ -52,8 +52,8 @@ internal class GetHomeMoviesWatchlistUseCase(
                 )
             }
             .filter {
-                it.movie.released != null &&
-                    it.movie.released!! <= nowDay
+                val released = it.movie.released
+                released != null && released <= nowDay
             }
             .localized()
             .also {

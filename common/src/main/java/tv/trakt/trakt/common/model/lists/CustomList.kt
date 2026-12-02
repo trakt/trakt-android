@@ -163,7 +163,7 @@ data class CustomList(
             val list = dto.list
             return CustomList(
                 ids = Ids(
-                    trakt = list?.ids?.trakt?.toTraktId()!!,
+                    trakt = requireNotNull(list?.ids?.trakt?.toTraktId()),
                     slug = list.ids.slug.toSlugId(),
                 ),
                 name = list.name ?: "",
@@ -173,8 +173,8 @@ data class CustomList(
                 type = Type.fromString(list.type?.lowercase()),
                 displayNumbers = list.displayNumbers,
                 allowComments = list.allowComments,
-                createdAt = list.createdAt?.toZonedDateTime()!!,
-                updatedAt = list.updatedAt?.toZonedDateTime()!!,
+                createdAt = requireNotNull(list.createdAt?.toZonedDateTime()),
+                updatedAt = requireNotNull(list.updatedAt?.toZonedDateTime()),
                 likes = list.likes,
                 itemCount = list.itemCount,
                 images = list.images?.let {
@@ -184,7 +184,7 @@ data class CustomList(
                             .toImmutableList(),
                     )
                 },
-                user = User.fromDto(list.user!!),
+                user = User.fromDto(requireNotNull(list.user)),
                 staleOrigin = list.staleOrigin?.let { StaleOrigin(name = it.name, url = it.url) },
                 convertedTo = list.convertedTo?.let { Ids(trakt = TraktId(it.ids.trakt), slug = SlugId(it.ids.slug)) },
             )

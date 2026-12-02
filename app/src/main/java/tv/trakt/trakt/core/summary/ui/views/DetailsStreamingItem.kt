@@ -107,14 +107,9 @@ internal fun DetailsStreamingItem(
 
                 val colorFilter = remember(service.color, containerColor) {
                     ColorFilter.tint(
-                        when {
-                            service.color != null && getContrastRatio(service.color!!, containerColor) >= 3f -> {
-                                service.color!!
-                            }
-                            else -> {
-                                textColor
-                            }
-                        },
+                        service.color
+                            ?.takeIf { getContrastRatio(it, containerColor) >= 3f }
+                            ?: textColor,
                     )
                 }
 

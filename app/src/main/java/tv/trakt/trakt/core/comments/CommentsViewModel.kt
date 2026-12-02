@@ -261,7 +261,7 @@ internal class CommentsViewModel(
             )
 
             MediaType.Episode -> getCommentsUseCase.getEpisodeComments(
-                showId = destination.mediaShowId!!.toTraktId(),
+                showId = requireNotNull(destination.mediaShowId).toTraktId(),
                 seasonEpisode = SeasonEpisode(
                     season = destination.mediaSeason ?: -1,
                     episode = destination.mediaEpisode ?: -1,

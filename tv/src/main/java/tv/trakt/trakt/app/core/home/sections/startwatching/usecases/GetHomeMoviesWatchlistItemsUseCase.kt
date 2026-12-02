@@ -34,7 +34,8 @@ internal class GetHomeMoviesWatchlistItemsUseCase(
             ),
             hide = "unreleased",
         ).filter {
-            !it.movie.released.isNullOrBlank() && it.movie.released!! <= nowDay
+            val released = it.movie.released
+            !released.isNullOrBlank() && released <= nowDay
         }.asyncMap {
             WatchlistItem.MovieItem(
                 movie = Movie.fromDto(it.movie),

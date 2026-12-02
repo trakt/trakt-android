@@ -35,16 +35,16 @@ internal class GetProfileCommentsUseCase(
             .mapNotNull {
                 when (it.type.value.lowercase()) {
                     "show" -> ProfileCommentItem.ShowItem(
-                        show = Show.fromDto(it.show!!),
+                        show = Show.fromDto(requireNotNull(it.show)),
                         comment = Comment.fromDto(it.comment),
                     )
                     "movie" -> ProfileCommentItem.MovieItem(
-                        movie = Movie.fromDto(it.movie!!),
+                        movie = Movie.fromDto(requireNotNull(it.movie)),
                         comment = Comment.fromDto(it.comment),
                     )
                     "episode" -> ProfileCommentItem.EpisodeItem(
-                        show = Show.fromDto(it.show!!),
-                        episode = Episode.fromDto(it.episode!!),
+                        show = Show.fromDto(requireNotNull(it.show)),
+                        episode = Episode.fromDto(requireNotNull(it.episode)),
                         comment = Comment.fromDto(it.comment),
                     )
                     else -> null

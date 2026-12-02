@@ -34,7 +34,8 @@ internal class GetHomeShowsWatchlistItemsUseCase(
             extended = "full,colors,streaming_ids",
             hide = "unreleased",
         ).filter {
-            !it.show.firstAired.isNullOrBlank() && it.show.firstAired!! <= nowDay
+            val firstAired = it.show.firstAired
+            !firstAired.isNullOrBlank() && firstAired <= nowDay
         }.asyncMap { item ->
             WatchlistItem.ShowItem(
                 show = Show.fromDto(item.show),

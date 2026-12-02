@@ -315,9 +315,10 @@ private fun ProfileHeader(
                 color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.heading4,
             )
-            if (!state.user?.location.isNullOrBlank()) {
+            val location = state.user?.location
+            if (!location.isNullOrBlank()) {
                 Text(
-                    text = state.user.location!!,
+                    text = location,
                     color = TraktTheme.colors.textSecondary,
                     style = TraktTheme.typography.heading6,
                 )

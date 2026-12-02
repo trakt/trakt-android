@@ -87,8 +87,8 @@ internal fun ProfileHistoryView(
         onViewAllClick = onViewAllClick,
         onClick = {
             when (it.type) {
-                "movie" -> onMovieClick(it.movie!!.ids.trakt)
-                "episode" -> onEpisodeClick(it.show?.ids?.trakt!!, it.episode!!)
+                "movie" -> onMovieClick(requireNotNull(it.movie).ids.trakt)
+                "episode" -> onEpisodeClick(requireNotNull(it.show?.ids?.trakt), requireNotNull(it.episode))
                 else -> throw IllegalArgumentException("Unsupported item type: ${it.type}")
             }
         },
@@ -218,8 +218,8 @@ private fun ContentListItem(
                 Text(
                     text = remember(item.type) {
                         when (item.type) {
-                            "show", "episode" -> item.show!!.title
-                            "movie" -> item.movie!!.title
+                            "show", "episode" -> requireNotNull(item.show).title
+                            "movie" -> requireNotNull(item.movie).title
                             else -> "TBA"
                         }
                     },

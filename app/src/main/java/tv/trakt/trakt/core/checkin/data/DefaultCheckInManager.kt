@@ -138,7 +138,7 @@ internal class DefaultCheckInManager(
 
             watching.episode?.let { dto ->
                 val activeState = ActiveEpisode(
-                    show = Show.fromDto(watching.show!!),
+                    show = Show.fromDto(requireNotNull(watching.show)),
                     episode = Episode.fromDto(dto),
                     startedAt = watching.startedAt.toInstant(),
                     expiresAt = watching.expiresAt.toInstant(),
@@ -351,7 +351,7 @@ internal class DefaultCheckInManager(
 
             response.episode?.let { dto ->
                 val newState = ActiveEpisode(
-                    show = Show.fromDto(response.show!!),
+                    show = Show.fromDto(requireNotNull(response.show)),
                     episode = Episode.fromDto(dto),
                     startedAt = response.startedAt.toInstant(),
                     expiresAt = response.expiresAt.toInstant(),

@@ -69,8 +69,8 @@ internal fun ProfileHistoryViewAllScreen(
                 return@ProfileHistoryViewAllContent
             }
             when (it.type) {
-                "movie" -> onNavigateToMovie(it.movie!!.ids.trakt)
-                "episode" -> onNavigateToEpisode(it.show?.ids?.trakt!!, it.episode!!)
+                "movie" -> onNavigateToMovie(requireNotNull(it.movie).ids.trakt)
+                "episode" -> onNavigateToEpisode(requireNotNull(it.show?.ids?.trakt), requireNotNull(it.episode))
                 else -> throw IllegalArgumentException("Unsupported item type: ${it.type}")
             }
         },
@@ -187,8 +187,8 @@ private fun ProfileHistoryViewAllContent(
                                 Text(
                                     text = remember(item.type) {
                                         when (item.type) {
-                                            "show", "episode" -> item.show!!.title
-                                            "movie" -> item.movie!!.title
+                                            "show", "episode" -> requireNotNull(item.show).title
+                                            "movie" -> requireNotNull(item.movie).title
                                             else -> "TBA"
                                         }
                                     },

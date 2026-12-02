@@ -52,7 +52,7 @@ internal class GetWatchlistUseCase(
 
             when {
                 it.movie != null -> {
-                    val movie = Movie.fromDto(it.movie!!)
+                    val movie = Movie.fromDto(requireNotNull(it.movie))
                     WatchlistItem.MovieItem(
                         movie = movie,
                         rank = it.rank,
@@ -62,7 +62,7 @@ internal class GetWatchlistUseCase(
                 }
 
                 it.show != null -> {
-                    val show = Show.fromDto(it.show!!)
+                    val show = Show.fromDto(requireNotNull(it.show))
                     WatchlistItem.ShowItem(
                         show = show,
                         rank = it.rank,

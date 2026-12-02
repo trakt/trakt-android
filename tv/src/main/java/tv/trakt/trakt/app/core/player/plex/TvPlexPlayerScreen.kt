@@ -1,7 +1,6 @@
 package tv.trakt.trakt.app.core.player.plex
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -107,12 +106,11 @@ internal fun TvPlexPlayerScreen(
     token: String?,
     viewModel: TvPlexPlayerViewModel = koinViewModel(),
 ) {
-    val activity = LocalActivity.current
     val appContext = LocalContext.current.applicationContext
 
     val player = retain {
         ExoPlayer
-            .Builder(activity!!.applicationContext)
+            .Builder(appContext)
             .build()
     }
 
