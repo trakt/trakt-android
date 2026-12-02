@@ -12,6 +12,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -46,6 +51,7 @@ private const val MAX_FACES = 5
 private val AvatarSize = 52.dp
 private val FaceSize = 36.dp
 private val FaceOverlap = 14.dp
+private val FaceCutoutGap = 2.dp
 private val InlineStarSize = 14.dp
 
 @Composable
@@ -126,18 +132,17 @@ internal fun TodayFaces(
     users: ImmutableList<User>,
     modifier: Modifier = Modifier,
 ) {
-    val background = TraktTheme.colors.backgroundPrimary
-
-    Box(modifier = modifier) {
+    Box(modifier = modifier.graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)) {
         users.take(MAX_FACES).forEachIndexed { index, user ->
             UserAvatar(
                 user = user,
-                borderColor = background,
+                borderColor = Color.Transparent,
                 variant = AvatarVariant.Thumb,
                 ringGap = false,
                 modifier = Modifier
                     .offset(x = (FaceSize - FaceOverlap) * index)
-                    .size(FaceSize),
+                    .size(FaceSize)
+                    .faceCutout(),
             )
         }
 
@@ -148,6 +153,15 @@ internal fun TodayFaces(
             ),
         )
     }
+}
+
+private fun Modifier.faceCutout(): Modifier = drawWithContent {
+    drawCircle(
+        color = Color.Black,
+        radius = size.minDimension / 2 + FaceCutoutGap.toPx(),
+        blendMode = BlendMode.Clear,
+    )
+    drawContent()
 }
 
 @Composable
