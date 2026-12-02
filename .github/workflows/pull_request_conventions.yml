@@ -15,7 +15,8 @@ jobs:
   pull-request:
     name: PR Conventions
     runs-on: ubuntu-latest
-    if: github.head_ref != 'i18n_crowdin_updates'
+    # Automation branches are named by the tools that push them.
+    if: github.head_ref != 'i18n_crowdin_updates' && github.head_ref != 'feat/openapi_ci'
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
