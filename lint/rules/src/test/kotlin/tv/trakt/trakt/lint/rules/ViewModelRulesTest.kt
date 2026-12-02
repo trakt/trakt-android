@@ -77,6 +77,35 @@ class ViewModelRulesTest {
     }
 
     @Test
+    fun `events block with a private flow passes below state`() {
+        val pairBelow = """
+            class HomeViewModel : ViewModel() {
+                val state = combine(itemsState) { state -> HomeState(items = state[0] as Items) }
+
+                private val eventsFlow = MutableSharedFlow<Event>(replay = 0)
+                val events = eventsFlow.asSharedFlow()
+            }
+        """
+
+        ViewModelStateLast(defaults).assertFindings(0, pairBelow, fileName = "HomeViewModel.kt")
+    }
+
+    @Test
+    fun `events block must not be split around state`() {
+        val split = """
+            class HomeViewModel : ViewModel() {
+                private val eventsFlow = MutableSharedFlow<Event>(replay = 0)
+
+                val state = combine(itemsState) { state -> HomeState(items = state[0] as Items) }
+
+                val events = eventsFlow.asSharedFlow()
+            }
+        """
+
+        ViewModelStateLast(defaults).assertFindings(1, split, fileName = "HomeViewModel.kt")
+    }
+
+    @Test
     fun `stateIn must use the standard arguments`() {
         ViewModelStateIn(defaults).assertFindings(
             1,

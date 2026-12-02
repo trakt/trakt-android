@@ -23,7 +23,7 @@ paths:
 Canonical layout, top to bottom: constructor collaborators, derived
 `private val`s (`destination`, `initialState`), one private `MutableStateFlow`
 per state field, plain `private var` bookkeeping, `init { }`, private loaders,
-public intent functions, and **`state` last**, with only `events` below it.
+public intent functions, and **`state` last**, with only the events block below it.
 
 ```kotlin
 @Suppress("UNCHECKED_CAST")
@@ -93,7 +93,7 @@ See `core/discover/sections/all/AllDiscoverViewModel.kt` for the live reference.
 Non-negotiable shape:
 
 - **`state` is the last declaration in the class**, below `init`, loaders and intent functions.
-  Only `events` may follow it (lint: `ViewModelStateLast`).
+  Only the events block may follow it (lint: `ViewModelStateLast`).
 - **No explicit type on `state`**: `val state = combine(…)` (lint: `ViewModelStateExplicitType`).
 - **Always the indexed-cast `combine` form**, even for one or two sources:
   `combine(…) { state -> … }` with `state[n] as Type`. It survives adding a source without a
@@ -173,6 +173,15 @@ fun MovieSummaryScreen(viewModel: MovieSummaryViewModel = koinViewModel()) {
 }
 ```
 
+- With a separate private flow, keep the block together below `state`. Never split it around
+  `state`:
+  ```kotlin
+  private val eventsFlow = MutableSharedFlow<MovieEvent>(replay = 0)
+  val events = eventsFlow.asSharedFlow()
+  ```
+- A property below `init` is not initialised while `init` runs. When a load started from `init`
+  can emit before it first suspends, declare the whole block above `init` and add
+  `@Suppress("ViewModelStateLast")` to `events`. Example: `TodayStoriesViewModel`.
 - `SharedFlow` with `replay = 0` — never `StateFlow` for events.
 - Collect in `LaunchedEffect`, never from inside composition `body { }`.
 

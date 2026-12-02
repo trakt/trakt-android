@@ -41,8 +41,6 @@ internal class TodayWatchlistViewModel(
     private val isWatchlistedState = MutableStateFlow(initialState.isWatchlisted)
     private val loadingState = MutableStateFlow(initialState.loading)
 
-    private val eventsFlow = MutableSharedFlow<TodayWatchlistEvent>(replay = 0)
-
     init {
         loadData()
         observeUpdates()
@@ -143,5 +141,6 @@ internal class TodayWatchlistViewModel(
         initialValue = initialState,
     )
 
+    private val eventsFlow = MutableSharedFlow<TodayWatchlistEvent>(replay = 0)
     val events = eventsFlow.asSharedFlow()
 }

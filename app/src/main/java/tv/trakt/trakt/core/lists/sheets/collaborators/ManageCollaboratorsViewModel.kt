@@ -54,11 +54,6 @@ internal class ManageCollaboratorsViewModel(
     private val loadingState = MutableStateFlow<LoadingState>(initialState.loading)
     private val pendingUserState = MutableStateFlow(initialState.pendingUserId)
 
-    private val eventsFlow = MutableSharedFlow<ManageCollaboratorsEvent>(
-        replay = 0,
-        extraBufferCapacity = 1,
-    )
-
     init {
         loadData()
     }
@@ -179,6 +174,10 @@ internal class ManageCollaboratorsViewModel(
         initialValue = initialState,
     )
 
+    private val eventsFlow = MutableSharedFlow<ManageCollaboratorsEvent>(
+        replay = 0,
+        extraBufferCapacity = 1,
+    )
     val events = eventsFlow.asSharedFlow()
 
     private companion object {
