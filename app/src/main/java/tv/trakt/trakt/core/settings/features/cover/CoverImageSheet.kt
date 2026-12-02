@@ -7,6 +7,7 @@ import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -33,6 +34,7 @@ internal fun CoverImageSheet(
     onDismiss: () -> Unit,
 ) {
     val sheetScope = rememberCoroutineScope()
+    val viewModelKey = remember(mediaId) { Random.nextInt().toString() }
 
     if (mediaId != null) {
         TraktBottomSheet(
@@ -41,7 +43,7 @@ internal fun CoverImageSheet(
         ) {
             CoverImageView(
                 viewModel = koinViewModel(
-                    key = Random.nextInt().toString(),
+                    key = viewModelKey,
                     parameters = {
                         parametersOf(
                             mediaId,

@@ -9,6 +9,7 @@ import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
@@ -43,6 +44,7 @@ internal fun DeleteCommentSheet(
     val localRes = LocalResources.current
 
     val sheetScope = rememberCoroutineScope()
+    val viewModelKey = remember(active, commentId) { Random.nextInt().toString() }
 
     if (active && commentId != null) {
         TraktBottomSheet(
@@ -51,7 +53,7 @@ internal fun DeleteCommentSheet(
         ) {
             DeleteCommentView(
                 viewModel = koinViewModel(
-                    key = Random.nextInt().toString(),
+                    key = viewModelKey,
                     parameters = {
                         parametersOf(commentId)
                     },

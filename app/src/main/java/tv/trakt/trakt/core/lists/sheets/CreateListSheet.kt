@@ -6,6 +6,7 @@ import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalResources
 import kotlinx.coroutines.delay
@@ -33,6 +34,7 @@ internal fun CreateListSheet(
     val localRes = LocalResources.current
 
     val sheetScope = rememberCoroutineScope()
+    val viewModelKey = remember(active) { Random.nextInt().toString() }
 
     if (active) {
         TraktBottomSheet(
@@ -41,7 +43,7 @@ internal fun CreateListSheet(
         ) {
             CreateListView(
                 viewModel = koinViewModel(
-                    key = Random.nextInt().toString(),
+                    key = viewModelKey,
                 ),
                 onListCreated = {
                     sheetScope
