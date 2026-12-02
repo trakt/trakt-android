@@ -155,14 +155,15 @@ internal fun TodayFaces(
     }
 }
 
-private fun Modifier.faceCutout(): Modifier = drawWithContent {
-    drawCircle(
-        color = Color.Black,
-        radius = size.minDimension / 2 + FaceCutoutGap.toPx(),
-        blendMode = BlendMode.Clear,
-    )
-    drawContent()
-}
+private fun Modifier.faceCutout(): Modifier =
+    drawWithContent {
+        drawCircle(
+            color = Color.Black,
+            radius = size.minDimension / 2 + FaceCutoutGap.toPx(),
+            blendMode = BlendMode.Clear,
+        )
+        drawContent()
+    }
 
 @Composable
 private fun TodayInlineRating(rating10: Float) {
