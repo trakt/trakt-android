@@ -73,19 +73,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
+import org.koin.androidx.compose.koinViewModel
 import timber.log.Timber
 import tv.trakt.trakt.app.core.player.plex.audio.TvPlexPlayerAudioDialog
 import tv.trakt.trakt.app.core.player.plex.controls.TvPlexPlayerControls
 import tv.trakt.trakt.app.core.player.plex.subtitles.TvPlexPlayerSubtitlesDialog
 import tv.trakt.trakt.app.core.player.plex.subtitles.model.SubtitleSize
-import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient
 import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient.Snapshot
 import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient.State
 import tv.trakt.trakt.app.core.scrobble.data.work.PostScrobbleStartWorker
 import tv.trakt.trakt.app.core.scrobble.data.work.PostScrobbleStopWorker
 import tv.trakt.trakt.app.ui.theme.TraktTheme
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
@@ -105,11 +103,10 @@ internal fun TvPlexPlayerScreen(
     mediaType: MediaType,
     ratingKey: String?,
     token: String?,
+    viewModel: TvPlexPlayerViewModel = koinViewModel(),
 ) {
     val activity = LocalActivity.current
     val appContext = LocalContext.current.applicationContext
-    val analytics = koinInject<Analytics>()
-    val timelineClient = koinInject<PlexTimelineClient>()
 
     val player = retain {
         ExoPlayer
@@ -193,7 +190,7 @@ internal fun TvPlexPlayerScreen(
 
         timelineScope.launch {
             for (snapshot in timelines) {
-                timelineClient.report(
+                viewModel.reportTimeline(
                     ratingKey = ratingKey,
                     token = token,
                     snapshot = snapshot,
@@ -238,7 +235,7 @@ internal fun TvPlexPlayerScreen(
                         },
                     )
 
-                    analytics.playback.logPlaybackStart(mediaType = mediaType.name)
+                    viewModel.logPlaybackStart(mediaType)
                 }
             }
 
@@ -343,7 +340,7 @@ internal fun TvPlexPlayerScreen(
             )
 
             if (isError.value == null) {
-                analytics.playback.logPlaybackStop(mediaType = mediaType.name)
+                viewModel.logPlaybackStop(mediaType)
             }
         }
     }

@@ -72,9 +72,9 @@ import tv.trakt.trakt.core.comments.features.editcomment.EditCommentSheet
 import tv.trakt.trakt.core.comments.features.media.MediaCommentsState
 import tv.trakt.trakt.core.comments.features.media.MediaCommentsViewModel
 import tv.trakt.trakt.core.comments.features.postcomment.PostCommentSheet
+import tv.trakt.trakt.core.comments.features.translation.external.rememberExternalTranslation
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslationEvent
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
-import tv.trakt.trakt.core.comments.features.translation.ui.rememberExternalTranslation
 import tv.trakt.trakt.core.comments.model.CommentsFilter
 import tv.trakt.trakt.core.comments.model.MentionSource
 import tv.trakt.trakt.core.comments.model.commentsLanguageDisplayName

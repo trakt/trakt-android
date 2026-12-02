@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,15 +27,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
+import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.LocalStartAuthorization
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.ui.theme.colors.HalloweenDarkColors
 import tv.trakt.trakt.core.auth.model.LoginSource
-import tv.trakt.trakt.core.filters.data.GlobalFilterManager
-import tv.trakt.trakt.core.settings.usecases.SeasonalThemeUseCase
 import tv.trakt.trakt.core.today.pill.TodayPillContent
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
@@ -87,27 +82,20 @@ internal fun HeaderBar(
         return
     }
 
-    val scope = rememberCoroutineScope()
-
-    val filterManager: GlobalFilterManager = koinInject()
-    val currentFilter = filterManager
-        .observeFilter()
-        .collectAsStateWithLifecycle(filterManager.getFilter())
-
-    val seasonalThemeUseCase: SeasonalThemeUseCase = koinInject()
-    val season = remember { seasonalThemeUseCase.currentSeason() }
+    val viewModel: HeaderBarViewModel = koinViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val seasonEnabled = LocalSeasonalTheme.current != null
 
     HeaderBar(
         modifier = modifier,
         containerColor = containerColor,
         containerAlpha = containerAlpha,
-        filter = currentFilter.value,
+        filter = state.filter,
         showLogin = showLogin,
         showVip = showVip,
         showFilters = showFilters,
         showWhatsNew = showWhatsNew,
-        season = season,
+        season = state.season,
         seasonEnabled = seasonEnabled,
         userLoading = userLoading,
         todayContent = todayContent,
@@ -117,18 +105,8 @@ internal fun HeaderBar(
         onVipClick = onVipClick,
         onFilterClick = onFilterClick,
         onWhatsNewClick = onWhatsNewClick,
-        onSeasonClick = {
-            season?.let {
-                scope.launch {
-                    seasonalThemeUseCase.setEnabled(it, !seasonEnabled)
-                }
-            }
-        },
-        onMediaModeSelect = { mode ->
-            scope.launch {
-                filterManager.setFilter(currentFilter.value.copy(mode = mode))
-            }
-        },
+        onSeasonClick = { viewModel.setSeasonEnabled(!seasonEnabled) },
+        onMediaModeSelect = viewModel::setMediaMode,
     )
 }
 

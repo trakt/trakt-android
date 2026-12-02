@@ -92,7 +92,7 @@ import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.notes.NotesViewModel
 import tv.trakt.trakt.core.notes.ui.NoteEditorSheet
 import tv.trakt.trakt.core.notes.ui.NotesSheet
-import tv.trakt.trakt.core.ratings.ui.UserRatingBar
+import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.share.ShareSheet
 import tv.trakt.trakt.core.summary.livingposter.LivingPosterView

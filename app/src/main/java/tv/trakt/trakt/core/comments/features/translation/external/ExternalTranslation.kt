@@ -1,11 +1,10 @@
-package tv.trakt.trakt.core.comments.features.translation.ui
+package tv.trakt.trakt.core.comments.features.translation.external
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import org.koin.compose.koinInject
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.helpers.extensions.googleTranslateActivityInfo
 import tv.trakt.trakt.common.helpers.extensions.openGoogleTranslate
 
@@ -15,12 +14,12 @@ import tv.trakt.trakt.common.helpers.extensions.openGoogleTranslate
 @Composable
 internal fun rememberExternalTranslation(): (String) -> Unit {
     val context = LocalContext.current
-    val analytics = when {
+    val viewModel: ExternalTranslationViewModel? = when {
         LocalInspectionMode.current -> null
-        else -> koinInject<Analytics>()
+        else -> koinViewModel()
     }
 
-    return remember(context, analytics) {
+    return remember(context, viewModel) {
         { text ->
             val activityInfo = context.googleTranslateActivityInfo()
             if (activityInfo != null) {
@@ -28,9 +27,7 @@ internal fun rememberExternalTranslation(): (String) -> Unit {
                     activity = activityInfo,
                     text = text,
                 )
-                analytics?.comments?.logCommentTranslate(
-                    characters = text.codePointCount(0, text.length),
-                )
+                viewModel?.logTranslate(text)
             }
         }
     }

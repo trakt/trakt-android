@@ -19,6 +19,7 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
+import tv.trakt.trakt.core.comments.features.translation.external.rememberExternalTranslation
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslation.Downloading
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslation.Translated
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslation.Translating

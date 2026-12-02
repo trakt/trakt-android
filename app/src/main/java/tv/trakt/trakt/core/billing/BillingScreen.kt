@@ -76,7 +76,7 @@ import tv.trakt.trakt.core.billing.model.VipUsageLimit
 import tv.trakt.trakt.core.billing.ui.VipUsageLimitsView
 import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.ScrollableBackdropImage
+import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.components.vip.VipChip
 import tv.trakt.trakt.ui.theme.HorizontalImageAspectRatio

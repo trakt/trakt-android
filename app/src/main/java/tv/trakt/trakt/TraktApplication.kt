@@ -119,7 +119,7 @@ internal class TraktApplication : Application() {
         setupFirebaseConfig()
         setupFirebaseCrashlytics()
 
-        registerCoilImageLoader()
+        registerCoilImageLoader { get() }
     }
 
     fun setupFirebaseCrashlytics() {

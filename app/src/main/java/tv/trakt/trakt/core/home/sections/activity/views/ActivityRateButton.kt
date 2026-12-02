@@ -51,8 +51,8 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.ratings.UserRating
-import tv.trakt.trakt.core.ratings.ui.UserRatingBar
 import tv.trakt.trakt.core.ratings.ui.ratingDelight
+import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.FloatingContainerShadow
 import tv.trakt.trakt.ui.theme.TraktTheme

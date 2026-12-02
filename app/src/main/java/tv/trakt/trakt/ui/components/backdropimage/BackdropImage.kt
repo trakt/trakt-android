@@ -1,4 +1,4 @@
-package tv.trakt.trakt.ui.components
+package tv.trakt.trakt.ui.components.backdropimage
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
@@ -16,10 +16,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -35,6 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.ColorImage
 import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImage
@@ -44,9 +42,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
-import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
-import tv.trakt.trakt.common.auth.session.SessionManager
+import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.MOBILE_BACKGROUND_IMAGE_URL
 import tv.trakt.trakt.ui.extensions.isAtLeastLarge
 import tv.trakt.trakt.ui.theme.HorizontalImageAspectRatio
@@ -131,6 +127,23 @@ internal fun ScrollableBackdropImage(
     )
 }
 
+@Composable
+private fun rememberUserImageUrl(
+    imageUrl: String?,
+    showProfileImage: Boolean,
+    viewModel: BackdropImageViewModel = koinViewModel(),
+): String? {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(imageUrl, showProfileImage) {
+        if (showProfileImage) {
+            viewModel.loadUserImage()
+        }
+    }
+
+    return state.userImageUrl
+}
+
 @SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 private fun BackdropImage(
@@ -142,15 +155,9 @@ private fun BackdropImage(
     val configuration = LocalConfiguration.current
     val inspection = LocalInspectionMode.current
 
-    val sessionManager = koinInject<SessionManager>()
-    var userImageUrl by remember { mutableStateOf<String?>(null) }
-
-    val scope = rememberCoroutineScope()
-    LaunchedEffect(imageUrl, showProfileImage) {
-        if (!showProfileImage) return@LaunchedEffect
-        scope.launch {
-            userImageUrl = sessionManager.getProfileImage().orEmpty()
-        }
+    val userImageUrl = when {
+        inspection -> null
+        else -> rememberUserImageUrl(imageUrl, showProfileImage)
     }
 
     val imageUrl = remember(imageUrl, userImageUrl, showProfileImage) {

@@ -85,9 +85,9 @@ import tv.trakt.trakt.core.lists.sheets.collaborators.ManageCollaboratorsSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.showListMovedSnackbar
 import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.TraktSectionHeader
+import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
 import tv.trakt.trakt.ui.components.mediacards.list.CollaborationListDropdown
 import tv.trakt.trakt.ui.components.mediacards.list.CustomListCard

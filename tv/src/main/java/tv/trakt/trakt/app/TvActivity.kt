@@ -91,7 +91,7 @@ class TvActivity : ComponentActivity() {
                 return
             }
 
-            startKoin {
+            val koin = startKoin {
                 androidContext(context.applicationContext)
                 androidLogger()
 
@@ -133,9 +133,9 @@ class TvActivity : ComponentActivity() {
                     remoteConfigModule,
                     translationsModule,
                 )
-            }
+            }.koin
 
-            registerCoilImageLoader()
+            registerCoilImageLoader { koin.get() }
         }
     }
 }

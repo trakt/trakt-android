@@ -37,6 +37,9 @@ import tv.trakt.trakt.core.main.usecases.YearInReviewBannerUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
 import tv.trakt.trakt.helpers.collapsing.DefaultCollapsingManager
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
+import tv.trakt.trakt.ui.components.backdropimage.BackdropImageViewModel
+import tv.trakt.trakt.ui.components.dateselection.DateSelectionViewModel
+import tv.trakt.trakt.ui.components.headerbar.HeaderBarViewModel
 
 internal const val MAIN_PREFERENCES = "main_preferences"
 internal const val WHATS_NEW_PREFERENCES = "whats_new_preferences"
@@ -87,6 +90,9 @@ internal val mainModule = module {
     viewModelOf(::SeasonalSplashViewModel)
     viewModelOf(::LockedAccountViewModel)
     viewModelOf(::MaintenanceViewModel)
+    viewModelOf(::HeaderBarViewModel)
+    viewModelOf(::BackdropImageViewModel)
+    viewModelOf(::DateSelectionViewModel)
 
     factoryOf(::MaintenanceModeUseCase)
 
