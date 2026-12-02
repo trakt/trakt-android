@@ -96,6 +96,7 @@ import tv.trakt.trakt.core.ratings.ui.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.share.ShareSheet
 import tv.trakt.trakt.core.summary.livingposter.LivingPosterView
+import tv.trakt.trakt.core.summary.lore.MediaLoreView
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.sentiment.model.MediaInsights
 import tv.trakt.trakt.core.summary.shows.features.actors.ShowActorsView
@@ -770,6 +771,23 @@ internal fun ShowDetailsContent(
                             .alpha(ratingAlphaMask)
                             .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
                     )
+                }
+
+                if (!previewMode) {
+                    item {
+                        MediaLoreView(
+                            viewModel = koinViewModel(
+                                parameters = { parametersOf(MediaType.Show, show.ids.trakt, show.ids.slug) },
+                            ),
+                            mediaTitle = show.title,
+                            onVipClick = { onVipClick?.invoke(it) },
+                            onPersonClick = { onPersonLinkClick?.invoke(it) },
+                            modifier = Modifier
+                                .alpha(ratingAlphaMask)
+                                .padding(top = 16.dp)
+                                .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
+                        )
+                    }
                 }
 
                 item {

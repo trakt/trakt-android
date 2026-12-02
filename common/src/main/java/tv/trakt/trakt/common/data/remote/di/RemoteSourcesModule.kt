@@ -14,6 +14,7 @@ import tv.trakt.trakt.common.data.remote.EpisodesRemoteSource
 import tv.trakt.trakt.common.data.remote.EpisodesSyncRemoteSource
 import tv.trakt.trakt.common.data.remote.GifsRemoteSource
 import tv.trakt.trakt.common.data.remote.ListsRemoteSource
+import tv.trakt.trakt.common.data.remote.LoreRemoteSource
 import tv.trakt.trakt.common.data.remote.MediaImagesRemoteSource
 import tv.trakt.trakt.common.data.remote.MediaReactionsRemoteSource
 import tv.trakt.trakt.common.data.remote.MediaRemoteSource
@@ -67,6 +68,7 @@ val remoteSourcesModule = module {
     singleOf(::RatingsRemoteSource)
     singleOf(::ReactionsRemoteSource)
     singleOf(::RealityCheckRemoteSource)
+    singleOf(::LoreRemoteSource)
     singleOf(::ShowsRemoteSource)
     singleOf(::ShowsSyncRemoteSource)
     singleOf(::SmartListFilterOptionsRemoteSource)

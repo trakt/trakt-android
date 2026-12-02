@@ -210,6 +210,21 @@ internal class CompositeAnalytics(
         targets.forEach { it.logInsightsTab(tab) }
     }
 
+    override fun logLoreOpen(mediaType: String) {
+        targets.forEach { it.logLoreOpen(mediaType) }
+    }
+
+    override fun logLoreTab(
+        mediaType: String,
+        tab: String,
+    ) {
+        targets.forEach { it.logLoreTab(mediaType, tab) }
+    }
+
+    override fun logLoreReveal(mediaType: String) {
+        targets.forEach { it.logLoreReveal(mediaType) }
+    }
+
     override fun logSeasonalFilter(
         id: String,
         enabled: Boolean,

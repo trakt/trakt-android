@@ -282,6 +282,28 @@ interface Analytics {
     fun logInsightsTab(tab: String)
 
     /**
+     * Logs opening the Before you watch sheet of a movie or show.
+     * @param mediaType The details media type (movie, show).
+     */
+    fun logLoreOpen(mediaType: String)
+
+    /**
+     * Logs switching tabs on the Before you watch sheet.
+     * @param mediaType The details media type (movie, show).
+     * @param tab The selected tab (setup, lore).
+     */
+    fun logLoreTab(
+        mediaType: String,
+        tab: String,
+    )
+
+    /**
+     * Logs revealing the recap of an unwatched earlier title on the Before you watch sheet.
+     * @param mediaType The details media type (movie, show).
+     */
+    fun logLoreReveal(mediaType: String)
+
+    /**
      * Logs toggling the seasonal theme and its discover filters.
      * @param id The seasonal theme id (halloween, christmas).
      * @param enabled Whether the seasonal theme is now on.
