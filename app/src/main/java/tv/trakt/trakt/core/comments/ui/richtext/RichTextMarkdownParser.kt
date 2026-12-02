@@ -122,10 +122,8 @@ private fun String.tokenize(): List<Token> {
     return tokens.balanced()
 }
 
-/**
- * A delimiter run only toggles emphasis when it touches text, and underscores never toggle
- * inside a word, so `5 * 3` and `snake_case` stay literal.
- */
+// A delimiter run only toggles emphasis when it touches text, and underscores never toggle
+// inside a word, so `5 * 3` and `snake_case` stay literal.
 private fun String.emphasisToggles(
     start: Int,
     end: Int,
@@ -148,9 +146,7 @@ private fun String.emphasisToggles(
     )
 }
 
-/**
- * Unclosed delimiters are kept as literal text instead of styling the rest of the line.
- */
+// Unclosed delimiters are kept as literal text instead of styling the rest of the line.
 private fun List<Token>.balanced(): List<Token> {
     val unmatched = InlineMark.entries
         .mapNotNull { mark ->

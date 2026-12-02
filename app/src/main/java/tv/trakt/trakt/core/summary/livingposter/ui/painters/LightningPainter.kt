@@ -212,7 +212,6 @@ internal class LightningPainter(
         }
     }
 
-    /** Lights the figures' upper edges: the cutout tinted, minus itself nudged down and right. */
     private fun DrawScope.paintRim(
         scene: EffectScene,
         flash: Flash,
@@ -272,7 +271,6 @@ private fun planStrikes(random: SeededRandom): StrikePlan {
     return StrikePlan(strikes = strikes, period = clock)
 }
 
-/** Midpoint displacement: the points after [from] on a jagged line to [to]. */
 private fun subdivide(
     random: SeededRandom,
     from: Offset,

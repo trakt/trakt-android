@@ -53,10 +53,6 @@ class GetPriorityStreamingUseCase(
         )
     }
 
-    /**
-     * `true` only when the media is not offered anywhere: no free or subscription option in
-     * any country, and nothing to buy in the user's own country.
-     */
     private fun Map<String, StreamingDto>.hasNoOffering(userCountry: String): Boolean {
         return values.flatMap { it.free }.isEmpty() &&
             values.flatMap { it.subscription }.isEmpty() &&

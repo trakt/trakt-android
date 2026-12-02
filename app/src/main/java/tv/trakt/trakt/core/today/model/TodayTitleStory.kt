@@ -60,10 +60,8 @@ internal data class TodayTitleStory(
             )
         }
 
-        /**
-         * Collapses each friend's episode watches into their most recent one, so a binge
-         * reads as one action instead of one per episode.
-         */
+        // Collapses each friend's episode watches into their most recent one, so a binge
+        // reads as one action instead of one per episode.
         private fun mergeEpisodeWatches(actions: List<TodayFriendAction>): List<TodayFriendAction> {
             return actions
                 .sortedByDescending { it.activityAt }
@@ -85,10 +83,8 @@ internal data class TodayTitleStory(
                 .sortedByDescending { it.activityAt }
         }
 
-        /**
-         * Folds each friend rating into their single watch of the same movie or episode, so
-         * watching and rating reads as one action. Binges keep their ratings apart.
-         */
+        // Folds each friend rating into their single watch of the same movie or episode, so
+        // watching and rating reads as one action. Binges keep their ratings apart.
         private fun mergeRatings(actions: List<TodayFriendAction>): List<TodayFriendAction> {
             val ratedWatches = actions
                 .filter { it.detail is Detail.Rating }

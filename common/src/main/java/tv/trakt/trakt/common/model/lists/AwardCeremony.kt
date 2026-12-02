@@ -47,7 +47,6 @@ data class AwardCeremony(
     }
 }
 
-/** Drops the name prefix shared by every award of a ceremony, up to " for ", e.g. "Academy Award for ". */
 private fun List<AwardCeremony.Award>.withShortNames(): List<AwardCeremony.Award> {
     if (size < 2) return this
 

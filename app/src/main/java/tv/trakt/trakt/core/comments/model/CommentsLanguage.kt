@@ -10,13 +10,8 @@ import tv.trakt.trakt.common.helpers.extensions.apiLanguage
 import tv.trakt.trakt.common.helpers.extensions.countryFlag
 import java.util.Locale
 
-/**
- * Default representative countries for languages with multiple regional variants.
- *
- * The active app locale overrides these defaults when the exact regional variant
- * is supported. For example, `pt-BR` uses Brazil and `es-MX` uses Mexico when
- * those variants are available.
- */
+// Representative countries for languages with several regional variants.
+// The active app locale overrides them when its exact variant is supported.
 private val defaultFlagCountries = mapOf(
     "en" to "GB",
     "es" to "ES",
@@ -110,25 +105,11 @@ internal fun Locale.languageFlag(): String? {
     )
 }
 
-/**
- * Returns the active locale selected for the application. When no per-app language has been
- * selected, the application follows the system locale.
- */
 private fun activeAppLocale(): Locale {
     return AppCompatDelegate.getApplicationLocales().get(0)
         ?: Locale.getDefault()
 }
 
-/**
- * Returns the representative country used for a language flag.
- *
- * If the active app locale matches this language and its regional variant is
- * supported, the active region is used. Otherwise, a representative default
- * is used for languages with multiple supported regional variants.
- *
- * For languages without an explicit default, the supported locale's region is
- * preserved, falling back to ICU when the locale does not include a country.
- */
 private fun Locale.flagCountry(
     appLocale: Locale,
     supportedLocales: List<Locale>,

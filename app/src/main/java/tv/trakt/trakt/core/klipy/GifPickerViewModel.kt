@@ -129,11 +129,8 @@ internal class GifPickerViewModel(
         }
     }
 
-    /**
-     * Loads the first page for the current query. An empty input means the default results
-     * (media-based search when [defaultQuery] is set, trending otherwise), which are kept in
-     * memory so clearing the input restores them without another round trip.
-     */
+    // An empty input shows the default results, kept in memory so clearing the input restores them
+    // without another round trip.
     private fun loadGifs(debounce: Duration) {
         loadJob?.cancel()
         loadMoreJob?.cancel()

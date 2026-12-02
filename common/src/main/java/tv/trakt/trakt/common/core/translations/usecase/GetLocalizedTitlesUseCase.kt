@@ -131,7 +131,7 @@ class GetLocalizedTitlesUseCase(
         }
     }
 
-    /** Title and overview for a details screen. Failures other than a missing translation propagate. */
+    // Title and overview for a details screen. Failures other than a missing translation propagate.
     private suspend fun getTranslation(
         type: MediaType,
         id: TraktId,
@@ -160,7 +160,7 @@ class GetLocalizedTitlesUseCase(
         }
     }
 
-    /** Titles for one request, or empty when it fails so nothing gets cached for those ids. */
+    // Titles for one request, or empty when it fails so nothing gets cached for those ids.
     private suspend fun fetchBatch(
         locale: TranslationLocale,
         ids: Map<MediaType, List<TraktId>>,
@@ -369,7 +369,7 @@ class GetLocalizedTitlesUseCase(
         )
     }
 
-    /** The app language for API calls, or null when it is English and nothing needs translating. */
+    // The app language for API calls, or null when it is English and nothing needs translating.
     private fun translationLocale(): TranslationLocale? {
         val locale = AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault()
         if (locale.language == DEFAULT_LANGUAGE) return null

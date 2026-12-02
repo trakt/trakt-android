@@ -54,7 +54,7 @@ internal class MarkWatchedAction :
         }
     }
 
-    /** The widget has no snackbar host, so a failure surfaces the same way a launcher error would. */
+    // The widget has no snackbar host, so a failure surfaces the same way a launcher error would.
     private suspend fun showError(context: Context) {
         withContext(Dispatchers.Main) {
             Toast

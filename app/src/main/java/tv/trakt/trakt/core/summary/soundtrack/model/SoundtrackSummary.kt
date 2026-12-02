@@ -20,10 +20,8 @@ internal data class SoundtrackSummary(
     }
 }
 
-/**
- * Names whoever is behind most of the listing. A score usually has one composer,
- * a compilation has no single owner and gets no credit.
- */
+// Names whoever is behind most of the listing. A score usually has one composer,
+// a compilation has no single owner and gets no credit.
 private fun List<SoundtrackTrack>.dominantPerformer(): String? {
     val (performer, count) = mapNotNull { it.performer }
         .groupingBy { it }

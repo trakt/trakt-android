@@ -260,9 +260,6 @@ private class CacheBusterPluginConfig {
     var cacheMarkerProvider: CacheMarkerProvider? = null
 }
 
-/**
- * Plugin that adds a cache buster parameter to GET requests to avoid caching issues.
- */
 private val CacheBusterPlugin = createClientPlugin("CacheBusterPlugin", ::CacheBusterPluginConfig) {
     val cacheMarkerProvider = pluginConfig.cacheMarkerProvider
 
@@ -276,9 +273,6 @@ private val CacheBusterPlugin = createClientPlugin("CacheBusterPlugin", ::CacheB
     }
 }
 
-/**
- * Plugin that adds a fixed delay to each request to simulate network delay for debugging purposes.
- */
 private val NetworkDelayPlugin = createClientPlugin("DebugDelayPlugin") {
     onRequest { _, _ ->
         delay(3000.milliseconds)

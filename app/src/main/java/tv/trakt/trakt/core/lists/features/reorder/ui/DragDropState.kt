@@ -53,14 +53,11 @@ internal class DragDropState(
     private var draggingItemDraggedDelta by mutableFloatStateOf(0f)
     private var draggingItemInitialOffset by mutableIntStateOf(0)
 
-    /**
-     * Cached so the gesture survives the dragged slot leaving [LazyListState.layoutInfo]. The
-     * visible window only extends by the content padding, which is much smaller at the top of
-     * this screen than at the bottom.
-     */
+    // Cached so the gesture survives the dragged slot leaving `LazyListState.layoutInfo`: the visible
+    // window only extends by the content padding, which is much smaller at the top than at the bottom.
     private var draggingItemSize by mutableIntStateOf(0)
 
-    /** Sign of the most recent drag event; the accumulated delta is not a direction. */
+    // Sign of the most recent drag event; the accumulated delta is not a direction.
     private var lastDragDirection = 0f
 
     internal val draggingItemOffset: Float

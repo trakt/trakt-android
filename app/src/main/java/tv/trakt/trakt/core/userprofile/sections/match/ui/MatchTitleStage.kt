@@ -264,9 +264,7 @@ private fun List<StageSlot>.byProminence(): List<StageSlot> {
     return sortedWith(compareByDescending<StageSlot> { it.layer }.thenBy { abs(it.x) })
 }
 
-/**
- * Lowest point of a tilted card, so the stage ends where the fan does.
- */
+// Lowest point of a tilted card, so the stage ends where the fan does.
 private fun fanBottom(
     slot: StageSlot,
     cardWidth: Dp,

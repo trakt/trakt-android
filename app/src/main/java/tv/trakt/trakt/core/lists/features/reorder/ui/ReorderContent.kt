@@ -63,7 +63,7 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-/** Non-reorderable items above the list (the title bar) that shift LazyList indices. */
+// Non-reorderable items above the list (the title bar) that shift LazyList indices.
 private const val HEADER_COUNT = 1
 
 @Composable

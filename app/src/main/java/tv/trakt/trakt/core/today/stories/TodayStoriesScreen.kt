@@ -305,7 +305,6 @@ private fun TodayStoriesContent(
     }
 }
 
-/** Blends the titles of the two pages around the swipe position. */
 @Composable
 private fun TodayStoryPagerTitle(
     state: TodayStoriesState,
@@ -362,7 +361,6 @@ private fun TodayStoryTitle(
     }
 }
 
-/** Blends the backdrops of the two pages around the swipe position, so it fades as the story slides. */
 @Composable
 private fun TodayStoryBackdrop(
     state: TodayStoriesState,
@@ -489,7 +487,6 @@ private fun TodayStoryPager(
     }
 }
 
-/** Taps step by half of the screen, drags carry on from wherever the slide is. */
 @Composable
 private fun Modifier.skipGestures(
     pagerState: PagerState,
@@ -577,7 +574,6 @@ private fun Modifier.skipGestures(
     }
 }
 
-/** Picks the page a released drag lands on, flinging one page past the swipe position when fast. */
 private fun PagerState.settleTarget(
     forwardVelocity: Float,
     velocityThreshold: Float,
@@ -591,7 +587,7 @@ private fun PagerState.settleTarget(
     return target.coerceIn(0, pageCount - 1)
 }
 
-/** The page at or just before the swipe position; the next page is the one fading in. */
+// The page at or just before the swipe position; the next page is the one fading in.
 @Composable
 private fun rememberStartPage(pagerState: PagerState): State<Int> {
     return remember(pagerState) {
@@ -601,12 +597,11 @@ private fun rememberStartPage(pagerState: PagerState): State<Int> {
     }
 }
 
-/** 1 when the page is centred, falling to 0 once it is a full page away. */
+// 1 when the page is centred, falling to 0 once it is a full page away.
 private fun PagerState.pageVisibility(page: Int): Float {
     return 1F - abs(getOffsetDistanceInPages(page)).coerceAtMost(1F)
 }
 
-/** Swiping past the first or last story closes the viewer. */
 @Composable
 private fun rememberEdgeSwipeConnection(
     onSwipePastStart: () -> Unit,
@@ -781,7 +776,6 @@ private fun TodayStoryHeaderButton(
     }
 }
 
-/** Lets content overhang its start or end edge while keeping its full touch area. */
 private fun Modifier.pullTowardsEdge(
     start: Dp = 0.dp,
     end: Dp = 0.dp,

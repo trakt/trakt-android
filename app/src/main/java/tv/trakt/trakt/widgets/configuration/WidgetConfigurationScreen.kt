@@ -18,7 +18,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-/** Matches the app's bottom-sheet idiom while the launcher shows through above it. */
+// Matches the app's bottom-sheet idiom while the launcher shows through above it.
 private val SHEET_CORNER_RADIUS = 28.dp
 private const val SCRIM_ALPHA = 0.5F
 

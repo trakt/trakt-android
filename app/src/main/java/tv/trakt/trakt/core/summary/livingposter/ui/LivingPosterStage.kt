@@ -268,7 +268,6 @@ private fun DrawScope.drawPainted(
     if (item.isScreen) withLayer(blendMode = BlendMode.Screen) { paintAll() } else paintAll()
 }
 
-/** Draws the moving version of the item at [key], or returns false so the still one is drawn. */
 private fun DrawScope.drawMotion(
     key: String,
     painting: StackPainting,
@@ -318,7 +317,6 @@ private fun ImmutableList<LivingPosterStackItem>.toMotionShaders(): Map<String, 
         .toMap()
 }
 
-/** Samples the background for twinkle placement, only when the poster has stars. */
 @Composable
 private fun rememberSkySample(
     stack: ImmutableList<LivingPosterStackItem>,
@@ -365,7 +363,6 @@ private class LivingPosterMotion {
     var seconds by mutableFloatStateOf(0F)
 }
 
-/** Advances the effect clock and, with [tiltEnabled], follows the gyroscope while the screen is started. */
 @Composable
 private fun rememberLivingPosterMotion(tiltEnabled: Boolean): LivingPosterMotion {
     val motion = remember { LivingPosterMotion() }

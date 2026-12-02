@@ -240,9 +240,7 @@ internal class MainActivity : AppCompatActivity() {
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     }
 
-    /**
-     * Paints the window before the first frame so the launch does not flash the wrong colour.
-     */
+    // Paints the window before the first frame so the launch does not flash the wrong colour.
     private fun setupWindowBackground(mode: ThemeMode) {
         val uiMode = resources.configuration.uiMode
         val isNightMode = (uiMode and UI_MODE_NIGHT_MASK) == UI_MODE_NIGHT_YES

@@ -179,11 +179,8 @@ internal class CalendarWidgetDataSource(
         }
     }
 
-    /**
-     * Non-composable mirror of `Episode.isPremiere` / `isFinale` with `isLatestAired = true`,
-     * matching the app's calendar (`midReleases = true`): mid-season markers count too.
-     * Premiere wins over finale, same as the `when` in `CalendarEpisodeItemView`.
-     */
+    // Non-composable version of `Episode.isPremiere` / `isFinale` as the app's calendar uses them:
+    // mid-season markers count too, and premiere wins over finale.
     private fun Episode.tag(): CalendarWidgetTag? {
         return when {
             type?.isPremiere == true || type == EpisodeType.MidSeasonPremiere -> {

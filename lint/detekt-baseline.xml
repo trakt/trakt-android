@@ -59,62 +59,6 @@
     <ID>AccessibilitySemantics:WhatsNewIcon.kt:contentDescription = stringResource(R.string.header_whats_new)</ID>
     <ID>AccessibilitySemantics:WidgetMediaCard.kt:contentDescription = title</ID>
     <ID>AccessibilitySemantics:YearInReviewBanner.kt:contentDescription = stringResource(R.string.button_label_close)</ID>
-    <ID>DocumentationOverPrivateFunction:AwardCeremony.kt:private fun List&lt;AwardCeremony.Award&gt;.withShortNames: List&lt;AwardCeremony.Award&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:CalendarWidgetDataSource.kt:CalendarWidgetDataSource$private fun Episode.tag: CalendarWidgetTag?</ID>
-    <ID>DocumentationOverPrivateFunction:CommentsLanguage.kt:private fun Locale.flagCountry: String</ID>
-    <ID>DocumentationOverPrivateFunction:CommentsLanguage.kt:private fun activeAppLocale: Locale</ID>
-    <ID>DocumentationOverPrivateFunction:ContinueWatchingWidget.kt:@Composable private fun ItemsGridView</ID>
-    <ID>DocumentationOverPrivateFunction:EmbersPainter.kt:EmbersPainter$private fun DrawScope.paintHaze</ID>
-    <ID>DocumentationOverPrivateFunction:EmbersPainter.kt:EmbersPainter$private fun DrawScope.paintHazeStrips</ID>
-    <ID>DocumentationOverPrivateFunction:FeatureFlagsUseCase.kt:FeatureFlagsUseCase$private fun previewEnabled: Boolean</ID>
-    <ID>DocumentationOverPrivateFunction:GetLocalizedTitlesUseCase.kt:GetLocalizedTitlesUseCase$private fun translationLocale: TranslationLocale?</ID>
-    <ID>DocumentationOverPrivateFunction:GetLocalizedTitlesUseCase.kt:GetLocalizedTitlesUseCase$private suspend fun fetchBatch: Map&lt;MediaType, Map&lt;TraktId, String?&gt;&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:GetLocalizedTitlesUseCase.kt:GetLocalizedTitlesUseCase$private suspend fun getTranslation: MediaTranslation?</ID>
-    <ID>DocumentationOverPrivateFunction:GetPriorityStreamingUseCase.kt:GetPriorityStreamingUseCase$private fun Map&lt;String, StreamingDto&gt;.hasNoOffering: Boolean</ID>
-    <ID>DocumentationOverPrivateFunction:GetSearchResultsUseCase.kt:GetSearchResultsUseCase$private fun weave: List&lt;SearchItemDto&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:GetSearchResultsUseCase.kt:GetSearchResultsUseCase$private suspend fun &lt;T&gt; enrichmentOrEmpty: List&lt;T&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:GifPickerViewModel.kt:GifPickerViewModel$private fun loadGifs</ID>
-    <ID>DocumentationOverPrivateFunction:LayerMotionShader.kt:private fun coverFit: FloatArray</ID>
-    <ID>DocumentationOverPrivateFunction:LightningPainter.kt:LightningPainter$private fun DrawScope.paintRim</ID>
-    <ID>DocumentationOverPrivateFunction:LightningPainter.kt:private fun subdivide: List&lt;Offset&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:LivingPosterEffectDrawing.kt:private fun DrawScope.drawShimmer</ID>
-    <ID>DocumentationOverPrivateFunction:LivingPosterStack.kt:private fun motionLayerIndexes: Set&lt;Int&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:LivingPosterStage.kt:@Composable private fun rememberLivingPosterMotion: LivingPosterMotion</ID>
-    <ID>DocumentationOverPrivateFunction:LivingPosterStage.kt:@Composable private fun rememberSkySample: State&lt;SkySample&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:LivingPosterStage.kt:private fun DrawScope.drawMotion: Boolean</ID>
-    <ID>DocumentationOverPrivateFunction:MainActivity.kt:MainActivity$private fun setupWindowBackground</ID>
-    <ID>DocumentationOverPrivateFunction:MarkWatchedAction.kt:MarkWatchedAction$private suspend fun showError</ID>
-    <ID>DocumentationOverPrivateFunction:MatchTitleStage.kt:private fun fanBottom: Dp</ID>
-    <ID>DocumentationOverPrivateFunction:RichTextMarkdown.kt:private fun List&lt;RichRun&gt;.normalizeWhitespace: List&lt;RichRun&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:RichTextMarkdown.kt:private fun String.escapeBlockStart: String</ID>
-    <ID>DocumentationOverPrivateFunction:RichTextMarkdownParser.kt:private fun List&lt;Token&gt;.balanced: List&lt;Token&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:RichTextMarkdownParser.kt:private fun String.emphasisToggles: List&lt;Token.Toggle&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:SoundtrackSummary.kt:private fun List&lt;SoundtrackTrack&gt;.dominantPerformer: String?</ID>
-    <ID>DocumentationOverPrivateFunction:TodayOverview.kt:TodayOverview.Companion$private fun pickHero: TodayTitleStory?</ID>
-    <ID>DocumentationOverPrivateFunction:TodayStoriesScreen.kt:@Composable private fun Modifier.skipGestures: Modifier</ID>
-    <ID>DocumentationOverPrivateFunction:TodayStoriesScreen.kt:@Composable private fun TodayStoryBackdrop</ID>
-    <ID>DocumentationOverPrivateFunction:TodayStoriesScreen.kt:@Composable private fun TodayStoryPagerTitle</ID>
-    <ID>DocumentationOverPrivateFunction:TodayStoriesScreen.kt:@Composable private fun rememberEdgeSwipeConnection: NestedScrollConnection</ID>
-    <ID>DocumentationOverPrivateFunction:TodayStoriesScreen.kt:@Composable private fun rememberStartPage: State&lt;Int&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:TodayStoriesScreen.kt:private fun Modifier.pullTowardsEdge: Modifier</ID>
-    <ID>DocumentationOverPrivateFunction:TodayStoriesScreen.kt:private fun PagerState.pageVisibility: Float</ID>
-    <ID>DocumentationOverPrivateFunction:TodayStoriesScreen.kt:private fun PagerState.settleTarget: Int</ID>
-    <ID>DocumentationOverPrivateFunction:TodayTitleStory.kt:TodayTitleStory.Companion$private fun mergeEpisodeWatches: List&lt;TodayFriendAction&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:TodayTitleStory.kt:TodayTitleStory.Companion$private fun mergeRatings: List&lt;TodayFriendAction&gt;</ID>
-    <ID>DocumentationOverPrivateFunction:WidgetAddToHistoryUseCase.kt:WidgetAddToHistoryUseCase$private suspend fun loadUserProgress</ID>
-    <ID>DocumentationOverPrivateProperty:CommentsLanguage.kt:/** * Default representative countries for languages with multiple regional variants. * * The active app locale overrides these defaults when the exact regional variant * is supported. For example, `pt-BR` uses Brazil and `es-MX` uses Mexico when * those variants are available. */ private val defaultFlagCountries = mapOf( "en" to "GB", "es" to "ES", "fr" to "FR", "pt" to "PT", )</ID>
-    <ID>DocumentationOverPrivateProperty:DragDropState.kt:DragDropState$/** * Cached so the gesture survives the dragged slot leaving [LazyListState.layoutInfo]. The * visible window only extends by the content padding, which is much smaller at the top of * this screen than at the bottom. */ private var draggingItemSize by mutableIntStateOf(0)</ID>
-    <ID>DocumentationOverPrivateProperty:DragDropState.kt:DragDropState$/** Sign of the most recent drag event; the accumulated delta is not a direction. */ private var lastDragDirection = 0f</ID>
-    <ID>DocumentationOverPrivateProperty:GetCommentsLanguageUseCase.kt:/** * Persisted when the user explicitly picks "All languages", so an absent key keeps meaning "never * chosen" and can default to the current app language. Not a valid language code, so it can never * collide with a stored one. */ private const val ALL_LANGUAGES = "__all__"</ID>
-    <ID>DocumentationOverPrivateProperty:GetSearchResultsUseCase.kt:/** * Score at or above which an exact hit may outrank fuzzy results. The API's confidence * bands are whole numbers (2 certain, 1 strong, 0 deep) and this threshold deliberately * sits between strong and deep, matching web. Magnitudes are not comparable across * search sources, so bucket on the threshold rather than sorting by raw score. */ private const val CONFIDENT_EXACT_SCORE = 0.5</ID>
-    <ID>DocumentationOverPrivateProperty:GifMapper.kt:/** KLIPY marks sponsored entries with a non-`gif` type; they are not playable GIFs. */ private const val KLIPY_TYPE_GIF = "gif"</ID>
-    <ID>DocumentationOverPrivateProperty:KtorClientConfig.kt:/** * Plugin that adds a cache buster parameter to GET requests to avoid caching issues. */ private val CacheBusterPlugin = createClientPlugin("CacheBusterPlugin", ::CacheBusterPluginConfig) { val cacheMarkerProvider = pluginConfig.cacheMarkerProvider onRequest { request, _ -&gt; if (request.method == HttpMethod.Get) { request.parameter( "cache_buster", cacheMarkerProvider?.getMarker(), ) } } }</ID>
-    <ID>DocumentationOverPrivateProperty:KtorClientConfig.kt:/** * Plugin that adds a fixed delay to each request to simulate network delay for debugging purposes. */ private val NetworkDelayPlugin = createClientPlugin("DebugDelayPlugin") { onRequest { _, _ -&gt; delay(3000.milliseconds) } }</ID>
-    <ID>DocumentationOverPrivateProperty:ReorderContent.kt:/** Non-reorderable items above the list (the title bar) that shift LazyList indices. */ private const val HEADER_COUNT = 1</ID>
-    <ID>DocumentationOverPrivateProperty:SoundtrackPanel.kt:/** Concentric with the panel: panel corner minus the cover padding. */ private val ArtworkShape = RoundedCornerShape(24.dp - CoverPadding)</ID>
-    <ID>DocumentationOverPrivateProperty:SoundtrackPanel.kt:/** Spotify's card reflows after it reports ready, so the cover stays until playback reports in. */ private val SettleTimeout = 2500.milliseconds</ID>
-    <ID>DocumentationOverPrivateProperty:SoundtrackPlayback.kt:SoundtrackPlayback$/** Set from a play request until the embed reports playback started. */ private var loading by mutableStateOf(false)</ID>
-    <ID>DocumentationOverPrivateProperty:WidgetConfigurationScreen.kt:/** Matches the app's bottom-sheet idiom while the launcher shows through above it. */ private val SHEET_CORNER_RADIUS = 28.dp</ID>
     <ID>ForbiddenCall:ActivityEpisodeItemView.kt:now()</ID>
     <ID>ForbiddenCall:ActivityItemContextView.kt:now()</ID>
     <ID>ForbiddenCall:ActivityMovieItemView.kt:now()</ID>

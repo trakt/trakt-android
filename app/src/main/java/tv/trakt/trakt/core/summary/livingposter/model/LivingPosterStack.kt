@@ -169,7 +169,6 @@ private fun LivingPoster.toLayerMotion(): LayerMotion? {
     )
 }
 
-/** Wind, water and energy move every layer but the title; neon lights all signs, light only the background. */
 private fun motionLayerIndexes(
     kind: Kind,
     shifts: List<Float>,

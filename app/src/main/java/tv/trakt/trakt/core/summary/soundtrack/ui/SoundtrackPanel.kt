@@ -56,10 +56,10 @@ internal enum class SoundtrackPanelSize(
 internal val PanelShape = RoundedCornerShape(16.dp)
 private val CoverPadding = 12.dp
 
-/** Concentric with the panel: panel corner minus the cover padding. */
+// Concentric with the panel: panel corner minus the cover padding.
 private val ArtworkShape = RoundedCornerShape(24.dp - CoverPadding)
 
-/** Spotify's card reflows after it reports ready, so the cover stays until playback reports in. */
+// Spotify's card reflows after it reports ready, so the cover stays until playback reports in.
 private val SettleTimeout = 2500.milliseconds
 
 @Composable
