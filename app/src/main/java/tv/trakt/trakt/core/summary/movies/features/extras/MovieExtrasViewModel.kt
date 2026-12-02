@@ -6,7 +6,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -112,7 +111,7 @@ internal class MovieExtrasViewModel(
     }
 
     @Suppress("UNCHECKED_CAST")
-    val state: StateFlow<MovieExtrasState> = combine(
+    val state = combine(
         filterItemsState,
         filtersState,
         loadingState,

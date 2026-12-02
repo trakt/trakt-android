@@ -78,10 +78,10 @@ class SearchViewModel internal constructor(
     private val popularLoadingState = MutableStateFlow(initialState.popularLoading)
     private val popularResultState = MutableStateFlow(initialState.popularResults)
     private val searchResultState = MutableStateFlow(initialState.searchResult)
-    private val navigateShow = MutableStateFlow(initialState.navigateShow)
-    private val navigateMovie = MutableStateFlow(initialState.navigateMovie)
-    private val navigatePerson = MutableStateFlow(initialState.navigatePerson)
-    private val navigateList = MutableStateFlow(initialState.navigateList)
+    private val navigateShowState = MutableStateFlow(initialState.navigateShow)
+    private val navigateMovieState = MutableStateFlow(initialState.navigateMovie)
+    private val navigatePersonState = MutableStateFlow(initialState.navigatePerson)
+    private val navigateListState = MutableStateFlow(initialState.navigateList)
     private val searchingState = MutableStateFlow(initialState.searching)
     private val userState = MutableStateFlow(initialState.user)
     private val userLikedListsState = MutableStateFlow(emptySet<TraktId>().toImmutableSet())
@@ -500,64 +500,64 @@ class SearchViewModel internal constructor(
     }
 
     fun navigateToShow(show: Show) {
-        if (navigateShow.value != null ||
-            navigateMovie.value != null ||
-            navigatePerson.value != null ||
-            navigateList.value != null
+        if (navigateShowState.value != null ||
+            navigateMovieState.value != null ||
+            navigatePersonState.value != null ||
+            navigateListState.value != null
         ) {
             return
         }
 
         viewModelScope.launch {
             showLocalSource.upsertShows(listOf(show))
-            navigateShow.update { show }
+            navigateShowState.update { show }
             postUserSearch(show)
         }
     }
 
     fun navigateToMovie(movie: Movie) {
-        if (navigateShow.value != null ||
-            navigateMovie.value != null ||
-            navigatePerson.value != null ||
-            navigateList.value != null
+        if (navigateShowState.value != null ||
+            navigateMovieState.value != null ||
+            navigatePersonState.value != null ||
+            navigateListState.value != null
         ) {
             return
         }
 
         viewModelScope.launch {
             movieLocalSource.upsertMovies(listOf(movie))
-            navigateMovie.update { movie }
+            navigateMovieState.update { movie }
             postUserSearch(movie)
         }
     }
 
     fun navigateToPerson(person: Person) {
-        if (navigateShow.value != null ||
-            navigateMovie.value != null ||
-            navigatePerson.value != null ||
-            navigateList.value != null
+        if (navigateShowState.value != null ||
+            navigateMovieState.value != null ||
+            navigatePersonState.value != null ||
+            navigateListState.value != null
         ) {
             return
         }
 
         viewModelScope.launch {
             peopleLocalSource.upsertPeople(listOf(person))
-            navigatePerson.update { person }
+            navigatePersonState.update { person }
             postUserSearch(person)
         }
     }
 
     fun navigateToList(list: CustomList) {
-        if (navigateShow.value != null ||
-            navigateMovie.value != null ||
-            navigatePerson.value != null ||
-            navigateList.value != null
+        if (navigateShowState.value != null ||
+            navigateMovieState.value != null ||
+            navigatePersonState.value != null ||
+            navigateListState.value != null
         ) {
             return
         }
 
         viewModelScope.launch {
-            navigateList.update { list }
+            navigateListState.update { list }
             postUserSearch(list)
         }
     }
@@ -635,10 +635,10 @@ class SearchViewModel internal constructor(
     }
 
     fun clearNavigation() {
-        navigateShow.update { null }
-        navigateMovie.update { null }
-        navigatePerson.update { null }
-        navigateList.update { null }
+        navigateShowState.update { null }
+        navigateMovieState.update { null }
+        navigatePersonState.update { null }
+        navigateListState.update { null }
     }
 
     private fun clearJobs() {
@@ -656,10 +656,10 @@ class SearchViewModel internal constructor(
         popularLoadingState,
         popularResultState,
         collectionStateProvider.stateFlow,
-        navigateShow,
-        navigateMovie,
-        navigatePerson,
-        navigateList,
+        navigateShowState,
+        navigateMovieState,
+        navigatePersonState,
+        navigateListState,
         searchingState,
         userState,
         errorState,

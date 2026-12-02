@@ -93,7 +93,7 @@ internal class MediaHistoryViewModel(
     private val itemsRatingsState = MutableStateFlow(initialState.itemsRatings)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val loadingMoreState = MutableStateFlow(Idle)
-    private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)
+    private val navigateEpisodeState = MutableStateFlow(initialState.navigateEpisode)
     private val errorState = MutableStateFlow(initialState.error)
 
     private val infoFlow = MutableSharedFlow<StringResource>(replay = 0)
@@ -308,21 +308,21 @@ internal class MediaHistoryViewModel(
         show: Show,
         episode: Episode,
     ) {
-        if (navigateEpisode.value != null || processingJob?.isActive == true) {
+        if (navigateEpisodeState.value != null || processingJob?.isActive == true) {
             return
         }
         processingJob = viewModelScope.launch {
             showLocalSource.upsertShows(listOf(show))
             episodeLocalSource.upsertEpisodes(listOf(episode))
 
-            navigateEpisode.update {
+            navigateEpisodeState.update {
                 Pair(show.ids.trakt, episode)
             }
         }
     }
 
     fun clearNavigation() {
-        navigateEpisode.update { null }
+        navigateEpisodeState.update { null }
     }
 
     fun removeAllFromWatched() {
@@ -379,7 +379,7 @@ internal class MediaHistoryViewModel(
         itemsRatingsState,
         loadingState,
         loadingMoreState,
-        navigateEpisode,
+        navigateEpisodeState,
         errorState,
     ) { state ->
         MediaHistoryState(

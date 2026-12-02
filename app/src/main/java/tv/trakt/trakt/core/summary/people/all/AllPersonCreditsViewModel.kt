@@ -74,8 +74,8 @@ internal class AllPersonCreditsViewModel(
     private val showCreditsState = MutableStateFlow<ShowCredits?>(null)
     private val movieCreditsState = MutableStateFlow<MovieCredits?>(null)
     private val loadingState = MutableStateFlow(initialState.loading)
-    private val navigateShow = MutableStateFlow(initialState.navigateShow)
-    private val navigateMovie = MutableStateFlow(initialState.navigateMovie)
+    private val navigateShowState = MutableStateFlow(initialState.navigateShow)
+    private val navigateMovieState = MutableStateFlow(initialState.navigateMovie)
     private val showErrorState = MutableStateFlow<Exception?>(null)
     private val movieErrorState = MutableStateFlow<Exception?>(null)
 
@@ -158,28 +158,28 @@ internal class AllPersonCreditsViewModel(
     }
 
     fun navigateToShow(show: Show) {
-        if (navigateShow.value != null || navigateMovie.value != null || navigationJob?.isActive == true) {
+        if (navigateShowState.value != null || navigateMovieState.value != null || navigationJob?.isActive == true) {
             return
         }
         navigationJob = viewModelScope.launch {
             showLocalSource.upsertShows(listOf(show))
-            navigateShow.update { show.ids.trakt }
+            navigateShowState.update { show.ids.trakt }
         }
     }
 
     fun navigateToMovie(movie: Movie) {
-        if (navigateShow.value != null || navigateMovie.value != null || navigationJob?.isActive == true) {
+        if (navigateShowState.value != null || navigateMovieState.value != null || navigationJob?.isActive == true) {
             return
         }
         navigationJob = viewModelScope.launch {
             movieLocalSource.upsertMovies(listOf(movie))
-            navigateMovie.update { movie.ids.trakt }
+            navigateMovieState.update { movie.ids.trakt }
         }
     }
 
     fun clearNavigation() {
-        navigateShow.update { null }
-        navigateMovie.update { null }
+        navigateShowState.update { null }
+        navigateMovieState.update { null }
     }
 
     private fun buildState(
@@ -229,8 +229,8 @@ internal class AllPersonCreditsViewModel(
         movieCreditsState,
         collectionStateProvider.stateFlow,
         loadingState,
-        navigateShow,
-        navigateMovie,
+        navigateShowState,
+        navigateMovieState,
         showErrorState,
         movieErrorState,
         filterState,

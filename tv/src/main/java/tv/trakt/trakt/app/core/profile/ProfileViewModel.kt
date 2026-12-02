@@ -6,7 +6,6 @@ import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -52,7 +51,7 @@ internal class ProfileViewModel(
         }
     }
 
-    val state: StateFlow<ProfileState> = combine(
+    val state = combine(
         loadingState,
         userState,
         backgroundState,

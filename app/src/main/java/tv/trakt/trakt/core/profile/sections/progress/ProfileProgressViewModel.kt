@@ -63,7 +63,7 @@ internal class ProfileProgressViewModel(
     private val userState = MutableStateFlow(initialState.user)
     private val itemsState = MutableStateFlow(initialState.items)
     private val filterState = MutableStateFlow(initialState.filter)
-    private val navigateShow = MutableStateFlow(initialState.navigateShow)
+    private val navigateShowState = MutableStateFlow(initialState.navigateShow)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
@@ -192,12 +192,12 @@ internal class ProfileProgressViewModel(
     fun navigateToShow(show: Show) {
         viewModelScope.launch {
             localShowSource.upsertShows(listOf(show))
-            navigateShow.update { show.ids.trakt }
+            navigateShowState.update { show.ids.trakt }
         }
     }
 
     fun clearNavigation() {
-        navigateShow.update { null }
+        navigateShowState.update { null }
     }
 
     fun setCollapsed(collapsed: Boolean) {
@@ -209,7 +209,7 @@ internal class ProfileProgressViewModel(
         loadingState,
         itemsState,
         filterState,
-        navigateShow,
+        navigateShowState,
         collapse.state,
         errorState,
         userState,

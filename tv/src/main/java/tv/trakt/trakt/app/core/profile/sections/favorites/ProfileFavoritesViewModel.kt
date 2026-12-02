@@ -8,7 +8,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.launchIn
@@ -100,7 +99,7 @@ internal class ProfileFavoritesViewModel(
         }
     }
 
-    val state: StateFlow<ProfileFavoritesState> = combine(
+    val state = combine(
         loadingState,
         itemsState,
         errorState,

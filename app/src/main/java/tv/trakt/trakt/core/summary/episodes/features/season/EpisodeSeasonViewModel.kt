@@ -9,7 +9,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
@@ -347,7 +346,7 @@ internal class EpisodeSeasonViewModel(
     }
 
     @Suppress("UNCHECKED_CAST")
-    val state: StateFlow<EpisodeSeasonState> = combine(
+    val state = combine(
         episodeState,
         showState,
         episodesState,

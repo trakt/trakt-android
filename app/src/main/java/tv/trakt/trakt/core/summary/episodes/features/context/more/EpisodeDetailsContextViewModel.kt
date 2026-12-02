@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -88,7 +87,7 @@ internal class EpisodeDetailsContextViewModel(
         analytics.playback.logStreamOn(service.source)
     }
 
-    val state: StateFlow<EpisodeDetailsContextState> = combine(
+    val state = combine(
         userState,
         streamingsState,
         errorState,

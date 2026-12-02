@@ -7,7 +7,6 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.filter
@@ -127,7 +126,7 @@ internal class HomeHistoryViewModel(
         }
     }
 
-    val state: StateFlow<HomeHistoryState> = combine(
+    val state = combine(
         loadingState,
         itemsState,
         errorState,

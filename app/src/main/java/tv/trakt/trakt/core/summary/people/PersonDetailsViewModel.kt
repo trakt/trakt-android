@@ -77,8 +77,8 @@ internal class PersonDetailsViewModel(
     private val personMovieCreditsState = MutableStateFlow(initialState.personMovieCredits)
     private val filterState = MutableStateFlow(filterManager.getFilter())
 
-    private val navigateShow = MutableStateFlow(initialState.navigateShow)
-    private val navigateMovie = MutableStateFlow(initialState.navigateMovie)
+    private val navigateShowState = MutableStateFlow(initialState.navigateShow)
+    private val navigateMovieState = MutableStateFlow(initialState.navigateMovie)
     private val errorState = MutableStateFlow(initialState.error)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
 
@@ -210,22 +210,22 @@ internal class PersonDetailsViewModel(
     }
 
     fun navigateToShow(show: Show) {
-        if (navigateShow.value != null) {
+        if (navigateShowState.value != null) {
             return
         }
         viewModelScope.launch {
             showLocalSource.upsertShows(listOf(show))
-            navigateShow.update { show.ids.trakt }
+            navigateShowState.update { show.ids.trakt }
         }
     }
 
     fun navigateToMovie(movie: Movie) {
-        if (navigateMovie.value != null) {
+        if (navigateMovieState.value != null) {
             return
         }
         viewModelScope.launch {
             movieLocalSource.upsertMovies(listOf(movie))
-            navigateMovie.update { movie.ids.trakt }
+            navigateMovieState.update { movie.ids.trakt }
         }
     }
 
@@ -270,8 +270,8 @@ internal class PersonDetailsViewModel(
     }
 
     fun clearNavigation() {
-        navigateShow.update { null }
-        navigateMovie.update { null }
+        navigateShowState.update { null }
+        navigateMovieState.update { null }
     }
 
     fun logShare() {
@@ -296,8 +296,8 @@ internal class PersonDetailsViewModel(
         personShowCreditsState,
         personMovieCreditsState,
         collectionStateProvider.stateFlow,
-        navigateShow,
-        navigateMovie,
+        navigateShowState,
+        navigateMovieState,
         errorState,
         preferredCreditsFilterState,
         filterState,

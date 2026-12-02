@@ -113,9 +113,9 @@ internal class MovieDetailsViewModel(
     private val movieTranslationState = MutableStateFlow(initialState.movieTranslation)
     private val movieSocialsState = MutableStateFlow(initialState.movieSocials)
     private val loadingState = MutableStateFlow(initialState.loading)
-    private val loadingProgress = MutableStateFlow(initialState.loadingProgress)
-    private val loadingLists = MutableStateFlow(initialState.loadingLists)
-    private val loadingFavorite = MutableStateFlow(initialState.loadingFavorite)
+    private val loadingProgressState = MutableStateFlow(initialState.loadingProgress)
+    private val loadingListsState = MutableStateFlow(initialState.loadingLists)
+    private val loadingFavoriteState = MutableStateFlow(initialState.loadingFavorite)
     private val infoState = MutableStateFlow(initialState.info)
     private val notePromptState = MutableStateFlow(initialState.notePrompt)
     private val errorState = MutableStateFlow(initialState.error)
@@ -239,8 +239,8 @@ internal class MovieDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgress.update { Loading }
-                loadingLists.update { Loading }
+                loadingProgressState.update { Loading }
+                loadingListsState.update { Loading }
 
                 coroutineScope {
                     val progressAsync = async {
@@ -292,8 +292,8 @@ internal class MovieDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
-                loadingLists.update { Done }
+                loadingProgressState.update { Done }
+                loadingListsState.update { Done }
             }
         }
     }
@@ -414,8 +414,8 @@ internal class MovieDetailsViewModel(
     fun addToCheckIn() {
         if (movieState.value == null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading ||
-            loadingLists.value.isLoading
+            loadingProgressState.value.isLoading ||
+            loadingListsState.value.isLoading
         ) {
             return
         }
@@ -426,7 +426,7 @@ internal class MovieDetailsViewModel(
             }
 
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 checkInManager.startMovie(
                     movieId = movieId,
@@ -460,7 +460,7 @@ internal class MovieDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -470,8 +470,8 @@ internal class MovieDetailsViewModel(
     fun addToWatched(customDate: DateSelectionResult? = null) {
         if (movieState.value == null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading ||
-            loadingLists.value.isLoading
+            loadingProgressState.value.isLoading ||
+            loadingListsState.value.isLoading
         ) {
             return
         }
@@ -482,7 +482,7 @@ internal class MovieDetailsViewModel(
             }
 
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 val response = updateMovieHistoryUseCase.addToWatched(
                     movieId = movieId,
@@ -513,7 +513,7 @@ internal class MovieDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -521,8 +521,8 @@ internal class MovieDetailsViewModel(
     fun removeFromWatched() {
         if (movieState.value == null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading ||
-            loadingLists.value.isLoading
+            loadingProgressState.value.isLoading ||
+            loadingListsState.value.isLoading
         ) {
             return
         }
@@ -532,7 +532,7 @@ internal class MovieDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 updateMovieHistoryUseCase.removeAllFromHistory(
                     movieId = movieId,
@@ -558,7 +558,7 @@ internal class MovieDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -568,8 +568,8 @@ internal class MovieDetailsViewModel(
     fun toggleWatchlist() {
         if (movieState.value == null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading ||
-            loadingLists.value.isLoading
+            loadingProgressState.value.isLoading ||
+            loadingListsState.value.isLoading
         ) {
             return
         }
@@ -589,7 +589,7 @@ internal class MovieDetailsViewModel(
                 return@launch
             }
             try {
-                loadingLists.update { Loading }
+                loadingListsState.update { Loading }
 
                 updateMovieWatchlistUseCase.addToWatchlist(movie)
 
@@ -616,7 +616,7 @@ internal class MovieDetailsViewModel(
                     }
                 }
             } finally {
-                loadingLists.update { Done }
+                loadingListsState.update { Done }
             }
         }
     }
@@ -627,7 +627,7 @@ internal class MovieDetailsViewModel(
                 return@launch
             }
             try {
-                loadingLists.update { Loading }
+                loadingListsState.update { Loading }
 
                 updateMovieWatchlistUseCase.removeFromWatchlist(movieId)
 
@@ -646,7 +646,7 @@ internal class MovieDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingLists.update { Done }
+                loadingListsState.update { Done }
             }
         }
     }
@@ -691,7 +691,7 @@ internal class MovieDetailsViewModel(
 
     fun toggleFavorite(add: Boolean) {
         if (movieState.value == null ||
-            loadingFavorite.value.isLoading
+            loadingFavoriteState.value.isLoading
         ) {
             return
         }
@@ -711,7 +711,7 @@ internal class MovieDetailsViewModel(
             }
 
             try {
-                loadingFavorite.update { Loading }
+                loadingFavoriteState.update { Loading }
 
                 delay(300.milliseconds) // Small delay to allow UI to settle.
                 updateMovieFavoritesUseCase.addToFavorites(movie)
@@ -743,7 +743,7 @@ internal class MovieDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingFavorite.update { Done }
+                loadingFavoriteState.update { Done }
             }
         }
     }
@@ -755,7 +755,7 @@ internal class MovieDetailsViewModel(
             }
 
             try {
-                loadingFavorite.update { Loading }
+                loadingFavoriteState.update { Loading }
 
                 delay(300.milliseconds) // Small delay to allow UI to settle.
                 updateMovieFavoritesUseCase.removeFromFavorites(movieId)
@@ -788,7 +788,7 @@ internal class MovieDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingFavorite.update { Done }
+                loadingFavoriteState.update { Done }
             }
         }
     }
@@ -902,9 +902,9 @@ internal class MovieDetailsViewModel(
         movieTranslationState,
         movieSocialsState,
         loadingState,
-        loadingProgress,
-        loadingLists,
-        loadingFavorite,
+        loadingProgressState,
+        loadingListsState,
+        loadingFavoriteState,
         infoState,
         errorState,
         sessionManager.observeProfile(),

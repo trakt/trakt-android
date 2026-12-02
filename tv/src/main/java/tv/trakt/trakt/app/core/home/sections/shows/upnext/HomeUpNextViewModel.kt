@@ -11,7 +11,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.filter
@@ -173,7 +172,7 @@ internal class HomeUpNextViewModel(
         }
     }
 
-    val state: StateFlow<HomeUpNextState> = combine(
+    val state = combine(
         loadingState,
         itemsState,
         errorState,

@@ -471,36 +471,6 @@
     <ID>ViewModelForbiddenImport:WatchlistMovieContextViewModel.kt:import android.content.Context</ID>
     <ID>ViewModelForbiddenImport:WhyThisViewModel.kt:import tv.trakt.trakt.common.data.remote.MediaRemoteSource</ID>
     <ID>ViewModelForbiddenImport:YounifyViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelMutableStateFlowNaming:AllLibraryViewModel.kt:AllLibraryViewModel$private val navigateMovie = MutableStateFlow(initialState.navigateMovie)</ID>
-    <ID>ViewModelMutableStateFlowNaming:AllLibraryViewModel.kt:AllLibraryViewModel$private val navigateShow = MutableStateFlow(initialState.navigateShow)</ID>
-    <ID>ViewModelMutableStateFlowNaming:AllPersonCreditsViewModel.kt:AllPersonCreditsViewModel$private val navigateMovie = MutableStateFlow(initialState.navigateMovie)</ID>
-    <ID>ViewModelMutableStateFlowNaming:AllPersonCreditsViewModel.kt:AllPersonCreditsViewModel$private val navigateShow = MutableStateFlow(initialState.navigateShow)</ID>
-    <ID>ViewModelMutableStateFlowNaming:AllProgressViewModel.kt:AllProgressViewModel$private val navigateShow = MutableStateFlow(initialState.navigateShow)</ID>
-    <ID>ViewModelMutableStateFlowNaming:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)</ID>
-    <ID>ViewModelMutableStateFlowNaming:CalendarMonthlyViewModel.kt:CalendarMonthlyViewModel$private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)</ID>
-    <ID>ViewModelMutableStateFlowNaming:CalendarMonthlyViewModel.kt:CalendarMonthlyViewModel$private val navigateMovie = MutableStateFlow(initialState.navigateMovie)</ID>
-    <ID>ViewModelMutableStateFlowNaming:CalendarMonthlyViewModel.kt:CalendarMonthlyViewModel$private val navigateShow = MutableStateFlow(initialState.navigateShow)</ID>
-    <ID>ViewModelMutableStateFlowNaming:CalendarViewModel.kt:CalendarViewModel$private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)</ID>
-    <ID>ViewModelMutableStateFlowNaming:CalendarViewModel.kt:CalendarViewModel$private val navigateMovie = MutableStateFlow(initialState.navigateMovie)</ID>
-    <ID>ViewModelMutableStateFlowNaming:CalendarViewModel.kt:CalendarViewModel$private val navigateShow = MutableStateFlow(initialState.navigateShow)</ID>
-    <ID>ViewModelMutableStateFlowNaming:CommentDetailsViewModel.kt:CommentDetailsViewModel$private val commentReplies = MutableStateFlow(initialState.replies)</ID>
-    <ID>ViewModelMutableStateFlowNaming:EpisodeDetailsViewModel.kt:EpisodeDetailsViewModel$private val loadingProgress = MutableStateFlow(initialState.loadingProgress)</ID>
-    <ID>ViewModelMutableStateFlowNaming:EpisodeDetailsViewModel.kt:EpisodeDetailsViewModel$private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)</ID>
-    <ID>ViewModelMutableStateFlowNaming:MediaHistoryViewModel.kt:MediaHistoryViewModel$private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)</ID>
-    <ID>ViewModelMutableStateFlowNaming:MovieDetailsViewModel.kt:MovieDetailsViewModel$private val loadingFavorite = MutableStateFlow(initialState.loadingFavorite)</ID>
-    <ID>ViewModelMutableStateFlowNaming:MovieDetailsViewModel.kt:MovieDetailsViewModel$private val loadingLists = MutableStateFlow(initialState.loadingLists)</ID>
-    <ID>ViewModelMutableStateFlowNaming:MovieDetailsViewModel.kt:MovieDetailsViewModel$private val loadingProgress = MutableStateFlow(initialState.loadingProgress)</ID>
-    <ID>ViewModelMutableStateFlowNaming:PersonDetailsViewModel.kt:PersonDetailsViewModel$private val navigateMovie = MutableStateFlow(initialState.navigateMovie)</ID>
-    <ID>ViewModelMutableStateFlowNaming:PersonDetailsViewModel.kt:PersonDetailsViewModel$private val navigateShow = MutableStateFlow(initialState.navigateShow)</ID>
-    <ID>ViewModelMutableStateFlowNaming:ProfileProgressViewModel.kt:ProfileProgressViewModel$private val navigateShow = MutableStateFlow(initialState.navigateShow)</ID>
-    <ID>ViewModelMutableStateFlowNaming:SearchViewModel.kt:SearchViewModel$private val navigateList = MutableStateFlow(initialState.navigateList)</ID>
-    <ID>ViewModelMutableStateFlowNaming:SearchViewModel.kt:SearchViewModel$private val navigateMovie = MutableStateFlow(initialState.navigateMovie)</ID>
-    <ID>ViewModelMutableStateFlowNaming:SearchViewModel.kt:SearchViewModel$private val navigatePerson = MutableStateFlow(initialState.navigatePerson)</ID>
-    <ID>ViewModelMutableStateFlowNaming:SearchViewModel.kt:SearchViewModel$private val navigateShow = MutableStateFlow(initialState.navigateShow)</ID>
-    <ID>ViewModelMutableStateFlowNaming:ShowDetailsViewModel.kt:ShowDetailsViewModel$private val loadingFavorite = MutableStateFlow(initialState.loadingFavorite)</ID>
-    <ID>ViewModelMutableStateFlowNaming:ShowDetailsViewModel.kt:ShowDetailsViewModel$private val loadingLists = MutableStateFlow(initialState.loadingLists)</ID>
-    <ID>ViewModelMutableStateFlowNaming:ShowDetailsViewModel.kt:ShowDetailsViewModel$private val loadingProgress = MutableStateFlow(initialState.loadingProgress)</ID>
-    <ID>ViewModelMutableStateFlowNaming:ShowDetailsViewModel.kt:ShowDetailsViewModel$private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)</ID>
     <ID>ViewModelSize:AllActivityPersonalViewModel.kt:tv.trakt.trakt.core.home.sections.activity.features.all.personal.AllActivityPersonalViewModel.kt</ID>
     <ID>ViewModelSize:AllDiscoverViewModel.kt:tv.trakt.trakt.core.discover.sections.all.AllDiscoverViewModel.kt</ID>
     <ID>ViewModelSize:AllHomeUpNextViewModel.kt:tv.trakt.trakt.core.home.sections.upnext.features.all.AllHomeUpNextViewModel.kt</ID>
@@ -541,32 +511,5 @@
     <ID>ViewModelSize:TodayStoriesViewModel.kt:tv.trakt.trakt.core.today.stories.TodayStoriesViewModel.kt</ID>
     <ID>ViewModelSize:UserProfileViewModel.kt:tv.trakt.trakt.core.userprofile.UserProfileViewModel.kt</ID>
     <ID>ViewModelSize:YounifyViewModel.kt:tv.trakt.trakt.core.settings.features.younify.YounifyViewModel.kt</ID>
-    <ID>ViewModelStateExplicitType:AuthViewModel.kt:AuthViewModel$StateFlow&lt;AuthState&gt;</ID>
-    <ID>ViewModelStateExplicitType:CommentDetailsViewModel.kt:CommentDetailsViewModel$StateFlow&lt;CommentDetailsState&gt;</ID>
-    <ID>ViewModelStateExplicitType:EditListViewModel.kt:EditListViewModel$StateFlow&lt;EditListState&gt;</ID>
-    <ID>ViewModelStateExplicitType:EpisodeActorsViewModel.kt:EpisodeActorsViewModel$StateFlow&lt;EpisodeActorsState&gt;</ID>
-    <ID>ViewModelStateExplicitType:EpisodeDetailsContextViewModel.kt:EpisodeDetailsContextViewModel$StateFlow&lt;EpisodeDetailsContextState&gt;</ID>
-    <ID>ViewModelStateExplicitType:EpisodeDetailsViewModel.kt:EpisodeDetailsViewModel$StateFlow&lt;EpisodeDetailsState&gt;</ID>
-    <ID>ViewModelStateExplicitType:EpisodeSeasonViewModel.kt:EpisodeSeasonViewModel$StateFlow&lt;EpisodeSeasonState&gt;</ID>
-    <ID>ViewModelStateExplicitType:HomeHistoryViewModel.kt:HomeHistoryViewModel$StateFlow&lt;HomeHistoryState&gt;</ID>
-    <ID>ViewModelStateExplicitType:HomeSocialViewModel.kt:HomeSocialViewModel$StateFlow&lt;HomeSocialState&gt;</ID>
-    <ID>ViewModelStateExplicitType:HomeUpNextViewModel.kt:HomeUpNextViewModel$StateFlow&lt;HomeUpNextState&gt;</ID>
-    <ID>ViewModelStateExplicitType:HomeUpcomingViewModel.kt:HomeUpcomingViewModel$StateFlow&lt;HomeUpcomingState&gt;</ID>
-    <ID>ViewModelStateExplicitType:HomeViewModel.kt:HomeViewModel$StateFlow&lt;HomeState&gt;</ID>
-    <ID>ViewModelStateExplicitType:HomeWatchlistViewModel.kt:HomeWatchlistViewModel$StateFlow&lt;HomeWatchlistState&gt;</ID>
-    <ID>ViewModelStateExplicitType:MovieActorsViewModel.kt:MovieActorsViewModel$StateFlow&lt;MovieActorsState&gt;</ID>
-    <ID>ViewModelStateExplicitType:MovieContextViewModel.kt:MovieContextViewModel$StateFlow&lt;MovieContextState&gt;</ID>
-    <ID>ViewModelStateExplicitType:MovieDetailsContextViewModel.kt:MovieDetailsContextViewModel$StateFlow&lt;MovieDetailsContextState&gt;</ID>
-    <ID>ViewModelStateExplicitType:MovieDetailsViewModel.kt:MovieDetailsViewModel$StateFlow&lt;MovieDetailsState&gt;</ID>
-    <ID>ViewModelStateExplicitType:MovieExtrasViewModel.kt:MovieExtrasViewModel$StateFlow&lt;MovieExtrasState&gt;</ID>
-    <ID>ViewModelStateExplicitType:ProfileFavoritesViewModel.kt:ProfileFavoritesViewModel$StateFlow&lt;ProfileFavoritesState&gt;</ID>
-    <ID>ViewModelStateExplicitType:ProfileHistoryViewModel.kt:ProfileHistoryViewModel$StateFlow&lt;ProfileHistoryState&gt;</ID>
-    <ID>ViewModelStateExplicitType:ProfileViewModel.kt:ProfileViewModel$StateFlow&lt;ProfileState&gt;</ID>
-    <ID>ViewModelStateExplicitType:ShowActorsViewModel.kt:ShowActorsViewModel$StateFlow&lt;ShowActorsState&gt;</ID>
-    <ID>ViewModelStateExplicitType:ShowContextViewModel.kt:ShowContextViewModel$StateFlow&lt;ShowContextState&gt;</ID>
-    <ID>ViewModelStateExplicitType:ShowDetailsContextViewModel.kt:ShowDetailsContextViewModel$StateFlow&lt;ShowDetailsContextState&gt;</ID>
-    <ID>ViewModelStateExplicitType:ShowDetailsViewModel.kt:ShowDetailsViewModel$StateFlow&lt;ShowDetailsState&gt;</ID>
-    <ID>ViewModelStateExplicitType:ShowExtrasViewModel.kt:ShowExtrasViewModel$StateFlow&lt;ShowExtrasState&gt;</ID>
-    <ID>ViewModelStateExplicitType:UpNextItemContextViewModel.kt:UpNextItemContextViewModel$StateFlow&lt;UpNextItemContextState&gt;</ID>
   </CurrentIssues>
 </SmellBaseline>

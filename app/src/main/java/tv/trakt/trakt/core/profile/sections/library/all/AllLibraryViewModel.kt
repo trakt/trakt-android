@@ -45,8 +45,8 @@ internal class AllLibraryViewModel(
 
     private val itemsState = MutableStateFlow(initialState.items)
     private val filterState = MutableStateFlow(initialState.filter)
-    private val navigateShow = MutableStateFlow(initialState.navigateShow)
-    private val navigateMovie = MutableStateFlow(initialState.navigateMovie)
+    private val navigateShowState = MutableStateFlow(initialState.navigateShow)
+    private val navigateMovieState = MutableStateFlow(initialState.navigateMovie)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val loadingMoreState = MutableStateFlow(initialState.loadingMore)
     private val errorState = MutableStateFlow(initialState.error)
@@ -175,8 +175,8 @@ internal class AllLibraryViewModel(
     }
 
     fun clearNavigation() {
-        navigateShow.update { null }
-        navigateMovie.update { null }
+        navigateShowState.update { null }
+        navigateMovieState.update { null }
     }
 
     override fun onCleared() {
@@ -190,8 +190,8 @@ internal class AllLibraryViewModel(
         loadingMoreState,
         itemsState,
         filterState,
-        navigateShow,
-        navigateMovie,
+        navigateShowState,
+        navigateMovieState,
         sessionManager.observeProfile(),
         errorState,
     ) { state ->

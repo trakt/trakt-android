@@ -9,7 +9,6 @@ import io.ktor.client.plugins.ClientRequestException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -155,7 +154,7 @@ internal class AuthViewModel(
         Timber.e(error, "Error polling device token")
     }
 
-    val state: StateFlow<AuthState> = combine(
+    val state = combine(
         loadingState,
         deviceCodeState,
         backgroundState,

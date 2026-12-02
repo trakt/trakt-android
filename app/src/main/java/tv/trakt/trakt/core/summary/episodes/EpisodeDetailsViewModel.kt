@@ -102,9 +102,9 @@ internal class EpisodeDetailsViewModel(
     private val episodeCreatorState = MutableStateFlow(initialState.episodeCreator)
     private val episodeTranslationState = MutableStateFlow(initialState.episodeTranslation)
     private val episodeSocialsState = MutableStateFlow(initialState.episodeSocials)
-    private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)
+    private val navigateEpisodeState = MutableStateFlow(initialState.navigateEpisode)
     private val loadingState = MutableStateFlow(initialState.loading)
-    private val loadingProgress = MutableStateFlow(initialState.loadingProgress)
+    private val loadingProgressState = MutableStateFlow(initialState.loadingProgress)
     private val infoState = MutableStateFlow(initialState.info)
     private val errorState = MutableStateFlow(initialState.error)
     private val userState = MutableStateFlow(initialState.user)
@@ -236,7 +236,7 @@ internal class EpisodeDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 if (force || !loadProgressUseCase.isShowsLoaded()) {
                     loadProgressUseCase.loadShowsProgress()
@@ -262,7 +262,7 @@ internal class EpisodeDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -389,7 +389,7 @@ internal class EpisodeDetailsViewModel(
             }
 
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 checkInManager.startEpisode(
                     showId = showId,
@@ -422,7 +422,7 @@ internal class EpisodeDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -438,7 +438,7 @@ internal class EpisodeDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 val response = updateHistoryUseCase.addToHistory(
                     episodeId = episodeId,
@@ -474,7 +474,7 @@ internal class EpisodeDetailsViewModel(
                     Timber.d(error, "Failed to add movie to history")
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -488,7 +488,7 @@ internal class EpisodeDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 updateHistoryUseCase.removeEpisodeFromHistory(
                     episodeId = episodeId.value,
@@ -512,7 +512,7 @@ internal class EpisodeDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -599,7 +599,7 @@ internal class EpisodeDetailsViewModel(
         }
         viewModelScope.launch {
             episodeLocalSource.upsertEpisodes(listOf(episode))
-            navigateEpisode.update {
+            navigateEpisodeState.update {
                 Pair(showId, episode)
             }
         }
@@ -610,13 +610,13 @@ internal class EpisodeDetailsViewModel(
     }
 
     fun clearNavigation() {
-        navigateEpisode.update { null }
+        navigateEpisodeState.update { null }
     }
 
     private fun isLoading(): Boolean {
         return showState.value == null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading
+            loadingProgressState.value.isLoading
     }
 
     fun logShare() {
@@ -634,11 +634,11 @@ internal class EpisodeDetailsViewModel(
         episodeTranslationState,
         episodeSocialsState,
         loadingState,
-        loadingProgress,
+        loadingProgressState,
         infoState,
         errorState,
         userState,
-        navigateEpisode,
+        navigateEpisodeState,
     ) { state ->
         EpisodeDetailsState(
             show = state[0] as Show?,

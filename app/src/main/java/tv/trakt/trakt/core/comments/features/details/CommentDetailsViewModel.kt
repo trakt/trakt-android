@@ -63,7 +63,7 @@ internal class CommentDetailsViewModel(
     private val origin = ChangeOrigin.unique()
 
     private val commentState = MutableStateFlow(comment)
-    private val commentReplies = MutableStateFlow(initialState.replies)
+    private val repliesState = MutableStateFlow(initialState.replies)
     private val userState = MutableStateFlow(initialState.user)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
@@ -110,7 +110,7 @@ internal class CommentDetailsViewModel(
                     val replies = repliesAsync.await()
                     userReactionsAsync.await()
 
-                    commentReplies.update { replies }
+                    repliesState.update { replies }
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -142,7 +142,7 @@ internal class CommentDetailsViewModel(
     }
 
     fun addReply(comment: Comment) {
-        commentReplies.update { current ->
+        repliesState.update { current ->
             val mutable = current?.toMutableList() ?: mutableListOf()
             mutable.add(comment)
             mutable.toImmutableList()
@@ -152,7 +152,7 @@ internal class CommentDetailsViewModel(
     }
 
     fun deleteReply(replyId: Int) {
-        commentReplies.update { current ->
+        repliesState.update { current ->
             current?.filterNot { it.id == replyId }?.toImmutableList()
         }
 
@@ -172,7 +172,7 @@ internal class CommentDetailsViewModel(
 
     val state = combine(
         commentState,
-        commentReplies,
+        repliesState,
         reactions.summaries,
         reactions.userReactions,
         userState,

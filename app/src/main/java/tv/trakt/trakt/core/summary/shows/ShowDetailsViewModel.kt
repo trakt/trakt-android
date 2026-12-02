@@ -109,11 +109,11 @@ internal class ShowDetailsViewModel(
     private val showProgressState = MutableStateFlow(initialState.showProgress)
     private val showTranslationState = MutableStateFlow(initialState.showTranslation)
     private val showSocialsState = MutableStateFlow(initialState.showSocials)
-    private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)
+    private val navigateEpisodeState = MutableStateFlow(initialState.navigateEpisode)
     private val loadingState = MutableStateFlow(initialState.loading)
-    private val loadingProgress = MutableStateFlow(initialState.loadingProgress)
-    private val loadingLists = MutableStateFlow(initialState.loadingLists)
-    private val loadingFavorite = MutableStateFlow(initialState.loadingFavorite)
+    private val loadingProgressState = MutableStateFlow(initialState.loadingProgress)
+    private val loadingListsState = MutableStateFlow(initialState.loadingLists)
+    private val loadingFavoriteState = MutableStateFlow(initialState.loadingFavorite)
     private val infoState = MutableStateFlow(initialState.info)
     private val notePromptState = MutableStateFlow(initialState.notePrompt)
     private val errorState = MutableStateFlow(initialState.error)
@@ -198,8 +198,8 @@ internal class ShowDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgress.update { Loading }
-                loadingLists.update { Loading }
+                loadingProgressState.update { Loading }
+                loadingListsState.update { Loading }
 
                 coroutineScope {
                     val progressAsync = async {
@@ -260,8 +260,8 @@ internal class ShowDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
-                loadingLists.update { Done }
+                loadingProgressState.update { Done }
+                loadingListsState.update { Done }
             }
         }
     }
@@ -416,8 +416,8 @@ internal class ShowDetailsViewModel(
     ) {
         if (showState.value == null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading ||
-            loadingLists.value.isLoading
+            loadingProgressState.value.isLoading ||
+            loadingListsState.value.isLoading
         ) {
             return
         }
@@ -427,7 +427,7 @@ internal class ShowDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 updateShowHistoryUseCase.addToWatched(
                     showId = showId,
@@ -465,7 +465,7 @@ internal class ShowDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -473,8 +473,8 @@ internal class ShowDetailsViewModel(
     fun removeFromWatched() {
         if (showState.value == null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading ||
-            loadingLists.value.isLoading
+            loadingProgressState.value.isLoading ||
+            loadingListsState.value.isLoading
         ) {
             return
         }
@@ -484,7 +484,7 @@ internal class ShowDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgress.update { Loading }
+                loadingProgressState.update { Loading }
 
                 updateShowHistoryUseCase.removeAllFromHistory(
                     showId = showId,
@@ -512,7 +512,7 @@ internal class ShowDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgress.update { Done }
+                loadingProgressState.update { Done }
             }
         }
     }
@@ -522,8 +522,8 @@ internal class ShowDetailsViewModel(
     fun toggleWatchlist() {
         if (showState.value == null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading ||
-            loadingLists.value.isLoading
+            loadingProgressState.value.isLoading ||
+            loadingListsState.value.isLoading
         ) {
             return
         }
@@ -543,7 +543,7 @@ internal class ShowDetailsViewModel(
                 return@launch
             }
             try {
-                loadingLists.update { Loading }
+                loadingListsState.update { Loading }
 
                 updateShowWatchlistUseCase.addToWatchlist(show)
 
@@ -569,7 +569,7 @@ internal class ShowDetailsViewModel(
                     }
                 }
             } finally {
-                loadingLists.update { Done }
+                loadingListsState.update { Done }
             }
         }
     }
@@ -580,7 +580,7 @@ internal class ShowDetailsViewModel(
                 return@launch
             }
             try {
-                loadingLists.update { Loading }
+                loadingListsState.update { Loading }
 
                 updateShowWatchlistUseCase.removeFromWatchlist(showId)
 
@@ -599,7 +599,7 @@ internal class ShowDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingLists.update { Done }
+                loadingListsState.update { Done }
             }
         }
     }
@@ -642,7 +642,7 @@ internal class ShowDetailsViewModel(
 
     fun toggleFavorite(add: Boolean) {
         if (showState.value == null ||
-            loadingFavorite.value.isLoading
+            loadingFavoriteState.value.isLoading
         ) {
             return
         }
@@ -661,7 +661,7 @@ internal class ShowDetailsViewModel(
                 return@launch
             }
             try {
-                loadingFavorite.update { Loading }
+                loadingFavoriteState.update { Loading }
 
                 delay(300.milliseconds) // Small delay to allow UI to settle.
                 updateShowFavoritesUseCase.addToFavorites(show)
@@ -689,7 +689,7 @@ internal class ShowDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingFavorite.update { Done }
+                loadingFavoriteState.update { Done }
             }
         }
     }
@@ -700,7 +700,7 @@ internal class ShowDetailsViewModel(
                 return@launch
             }
             try {
-                loadingFavorite.update { Loading }
+                loadingFavoriteState.update { Loading }
 
                 delay(300.milliseconds) // Small delay to allow UI to settle.
                 updateShowFavoritesUseCase.removeFromFavorites(showId)
@@ -731,7 +731,7 @@ internal class ShowDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingFavorite.update { Done }
+                loadingFavoriteState.update { Done }
             }
         }
     }
@@ -813,10 +813,10 @@ internal class ShowDetailsViewModel(
         show: Show,
         episode: Episode,
     ) {
-        if (navigateEpisode.value != null ||
+        if (navigateEpisodeState.value != null ||
             loadingState.value.isLoading ||
-            loadingProgress.value.isLoading ||
-            loadingLists.value.isLoading
+            loadingProgressState.value.isLoading ||
+            loadingListsState.value.isLoading
         ) {
             return
         }
@@ -824,7 +824,7 @@ internal class ShowDetailsViewModel(
         viewModelScope.launch {
             episodeLocalSource.upsertEpisodes(listOf(episode))
 
-            navigateEpisode.update {
+            navigateEpisodeState.update {
                 Pair(show.ids.trakt, episode)
             }
         }
@@ -853,7 +853,7 @@ internal class ShowDetailsViewModel(
     }
 
     fun clearNavigation() {
-        navigateEpisode.update { null }
+        navigateEpisodeState.update { null }
     }
 
     fun logShare() {
@@ -869,11 +869,11 @@ internal class ShowDetailsViewModel(
         showProgressState,
         showTranslationState,
         showSocialsState,
-        navigateEpisode,
+        navigateEpisodeState,
         loadingState,
-        loadingProgress,
-        loadingLists,
-        loadingFavorite,
+        loadingProgressState,
+        loadingListsState,
+        loadingFavoriteState,
         infoState,
         errorState,
         sessionManager.observeProfile(),

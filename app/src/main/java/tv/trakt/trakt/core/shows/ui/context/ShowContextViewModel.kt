@@ -6,7 +6,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -271,7 +270,7 @@ internal class ShowContextViewModel(
             loadingListState.value.isLoading
     }
 
-    val state: StateFlow<ShowContextState> = combine(
+    val state = combine(
         isWatchlistState,
         isWatchedState,
         loadingWatchedState,

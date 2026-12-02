@@ -63,7 +63,7 @@ internal class AllProgressViewModel(
     private val itemsState = MutableStateFlow(initialState.items)
     private val filterState = MutableStateFlow(initialState.filter)
     private val sortingState = MutableStateFlow(initialState.sorting)
-    private val navigateShow = MutableStateFlow(initialState.navigateShow)
+    private val navigateShowState = MutableStateFlow(initialState.navigateShow)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val loadingMoreState = MutableStateFlow(initialState.loadingMore)
     private val errorState = MutableStateFlow(initialState.error)
@@ -243,12 +243,12 @@ internal class AllProgressViewModel(
     fun navigateToShow(show: Show) {
         viewModelScope.launch {
             localShowSource.upsertShows(listOf(show))
-            navigateShow.update { show.ids.trakt }
+            navigateShowState.update { show.ids.trakt }
         }
     }
 
     fun clearNavigation() {
-        navigateShow.update { null }
+        navigateShowState.update { null }
     }
 
     override fun onCleared() {
@@ -262,7 +262,7 @@ internal class AllProgressViewModel(
         loadingMoreState,
         itemsState,
         filterState,
-        navigateShow,
+        navigateShowState,
         userState,
         errorState,
         sortingState,

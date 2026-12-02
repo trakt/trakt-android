@@ -9,7 +9,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -226,7 +225,7 @@ internal class HomeUpcomingViewModel(
         navigation.clear()
     }
 
-    val state: StateFlow<HomeUpcomingState> = combine(
+    val state = combine(
         loadingState,
         sessionManager.observeProfile(),
         itemsState,

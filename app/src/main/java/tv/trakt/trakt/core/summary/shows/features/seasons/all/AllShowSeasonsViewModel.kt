@@ -120,7 +120,7 @@ internal class AllShowSeasonsViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val loadingEpisodeState = MutableStateFlow(initialState.loadingEpisode)
     private val loadingSeasonState = MutableStateFlow(initialState.loadingSeason)
-    private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)
+    private val navigateEpisodeState = MutableStateFlow(initialState.navigateEpisode)
     private val infoState = MutableStateFlow(initialState.info)
     private val errorState = MutableStateFlow(initialState.error)
     private val watchedUntilPromptState = MutableStateFlow(initialState.watchedUntilPrompt)
@@ -779,7 +779,7 @@ internal class AllShowSeasonsViewModel(
 
         viewModelScope.launch {
             episodeLocalSource.upsertEpisodes(listOf(episode))
-            navigateEpisode.update {
+            navigateEpisodeState.update {
                 Pair(showId, episode)
             }
         }
@@ -805,7 +805,7 @@ internal class AllShowSeasonsViewModel(
     }
 
     fun clearNavigation() {
-        navigateEpisode.update { null }
+        navigateEpisodeState.update { null }
     }
 
     fun clearWatchedUntilPrompt() {
@@ -824,7 +824,7 @@ internal class AllShowSeasonsViewModel(
         loadingState,
         loadingEpisodeState,
         loadingSeasonState,
-        navigateEpisode,
+        navigateEpisodeState,
         infoState,
         errorState,
         reactions.commentReactions,
