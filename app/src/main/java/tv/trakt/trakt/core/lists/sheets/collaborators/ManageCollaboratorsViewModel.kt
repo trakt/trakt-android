@@ -54,6 +54,15 @@ internal class ManageCollaboratorsViewModel(
     private val loadingState = MutableStateFlow<LoadingState>(initialState.loading)
     private val pendingUserState = MutableStateFlow(initialState.pendingUserId)
 
+    // Declared above init: the first load can emit before a property below state is initialised.
+    private val eventsFlow = MutableSharedFlow<ManageCollaboratorsEvent>(
+        replay = 0,
+        extraBufferCapacity = 1,
+    )
+
+    @Suppress("ViewModelStateLast")
+    val events = eventsFlow.asSharedFlow()
+
     init {
         loadData()
     }
@@ -173,12 +182,6 @@ internal class ManageCollaboratorsViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
-
-    private val eventsFlow = MutableSharedFlow<ManageCollaboratorsEvent>(
-        replay = 0,
-        extraBufferCapacity = 1,
-    )
-    val events = eventsFlow.asSharedFlow()
 
     private companion object {
         const val ACTION_ADD = "add"
