@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.home.sections.startwatching
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -41,6 +42,7 @@ import tv.trakt.trakt.common.model.ifShows
 import tv.trakt.trakt.common.model.pagination.Pagination
 import java.time.ZonedDateTime
 
+@Suppress("UNCHECKED_CAST")
 internal class HomeWatchlistViewModel(
     private val getShowsUseCase: GetHomeShowsWatchlistItemsUseCase,
     private val getMoviesUseCase: GetHomeMoviesWatchlistItemsUseCase,
@@ -169,11 +171,11 @@ internal class HomeWatchlistViewModel(
         itemsState,
         loadingState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         HomeWatchlistState(
-            items = s1,
-            isLoading = s2,
-            error = s3,
+            items = state[0] as ImmutableList<WatchlistItem>?,
+            isLoading = state[1] as Boolean,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

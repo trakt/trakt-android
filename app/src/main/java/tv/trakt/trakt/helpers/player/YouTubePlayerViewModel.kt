@@ -10,10 +10,12 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import tv.trakt.trakt.helpers.player.navigation.YouTubePlayerDestination
 
+@Suppress("UNCHECKED_CAST")
 internal class YouTubePlayerViewModel(
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
     private val destination = savedStateHandle.toRoute<YouTubePlayerDestination>()
+    private val initialState = YouTubePlayerState()
 
     private val videoUrlState = MutableStateFlow(destination.videoUrl)
     private val videoIdState = MutableStateFlow(destination.videoUrl.substringAfterLast("v="))
@@ -21,14 +23,14 @@ internal class YouTubePlayerViewModel(
     val state = combine(
         videoUrlState,
         videoIdState,
-    ) { url, id ->
+    ) { state ->
         YouTubePlayerState(
-            videoUrl = url,
-            videoId = id,
+            videoUrl = state[0] as String?,
+            videoId = state[1] as String?,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = YouTubePlayerState(),
+        initialValue = initialState,
     )
 }

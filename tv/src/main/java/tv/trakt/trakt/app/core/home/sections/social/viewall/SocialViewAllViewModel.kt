@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.home.sections.social.viewall
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -13,7 +14,10 @@ import tv.trakt.trakt.app.core.home.HomeConfig.HOME_SOCIAL_PAGE_LIMIT
 import tv.trakt.trakt.app.core.home.sections.social.usecases.GetSocialActivityUseCase
 import tv.trakt.trakt.common.data.local.MediaModeLocalSource
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.MediaMode
+import tv.trakt.trakt.common.model.activity.HomeActivityItem
 
+@Suppress("UNCHECKED_CAST")
 internal class SocialViewAllViewModel(
     private val getSocialActivityUseCase: GetSocialActivityUseCase,
     private val mediaModeLocalSource: MediaModeLocalSource,
@@ -67,12 +71,12 @@ internal class SocialViewAllViewModel(
         itemsState,
         errorState,
         modeState,
-    ) { s1, s2, s3, s4 ->
+    ) { state ->
         SocialViewAllState(
-            isLoading = s1,
-            items = s2,
-            error = s3,
-            mode = s4,
+            isLoading = state[0] as Boolean,
+            items = state[1] as ImmutableList<HomeActivityItem>?,
+            error = state[2] as Exception?,
+            mode = state[3] as MediaMode,
         )
     }.stateIn(
         scope = viewModelScope,

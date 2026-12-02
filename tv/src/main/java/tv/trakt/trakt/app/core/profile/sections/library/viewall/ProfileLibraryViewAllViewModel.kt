@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.profile.sections.library.viewall
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.plus
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentList
@@ -12,9 +13,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.profile.ProfileConfig.LIBRARY_ALL_PAGE_LIMIT
+import tv.trakt.trakt.app.core.profile.sections.library.model.LibraryItem
 import tv.trakt.trakt.app.core.profile.sections.library.usecases.GetProfileLibraryUseCase
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 
+@Suppress("UNCHECKED_CAST")
 internal class ProfileLibraryViewAllViewModel(
     private val getLibraryUseCase: GetProfileLibraryUseCase,
 ) : ViewModel() {
@@ -98,12 +101,12 @@ internal class ProfileLibraryViewAllViewModel(
         loadingPageState,
         itemsState,
         errorState,
-    ) { s1, s2, s3, s4 ->
+    ) { state ->
         ProfileLibraryViewAllState(
-            isLoading = s1,
-            isLoadingPage = s2,
-            items = s3,
-            error = s4,
+            isLoading = state[0] as Boolean,
+            isLoadingPage = state[1] as Boolean,
+            items = state[2] as ImmutableList<LibraryItem>?,
+            error = state[3] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

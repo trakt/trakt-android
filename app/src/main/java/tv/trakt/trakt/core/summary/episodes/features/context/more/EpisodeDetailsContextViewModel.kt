@@ -17,8 +17,10 @@ import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.streamings.StreamingService
 
+@Suppress("UNCHECKED_CAST")
 internal class EpisodeDetailsContextViewModel(
     private val show: Show,
     private val episode: Episode,
@@ -90,11 +92,11 @@ internal class EpisodeDetailsContextViewModel(
         userState,
         streamingsState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         EpisodeDetailsContextState(
-            user = s1,
-            streamings = s2,
-            error = s3,
+            user = state[0] as User?,
+            streamings = state[1] as EpisodeDetailsContextState.StreamingsState,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.home.sections.recommended
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -22,6 +23,7 @@ import tv.trakt.trakt.app.core.movies.usecase.GetRecommendedMoviesUseCase
 import tv.trakt.trakt.app.core.shows.usecase.GetRecommendedShowsUseCase
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
+import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.data.local.MediaModeLocalSource
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.nowUtc
@@ -36,6 +38,7 @@ import tv.trakt.trakt.common.model.ifShows
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import java.time.ZonedDateTime
 
+@Suppress("UNCHECKED_CAST")
 internal class HomeRecommendedViewModel(
     private val getRecommendedShowsUseCase: GetRecommendedShowsUseCase,
     private val getRecommendedMoviesUseCase: GetRecommendedMoviesUseCase,
@@ -149,12 +152,12 @@ internal class HomeRecommendedViewModel(
         loadingState,
         collectionStateProvider.stateFlow,
         errorState,
-    ) { items, loading, collection, error ->
+    ) { state ->
         HomeRecommendedState(
-            items = items,
-            isLoading = loading,
-            collection = collection,
-            error = error,
+            items = state[0] as ImmutableList<RecommendedItem>?,
+            isLoading = state[1] as Boolean,
+            collection = state[2] as UserCollectionState,
+            error = state[3] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

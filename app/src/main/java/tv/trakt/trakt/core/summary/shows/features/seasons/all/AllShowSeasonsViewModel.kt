@@ -103,13 +103,13 @@ internal class AllShowSeasonsViewModel(
     private val analytics: Analytics,
     private val translationsStore: CommentTranslationsStore,
 ) : ViewModel() {
-    private val initialState = AllShowSeasonsState()
-    private val origin = ChangeOrigin.unique()
-
     private val destination = savedStateHandle.toRoute<AllShowSeasonsDestination>()
     private val showId = destination.showId.toTraktId()
 
-    private val backgroundState = MutableStateFlow(destination.backgroundUrl)
+    private val initialState = AllShowSeasonsState(backgroundUrl = destination.backgroundUrl)
+    private val origin = ChangeOrigin.unique()
+
+    private val backgroundState = MutableStateFlow(initialState.backgroundUrl)
     private val userState = MutableStateFlow(initialState.user)
     private val showState = MutableStateFlow(initialState.show)
     private val modeState = MutableStateFlow(initialState.mode)
@@ -858,7 +858,7 @@ internal class AllShowSeasonsViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = AllShowSeasonsState(backgroundUrl = destination.backgroundUrl),
+        initialValue = initialState,
     )
 
     val events: Flow<CommentTranslationEvent>

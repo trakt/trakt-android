@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.profile.sections.history
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.app.Config.REFRESH_DATA_THRESHOLD_MINUTES
+import tv.trakt.trakt.app.common.model.SyncHistoryItem
 import tv.trakt.trakt.app.core.profile.ProfileConfig.PROFILE_SECTION_LIMIT
 import tv.trakt.trakt.app.core.profile.sections.history.usecases.GetProfileHistoryUseCase
 import tv.trakt.trakt.app.core.profile.sections.history.usecases.SyncProfileHistoryUseCase
@@ -28,6 +30,7 @@ import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Foreground
 import java.time.ZonedDateTime
 
+@Suppress("UNCHECKED_CAST")
 internal class ProfileHistoryViewModel(
     private val getHistoryCase: GetProfileHistoryUseCase,
     private val syncHistoryCase: SyncProfileHistoryUseCase,
@@ -114,11 +117,11 @@ internal class ProfileHistoryViewModel(
         loadingState,
         itemsState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         ProfileHistoryState(
-            isLoading = s1,
-            items = s2,
-            error = s3,
+            isLoading = state[0] as Boolean,
+            items = state[1] as ImmutableList<SyncHistoryItem>?,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

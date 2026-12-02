@@ -24,11 +24,13 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.User
 import java.time.Instant
 import java.time.temporal.ChronoUnit.MINUTES
 
 private val KEY_SHOW_SPLASH = booleanPreferencesKey("key_show_splash")
 
+@Suppress("UNCHECKED_CAST")
 internal class MainViewModel(
     private val sessionManager: SessionManager,
     private val mainDataStore: DataStore<Preferences>,
@@ -138,11 +140,11 @@ internal class MainViewModel(
         splashState,
         profileState,
         signedOutState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         MainState(
-            splash = s1,
-            profile = s2,
-            isSignedOut = s3,
+            splash = state[0] as Boolean?,
+            profile = state[1] as User?,
+            isSignedOut = state[2] as Boolean?,
         )
     }.stateIn(
         scope = viewModelScope,

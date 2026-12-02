@@ -21,6 +21,7 @@ import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.Rejected
 import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.Success
 import tv.trakt.trakt.app.core.auth.usecases.GetDeviceCodeUseCase
 import tv.trakt.trakt.app.core.auth.usecases.GetDeviceTokenUseCase
+import tv.trakt.trakt.common.auth.model.AuthDeviceCode
 import tv.trakt.trakt.common.auth.model.AuthDeviceTokenCode.Pending
 import tv.trakt.trakt.common.auth.model.AuthDeviceTokenState.Failure
 import tv.trakt.trakt.common.auth.model.AuthDeviceTokenState.Success
@@ -32,6 +33,7 @@ import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import kotlin.time.Duration
 
+@Suppress("UNCHECKED_CAST")
 internal class AuthViewModel(
     private val getDeviceCodeUseCase: GetDeviceCodeUseCase,
     private val getDeviceTokenUseCase: GetDeviceTokenUseCase,
@@ -158,12 +160,12 @@ internal class AuthViewModel(
         deviceCodeState,
         backgroundState,
         errorState,
-    ) { s1, s2, s3, s4 ->
+    ) { state ->
         AuthState(
-            loadingState = s1,
-            authDeviceCode = s2,
-            backgroundUrl = s3,
-            error = s4,
+            loadingState = state[0] as AuthState.LoadingState?,
+            authDeviceCode = state[1] as AuthDeviceCode?,
+            backgroundUrl = state[2] as String?,
+            error = state[3] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

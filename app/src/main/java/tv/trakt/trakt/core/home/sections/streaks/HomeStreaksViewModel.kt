@@ -7,9 +7,9 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -21,14 +21,18 @@ import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
 import tv.trakt.trakt.common.helpers.lifecycle.observeForegroundRefresh
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
 import tv.trakt.trakt.core.home.sections.streaks.data.StreaksManager
+import tv.trakt.trakt.core.home.sections.streaks.model.MonthlyStreakData
 import kotlin.time.Duration.Companion.milliseconds
 
+@Suppress("UNCHECKED_CAST")
 internal class HomeStreaksViewModel(
     private val streaksManager: StreaksManager,
     private val filtersManager: GlobalFilterManager,
     private val dataChanges: DataChanges,
     private val appLifecycleProvider: AppLifecycleProvider,
 ) : ViewModel() {
+    private val initialState = HomeStreaksState()
+
     private var dataJob: Job? = null
 
     init {
@@ -71,11 +75,15 @@ internal class HomeStreaksViewModel(
         }
     }
 
-    val state = streaksManager.observeStreakData()
-        .map { HomeStreaksState(data = it) }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = HomeStreaksState(),
+    val state = combine(
+        streaksManager.observeStreakData(),
+    ) { state ->
+        HomeStreaksState(
+            data = state[0] as MonthlyStreakData?,
         )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = initialState,
+    )
 }

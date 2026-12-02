@@ -14,7 +14,9 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.profile.usecases.LogoutProfileUseCase
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.BACKGROUND_IMAGE_URL
+import tv.trakt.trakt.common.model.User
 
+@Suppress("UNCHECKED_CAST")
 internal class ProfileViewModel(
     private val sessionManager: SessionManager,
     private val logoutUseCase: LogoutProfileUseCase,
@@ -55,12 +57,12 @@ internal class ProfileViewModel(
         userState,
         backgroundState,
         errorState,
-    ) { s1, s2, s3, s4 ->
+    ) { state ->
         ProfileState(
-            isLoading = s1,
-            user = s2,
-            backgroundUrl = s3,
-            error = s4,
+            isLoading = state[0] as Boolean,
+            user = state[1] as User?,
+            backgroundUrl = state[2] as String?,
+            error = state[3] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

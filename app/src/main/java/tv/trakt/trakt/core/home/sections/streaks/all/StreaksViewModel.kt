@@ -15,11 +15,14 @@ import tv.trakt.trakt.core.filters.data.GlobalFilterManager
 import tv.trakt.trakt.core.home.sections.streaks.data.StreaksManager
 import tv.trakt.trakt.core.home.sections.streaks.model.MonthlyStreakData
 
+@Suppress("UNCHECKED_CAST")
 internal class StreaksViewModel(
     streaksManager: StreaksManager,
     private val filtersManager: GlobalFilterManager,
     private val analytics: Analytics,
 ) : ViewModel() {
+    private val initialState = StreaksState()
+
     private val modeState = MutableStateFlow<MediaMode?>(null)
     private val dataState = MutableStateFlow<MonthlyStreakData?>(null)
 
@@ -37,14 +40,14 @@ internal class StreaksViewModel(
     val state = combine(
         modeState,
         dataState,
-    ) { mode, data ->
+    ) { state ->
         StreaksState(
-            mode = mode,
-            data = data,
+            mode = state[0] as MediaMode?,
+            data = state[1] as MonthlyStreakData?,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = StreaksState(),
+        initialValue = initialState,
     )
 }

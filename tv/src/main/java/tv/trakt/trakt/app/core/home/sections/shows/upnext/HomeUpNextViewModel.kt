@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.home.sections.shows.upnext
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.app.Config.REFRESH_DATA_THRESHOLD_MINUTES
+import tv.trakt.trakt.app.core.home.sections.shows.upnext.model.ProgressItem
 import tv.trakt.trakt.app.core.home.sections.shows.upnext.usecases.GetMoviesUpNextUseCase
 import tv.trakt.trakt.app.core.home.sections.shows.upnext.usecases.GetShowsUpNextUseCase
 import tv.trakt.trakt.app.core.sync.data.local.episodes.EpisodesSyncLocalSource
@@ -37,6 +39,7 @@ import tv.trakt.trakt.common.model.ifMovies
 import tv.trakt.trakt.common.model.ifShows
 import java.time.ZonedDateTime
 
+@Suppress("UNCHECKED_CAST")
 internal class HomeUpNextViewModel(
     private val getShowsUpNextUseCase: GetShowsUpNextUseCase,
     private val getMoviesUpNextUseCase: GetMoviesUpNextUseCase,
@@ -174,11 +177,11 @@ internal class HomeUpNextViewModel(
         loadingState,
         itemsState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         HomeUpNextState(
-            isLoading = s1,
-            items = s2,
-            error = s3,
+            isLoading = state[0] as Boolean,
+            items = state[1] as ImmutableList<ProgressItem>?,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

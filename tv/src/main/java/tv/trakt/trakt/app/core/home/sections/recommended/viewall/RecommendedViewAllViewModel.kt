@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.home.sections.recommended.viewall
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -14,8 +15,10 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.movies.usecase.GetRecommendedMoviesUseCase
 import tv.trakt.trakt.app.core.shows.usecase.GetRecommendedShowsUseCase
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
+import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.data.local.MediaModeLocalSource
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.ifMovies
@@ -24,6 +27,7 @@ import tv.trakt.trakt.common.model.recommended.RecommendedItem
 
 private const val ALL_ITEMS_LIMIT = 100
 
+@Suppress("UNCHECKED_CAST")
 internal class RecommendedViewAllViewModel(
     private val getRecommendedShowsUseCase: GetRecommendedShowsUseCase,
     private val getRecommendedMoviesUseCase: GetRecommendedMoviesUseCase,
@@ -105,13 +109,13 @@ internal class RecommendedViewAllViewModel(
         collectionStateProvider.stateFlow,
         errorState,
         modeState,
-    ) { loading, items, collection, error, mode ->
+    ) { state ->
         RecommendedViewAllState(
-            isLoading = loading,
-            items = items,
-            collection = collection,
-            error = error,
-            mode = mode,
+            isLoading = state[0] as Boolean,
+            items = state[1] as ImmutableList<RecommendedItem>?,
+            collection = state[2] as UserCollectionState,
+            error = state[3] as Exception?,
+            mode = state[4] as MediaMode,
         )
     }.stateIn(
         scope = viewModelScope,
