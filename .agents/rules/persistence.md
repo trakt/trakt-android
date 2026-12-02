@@ -145,7 +145,7 @@ State not needing process survival but shared across ViewModels (login session, 
 
 - **Any change to `User` or its nested types** (added, removed, renamed or retyped field) **bumps
   `KEY_VERSION`** in `common/.../auth/session/DefaultSessionManager.kt` in the same commit.
-- **Do not add `= null` or other defaults to `User` fields** to keep old cached JSON decoding. The
+- **Do not add `= null` or other defaults to `User` fields** to keep old cached JSON decoding (lint: Konsist `ConventionsTest`). The
   bump drops the old key, the user stays signed in (auth tokens live in a separate store) and the
   profile is refetched with the new field filled from the API.
 - New fields are required constructor params. Update every `User(...)` / `User.Settings(...)` call

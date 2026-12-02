@@ -118,8 +118,8 @@ only when nothing references it.
 - **Reads return `Flow<T>`.** Local + remote sources flow through repository unified by `data` layer; ViewModel sees only unified stream.
 - **Writes are `suspend fun` returning `Result<…>`** (or domain-specific sealed result type).
 - **Mapping** lives on the domain model as `companion object { fun fromDto(...) }`. No separate mapper files. Pure, no I/O. See `networking.md`.
-- **Remote sources** are shared public classes in one flat package, `common/.../data/remote/<Feature>RemoteSource.kt`, no interface, all bound in `remoteSourcesModule` (`data/remote/di/RemoteSourcesModule.kt`). Phone and TV inject the same class. See "Remote sources" in `networking.md`.
-- **Local sources** follow the same shape: one public `<Feature>LocalSource` class, no interface, in `common/.../data/local/`, all bound in `localSourcesModule` (`data/local/di/LocalSourcesModule.kt`). See "Local sources" in `persistence.md`.
+- **Remote sources** are shared public classes in one flat package, `common/.../data/remote/<Feature>RemoteSource.kt`, no interface, all bound in `remoteSourcesModule` (`data/remote/di/RemoteSourcesModule.kt`). Phone and TV inject the same class. See "Remote sources" in `networking.md` (lint: Konsist `DataLayerTest`).
+- **Local sources** follow the same shape: one public `<Feature>LocalSource` class, no interface, in `common/.../data/local/`, all bound in `localSourcesModule` (`data/local/di/LocalSourcesModule.kt`). See "Local sources" in `persistence.md` (lint: Konsist `DataLayerTest`).
 
 ## Cross-screen refresh signals
 
@@ -171,7 +171,7 @@ NavHost(navController, startDestination = HomeRoute) {
 }
 ```
 
-- **No string routes.** Typed routes only for new screens.
+- **No string routes.** Typed routes only for new screens (lint: Konsist `PlatformBoundariesTest`).
 - **Annotate every enum used as a route argument with `@Keep`**, directly on the enum class,
   nested enums included (lint: Konsist `ConventionsTest`). Navigation resolves enum args by class
   name, so R8 strips an unkept enum and only release builds crash on `NavHost` setup. Do not rely

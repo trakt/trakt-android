@@ -76,7 +76,7 @@ named `val` (or a token) for clarity.
   surface,
   adaptive accent). Those → **add a token** to `TraktColors` with light/dark variants.
 - `MaterialTheme.colorScheme.primary` direct reads (use Trakt token). Material 3 colour scheme wired
-  underneath; consumers go through `TraktTheme.colors`.
+  underneath; consumers go through `TraktTheme.colors` (lint: Konsist `PlatformBoundariesTest`).
 - `colorResource(R.color.…)` for design-system colours. Colour resources OK for legacy values also
   referenced from XML (notifications, app icon); new tokens live in theme.
 

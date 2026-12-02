@@ -150,7 +150,7 @@ Use `staticCompositionLocalOf` when value constant for provider lifetime; `compo
 - **Never** read `mutableStateOf` from outside composition without `snapshotFlow`.
 - Need the hosting `Activity` (finish, window, permissions)? Use `LocalActivity.current`
   (`androidx.activity.compose`). Never cast `LocalContext.current as Activity`: the context can be
-  a `ContextWrapper`, so the cast fails or returns null.
+  a `ContextWrapper`, so the cast fails or returns null (lint: Konsist `PlatformBoundariesTest`).
 
 ## Compose stability
 
