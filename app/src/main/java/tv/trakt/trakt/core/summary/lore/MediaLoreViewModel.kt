@@ -155,6 +155,7 @@ internal class MediaLoreViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     watchedState.update { LoreWatched.None }
+                    firstSeasonWatchedState.update { it ?: false }
                     Timber.recordError(error)
                 }
             }
@@ -166,7 +167,7 @@ internal class MediaLoreViewModel(
         watchedJob?.cancel()
         loreState.update { null }
         watchedState.update { null }
-        firstSeasonWatchedState.update { false }
+        firstSeasonWatchedState.update { null }
     }
 
     fun onOpen() {
@@ -206,7 +207,7 @@ internal class MediaLoreViewModel(
             lore = state[1] as MediaLore?,
             user = state[2] as User?,
             watched = state[3] as LoreWatched?,
-            firstSeasonWatched = state[4] as Boolean,
+            firstSeasonWatched = state[4] as Boolean?,
             tab = state[5] as LoreTab,
             loading = state[6] as LoadingState,
         )

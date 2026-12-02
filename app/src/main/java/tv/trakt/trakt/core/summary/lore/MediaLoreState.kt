@@ -17,12 +17,16 @@ internal data class MediaLoreState(
     val lore: MediaLore? = null,
     val user: User? = null,
     val watched: LoreWatched? = null,
-    val firstSeasonWatched: Boolean = false,
+    val firstSeasonWatched: Boolean? = null,
     val tab: LoreTab = LoreTab.Setup,
     val loading: LoadingState = LoadingState.Idle,
 ) {
     val visible: Boolean
-        get() = enabled && lore != null && !firstSeasonWatched
+        get() {
+            if (!enabled || lore == null) return false
+            if (mediaType != MediaType.Show || !isSignedIn) return true
+            return firstSeasonWatched == false
+        }
 
     val upsellSource: VipUpsellSource
         get() = when (mediaType) {
