@@ -132,8 +132,29 @@ chore(i18n): translations updates from CrowdIn
 - **Build**: `./gradlew :app:assembleDebug`, `./gradlew :tv:assembleDebug`.
 - **Format**: `ktlint -F` from the repo root (standalone CLI, honours `.editorconfig`). No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` / `ktlintCheck` do not exist.
 - **Lint**: `ktlint` from the repo root. CI runs a pinned binary in the `verify-lint` job of `.github/workflows/lint.yml`, on every pull request and on `main`; `.githooks/pre-push` mirrors it locally.
-- **Project lint checks**: `./gradlew -p lint check` runs detekt and the Konsist architecture tests. Run it before calling work done. CI runs it in `.github/workflows/lint.yml`. See "Project lint checks" in `packages.md`.
+- **Project lint checks**: `./gradlew -p lint check` runs detekt and the Konsist architecture tests. CI runs it in `.github/workflows/lint.yml`. See "Verification" below and "Project lint checks" in `packages.md`.
 - **OpenAPI regeneration**: `./gradlew openApiGenerate` rebuilds client from `openapi/openapi.json` — committed generated sources stay in step.
 - **i18n sync**: Crowdin → `resources/src/main/res/values-*/strings.xml` via `.github/workflows/i18n_sync.yml`.
 - **Releases**: Fastlane (`fastlane/`) — 6 lanes covering Firebase distribution + Play Store internal/production tracks.
 - **GitHub / remote git**: always go through `gh`. Use `gh` for PRs, issues, releases and API calls. For remote git operations (`fetch`, `pull`, `push`, tags) authenticate via `gh` credentials over HTTPS instead of SSH: `git -c credential.helper='!gh auth git-credential' push https://github.com/trakt/trakt-android.git <ref>`.
+
+## Verification
+
+Run all three after changing Kotlin or Gradle files, before calling work done, committing or
+opening a PR. Report each result.
+
+1. `ktlint` from the repo root. Fix with `ktlint -F`.
+2. `./gradlew -p lint check`: the project lint checks. Runs in seconds.
+3. `./gradlew :app:compileInternalDebugKotlin`: compiles `app`, `tv` and `common`.
+
+When a project lint check fails:
+
+- **Fix the code.** The message names the rule and usually the replacement. Rules marked
+  `(lint: RuleName)` in these files are enforced. `lint/detekt.yml` lists the detekt rules and
+  `lint/architecture/` holds the Konsist tests.
+- **Never hide a finding in the baseline.** Do not run `detektBaseline` or edit
+  `lint/detekt-baseline.xml` to make a failure pass. The baseline only shrinks.
+- **`@Suppress("RuleName")`** goes on the declaration, only for a real exception, with a one-line
+  comment that gives the reason.
+- **A baselined line reports again once it is edited or moved.** Fix that finding in the same
+  change.

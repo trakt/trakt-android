@@ -131,8 +131,8 @@ Non-negotiable shape:
   A sealed state type is fine only when the screen's modes are genuinely
   exclusive; then `when` over it exhaustively, no `else ->` branch.
 - Collections in state are `ImmutableList<T>` / `PersistentList<T>` from
-  `kotlinx.collections.immutable`. Plain `List<T>` is unstable to Compose. See
-  `state-management.md` for Compose stability detail.
+  `kotlinx.collections.immutable`. Plain `List<T>` is unstable to Compose (lint:
+  `UnstableStateCollection`). See `state-management.md` for Compose stability detail.
 
 ## Boundaries
 

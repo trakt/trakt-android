@@ -232,6 +232,10 @@ Severity-prioritised list:
   string — return `@StringRes Int?` instead.
 - `Timber` calls that interpolate PII (emails, tokens, OAuth codes,
   request bodies) into the message.
+- New entries in `lint/detekt-baseline.xml`, unless the PR adds the lint
+  rule that reports them. The baseline only shrinks.
+- `@Suppress` of a project lint rule (listed in `lint/detekt.yml`) with
+  no comment that gives the reason.
 
 **Medium:**
 

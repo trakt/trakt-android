@@ -110,8 +110,9 @@ Rules:
 ## DTO → domain mapping
 
 The domain model owns its mapping through a `companion object { fun fromDto(...) }`. No separate
-mapper files (`*Mapper.kt`, `mapTo*.kt`) and no `Dto.toDomain()` extension functions. See
-`Comment.fromDto`, `Ids.fromDto`.
+mapper files (`*Mapper.kt`, `mapTo*.kt`) and no `Dto.toDomain()` extension functions. `fromDto`
+stays pure: not `suspend`, no logging, no blocking calls (lint: `FromDtoPurity`). See `Comment.fromDto`,
+`Ids.fromDto`.
 
 ```kotlin
 // common/.../model/Movie.kt

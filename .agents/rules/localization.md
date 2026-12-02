@@ -49,7 +49,8 @@ Text(
 )
 ```
 
-- **Never** inline raw string literals for user-facing text in composables. Debug logs (via Timber) not localised.
+- **Never** inline raw string literals for user-facing text in composables (lint:
+  `HardcodedComposeText`). Debug logs (via Timber) not localised.
 - Reach into `R.string.*` from `resources` package
   (`tv.trakt.trakt.resources.R`).
 
