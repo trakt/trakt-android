@@ -97,7 +97,6 @@ internal class MixtapeViewModel(
     private val mixingState = MutableStateFlow(initialState.mixing)
 
     private val eventsFlow = MutableSharedFlow<MixtapeEvent>(replay = 0)
-    val events = eventsFlow.asSharedFlow()
 
     private val requestedVectorIds = mutableSetOf<TraktId>()
     private val pickerHold = MixtapePickerHold()
@@ -452,4 +451,6 @@ internal class MixtapeViewModel(
             started = WhileSubscribed(5_000),
             initialValue = initialState,
         )
+
+    val events = eventsFlow.asSharedFlow()
 }

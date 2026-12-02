@@ -58,7 +58,6 @@ internal class ManageCollaboratorsViewModel(
         replay = 0,
         extraBufferCapacity = 1,
     )
-    val events = eventsFlow.asSharedFlow()
 
     init {
         loadData()
@@ -179,6 +178,8 @@ internal class ManageCollaboratorsViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    val events = eventsFlow.asSharedFlow()
 
     private companion object {
         const val ACTION_ADD = "add"

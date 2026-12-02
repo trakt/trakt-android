@@ -170,9 +170,6 @@ internal class CommentDetailsViewModel(
         reactions.set(reaction, commentId)
     }
 
-    val events: Flow<CommentTranslationEvent>
-        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
-
     val state = combine(
         commentState,
         commentReplies,
@@ -198,4 +195,7 @@ internal class CommentDetailsViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    val events: Flow<CommentTranslationEvent>
+        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
 }

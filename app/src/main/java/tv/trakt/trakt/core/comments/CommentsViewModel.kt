@@ -439,9 +439,6 @@ internal class CommentsViewModel(
         dataChanges.notify(Kind.Comments, origin = origin)
     }
 
-    val events: Flow<CommentTranslationEvent>
-        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
-
     val state = combine(
         backgroundState,
         mediaState,
@@ -477,6 +474,9 @@ internal class CommentsViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    val events: Flow<CommentTranslationEvent>
+        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
 }
 
 private fun CommentsDestination.toMentionSource(): MentionSource? {

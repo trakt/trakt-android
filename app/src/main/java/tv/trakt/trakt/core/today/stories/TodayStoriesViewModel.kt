@@ -5,10 +5,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
@@ -70,8 +70,7 @@ internal class TodayStoriesViewModel(
     private var shownGroups = emptySet<String>()
     private var detailsFrameType: String? = null
 
-    val events: Flow<TodayStoriesEvent>
-        field = MutableSharedFlow<TodayStoriesEvent>(replay = 0)
+    private val eventsFlow = MutableSharedFlow<TodayStoriesEvent>(replay = 0)
 
     init {
         loadData()
@@ -103,7 +102,7 @@ internal class TodayStoriesViewModel(
 
                 val group = current().group
                 if (group == null) {
-                    events.emit(TodayStoriesEvent.Close)
+                    eventsFlow.emit(TodayStoriesEvent.Close)
                     return@launch
                 }
 
@@ -119,7 +118,7 @@ internal class TodayStoriesViewModel(
                 error.rethrowCancellation {
                     Timber.recordError(error)
                 }
-                events.emit(TodayStoriesEvent.Close)
+                eventsFlow.emit(TodayStoriesEvent.Close)
             } finally {
                 loadingState.update { Done }
             }
@@ -204,7 +203,7 @@ internal class TodayStoriesViewModel(
 
     private fun close(reason: String) {
         finishTracking(reason)
-        viewModelScope.launch { events.emit(TodayStoriesEvent.Close) }
+        viewModelScope.launch { eventsFlow.emit(TodayStoriesEvent.Close) }
     }
 
     private fun showFrame(index: Int) {
@@ -306,4 +305,6 @@ internal class TodayStoriesViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    val events = eventsFlow.asSharedFlow()
 }

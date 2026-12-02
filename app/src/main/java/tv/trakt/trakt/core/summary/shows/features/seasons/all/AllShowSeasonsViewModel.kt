@@ -813,9 +813,6 @@ internal class AllShowSeasonsViewModel(
     }
 
     @Suppress("UNCHECKED_CAST")
-    val events: Flow<CommentTranslationEvent>
-        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
-
     val state = combine(
         showState,
         userState,
@@ -863,4 +860,7 @@ internal class AllShowSeasonsViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = AllShowSeasonsState(backgroundUrl = destination.backgroundUrl),
     )
+
+    val events: Flow<CommentTranslationEvent>
+        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
 }
