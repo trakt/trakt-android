@@ -106,7 +106,7 @@ private fun LoreRecapCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(TraktTheme.colors.dialogOnContainer)
+            .background(TraktTheme.colors.panelCardContainer)
             .padding(14.dp),
     ) {
         LoreTitleRow(

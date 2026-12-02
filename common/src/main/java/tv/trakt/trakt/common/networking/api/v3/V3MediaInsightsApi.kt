@@ -8,7 +8,6 @@ import io.ktor.client.request.parameter
 import io.ktor.http.HttpStatusCode
 import org.openapitools.client.infrastructure.ApiClient
 import tv.trakt.trakt.common.model.MediaType
-import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.networking.api.v3.model.V3BulkIntlRequest
 import tv.trakt.trakt.common.networking.api.v3.model.V3BulkIntlResponse
@@ -109,13 +108,13 @@ class V3MediaInsightsApi(
 
     suspend fun getLore(
         type: MediaType,
-        slug: SlugId,
+        id: TraktId,
     ): V3MediaLoreResponse? {
         val path = when (type) {
             MediaType.Show -> "shows"
             MediaType.Movie, MediaType.Season, MediaType.Episode -> "movies"
         }
-        val response = client.get("${baseV3Url}$path/${slug.value}/lore")
+        val response = client.get("${baseV3Url}$path/${id.value}/lore")
         if (response.status == HttpStatusCode.NoContent) {
             return null
         }

@@ -28,7 +28,6 @@ import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaType
-import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.lore.MediaLore
@@ -44,7 +43,6 @@ import kotlin.time.Duration.Companion.milliseconds
 internal class MediaLoreViewModel(
     private val mediaType: MediaType,
     private val mediaId: TraktId,
-    private val mediaSlug: SlugId,
     private val getLoreUseCase: GetMediaLoreUseCase,
     private val getWatchedUseCase: GetLoreWatchedUseCase,
     private val featureFlagsUseCase: FeatureFlagsUseCase,
@@ -115,7 +113,7 @@ internal class MediaLoreViewModel(
 
                 val lore = getLoreUseCase.getLore(
                     type = mediaType,
-                    slug = mediaSlug,
+                    id = mediaId,
                 )
                 loreState.update { lore }
 
@@ -171,7 +169,6 @@ internal class MediaLoreViewModel(
     }
 
     fun onOpen() {
-        tabState.update { LoreTab.Setup }
         analytics.logLoreOpen(mediaType.value)
     }
 

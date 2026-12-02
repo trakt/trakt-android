@@ -83,7 +83,7 @@ internal fun LoreProgressView(
         modifier = modifier
             .fillMaxWidth()
             .clip(CardShape)
-            .background(TraktTheme.colors.dialogOnContainer)
+            .background(TraktTheme.colors.panelCardContainer)
             .padding(14.dp),
     ) {
         Row(
@@ -235,7 +235,7 @@ internal fun LoreWatchFirstView(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(CardShape)
-                .background(TraktTheme.colors.dialogOnContainer)
+                .background(TraktTheme.colors.panelCardContainer)
                 .padding(14.dp),
         ) {
             if (!(loading && hasMustWatch)) {

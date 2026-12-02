@@ -4,7 +4,6 @@ import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import tv.trakt.trakt.common.model.MediaType
-import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.summary.lore.MediaLoreViewModel
 import tv.trakt.trakt.core.summary.lore.usecases.GetLoreWatchedUseCase
@@ -14,11 +13,10 @@ internal val loreModule = module {
     factoryOf(::GetMediaLoreUseCase)
     factoryOf(::GetLoreWatchedUseCase)
 
-    viewModel { (mediaType: MediaType, mediaId: TraktId, mediaSlug: SlugId) ->
+    viewModel { (mediaType: MediaType, mediaId: TraktId) ->
         MediaLoreViewModel(
             mediaType = mediaType,
             mediaId = mediaId,
-            mediaSlug = mediaSlug,
             getLoreUseCase = get(),
             getWatchedUseCase = get(),
             featureFlagsUseCase = get(),

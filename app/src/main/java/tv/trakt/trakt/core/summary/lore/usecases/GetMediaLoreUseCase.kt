@@ -2,7 +2,7 @@ package tv.trakt.trakt.core.summary.lore.usecases
 
 import tv.trakt.trakt.common.data.remote.LoreRemoteSource
 import tv.trakt.trakt.common.model.MediaType
-import tv.trakt.trakt.common.model.SlugId
+import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lore.MediaLore
 
 internal class GetMediaLoreUseCase(
@@ -10,11 +10,11 @@ internal class GetMediaLoreUseCase(
 ) {
     suspend fun getLore(
         type: MediaType,
-        slug: SlugId,
+        id: TraktId,
     ): MediaLore? {
         return remoteSource.getLore(
             type = type,
-            slug = slug,
+            id = id,
         )?.let(MediaLore::fromDto)
     }
 }

@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -66,17 +64,11 @@ internal fun LoreView(
 
     Column(
         verticalArrangement = spacedBy(20.dp),
-        modifier = modifier
-            .verticalScroll(
-                state = rememberScrollState(),
-                overscrollEffect = null,
-            )
-            .padding(bottom = TraktTheme.spacing.mainPageBottomSpace),
+        modifier = modifier,
     ) {
         LoreHeader(
             lore = lore,
             mediaType = state.mediaType,
-            mediaTitle = mediaTitle,
         )
 
         if (isProgressShown) {
@@ -132,15 +124,8 @@ internal fun LoreView(
 private fun LoreHeader(
     lore: MediaLore,
     mediaType: MediaType,
-    mediaTitle: String,
 ) {
     Column(verticalArrangement = spacedBy(4.dp)) {
-        Text(
-            text = stringResource(R.string.header_movie_lore, mediaTitle),
-            color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.heading4,
-        )
-
         heroLabel(lore)?.let {
             Text(
                 text = it,
