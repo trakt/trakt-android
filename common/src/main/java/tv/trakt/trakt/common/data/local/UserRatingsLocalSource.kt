@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.ratings.UserRating
 import java.time.Instant
@@ -37,7 +38,7 @@ class UserRatingsLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -57,7 +58,7 @@ class UserRatingsLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -77,7 +78,7 @@ class UserRatingsLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -97,7 +98,7 @@ class UserRatingsLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -200,7 +201,7 @@ class UserRatingsLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -217,7 +218,7 @@ class UserRatingsLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -234,7 +235,7 @@ class UserRatingsLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -251,7 +252,7 @@ class UserRatingsLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }

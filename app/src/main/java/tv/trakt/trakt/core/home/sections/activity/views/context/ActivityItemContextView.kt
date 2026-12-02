@@ -39,6 +39,7 @@ import coil3.compose.LocalAsyncImagePreviewHandler
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.extensions.longDateTimeFormat
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.activity.HomeActivityItem
@@ -49,7 +50,6 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun ActivityItemContextView(
@@ -278,7 +278,7 @@ private fun Preview() {
                     user = PreviewData.user1,
                     userRating = null,
                     activity = "watched",
-                    activityAt = Instant.now(),
+                    activityAt = nowUtcInstant(),
                     episode = PreviewData.episode1,
                     show = PreviewData.show1,
                 ),
@@ -307,7 +307,7 @@ private fun Preview2() {
                     user = PreviewData.user1,
                     userRating = null,
                     activity = "watched",
-                    activityAt = Instant.now(),
+                    activityAt = nowUtcInstant(),
                     movie = PreviewData.movie1,
                 ),
             )

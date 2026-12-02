@@ -2,10 +2,10 @@ package tv.trakt.trakt.common.core.today.model
 
 import androidx.compose.runtime.Immutable
 import tv.trakt.trakt.common.core.today.model.TodayMedia
+import tv.trakt.trakt.common.helpers.extensions.atStartOfLocalDay
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.Show
 import java.time.Instant
-import java.time.ZoneId
 
 @Immutable
 sealed interface TodayForYouItem {
@@ -57,7 +57,7 @@ sealed interface TodayForYouItem {
             get() = when (this) {
                 is TodayMedia.MovieMedia -> {
                     movie.released
-                        ?.atStartOfDay(ZoneId.systemDefault())
+                        ?.atStartOfLocalDay()
                         ?.toInstant()
                 }
                 is TodayMedia.ShowMedia -> {

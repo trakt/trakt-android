@@ -179,7 +179,7 @@ private fun DayRowItem(
     }
 
     val isToday = remember(itemDate) {
-        itemDate == LocalDate.now()
+        itemDate == nowLocalDay()
     }
 
     val isAvailable = remember(itemDate, availableDates) {
@@ -332,7 +332,7 @@ private fun DayRowItem(
 @Preview
 @Composable
 private fun Preview() {
-    val now = LocalDate.now()
+    val now = nowLocalDay()
     TraktThemeLightDark {
         CalendarControlsView(
             startDate = now.minusDays(3L),
@@ -344,7 +344,7 @@ private fun Preview() {
 @Preview
 @Composable
 private fun Preview2() {
-    val today = LocalDate.now()
+    val today = nowLocalDay()
     TraktThemeLightDark {
         CalendarControlsView(
             startDate = today.minusDays(3L),

@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.DeviceSheetPreview
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.model.Ids
 import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaMode
@@ -58,7 +59,6 @@ import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.ZonedDateTime
 
 @Composable
 internal fun CreateSmartListSheetView(
@@ -381,8 +381,8 @@ private fun EditPreview() {
                     ids = Ids(trakt = TraktId(1), slug = SlugId("smart")),
                     name = "Unwatched action",
                     privacy = null,
-                    createdAt = ZonedDateTime.now(),
-                    updatedAt = ZonedDateTime.now(),
+                    createdAt = nowLocal(),
+                    updatedAt = nowLocal(),
                     images = null,
                     filters = filters,
                 ),

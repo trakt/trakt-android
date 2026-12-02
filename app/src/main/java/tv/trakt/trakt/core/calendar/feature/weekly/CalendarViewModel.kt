@@ -34,6 +34,7 @@ import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableSet
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.DateSelectionResult
@@ -79,7 +80,7 @@ internal class CalendarViewModel(
 
     private val initialState = CalendarState(
         source = source,
-        selectedStartDay = LocalDate.now().with(MONDAY),
+        selectedStartDay = nowLocalDay().with(MONDAY),
     )
 
     private val selectedStartDayState = MutableStateFlow(initialState.selectedStartDay)
@@ -191,7 +192,7 @@ internal class CalendarViewModel(
     }
 
     fun loadTodayData() {
-        val today = LocalDate.now().with(MONDAY)
+        val today = nowLocalDay().with(MONDAY)
         if (selectedStartDayState.value != today) {
             selectedStartDayState.update { today }
             loadData()

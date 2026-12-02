@@ -81,6 +81,7 @@ import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget.MovieTarget
 import tv.trakt.trakt.common.helpers.extensions.customAnnotatedString
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.CastPerson
 import tv.trakt.trakt.common.model.Comment
@@ -94,7 +95,6 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.theme.colors.Red400
 import tv.trakt.trakt.resources.R
-import java.time.ZonedDateTime
 import kotlin.math.roundToInt
 
 private val sections = listOf(
@@ -676,7 +676,7 @@ private fun Preview() {
                         site = "youtube",
                         type = "behind the scenes",
                         official = true,
-                        publishedAt = ZonedDateTime.now(),
+                        publishedAt = nowLocal(),
                     ),
                     ExtraVideo(
                         title = "Featurette: Thailand 2",
@@ -684,7 +684,7 @@ private fun Preview() {
                         site = "youtube",
                         type = "trailer",
                         official = true,
-                        publishedAt = ZonedDateTime.now(),
+                        publishedAt = nowLocal(),
                     ),
                 ).toImmutableList(),
                 movieCast = listOf(

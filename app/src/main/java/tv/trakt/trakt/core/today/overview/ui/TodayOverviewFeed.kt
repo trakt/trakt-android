@@ -18,6 +18,7 @@ import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.relativePastDateString
 import tv.trakt.trakt.common.helpers.extensions.rememberAppLocale
 import tv.trakt.trakt.common.helpers.extensions.toLocal
@@ -202,7 +203,7 @@ private val PreviewSpoilerReview = TodayPersonAction(
 @PreviewTraktLightDark
 @Composable
 private fun SectionHeadingsPreview() {
-    val today = LocalDate.now()
+    val today = nowLocalDay()
 
     TraktThemePreview {
         Column(verticalArrangement = spacedBy(8.dp)) {

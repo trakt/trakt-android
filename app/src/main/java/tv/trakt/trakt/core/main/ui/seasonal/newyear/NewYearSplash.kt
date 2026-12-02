@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.ui.theme.colors.Amber700
 import tv.trakt.trakt.core.main.ui.seasonal.Gold300
 import tv.trakt.trakt.core.main.ui.seasonal.SplashFrame
@@ -23,7 +24,6 @@ import tv.trakt.trakt.core.main.ui.seasonal.SplashGround
 import tv.trakt.trakt.core.main.ui.seasonal.SplashGroundSize
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
-import java.time.LocalDate
 
 private val ScrimColor = Color(0xFF050406).copy(alpha = 0.95F)
 private val SkylineSize = SplashGroundSize(aspectRatio = 1280F / 260F, maxHeight = 260.dp)
@@ -33,7 +33,7 @@ internal fun NewYearSplash(
     animate: Boolean,
     onDismiss: () -> Unit,
 ) {
-    val year = remember { SeasonalTheme.NewYear.seasonYear(LocalDate.now()) + 1 }
+    val year = remember { SeasonalTheme.NewYear.seasonYear(nowLocalDay()) + 1 }
 
     SplashFrame(
         scrimColor = ScrimColor,

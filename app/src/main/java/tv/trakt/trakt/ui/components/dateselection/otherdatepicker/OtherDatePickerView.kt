@@ -71,7 +71,6 @@ import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.Instant
 import java.time.LocalDateTime
-import java.time.ZoneId
 import java.time.ZoneOffset.UTC
 
 private const val NEXT_PAGE_OFFSET = 5
@@ -266,7 +265,7 @@ private fun OtherDatePickerContent(
             onDateTimeSelected = { dateTimeUtc ->
                 val localDateTime = LocalDateTime.ofInstant(dateTimeUtc, UTC)
                 selectedDate = minOf(
-                    localDateTime.atZone(ZoneId.systemDefault()).toInstant(),
+                    localDateTime.toLocal().toInstant(),
                     nowUtcInstant(),
                 )
                 editingDate = false

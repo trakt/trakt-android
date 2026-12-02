@@ -101,7 +101,7 @@ internal class HomeHistoryViewModel(
                 loadedAt = nowUtc()
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    Timber.tag("HomeHistoryViewModel").e(error, "Failed to load data")
+                    Timber.e(error, "Failed to load data")
                     errorState.update { error }
                 }
             } finally {

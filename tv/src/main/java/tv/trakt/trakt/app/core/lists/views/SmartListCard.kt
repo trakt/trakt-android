@@ -42,6 +42,7 @@ import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.app.ui.theme.TraktTheme
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.model.Ids
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.MediaGenre
@@ -52,7 +53,6 @@ import tv.trakt.trakt.common.model.lists.SmartList
 import tv.trakt.trakt.common.model.lists.SmartListFilters
 import tv.trakt.trakt.common.model.lists.SmartListSource
 import tv.trakt.trakt.resources.R
-import java.time.ZonedDateTime
 
 private val cardShape = RoundedCornerShape(12.dp)
 private val posterShape = RoundedCornerShape(8.dp)
@@ -210,8 +210,8 @@ private fun Preview() {
                     ids = Ids(trakt = TraktId(1), slug = SlugId("smart")),
                     name = "Unwatched sci-fi from the 2010s",
                     privacy = null,
-                    createdAt = ZonedDateTime.now(),
-                    updatedAt = ZonedDateTime.now(),
+                    createdAt = nowLocal(),
+                    updatedAt = nowLocal(),
                     images = Images(
                         posters = persistentListOf("poster1", "poster2", "poster3"),
                     ),

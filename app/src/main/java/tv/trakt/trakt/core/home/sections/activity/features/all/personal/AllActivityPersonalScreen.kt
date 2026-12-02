@@ -47,6 +47,7 @@ import kotlinx.collections.immutable.toImmutableMap
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
+import tv.trakt.trakt.common.helpers.extensions.atStartOfLocalDay
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.extensions.isTraktUnknown
 import tv.trakt.trakt.common.helpers.extensions.longDateFormat
@@ -79,7 +80,6 @@ import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.LocalDate
-import java.time.ZoneId
 
 @Composable
 internal fun AllActivityPersonalScreen(
@@ -323,7 +323,7 @@ private fun ContentList(
                 TraktHeader(
                     title = when {
                         today == date || today.minusDays(1) == date -> {
-                            date.atStartOfDay(ZoneId.systemDefault()).relativePastDateString()
+                            date.atStartOfLocalDay().relativePastDateString()
                         }
                         date.isTraktUnknown() -> {
                             stringResource(R.string.button_text_mark_as_watched_unknown_date)

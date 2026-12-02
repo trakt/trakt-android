@@ -23,6 +23,8 @@ import tv.trakt.trakt.common.data.local.MovieLocalSource
 import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.capitalize
+import tv.trakt.trakt.common.helpers.extensions.dayDateFormat
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.EpisodeType
@@ -37,7 +39,6 @@ import tv.trakt.trakt.widgets.widget.calendar.CalendarWidgetDay
 import tv.trakt.trakt.widgets.widget.calendar.CalendarWidgetItem
 import tv.trakt.trakt.widgets.widget.calendar.CalendarWidgetState
 import tv.trakt.trakt.widgets.widget.calendar.CalendarWidgetTag
-import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
@@ -78,7 +79,7 @@ internal class CalendarWidgetDataSource(
             val itemsByDay = runCatching {
                 getCalendarItemsUseCase.getCalendarItems(
                     source = CalendarSource.Personal,
-                    day = LocalDate.now(),
+                    day = nowLocalDay(),
                     filters = GlobalFilter.Default,
                     type = ReleaseType.All,
                     skipProgress = true,
@@ -89,13 +90,13 @@ internal class CalendarWidgetDataSource(
             }
 
             val locale = AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault()
-            val dayFormat = DateTimeFormatter.ofPattern(DAY_PATTERN).withLocale(locale)
+            val dayFormat = dayDateFormat(locale)
             val timeFormat = DateTimeFormatter
                 .ofLocalizedTime(FormatStyle.SHORT)
                 .withLocale(locale)
 
             // Bitmaps ride along in the RemoteViews payload, so the week is capped as a whole.
-            val today = LocalDate.now()
+            val today = nowLocalDay()
             var remaining = limit
             val days = itemsByDay
                 .map { (date, items) ->
@@ -247,9 +248,6 @@ internal class CalendarWidgetDataSource(
     }
 
     private companion object {
-        /** Matches `fullDayFormat()` used by the calendar screen headers. */
-        const val DAY_PATTERN = "EEEE, d MMM"
-
         // Downscaled deliberately: every bitmap rides along in the RemoteViews parcel, and the
         // whole week has to fit under the launcher's widget bitmap memory ceiling.
         const val IMAGE_WIDTH_PX = 320

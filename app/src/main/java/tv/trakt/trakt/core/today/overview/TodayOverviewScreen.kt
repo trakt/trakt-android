@@ -47,6 +47,8 @@ import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
@@ -85,8 +87,6 @@ import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
-import java.time.LocalDate
 
 private const val GRID_COLUMNS = 2
 private const val CARD_SKELETON_COUNT = 6
@@ -566,11 +566,11 @@ private val PreviewForYou = persistentListOf(
     TodayForYouItem.UpNext(
         show = PreviewData.show1,
         episode = PreviewData.episode1,
-        releasedAt = Instant.now(),
+        releasedAt = nowUtcInstant(),
     ),
     TodayForYouItem.StartWatching(
         media = TodayMedia.MovieMedia(PreviewData.movie1),
-        releasedAt = Instant.now(),
+        releasedAt = nowUtcInstant(),
     ),
 )
 
@@ -590,13 +590,13 @@ private val PreviewOverview = TodayOverview(
         TodayFeedSection(
             key = "evening",
             part = TodayDayPart.Evening,
-            day = LocalDate.now().minusDays(1),
+            day = nowLocalDay().minusDays(1),
             entries = persistentListOf(PreviewTodayPersonAction),
         ),
         TodayFeedSection(
             key = "afternoon",
             part = TodayDayPart.Afternoon,
-            day = LocalDate.now().minusDays(1),
+            day = nowLocalDay().minusDays(1),
             entries = persistentListOf(PreviewTodayPersonAction),
         ),
     ),

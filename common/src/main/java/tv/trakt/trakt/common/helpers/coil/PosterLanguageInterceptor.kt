@@ -18,8 +18,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import tv.trakt.trakt.common.data.local.PosterLanguagesLocalSource
 import tv.trakt.trakt.common.data.remote.MediaImagesRemoteSource
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
-import java.time.Instant
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
@@ -135,7 +135,7 @@ internal class PosterLanguageInterceptor(
         key: String,
         poster: LocalizedPoster,
     ): Set<String> {
-        val now = Instant.now()
+        val now = nowUtcInstant()
         localSource.getLanguages(key, now)?.let { return it }
 
         return fetchPosterLanguages(poster.type, poster.id).also {

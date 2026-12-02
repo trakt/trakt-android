@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight.Companion.W500
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.longDateTimeFormat
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Images
@@ -27,7 +28,6 @@ import tv.trakt.trakt.core.home.sections.activity.views.ActivityRateButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun ProfileAllActivityMovieItem(
@@ -93,7 +93,7 @@ private fun Preview() {
         ProfileAllActivityMovieItem(
             item = ProfileRatingItem.MovieItem(
                 rating = 3,
-                ratedAt = Instant.now(),
+                ratedAt = nowUtcInstant(),
                 movie = PreviewData.movie1,
             ),
             modifier = Modifier.fillMaxWidth(),

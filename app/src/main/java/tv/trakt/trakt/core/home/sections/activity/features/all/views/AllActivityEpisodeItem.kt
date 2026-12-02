@@ -39,7 +39,6 @@ import tv.trakt.trakt.helpers.extensions.isSpoilerHidden
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 import java.time.format.DateTimeFormatter
 
 @Composable
@@ -150,7 +149,7 @@ internal fun AllActivityEpisodeItem(
 private val PreviewEpisodeItem = HomeActivityItem.EpisodeItem(
     id = 1L,
     activity = "watched",
-    activityAt = Instant.now(),
+    activityAt = nowUtcInstant(),
     user = PreviewData.user1,
     userRating = null,
     show = PreviewData.show1,

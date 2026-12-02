@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import tv.trakt.trakt.common.core.favorites.FavoriteItem
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.TraktId
 import java.time.Instant
 
@@ -35,7 +36,7 @@ class UserFavoritesLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -55,7 +56,7 @@ class UserFavoritesLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -73,7 +74,7 @@ class UserFavoritesLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -91,7 +92,7 @@ class UserFavoritesLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -160,7 +161,7 @@ class UserFavoritesLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }
@@ -177,7 +178,7 @@ class UserFavoritesLocalSource {
             }
 
             if (notify) {
-                updatedAt.tryEmit(Instant.now())
+                updatedAt.tryEmit(nowUtcInstant())
             }
         }
     }

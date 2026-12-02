@@ -26,6 +26,8 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.today.model.FollowingActivity.Detail
 import tv.trakt.trakt.common.core.today.model.FollowingActivity.Target
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.relativePastDateString
 import tv.trakt.trakt.common.helpers.extensions.toLocal
@@ -38,7 +40,6 @@ import tv.trakt.trakt.ui.components.usertier.AvatarVariant
 import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.Instant
-import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.temporal.ChronoUnit
@@ -276,7 +277,7 @@ internal fun friendActionTime(activityAt: Instant): String {
     val local = activityAt.toLocal()
     val time = local.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
 
-    if (local.toLocalDate() == LocalDate.now()) return time
+    if (local.toLocalDate() == nowLocalDay()) return time
 
     return stringResource(
         R.string.text_today_day_time,
@@ -296,7 +297,7 @@ private fun previewAction(
     detail: Detail = Detail.Watch,
     episodeCount: Int = 0,
     milestone: TodayMilestone? = null,
-    activityAt: Instant = Instant.now(),
+    activityAt: Instant = nowUtcInstant(),
     watchRating: Int? = null,
 ): TodayFriendAction {
     return TodayFriendAction(
@@ -438,7 +439,7 @@ private fun TimePreview() {
     PreviewColumn {
         TodayFriendFooter(
             action = previewAction(
-                activityAt = Instant.now().minus(1, ChronoUnit.DAYS),
+                activityAt = nowUtcInstant().minus(1, ChronoUnit.DAYS),
             ),
         )
         TodayFriendFooter(

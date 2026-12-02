@@ -12,6 +12,7 @@ import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import java.time.Duration
@@ -40,7 +41,7 @@ internal class CheckInCompleteWorker(
                         .putBoolean(KEY_IS_MOVIE, isMovie)
                         .build(),
                 )
-                .setInitialDelay(Duration.between(Instant.now(), expiresAt).coerceAtLeast(Duration.ZERO))
+                .setInitialDelay(Duration.between(nowUtcInstant(), expiresAt).coerceAtLeast(Duration.ZERO))
                 .build()
 
             WorkManager

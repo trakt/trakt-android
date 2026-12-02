@@ -35,6 +35,7 @@ import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.extensions.toInstant
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Show
@@ -45,7 +46,6 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun UserProfileFavoritesView(
@@ -288,22 +288,22 @@ private fun Preview4() {
                     FavoriteItem.ShowItem(
                         show = PreviewData.show1,
                         rank = 1,
-                        listedAt = Instant.parse("2026-03-02T10:00:00Z"),
+                        listedAt = "2026-03-02T10:00:00Z".toInstant(),
                     ),
                     FavoriteItem.MovieItem(
                         movie = PreviewData.movie1,
                         rank = 2,
-                        listedAt = Instant.parse("2025-11-20T10:00:00Z"),
+                        listedAt = "2025-11-20T10:00:00Z".toInstant(),
                     ),
                     FavoriteItem.ShowItem(
                         show = PreviewData.show2,
                         rank = 3,
-                        listedAt = Instant.parse("2025-06-14T10:00:00Z"),
+                        listedAt = "2025-06-14T10:00:00Z".toInstant(),
                     ),
                     FavoriteItem.MovieItem(
                         movie = PreviewData.movie2,
                         rank = 4,
-                        listedAt = Instant.parse("2024-01-05T10:00:00Z"),
+                        listedAt = "2024-01-05T10:00:00Z".toInstant(),
                     ),
                 ).toImmutableList(),
             ),

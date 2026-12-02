@@ -35,6 +35,7 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.helpers.extensions.DeviceSheetPreview
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.extensions.fullDayFormat
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.yearMonthFormat
 import tv.trakt.trakt.common.ui.theme.colors.LightColors
@@ -70,7 +71,7 @@ internal fun StreaksMonthGrid(
     val daysInMonth = yearMonth.lengthOfMonth()
     val firstDayOffset = yearMonth.atDay(1).dayOfWeek.value - 1
     val rowCount = (firstDayOffset + daysInMonth + 6) / 7
-    val today = LocalDate.now()
+    val today = nowLocalDay()
     val maxCount = data.values.maxOfOrNull { it.total } ?: 0
     val borderColor = TraktTheme.colors.streakTileEmpty
     val todayColor = TraktTheme.colors.streakTileToday

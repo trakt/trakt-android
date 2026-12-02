@@ -60,6 +60,7 @@ import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Ids
 import tv.trakt.trakt.common.model.MediaGenre
@@ -91,7 +92,6 @@ import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
 import tv.trakt.trakt.ui.components.mediacards.list.SmartListDropdown
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.ZonedDateTime
 
 @Composable
 internal fun SmartListDetailsScreen(
@@ -526,8 +526,8 @@ private fun Preview() {
                         ids = Ids(trakt = TraktId(1), slug = SlugId("smart")),
                         name = "Unwatched sci-fi from the 2010s",
                         privacy = null,
-                        createdAt = ZonedDateTime.now(),
-                        updatedAt = ZonedDateTime.now(),
+                        createdAt = nowLocal(),
+                        updatedAt = nowLocal(),
                         images = null,
                         filters = SmartListFilters(
                             source = SmartListSource.Popular,

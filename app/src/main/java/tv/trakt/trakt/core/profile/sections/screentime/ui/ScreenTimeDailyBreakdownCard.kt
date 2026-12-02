@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableMap
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.ui.theme.colors.HalloweenDarkColors
@@ -75,7 +76,7 @@ internal fun ScreenTimeDailyBreakdownCard(
     containerColor: Color = TraktTheme.colors.dialogContainer,
 ) {
     val locale = configurationLocale()
-    val today = remember { LocalDate.now() }
+    val today = remember { nowLocalDay() }
     val days = remember(data, today) {
         when {
             data.isEmpty() -> (FALLBACK_DAYS - 1 downTo 0).map { offset ->
@@ -286,7 +287,7 @@ private fun configurationLocale(): Locale {
 @Preview(widthDp = 320)
 @Composable
 private fun Preview() {
-    val base = LocalDate.now().minusDays(6)
+    val base = nowLocalDay().minusDays(6)
     val sample = listOf(108L, 145L, 51L, 51L, 51L, 320L, 95L)
         .mapIndexed { index, mins -> base.plusDays(index.toLong()) to mins.minutes }
         .toMap()
@@ -306,7 +307,7 @@ private fun Preview() {
 @Preview(widthDp = 320)
 @Composable
 private fun HalloweenPreview() {
-    val base = LocalDate.now().minusDays(6)
+    val base = nowLocalDay().minusDays(6)
     val sample = listOf(108L, 145L, 51L, 51L, 51L, 320L, 95L)
         .mapIndexed { index, mins -> base.plusDays(index.toLong()) to mins.minutes }
         .toMap()

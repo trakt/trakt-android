@@ -70,7 +70,7 @@ internal class ProfileLibraryViewModel(
                 loadedAt = nowUtc()
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    Timber.tag("ProfileHistoryViewModel").e(error, "Failed to load data")
+                    Timber.e(error, "Failed to load data")
                     errorState.update { error }
                 }
             } finally {
