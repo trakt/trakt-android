@@ -1,0 +1,35 @@
+name: Pull Request Conventions
+
+on:
+  pull_request:
+    types: [ opened, edited, synchronize, reopened ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    name: PR Conventions
+    runs-on: ubuntu-latest
+    # Automation branches are named by the tools that push them.
+    if: github.head_ref != 'i18n_crowdin_updates' && github.head_ref != 'feat/openapi_ci'
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check title, body and branch
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          # Branch names are only enforced for branches in this repository, not for forks.
+          PR_BRANCH: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
+        run: .github/scripts/check_pr_conventions.sh
+
+      - name: Check session key version
+        run: .github/scripts/check_session_key_version.sh "origin/${{ github.base_ref }}"

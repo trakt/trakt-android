@@ -33,32 +33,8 @@ val result = items.map(::transform)
 
 ## Early Exits
 
-Use guard clauses. Avoid nested `let { … }` and nested null checks.
-
-**Avoid:**
-```kotlin
-fun process(data: Data?): Foo? {
-    if (data != null) {
-        if (data.isValid) {
-            if (data.hasPermission) {
-                return transform(data)
-            }
-        }
-    }
-    return null
-}
-```
-
-**Prefer:**
-```kotlin
-fun process(data: Data?): Foo? {
-    if (data == null) return null
-    if (!data.isValid) return null
-    if (!data.hasPermission) return null
-
-    return transform(data)
-}
-```
+Use guard clauses: return early instead of nesting conditionals, `let { … }` blocks or null checks
+(lint: `NestedBlockDepth`).
 
 Compose `when` handlers must be exhaustive — no `else ->` branches that swallow new cases. Non-exhaustive `when` on sealed type silently drops new variants.
 
@@ -68,8 +44,8 @@ Compose `when` handlers must be exhaustive — no `else ->` branches that swallo
 - **God ViewModels** — >~300 lines = smell; split by concern. See `viewmodel.md`.
 - **Abstraction leaks** — callers shouldn't know how type is built.
 - **Singleton-style lookups inside types** — accept deps via Koin `module { … }` + constructor injection. No `KoinJavaComponent.getKoin().get<T>()` inside class body.
-- **`!!` non-null assertions** in production code. Use `requireNotNull` with message, `checkNotNull`
-  for internal invariants, or `?:` fallback. `!!` OK in previews.
+- **`!!` non-null assertions** outside previews. Use `requireNotNull`, `checkNotNull` or a `?:`
+  fallback (lint: `NonNullAssertion`).
 - **`runBlocking`** in production code. CLI tools only.
 
 ## Function Design
@@ -103,29 +79,13 @@ fun fetch(options: FetchOptions): Response
   - **`single { }`** — clients, repositories, caches, expensive/stateful things.
   - **`factory { }`** — use-cases, mappers, stateless cheap things.
   - **`viewModel { }`** — every ViewModel.
-- **Prefer the constructor-reference DSL (`singleOf`, `factoryOf`, `viewModelOf`, `workerOf`) over the lambda form whenever possible.** When a definition is just `single { Foo(get(), get()) }`, write `singleOf(::Foo)` — Koin resolves the constructor params by type. Bind interfaces with the `bind` infix: `singleOf(::FooRepositoryImpl) bind FooRepository::class`. Fall back to the lambda form (`single { … }`) only when the `Of` variant can't express the construction: parametrised definitions (`viewModel { (id: TraktId) -> … }`), named/qualified params, manual `get(named(…))`, or values built inline (not via a constructor). See `core/lists/di/ListsModule.kt` for a worked example.
+- **Prefer the constructor-reference DSL** (`singleOf`, `factoryOf`, `viewModelOf`, `workerOf`) over
+  the lambda form, and bind interfaces with `bind`: `singleOf(::FooRepositoryImpl) bind FooRepository::class`.
+  Use the lambda form only for parametrised definitions, qualified params, `get(named(…))` or
+  inline-built values (lint: `KoinConstructorDsl`). Example: `core/lists/di/ListsModule.kt`.
 - No mixing Koin with Hilt/Dagger. Codebase standardised on Koin.
-- Compose: ViewModels via `koinViewModel()`. Composables receiving collaborators take them as params (not service locator inside body).
-
-**Avoid:**
-```kotlin
-@Composable
-fun ProfileScreen() {
-    val client = remember { GlobalContext.get().get<TraktClient>() }
-    // …
-}
-```
-
-**Prefer:**
-```kotlin
-@Composable
-fun ProfileScreen(
-    viewModel: ProfileViewModel = koinViewModel(),
-) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    // …
-}
-```
+- Compose: ViewModels via `koinViewModel()`. Composables take collaborators as params, never from a
+  service locator inside the body (lint: `ForbiddenImport` bans `koinInject` and `GlobalContext`).
 
 ## Simplicity
 

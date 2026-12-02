@@ -7,7 +7,7 @@ applyTo: '**/*.kt'
 
 # Implementation Guidelines
 
-- Never use em-dashes. Use "-".
+- Never use em-dashes. Use "-" (lint: `DashCharacter`).
 
 ## Code Comments
 
@@ -18,10 +18,11 @@ applyTo: '**/*.kt'
   improve the name instead.
 - **Never mention other platforms or parity.** No "same as on web", "matches iOS", "mirrors
   trakt-web", "parity with ..." and similar. Android behaviour stands on its own; these notes are
-  noise and go stale.
+  noise and go stale (lint: `ForbiddenComment`).
 - No change-history or process notes: "previously ...", "changed from ...", "as requested",
-  "per review", "new", "fixed". Git history and PRs already carry that.
-- No commented-out code, no section dividers, no KDoc on private or self-explanatory members.
+  "per review", "new", "fixed". Git history and PRs already carry that (lint: `ForbiddenComment`).
+- No commented-out code, no section dividers, no KDoc on private or self-explanatory members
+  (lint: `DocumentationOverPrivateFunction`, `DocumentationOverPrivateProperty`).
 - When comments are justified: English, one or two lines, clear and grammatically correct. No
   slang, idioms or jokes.
 
@@ -46,7 +47,7 @@ applyTo: '**/*.kt'
 ## Naming Conventions
 
 - **PascalCase** — types, top-level Composables, file names matching primary type, **enum entries
-  ** (`enum class Status { Active, Pending, Archived }` — not `ACTIVE`).
+  ** (`enum class Status { Active, Pending, Archived }` — not `ACTIVE`) (lint: `EnumNaming`).
 - **camelCase** — properties, functions, local variables, lambda parameters.
 - **SCREAMING_SNAKE_CASE** — top-level / companion constants only (`const val MAX_RETRIES = 3`). Not
   for enum entries.
@@ -68,7 +69,7 @@ applyTo: '**/*.kt'
 
 ### Package Naming
 
-- Lower-case, no underscores: `tv.trakt.trakt.core.search`, `tv.trakt.trakt.common.networking`. Match file path.
+- Lower-case, no underscores: `tv.trakt.trakt.core.search`, `tv.trakt.trakt.common.networking`. Match file path (lint: `InvalidPackageDeclaration`).
 
 ### Folder Layout per Feature
 
@@ -88,7 +89,7 @@ core/<feature>/
 - No `Any` types in new code unless interop demands. Use generics or sealed hierarchies.
 - Prefer non-nullable. Use `T?` only when absence is semantically meaningful.
 - Optional chaining: `?.`, `?:`, `let`, `also`, `apply`, `run`.
-- No `lateinit var` when sensible default exists; use `var x: T = default` or pull state into constructor param.
+- No `lateinit var` when sensible default exists; use `var x: T = default` or pull state into constructor param (lint: `LateinitUsage`).
 - `Result<T>` (`kotlin.Result` or domain-specific sealed type) at cross-module boundaries when failure is part of contract.
 
 ## Async / Coroutines
@@ -97,7 +98,7 @@ core/<feature>/
 - `Flow` for cold streams; `StateFlow` for hot observable state with current value; `SharedFlow` for one-shot events with replay.
 - Launch work inside `viewModelScope` (ViewModels) or `lifecycleScope` (composition holders) — never `GlobalScope`.
 - Side effects in composables: `LaunchedEffect(key)` / `DisposableEffect(key)` — never start coroutine from `body { }` directly.
-- Cancellation: respect it. Use `withTimeout`, `ensureActive`. Don't `try { … } catch (e: Exception) { … }` over whole body and swallow `CancellationException`.
+- Cancellation: respect it. Use `withTimeout`, `ensureActive`. Don't `try { … } catch (e: Exception) { … }` over whole body and swallow `CancellationException` (lint: `SwallowedCancellation`).
 
 ## State Hoisting
 
@@ -143,19 +144,14 @@ Before authoring:
 
 ## Dates and time
 
-Use the helpers in `common/.../helpers/extensions/DateExtensions.kt` whenever one fits. Add a
-missing one there instead of calling `java.time` directly from feature code.
+Use the helpers in `common/.../helpers/extensions/DateExtensions.kt` instead of calling `java.time`
+from feature code. Add a missing helper there. Lint (`ForbiddenCall`) rejects `Instant.now()`,
+`ZonedDateTime.now()`, `LocalDate.now()`, `ZoneId.systemDefault()`, `Instant.parse()` and
+`DateTimeFormatter.ofPattern()`, and its message names the replacement.
 
-| Need                          | Use                                   | Not                          |
-| ----------------------------- | ------------------------------------- | ---------------------------- |
-| Current instant               | `nowUtcInstant()`                     | `Instant.now()`              |
-| Current UTC date-time         | `nowUtc()`                            | `ZonedDateTime.now(UTC)`     |
-| Current local date-time / day | `nowLocal()` / `nowLocalDay()`        | `ZonedDateTime.now()` / `LocalDate.now()` |
-| UTC to device time zone       | `toLocal()`, `toLocalDay()`, `toLocalTime()` | `atZone(ZoneId.systemDefault())` |
-| Parse API timestamps          | `String.toInstant()`, `String.toZonedDateTime()` | `Instant.parse(...)` |
-| Display formats               | `mediumDateFormat()`, `longDateFormat()`, `timeFormat()` and the other `*Format()` helpers | `DateTimeFormatter.ofPattern(...)` |
-| Relative labels               | `relativeDateString()`, `relativeDateTimeString()`, `relativePastDateString()` | hand-built "today" / "in 3 days" |
-| Unknown Trakt dates           | `isTraktUnknown()`                    | comparing to a sentinel date |
+- Relative labels: `relativeDateString()`, `relativeDateTimeString()`, `relativePastDateString()`.
+  Never hand-build "today" / "in 3 days".
+- Unknown Trakt dates: `isTraktUnknown()`, never a comparison to a sentinel date.
 
 Pass the current time into code that needs it (`now: Instant`) rather than reading the clock in
 several places, so one operation uses one timestamp.

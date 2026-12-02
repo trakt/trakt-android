@@ -70,6 +70,8 @@ internal class TodayStoriesViewModel(
     private var shownGroups = emptySet<String>()
     private var detailsFrameType: String? = null
 
+    // Declared above init: the first load can emit before a property below state is initialised.
+    @Suppress("ViewModelStateLast")
     val events: Flow<TodayStoriesEvent>
         field = MutableSharedFlow<TodayStoriesEvent>(replay = 0)
 

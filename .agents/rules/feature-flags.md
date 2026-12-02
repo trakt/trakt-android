@@ -66,7 +66,7 @@ Remote Config lifecycle on phone and TV.
 
 - `setup()` applies defaults and fetch settings once, from `TraktApplication`.
 - `refresh()` fetches and activates. Only `MainActivity` / `TvActivity` call it, in `onStart`.
-  Never call `fetchAndActivate()` or `activate()` anywhere else.
+  Never call `fetchAndActivate()` or `activate()` anywhere else (lint: Konsist `PlatformBoundariesTest`).
 - A value that must react while a screen is open (kill switch, maintenance) goes through
   `observe(keys) { read }` in a use case. It emits now, after each `refresh()`, and on realtime
   updates to `keys`. See `MaintenanceModeUseCase`.
@@ -85,7 +85,7 @@ Remote Config lifecycle on phone and TV.
    ),
    ```
 
-   - `id` is kebab-case. When the feature exists on trakt-web, reuse the id verbatim from
+   - `id` is kebab-case (lint: Konsist `ConventionsTest`). When the feature exists on trakt-web, reuse the id verbatim from
      `projects/client/src/lib/features/feature-flag/models/FeatureFlag.ts`. Only the Remote
      Config key converts dashes to underscores; stored keys use the `id` as is.
    - Strings are named `preview_feature_title_<name>` and `preview_feature_description_<name>`.
@@ -117,7 +117,7 @@ internal class CastViewModel(
 - The result lands in screen state as a plain `Boolean` field (see `viewmodel.md`). Composables
   receive it as a parameter and never call the use case.
 - Never read `Firebase.remoteConfig` for a preview key, and never gate on `user.isDirector` or
-  `user.isAnyVip` in feature code. Audience logic lives in `FeatureFlagsUseCase` only.
+  `user.isAnyVip` in feature code. Audience logic lives in `FeatureFlagsUseCase` only (lint: Konsist `PlatformBoundariesTest`).
 - With the flag off, the app behaves exactly as before the feature existed: no extra requests, no
   empty placeholders, no changed layout.
 - `FeatureFlag` lives in `:app`. Code in `:common` cannot see it: resolve the flag in `:app` and

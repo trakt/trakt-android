@@ -33,9 +33,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.qualifier.named
@@ -345,10 +346,13 @@ internal class MainActivity : AppCompatActivity() {
             return false
         }
 
-        runBlocking {
-            authPreferences.edit {
-                it[authCodeKey] = code
-                it[authRedirectUriKey] = redirectUri
+        lifecycleScope.launch {
+            // The write must finish even when the activity is destroyed right after the redirect.
+            withContext(NonCancellable) {
+                authPreferences.edit {
+                    it[authCodeKey] = code
+                    it[authRedirectUriKey] = redirectUri
+                }
             }
         }
         return true

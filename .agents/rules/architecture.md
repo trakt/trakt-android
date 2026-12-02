@@ -118,8 +118,8 @@ only when nothing references it.
 - **Reads return `Flow<T>`.** Local + remote sources flow through repository unified by `data` layer; ViewModel sees only unified stream.
 - **Writes are `suspend fun` returning `Result<…>`** (or domain-specific sealed result type).
 - **Mapping** lives on the domain model as `companion object { fun fromDto(...) }`. No separate mapper files. Pure, no I/O. See `networking.md`.
-- **Remote sources** are shared public classes in one flat package, `common/.../data/remote/<Feature>RemoteSource.kt`, no interface, all bound in `remoteSourcesModule` (`data/remote/di/RemoteSourcesModule.kt`). Phone and TV inject the same class. See "Remote sources" in `networking.md`.
-- **Local sources** follow the same shape: one public `<Feature>LocalSource` class, no interface, in `common/.../data/local/`, all bound in `localSourcesModule` (`data/local/di/LocalSourcesModule.kt`). See "Local sources" in `persistence.md`.
+- **Remote sources** are shared public classes in one flat package, `common/.../data/remote/<Feature>RemoteSource.kt`, no interface, all bound in `remoteSourcesModule` (`data/remote/di/RemoteSourcesModule.kt`). Phone and TV inject the same class. See "Remote sources" in `networking.md` (lint: Konsist `DataLayerTest`).
+- **Local sources** follow the same shape: one public `<Feature>LocalSource` class, no interface, in `common/.../data/local/`, all bound in `localSourcesModule` (`data/local/di/LocalSourcesModule.kt`). See "Local sources" in `persistence.md` (lint: Konsist `DataLayerTest`).
 
 ## Cross-screen refresh signals
 
@@ -171,13 +171,11 @@ NavHost(navController, startDestination = HomeRoute) {
 }
 ```
 
-- **No string routes.** Typed routes only for new screens.
-- **Annotate every enum used as a route argument with `@Keep`** (`androidx.annotation.Keep`),
-  directly on the enum class. Navigation resolves enum args by class name via reflection; R8
-  strips or renames an unkept enum and release builds crash on `NavHost` setup with
-  `Cannot find class with name "..."`. Debug builds are not minified, so the crash only shows
-  in release. Do not rely on package-wide `-keep` rules in `proguard-rules.pro`: they break
-  silently when the enum moves package. Applies to enums nested in route data classes too.
+- **No string routes.** Typed routes only for new screens (lint: Konsist `PlatformBoundariesTest`).
+- **Annotate every enum used as a route argument with `@Keep`**, directly on the enum class,
+  nested enums included (lint: Konsist `ConventionsTest`). Navigation resolves enum args by class
+  name, so R8 strips an unkept enum and only release builds crash on `NavHost` setup. Do not rely
+  on package-wide `-keep` rules: they break when the enum moves package.
 - **No global navigator singleton.** Pass `navController` callbacks down as lambdas (`onMovieClick: (Long) -> Unit`) so feature composables stay framework-agnostic.
 - **Feature-local `NavGraphBuilder` extensions** expose feature destinations:
 
@@ -209,11 +207,9 @@ Scopes:
 - **`factory { }`** — use-cases, mappers, stateless + cheap.
 - **`viewModel { }`** — every ViewModel.
 
-DSL form:
-
-- **Default to the constructor-reference DSL (`singleOf`, `factoryOf`, `viewModelOf`, `workerOf`)** — `singleOf(::Foo)` replaces `single { Foo(get(), get()) }`; Koin resolves params by type.
-- **Bind interfaces with `bind`**: `singleOf(::FooRepositoryImpl) bind FooRepository::class`. Remote and local sources have no interface: plain `singleOf(::FooRemoteSource)`, `singleOf(::FooLocalSource)`.
-- **Lambda form (`single { … }`) only when `Of` can't express it**: parametrised definitions (`viewModel { (id) -> … }`), qualified/named params, `get(named(…))`, or inline-built values. See `core/lists/di/ListsModule.kt`.
+DSL form: constructor-reference DSL (`singleOf`, `factoryOf`, `viewModelOf`, `workerOf`) by default,
+lambda form only when `Of` cannot express the definition. Remote and local sources have no
+interface, so no `bind`. See "Dependency Injection" in `code-principles.md`.
 
 ## Background sync
 

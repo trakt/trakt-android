@@ -66,35 +66,6 @@ chore(openapi): regenerate from spec for new credits endpoint
 ci: switch ktlint job to v1.7.1
 ```
 
-## Examples drawn from current history
-
-Good (already in use):
-
-```
-feat: surface specific episode type in details meta info
-fix: hide stale mid-season episode tags on up-next cards
-refactor: derive isLatestAired from remaining episode count
-chore: update locales
-feat(i18n): translations updates from CrowdIn (#149)
-```
-
-Better (add scope from enum above):
-
-```
-feat(app): surface specific episode type in details meta info
-fix(app): hide stale mid-season episode tags on up-next cards
-refactor(common): derive isLatestAired from remaining episode count
-chore(i18n): update locales
-```
-
-Bad:
-
-```
-fix tag staleness                            # missing type+scope, vague
-update some things                           # missing everything
-feat: notes                                  # missing scope and verb
-```
-
 ## Body content
 
 Use body to record **why** change needed:
@@ -173,3 +144,5 @@ default browser often failed to hand the https redirect back, leaving users stuc
 
 - One scope per commit when possible. Squash-merge rolls WIP commits into clean message at merge.
 - No "fix typo", "address review", "wip" commits on main — squash or fixup before merging.
+- CI checks the PR title, body and branch name against this file
+  (`.github/workflows/pull_request_conventions.yml`).

@@ -106,8 +106,8 @@ FeatureView(
 
 ### Sheet-scoped ViewModel keys
 
-Sheets that want a fresh ViewModel per open pass a random `key` to `koinViewModel(...)`. That key
-**must be remembered**, keyed on the sheet's subject item(s):
+A sheet that wants a fresh ViewModel per open passes a random `key` to `koinViewModel(...)`.
+Remember that key, keyed on every subject item:
 
 ```kotlin
 val viewModelKey = remember(movie) { nextInt().toString() }
@@ -120,14 +120,10 @@ MovieDetailsListsView(
 )
 ```
 
-- **Never inline the key**: `koinViewModel(key = nextInt().toString(), …)` generates a new key on
-  every recomposition — any parent state change silently spawns a brand-new ViewModel mid-flight,
-  re-running `init` loads and wiping in-progress UI state (e.g. an optimistic toggle reverting when
-  another ViewModel reacts to the change and recomposes the screen).
-- `remember(item) { nextInt().toString() }` keeps the key stable while the sheet is open, and
-  regenerates it per open: the item goes `null` on dismiss, so the `remember` key changes on the
-  next open and a fresh ViewModel is created.
-- Multiple subjects → all of them are remember keys: `remember(show, episode) { … }`.
+- **Never inline the key** (lint: `UnrememberedViewModelKey`). `key = nextInt().toString()` makes a
+  new ViewModel on every recomposition: `init` loads re-run and in-progress UI state is wiped.
+- The item goes `null` on dismiss, so the next open gets a new key and a fresh ViewModel.
+- Multiple subjects are all remember keys: `remember(show, episode) { … }`.
 
 ## CompositionLocal
 
@@ -154,7 +150,7 @@ Use `staticCompositionLocalOf` when value constant for provider lifetime; `compo
 - **Never** read `mutableStateOf` from outside composition without `snapshotFlow`.
 - Need the hosting `Activity` (finish, window, permissions)? Use `LocalActivity.current`
   (`androidx.activity.compose`). Never cast `LocalContext.current as Activity`: the context can be
-  a `ContextWrapper`, so the cast fails or returns null.
+  a `ContextWrapper`, so the cast fails or returns null (lint: Konsist `PlatformBoundariesTest`).
 
 ## Compose stability
 

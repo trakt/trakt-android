@@ -22,6 +22,7 @@ paths:
 | `:common`    | `com.android.library`       | Domain models, networking, DI, theme tokens   |
 | `:resources` | `com.android.library`       | Strings, drawables, locale variants           |
 | `:buildSrc`  | `kotlin-dsl`                | Gradle plugins (e.g., `ValidateStringPlaceholdersTask`) |
+| `lint/`      | `kotlin.jvm`, own build     | detekt rules and Konsist tests for project rules |
 
 ## Dependency direction (hard rule)
 
@@ -113,10 +114,44 @@ After migration, each module's `build.gradle.kts` = ~10 lines of convention plug
 
 Element X Android's [`plugins/`](https://github.com/element-hq/element-x-android/tree/develop/plugins) shows alternative: small plugins delegating to `extension/` folder of helpers (`androidConfig`, `composeConfig`, `setupKover`). Either fine; pick one, stay consistent.
 
+## Project lint checks (`lint/`)
+
+`lint/` is a standalone Gradle build with its own `settings.gradle.kts`. Run with `-p lint`, it
+needs no secrets or Android configuration and finishes in seconds. It shares
+`gradle/libs.versions.toml`. The root `settings.gradle.kts` adds it with `includeBuild("lint")`
+only so Android Studio indexes it. No app task depends on it.
+
+```bash
+./gradlew -p lint check            # detekt + rule tests + architecture tests
+./gradlew -p lint detekt           # detekt only
+./gradlew -p lint detektBaseline   # rewrite the baseline, see below
+```
+
+| Path                       | Role                                                                 |
+| -------------------------- | -------------------------------------------------------------------- |
+| `lint/detekt.yml`          | detekt config. Only rules that enforce `.agents/rules/` are active.  |
+| `lint/rules/`              | Custom detekt rules (the `trakt` rule set) and their tests.          |
+| `lint/architecture/`       | Konsist tests: file locations, naming, bindings, module boundaries.  |
+| `lint/detekt-baseline.xml` | Findings that existed when a rule was added.                         |
+
+- detekt runs through its CLI in light mode: syntax only, no type resolution. Rules that need
+  types are not available.
+- **The baseline never grows from a PR.** Fix a new finding, or suppress it on the declaration
+  with `@Suppress("RuleName")` when the rule allows an exception. Run `detektBaseline` only to
+  shrink the baseline after fixing findings, or when a new rule lands.
+- Konsist tests have no baseline. They cover rules with zero violations.
+- A new rule in `.agents/rules/` that a machine can check ships with its check: a detekt rule when
+  existing code needs a baseline, a Konsist test otherwise.
+- Rule files mark an enforced rule with `(lint: RuleName)`. Keep the rule to one line there: the
+  lint message carries the detail. `lint/detekt.yml` lists every active rule.
+- CI: `.github/workflows/lint.yml` runs `./gradlew -p lint check` and the build file check on every
+  pull request and on `main`. `pull_request_conventions.yml` checks the pull request title, body
+  and branch name, and the session `KEY_VERSION` bump. The scripts live in `.github/scripts/`.
+
 ## Lint
 
-Android Lint is not set up yet: no `lint-baseline.xml`, no `lint.xml`, no lint step in CI. ktlint is
-the only automated check today (see "Formatting pipeline").
+Android Lint is not set up yet: no `lint-baseline.xml`, no `lint.xml`, no lint step in CI. ktlint
+(see "Formatting pipeline") and the `lint/` build are the automated checks today.
 
 Target per-module setup, once Android Lint is adopted:
 
@@ -131,7 +166,7 @@ Target per-module setup, once Android Lint is adopted:
 ## Formatting pipeline
 
 Today: the standalone `ktlint` CLI, run from the repo root (`ktlint` to check, `ktlint -F` to fix).
-CI runs the pinned 1.7.1 binary in the `verify-lint` job of `.github/workflows/master.yml`, and
+CI runs a pinned binary in the `verify-lint` job of `.github/workflows/lint.yml`, and
 `.githooks/pre-push` mirrors it locally. No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` /
 `ktlintCheck` do not exist.
 

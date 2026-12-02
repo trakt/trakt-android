@@ -259,9 +259,6 @@ internal class MediaCommentsViewModel(
         collapse.set(collapsed)
     }
 
-    val events: Flow<CommentTranslationEvent>
-        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
-
     val state = combine(
         itemsState,
         filterState,
@@ -292,6 +289,9 @@ internal class MediaCommentsViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    val events: Flow<CommentTranslationEvent>
+        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
 }
 
 private val CommentsMedia.collapsingKey: CollapsingKey

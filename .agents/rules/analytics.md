@@ -84,7 +84,7 @@ implementation/
 - **Constructor injection** of `Analytics` into ViewModels, use-cases and workers. No
   `koinInject<Analytics>()` in composables, no `GlobalContext` lookups.
 - **Never call a backend directly.** No `Firebase.analytics`, `HalEngine` or `HalSendWorker`
-  usage outside `firebase/analytics/`.
+  usage outside `firebase/analytics/` (lint: Konsist `PlatformBoundariesTest`).
 - Calls are fire-and-forget and non-suspending. Don't wrap them in `launch` or `try`.
 - Side effects at the edges: log from ViewModels, use-cases or workers, never from composables,
   mappers or state types.
@@ -103,7 +103,7 @@ init {
 }
 ```
 
-- `screenName` is lowercase `snake_case`: `home`, `show_details`, `all_watchlist`.
+- `screenName` is lowercase `snake_case`: `home`, `show_details`, `all_watchlist` (lint: Konsist `ConventionsTest`).
 - "All" list screens use the `all_<section>` prefix.
 - HAL sends a route, not the name. `HalRoutes.kt` maps screens shared with trakt-web to the web
   SvelteKit route template (`movie_details` to `/movies/[slug]`), so page views line up across

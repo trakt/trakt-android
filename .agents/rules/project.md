@@ -11,14 +11,13 @@ applyTo: '**'
 
 Trakt Android codebase. Phone + Android TV, Compose-first, Kotlin 2.x, Gradle KTS with version catalogue, OpenAPI-generated client.
 
-- **Language**: Kotlin 2.3.x. `kotlin.code.style=official` set in `gradle.properties`.
+- **Versions**: `gradle/libs.versions.toml` is the source of truth for Kotlin, AGP, SDK levels, the Compose BOM and every library. This file names major lines only, so read the catalogue for an exact version.
+- **Language**: Kotlin 2. `kotlin.code.style=official` set in `gradle.properties`.
 - **JVM target**: 11 (`jvmToolchain(11)`).
 - **UI**: Jetpack Compose for **everything**. Material 3 + adaptive window size classes. No XML layouts, no Fragments, no `AppCompatActivity` views.
-- **Compose BOM**: `2026.05.00` (Material3 `1.5.0-alpha19`).
-- **Min SDK 28, Compile/Target SDK 37, AGP 9.2.x.**
 - **Async**: Coroutines + Flow. No RxJava, no `LiveData` in new code.
-- **DI**: Koin 4.2.x (module DSL). No Hilt, no Dagger — codebase intentionally standardised on Koin.
-- **Networking**: Ktor 3.4.x client with OkHttp engine. API surface generated from `openapi/openapi.json` via `openapi-generator` Gradle plugin. Generated sources land in `build/generate-resources/`.
+- **DI**: Koin 4 (module DSL). No Hilt, no Dagger — codebase intentionally standardised on Koin.
+- **Networking**: Ktor 3 client with OkHttp engine. API surface generated from `openapi/openapi.json` via `openapi-generator` Gradle plugin. Generated sources land in `build/generate-resources/`.
 - **Persistence**: DataStore (Preferences) + entity caches. No SharedPreferences in new code, no Realm, no SQLDelight.
 - **Images**: Coil 3 (`io.coil-kt.coil3`) with Ktor 3 engine adapter and SVG decoder.
 - **Serialization**: kotlinx.serialization for protobuf and typed navigation routes; Moshi for OpenAPI-generated DTOs.
@@ -52,6 +51,7 @@ trakt-android/
 │       └── ui/              # cross-platform Compose primitives
 ├── resources/           # com.android.library — strings, drawables, i18n
 ├── buildSrc/            # ValidateStringPlaceholdersTask + future plugins
+├── lint/                # standalone Gradle build: detekt rules + Konsist tests
 ├── external/            # third-party drop-in source
 ├── openapi/             # openapi.json spec + generator config
 ├── gradle/libs.versions.toml
@@ -121,9 +121,9 @@ chore(i18n): translations updates from CrowdIn
 
 ## Logging
 
-- **Timber for all logging.** Never `android.util.Log.*` directly.
-- **Lazy formatting**: `Timber.d("user=%s", user.id)` — Timber elides formatting when log level disabled. Never `Timber.d("user=" + user.id)` or string-interpolation (`Timber.d("user=${user.id}")`) for messages built every call.
-- **Tag implicitly** via calling class. Avoid `Timber.tag("X")` except inside helper utilities that lose class context.
+- **Timber for all logging**, never `android.util.Log` (lint: `ForbiddenImport`).
+- **Lazy formatting**: `Timber.d("user=%s", user.id)`. No string templates or concatenation in the message (lint: `TimberStringTemplate`).
+- **Tag implicitly** via calling class. `Timber.tag("X")` only inside helpers that lose class context (lint: `ForbiddenCall`).
 - **Never log secrets, tokens, OAuth codes, refresh tokens, or request/response bodies** that may include any. Trakt IDs (movie IDs, show IDs, slugs, list IDs) safe to log. User emails / display names **not** — PII.
 - `Timber.plant()` only in debug builds; release builds plant Crashlytics tree forwarding `WARN`+ to Firebase Crashlytics. Wired in `TraktApplication.setupTimber()`.
 
@@ -131,8 +131,30 @@ chore(i18n): translations updates from CrowdIn
 
 - **Build**: `./gradlew :app:assembleDebug`, `./gradlew :tv:assembleDebug`.
 - **Format**: `ktlint -F` from the repo root (standalone CLI, honours `.editorconfig`). No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` / `ktlintCheck` do not exist.
-- **Lint**: `ktlint` from the repo root. CI runs the pinned 1.7.1 binary in the `verify-lint` job of `.github/workflows/master.yml`; `.githooks/pre-push` mirrors it locally.
+- **Lint**: `ktlint` from the repo root. CI runs a pinned binary in the `verify-lint` job of `.github/workflows/lint.yml`, on every pull request and on `main`; `.githooks/pre-push` mirrors it locally.
+- **Project lint checks**: `./gradlew -p lint check` runs detekt and the Konsist architecture tests. CI runs it in `.github/workflows/lint.yml`. See "Verification" below and "Project lint checks" in `packages.md`.
 - **OpenAPI regeneration**: `./gradlew openApiGenerate` rebuilds client from `openapi/openapi.json` — committed generated sources stay in step.
 - **i18n sync**: Crowdin → `resources/src/main/res/values-*/strings.xml` via `.github/workflows/i18n_sync.yml`.
 - **Releases**: Fastlane (`fastlane/`) — 6 lanes covering Firebase distribution + Play Store internal/production tracks.
 - **GitHub / remote git**: always go through `gh`. Use `gh` for PRs, issues, releases and API calls. For remote git operations (`fetch`, `pull`, `push`, tags) authenticate via `gh` credentials over HTTPS instead of SSH: `git -c credential.helper='!gh auth git-credential' push https://github.com/trakt/trakt-android.git <ref>`.
+
+## Verification
+
+Run all three after changing Kotlin or Gradle files, before calling work done, committing or
+opening a PR. Report each result.
+
+1. `ktlint` from the repo root. Fix with `ktlint -F`.
+2. `./gradlew -p lint check`: the project lint checks. Runs in seconds.
+3. `./gradlew :app:compileInternalDebugKotlin`: compiles `app`, `tv` and `common`.
+
+When a project lint check fails:
+
+- **Fix the code.** The message names the rule and usually the replacement. Rules marked
+  `(lint: RuleName)` in these files are enforced. `lint/detekt.yml` lists the detekt rules and
+  `lint/architecture/` holds the Konsist tests.
+- **Never hide a finding in the baseline.** Do not run `detektBaseline` or edit
+  `lint/detekt-baseline.xml` to make a failure pass. The baseline only shrinks.
+- **`@Suppress("RuleName")`** goes on the declaration, only for a real exception, with a one-line
+  comment that gives the reason.
+- **A baselined line reports again once it is edited or moved.** Fix that finding in the same
+  change.

@@ -12,6 +12,13 @@
                   <project path="$PROJECT_DIR$/buildSrc" />
                 </projects>
               </build>
+              <build path="$PROJECT_DIR$/lint" name="trakt-lint">
+                <projects>
+                  <project path="$PROJECT_DIR$/lint" />
+                  <project path="$PROJECT_DIR$/lint/architecture" />
+                  <project path="$PROJECT_DIR$/lint/rules" />
+                </projects>
+              </build>
             </builds>
           </compositeBuild>
         </compositeConfiguration>
@@ -24,6 +31,9 @@
             <option value="$PROJECT_DIR$/app" />
             <option value="$PROJECT_DIR$/buildSrc" />
             <option value="$PROJECT_DIR$/common" />
+            <option value="$PROJECT_DIR$/lint" />
+            <option value="$PROJECT_DIR$/lint/architecture" />
+            <option value="$PROJECT_DIR$/lint/rules" />
             <option value="$PROJECT_DIR$/resources" />
             <option value="$PROJECT_DIR$/tv" />
           </set>

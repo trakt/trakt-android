@@ -79,7 +79,7 @@ Rules:
 
 - **One public `class <Feature>RemoteSource` per feature. No interface.** A single-implementation
   interface + `*ApiClient` pair adds a file and a Koin `bind` for nothing. Introduce an interface
-  only when a second implementation actually exists.
+  only when a second implementation actually exists (lint: Konsist `DataLayerTest`).
 - **Never in `:app`, `:tv` or a feature folder.** New endpoints go into the shared class in
   `data/remote/`, even when only one platform calls them today.
 - **Hand-written DTOs** (endpoints the OpenAPI spec lacks) go to `data/dto/` for responses and
@@ -110,8 +110,9 @@ Rules:
 ## DTO → domain mapping
 
 The domain model owns its mapping through a `companion object { fun fromDto(...) }`. No separate
-mapper files (`*Mapper.kt`, `mapTo*.kt`) and no `Dto.toDomain()` extension functions. See
-`Comment.fromDto`, `Ids.fromDto`.
+mapper files (`*Mapper.kt`, `mapTo*.kt`) and no `Dto.toDomain()` extension functions (lint: Konsist `DataLayerTest`). `fromDto`
+stays pure: not `suspend`, no logging, no blocking calls (lint: `FromDtoPurity`). See `Comment.fromDto`,
+`Ids.fromDto`.
 
 ```kotlin
 // common/.../model/Movie.kt
@@ -238,7 +239,7 @@ object TraktDurations {
 }
 ```
 
-Never cache for `Duration.INFINITE`.
+Never cache for `Duration.INFINITE` (lint: Konsist `PlatformBoundariesTest`).
 
 ## Quick checklist
 

@@ -36,9 +36,6 @@ internal class TodayWatchedViewModel(
     private val isWatchedState = MutableStateFlow(initialState.isWatched)
     private val loadingState = MutableStateFlow(initialState.loading)
 
-    private val eventsFlow = MutableSharedFlow<TodayWatchedEvent>(replay = 0)
-    val events = eventsFlow.asSharedFlow()
-
     private val mediaType: String
         get() = when (item) {
             is TodayForYouItem.UpNext -> "episode"
@@ -111,4 +108,7 @@ internal class TodayWatchedViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    private val eventsFlow = MutableSharedFlow<TodayWatchedEvent>(replay = 0)
+    val events = eventsFlow.asSharedFlow()
 }

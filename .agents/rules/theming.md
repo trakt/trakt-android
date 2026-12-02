@@ -76,7 +76,7 @@ named `val` (or a token) for clarity.
   surface,
   adaptive accent). Those → **add a token** to `TraktColors` with light/dark variants.
 - `MaterialTheme.colorScheme.primary` direct reads (use Trakt token). Material 3 colour scheme wired
-  underneath; consumers go through `TraktTheme.colors`.
+  underneath; consumers go through `TraktTheme.colors` (lint: Konsist `PlatformBoundariesTest`).
 - `colorResource(R.color.…)` for design-system colours. Colour resources OK for legacy values also
   referenced from XML (notifications, app icon); new tokens live in theme.
 
@@ -206,13 +206,13 @@ spacing — use tokens, don't hard-code `64.dp`.
 ## Accessibility
 
 - Touch targets ≥ 48dp on phone, ≥ focus-safe size on TV.
-- **Never add content descriptions or semantics on your own.** No `Modifier.semantics { … }`,
-  `clearAndSetSemantics`, `Role`, or non-null `contentDescription` unless the user explicitly asks.
-  Default to `contentDescription = null` for `Icon` / `Image`. Don't add new strings just to label
-  elements for accessibility.
+- **Never add content descriptions or semantics on your own** (lint: `AccessibilitySemantics`).
+  Default to `contentDescription = null`. When the user explicitly asks for one, add it and
+  suppress the rule on that declaration. Don't add new strings just to label elements.
 - Animations respect reduced motion when system preferences indicate it.
 - **No overscroll effect on vertical scrollables.** Pass `overscrollEffect = null` to every
-  vertical `LazyColumn`, `LazyVerticalGrid` and `verticalScroll(...)`, on screens and in sheets.
+  vertical `LazyColumn`, `LazyVerticalGrid` and `verticalScroll(...)`, on screens and in sheets
+  (lint: `MissingOverscrollEffect`).
 - Contrast: WCAG AA. Token palette enforces this; don't fight with one-off colours.
 
 ## Quick checklist
@@ -222,11 +222,10 @@ spacing — use tokens, don't hard-code `64.dp`.
 - [ ] Spacing via `TraktTheme.spacing.*` — no `padding(16.dp)`
 - [ ] Sizes via `TraktTheme.size.*` — no `Modifier.size(64.dp)` magic
 - [ ] Filter chips on full screens use `height = 32.dp` unless the design says otherwise
-- [ ] Typography via `TraktTheme.typography.*` — no inline `TextStyle`
-- [ ] Images via Coil 3 + `R.drawable.*`, never Glide/Fresco/Picasso
 - [ ] Light / dark variants exist for every new token
 - [ ] New previews use `@PreviewTraktLightDark` + `TraktThemePreview { }`
 - [ ] Animations honour reduced-motion
-- [ ] Vertical scrollables pass `overscrollEffect = null`
 - [ ] Sheet content: panels, cards and skeletons use sheet tokens, not `panelCardContainer`
-- [ ] No content descriptions or semantics added unless explicitly requested
+
+Lint covers the rest: inline text styles (`InlineTextStyle`), the preview theme wrapper
+(`PreviewThemeWrapper`), overscroll, content descriptions and banned image libraries.

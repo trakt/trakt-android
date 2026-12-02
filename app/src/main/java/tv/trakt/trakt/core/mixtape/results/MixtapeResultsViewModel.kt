@@ -75,9 +75,6 @@ internal class MixtapeResultsViewModel(
     private val errorState = MutableStateFlow(initialState.error)
     private val swipeHintState = MutableStateFlow(initialState.swipeHint)
 
-    private val eventsFlow = MutableSharedFlow<MixtapeResultsEvent>(replay = 0)
-    val events = eventsFlow.asSharedFlow()
-
     private val pendingKeeps = mutableSetOf<Job>()
     private var lastMove: MixtapeMove? = null
 
@@ -335,4 +332,7 @@ internal class MixtapeResultsViewModel(
         started = WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    private val eventsFlow = MutableSharedFlow<MixtapeResultsEvent>(replay = 0)
+    val events = eventsFlow.asSharedFlow()
 }

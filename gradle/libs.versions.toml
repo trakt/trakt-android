@@ -58,6 +58,11 @@ junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
 
+# Static Analysis
+
+detekt = "2.0.0-alpha.7"
+konsist = "0.18.1"
+
 [libraries]
 android-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 android-billing = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "billing" }
@@ -139,6 +144,11 @@ kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "ko
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 
+detekt-cli = { group = "dev.detekt", name = "detekt-cli", version.ref = "detekt" }
+detekt-api = { group = "dev.detekt", name = "detekt-api", version.ref = "detekt" }
+detekt-test = { group = "dev.detekt", name = "detekt-test", version.ref = "detekt" }
+konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist" }
+
 [bundles]
 androidx-media3 = [
     "androidx-media3-exoplayer",
@@ -153,5 +163,6 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 openapi-generator = { id = "org.openapi.generator", version.ref = "openapi" }
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlytics" }

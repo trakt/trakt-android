@@ -1,6 +1,7 @@
-name: Main Flow
+name: Lint
 
 on:
+  pull_request:
   push:
     branches:
       - main
@@ -9,8 +10,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   verify-lint:
+    name: Project Ktlint
     runs-on: ubuntu-latest
     steps:
       - name: Set up JDK 17
@@ -37,3 +42,25 @@ jobs:
 
       - name: Run ktlint
         run: ./ktlint
+
+  project-rules:
+    name: Project Lint Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run detekt and architecture tests
+        run: ./gradlew -p lint check
+
+      - name: Check build conventions
+        run: .github/scripts/check_build_conventions.sh

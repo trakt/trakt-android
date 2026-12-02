@@ -35,9 +35,6 @@ internal class CommentTranslationDownloadViewModel(
         translationsStore.cancelDownload()
     }
 
-    val events: Flow<CommentTranslationEvent>
-        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
-
     val state = combine(
         translationsStore.pendingDownload,
     ) { state ->
@@ -49,4 +46,7 @@ internal class CommentTranslationDownloadViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    val events: Flow<CommentTranslationEvent>
+        field = MutableSharedFlow<CommentTranslationEvent>(replay = 0)
 }

@@ -96,9 +96,6 @@ internal class MixtapeViewModel(
     private val retriesState = MutableStateFlow<PersistentMap<MixtapePicker.Kind, Int>>(persistentMapOf())
     private val mixingState = MutableStateFlow(initialState.mixing)
 
-    private val eventsFlow = MutableSharedFlow<MixtapeEvent>(replay = 0)
-    val events = eventsFlow.asSharedFlow()
-
     private val requestedVectorIds = mutableSetOf<TraktId>()
     private val pickerHold = MixtapePickerHold()
     private var reportedNoFits: Pair<MediaType, List<TraktId>>? = null
@@ -452,4 +449,7 @@ internal class MixtapeViewModel(
             started = WhileSubscribed(5_000),
             initialValue = initialState,
         )
+
+    private val eventsFlow = MutableSharedFlow<MixtapeEvent>(replay = 0)
+    val events = eventsFlow.asSharedFlow()
 }

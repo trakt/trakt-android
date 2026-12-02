@@ -378,7 +378,9 @@ class SearchViewModel internal constructor(
                 searchResultState.update(::mapLikeResults)
                 popularResultState.update(::mapLikeResults)
             } catch (error: Exception) {
-                Timber.recordError(error)
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
             }
         }
     }
@@ -571,7 +573,9 @@ class SearchViewModel internal constructor(
                     query = inputState.value.query,
                 )
             } catch (error: Exception) {
-                Timber.recordError(error)
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
             }
         }
     }
@@ -587,7 +591,9 @@ class SearchViewModel internal constructor(
                     query = inputState.value.query,
                 )
             } catch (error: Exception) {
-                Timber.recordError(error)
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
             }
         }
     }
@@ -603,7 +609,9 @@ class SearchViewModel internal constructor(
                     query = inputState.value.query,
                 )
             } catch (error: Exception) {
-                Timber.recordError(error)
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
             }
         }
     }
@@ -619,7 +627,9 @@ class SearchViewModel internal constructor(
                     query = inputState.value.query,
                 )
             } catch (error: Exception) {
-                Timber.recordError(error)
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
             }
         }
     }

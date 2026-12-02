@@ -107,7 +107,7 @@ Main thread, per issue:
 
    Do not spawn agents. Do not touch other issues or the board. Do not monitor Codex reviews.
    When done, reply with: branch, PR URL or "none", what changed in plain words, what was already
-   in place, deviations from web, tracking decision and event names, compile and ktlint results,
+   in place, deviations from web, tracking decision and event names, compile, ktlint and lint check results,
    blockers, and the effort JSON line if one was produced.
    ```
 3. **Wait for it.** Do not start the next issue until it returns.
@@ -157,6 +157,9 @@ come from the prompt.
    - If compile fails on missing generated API types, run `openApiGenerate` with the same log
      pattern, then compile again.
    - Lint: the Gradle `ktlintCheck` task is not wired. Run the CLI on changed files: `ktlint -F $(git diff --name-only origin/main; git ls-files -o --exclude-standard)`, then `ktlint` again to confirm it is clean.
+   - Project lint checks: `./gradlew -q -p lint check > "$S/lintN.log" 2>&1; echo "exit=$?"`, then
+     the same `grep` on `$S/lintN.log`. On failure fix the code. Never run `detektBaseline` or edit
+     `lint/detekt-baseline.xml` to make it pass. See "Verification" in `project.md`.
    - Fix all errors before committing. Do not claim device testing that did not happen.
 10. **Commit.** Follow `commits.md`: Conventional Commits, body explains why, `Refs: #N` footer, no
    AI attribution, no em-dashes.
@@ -261,7 +264,7 @@ Build it from the `$S/resultN.md` summaries. Lead with the result. Per issue: li
   would also count every later issue.
 - Codex effort, when monitored: tokens per PR, kept apart from the build effort above. Pass every
   window of that PR: `--window` once per line of `$S/codexN-windows.txt`.
-- Verified: compile and ktlint per branch.
+- Verified: compile, ktlint and project lint checks per branch.
 - Not verified: device or emulator runs, unless done.
 - Blockers: missing scopes, issues not on the board, anything skipped, and branches left with uncommitted changes.
 - Board status of each issue.

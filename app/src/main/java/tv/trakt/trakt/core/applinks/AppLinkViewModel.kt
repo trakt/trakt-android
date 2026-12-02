@@ -125,9 +125,6 @@ internal class AppLinkViewModel(
         loadingState.update { Idle }
     }
 
-    val events: Flow<AppLinkEvent>
-        field = MutableSharedFlow<AppLinkEvent>(replay = 0)
-
     val state = combine(
         loadingState,
     ) { state ->
@@ -139,4 +136,7 @@ internal class AppLinkViewModel(
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    val events: Flow<AppLinkEvent>
+        field = MutableSharedFlow<AppLinkEvent>(replay = 0)
 }
