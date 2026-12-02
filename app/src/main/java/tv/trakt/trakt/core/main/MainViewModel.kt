@@ -2,10 +2,6 @@
 
 package tv.trakt.trakt.core.main
 
-import android.content.Context
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.play.core.appupdate.AppUpdateManager
@@ -50,10 +46,7 @@ import tv.trakt.trakt.core.auth.ConfigAuth
 import tv.trakt.trakt.core.auth.model.AuthorizationException
 import tv.trakt.trakt.core.auth.model.toLoginFailureCode
 import tv.trakt.trakt.core.auth.usecase.AuthorizeUserUseCase
-import tv.trakt.trakt.core.auth.usecase.authCodeKey
-import tv.trakt.trakt.core.auth.usecase.authRedirectUriKey
-import tv.trakt.trakt.core.auth.usecase.codeVerifierKey
-import tv.trakt.trakt.core.auth.usecase.forceLoginKey
+import tv.trakt.trakt.core.auth.usecase.ObserveAuthCodeUseCase
 import tv.trakt.trakt.core.checkin.data.CheckInManager
 import tv.trakt.trakt.core.checkin.model.CheckInState
 import tv.trakt.trakt.core.featureflags.model.FeatureFlag
@@ -62,9 +55,7 @@ import tv.trakt.trakt.core.home.sections.monthreview.usecases.MonthReviewBannerU
 import tv.trakt.trakt.core.main.usecases.DismissWelcomeUseCase
 import tv.trakt.trakt.core.main.usecases.InstallPromptUseCase
 import tv.trakt.trakt.core.main.usecases.YearInReviewBannerUseCase
-import tv.trakt.trakt.core.notifications.data.work.ScheduleNotificationsWorker
-import tv.trakt.trakt.core.notifications.data.work.mir.ScheduleMonthReviewNotificationWorker
-import tv.trakt.trakt.core.notifications.push.data.work.SyncPushTokenWorker
+import tv.trakt.trakt.core.notifications.usecases.ScheduleNotificationsUseCase
 import tv.trakt.trakt.core.ratings.rateprompt.RatePromptManager
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptState
 import tv.trakt.trakt.core.summary.livingposter.usecases.GetLivingPosterUseCase
@@ -81,11 +72,11 @@ private const val MONTH_REVIEW_NOTIFICATION_SOURCE = "mir-notification"
 
 @OptIn(FlowPreview::class)
 internal class MainViewModel(
-    private val appContext: Context,
+    private val scheduleNotificationsUseCase: ScheduleNotificationsUseCase,
     private val sessionManager: SessionManager,
     private val checkInManager: CheckInManager,
     private val ratePromptManager: RatePromptManager,
-    private val authorizePreferences: DataStore<Preferences>,
+    private val observeAuthCodeUseCase: ObserveAuthCodeUseCase,
     private val authorizeUseCase: AuthorizeUserUseCase,
     private val getUserUseCase: LoadUserProfileUseCase,
     private val logoutUseCase: LogoutUserUseCase,
@@ -155,27 +146,17 @@ internal class MainViewModel(
 
     private fun observeAuthCode() {
         viewModelScope.launch {
-            authorizePreferences.data.collect { preferences ->
-                preferences[authCodeKey]?.let { code ->
-                    val codeVerifier = preferences[codeVerifierKey]
-                    val redirectUri = preferences[authRedirectUriKey] ?: ConfigAuth.OAUTH_REDIRECT_URI
-                    authorizePreferences.edit {
-                        it.remove(authCodeKey)
-                        it.remove(codeVerifierKey)
-                        it.remove(authRedirectUriKey)
-                        it.remove(forceLoginKey)
-                    }
-
-                    if (codeVerifier == null) {
-                        val error = IllegalStateException("Missing PKCE code verifier")
-                        analytics.logLoginFailed("missing_verifier")
-                        errorState.update { AuthorizationException(error) }
-                        Timber.recordError(error)
-                        return@collect
-                    }
-
-                    authorizeUser(code, codeVerifier, redirectUri)
+            observeAuthCodeUseCase.observe().collect { pending ->
+                val codeVerifier = pending.codeVerifier
+                if (codeVerifier == null) {
+                    val error = IllegalStateException("Missing PKCE code verifier")
+                    analytics.logLoginFailed("missing_verifier")
+                    errorState.update { AuthorizationException(error) }
+                    Timber.recordError(error)
+                    return@collect
                 }
+
+                authorizeUser(pending.code, codeVerifier, pending.redirectUri)
             }
         }
     }
@@ -355,14 +336,11 @@ internal class MainViewModel(
     }
 
     fun loadNotifications() {
-        ScheduleNotificationsWorker.schedule(
-            appContext = appContext,
+        scheduleNotificationsUseCase.schedule(
             forceRemote = true,
         )
-        ScheduleMonthReviewNotificationWorker.schedule(
-            appContext = appContext,
-        )
-        SyncPushTokenWorker.schedule(appContext)
+        scheduleNotificationsUseCase.scheduleMonthReview()
+        scheduleNotificationsUseCase.syncPushToken()
     }
 
     fun openMonthReviewNotification(month: YearMonth) {
@@ -387,7 +365,7 @@ internal class MainViewModel(
                 if (!sessionManager.isAuthenticated()) {
                     return@launch
                 }
-                checkInManager.checkActive(appContext)
+                checkInManager.checkActive()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.recordError(error)
@@ -443,7 +421,7 @@ internal class MainViewModel(
                     analytics.logUserLogin(source = ConfigAuth.redirectSource(redirectUri))
                     dismissPaywall(it)
                 }
-                SyncPushTokenWorker.schedule(appContext)
+                scheduleNotificationsUseCase.syncPushToken()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     analytics.logLoginFailed(error.toLoginFailureCode())
@@ -492,7 +470,7 @@ internal class MainViewModel(
     fun dismissCheckIn() {
         viewModelScope.launch {
             try {
-                checkInManager.stop(context = appContext)
+                checkInManager.stop()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.recordError(error)

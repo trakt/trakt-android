@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.shows.features.seasons.all.helpers
 
-import android.content.Context
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableMap
@@ -27,8 +26,7 @@ import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.reactions.Reaction
 import tv.trakt.trakt.common.model.reactions.ReactionsSummary
 import tv.trakt.trakt.core.reactions.data.ReactionSource
-import tv.trakt.trakt.core.reactions.data.work.DeleteReactionWorker
-import tv.trakt.trakt.core.reactions.data.work.PostReactionWorker
+import tv.trakt.trakt.core.reactions.usecases.ScheduleCommentReactionUseCase
 import tv.trakt.trakt.core.user.usecases.reactions.LoadUserReactionsUseCase
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -42,7 +40,7 @@ import kotlin.time.Duration.Companion.seconds
 @OptIn(FlowPreview::class)
 internal class SeasonReactionsController(
     private val scope: CoroutineScope,
-    private val appContext: Context,
+    private val scheduleReactionUseCase: ScheduleCommentReactionUseCase,
     private val getCommentReactionsUseCase: GetCommentReactionsUseCase,
     private val loadUserReactionsUseCase: LoadUserReactionsUseCase,
     private val sessionManager: SessionManager,
@@ -202,8 +200,7 @@ internal class SeasonReactionsController(
         if (!sessionManager.isAuthenticated()) {
             return
         }
-        PostReactionWorker.scheduleOneTime(
-            appContext = appContext,
+        scheduleReactionUseCase.post(
             commentId = commentId,
             reaction = reaction,
             source = ReactionSource.AllComments,
@@ -215,8 +212,7 @@ internal class SeasonReactionsController(
         if (!sessionManager.isAuthenticated()) {
             return
         }
-        DeleteReactionWorker.scheduleOneTime(
-            appContext = appContext,
+        scheduleReactionUseCase.delete(
             commentId = commentId,
             source = ReactionSource.AllComments,
             origin = origin,

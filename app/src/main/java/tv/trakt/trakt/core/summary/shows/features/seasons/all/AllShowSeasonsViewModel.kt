@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.shows.features.seasons.all
 
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -64,6 +63,8 @@ import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslatio
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
 import tv.trakt.trakt.core.comments.model.CommentsFilter
 import tv.trakt.trakt.core.comments.usecases.GetCommentsLanguageUseCase
+import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
+import tv.trakt.trakt.core.reactions.usecases.ScheduleCommentReactionUseCase
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.helpers.SeasonRatingController
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.helpers.SeasonReactionsController
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.navigation.AllShowSeasonsDestination
@@ -85,7 +86,8 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(FlowPreview::class)
 internal class AllShowSeasonsViewModel(
     savedStateHandle: SavedStateHandle,
-    private val appContext: Context,
+    private val scheduleReactionUseCase: ScheduleCommentReactionUseCase,
+    private val scheduleRatingUseCase: ScheduleRatingUseCase,
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getSeasonsUseCase: GetShowSeasonsUseCase,
     private val getSeasonsPeopleUseCase: GetSeasonPeopleUseCase,
@@ -127,7 +129,7 @@ internal class AllShowSeasonsViewModel(
 
     private val reactions = SeasonReactionsController(
         scope = viewModelScope,
-        appContext = appContext,
+        scheduleReactionUseCase = scheduleReactionUseCase,
         getCommentReactionsUseCase = getCommentReactionsUseCase,
         loadUserReactionsUseCase = loadUserReactionsUseCase,
         sessionManager = sessionManager,
@@ -136,7 +138,7 @@ internal class AllShowSeasonsViewModel(
 
     private val rating = SeasonRatingController(
         scope = viewModelScope,
-        appContext = appContext,
+        scheduleRatingUseCase = scheduleRatingUseCase,
         loadUserRatingsUseCase = loadUserRatingsUseCase,
         sessionManager = sessionManager,
         dataChanges = dataChanges,

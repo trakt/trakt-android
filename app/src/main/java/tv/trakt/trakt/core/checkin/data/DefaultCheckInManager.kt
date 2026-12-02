@@ -62,6 +62,7 @@ private const val CHECK_IN_ACTION = "checkin"
 private const val CHECK_IN_FINISH_PERCENTAGE = 95L
 
 internal class DefaultCheckInManager(
+    private val appContext: Context,
     private val sessionManager: SessionManager,
     private val dataChanges: DataChanges,
     private val checkInRemoteSource: CheckInRemoteSource,
@@ -85,14 +86,12 @@ internal class DefaultCheckInManager(
         showId: TraktId,
         seasonEpisode: SeasonEpisode,
         origin: ChangeOrigin?,
-        context: Context,
     ) {
         mutex.withLock {
             startEpisodeLocked(
                 showId = showId,
                 seasonEpisode = seasonEpisode,
                 origin = origin,
-                context = context,
             )
         }
     }
@@ -101,7 +100,6 @@ internal class DefaultCheckInManager(
         showId: TraktId,
         seasonEpisode: SeasonEpisode,
         origin: ChangeOrigin?,
-        context: Context,
     ) {
         if (state.value.isActive()) {
             Timber.d("Another check-in is already active, skipping new episode check-in.")
@@ -146,7 +144,7 @@ internal class DefaultCheckInManager(
                 ).localized()
 
                 state.update { activeState }
-                startForegroundService(context, activeState)
+                startForegroundService(activeState)
                 analytics.progress.logCheckInStart(mediaType = "episode")
 
                 coroutineScope {
@@ -178,13 +176,11 @@ internal class DefaultCheckInManager(
     override suspend fun startMovie(
         movieId: TraktId,
         origin: ChangeOrigin?,
-        context: Context,
     ) {
         mutex.withLock {
             startMovieLocked(
                 movieId = movieId,
                 origin = origin,
-                context = context,
             )
         }
     }
@@ -192,7 +188,6 @@ internal class DefaultCheckInManager(
     private suspend fun startMovieLocked(
         movieId: TraktId,
         origin: ChangeOrigin?,
-        context: Context,
     ) {
         if (state.value.isActive()) {
             Timber.d("Another check-in is already active, skipping new movie check-in.")
@@ -232,7 +227,7 @@ internal class DefaultCheckInManager(
                 ).localized()
 
                 state.update { activeState }
-                startForegroundService(context, activeState)
+                startForegroundService(activeState)
                 analytics.progress.logCheckInStart(mediaType = "movie")
 
                 coroutineScope {
@@ -270,7 +265,7 @@ internal class DefaultCheckInManager(
         return state.value as? ActiveMovie
     }
 
-    override suspend fun checkActive(context: Context) {
+    override suspend fun checkActive() {
         if (!sessionManager.isAuthenticated()) {
             Timber.d("Not authenticated, skipping check-in stop.")
             return
@@ -282,11 +277,11 @@ internal class DefaultCheckInManager(
         }
 
         mutex.withLock {
-            checkActiveLocked(context)
+            checkActiveLocked()
         }
     }
 
-    private suspend fun checkActiveLocked(context: Context) {
+    private suspend fun checkActiveLocked() {
         lastCheckAt?.let { lastCheck ->
             if (now().minus(ACTIVE_CHECK_COOLDOWN) < lastCheck) {
                 Timber.d("Last check-in check was too recent, skipping redundant check.")
@@ -304,15 +299,15 @@ internal class DefaultCheckInManager(
                     dataChanges.notify(Kind.CheckIn)
                 }
 
-                stopLocked(origin = null, context = context)
+                stopLocked(origin = null)
                 Timber.d("No active check-ins / scrobbles found.")
                 return
             }
 
             if (response.endsAt() <= nowUtcInstant()) {
-                finishLocked(context)
+                finishLocked()
                 CheckInCompleteWorker.scheduleOneTime(
-                    appContext = context.applicationContext,
+                    appContext = appContext,
                     expiresAt = response.expiresAt.toInstant(),
                     isMovie = response.movie != null,
                 )
@@ -330,7 +325,7 @@ internal class DefaultCheckInManager(
 
                 val isNewMovie = state.value !is ActiveMovie || state.value.id != newState.id
                 if (isNewMovie || !CheckInService.isRunning) {
-                    startForegroundService(context, newState)
+                    startForegroundService(newState)
                 }
 
                 // Only update state if it's a different movie than currently stored
@@ -360,7 +355,7 @@ internal class DefaultCheckInManager(
 
                 val isNewEpisode = state.value !is ActiveEpisode || state.value.id != newState.id
                 if (isNewEpisode || !CheckInService.isRunning) {
-                    startForegroundService(context, newState)
+                    startForegroundService(newState)
                 }
 
                 // Only update state if it's a different episode than currently stored
@@ -387,19 +382,13 @@ internal class DefaultCheckInManager(
         }
     }
 
-    override suspend fun stop(
-        origin: ChangeOrigin?,
-        context: Context,
-    ) {
+    override suspend fun stop(origin: ChangeOrigin?) {
         mutex.withLock {
-            stopLocked(origin, context)
+            stopLocked(origin)
         }
     }
 
-    private suspend fun stopLocked(
-        origin: ChangeOrigin?,
-        context: Context,
-    ) {
+    private suspend fun stopLocked(origin: ChangeOrigin?) {
         if (!sessionManager.isAuthenticated()) {
             Timber.d("Not authenticated, skipping check-in stop.")
             return
@@ -413,7 +402,7 @@ internal class DefaultCheckInManager(
             cacheMarkerProvider.invalidate()
 
             currentState.analyticsType()?.let(analytics.progress::logCheckInStop)
-            CheckInService.stop(context.applicationContext)
+            CheckInService.stop(appContext)
 
             loadProgressIfNeeded(currentState)
             if (currentState != CheckInState.Idle) {
@@ -428,27 +417,27 @@ internal class DefaultCheckInManager(
         }
     }
 
-    override suspend fun finish(context: Context) {
+    override suspend fun finish() {
         mutex.withLock {
-            finishLocked(context)
+            finishLocked()
         }
     }
 
-    private suspend fun finishLocked(context: Context) {
+    private suspend fun finishLocked() {
         val currentState = state.value
         if (!currentState.isActive()) {
             return
         }
 
         state.update { CheckInState.Idle }
-        CheckInService.stop(context.applicationContext)
+        CheckInService.stop(appContext)
         cacheMarkerProvider.invalidate()
         dataChanges.notify(Kind.CheckIn)
 
         // The server marks the item watched only at expiresAt, so progress reloads then.
         currentState.expiresAt?.let { expiresAt ->
             CheckInCompleteWorker.scheduleOneTime(
-                appContext = context.applicationContext,
+                appContext = appContext,
                 expiresAt = expiresAt,
                 isMovie = currentState is ActiveMovie,
             )
@@ -488,10 +477,7 @@ internal class DefaultCheckInManager(
         }
     }
 
-    private fun startForegroundService(
-        context: Context,
-        state: CheckInState,
-    ) {
+    private fun startForegroundService(state: CheckInState) {
         val type = state.type
         val startedAt = state.startedAt
         val expiresAt = state.expiresAt
@@ -512,7 +498,7 @@ internal class DefaultCheckInManager(
                 }
                 is ActiveEpisode -> {
                     val seasonEpisode =
-                        context.getString(
+                        appContext.getString(
                             R.string.episode_footer_season_episode,
                             state.episode.season,
                             state.episode.number,
@@ -543,7 +529,7 @@ internal class DefaultCheckInManager(
         )
 
         CheckInService.start(
-            context = context,
+            context = appContext,
             data = data,
         )
     }

@@ -40,6 +40,7 @@ import tv.trakt.trakt.common.model.ifMovies
 import tv.trakt.trakt.common.model.ifShows
 import tv.trakt.trakt.common.model.pagination.Pagination
 import java.time.ZonedDateTime
+import kotlin.time.Duration.Companion.milliseconds
 
 @Suppress("UNCHECKED_CAST")
 internal class HomeWatchlistViewModel(
@@ -82,7 +83,7 @@ internal class HomeWatchlistViewModel(
     @OptIn(FlowPreview::class)
     private fun observeData() {
         dataChanges.observe(Kind.History)
-            .debounce(250)
+            .debounce(250.milliseconds)
             .onEach {
                 loadData(showLoading = false)
             }

@@ -30,6 +30,7 @@ import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Foreground
 import tv.trakt.trakt.common.model.MediaMode
 import java.time.ZonedDateTime
+import kotlin.time.Duration.Companion.milliseconds
 
 @Suppress("UNCHECKED_CAST")
 internal class HomeHistoryViewModel(
@@ -70,7 +71,7 @@ internal class HomeHistoryViewModel(
     @OptIn(FlowPreview::class)
     private fun observeData() {
         dataChanges.observe(Kind.History)
-            .debounce(250)
+            .debounce(250.milliseconds)
             .onEach {
                 loadData(showLoading = false)
             }

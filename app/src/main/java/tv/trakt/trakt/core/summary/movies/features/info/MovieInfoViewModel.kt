@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import tv.trakt.trakt.common.data.remote.ParentalGuideRemoteSource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -28,13 +27,14 @@ import tv.trakt.trakt.common.networking.MovieStatsDto
 import tv.trakt.trakt.core.summary.movies.features.info.usecase.GetMovieCrewUseCase
 import tv.trakt.trakt.core.summary.movies.features.info.usecase.GetMovieStatsUseCase
 import tv.trakt.trakt.core.summary.movies.features.info.usecase.GetMovieStudiosUseCase
+import tv.trakt.trakt.core.summary.usecases.GetParentalGuideUseCase
 
 internal class MovieInfoViewModel(
     private val movie: Movie,
     private val getStatsUseCase: GetMovieStatsUseCase,
     private val getStudiosUseCase: GetMovieStudiosUseCase,
     private val getCrewUseCase: GetMovieCrewUseCase,
-    private val parentalGuideSource: ParentalGuideRemoteSource,
+    private val getParentalGuideUseCase: GetParentalGuideUseCase,
 ) : ViewModel() {
     private val initialState = MovieInfoState()
 
@@ -116,7 +116,7 @@ internal class MovieInfoViewModel(
     private suspend fun loadParentalGuide() {
         try {
             parentalGuideState.update {
-                parentalGuideSource.getParentalGuide(
+                getParentalGuideUseCase.getParentalGuide(
                     type = MediaType.Movie,
                     mediaId = movie.ids.trakt,
                 )

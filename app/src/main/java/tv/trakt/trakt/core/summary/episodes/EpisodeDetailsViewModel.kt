@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.episodes
 
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -50,7 +49,7 @@ import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.checkin.data.CheckInManager
-import tv.trakt.trakt.core.ratings.data.work.PostRatingWorker
+import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsState.UserRatingsState
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeDirectorUseCase
 import tv.trakt.trakt.core.summary.episodes.features.socials.GetEpisodeSocialsUseCase
@@ -66,7 +65,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(FlowPreview::class)
 internal class EpisodeDetailsViewModel(
     savedStateHandle: SavedStateHandle,
-    private val appContext: Context,
+    private val scheduleRatingUseCase: ScheduleRatingUseCase,
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getEpisodeDetailsUseCase: GetEpisodeDetailsUseCase,
     private val getEpisodeDirectorUseCase: GetEpisodeDirectorUseCase,
@@ -395,7 +394,6 @@ internal class EpisodeDetailsViewModel(
                     showId = showId,
                     seasonEpisode = seasonEpisode,
                     origin = origin,
-                    context = appContext,
                 )
 
                 val progress = loadProgressUseCase.loadShowsProgress()
@@ -543,8 +541,7 @@ internal class EpisodeDetailsViewModel(
                 )
             }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = episodeId,
                 mediaType = Episode,
                 rating = newRating,
@@ -577,8 +574,7 @@ internal class EpisodeDetailsViewModel(
                 )
             }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = episodeId,
                 mediaType = Episode,
                 rating = 0, // A rating of 0 indicates removal of rating

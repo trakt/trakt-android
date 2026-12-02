@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.ratings.rateprompt.ui
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.FlowPreview
@@ -31,16 +30,17 @@ import tv.trakt.trakt.common.helpers.errors.GlobalErrorsManager
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
-import tv.trakt.trakt.core.ratings.data.work.PostRatingWorker
 import tv.trakt.trakt.core.ratings.rateprompt.RatePromptManager
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptState
+import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import java.time.Instant
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class RatePromptViewModel(
     private val media: RatePromptMedia,
-    private val appContext: Context,
+    private val scheduleRatingUseCase: ScheduleRatingUseCase,
     private val sessionManager: SessionManager,
     private val ratePromptManager: RatePromptManager,
     private val updateMovieFavoritesUseCase: UpdateMovieFavoritesUseCase,
@@ -66,7 +66,7 @@ internal class RatePromptViewModel(
     private fun observeRatePrompt() {
         ratePromptManager.observe()
             .distinctUntilChanged()
-            .debounce(200)
+            .debounce(200.milliseconds)
             .onEach { state ->
                 ratePromptState.update { state }
             }
@@ -104,8 +104,7 @@ internal class RatePromptViewModel(
             ratingsState.update { newRating }
             dismissingState.update { nowUtcInstant() }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = media.id,
                 mediaType = media.mediaType,
                 rating = newRating,
@@ -130,8 +129,7 @@ internal class RatePromptViewModel(
             ratingsState.update { null }
             dismissingState.update { nowUtcInstant() }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = media.id,
                 mediaType = media.mediaType,
                 rating = 0, // A rating of 0 indicates removal of rating

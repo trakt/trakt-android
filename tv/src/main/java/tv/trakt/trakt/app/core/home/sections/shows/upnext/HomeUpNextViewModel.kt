@@ -37,6 +37,7 @@ import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.ifMovies
 import tv.trakt.trakt.common.model.ifShows
 import java.time.ZonedDateTime
+import kotlin.time.Duration.Companion.milliseconds
 
 @Suppress("UNCHECKED_CAST")
 internal class HomeUpNextViewModel(
@@ -79,7 +80,7 @@ internal class HomeUpNextViewModel(
     @OptIn(FlowPreview::class)
     private fun observeData() {
         dataChanges.observe(Kind.History)
-            .debounce(250)
+            .debounce(250.milliseconds)
             .onEach {
                 loadData(showLoading = false)
             }

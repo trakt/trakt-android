@@ -3,33 +3,6 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>ForbiddenImport:DefaultCollapsingManager.kt:import kotlinx.coroutines.runBlocking</ID>
-    <ID>ViewModelForbiddenImport:AllHomeUpNextViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:AllHomeWatchlistViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:AllShowSeasonsViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:BillingViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:CommentDetailsViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:CommentsViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:EpisodeDetailsViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:GifPickerViewModel.kt:import tv.trakt.trakt.common.data.remote.GifsRemoteSource</ID>
-    <ID>ViewModelForbiddenImport:HomeUpNextViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:HomeUpcomingViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:HomeWatchlistViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:MainViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:MainViewModel.kt:import androidx.datastore.core.DataStore</ID>
-    <ID>ViewModelForbiddenImport:MainViewModel.kt:import androidx.datastore.preferences.core.Preferences</ID>
-    <ID>ViewModelForbiddenImport:MainViewModel.kt:import androidx.datastore.preferences.core.booleanPreferencesKey</ID>
-    <ID>ViewModelForbiddenImport:MainViewModel.kt:import androidx.datastore.preferences.core.edit</ID>
-    <ID>ViewModelForbiddenImport:ManageListsViewModel.kt:import tv.trakt.trakt.common.data.remote.ListsRemoteSource</ID>
-    <ID>ViewModelForbiddenImport:MovieContextViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:MovieDetailsViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:MovieInfoViewModel.kt:import tv.trakt.trakt.common.data.remote.ParentalGuideRemoteSource</ID>
-    <ID>ViewModelForbiddenImport:NotificationSettingsViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:RatePromptViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:ShowDetailsViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:ShowInfoViewModel.kt:import tv.trakt.trakt.common.data.remote.ParentalGuideRemoteSource</ID>
-    <ID>ViewModelForbiddenImport:WatchlistMovieContextViewModel.kt:import android.content.Context</ID>
-    <ID>ViewModelForbiddenImport:WhyThisViewModel.kt:import tv.trakt.trakt.common.data.remote.MediaRemoteSource</ID>
-    <ID>ViewModelForbiddenImport:YounifyViewModel.kt:import android.content.Context</ID>
     <ID>ViewModelSize:AllActivityPersonalViewModel.kt:tv.trakt.trakt.core.home.sections.activity.features.all.personal.AllActivityPersonalViewModel.kt</ID>
     <ID>ViewModelSize:AllDiscoverViewModel.kt:tv.trakt.trakt.core.discover.sections.all.AllDiscoverViewModel.kt</ID>
     <ID>ViewModelSize:AllHomeUpNextViewModel.kt:tv.trakt.trakt.core.home.sections.upnext.features.all.AllHomeUpNextViewModel.kt</ID>

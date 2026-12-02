@@ -1,3 +1,5 @@
+// The Younify SDK needs the Activity context and result registry to launch its linking UI.
+@file:Suppress("ViewModelForbiddenImport")
 @file:OptIn(FlowPreview::class)
 
 package tv.trakt.trakt.core.settings.features.younify
@@ -51,6 +53,7 @@ import tv.younify.sdk.connect.RenewTokensCallback
 import tv.younify.sdk.connect.StreamingService
 import tv.younify.sdk.connect.TokenHandler
 import tv.younify.sdk.connect.UserConsentRequiredException
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class YounifyViewModel(
     private val younify: Connect,
@@ -88,7 +91,7 @@ internal class YounifyViewModel(
     private fun loadUser() {
         sessionManager.observeProfile()
             .distinctUntilChanged()
-            .debounce(200)
+            .debounce(200.milliseconds)
             .onEach { user ->
                 userState.update { user }
             }

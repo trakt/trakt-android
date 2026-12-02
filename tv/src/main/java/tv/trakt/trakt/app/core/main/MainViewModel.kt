@@ -1,20 +1,16 @@
 package tv.trakt.trakt.app.core.main
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.app.core.main.usecases.ShowSplashUseCase
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.user.usecases.LoadUserProfileUseCase
 import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserFavoritesUseCase
@@ -28,12 +24,10 @@ import tv.trakt.trakt.common.model.User
 import java.time.Instant
 import java.time.temporal.ChronoUnit.MINUTES
 
-private val KEY_SHOW_SPLASH = booleanPreferencesKey("key_show_splash")
-
 @Suppress("UNCHECKED_CAST")
 internal class MainViewModel(
     private val sessionManager: SessionManager,
-    private val mainDataStore: DataStore<Preferences>,
+    private val showSplashUseCase: ShowSplashUseCase,
     private val loadUserProfileUseCase: LoadUserProfileUseCase,
     private val loadUserProgressUseCase: LoadUserProgressUseCase,
     private val loadUserRatingsUseCase: LoadUserRatingsUseCase,
@@ -56,14 +50,8 @@ internal class MainViewModel(
 
     private fun loadSplashScreen() {
         viewModelScope.launch {
-            val data = mainDataStore.data.first()
-
-            val splashShown = data[KEY_SHOW_SPLASH] ?: false
-            mainDataStore.edit {
-                it[KEY_SHOW_SPLASH] = true
-            }
-
-            splashState.update { !splashShown }
+            val showSplash = showSplashUseCase.shouldShow()
+            splashState.update { showSplash }
         }
     }
 

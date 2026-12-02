@@ -216,20 +216,7 @@ internal val listsModule = module {
         )
     }
 
-    viewModel {
-        WatchlistMovieContextViewModel(
-            appContext = androidApplication(),
-            updateMovieWatchlistUseCase = get(),
-            userWatchlistLocalSource = get(),
-            userWatchlistMinLocalSource = get(),
-            updateMovieHistoryUseCase = get(),
-            sessionManager = get(),
-            checkInManager = get(),
-            ratePromptManager = get(),
-            analytics = get(),
-            dataChanges = get(),
-        )
-    }
+    viewModelOf(::WatchlistMovieContextViewModel)
 }
 
 private fun createStore(context: Context): DataStore<Preferences> {

@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.shows.features.seasons.all.helpers
 
-import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -25,7 +24,7 @@ import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Season
 import tv.trakt.trakt.common.model.ratings.UserRating
-import tv.trakt.trakt.core.ratings.data.work.PostRatingWorker
+import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.AllShowSeasonsState
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -38,7 +37,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(FlowPreview::class)
 internal class SeasonRatingController(
     private val scope: CoroutineScope,
-    private val appContext: Context,
+    private val scheduleRatingUseCase: ScheduleRatingUseCase,
     private val loadUserRatingsUseCase: LoadUserRatingsUseCase,
     private val sessionManager: SessionManager,
     dataChanges: DataChanges,
@@ -131,8 +130,7 @@ internal class SeasonRatingController(
                 )
             }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = season.ids.trakt,
                 mediaType = MediaType.Season,
                 rating = newRating,
@@ -164,8 +162,7 @@ internal class SeasonRatingController(
                 )
             }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = season.ids.trakt,
                 mediaType = MediaType.Season,
                 rating = 0, // A rating of 0 indicates removal of rating

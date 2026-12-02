@@ -2,7 +2,6 @@
 
 package tv.trakt.trakt.core.home.sections.watchlist.features.all
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
@@ -17,7 +16,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -25,7 +23,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
-import tv.trakt.trakt.common.auth.session.helpers.distinctUntilSessionChanged
 import tv.trakt.trakt.common.auth.session.helpers.observeSessionChanges
 import tv.trakt.trakt.common.core.lists.model.WatchlistItem
 import tv.trakt.trakt.common.core.lists.model.WatchlistItem.MovieItem
@@ -34,8 +31,6 @@ import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
-import tv.trakt.trakt.common.data.local.MovieLocalSource
-import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.data.local.UserWatchlistLocalSource
 import tv.trakt.trakt.common.data.local.UserWatchlistMinimalLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
@@ -66,10 +61,10 @@ import tv.trakt.trakt.core.home.sections.watchlist.usecases.GetHomeShowsWatchlis
 import tv.trakt.trakt.core.ratings.rateprompt.RatePromptManager
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
 import tv.trakt.trakt.resources.R
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class AllHomeWatchlistViewModel(
-    private val appContext: Context,
     private val getMoviesUseCase: GetHomeMoviesWatchlistUseCase,
     private val getShowsUseCase: GetHomeShowsWatchlistUseCase,
     private val addHistoryUseCase: AddHomeHistoryUseCase,
@@ -127,7 +122,7 @@ internal class AllHomeWatchlistViewModel(
 
     private fun observeData() {
         dataChanges.observe(Kind.Watchlist, Kind.CheckIn, exclude = origin)
-            .debounce(200)
+            .debounce(200.milliseconds)
             .onEach { loadData(ignoreErrors = true) }
             .launchIn(viewModelScope)
     }
@@ -424,7 +419,6 @@ internal class AllHomeWatchlistViewModel(
                     showId = showId,
                     seasonEpisode = seasonEpisode,
                     origin = origin,
-                    context = appContext,
                 )
 
                 removeItem(
@@ -473,7 +467,6 @@ internal class AllHomeWatchlistViewModel(
                 checkInManager.startMovie(
                     movieId = movieId,
                     origin = origin,
-                    context = appContext,
                 )
                 removeItem(currentItems[itemIndex], notify = false)
 

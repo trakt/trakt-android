@@ -21,13 +21,13 @@ import tv.trakt.trakt.common.core.klipy.model.GifCategory
 import tv.trakt.trakt.common.core.klipy.model.GifPage
 import tv.trakt.trakt.common.core.klipy.model.GifsQuery
 import tv.trakt.trakt.common.core.klipy.model.KlipyGif
-import tv.trakt.trakt.common.data.remote.GifsRemoteSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.pagination.Pagination
+import tv.trakt.trakt.core.klipy.usecases.GetGifsUseCase
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -37,7 +37,7 @@ private val SEARCH_DEBOUNCE = 350.milliseconds
 internal class GifPickerViewModel(
     private val defaultQuery: String?,
     private val source: GifPickerSource,
-    private val remoteSource: GifsRemoteSource,
+    private val getGifsUseCase: GetGifsUseCase,
     private val sessionManager: SessionManager,
     private val analytics: Analytics,
 ) : ViewModel() {
@@ -73,7 +73,7 @@ internal class GifPickerViewModel(
             try {
                 categoriesLoadingState.update { LoadingState.Loading }
                 categoriesState.update {
-                    remoteSource.getCategories(customerId = userId?.value?.toString())
+                    getGifsUseCase.getCategories(customerId = userId?.value?.toString())
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -185,8 +185,8 @@ internal class GifPickerViewModel(
         )
 
         return when {
-            term.isEmpty() -> remoteSource.getTrendingGifs(query)
-            else -> remoteSource.searchGifs(query)
+            term.isEmpty() -> getGifsUseCase.getTrendingGifs(query)
+            else -> getGifsUseCase.searchGifs(query)
         }
     }
 

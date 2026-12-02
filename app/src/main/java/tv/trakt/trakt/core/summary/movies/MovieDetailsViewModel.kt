@@ -2,7 +2,6 @@
 
 package tv.trakt.trakt.core.summary.movies
 
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -60,7 +59,7 @@ import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.checkin.data.CheckInManager
-import tv.trakt.trakt.core.ratings.data.work.PostRatingWorker
+import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import tv.trakt.trakt.core.summary.helpers.hasLightsaber
 import tv.trakt.trakt.core.summary.movies.MovieDetailsState.UserRatingsState
 import tv.trakt.trakt.core.summary.movies.features.actors.usecases.GetMovieDirectorUseCase
@@ -76,7 +75,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 internal class MovieDetailsViewModel(
     savedStateHandle: SavedStateHandle,
-    private val appContext: Context,
+    private val scheduleRatingUseCase: ScheduleRatingUseCase,
     private val getDetailsUseCase: GetMovieDetailsUseCase,
     private val getExternalRatingsUseCase: GetMovieRatingsUseCase,
     private val getMovieDirectorUseCase: GetMovieDirectorUseCase,
@@ -431,7 +430,6 @@ internal class MovieDetailsViewModel(
                 checkInManager.startMovie(
                     movieId = movieId,
                     origin = origin,
-                    context = appContext,
                 )
 
                 loadProgressUseCase.loadMoviesProgress()
@@ -820,8 +818,7 @@ internal class MovieDetailsViewModel(
                 )
             }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = movieId,
                 mediaType = Movie,
                 rating = newRating,
@@ -854,8 +851,7 @@ internal class MovieDetailsViewModel(
                 )
             }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = movieId,
                 mediaType = Movie,
                 rating = 0, // A rating of 0 indicates removal of rating

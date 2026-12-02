@@ -4,7 +4,6 @@
 package tv.trakt.trakt.core.billing
 
 import android.app.Activity
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -16,7 +15,6 @@ import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams.ProductDetailsParams
 import com.android.billingclient.api.BillingFlowParams.newBuilder
 import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.PendingPurchasesParams
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.Purchase.PurchaseState
@@ -33,10 +31,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -60,9 +54,9 @@ import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.billing.model.VipUsageLimit
 import tv.trakt.trakt.core.billing.model.toVipFailureCode
 import tv.trakt.trakt.core.billing.navigation.BillingDestination
+import tv.trakt.trakt.core.billing.usecases.CreateBillingClientUseCase
 import tv.trakt.trakt.core.billing.usecases.GetVipUsageLimitsUseCase
 import tv.trakt.trakt.core.billing.usecases.VerifyPurchaseUseCase
-import kotlin.time.Duration.Companion.milliseconds
 
 private const val VIP_FLOW = "new"
 private const val KEY_OPEN_LOGGED = "vip_open_logged"
@@ -73,7 +67,7 @@ private val AUTO_OPEN_SOURCES = setOf(VipUpsellSource.Onboarding.value, VipUpsel
 internal class BillingViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val analytics: Analytics,
-    private val appContext: Context,
+    private val createBillingClientUseCase: CreateBillingClientUseCase,
     private val sessionManager: SessionManager,
     private val verifyPurchaseUseCase: VerifyPurchaseUseCase,
     private val loadUserUseCase: LoadUserProfileUseCase,
@@ -169,24 +163,16 @@ internal class BillingViewModel(
     }
 
     private fun initPlayBilling() {
-        if (appContext.packageName != "tv.trakt.trakt") {
+        if (!createBillingClientUseCase.isPlayStoreBuild) {
             handleError(InternalVersionError())
             return
         }
 
-        billingClient = BillingClient.newBuilder(appContext)
-            .setListener(purchasesUpdatedListener)
-            .enableAutoServiceReconnection()
-            .enablePendingPurchases(
-                PendingPurchasesParams.newBuilder()
-                    .enableOneTimeProducts()
-                    .build(),
-            )
-            .build()
+        billingClient = createBillingClientUseCase.create(purchasesUpdatedListener)
     }
 
     private fun startPlayBilling() {
-        if (appContext.packageName != "tv.trakt.trakt") {
+        if (!createBillingClientUseCase.isPlayStoreBuild) {
             handleError(InternalVersionError())
             return
         }

@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.shows
 
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -58,7 +57,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.model.toTraktId
-import tv.trakt.trakt.core.ratings.data.work.PostRatingWorker
+import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import tv.trakt.trakt.core.summary.helpers.hasLightsaber
 import tv.trakt.trakt.core.summary.shows.ShowDetailsState.UserRatingsState
 import tv.trakt.trakt.core.summary.shows.features.actors.usecases.GetShowCreatorUseCase
@@ -75,7 +74,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(FlowPreview::class)
 internal class ShowDetailsViewModel(
     savedStateHandle: SavedStateHandle,
-    private val appContext: Context,
+    private val scheduleRatingUseCase: ScheduleRatingUseCase,
     private val getDetailsUseCase: GetShowDetailsUseCase,
     private val getExternalRatingsUseCase: GetShowRatingsUseCase,
     private val getShowCreatorUseCase: GetShowCreatorUseCase,
@@ -763,8 +762,7 @@ internal class ShowDetailsViewModel(
                 )
             }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = showId,
                 mediaType = Show,
                 rating = newRating,
@@ -797,8 +795,7 @@ internal class ShowDetailsViewModel(
                 )
             }
 
-            PostRatingWorker.scheduleOneTime(
-                appContext = appContext,
+            scheduleRatingUseCase.schedule(
                 mediaId = showId,
                 mediaType = Show,
                 rating = 0, // A rating of 0 indicates removal of rating

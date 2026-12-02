@@ -16,6 +16,7 @@ import org.koin.core.module.dsl.factoryOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import tv.trakt.trakt.core.auth.usecase.AuthorizeUserUseCase
+import tv.trakt.trakt.core.auth.usecase.ObserveAuthCodeUseCase
 
 internal const val AUTH_PREFERENCES = "auth_preferences_mobile"
 
@@ -27,6 +28,12 @@ val authModule = module {
     }
 
     factoryOf(::AuthorizeUserUseCase)
+
+    factory {
+        ObserveAuthCodeUseCase(
+            authorizePreferences = get(named(AUTH_PREFERENCES)),
+        )
+    }
 }
 
 private fun createStore(context: Context): DataStore<Preferences> {

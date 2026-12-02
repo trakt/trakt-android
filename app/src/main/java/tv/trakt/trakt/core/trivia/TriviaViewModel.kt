@@ -42,6 +42,7 @@ import tv.trakt.trakt.core.trivia.model.TriviaFilter.NoSpoilers
 import tv.trakt.trakt.core.trivia.model.TriviaFilter.Spoilers
 import tv.trakt.trakt.core.trivia.navigation.TriviaDestination
 import tv.trakt.trakt.core.trivia.usecases.GetTriviaUseCase
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class TriviaViewModel(
     savedStateHandle: SavedStateHandle,
@@ -80,7 +81,7 @@ internal class TriviaViewModel(
     private fun observeUser() {
         sessionManager.observeProfile()
             .distinctUntilChanged()
-            .debounce(200)
+            .debounce(200.milliseconds)
             .filter {
                 userState.value?.isAnyVip != it?.isAnyVip
             }

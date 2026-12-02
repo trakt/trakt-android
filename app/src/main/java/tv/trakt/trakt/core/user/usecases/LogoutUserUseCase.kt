@@ -103,7 +103,7 @@ internal class LogoutUserUseCase(
         sessionManager.clear()
         authPreferences.edit { it[forceLoginKey] = true }
         collapsingManager.clear()
-        checkInManager.stop(context = appContext)
+        checkInManager.stop()
 
         apiClients
             .forEach { api ->

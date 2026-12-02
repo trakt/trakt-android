@@ -23,7 +23,6 @@ import tv.trakt.trakt.common.helpers.errors.DefaultGlobalErrorsManager
 import tv.trakt.trakt.common.helpers.errors.GlobalErrorsManager
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
 import tv.trakt.trakt.common.helpers.lifecycle.DefaultAppLifecycleProvider
-import tv.trakt.trakt.core.auth.di.AUTH_PREFERENCES
 import tv.trakt.trakt.core.home.sections.welcome.usecases.DismissWelcomeBannerUseCase
 import tv.trakt.trakt.core.main.MainViewModel
 import tv.trakt.trakt.core.main.ui.locked.LockedAccountViewModel
@@ -98,7 +97,7 @@ internal val mainModule = module {
 
     viewModel {
         MainViewModel(
-            appContext = androidApplication(),
+            scheduleNotificationsUseCase = get(),
             sessionManager = get(),
             checkInManager = get(),
             ratePromptManager = get(),
@@ -106,7 +105,7 @@ internal val mainModule = module {
             loadUserWatchlistUseCase = get(),
             loadUserListsUseCase = get(),
             loadUserRatingsUseCase = get(),
-            authorizePreferences = get(named(AUTH_PREFERENCES)),
+            observeAuthCodeUseCase = get(),
             authorizeUseCase = get(),
             getUserUseCase = get(),
             logoutUseCase = get(),

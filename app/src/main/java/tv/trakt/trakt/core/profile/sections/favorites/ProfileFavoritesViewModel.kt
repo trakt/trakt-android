@@ -28,8 +28,6 @@ import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserFavoritesUseCase
-import tv.trakt.trakt.common.data.local.MovieLocalSource
-import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -50,6 +48,7 @@ import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
 import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class ProfileFavoritesViewModel(
@@ -106,7 +105,7 @@ internal class ProfileFavoritesViewModel(
 
     private fun observeData() {
         dataChanges.observe(Kind.Favorites)
-            .debounce(200)
+            .debounce(200.milliseconds)
             .onEach {
                 loadData(
                     ignoreErrors = true,

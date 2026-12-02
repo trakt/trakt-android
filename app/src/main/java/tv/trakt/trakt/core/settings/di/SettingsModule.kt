@@ -119,14 +119,7 @@ internal val settingsModule = module {
     viewModelOf(::UsageViewModel)
     viewModelOf(::PreviewFeaturesViewModel)
 
-    viewModel {
-        NotificationSettingsViewModel(
-            appContext = androidApplication(),
-            enableNotificationsUseCase = get(),
-            updateNotificationsDeliveryUseCase = get(),
-            analytics = get(),
-        )
-    }
+    viewModelOf(::NotificationSettingsViewModel)
 
     viewModel {
         YounifyViewModel(

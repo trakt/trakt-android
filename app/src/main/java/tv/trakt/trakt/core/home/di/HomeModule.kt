@@ -33,6 +33,7 @@ import tv.trakt.trakt.core.home.sections.nudge.usecases.GetVipNudgeUseCase
 import tv.trakt.trakt.core.home.sections.nudge.usecases.VipNudgeDismissalUseCase
 import tv.trakt.trakt.core.home.sections.recommended.HomeRecommendedViewModel
 import tv.trakt.trakt.core.home.sections.recommended.data.media.RecommendedMediaLocalSource
+import tv.trakt.trakt.core.home.sections.recommended.usecase.GetRecommendationReasonsUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.media.GetRecommendedMediaUseCase
 import tv.trakt.trakt.core.home.sections.recommended.whythis.WhyThisViewModel
 import tv.trakt.trakt.core.home.sections.streaks.HomeStreaksViewModel
@@ -121,93 +122,17 @@ internal val homeModule = module {
     viewModelOf(::HomeStreaksViewModel)
     viewModelOf(::StreaksViewModel)
     viewModelOf(::WhyThisViewModel)
+    factoryOf(::GetRecommendationReasonsUseCase)
 
-    viewModel {
-        HomeUpNextViewModel(
-            appContext = androidApplication(),
-            getUpNextUseCase = get(),
-            updateHistoryUseCase = get(),
-            loadUserProgressUseCase = get(),
-            appReviewUseCase = get(),
-            homePersonalActivitySource = get(),
-            dataChanges = get(),
-            filterManager = get(),
-            sessionManager = get(),
-            collapsingManager = get(),
-            ratePromptManager = get(),
-            checkInManager = get(),
-            appLifecycleProvider = get(),
-            analytics = get(),
-        )
-    }
+    viewModelOf(::HomeUpNextViewModel)
 
-    viewModel {
-        AllHomeUpNextViewModel(
-            appContext = androidApplication(),
-            getUpNextUseCase = get(),
-            updateHistoryUseCase = get(),
-            loadUserProgressUseCase = get(),
-            dataChanges = get(),
-            checkInManager = get(),
-            filterManager = get(),
-            sessionManager = get(),
-            analytics = get(),
-        )
-    }
+    viewModelOf(::AllHomeUpNextViewModel)
 
-    viewModel {
-        HomeWatchlistViewModel(
-            appContext = androidApplication(),
-            getShowsUseCase = get(),
-            getMoviesUseCase = get(),
-            addHistoryUseCase = get(),
-            loadUserProgressUseCase = get(),
-            userWatchlistMinSource = get(),
-            userWatchlistSource = get(),
-            filterManager = get(),
-            sessionManager = get(),
-            collapsingManager = get(),
-            checkInManager = get(),
-            ratePromptManager = get(),
-            dataChanges = get(),
-            appLifecycleProvider = get(),
-            analytics = get(),
-            navigationFactory = get(),
-        )
-    }
+    viewModelOf(::HomeWatchlistViewModel)
 
-    viewModel {
-        AllHomeWatchlistViewModel(
-            appContext = androidApplication(),
-            getMoviesUseCase = get(),
-            getShowsUseCase = get(),
-            addHistoryUseCase = get(),
-            loadUserProgressUseCase = get(),
-            userWatchlistSource = get(),
-            userWatchlistMinSource = get(),
-            filterManager = get(),
-            sessionManager = get(),
-            checkInManager = get(),
-            ratePromptManager = get(),
-            dataChanges = get(),
-            analytics = get(),
-            navigationFactory = get(),
-        )
-    }
+    viewModelOf(::AllHomeWatchlistViewModel)
 
-    viewModel {
-        HomeUpcomingViewModel(
-            appContext = androidApplication(),
-            getUpcomingUseCase = get(),
-            getCalendarTypeUseCase = get(),
-            dataChanges = get(),
-            sessionManager = get(),
-            filterManager = get(),
-            collapsingManager = get(),
-            appLifecycleProvider = get(),
-            navigationFactory = get(),
-        )
-    }
+    viewModelOf(::HomeUpcomingViewModel)
 
     viewModel {
         HomeRecommendedViewModel(

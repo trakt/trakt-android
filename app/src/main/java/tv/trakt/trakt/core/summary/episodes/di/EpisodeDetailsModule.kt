@@ -1,8 +1,8 @@
 package tv.trakt.trakt.core.summary.episodes.di
 
-import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.Show
@@ -36,26 +36,7 @@ internal val episodeDetailsModule = module {
     factoryOf(::GetEpisodeCrewUseCase)
     factoryOf(::GetEpisodeSocialsUseCase)
 
-    viewModel {
-        EpisodeDetailsViewModel(
-            appContext = androidApplication(),
-            savedStateHandle = get(),
-            getShowDetailsUseCase = get(),
-            getEpisodeDetailsUseCase = get(),
-            getEpisodeDirectorUseCase = get(),
-            getLocalizedTitlesUseCase = get(),
-            getEpisodeSocialsUseCase = get(),
-            getRatingsUseCase = get(),
-            loadProgressUseCase = get(),
-            loadRatingUseCase = get(),
-            updateHistoryUseCase = get(),
-            dataChanges = get(),
-            episodeLocalSource = get(),
-            sessionManager = get(),
-            checkInManager = get(),
-            analytics = get(),
-        )
-    }
+    viewModelOf(::EpisodeDetailsViewModel)
 
     viewModel { (show: Show, episode: Episode) ->
         EpisodeInfoViewModel(

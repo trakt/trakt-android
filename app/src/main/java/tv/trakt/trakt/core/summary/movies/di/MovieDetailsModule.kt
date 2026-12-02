@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.movies.di
 
-import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -24,6 +23,7 @@ import tv.trakt.trakt.core.summary.movies.features.socials.GetMovieSocialsUseCas
 import tv.trakt.trakt.core.summary.movies.features.streaming.MovieStreamingsViewModel
 import tv.trakt.trakt.core.summary.movies.usecases.GetMovieDetailsUseCase
 import tv.trakt.trakt.core.summary.movies.usecases.GetMovieRatingsUseCase
+import tv.trakt.trakt.core.summary.usecases.GetParentalGuideUseCase
 
 internal val movieDetailsModule = module {
     factoryOf(::GetMovieDetailsUseCase)
@@ -37,10 +37,11 @@ internal val movieDetailsModule = module {
     factoryOf(::GetMovieRelatedUseCase)
     factoryOf(::GetMovieListsUseCase)
     factoryOf(::GetMovieSocialsUseCase)
+    factoryOf(::GetParentalGuideUseCase)
 
     viewModel {
         MovieDetailsViewModel(
-            appContext = androidApplication(),
+            scheduleRatingUseCase = get(),
             savedStateHandle = get(),
             getDetailsUseCase = get(),
             getExternalRatingsUseCase = get(),
@@ -72,7 +73,7 @@ internal val movieDetailsModule = module {
             getStatsUseCase = get(),
             getStudiosUseCase = get(),
             getCrewUseCase = get(),
-            parentalGuideSource = get(),
+            getParentalGuideUseCase = get(),
         )
     }
 
