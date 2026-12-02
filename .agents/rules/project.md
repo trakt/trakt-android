@@ -132,7 +132,7 @@ chore(i18n): translations updates from CrowdIn
 - **Build**: `./gradlew :app:assembleDebug`, `./gradlew :tv:assembleDebug`.
 - **Format**: `ktlint -F` from the repo root (standalone CLI, honours `.editorconfig`). No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` / `ktlintCheck` do not exist.
 - **Lint**: `ktlint` from the repo root. CI runs a pinned binary in the `verify-lint` job of `.github/workflows/lint.yml`, on every pull request and on `main`; `.githooks/pre-push` mirrors it locally.
-- **Project lint checks**: `./gradlew -p lint check` runs detekt and the Konsist architecture tests. CI runs it in `.github/workflows/lint.yml`. See "Verification" below and "Project lint checks" in `packages.md`.
+- **Project lint checks**: `./gradlew -p lint check` runs detekt and the Konsist architecture tests. CI runs it in `.github/workflows/lint.yml`. See "Verification" below and "Project lint checks" in `packages.md`. Every rule, its settings and the baseline live in `lint/`: to add, change or switch off a check, read "Changing a check" in `packages.md` and edit there.
 - **OpenAPI regeneration**: `./gradlew openApiGenerate` rebuilds client from `openapi/openapi.json` — committed generated sources stay in step.
 - **i18n sync**: Crowdin → `resources/src/main/res/values-*/strings.xml` via `.github/workflows/i18n_sync.yml`.
 - **Releases**: Fastlane (`fastlane/`) — 6 lanes covering Firebase distribution + Play Store internal/production tracks.
