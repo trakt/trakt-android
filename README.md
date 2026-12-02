@@ -81,6 +81,7 @@ The app has two flavors: `playstore` and `internal` (installs side by side with 
 ./gradlew :app:assemblePlaystoreDebug   # Play Store debug build
 ktlint                                  # lint, run before opening a PR
 ktlint -F                               # auto-fix formatting
+./gradlew -p lint check                 # project rule checks (detekt + architecture tests)
 ```
 
 Lint uses the standalone [ktlint](https://pinterest.github.io/ktlint/) CLI, run from the repo root (`brew install ktlint`). CI pins version 1.7.1.
@@ -103,7 +104,7 @@ If you see something that's already available on web but not yet in the Android 
 Let's keep the PRs small and focused on a single feature/issue. This way it is easier for everyone to understand it and review.
 
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/), e.g. `feat(app): add notes drawer`.
-- Make sure `ktlint` passes.
+- Make sure `ktlint` and `./gradlew -p lint check` pass.
 - Using an AI coding agent? It should follow [`AGENTS.md`](AGENTS.md) and the rules in [`.agents/rules/`](.agents/rules/).
 
 ## License

@@ -52,6 +52,7 @@ trakt-android/
 │       └── ui/              # cross-platform Compose primitives
 ├── resources/           # com.android.library — strings, drawables, i18n
 ├── buildSrc/            # ValidateStringPlaceholdersTask + future plugins
+├── lint/                # standalone Gradle build: detekt rules + Konsist tests
 ├── external/            # third-party drop-in source
 ├── openapi/             # openapi.json spec + generator config
 ├── gradle/libs.versions.toml
@@ -132,6 +133,7 @@ chore(i18n): translations updates from CrowdIn
 - **Build**: `./gradlew :app:assembleDebug`, `./gradlew :tv:assembleDebug`.
 - **Format**: `ktlint -F` from the repo root (standalone CLI, honours `.editorconfig`). No ktlint Gradle plugin is wired: `./gradlew ktlintFormat` / `ktlintCheck` do not exist.
 - **Lint**: `ktlint` from the repo root. CI runs the pinned 1.7.1 binary in the `verify-lint` job of `.github/workflows/master.yml`; `.githooks/pre-push` mirrors it locally.
+- **Project rules**: `./gradlew -p lint check` runs detekt and the Konsist architecture tests. Run it before calling work done. CI runs it in `.github/workflows/lint.yml`. See "Project rule checks" in `packages.md`.
 - **OpenAPI regeneration**: `./gradlew openApiGenerate` rebuilds client from `openapi/openapi.json` — committed generated sources stay in step.
 - **i18n sync**: Crowdin → `resources/src/main/res/values-*/strings.xml` via `.github/workflows/i18n_sync.yml`.
 - **Releases**: Fastlane (`fastlane/`) — 6 lanes covering Firebase distribution + Play Store internal/production tracks.

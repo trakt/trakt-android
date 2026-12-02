@@ -1,0 +1,149 @@
+# Only rules that enforce .agents/rules/ are active. Everything else in detekt stays off.
+
+config:
+  validation: true
+
+comments:
+  DocumentationOverPrivateFunction:
+    active: true
+  DocumentationOverPrivateProperty:
+    active: true
+
+complexity:
+  NestedBlockDepth:
+    active: true
+    allowedDepth: 4
+
+naming:
+  EnumNaming:
+    active: true
+    # PascalCase entries, acronyms as words: Active, TvShow. Not ACTIVE or TV_SHOW.
+    enumEntryPattern: '(?![A-Z0-9_]{2,}$)[A-Z][a-zA-Z0-9]*'
+  InvalidPackageDeclaration:
+    active: true
+
+potential-bugs:
+  LateinitUsage:
+    active: true
+
+style:
+  ForbiddenComment:
+    active: true
+    comments:
+      - value: '(?i)\b(on web|trakt-web|on ios|matches ios|parity)\b'
+        reason: 'Do not mention other platforms or parity in comments.'
+      - value: '(?i)\b(as requested|per review|changed from)\b'
+        reason: 'Do not leave change-history or process notes in comments.'
+  ForbiddenImport:
+    active: true
+    forbiddenImports:
+      - value: 'android.util.Log'
+        reason: 'Use Timber.'
+      - value: 'kotlinx.coroutines.runBlocking'
+        reason: 'runBlocking is not allowed in production code.'
+      - value: 'kotlinx.coroutines.GlobalScope'
+        reason: 'Launch work in viewModelScope or lifecycleScope.'
+      - value: 'android.content.SharedPreferences'
+        reason: 'Use DataStore.'
+      - value: 'androidx.lifecycle.LiveData'
+        reason: 'Use StateFlow.'
+      - value: 'androidx.lifecycle.MutableLiveData'
+        reason: 'Use MutableStateFlow.'
+      - value: 'io.reactivex.**'
+        reason: 'Use Coroutines and Flow.'
+      - value: 'com.bumptech.glide.**'
+        reason: 'Use Coil 3.'
+      - value: 'com.facebook.drawee.**'
+        reason: 'Use Coil 3.'
+      - value: 'com.squareup.picasso.**'
+        reason: 'Use Coil 3.'
+      - value: 'dagger.**'
+        reason: 'Use Koin.'
+      - value: 'javax.inject.**'
+        reason: 'Use Koin.'
+      - value: 'io.realm.**'
+        reason: 'Use DataStore and local sources.'
+      - value: 'app.cash.sqldelight.**'
+        reason: 'Use DataStore and local sources.'
+      - value: 'androidx.compose.material3.rememberModalBottomSheetState'
+        reason: 'Use rememberBottomSheetState(initialValue = Hidden, enabledValues = setOf(Hidden, Expanded)).'
+      - value: 'androidx.compose.ui.res.colorResource'
+        reason: 'Use TraktTheme.colors.'
+      - value: 'androidx.compose.runtime.collectAsState'
+        reason: 'Use collectAsStateWithLifecycle().'
+      - value: 'org.koin.compose.koinInject'
+        reason: 'Pass collaborators as parameters or inject them into the ViewModel.'
+      - value: 'org.koin.core.context.GlobalContext'
+        reason: 'Use constructor injection.'
+      - value: 'org.koin.mp.KoinPlatform'
+        reason: 'Use constructor injection.'
+      - value: 'org.koin.java.KoinJavaComponent'
+        reason: 'Use constructor injection.'
+
+trakt:
+  AccessibilitySemantics:
+    active: true
+  DashCharacter:
+    active: true
+  ForbiddenCall:
+    active: true
+    excludes: ['**/helpers/extensions/DateExtensions.kt']
+    calls:
+      - 'Instant.now = Use nowUtcInstant().'
+      - 'ZonedDateTime.now = Use nowUtc() or nowLocal().'
+      - 'LocalDate.now = Use nowLocalDay().'
+      - 'LocalDateTime.now = Use nowLocal().'
+      - 'ZoneId.systemDefault = Use toLocal(), toLocalDay() or toLocalTime().'
+      - 'Instant.parse = Use String.toInstant().'
+      - 'DateTimeFormatter.ofPattern = Use the *Format() helpers in DateExtensions.kt.'
+      - 'Timber.tag = The calling class is the tag. Suppress only in helpers that lose class context.'
+      - 'RuntimeException = Use error(), check() or require() with a clear message.'
+  FromDtoPurity:
+    active: true
+  HardcodedComposeText:
+    active: true
+  InlineTextStyle:
+    active: true
+    excludes: ['**/theme/**']
+  KoinConstructorDsl:
+    active: true
+  MissingOverscrollEffect:
+    active: true
+  NonNullAssertion:
+    active: true
+  PreviewThemeWrapper:
+    active: true
+  SwallowedCancellation:
+    active: true
+  TimberStringTemplate:
+    active: true
+  UnrememberedViewModelKey:
+    active: true
+  UnstableStateCollection:
+    active: true
+  ViewModelCombineIndexedCast:
+    active: true
+  ViewModelForbiddenImport:
+    active: true
+    imports:
+      - 'android.content.Context = Keep Android framework types out of ViewModels.'
+      - 'androidx.compose.ui = ViewModels must not depend on Compose UI types.'
+      - 'androidx.compose.foundation = ViewModels must not depend on Compose UI types.'
+      - 'androidx.compose.material = ViewModels must not depend on Compose UI types.'
+      - 'androidx.compose.runtime.mutableStateOf = Use a private MutableStateFlow per state field.'
+      - 'androidx.work = Enqueue work through a use case or sync trigger.'
+      - 'androidx.datastore = Read preferences through a repository or use case.'
+      - 'tv.trakt.trakt.common.data.remote = Reach remote sources through a use case.'
+  ViewModelMutableFlowVisibility:
+    active: true
+  ViewModelMutableStateFlowNaming:
+    active: true
+  ViewModelSize:
+    active: true
+    maxLines: 300
+  ViewModelStateExplicitType:
+    active: true
+  ViewModelStateIn:
+    active: true
+  ViewModelStateLast:
+    active: true

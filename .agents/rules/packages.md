@@ -22,6 +22,7 @@ paths:
 | `:common`    | `com.android.library`       | Domain models, networking, DI, theme tokens   |
 | `:resources` | `com.android.library`       | Strings, drawables, locale variants           |
 | `:buildSrc`  | `kotlin-dsl`                | Gradle plugins (e.g., `ValidateStringPlaceholdersTask`) |
+| `lint/`      | `kotlin.jvm`, own build     | detekt rules and Konsist tests for project rules |
 
 ## Dependency direction (hard rule)
 
@@ -113,10 +114,43 @@ After migration, each module's `build.gradle.kts` = ~10 lines of convention plug
 
 Element X Android's [`plugins/`](https://github.com/element-hq/element-x-android/tree/develop/plugins) shows alternative: small plugins delegating to `extension/` folder of helpers (`androidConfig`, `composeConfig`, `setupKover`). Either fine; pick one, stay consistent.
 
+## Project rule checks (`lint/`)
+
+`lint/` is a standalone Gradle build with its own `settings.gradle.kts`. It stays out of the app
+build so it runs in seconds, without secrets or Android configuration. It shares
+`gradle/libs.versions.toml`.
+
+```bash
+./gradlew -p lint check            # detekt + rule tests + architecture tests
+./gradlew -p lint detekt           # detekt only
+./gradlew -p lint detektBaseline   # rewrite the baseline, see below
+```
+
+| Path                       | Role                                                                 |
+| -------------------------- | -------------------------------------------------------------------- |
+| `lint/detekt.yml`          | detekt config. Only rules that enforce `.agents/rules/` are active.  |
+| `lint/rules/`              | Custom detekt rules (the `trakt` rule set) and their tests.          |
+| `lint/architecture/`       | Konsist tests: file locations, naming, bindings, module boundaries.  |
+| `lint/detekt-baseline.xml` | Findings that existed when a rule was added.                         |
+
+- detekt runs through its CLI in light mode: syntax only, no type resolution. Rules that need
+  types are not available.
+- **The baseline never grows from a PR.** Fix a new finding, or suppress it on the declaration
+  with `@Suppress("RuleName")` when the rule allows an exception. Run `detektBaseline` only to
+  shrink the baseline after fixing findings, or when a new rule lands.
+- Konsist tests have no baseline. They cover rules with zero violations.
+- A new rule in `.agents/rules/` that a machine can check ships with its check: a detekt rule when
+  existing code needs a baseline, a Konsist test otherwise.
+- Android Studio does not index `lint/` from the root project. Open the folder as its own project
+  to edit rules.
+- CI: `.github/workflows/lint.yml` runs `./gradlew -p lint check` on every pull request and on
+  `main`. The `check_*.sh` scripts in `.github/scripts/` cover build files, the pull request title,
+  body and branch name, and the session `KEY_VERSION` bump.
+
 ## Lint
 
-Android Lint is not set up yet: no `lint-baseline.xml`, no `lint.xml`, no lint step in CI. ktlint is
-the only automated check today (see "Formatting pipeline").
+Android Lint is not set up yet: no `lint-baseline.xml`, no `lint.xml`, no lint step in CI. ktlint
+(see "Formatting pipeline") and the `lint/` build are the automated checks today.
 
 Target per-module setup, once Android Lint is adopted:
 
