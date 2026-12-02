@@ -157,7 +157,7 @@ internal class PostMonthReviewNotificationWorker(
             .replaceFirstChar { it.titlecase(locale) }
 
         val notification = Notification
-            .Builder(applicationContext, TraktNotificationChannel.MONTH_REVIEW.id)
+            .Builder(applicationContext, TraktNotificationChannel.MonthReview.id)
             .setContentIntent(createNotificationIntent(reviewMonth, userSlug))
             .setSmallIcon(R.drawable.ic_trakt_icon_notification)
             .setContentTitle(applicationContext.getString(R.string.mir_title_month_in_review))

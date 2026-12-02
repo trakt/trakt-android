@@ -41,7 +41,7 @@ internal fun ListDetailsMovieView(
         watched = watched,
         watchlist = watchlist,
         contentImageUrl = movie.images?.getPosterUrl(),
-        containerImageUrl = movie.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = movie.images?.getFanartUrl(Images.Size.Thumb),
         onClick = { onClick(movie.ids.trakt) },
         onImageClick = { onClick(movie.ids.trakt) },
         onLongClick = onLongClick,

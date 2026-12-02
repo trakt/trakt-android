@@ -38,7 +38,7 @@ internal fun AllFavoritesShowView(
         watchlist = watchlist,
         enabled = !loading,
         contentImageUrl = item.images?.getPosterUrl(),
-        containerImageUrl = item.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.images?.getFanartUrl(Images.Size.Thumb),
         onClick = onClick,
         onLongClick = onLongClick,
         onImageClick = onClick,

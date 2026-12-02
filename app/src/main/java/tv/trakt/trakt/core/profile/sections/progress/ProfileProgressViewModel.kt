@@ -68,7 +68,7 @@ internal class ProfileProgressViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.PROFILE_PROGRESS,
+        key = CollapsingKey.ProfileProgress,
     )
     private val errorState = MutableStateFlow(initialState.error)
 

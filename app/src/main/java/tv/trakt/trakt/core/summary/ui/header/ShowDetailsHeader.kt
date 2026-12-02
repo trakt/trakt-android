@@ -49,8 +49,8 @@ internal fun ShowDetailsHeader(
     DetailsHeader(
         poster = {
             DetailsHeaderPoster(
-                imageUrl = show.images?.getPosterUrl(Size.MEDIUM),
-                imagePlaceholderUrl = show.images?.getPosterUrl(Size.THUMB),
+                imageUrl = show.images?.getPosterUrl(Size.Medium),
+                imagePlaceholderUrl = show.images?.getPosterUrl(Size.Thumb),
                 accentColor = show.colors?.colors?.first,
                 loading = loading,
                 creditsCount = null,

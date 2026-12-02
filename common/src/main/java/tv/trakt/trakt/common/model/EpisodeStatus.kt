@@ -3,8 +3,8 @@ package tv.trakt.trakt.common.model
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
-import tv.trakt.trakt.common.model.EpisodeType.MID_SEASON_FINALE
-import tv.trakt.trakt.common.model.EpisodeType.MID_SEASON_PREMIERE
+import tv.trakt.trakt.common.model.EpisodeType.MidSeasonFinale
+import tv.trakt.trakt.common.model.EpisodeType.MidSeasonPremiere
 import java.time.Instant
 import kotlin.time.Duration.Companion.days
 import kotlin.time.toJavaDuration
@@ -56,10 +56,10 @@ fun Episode.rememberEpisodeStatus(isLatestAired: Boolean = false): EpisodeStatus
 
 private fun Episode.hasPremiere(isLatestAired: Boolean): Boolean {
     if (type?.isPremiere == true) return true
-    return type == MID_SEASON_PREMIERE && isLatestAired
+    return type == MidSeasonPremiere && isLatestAired
 }
 
 private fun Episode.hasFinale(isLatestAired: Boolean): Boolean {
     if (type?.isFinale == true) return true
-    return type == MID_SEASON_FINALE && isLatestAired
+    return type == MidSeasonFinale && isLatestAired
 }

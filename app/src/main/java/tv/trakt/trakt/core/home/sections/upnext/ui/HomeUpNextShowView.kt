@@ -180,7 +180,7 @@ private fun Preview() {
                 PreviewData.newFinaleEpisode to false,
                 PreviewData.premiereEpisode to false,
                 PreviewData.finaleEpisode to false,
-                PreviewData.episode1.copy(type = EpisodeType.MID_SEASON_PREMIERE) to true,
+                PreviewData.episode1.copy(type = EpisodeType.MidSeasonPremiere) to true,
             ).forEach { (episode, isLatestAired) ->
                 HomeUpNextShowView(
                     item = UpNextShow(

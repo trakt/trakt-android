@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.CrewPerson
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.SpoilerBlur
@@ -34,7 +34,7 @@ internal fun CrewPersonListItem(
             word.replaceFirstChar { it.uppercaseChar() }
         },
         subtitleMaxLines = 3,
-        contentImageUrl = person.person.images?.getHeadshotUrl(THUMB),
+        contentImageUrl = person.person.images?.getHeadshotUrl(Thumb),
         containerImageUrl = null,
         imageWidth = TraktTheme.size.verticalSmallMediaCardSize,
         more = false,

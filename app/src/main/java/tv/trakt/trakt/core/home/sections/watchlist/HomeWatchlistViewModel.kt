@@ -101,9 +101,9 @@ internal class HomeWatchlistViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                MediaMode.Media -> CollapsingKey.HOME_MEDIA_START_WATCHING
-                MediaMode.Shows -> CollapsingKey.HOME_SHOWS_START_WATCHING
-                MediaMode.Movies -> CollapsingKey.HOME_MOVIES_START_WATCHING
+                MediaMode.Media -> CollapsingKey.HomeMediaStartWatching
+                MediaMode.Shows -> CollapsingKey.HomeShowsStartWatching
+                MediaMode.Movies -> CollapsingKey.HomeMoviesStartWatching
             }
         },
     )

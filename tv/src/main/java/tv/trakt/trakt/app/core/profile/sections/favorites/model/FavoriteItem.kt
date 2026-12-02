@@ -66,14 +66,14 @@ internal sealed class FavoriteItem {
 
     val posterImage: String?
         get() = when (this) {
-            is ShowItem -> show.images?.getPosterUrl(Images.Size.MEDIUM)
-            is MovieItem -> movie.images?.getPosterUrl(Images.Size.MEDIUM)
+            is ShowItem -> show.images?.getPosterUrl(Images.Size.Medium)
+            is MovieItem -> movie.images?.getPosterUrl(Images.Size.Medium)
         }
 
     val fullFanartImage: String?
         get() = when (this) {
-            is ShowItem -> show.images?.getFanartUrl(Images.Size.FULL)
-            is MovieItem -> movie.images?.getFanartUrl(Images.Size.FULL)
+            is ShowItem -> show.images?.getFanartUrl(Images.Size.Full)
+            is MovieItem -> movie.images?.getFanartUrl(Images.Size.Full)
         }
 }
 

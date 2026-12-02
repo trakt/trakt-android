@@ -73,7 +73,7 @@ internal class ShowSeasonsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.SHOW_SEASONS,
+        key = CollapsingKey.ShowSeasons,
     )
 
     init {

@@ -650,7 +650,7 @@ internal fun ShowDetailsContent(
             }
 
             DetailsBackground(
-                imageUrl = show.images?.getFanartUrl(Images.Size.THUMB),
+                imageUrl = show.images?.getFanartUrl(Images.Size.Thumb),
                 color = show.colors?.colors?.second,
                 translation = listScrollConnection.resultOffset,
                 modifier = Modifier.alpha(ratingAlphaMask),

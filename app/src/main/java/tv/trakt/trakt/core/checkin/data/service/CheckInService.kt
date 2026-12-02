@@ -183,7 +183,7 @@ internal class CheckInService : Service() {
         val endsAtText = getString(R.string.text_ends_at, endsAt)
 
         val notification = NotificationCompat
-            .Builder(applicationContext, TraktNotificationChannel.CHECK_IN.id)
+            .Builder(applicationContext, TraktNotificationChannel.CheckIn.id)
             .setForegroundServiceBehavior(FOREGROUND_SERVICE_IMMEDIATE)
             .setSmallIcon(R.drawable.ic_trakt_icon_notification)
             .setSubText(getString(R.string.button_text_checkin))

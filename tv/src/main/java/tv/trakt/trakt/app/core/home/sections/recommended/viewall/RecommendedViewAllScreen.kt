@@ -87,7 +87,7 @@ private fun RecommendedViewAllContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )
@@ -103,6 +103,7 @@ private fun RecommendedViewAllContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Column(
@@ -144,7 +145,7 @@ private fun RecommendedViewAllContent(
 
                     VerticalMediaCard(
                         title = item.title,
-                        imageUrl = item.images?.getPosterUrl(Images.Size.MEDIUM),
+                        imageUrl = item.images?.getPosterUrl(Images.Size.Medium),
                         watched = state.collection.isWatched(item.id, item.type, item.airedEpisodes),
                         watching = state.collection.isWatching(item.id, item.type, item.airedEpisodes),
                         watchlist = state.collection.isWatchlist(item.id, item.type),

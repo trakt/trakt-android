@@ -35,8 +35,8 @@ import tv.trakt.trakt.common.helpers.coil.coilModule
 import tv.trakt.trakt.common.helpers.coil.registerCoilImageLoader
 import tv.trakt.trakt.common.helpers.extensions.isTelevision
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
-import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.BACKGROUND
-import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.FOREGROUND
+import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Background
+import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Foreground
 import tv.trakt.trakt.common.networking.di.networkingApiModule
 import tv.trakt.trakt.common.networking.di.networkingModule
 import tv.trakt.trakt.core.applinks.di.appLinksModule
@@ -61,10 +61,10 @@ import tv.trakt.trakt.core.movies.di.moviesModule
 import tv.trakt.trakt.core.notes.di.notesModule
 import tv.trakt.trakt.core.notifications.TraktNotificationChannel
 import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup
-import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.CHECK_IN
-import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.MEDIA
-import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.RECAP
-import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.SOCIAL
+import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.CheckIn
+import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.Media
+import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.Recap
+import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.Social
 import tv.trakt.trakt.core.notifications.di.notificationsModule
 import tv.trakt.trakt.core.people.di.peopleModule
 import tv.trakt.trakt.core.profile.di.profileDataModule
@@ -240,14 +240,14 @@ internal class TraktApplication : Application() {
                 .createNotificationChannel(
                     channel.createChannel().apply {
                         group = when (channel) {
-                            TraktNotificationChannel.CHECK_IN -> CHECK_IN.id
-                            TraktNotificationChannel.MONTH_REVIEW -> RECAP.id
-                            TraktNotificationChannel.SOCIAL_COMMENTS,
-                            TraktNotificationChannel.SOCIAL_REACTIONS,
-                            TraktNotificationChannel.SOCIAL_FOLLOWERS,
-                            TraktNotificationChannel.SOCIAL_COLLABORATIONS,
-                            -> SOCIAL.id
-                            else -> MEDIA.id
+                            TraktNotificationChannel.CheckIn -> CheckIn.id
+                            TraktNotificationChannel.MonthReview -> Recap.id
+                            TraktNotificationChannel.SocialComments,
+                            TraktNotificationChannel.SocialReactions,
+                            TraktNotificationChannel.SocialFollowers,
+                            TraktNotificationChannel.SocialCollaborations,
+                            -> Social.id
+                            else -> Media.id
                         }
                     },
                 )
@@ -260,11 +260,11 @@ private class AppLifecycleObserver(
 ) : DefaultLifecycleObserver {
     override fun onStart(owner: LifecycleOwner) {
         Timber.d("App in foreground")
-        appLifecycleProvider.notify(FOREGROUND)
+        appLifecycleProvider.notify(Foreground)
     }
 
     override fun onStop(owner: LifecycleOwner) {
-        appLifecycleProvider.notify(BACKGROUND)
+        appLifecycleProvider.notify(Background)
         Timber.d("App in background")
     }
 }

@@ -27,7 +27,7 @@ import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.discover.DiscoverItem
 import tv.trakt.trakt.common.model.discover.DiscoverItem.MovieItem
@@ -209,7 +209,7 @@ private fun ShowListItem(
         titleOriginal = item.show.titleOriginal,
         subtitle = genresText,
         contentImageUrl = item.images?.getPosterUrl(),
-        containerImageUrl = item.images?.getFanartUrl(THUMB),
+        containerImageUrl = item.images?.getFanartUrl(Thumb),
         watched = watched,
         watching = watching,
         watchlist = watchlist,
@@ -247,7 +247,7 @@ private fun MovieListItem(
         titleOriginal = item.movie.titleOriginal,
         subtitle = genresText,
         contentImageUrl = item.images?.getPosterUrl(),
-        containerImageUrl = item.images?.getFanartUrl(THUMB),
+        containerImageUrl = item.images?.getFanartUrl(Thumb),
         watched = watched,
         watchlist = watchlist,
         onClick = onClick,

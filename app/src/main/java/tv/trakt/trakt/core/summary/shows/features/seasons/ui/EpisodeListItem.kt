@@ -49,10 +49,10 @@ internal fun EpisodeListItem(
             episode.episode.number,
         ),
         contentImageUrl = when {
-            !isReleased -> show.images?.getFanartUrl(Images.Size.THUMB)
-            spoilersHidden && !episode.isWatched -> show.images?.getFanartUrl(Images.Size.THUMB)
-            else -> episode.episode.images?.getScreenshotUrl(Images.Size.THUMB)
-                .withFallback(show.images?.getFanartUrl(Images.Size.THUMB))
+            !isReleased -> show.images?.getFanartUrl(Images.Size.Thumb)
+            spoilersHidden && !episode.isWatched -> show.images?.getFanartUrl(Images.Size.Thumb)
+            else -> episode.episode.images?.getScreenshotUrl(Images.Size.Thumb)
+                .withFallback(show.images?.getFanartUrl(Images.Size.Thumb))
         },
         containerImageUrl = null,
         more = (episode.isWatched || isReleased) && !episode.isLoading,

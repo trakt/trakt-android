@@ -62,7 +62,7 @@ import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.ExternalRating
-import tv.trakt.trakt.common.model.Images.Size.MEDIUM
+import tv.trakt.trakt.common.model.Images.Size.Medium
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.ui.theme.colors.Purple400
 import tv.trakt.trakt.resources.R
@@ -92,7 +92,7 @@ internal fun EpisodeHeader(
     ) {
         Box {
             PosterImage(
-                posterUrl = show.images?.getPosterUrl(size = MEDIUM),
+                posterUrl = show.images?.getPosterUrl(size = Medium),
                 modifier = Modifier
                     .onKeyEvent {
                         if (!isPosterFocused) {

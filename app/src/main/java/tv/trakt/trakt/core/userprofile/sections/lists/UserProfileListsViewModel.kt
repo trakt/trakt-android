@@ -45,7 +45,7 @@ internal class UserProfileListsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.USER_PROFILE_LISTS,
+        key = CollapsingKey.UserProfileLists,
     )
 
     private var loadDataJob: Job? = null

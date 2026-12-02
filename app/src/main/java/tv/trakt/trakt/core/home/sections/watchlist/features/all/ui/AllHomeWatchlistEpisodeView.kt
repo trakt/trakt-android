@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import tv.trakt.trakt.common.core.lists.model.WatchlistItem
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.core.shows.ui.ShowMetaFooter
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 
@@ -30,7 +30,7 @@ internal fun AllHomeWatchlistEpisodeView(
         titleOriginal = item.show.titleOriginal,
         subtitle = genresText,
         contentImageUrl = item.show.images?.getPosterUrl(),
-        containerImageUrl = item.images?.getFanartUrl(THUMB),
+        containerImageUrl = item.images?.getFanartUrl(Thumb),
         onClick = onClick,
         onLongClick = onLongClick,
         onImageClick = onClick,

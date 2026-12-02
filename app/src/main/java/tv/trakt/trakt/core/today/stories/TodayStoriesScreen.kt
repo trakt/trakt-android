@@ -381,7 +381,7 @@ private fun TodayStoryBackdrop(
 
             key(page) {
                 AsyncImage(
-                    model = frame.media.images?.getPosterUrl(Images.Size.MEDIUM),
+                    model = frame.media.images?.getPosterUrl(Images.Size.Medium),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

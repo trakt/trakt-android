@@ -55,7 +55,7 @@ import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.extensions.toLocalDay
 import tv.trakt.trakt.common.helpers.extensions.toLocalTime
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.activity.HomeActivityItem
 import tv.trakt.trakt.common.model.activity.HomeActivityItem.EpisodeItem
 import tv.trakt.trakt.common.model.activity.HomeActivityItem.MovieItem
@@ -493,7 +493,7 @@ private fun HistoryItemRow(
             width = 40.dp,
             corner = 8.dp,
             more = false,
-            imageUrl = item.images?.getPosterUrl(THUMB),
+            imageUrl = item.images?.getPosterUrl(Thumb),
         )
 
         Column(

@@ -31,7 +31,7 @@ internal fun ListReorderScreen(
                         title = item.title,
                         subtitle = item.released?.toLocal()?.year?.toString().orEmpty(),
                         posterUrl = item.images?.getPosterUrl(),
-                        backdropUrl = item.images?.getFanartUrl(Images.Size.THUMB),
+                        backdropUrl = item.images?.getFanartUrl(Images.Size.Thumb),
                     )
                 }
                 ?.toImmutableList(),

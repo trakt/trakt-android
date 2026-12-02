@@ -50,7 +50,7 @@ internal fun AllPersonCreditView(
         },
         subtitle = credit,
         contentImageUrl = item.images?.getPosterUrl(),
-        containerImageUrl = item.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.images?.getFanartUrl(Images.Size.Thumb),
         watched = userCollection.isWatched(item.id, item.type, item.airedEpisodes),
         watching = userCollection.isWatching(item.id, item.type, item.airedEpisodes),
         watchlist = userCollection.isWatchlist(item.id, item.type),

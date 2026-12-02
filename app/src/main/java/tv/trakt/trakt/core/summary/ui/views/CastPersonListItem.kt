@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.CastPerson
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.SpoilerBlur
@@ -27,8 +27,8 @@ internal fun CastPersonListItem(
     onClick: ((CastPerson) -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val imageUrls = person.images?.getPortraitUrls(THUMB).orEmpty() +
-        listOfNotNull(person.person.images?.getHeadshotUrl(THUMB))
+    val imageUrls = person.images?.getPortraitUrls(Thumb).orEmpty() +
+        listOfNotNull(person.person.images?.getHeadshotUrl(Thumb))
 
     PanelMediaCard(
         title = person.person.name,

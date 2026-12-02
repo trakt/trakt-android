@@ -179,24 +179,24 @@ object PreviewData {
 
     val newPremiereEpisode = newEpisode.copy(
         ids = episode1.ids.copy(trakt = TraktId(3)),
-        type = EpisodeType.SEASON_PREMIERE,
+        type = EpisodeType.SeasonPremiere,
     )
 
     val newFinaleEpisode = newEpisode.copy(
         ids = episode1.ids.copy(trakt = TraktId(4)),
-        type = EpisodeType.SEASON_FINALE,
+        type = EpisodeType.SeasonFinale,
     )
 
     val premiereEpisode = episode1.copy(
         ids = episode1.ids.copy(trakt = TraktId(5)),
-        type = EpisodeType.SERIES_PREMIERE,
+        type = EpisodeType.SeriesPremiere,
         firstAired = nowUtcInstant().plus(3, DAYS),
         effectiveReleaseDate = nowUtcInstant().plus(3, DAYS),
     )
 
     val finaleEpisode = premiereEpisode.copy(
         ids = episode1.ids.copy(trakt = TraktId(6)),
-        type = EpisodeType.SERIES_FINALE,
+        type = EpisodeType.SeriesFinale,
     )
 
     val newMovie = movie1.copy(

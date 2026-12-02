@@ -39,7 +39,7 @@ internal fun AllLibraryMovieView(
         titleOriginal = item.movie.titleOriginal,
         subtitle = genresText,
         contentImageUrl = item.movie.images?.getPosterUrl(),
-        containerImageUrl = item.movie.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.movie.images?.getFanartUrl(Images.Size.Thumb),
         more = false,
         onClick = onClick,
         onImageClick = onClick,

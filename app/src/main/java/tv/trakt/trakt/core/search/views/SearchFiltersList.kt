@@ -20,7 +20,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun SearchFiltersList(
     modifier: Modifier = Modifier,
-    selectedFilter: SearchFilter = SearchFilter.MEDIA,
+    selectedFilter: SearchFilter = SearchFilter.Media,
     onFilterClick: (SearchFilter) -> Unit = {},
 ) {
     FilterChipGroup(
@@ -66,7 +66,7 @@ internal fun SearchFiltersList(
 private fun Preview1() {
     TraktTheme {
         SearchFiltersList(
-            selectedFilter = SearchFilter.MEDIA,
+            selectedFilter = SearchFilter.Media,
         )
     }
 }
@@ -76,7 +76,7 @@ private fun Preview1() {
 private fun Preview2() {
     TraktTheme {
         SearchFiltersList(
-            selectedFilter = SearchFilter.SHOWS,
+            selectedFilter = SearchFilter.Shows,
         )
     }
 }
@@ -86,7 +86,7 @@ private fun Preview2() {
 private fun Preview3() {
     TraktTheme {
         SearchFiltersList(
-            selectedFilter = SearchFilter.MOVIES,
+            selectedFilter = SearchFilter.Movies,
         )
     }
 }

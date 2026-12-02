@@ -273,8 +273,8 @@ private fun EpisodeDetailsScreenContent(
     ) {
         val scrollState = rememberScrollState()
 
-        val showFanartUrl = state.showDetails?.images?.getFanartUrl(Images.Size.FULL)
-        val episodeFanartUrl = state.episodeDetails?.images?.getScreenshotUrl(Images.Size.FULL)
+        val showFanartUrl = state.showDetails?.images?.getFanartUrl(Images.Size.Full)
+        val episodeFanartUrl = state.episodeDetails?.images?.getScreenshotUrl(Images.Size.Full)
 
         BackdropImage(
             imageUrl = episodeFanartUrl.withFallback(showFanartUrl),
@@ -348,7 +348,7 @@ private fun EpisodeDetailsScreenContent(
                                 PersonDestination(
                                     personId = it.ids.trakt.value,
                                     sourceId = state.showDetails.ids.trakt.value,
-                                    backdropUrl = state.showDetails.images?.getFanartUrl(Images.Size.FULL),
+                                    backdropUrl = state.showDetails.images?.getFanartUrl(Images.Size.Full),
                                 ),
                             )
                         },

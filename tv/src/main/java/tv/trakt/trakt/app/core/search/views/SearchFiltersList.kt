@@ -64,7 +64,7 @@ internal fun SearchFiltersList(
 private fun Preview() {
     TraktTheme {
         SearchFiltersList(
-            selectedFilter = SearchFilter.MEDIA,
+            selectedFilter = SearchFilter.Media,
         )
     }
 }

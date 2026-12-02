@@ -62,7 +62,7 @@ import tv.trakt.trakt.app.helpers.extensions.requestSafeFocus
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
-import tv.trakt.trakt.common.model.Images.Size.FULL
+import tv.trakt.trakt.common.model.Images.Size.Full
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.resources.R
@@ -171,6 +171,7 @@ private fun ProfileScreenContent(
             contentPadding = PaddingValues(
                 vertical = TraktTheme.spacing.mainContentVerticalSpace + 8.dp,
             ),
+            overscrollEffect = null,
             modifier = Modifier
                 .focusRestorer()
                 .focusProperties {
@@ -275,8 +276,8 @@ private fun ProfileScreenContent(
                     onFocused = { item ->
                         focusedSection = "library"
                         focusedImageUrl = when (item) {
-                            is LibraryItem.MovieItem -> item.movie.images?.getFanartUrl(FULL)
-                            is LibraryItem.EpisodeItem -> item.show.images?.getFanartUrl(FULL)
+                            is LibraryItem.MovieItem -> item.movie.images?.getFanartUrl(Full)
+                            is LibraryItem.EpisodeItem -> item.show.images?.getFanartUrl(Full)
                             null -> null
                         }
                     },

@@ -140,7 +140,7 @@ internal fun TvPlexPlayerScreen(
     var subtitlesControlsVisible by retain { mutableStateOf(false) }
     var subtitlesTracks by remember { mutableStateOf<ImmutableList<Tracks.Group>>(EmptyImmutableList) }
     var selectedSubtitleTrack by remember { mutableStateOf<Tracks.Group?>(null) }
-    var selectedSubtitleSize by remember { mutableStateOf(SubtitleSize.DEFAULT) }
+    var selectedSubtitleSize by remember { mutableStateOf(SubtitleSize.Default) }
 
     val audioFocus = remember { FocusRequester() }
     var audioControlsVisible by retain { mutableStateOf(false) }

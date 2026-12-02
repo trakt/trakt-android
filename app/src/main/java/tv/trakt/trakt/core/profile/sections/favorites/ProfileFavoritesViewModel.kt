@@ -74,7 +74,7 @@ internal class ProfileFavoritesViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.PROFILE_FAVORITES,
+        key = CollapsingKey.ProfileFavorites,
     )
     private val errorState = MutableStateFlow(initialState.error)
 

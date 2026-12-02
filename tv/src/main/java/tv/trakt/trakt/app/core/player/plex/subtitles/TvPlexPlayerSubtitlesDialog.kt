@@ -131,7 +131,7 @@ private fun TvPlexPlayerSubtitlesContent(
             entries.forEachIndexed { index, size ->
                 PrimaryButton(
                     text = when (size) {
-                        SubtitleSize.DEFAULT -> "1x"
+                        SubtitleSize.Default -> "1x"
                         else -> "${size.scale}x"
                     },
                     textAllCaps = false,
@@ -311,7 +311,7 @@ fun CommentDetailsPreview() {
                         ),
                     ),
                     selectedTrack = null,
-                    selectedSize = SubtitleSize.DEFAULT,
+                    selectedSize = SubtitleSize.Default,
                 )
             }
         }

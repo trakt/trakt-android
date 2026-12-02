@@ -64,7 +64,7 @@ internal class ProfileSocialViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.PROFILE_SOCIAL,
+        key = CollapsingKey.ProfileSocial,
     )
     private val errorState = MutableStateFlow(initialState.error)
     private var loadDataJob: Job? = null

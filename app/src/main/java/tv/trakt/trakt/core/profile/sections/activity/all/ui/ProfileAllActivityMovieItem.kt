@@ -42,7 +42,7 @@ internal fun ProfileAllActivityMovieItem(
         titleOriginal = null,
         subtitle = stringResource(R.string.translated_value_type_movie),
         contentImageUrl = item.movie.images?.getPosterUrl(),
-        containerImageUrl = item.movie.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.movie.images?.getFanartUrl(Images.Size.Thumb),
         onClick = onClick,
         onImageClick = onClick,
         more = false,

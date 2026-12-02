@@ -133,7 +133,7 @@ private fun NotificationSettingsContent(
 
     AdjustNotificationTimeSheet(
         active = adjustTimeSheet,
-        initial = state.delivery ?: DeliveryAdjustment.DISABLED,
+        initial = state.delivery ?: DeliveryAdjustment.Disabled,
         onApply = onSetDeliveryTime,
         onDismiss = {
             adjustTimeSheet = false

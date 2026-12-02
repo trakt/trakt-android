@@ -47,7 +47,7 @@ internal class PostReactionWorker(
                 .setInputData(
                     Data.Builder()
                         .putInt("commentId", commentId)
-                        .putString("reaction", reaction.name)
+                        .putString("reaction", reaction.value)
                         .putString("source", source.analyticsName)
                         .putString("origin", origin?.key)
                         .build(),
@@ -78,7 +78,7 @@ internal class PostReactionWorker(
             }
 
             val commentId = inputData.getInt("commentId", -1)
-            val reactionValue = inputData.getString("reaction")
+            val reaction = inputData.getString("reaction")?.let(Reaction::fromValue)
             val reactionSource = inputData.getString("source") ?: "unknown"
             val origin = inputData.getString("origin")?.let(::ChangeOrigin)
 
@@ -87,7 +87,7 @@ internal class PostReactionWorker(
                 return Result.failure()
             }
 
-            if (reactionValue.isNullOrEmpty()) {
+            if (reaction == null) {
                 Timber.d("No reaction value provided, cannot post reaction")
                 return Result.failure()
             }
@@ -95,13 +95,11 @@ internal class PostReactionWorker(
             withContext(Dispatchers.IO) {
                 postReactionUseCase.postReaction(
                     commentId = commentId,
-                    reaction = Reaction.valueOf(
-                        reactionValue,
-                    ),
+                    reaction = reaction,
                 )
 
                 analytics.reactions.logReactionAdd(
-                    reaction = reactionValue,
+                    reaction = reaction.value,
                     source = reactionSource,
                 )
 

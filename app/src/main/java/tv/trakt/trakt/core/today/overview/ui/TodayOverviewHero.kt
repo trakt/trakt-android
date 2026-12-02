@@ -83,7 +83,7 @@ internal fun TodayOverviewHero(
             .border(BorderWidth, TraktTheme.colors.accent, HeroShape),
     ) {
         AsyncImage(
-            model = story.media.images?.getFanartUrl(Images.Size.MEDIUM),
+            model = story.media.images?.getFanartUrl(Images.Size.Medium),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

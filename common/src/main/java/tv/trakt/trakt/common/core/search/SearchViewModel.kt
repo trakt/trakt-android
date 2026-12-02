@@ -23,11 +23,11 @@ import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.search.SearchState.SearchResult
 import tv.trakt.trakt.common.core.search.SearchState.UserState
-import tv.trakt.trakt.common.core.search.model.SearchFilter.LISTS
-import tv.trakt.trakt.common.core.search.model.SearchFilter.MEDIA
-import tv.trakt.trakt.common.core.search.model.SearchFilter.MOVIES
-import tv.trakt.trakt.common.core.search.model.SearchFilter.PEOPLE
-import tv.trakt.trakt.common.core.search.model.SearchFilter.SHOWS
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Lists
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Media
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Movies
+import tv.trakt.trakt.common.core.search.model.SearchFilter.People
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Shows
 import tv.trakt.trakt.common.core.search.model.SearchInput
 import tv.trakt.trakt.common.core.search.model.SearchItem
 import tv.trakt.trakt.common.core.search.usecase.GetBirthdayPeopleUseCase
@@ -174,24 +174,24 @@ class SearchViewModel internal constructor(
 
             val filter = inputState.value.filter
             val shows = when (filter) {
-                in arrayOf(MEDIA, SHOWS) -> showsAsync.await()
+                in arrayOf(Media, Shows) -> showsAsync.await()
                 else -> emptyList()
             }
             val movies = when (filter) {
-                in arrayOf(MEDIA, MOVIES) -> moviesAsync.await()
+                in arrayOf(Media, Movies) -> moviesAsync.await()
                 else -> emptyList()
             }
             val people = when (filter) {
-                in arrayOf(PEOPLE) -> peopleAsync.await()
+                in arrayOf(People) -> peopleAsync.await()
                 else -> emptyList()
             }
             val lists = when (filter) {
-                in arrayOf(LISTS) -> listsAsync.await()
+                in arrayOf(Lists) -> listsAsync.await()
                 else -> emptyList()
             }
 
             val results = when (filter) {
-                LISTS -> {
+                Lists -> {
                     SearchResult(
                         items = lists
                             .asyncMap {
@@ -204,7 +204,7 @@ class SearchViewModel internal constructor(
                     )
                 }
 
-                PEOPLE -> {
+                People -> {
                     SearchResult(
                         items = people
                             .asyncMap {
@@ -285,24 +285,24 @@ class SearchViewModel internal constructor(
 
             val filter = inputState.value.filter
             val shows = when (filter) {
-                in arrayOf(MEDIA, SHOWS) -> showsAsync.await()
+                in arrayOf(Media, Shows) -> showsAsync.await()
                 else -> emptyList()
             }
             val movies = when (filter) {
-                in arrayOf(MEDIA, MOVIES) -> moviesAsync.await()
+                in arrayOf(Media, Movies) -> moviesAsync.await()
                 else -> emptyList()
             }
             val people = when (filter) {
-                in arrayOf(PEOPLE) -> peopleAsync.await()
+                in arrayOf(People) -> peopleAsync.await()
                 else -> emptyList()
             }
             val lists = when (filter) {
-                in arrayOf(LISTS) -> listsAsync.await()
+                in arrayOf(Lists) -> listsAsync.await()
                 else -> emptyList()
             }
 
             val results = when (filter) {
-                LISTS -> {
+                Lists -> {
                     SearchResult(
                         items = lists
                             .asyncMap {
@@ -314,7 +314,7 @@ class SearchViewModel internal constructor(
                             .toImmutableList(),
                     )
                 }
-                PEOPLE -> {
+                People -> {
                     SearchResult(
                         items = people
                             .asyncMap {
@@ -442,11 +442,11 @@ class SearchViewModel internal constructor(
 
                 val filter = inputState.value.filter
                 val results = when (filter) {
-                    MEDIA -> getSearchResultsUseCase.getSearchResults(query)
-                    SHOWS -> getSearchResultsUseCase.getShowsSearchResults(query)
-                    MOVIES -> getSearchResultsUseCase.getMoviesSearchResults(query)
-                    PEOPLE -> getSearchResultsUseCase.getPeopleSearchResults(query)
-                    LISTS -> getSearchResultsUseCase.getListsSearchResults(query)
+                    Media -> getSearchResultsUseCase.getSearchResults(query)
+                    Shows -> getSearchResultsUseCase.getShowsSearchResults(query)
+                    Movies -> getSearchResultsUseCase.getMoviesSearchResults(query)
+                    People -> getSearchResultsUseCase.getPeopleSearchResults(query)
+                    Lists -> getSearchResultsUseCase.getListsSearchResults(query)
                 }
 
                 searchResultState.update {

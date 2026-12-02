@@ -129,7 +129,7 @@ private fun CardFront(
             .background(TraktTheme.colors.placeholderContainer),
     ) {
         AsyncImage(
-            model = suggestion.item.images?.getPosterUrl(Size.MEDIUM),
+            model = suggestion.item.images?.getPosterUrl(Size.Medium),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),

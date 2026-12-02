@@ -450,7 +450,7 @@ internal fun EpisodeDetailsContent(
     ) {
         if (state.show != null) {
             DetailsBackground(
-                imageUrl = state.show.images?.getFanartUrl(Size.THUMB),
+                imageUrl = state.show.images?.getFanartUrl(Size.Thumb),
                 color = state.show.colors?.colors?.second,
                 colorAlpha = when (TraktTheme.colors.isLight) {
                     true -> 0.33F

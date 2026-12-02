@@ -283,7 +283,7 @@ private fun CommentHeader(
                 corner = 8.dp,
                 containerImageUrl = when {
                     item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl()
-                    else -> item.episode.images?.getScreenshotUrl(Size.THUMB)
+                    else -> item.episode.images?.getScreenshotUrl(Size.Thumb)
                         .withFallback(item.show.images?.getFanartUrl())
                 },
                 more = false,
@@ -298,7 +298,7 @@ private fun CommentHeader(
                 title = "",
                 width = 42.dp,
                 corner = 8.dp,
-                imageUrl = item.images?.getPosterUrl(Size.THUMB),
+                imageUrl = item.images?.getPosterUrl(Size.Thumb),
                 more = false,
                 onClick = {
                     when (item) {

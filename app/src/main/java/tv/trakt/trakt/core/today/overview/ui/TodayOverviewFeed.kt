@@ -93,7 +93,7 @@ internal fun TodayFeedEntry(
             titleOriginal = null,
             subtitle = friendActionLabel(action),
             contentImageUrl = entry.media.images?.getPosterUrl(),
-            containerImageUrl = entry.media.images?.getFanartUrl(Images.Size.THUMB),
+            containerImageUrl = entry.media.images?.getFanartUrl(Images.Size.Thumb),
             more = false,
             watched = isWatchedToo,
             onClick = { onMediaClick(entry.media) },

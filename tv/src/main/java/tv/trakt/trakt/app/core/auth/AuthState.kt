@@ -11,8 +11,8 @@ internal data class AuthState(
     val error: Exception? = null,
 ) {
     enum class LoadingState {
-        LOADING,
-        SUCCESS,
-        REJECTED,
+        Loading,
+        Success,
+        Rejected,
     }
 }

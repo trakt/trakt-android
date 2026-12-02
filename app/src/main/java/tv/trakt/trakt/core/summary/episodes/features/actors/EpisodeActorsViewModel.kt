@@ -39,7 +39,7 @@ internal class EpisodeActorsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.EPISODE_ACTORS,
+        key = CollapsingKey.EpisodeActors,
     )
 
     init {

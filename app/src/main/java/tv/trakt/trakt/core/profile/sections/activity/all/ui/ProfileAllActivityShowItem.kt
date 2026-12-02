@@ -42,7 +42,7 @@ internal fun ProfileAllActivityShowItem(
         titleOriginal = null,
         subtitle = stringResource(R.string.translated_value_type_show),
         contentImageUrl = item.show.images?.getPosterUrl(),
-        containerImageUrl = item.show.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.show.images?.getFanartUrl(Images.Size.Thumb),
         onClick = onClick,
         onImageClick = onClick,
         more = false,

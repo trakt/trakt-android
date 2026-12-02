@@ -43,7 +43,7 @@ internal fun ListDetailsShowView(
         watching = watching,
         watchlist = watchlist,
         contentImageUrl = show.images?.getPosterUrl(),
-        containerImageUrl = show.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = show.images?.getFanartUrl(Images.Size.Thumb),
         onClick = { onClick(show.ids.trakt) },
         onImageClick = { onClick(show.ids.trakt) },
         onLongClick = onLongClick,

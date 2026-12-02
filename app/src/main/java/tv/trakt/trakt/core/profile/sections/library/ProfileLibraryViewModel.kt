@@ -70,7 +70,7 @@ internal class ProfileLibraryViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.PROFILE_LIBRARY,
+        key = CollapsingKey.ProfileLibrary,
     )
     private val errorState = MutableStateFlow(initialState.error)
     private val collectionLimitState = MutableStateFlow(initialState.collectionLimitServers)
@@ -155,8 +155,8 @@ internal class ProfileLibraryViewModel(
                 }.filter {
                     when (filter) {
                         null -> true
-                        LibraryFilter.CUSTOM -> it.availableOn.isEmpty()
-                        LibraryFilter.DIGITAL -> it.availableOn.contains(filter.value)
+                        LibraryFilter.Custom -> it.availableOn.isEmpty()
+                        LibraryFilter.Digital -> it.availableOn.contains(filter.value)
                     }
                 }
 
@@ -182,8 +182,8 @@ internal class ProfileLibraryViewModel(
                         .filter {
                             when (filter) {
                                 null -> true
-                                LibraryFilter.CUSTOM -> it.availableOn.isEmpty()
-                                LibraryFilter.DIGITAL -> it.availableOn.contains(filter.value)
+                                LibraryFilter.Custom -> it.availableOn.isEmpty()
+                                LibraryFilter.Digital -> it.availableOn.contains(filter.value)
                             }
                         }
                         .take(LIBRARY_SECTION_LIMIT)

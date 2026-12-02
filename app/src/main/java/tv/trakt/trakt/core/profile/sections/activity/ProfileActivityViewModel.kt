@@ -91,7 +91,7 @@ internal class ProfileActivityViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.PROFILE_ACTIVITY,
+        key = CollapsingKey.ProfileActivity,
     )
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)

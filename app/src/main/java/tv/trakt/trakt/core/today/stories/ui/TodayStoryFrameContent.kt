@@ -234,7 +234,7 @@ private fun TodayFlipPoster(
     )
 
     // Warm the back face image so it is ready by the time the card flips.
-    val fanartUrl = media.images?.getFanartUrl(Images.Size.MEDIUM)
+    val fanartUrl = media.images?.getFanartUrl(Images.Size.Medium)
     LaunchedEffect(fanartUrl) {
         if (fanartUrl == null) return@LaunchedEffect
         context.imageLoader.execute(
@@ -286,7 +286,7 @@ private fun TodayFlipPoster(
         )
 
         AsyncImage(
-            model = media.images?.getPosterUrl(Images.Size.MEDIUM),
+            model = media.images?.getPosterUrl(Images.Size.Medium),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

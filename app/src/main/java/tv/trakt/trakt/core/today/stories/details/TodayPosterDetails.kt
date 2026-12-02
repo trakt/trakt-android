@@ -135,7 +135,7 @@ private fun TodayDetailsHeader(
             .aspectRatio(HEADER_RATIO),
     ) {
         AsyncImage(
-            model = media.images?.getFanartUrl(Images.Size.MEDIUM),
+            model = media.images?.getFanartUrl(Images.Size.Medium),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),

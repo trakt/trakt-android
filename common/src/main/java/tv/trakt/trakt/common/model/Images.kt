@@ -33,12 +33,12 @@ data class Images(
     enum class Size(
         val value: String,
     ) {
-        THUMB("thumb"),
-        MEDIUM("medium"),
-        FULL("full"),
+        Thumb("thumb"),
+        Medium("medium"),
+        Full("full"),
     }
 
-    fun getFanartUrl(size: Size = Size.MEDIUM): String? {
+    fun getFanartUrl(size: Size = Size.Medium): String? {
         return fanart.firstOrNull()?.let {
             buildString {
                 if (!it.startsWith("https://")) {
@@ -49,7 +49,7 @@ data class Images(
         }
     }
 
-    fun getPosterUrl(size: Size = Size.THUMB): String? {
+    fun getPosterUrl(size: Size = Size.Thumb): String? {
         return poster.firstOrNull()?.let {
             buildString {
                 if (!it.startsWith("https://")) {
@@ -60,7 +60,7 @@ data class Images(
         }
     }
 
-    fun getPostersUrl(size: Size = Size.THUMB): List<String> {
+    fun getPostersUrl(size: Size = Size.Thumb): List<String> {
         return posters
             .filter { !it.contains("placeholder") }
             .map {
@@ -73,7 +73,7 @@ data class Images(
             }
     }
 
-    fun getHeadshotUrl(size: Size = Size.MEDIUM): String? {
+    fun getHeadshotUrl(size: Size = Size.Medium): String? {
         return headshot.firstOrNull()?.let {
             buildString {
                 if (!it.startsWith("https://")) {
@@ -85,7 +85,7 @@ data class Images(
         }
     }
 
-    fun getScreenshotUrl(size: Size = Size.MEDIUM): String? {
+    fun getScreenshotUrl(size: Size = Size.Medium): String? {
         return screenshot.firstOrNull()?.let {
             buildString {
                 if (!it.startsWith("https://")) {
@@ -96,11 +96,11 @@ data class Images(
         }
     }
 
-    fun getPortraitUrl(size: Size = Size.MEDIUM): String? {
+    fun getPortraitUrl(size: Size = Size.Medium): String? {
         return getPortraitUrls(size).firstOrNull()
     }
 
-    fun getPortraitUrls(size: Size = Size.MEDIUM): List<String> {
+    fun getPortraitUrls(size: Size = Size.Medium): List<String> {
         return portrait.map {
             buildString {
                 if (!it.startsWith("https://")) {
@@ -162,7 +162,7 @@ data class Images(
         }
 
         private fun portraitUrl(portraitId: String): String {
-            return "${Config.MEDIA_BASE_URL}portraits/$portraitId/${Size.MEDIUM.value}/portrait.webp"
+            return "${Config.MEDIA_BASE_URL}portraits/$portraitId/${Size.Medium.value}/portrait.webp"
         }
 
         private fun forMedia(
@@ -182,7 +182,7 @@ data class Images(
             id: TraktId,
             slot: String,
         ): ImmutableList<String> {
-            return persistentListOf("${Config.MEDIA_BASE_URL}$type/${id.value}/${Size.MEDIUM.value}/$slot.webp")
+            return persistentListOf("${Config.MEDIA_BASE_URL}$type/${id.value}/${Size.Medium.value}/$slot.webp")
         }
     }
 }

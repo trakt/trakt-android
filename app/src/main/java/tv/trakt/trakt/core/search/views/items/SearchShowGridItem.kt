@@ -40,7 +40,7 @@ internal fun SearchShowGridItem(
     var currentFilter by remember { mutableStateOf(filter) }
 
     LaunchedEffect(filter) {
-        if (filter != SearchFilter.PEOPLE) {
+        if (filter != SearchFilter.People) {
             currentFilter = filter
         }
     }
@@ -58,7 +58,7 @@ internal fun SearchShowGridItem(
                 horizontalArrangement = spacedBy(4.dp),
                 modifier = modifier,
             ) {
-                if (currentFilter == SearchFilter.MEDIA) {
+                if (currentFilter == SearchFilter.Media) {
                     Icon(
                         painter = painterResource(R.drawable.ic_shows_off),
                         contentDescription = null,

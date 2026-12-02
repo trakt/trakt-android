@@ -6,9 +6,6 @@ import tv.trakt.trakt.common.data.local.UserReactionsLocalSource
 import tv.trakt.trakt.common.data.remote.ReactionsRemoteSource
 import tv.trakt.trakt.common.model.reactions.Reaction
 
-private val supportedReactions = Reaction.entries
-    .map { it.name.uppercase() }
-
 internal class LoadUserReactionsUseCase(
     private val remoteSource: ReactionsRemoteSource,
     private val localSource: UserReactionsLocalSource,
@@ -26,14 +23,7 @@ internal class LoadUserReactionsUseCase(
         return remoteSource.getUserReactions()
             .associateBy(
                 keySelector = { it.comment.id },
-                valueTransform = {
-                    val reactionType = it.reaction.type.value.uppercase()
-                    if (supportedReactions.contains(reactionType)) {
-                        Reaction.valueOf(reactionType)
-                    } else {
-                        null
-                    }
-                },
+                valueTransform = { Reaction.fromValue(it.reaction.type.value) },
             )
             .filterValues { it != null }
             .toImmutableMap()

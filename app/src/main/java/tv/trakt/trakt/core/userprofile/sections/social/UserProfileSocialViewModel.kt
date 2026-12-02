@@ -42,7 +42,7 @@ internal class UserProfileSocialViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.USER_PROFILE_SOCIAL,
+        key = CollapsingKey.UserProfileSocial,
     )
 
     private var loadDataJob: Job? = null

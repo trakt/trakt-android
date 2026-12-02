@@ -174,7 +174,7 @@ internal class YounifyViewModel(
                 .filter { it.id in traktServicesMap }
                 .sortedWith(
                     compareByDescending<StreamingService> {
-                        it.linkStatus == LinkStatus.LINKED
+                        it.linkStatus == LinkStatus.Linked
                     }.thenBy {
                         traktServicesMap[it.id]?.vip == true
                     }.thenBy {
@@ -273,21 +273,21 @@ internal class YounifyViewModel(
         }
 
         when (service.linkStatus) {
-            LinkStatus.UNLINKED -> linkService(
+            LinkStatus.Unlinked -> linkService(
                 service = service,
                 promptSync = true,
                 context = context,
                 registry = registry,
             )
 
-            LinkStatus.BROKEN -> linkService(
+            LinkStatus.Broken -> linkService(
                 service = service,
                 promptSync = false,
                 context = context,
                 registry = registry,
             )
 
-            LinkStatus.LINKED -> Unit
+            LinkStatus.Linked -> Unit
         }
     }
 

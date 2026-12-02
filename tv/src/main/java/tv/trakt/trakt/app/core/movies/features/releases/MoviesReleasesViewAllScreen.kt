@@ -79,7 +79,7 @@ private fun MoviesReleasesViewAllContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )

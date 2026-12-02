@@ -3,7 +3,7 @@ package tv.trakt.trakt.core.lists.features.details.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.sorting.SortType.Runtime
 import tv.trakt.trakt.common.model.sorting.SortType.UserRating
@@ -32,7 +32,7 @@ internal fun ListDetailsSeasonView(
         watchlist = false,
         more = onLongClick != null,
         contentImageUrl = item.images?.getPosterUrl(),
-        containerImageUrl = item.show.images?.getFanartUrl(THUMB),
+        containerImageUrl = item.show.images?.getFanartUrl(Thumb),
         onClick = { onClick(item.show.ids.trakt) },
         onImageClick = { onClick(item.show.ids.trakt) },
         onLongClick = onLongClick,

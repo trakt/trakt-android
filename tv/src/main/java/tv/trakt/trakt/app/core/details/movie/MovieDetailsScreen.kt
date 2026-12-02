@@ -264,7 +264,7 @@ private fun MovieDetailsScreenContent(
         val scrollState = rememberScrollState()
 
         BackdropImage(
-            imageUrl = state.movieDetails?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = state.movieDetails?.images?.getFanartUrl(Images.Size.Full),
             blur = 4.dp,
             imageAlpha = 0.85F,
             saturation = 0.95F,
@@ -327,7 +327,7 @@ private fun MovieDetailsScreenContent(
                                 PersonDestination(
                                     personId = it.ids.trakt.value,
                                     sourceId = state.movieDetails.ids.trakt.value,
-                                    backdropUrl = state.movieDetails.images?.getFanartUrl(Images.Size.FULL),
+                                    backdropUrl = state.movieDetails.images?.getFanartUrl(Images.Size.Full),
                                 ),
                             )
                         },

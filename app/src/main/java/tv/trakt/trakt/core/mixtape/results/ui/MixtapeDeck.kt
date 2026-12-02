@@ -284,7 +284,7 @@ private fun PreloadPosters(suggestions: ImmutableList<Suggestion>) {
     LaunchedEffect(suggestions) {
         val loader = SingletonImageLoader.get(context)
         suggestions
-            .flatMap { listOf(it.item.images?.getPosterUrl(), it.item.images?.getPosterUrl(Size.MEDIUM)) }
+            .flatMap { listOf(it.item.images?.getPosterUrl(), it.item.images?.getPosterUrl(Size.Medium)) }
             .filterNotNull()
             .forEach { loader.enqueue(ImageRequest.Builder(context).data(it).build()) }
     }
@@ -440,7 +440,7 @@ private fun BehindCard(
     ) {
         if (next != null && !mystery) {
             AsyncImage(
-                model = next.images?.getPosterUrl(Size.MEDIUM),
+                model = next.images?.getPosterUrl(Size.Medium),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier

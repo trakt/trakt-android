@@ -266,7 +266,7 @@ private fun ShowDetailsScreenContent(
         val scrollState = rememberScrollState()
 
         BackdropImage(
-            imageUrl = state.showDetails?.images?.getFanartUrl(Size.FULL),
+            imageUrl = state.showDetails?.images?.getFanartUrl(Size.Full),
             blur = 4.dp,
             imageAlpha = 0.85F,
             saturation = 0.95F,
@@ -327,7 +327,7 @@ private fun ShowDetailsScreenContent(
                                 PersonDestination(
                                     personId = it.ids.trakt.value,
                                     sourceId = state.showDetails.ids.trakt.value,
-                                    backdropUrl = state.showDetails.images?.getFanartUrl(Size.FULL),
+                                    backdropUrl = state.showDetails.images?.getFanartUrl(Size.Full),
                                 ),
                             )
                         },

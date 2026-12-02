@@ -3,10 +3,10 @@ package tv.trakt.trakt.core.billing.model
 enum class VipBillingOffer(
     val id: String,
 ) {
-    MONTHLY_STANDARD(
+    MonthlyStandard(
         id = "monthly-standard",
     ),
-    MONTHLY_STANDARD_TRIAL(
+    MonthlyStandardTrial(
         id = "1-month-free-trial",
     ),
 }

@@ -557,7 +557,7 @@ internal fun MovieDetailsContent(
             }
 
             DetailsBackground(
-                imageUrl = movie.images?.getFanartUrl(Images.Size.THUMB),
+                imageUrl = movie.images?.getFanartUrl(Images.Size.Thumb),
                 color = movie.colors?.colors?.second,
                 translation = listScrollConnection.resultOffset,
                 modifier = Modifier.alpha(ratingAlphaMask),

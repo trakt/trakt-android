@@ -252,7 +252,7 @@ private fun ContentFilters(
             }
         }
 
-        if (state.filter == LibraryFilter.DIGITAL && state.collectionLimitServers.isNotEmpty()) {
+        if (state.filter == LibraryFilter.Digital && state.collectionLimitServers.isNotEmpty()) {
             LibraryCollectionLimitTag(
                 servers = state.collectionLimitServers,
                 onVipClick = onVipClick,
@@ -378,7 +378,7 @@ private fun Preview3() {
         ProfileLibraryView(
             state = ProfileLibraryState(
                 loading = Loading,
-                filter = LibraryFilter.DIGITAL,
+                filter = LibraryFilter.Digital,
                 collectionLimitServers = persistentListOf("Living Room", null),
             ),
         )

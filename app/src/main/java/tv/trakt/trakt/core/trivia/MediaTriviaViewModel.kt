@@ -57,8 +57,8 @@ internal class MediaTriviaViewModel(
         manager = collapsingManager,
         scope = viewModelScope,
         key = when (mediaType) {
-            MediaType.Movie -> CollapsingKey.MOVIE_TRIVIA
-            MediaType.Show -> CollapsingKey.SHOW_TRIVIA
+            MediaType.Movie -> CollapsingKey.MovieTrivia
+            MediaType.Show -> CollapsingKey.ShowTrivia
             MediaType.Season, MediaType.Episode -> error("Trivia is not available for $mediaType")
         },
     )

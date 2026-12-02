@@ -15,7 +15,7 @@ import tv.trakt.trakt.common.model.lists.CustomList
 @Immutable
 data class SearchState(
     val input: SearchInput = SearchInput(),
-    val state: State = State.IDLE,
+    val state: State = State.Idle,
     val popularLoading: LoadingState = LoadingState.Idle,
     val popularResults: SearchResult? = null,
     val searchResult: SearchResult? = null,
@@ -41,7 +41,7 @@ data class SearchState(
     )
 
     enum class State {
-        IDLE,
-        LOADING,
+        Idle,
+        Loading,
     }
 }

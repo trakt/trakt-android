@@ -106,12 +106,12 @@ fun ReactionsSummaryChip(
 private fun Preview() {
     TraktThemeLightDark {
         ReactionsSummaryChip(
-            userReaction = Reaction.SPOILER,
+            userReaction = Reaction.Spoiler,
             reactions = ReactionsSummary(
                 reactionsCount = 14,
                 distribution = mapOf(
-                    Reaction.LOVE to 2,
-                    Reaction.LAUGH to 12,
+                    Reaction.Love to 2,
+                    Reaction.Laugh to 12,
                 ).toImmutableMap(),
             ),
         )

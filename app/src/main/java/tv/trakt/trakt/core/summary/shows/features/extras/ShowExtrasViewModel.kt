@@ -40,7 +40,7 @@ internal class ShowExtrasViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.SHOW_EXTRAS,
+        key = CollapsingKey.ShowExtras,
     )
 
     init {

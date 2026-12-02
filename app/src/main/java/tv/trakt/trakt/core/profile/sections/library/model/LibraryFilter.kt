@@ -8,6 +8,6 @@ enum class LibraryFilter(
     val requestValue: String,
     @param:StringRes val displayRes: Int,
 ) {
-    DIGITAL("plex", "digital", R.string.translated_value_library_digital),
-    CUSTOM("other", "other", R.string.translated_value_library_custom),
+    Digital("plex", "digital", R.string.translated_value_library_digital),
+    Custom("other", "other", R.string.translated_value_library_custom),
 }

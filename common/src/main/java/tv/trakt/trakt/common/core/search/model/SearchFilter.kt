@@ -9,27 +9,27 @@ enum class SearchFilter(
     @param:StringRes val displayRes: Int,
     @param:StringRes val placeholderRes: Int,
 ) {
-    MEDIA(
+    Media(
         iconRes = R.drawable.ic_shows_movies,
         displayRes = R.string.button_text_toggle_search_media,
         placeholderRes = R.string.input_placeholder_search,
     ),
-    SHOWS(
+    Shows(
         iconRes = R.drawable.ic_shows_off,
         displayRes = R.string.button_text_shows,
         placeholderRes = R.string.input_placeholder_search_shows,
     ),
-    MOVIES(
+    Movies(
         iconRes = R.drawable.ic_movies_off,
         displayRes = R.string.button_text_movies,
         placeholderRes = R.string.input_placeholder_search_movies,
     ),
-    PEOPLE(
+    People(
         iconRes = R.drawable.ic_person_trakt,
         displayRes = R.string.button_text_toggle_search_people,
         placeholderRes = R.string.input_placeholder_search_people,
     ),
-    LISTS(
+    Lists(
         iconRes = R.drawable.ic_lists_off,
         displayRes = R.string.button_text_toggle_search_lists,
         placeholderRes = R.string.input_placeholder_search_lists,

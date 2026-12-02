@@ -76,9 +76,9 @@ internal class ListsWatchlistViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                Media -> CollapsingKey.LISTS_MEDIA_WATCHLIST
-                Shows -> CollapsingKey.LISTS_SHOWS_WATCHLIST
-                Movies -> CollapsingKey.LISTS_MOVIES_WATCHLIST
+                Media -> CollapsingKey.ListsMediaWatchlist
+                Shows -> CollapsingKey.ListsShowsWatchlist
+                Movies -> CollapsingKey.ListsMoviesWatchlist
             }
         },
     )

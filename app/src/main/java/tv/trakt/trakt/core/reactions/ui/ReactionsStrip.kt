@@ -110,7 +110,7 @@ private fun Preview2() {
 private fun Preview() {
     TraktThemeLightDark {
         ReactionsStrip(
-            selectedReaction = Reaction.LOVE,
+            selectedReaction = Reaction.Love,
         )
     }
 }

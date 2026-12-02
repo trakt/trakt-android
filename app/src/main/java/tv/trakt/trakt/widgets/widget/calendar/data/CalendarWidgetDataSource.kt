@@ -186,11 +186,11 @@ internal class CalendarWidgetDataSource(
      */
     private fun Episode.tag(): CalendarWidgetTag? {
         return when {
-            type?.isPremiere == true || type == EpisodeType.MID_SEASON_PREMIERE -> {
+            type?.isPremiere == true || type == EpisodeType.MidSeasonPremiere -> {
                 CalendarWidgetTag.Premiere
             }
 
-            type?.isFinale == true || type == EpisodeType.MID_SEASON_FINALE -> {
+            type?.isFinale == true || type == EpisodeType.MidSeasonFinale -> {
                 CalendarWidgetTag.Finale
             }
 

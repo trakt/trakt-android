@@ -91,7 +91,7 @@ private fun DiscoverMediaViewAllContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedImages?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedImages?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )

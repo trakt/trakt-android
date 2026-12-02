@@ -34,7 +34,7 @@ internal fun AllUpNextMovieView(
         titleOriginal = item.movie.titleOriginal,
         subtitle = rememberDurationFormat(item.movie.runtime?.inWholeMinutes),
         contentImageUrl = item.movie.images?.getPosterUrl(),
-        containerImageUrl = item.movie.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.movie.images?.getFanartUrl(Images.Size.Thumb),
         onClick = onClick,
         onLongClick = onLongClick,
         onImageClick = onMovieClick,

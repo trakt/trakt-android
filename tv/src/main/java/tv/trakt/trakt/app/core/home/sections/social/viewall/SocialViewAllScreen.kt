@@ -94,7 +94,7 @@ private fun SocialViewAllContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedItem?.images?.getFanartUrl(Size.FULL),
+            imageUrl = focusedItem?.images?.getFanartUrl(Size.Full),
             saturation = 0F,
             crossfade = true,
         )

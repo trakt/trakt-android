@@ -87,9 +87,9 @@ internal class HomeUpNextViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                MediaMode.Media -> CollapsingKey.HOME_MEDIA_UP_NEXT
-                Shows -> CollapsingKey.HOME_SHOWS_UP_NEXT
-                Movies -> CollapsingKey.HOME_MOVIES_UP_NEXT
+                MediaMode.Media -> CollapsingKey.HomeMediaUpNext
+                Shows -> CollapsingKey.HomeShowsUpNext
+                Movies -> CollapsingKey.HomeMoviesUpNext
             }
         },
     )

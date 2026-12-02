@@ -43,14 +43,14 @@ data class GetSyncProgressEpisodesResponse(
     /**
      *
      *
-     * Values: EPISODE
+     * Values: Episode
      */
     @Serializable
     enum class Type(
         val value: String,
     ) {
         @SerialName(value = "episode")
-        EPISODE("episode"),
+        Episode("episode"),
     }
 
     @Serializable

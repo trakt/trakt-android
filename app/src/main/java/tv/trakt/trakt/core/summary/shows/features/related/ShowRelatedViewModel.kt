@@ -38,7 +38,7 @@ internal class ShowRelatedViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.SHOW_RELATED,
+        key = CollapsingKey.ShowRelated,
     )
 
     init {

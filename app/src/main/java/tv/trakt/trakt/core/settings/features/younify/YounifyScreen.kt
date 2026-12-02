@@ -372,13 +372,13 @@ private fun YounifyServiceView(
                     text = stringResource(service.linkStatus.displayTextRes),
                     style = TraktTheme.typography.meta.copy(
                         fontWeight = when (service.linkStatus) {
-                            LinkStatus.LINKED, LinkStatus.BROKEN -> W600
+                            LinkStatus.Linked, LinkStatus.Broken -> W600
                             else -> W400
                         },
                     ),
                     color = when (service.linkStatus) {
-                        LinkStatus.LINKED -> TraktTheme.colors.settingsLinkedStatus
-                        LinkStatus.BROKEN -> Red400
+                        LinkStatus.Linked -> TraktTheme.colors.settingsLinkedStatus
+                        LinkStatus.Broken -> Red400
                         else -> TraktTheme.colors.textSecondary
                     },
                 )
@@ -420,21 +420,21 @@ private fun YounifyServiceView(
                 onClick = onVipClick,
             )
         } else {
-            if (service.linkStatus != LinkStatus.LINKED) {
+            if (service.linkStatus != LinkStatus.Linked) {
                 TertiaryButton(
                     text = when (service.linkStatus) {
-                        LinkStatus.UNLINKED -> stringResource(R.string.button_text_login)
-                        LinkStatus.BROKEN -> stringResource(R.string.button_text_younify_fix)
-                        LinkStatus.LINKED -> ""
+                        LinkStatus.Unlinked -> stringResource(R.string.button_text_login)
+                        LinkStatus.Broken -> stringResource(R.string.button_text_younify_fix)
+                        LinkStatus.Linked -> ""
                     },
                     containerColor = when (service.linkStatus) {
-                        LinkStatus.UNLINKED -> TraktTheme.colors.primaryButtonContainer
-                        LinkStatus.BROKEN -> Red400
-                        LinkStatus.LINKED -> TraktTheme.colors.primaryButtonContainer
+                        LinkStatus.Unlinked -> TraktTheme.colors.primaryButtonContainer
+                        LinkStatus.Broken -> Red400
+                        LinkStatus.Linked -> TraktTheme.colors.primaryButtonContainer
                     },
                     onClick = onActionClick,
                 )
-            } else if (service.linkStatus == LinkStatus.LINKED) {
+            } else if (service.linkStatus == LinkStatus.Linked) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(16.dp),

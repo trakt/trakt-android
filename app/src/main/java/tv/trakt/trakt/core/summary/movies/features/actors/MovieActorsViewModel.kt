@@ -35,7 +35,7 @@ internal class MovieActorsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.MOVIE_ACTORS,
+        key = CollapsingKey.MovieActors,
     )
     private val errorState = MutableStateFlow(initialState.error)
 

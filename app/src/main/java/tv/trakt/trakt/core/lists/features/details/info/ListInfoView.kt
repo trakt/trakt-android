@@ -43,7 +43,7 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
@@ -307,7 +307,7 @@ private fun FeaturedPersonItem(
         subtitle = person.knownForDepartment
             ?.replaceFirstChar { it.uppercaseChar() }
             ?: "",
-        contentImageUrl = person.images?.getHeadshotUrl(THUMB),
+        contentImageUrl = person.images?.getHeadshotUrl(Thumb),
         containerImageUrl = null,
         imageWidth = TraktTheme.size.verticalSmallMediaCardSize,
         containerColor = TraktTheme.colors.dialogOnContainer,

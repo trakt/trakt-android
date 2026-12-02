@@ -95,7 +95,7 @@ private fun ShowsAnticipatedContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedShow?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedShow?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )

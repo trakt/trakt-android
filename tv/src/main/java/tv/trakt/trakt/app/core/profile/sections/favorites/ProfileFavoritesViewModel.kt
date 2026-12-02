@@ -24,7 +24,7 @@ import tv.trakt.trakt.app.core.profile.sections.favorites.usecases.GetFavoriteSh
 import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
-import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.FOREGROUND
+import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Foreground
 import tv.trakt.trakt.common.model.sorting.Sorting
 import java.time.ZonedDateTime
 
@@ -47,7 +47,7 @@ internal class ProfileFavoritesViewModel(
     }
 
     private fun observeApp() {
-        appLifecycleProvider.observeState(FOREGROUND)
+        appLifecycleProvider.observeState(Foreground)
             .filter {
                 loadedAt != null &&
                     nowUtc().minusMinutes(REFRESH_DATA_THRESHOLD_MINUTES).isAfter(loadedAt)

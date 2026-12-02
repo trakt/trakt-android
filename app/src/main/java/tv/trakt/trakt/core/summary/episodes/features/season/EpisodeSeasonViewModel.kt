@@ -74,7 +74,7 @@ internal class EpisodeSeasonViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.EPISODE_SEASON,
+        key = CollapsingKey.EpisodeSeason,
     )
     private val watchedUntilPromptState = MutableStateFlow(initialState.watchedUntilPrompt)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)

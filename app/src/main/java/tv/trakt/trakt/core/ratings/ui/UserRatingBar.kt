@@ -183,7 +183,7 @@ internal fun UserRatingBar(
     }
 
     LaunchedEffect(Unit) {
-        tutorialDone = tutorials.get(TutorialKey.RATING_BAR_SWIPE)
+        tutorialDone = tutorials.get(TutorialKey.RatingBarSwipe)
     }
 
     Box(
@@ -346,7 +346,7 @@ internal fun UserRatingBar(
                                 if (!tutorialDone) {
                                     tutorialDone = true
                                     scope.launch {
-                                        tutorials.acknowledge(TutorialKey.RATING_BAR_SWIPE)
+                                        tutorials.acknowledge(TutorialKey.RatingBarSwipe)
                                     }
                                 }
 

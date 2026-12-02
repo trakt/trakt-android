@@ -150,6 +150,7 @@ internal fun ListsScreenContent(
             contentPadding = PaddingValues(
                 vertical = TraktTheme.spacing.mainContentVerticalSpace + 8.dp,
             ),
+            overscrollEffect = null,
             modifier = Modifier
                 .focusRestorer()
                 .focusGroup(),
@@ -183,7 +184,7 @@ internal fun ListsScreenContent(
                     },
                     onFocused = {
                         focusedSection = WATCHLIST_SECTION
-                        focusedImageUrl = it?.images?.getFanartUrl(Images.Size.FULL)
+                        focusedImageUrl = it?.images?.getFanartUrl(Images.Size.Full)
                     },
                     onShowClick = onShowClick,
                     onMovieClick = onMovieClick,

@@ -132,7 +132,7 @@ internal fun RatePromptView(
     ) {
         ExpandedView(
             key = media.id.toString(),
-            image = media.images?.getFanartUrl(Size.THUMB),
+            image = media.images?.getFanartUrl(Size.Thumb),
             title = media.title,
             subtitle = stringResource(
                 remember(media.id) { ratePrompts.random() },

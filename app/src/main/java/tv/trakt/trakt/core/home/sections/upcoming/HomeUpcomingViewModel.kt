@@ -81,9 +81,9 @@ internal class HomeUpcomingViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                MediaMode.Media -> CollapsingKey.HOME_MEDIA_UPCOMING
-                MediaMode.Shows -> CollapsingKey.HOME_SHOWS_UPCOMING
-                MediaMode.Movies -> CollapsingKey.HOME_MOVIES_UPCOMING
+                MediaMode.Media -> CollapsingKey.HomeMediaUpcoming
+                MediaMode.Shows -> CollapsingKey.HomeShowsUpcoming
+                MediaMode.Movies -> CollapsingKey.HomeMoviesUpcoming
             }
         },
     )

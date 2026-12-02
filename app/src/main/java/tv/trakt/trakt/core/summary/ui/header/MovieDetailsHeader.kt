@@ -48,8 +48,8 @@ internal fun MovieDetailsHeader(
     DetailsHeader(
         poster = {
             DetailsHeaderPoster(
-                imageUrl = movie.images?.getPosterUrl(Images.Size.MEDIUM),
-                imagePlaceholderUrl = movie.images?.getPosterUrl(Images.Size.THUMB),
+                imageUrl = movie.images?.getPosterUrl(Images.Size.Medium),
+                imagePlaceholderUrl = movie.images?.getPosterUrl(Images.Size.Thumb),
                 accentColor = movie.colors?.colors?.first,
                 loading = loading,
                 creditsCount = creditsCount,

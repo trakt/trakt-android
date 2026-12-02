@@ -28,7 +28,7 @@ import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.relativePastDateString
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.activity.HomeActivityItem
@@ -71,9 +71,9 @@ internal fun AllActivityEpisodeItem(
         subtitle = item.episode.seasonEpisodeString(),
         contentImageUrl = item.show.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(THUMB)
-            else -> item.episode.images?.getScreenshotUrl(THUMB)
-                .withFallback(item.episode.images?.getFanartUrl(THUMB))
+            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(Thumb)
+            else -> item.episode.images?.getScreenshotUrl(Thumb)
+                .withFallback(item.episode.images?.getFanartUrl(Thumb))
         },
         onClick = onClick,
         onImageClick = onShowClick,

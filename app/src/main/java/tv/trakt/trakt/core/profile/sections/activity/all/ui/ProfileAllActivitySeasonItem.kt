@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.longDateTimeFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.profile.ProfileRatingItem
 import tv.trakt.trakt.core.home.sections.activity.views.ActivityRateButton
 import tv.trakt.trakt.resources.R
@@ -46,7 +46,7 @@ internal fun ProfileAllActivitySeasonItem(
             else -> stringResource(R.string.text_season_number, item.season.number)
         },
         contentImageUrl = item.show.images?.getPosterUrl(),
-        containerImageUrl = item.show.images?.getFanartUrl(THUMB),
+        containerImageUrl = item.show.images?.getFanartUrl(Thumb),
         onClick = onClick,
         onImageClick = onShowClick,
         more = false,

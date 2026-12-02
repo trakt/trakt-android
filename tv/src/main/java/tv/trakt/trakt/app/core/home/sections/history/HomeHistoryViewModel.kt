@@ -26,7 +26,7 @@ import tv.trakt.trakt.common.data.local.MediaModeLocalSource
 import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
-import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.FOREGROUND
+import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Foreground
 import tv.trakt.trakt.common.model.MediaMode
 import java.time.ZonedDateTime
 
@@ -54,7 +54,7 @@ internal class HomeHistoryViewModel(
     }
 
     private fun observeApp() {
-        appLifecycleProvider.observeState(FOREGROUND)
+        appLifecycleProvider.observeState(Foreground)
             .filter {
                 loadedAt != null &&
                     nowUtc().minusMinutes(REFRESH_DATA_THRESHOLD_MINUTES).isAfter(loadedAt)

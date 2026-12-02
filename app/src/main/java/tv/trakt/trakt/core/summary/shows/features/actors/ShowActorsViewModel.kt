@@ -46,7 +46,7 @@ internal class ShowActorsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.SHOW_ACTORS,
+        key = CollapsingKey.ShowActors,
     )
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
 

@@ -35,7 +35,7 @@ internal fun AllWatchlistShowView(
         watching = watching,
         enabled = enabled,
         contentImageUrl = item.images?.getPosterUrl(),
-        containerImageUrl = item.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.images?.getFanartUrl(Images.Size.Thumb),
         onClick = onClick,
         onLongClick = onLongClick,
         onImageClick = onClick,

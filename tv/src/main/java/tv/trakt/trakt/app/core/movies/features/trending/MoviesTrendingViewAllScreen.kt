@@ -95,7 +95,7 @@ private fun MoviesTrendingContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedMovie?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedMovie?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )

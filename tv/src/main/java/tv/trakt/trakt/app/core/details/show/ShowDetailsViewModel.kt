@@ -656,7 +656,7 @@ internal class ShowDetailsViewModel(
 
     fun clearWatchNowTip() {
         viewModelScope.launch {
-            tutorialsManager.acknowledge(TutorialKey.WATCH_NOW_MORE)
+            tutorialsManager.acknowledge(TutorialKey.WatchNowMore)
             showStreamingsState.update { it.copy(info = null) }
         }
     }

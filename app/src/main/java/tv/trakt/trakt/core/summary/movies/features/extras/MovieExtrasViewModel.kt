@@ -38,7 +38,7 @@ internal class MovieExtrasViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.MOVIE_EXTRAS,
+        key = CollapsingKey.MovieExtras,
     )
     private val errorState = MutableStateFlow(initialState.error)
 

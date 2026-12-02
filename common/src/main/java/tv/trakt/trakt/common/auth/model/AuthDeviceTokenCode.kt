@@ -8,18 +8,18 @@ package tv.trakt.trakt.common.auth.model
 enum class AuthDeviceTokenCode(
     val value: Int,
 ) {
-    PENDING(400),
-    NOT_FOUND(404),
-    ALREADY_USED(409),
-    EXPIRED(410),
-    DENIED(418),
-    TOO_MANY_REQUESTS(429),
-    UNKNOWN(0),
+    Pending(400),
+    NotFound(404),
+    AlreadyUsed(409),
+    Expired(410),
+    Denied(418),
+    TooManyRequests(429),
+    Unknown(0),
     ;
 
     companion object {
         fun fromHttpCode(code: Int): AuthDeviceTokenCode {
-            return entries.find { it.value == code } ?: UNKNOWN
+            return entries.find { it.value == code } ?: Unknown
         }
     }
 }

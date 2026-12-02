@@ -13,9 +13,9 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.AUTHENTICATED
-import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.LOADING
-import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.UNAUTHENTICATED
+import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.Authenticated
+import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.Loading
+import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.Unauthenticated
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.data.local.MediaModeLocalSource
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.BACKGROUND_IMAGE_URL
@@ -49,13 +49,13 @@ internal class HomeViewModel(
 
     private fun loadData() {
         viewModelScope.launch {
-            authenticationState.update { LOADING }
+            authenticationState.update { Loading }
 
             val isAuthenticated = sessionManager.isAuthenticated()
             authenticationState.update {
                 when {
-                    isAuthenticated -> AUTHENTICATED
-                    else -> UNAUTHENTICATED
+                    isAuthenticated -> Authenticated
+                    else -> Unauthenticated
                 }
             }
 

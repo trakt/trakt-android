@@ -65,7 +65,7 @@ internal fun UserMatchView(
         when (entry.type) {
             MatchStripEntry.Type.Movie -> sharedMovies?.find { it.ids.trakt == entry.id }?.images
             MatchStripEntry.Type.Show -> sharedShows?.find { it.ids.trakt == entry.id }?.images
-        }?.getFanartUrl(Size.MEDIUM)
+        }?.getFanartUrl(Size.Medium)
     }
 
     Column(

@@ -162,7 +162,7 @@ internal class ScheduleNotificationsWorker(
         deliveryAdjustment: DeliveryAdjustment,
     ) {
         var targetDate = item.releasedAt?.truncatedTo(ChronoUnit.MINUTES)?.toLocal()
-        if (deliveryAdjustment != DeliveryAdjustment.DISABLED) {
+        if (deliveryAdjustment != DeliveryAdjustment.Disabled) {
             Timber.d("Applying delivery adjustment: ${deliveryAdjustment.duration}")
             targetDate = targetDate?.minus(deliveryAdjustment.duration.toJavaDuration())
         }
@@ -184,8 +184,8 @@ internal class ScheduleNotificationsWorker(
             data = PostNotificationData(
                 targetDate = targetDate.toInstant(),
                 channel = when (item) {
-                    is EpisodeItem -> TraktNotificationChannel.SHOWS
-                    is MovieItem -> TraktNotificationChannel.MOVIES
+                    is EpisodeItem -> TraktNotificationChannel.Shows
+                    is MovieItem -> TraktNotificationChannel.Movies
                 },
                 mediaId = item.id.value,
                 mediaType = when (item) {
@@ -233,7 +233,7 @@ internal class ScheduleNotificationsWorker(
         val lastEpisode = episodes.last()
 
         var targetDate = firstEpisode.releasedAt?.truncatedTo(ChronoUnit.MINUTES)?.toLocal()
-        if (deliveryAdjustment != DeliveryAdjustment.DISABLED) {
+        if (deliveryAdjustment != DeliveryAdjustment.Disabled) {
             Timber.d("Applying delivery adjustment: ${deliveryAdjustment.duration}")
             targetDate = targetDate?.minus(deliveryAdjustment.duration.toJavaDuration())
         }
@@ -254,7 +254,7 @@ internal class ScheduleNotificationsWorker(
             appContext = applicationContext,
             data = PostNotificationData(
                 targetDate = targetDate.toInstant(),
-                channel = TraktNotificationChannel.SHOWS,
+                channel = TraktNotificationChannel.Shows,
                 mediaId = firstEpisode.id.value,
                 mediaType = MediaType.Episode,
                 mediaImage = firstEpisode.images?.getPosterUrl(),

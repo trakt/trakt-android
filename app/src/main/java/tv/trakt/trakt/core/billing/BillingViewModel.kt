@@ -53,8 +53,8 @@ import tv.trakt.trakt.core.billing.model.CancelledError
 import tv.trakt.trakt.core.billing.model.InternalVersionError
 import tv.trakt.trakt.core.billing.model.PendingPurchaseProduct
 import tv.trakt.trakt.core.billing.model.VipBillingError
-import tv.trakt.trakt.core.billing.model.VipBillingOffer.MONTHLY_STANDARD
-import tv.trakt.trakt.core.billing.model.VipBillingOffer.MONTHLY_STANDARD_TRIAL
+import tv.trakt.trakt.core.billing.model.VipBillingOffer.MonthlyStandard
+import tv.trakt.trakt.core.billing.model.VipBillingOffer.MonthlyStandardTrial
 import tv.trakt.trakt.core.billing.model.VipBillingProduct
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.billing.model.VipUsageLimit
@@ -295,10 +295,10 @@ internal class BillingViewModel(
         }
 
         val freeTrialOffer = product.subscriptionOfferDetails
-            ?.firstOrNull { it.offerId == MONTHLY_STANDARD_TRIAL.id }
+            ?.firstOrNull { it.offerId == MonthlyStandardTrial.id }
 
         val standardOffer = product.subscriptionOfferDetails
-            ?.firstOrNull { it.offerId == MONTHLY_STANDARD.id }
+            ?.firstOrNull { it.offerId == MonthlyStandard.id }
 
         val offer = when {
             freeTrialOffer != null -> freeTrialOffer
