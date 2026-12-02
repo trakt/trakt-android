@@ -122,9 +122,9 @@ chore(i18n): translations updates from CrowdIn
 
 ## Logging
 
-- **Timber for all logging.** Never `android.util.Log.*` directly.
-- **Lazy formatting**: `Timber.d("user=%s", user.id)` — Timber elides formatting when log level disabled. Never `Timber.d("user=" + user.id)` or string-interpolation (`Timber.d("user=${user.id}")`) for messages built every call.
-- **Tag implicitly** via calling class. Avoid `Timber.tag("X")` except inside helper utilities that lose class context.
+- **Timber for all logging**, never `android.util.Log` (lint: `ForbiddenImport`).
+- **Lazy formatting**: `Timber.d("user=%s", user.id)`. No string templates or concatenation in the message (lint: `TimberStringTemplate`).
+- **Tag implicitly** via calling class. `Timber.tag("X")` only inside helpers that lose class context (lint: `ForbiddenCall`).
 - **Never log secrets, tokens, OAuth codes, refresh tokens, or request/response bodies** that may include any. Trakt IDs (movie IDs, show IDs, slugs, list IDs) safe to log. User emails / display names **not** — PII.
 - `Timber.plant()` only in debug builds; release builds plant Crashlytics tree forwarding `WARN`+ to Firebase Crashlytics. Wired in `TraktApplication.setupTimber()`.
 

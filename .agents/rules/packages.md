@@ -141,6 +141,8 @@ build so it runs in seconds, without secrets or Android configuration. It shares
 - Konsist tests have no baseline. They cover rules with zero violations.
 - A new rule in `.agents/rules/` that a machine can check ships with its check: a detekt rule when
   existing code needs a baseline, a Konsist test otherwise.
+- Rule files mark an enforced rule with `(lint: RuleName)`. Keep the rule to one line there: the
+  lint message carries the detail. `lint/detekt.yml` lists every active rule.
 - Android Studio does not index `lint/` from the root project. Open the folder as its own project
   to edit rules.
 - CI: `.github/workflows/lint.yml` runs `./gradlew -p lint check` and the build file check on every

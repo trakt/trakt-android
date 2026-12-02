@@ -92,17 +92,12 @@ See `core/discover/sections/all/AllDiscoverViewModel.kt` for the live reference.
 
 Non-negotiable shape:
 
-- **`state` is the last declaration in the class.** Below `init`, below every
-  loader, below every public intent function. Reading a ViewModel top-down ends
-  at the state it produces.
-- **No explicit type on `state`.** Write `val state = combine(…)`, never
-  `val state: StateFlow<AllDiscoverState> = …`. Type is inferred from the
-  builder; an explicit annotation is noise that drifts.
-- **Always the indexed-cast `combine` form**, even for two sources and even for
-  one — the vararg `combine(…) { state -> … }` overload with
-  `state[n] as Type`. Consistency across every ViewModel beats the typed
-  `combine(a, b) { a, b -> … }` overloads, and it survives adding a source
-  without a rewrite.
+- **`state` is the last declaration in the class**, below `init`, loaders, intent functions and
+  `events` (lint: `ViewModelStateLast`).
+- **No explicit type on `state`**: `val state = combine(…)` (lint: `ViewModelStateExplicitType`).
+- **Always the indexed-cast `combine` form**, even for one or two sources:
+  `combine(…) { state -> … }` with `state[n] as Type`. It survives adding a source without a
+  rewrite (lint: `ViewModelCombineIndexedCast`).
 - **Cast per field, positionally.** `state[n] as Type` for non-null,
   `state[n] as Type?` for nullable fields, `state[n] as? Type` where the source
   flow's element type is looser than the state field.
@@ -113,7 +108,7 @@ Non-negotiable shape:
   by construction; the suppression is expected, not a smell.
 - **`stateIn` with named arguments**: `scope = viewModelScope`,
   `started = SharingStarted.WhileSubscribed(5_000)`,
-  `initialValue = initialState`.
+  `initialValue = initialState` (lint: `ViewModelStateIn`).
 - **`private val initialState = FeatureState()`** near the top. Every
   `MutableStateFlow` seeds from it (`MutableStateFlow(initialState.items)`), and
   `stateIn` uses it as `initialValue` — one place defines "empty screen".
@@ -268,19 +263,15 @@ internal val movieModule = module {
 
 ## Quick checklist
 
-- [ ] `state` is the **last** declaration in the class
-- [ ] `state` has **no explicit type** — `val state = combine(…)`
-- [ ] Built with the indexed-cast `combine(…) { state -> FeatureState(state[0] as T, …) }` form
+Lint checks the shape: `ViewModelStateLast`, `ViewModelStateExplicitType`, `ViewModelStateIn`,
+`ViewModelCombineIndexedCast`, `ViewModelMutableFlowVisibility`, `ViewModelMutableStateFlowNaming`,
+`ViewModelForbiddenImport` (Context, Compose UI, `mutableStateOf`, WorkManager, DataStore, remote
+sources) and `ViewModelSize` (300 lines). Still check by hand:
+
 - [ ] `@Suppress("UNCHECKED_CAST")` on the class
 - [ ] `combine` source order and `state[n]` indices in lockstep
-- [ ] 
-  `stateIn(scope = viewModelScope, started = WhileSubscribed(5_000), initialValue = initialState)`
 - [ ] `private val initialState = FeatureState()` seeds every `MutableStateFlow`
-- [ ] One private `MutableStateFlow` per state field, named `<field>State`
-- [ ] No `mutableStateOf`, no `Context`, no Compose types in the ViewModel
-- [ ] `MutableStateFlow` / `MutableSharedFlow` private; public types read-only
 - [ ] One-shot events on `SharedFlow(replay = 0)`, collected in `LaunchedEffect`
 - [ ] Errors arrive pre-mapped as `ApiError` / `Result<…>`, land in `errorState`
 - [ ] Constructor injection, wired as `viewModel { }` / `viewModelOf(::…)`
-- [ ] Work launched in `viewModelScope`, no `runBlocking` / `GlobalScope`
-- [ ] Under ~300 lines
+- [ ] Work launched in `viewModelScope`

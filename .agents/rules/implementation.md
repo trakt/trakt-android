@@ -143,19 +143,14 @@ Before authoring:
 
 ## Dates and time
 
-Use the helpers in `common/.../helpers/extensions/DateExtensions.kt` whenever one fits. Add a
-missing one there instead of calling `java.time` directly from feature code.
+Use the helpers in `common/.../helpers/extensions/DateExtensions.kt` instead of calling `java.time`
+from feature code. Add a missing helper there. Lint (`ForbiddenCall`) rejects `Instant.now()`,
+`ZonedDateTime.now()`, `LocalDate.now()`, `ZoneId.systemDefault()`, `Instant.parse()` and
+`DateTimeFormatter.ofPattern()`, and its message names the replacement.
 
-| Need                          | Use                                   | Not                          |
-| ----------------------------- | ------------------------------------- | ---------------------------- |
-| Current instant               | `nowUtcInstant()`                     | `Instant.now()`              |
-| Current UTC date-time         | `nowUtc()`                            | `ZonedDateTime.now(UTC)`     |
-| Current local date-time / day | `nowLocal()` / `nowLocalDay()`        | `ZonedDateTime.now()` / `LocalDate.now()` |
-| UTC to device time zone       | `toLocal()`, `toLocalDay()`, `toLocalTime()` | `atZone(ZoneId.systemDefault())` |
-| Parse API timestamps          | `String.toInstant()`, `String.toZonedDateTime()` | `Instant.parse(...)` |
-| Display formats               | `mediumDateFormat()`, `longDateFormat()`, `timeFormat()` and the other `*Format()` helpers | `DateTimeFormatter.ofPattern(...)` |
-| Relative labels               | `relativeDateString()`, `relativeDateTimeString()`, `relativePastDateString()` | hand-built "today" / "in 3 days" |
-| Unknown Trakt dates           | `isTraktUnknown()`                    | comparing to a sentinel date |
+- Relative labels: `relativeDateString()`, `relativeDateTimeString()`, `relativePastDateString()`.
+  Never hand-build "today" / "in 3 days".
+- Unknown Trakt dates: `isTraktUnknown()`, never a comparison to a sentinel date.
 
 Pass the current time into code that needs it (`now: Instant`) rather than reading the clock in
 several places, so one operation uses one timestamp.

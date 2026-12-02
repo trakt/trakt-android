@@ -172,12 +172,10 @@ NavHost(navController, startDestination = HomeRoute) {
 ```
 
 - **No string routes.** Typed routes only for new screens.
-- **Annotate every enum used as a route argument with `@Keep`** (`androidx.annotation.Keep`),
-  directly on the enum class. Navigation resolves enum args by class name via reflection; R8
-  strips or renames an unkept enum and release builds crash on `NavHost` setup with
-  `Cannot find class with name "..."`. Debug builds are not minified, so the crash only shows
-  in release. Do not rely on package-wide `-keep` rules in `proguard-rules.pro`: they break
-  silently when the enum moves package. Applies to enums nested in route data classes too.
+- **Annotate every enum used as a route argument with `@Keep`**, directly on the enum class,
+  nested enums included (lint: Konsist `ConventionsTest`). Navigation resolves enum args by class
+  name, so R8 strips an unkept enum and only release builds crash on `NavHost` setup. Do not rely
+  on package-wide `-keep` rules: they break when the enum moves package.
 - **No global navigator singleton.** Pass `navController` callbacks down as lambdas (`onMovieClick: (Long) -> Unit`) so feature composables stay framework-agnostic.
 - **Feature-local `NavGraphBuilder` extensions** expose feature destinations:
 
@@ -209,11 +207,9 @@ Scopes:
 - **`factory { }`** — use-cases, mappers, stateless + cheap.
 - **`viewModel { }`** — every ViewModel.
 
-DSL form:
-
-- **Default to the constructor-reference DSL (`singleOf`, `factoryOf`, `viewModelOf`, `workerOf`)** — `singleOf(::Foo)` replaces `single { Foo(get(), get()) }`; Koin resolves params by type.
-- **Bind interfaces with `bind`**: `singleOf(::FooRepositoryImpl) bind FooRepository::class`. Remote and local sources have no interface: plain `singleOf(::FooRemoteSource)`, `singleOf(::FooLocalSource)`.
-- **Lambda form (`single { … }`) only when `Of` can't express it**: parametrised definitions (`viewModel { (id) -> … }`), qualified/named params, `get(named(…))`, or inline-built values. See `core/lists/di/ListsModule.kt`.
+DSL form: constructor-reference DSL (`singleOf`, `factoryOf`, `viewModelOf`, `workerOf`) by default,
+lambda form only when `Of` cannot express the definition. Remote and local sources have no
+interface, so no `bind`. See "Dependency Injection" in `code-principles.md`.
 
 ## Background sync
 
