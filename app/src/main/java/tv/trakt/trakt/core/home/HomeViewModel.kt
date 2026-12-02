@@ -4,10 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -16,6 +19,8 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.auth.session.helpers.distinctUntilSessionChanged
+import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
+import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.MOBILE_WELCOME_BANNER_ENABLED
@@ -52,6 +57,7 @@ internal class HomeViewModel(
     private val loadWhatsNewUseCase: LoadWhatsNewUseCase,
     private val filterManager: GlobalFilterManager,
     private val sessionManager: SessionManager,
+    private val dataChanges: DataChanges,
     private val collectionStateProvider: CollectionStateProvider,
     private val getCalendarViewUseCase: GetCalendarViewUseCase,
     private val analytics: Analytics,
@@ -64,6 +70,7 @@ internal class HomeViewModel(
     private val userState = MutableStateFlow(initialState.user)
     private val welcomeBannerState = MutableStateFlow(initialState.welcomeBanner)
     private val monthReviewState = MutableStateFlow(initialState.monthReview)
+    private val monthReviewPostersState = MutableStateFlow(initialState.monthReviewPosters)
     private val whatsNewState = MutableStateFlow(initialState.whatsNew)
     private val calendarViewState = MutableStateFlow(initialState.calendarView)
 
@@ -72,6 +79,7 @@ internal class HomeViewModel(
         observeMode()
         observeCollection()
         observeCalendarView()
+        observeProgress()
         loadWhatsNew()
 
         analytics.logScreenView(screenName = "home")
@@ -110,6 +118,13 @@ internal class HomeViewModel(
             .launchIn(viewModelScope)
     }
 
+    private fun observeProgress() {
+        dataChanges.observe(Kind.Progress)
+            .debounce(200.milliseconds)
+            .onEach { refreshMonthReview() }
+            .launchIn(viewModelScope)
+    }
+
     private fun observeCollection() {
         collectionStateProvider.launchIn(viewModelScope)
     }
@@ -145,13 +160,15 @@ internal class HomeViewModel(
     private fun loadMonthReview(user: User?) {
         viewModelScope.launch {
             try {
-                monthReviewState.update {
-                    if (user != null) {
-                        monthReviewBannerUseCase.getBannerMonth(nowLocalDay())
-                    } else {
-                        null
-                    }
+                val month = if (user != null) {
+                    monthReviewBannerUseCase.getBannerMonth(nowLocalDay())
+                } else {
+                    null
                 }
+                monthReviewPostersState.update {
+                    month?.let { monthReviewBannerUseCase.getBannerPosters(it) } ?: persistentListOf()
+                }
+                monthReviewState.update { month }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.recordError(error)
@@ -228,6 +245,7 @@ internal class HomeViewModel(
         whatsNewState,
         calendarViewState,
         monthReviewState,
+        monthReviewPostersState,
     ) { state ->
         HomeState(
             mode = state[0] as MediaMode,
@@ -237,6 +255,7 @@ internal class HomeViewModel(
             whatsNew = state[4] as WhatsNew?,
             calendarView = state[5] as CalendarView,
             monthReview = state[6] as YearMonth?,
+            monthReviewPosters = state[7] as ImmutableList<String>,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -89,6 +89,7 @@ internal val homeModule = module {
     factory {
         MonthReviewBannerUseCase(
             dataStore = get(named(HOME_PREFERENCES)),
+            progressUseCase = get(),
         )
     }
 

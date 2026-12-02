@@ -11,9 +11,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -23,17 +23,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
-import tv.trakt.trakt.common.ui.theme.colors.Shade10
-import tv.trakt.trakt.common.ui.theme.colors.Shade900
-import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -41,29 +48,33 @@ import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
 
-private val BannerBase = Shade900
-private val BannerForeground = Shade10
-private val BannerRadius = 24.dp
 private val BannerShape = DefaultCardShape
-private val BannerHeight = 64.dp
-private val PillInset = 6.dp
-private val PillShape = RoundedCornerShape(BannerRadius - PillInset)
-private val PillMinWidth = 80.dp
+private val BannerHeight = 72.dp
 private val TouchTargetSize = 42.dp
+private val PosterWidth = 32.dp
+private val PosterHeight = 48.dp
+private val PosterStep = 12.dp
+private val PosterTiltDegrees = 8F
+private val PosterShape = RoundedCornerShape(8.dp)
 
 @Composable
 internal fun HomeMonthReviewView(
     month: YearMonth,
+    posters: ImmutableList<String>,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
     onDismissClick: () -> Unit = {},
 ) {
     val configuration = LocalConfiguration.current
-    val monthName = remember(configuration, month) {
-        val locale = AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault()
+    val locale = remember(configuration) {
+        AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault()
+    }
+    val monthName = remember(locale, month) {
         month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
             .replaceFirstChar { it.titlecase(locale) }
     }
+    val kicker = stringResource(R.string.button_text_month_in_review, monthName)
+        .uppercase(locale)
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -72,51 +83,42 @@ internal fun HomeMonthReviewView(
             .height(IntrinsicSize.Min)
             .heightIn(min = BannerHeight)
             .shadow(TraktTheme.colors.shadowDefault, BannerShape)
-            .background(BannerBase, BannerShape)
+            .background(TraktTheme.colors.dialogContainer, BannerShape)
             .clip(BannerShape),
     ) {
         Row(
+            horizontalArrangement = spacedBy(18.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .weight(1F)
                 .fillMaxHeight()
-                .onClick(onClick = onClick),
+                .onClick(onClick = onClick)
+                .padding(start = 20.dp),
         ) {
+            PosterFan(posters = posters)
+
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = spacedBy(1.dp, Alignment.CenterVertically),
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .padding(PillInset)
-                    .widthIn(min = PillMinWidth)
-                    .background(TraktTheme.colors.accentPalette.shade600, PillShape)
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                verticalArrangement = spacedBy(2.dp),
+                modifier = Modifier.weight(1F),
             ) {
                 Text(
-                    text = monthName,
-                    color = BannerForeground,
-                    style = TraktTheme.typography.paragraphSmall,
+                    text = kicker,
+                    color = when {
+                        TraktTheme.colors.isLight -> TraktTheme.colors.accent
+                        else -> TraktTheme.colors.accentPalette.shade400
+                    },
+                    style = TraktTheme.typography.heading6,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = stringResource(R.string.mir_banner_in_review),
-                    color = BannerForeground.copy(alpha = 0.75F),
-                    style = TraktTheme.typography.meta,
+                    text = stringResource(R.string.mir_strip_title),
+                    color = TraktTheme.colors.textPrimary,
+                    style = TraktTheme.typography.paragraphSmall.copy(fontWeight = FontWeight.Medium),
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-
-            Text(
-                text = stringResource(R.string.button_label_month_in_review, monthName),
-                color = BannerForeground,
-                style = TraktTheme.typography.paragraphSmall,
-                textAlign = TextAlign.Center,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .weight(1F)
-                    .padding(horizontal = 12.dp),
-            )
         }
 
         Box(
@@ -129,19 +131,64 @@ internal fun HomeMonthReviewView(
             Icon(
                 painter = painterResource(R.drawable.ic_close),
                 contentDescription = null,
-                tint = BannerForeground.copy(alpha = 0.5F),
+                tint = TraktTheme.colors.textPrimary,
                 modifier = Modifier.size(18.dp),
             )
         }
     }
 }
 
-@Preview(device = "id:pixel")
+@Composable
+private fun PosterFan(
+    posters: ImmutableList<String>,
+    modifier: Modifier = Modifier,
+) {
+    if (posters.isEmpty()) return
+
+    val context = LocalContext.current
+    val centerIndex = (posters.size - 1) / 2F
+
+    Box(
+        modifier = modifier
+            .size(
+                width = PosterWidth + PosterStep * (posters.size - 1),
+                height = PosterHeight,
+            ),
+    ) {
+        posters.forEachIndexed { index, url ->
+            AsyncImage(
+                model = remember(url) {
+                    ImageRequest.Builder(context)
+                        .data(url)
+                        .crossfade(true)
+                        .build()
+                },
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .offset(x = PosterStep * index)
+                    .size(width = PosterWidth, height = PosterHeight)
+                    .graphicsLayer {
+                        rotationZ = (index - centerIndex) * PosterTiltDegrees
+                        transformOrigin = TransformOrigin(0.5F, 1F)
+                    }
+                    .clip(PosterShape),
+            )
+        }
+    }
+}
+
+@PreviewTraktLightDark
 @Composable
 private fun Preview() {
-    TraktThemeLightDark {
+    TraktThemePreview {
         HomeMonthReviewView(
             month = YearMonth.of(2026, 9),
+            posters = persistentListOf(
+                "https://media.trakt.tv/movies/1/medium/poster.webp",
+                "https://media.trakt.tv/movies/2/medium/poster.webp",
+                "https://media.trakt.tv/movies/3/medium/poster.webp",
+            ),
             modifier = Modifier.padding(16.dp),
         )
     }
