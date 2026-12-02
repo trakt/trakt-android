@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
@@ -38,6 +39,7 @@ internal fun LorePill(
         verticalAlignment = CenterVertically,
         horizontalArrangement = spacedBy(6.dp),
         modifier = modifier
+            .minimumInteractiveComponentSize()
             .clip(RoundedCornerShape(100))
             .background(TraktTheme.colors.chipContainer)
             .onClick(onClick = onClick)
