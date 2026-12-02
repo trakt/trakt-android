@@ -30,7 +30,7 @@ internal class LoadWhatsNewUseCase(
 
         val releases = try {
             json.decodeFromString<List<WhatsNew>>(configWhatsNew)
-        } catch (error: Exception) {
+        } catch (error: IllegalArgumentException) {
             Timber.recordError(error)
             return null
         }

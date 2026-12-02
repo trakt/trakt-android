@@ -25,6 +25,7 @@ import coil3.toBitmap
 import kotlinx.serialization.json.Json
 import timber.log.Timber
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
+import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.ui.theme.colors.Purple500
@@ -129,7 +130,9 @@ internal class PostNotificationWorker(
                     notification.setLargeIcon(bitmap)
                 }
             } catch (error: Exception) {
-                Timber.e(error, "Failed to load notification image")
+                error.rethrowCancellation {
+                    Timber.e(error, "Failed to load notification image")
+                }
             }
         }
 

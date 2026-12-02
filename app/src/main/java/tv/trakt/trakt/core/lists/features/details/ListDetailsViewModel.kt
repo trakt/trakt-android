@@ -178,7 +178,9 @@ internal class ListDetailsViewModel(
                     )
                 }
             } catch (error: Exception) {
-                Timber.recordError(error)
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
             }
         }
     }

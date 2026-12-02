@@ -13,6 +13,7 @@ import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
+import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.calendar.CalendarItem
@@ -93,7 +94,9 @@ internal class ScheduleNotificationsWorker(
                 try {
                     upcomingItems = getUpcomingUseCase.getUpcoming(GlobalFilter.Default, ReleaseType.All)
                 } catch (error: Exception) {
-                    Timber.recordError(error)
+                    error.rethrowCancellation {
+                        Timber.recordError(error)
+                    }
                 }
             }
 

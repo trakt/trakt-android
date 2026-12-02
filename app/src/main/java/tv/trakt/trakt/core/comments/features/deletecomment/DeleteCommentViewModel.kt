@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
+import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.comments.usecases.DeleteCommentUseCase
@@ -41,8 +42,10 @@ internal class DeleteCommentViewModel(
                 analytics.comments.logCommentRemove()
                 deletedState.update { true }
             } catch (error: Exception) {
-                loadingState.update { LoadingState.Done }
-                errorState.update { error }
+                error.rethrowCancellation {
+                    loadingState.update { LoadingState.Done }
+                    errorState.update { error }
+                }
             }
         }
     }
