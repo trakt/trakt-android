@@ -86,7 +86,6 @@ internal fun UserAvatar(
             model = imageModel,
             contentDescription = contentDescription,
             contentScale = ContentScale.Crop,
-            placeholder = painterResource(R.drawable.ic_person_placeholder),
             error = painterResource(R.drawable.ic_person_placeholder),
             modifier = avatarModifier,
         )

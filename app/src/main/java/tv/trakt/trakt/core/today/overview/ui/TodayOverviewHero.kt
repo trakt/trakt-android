@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,11 +51,12 @@ import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private const val BACKDROP_ALPHA = 0.75F
+private const val BACKDROP_ALPHA = 0.95F
 
 private val HeroShape = DefaultCardShape
 private val BorderWidth = 1.5.dp
 private val PlayButtonHeight = 32.dp
+private val HeroMinHeight = 190.dp
 
 // Height of the TodayFaces row in the hero header.
 private val FacesHeight = 36.dp
@@ -93,23 +95,27 @@ internal fun TodayOverviewHero(
                 .matchParentSize()
                 .background(
                     Brush.verticalGradient(
-                        0F to container.copy(alpha = 0.2F),
+                        0F to container.copy(alpha = 0F),
+                        0.66F to container.copy(alpha = 0.5F),
                         1F to container,
                     ),
                 ),
         )
 
         Column(
-            verticalArrangement = spacedBy(12.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = HeroMinHeight)
                 .padding(16.dp)
                 .onClick { onMediaClick(story.media) },
         ) {
             Row(
                 verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -131,47 +137,62 @@ internal fun TodayOverviewHero(
                     )
                 }
                 story.milestone?.let {
-                    TodayMilestoneChip(milestone = it)
+                    TodayMilestoneChip(
+                        milestone = it,
+                        shadow = TraktTheme.colors.shadowDefault,
+                    )
                 }
             }
 
-            Column(verticalArrangement = spacedBy(4.dp)) {
-                Text(
-                    text = story.media.title,
-                    style = TraktTheme.typography.heading5,
-                    color = TraktTheme.colors.textPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = spacedBy(6.dp),
-                    modifier = Modifier.heightIn(min = 16.dp),
+            Row(
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = spacedBy(16.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    verticalArrangement = spacedBy(2.dp),
+                    modifier = Modifier.weight(1F),
                 ) {
                     Text(
-                        text = when {
-                            story.users.size > 1 -> stringResource(
-                                R.string.text_today_friends_watched,
-                                story.users.size,
-                            )
-                            latest != null -> friendActionText(latest)
-                            else -> ""
-                        },
-                        style = TraktTheme.typography.cardSubtitle,
+                        text = story.media.title,
+                        style = TraktTheme.typography.heading5,
                         color = TraktTheme.colors.textPrimary,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1F, fill = false),
                     )
-                    latestRating?.let {
-                        ActivityItemRating(
-                            rating10 = it.toFloat(),
-                            starSize = 13.dp,
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = spacedBy(6.dp),
+                        modifier = Modifier.heightIn(min = 16.dp),
+                    ) {
+                        Text(
+                            text = when {
+                                story.users.size > 1 -> stringResource(
+                                    R.string.text_today_friends_watched,
+                                    story.users.size,
+                                )
+                                latest != null -> friendActionText(latest)
+                                else -> ""
+                            },
+                            style = TraktTheme.typography.cardSubtitle,
+                            color = TraktTheme.colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1F, fill = false),
+                        )
+                        latestRating?.let {
+                            ActivityItemRating(
+                                rating10 = it.toFloat(),
+                                starSize = 13.dp,
+                            )
+                        }
+                    }
+                    if (isWatchedToo) {
+                        TodayWatchedTooTag(
+                            full = true,
+                            modifier = Modifier.padding(top = 5.dp),
                         )
                     }
-                }
-                if (isWatchedToo) {
-                    TodayWatchedTooTag(full = true, modifier = Modifier.padding(top = 4.dp))
                 }
                 PrimaryButton(
                     text = stringResource(R.string.button_text_play_story),
@@ -181,7 +202,8 @@ internal fun TodayOverviewHero(
                     height = PlayButtonHeight,
                     textStyle = TraktTheme.typography.buttonTertiary,
                     onClick = onPlayClick,
-                    modifier = Modifier.padding(top = 16.dp),
+                    modifier = Modifier
+                        .shadow(TraktTheme.colors.shadowDefault, CircleShape),
                 )
             }
         }
@@ -201,7 +223,11 @@ internal fun TodayOverviewHeroSkeleton(modifier: Modifier = Modifier) {
             label = "todayHeroShimmerColor",
         )
 
-    Box(modifier = modifier.background(color, HeroShape)) {
+    Box(
+        modifier = modifier
+            .heightIn(min = HeroMinHeight)
+            .background(color, HeroShape),
+    ) {
         Column(
             verticalArrangement = spacedBy(12.dp),
             modifier = Modifier.padding(16.dp),
@@ -210,11 +236,6 @@ internal fun TodayOverviewHeroSkeleton(modifier: Modifier = Modifier) {
             Column(verticalArrangement = spacedBy(4.dp)) {
                 Text(text = "", style = TraktTheme.typography.heading5)
                 Text(text = "", style = TraktTheme.typography.cardSubtitle)
-                Spacer(
-                    Modifier
-                        .padding(top = 16.dp)
-                        .height(PlayButtonHeight),
-                )
             }
         }
     }

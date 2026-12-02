@@ -136,7 +136,6 @@ internal fun TodayFaces(
         users.take(MAX_FACES).forEachIndexed { index, user ->
             UserAvatar(
                 user = user,
-                borderColor = Color.Transparent,
                 variant = AvatarVariant.Thumb,
                 ringGap = false,
                 modifier = Modifier

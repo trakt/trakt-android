@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -43,6 +44,7 @@ internal fun TodayMilestoneChip(
     milestone: TodayMilestone,
     modifier: Modifier = Modifier,
     height: Dp = Dp.Unspecified,
+    shadow: Dp = 0.dp,
 ) {
     val scope = rememberCoroutineScope()
     val tooltipState = rememberTooltipState(isPersistent = true)
@@ -70,6 +72,7 @@ internal fun TodayMilestoneChip(
         TodayMilestoneChipContent(
             milestone = milestone,
             height = height,
+            shadow = shadow,
             modifier = Modifier.onClick {
                 if (tooltipState.isVisible) {
                     tooltipState.dismiss()
@@ -88,6 +91,7 @@ private fun TodayMilestoneChipContent(
     milestone: TodayMilestone,
     modifier: Modifier = Modifier,
     height: Dp = Dp.Unspecified,
+    shadow: Dp = 0.dp,
 ) {
     val isFinale = milestone.type == Type.SeasonEnd || milestone.type == Type.SeriesEnd
 
@@ -97,6 +101,7 @@ private fun TodayMilestoneChipContent(
             if (isFinale) 3.dp else 6.dp,
         ),
         modifier = modifier
+            .shadow(shadow, ChipShape)
             .background(TraktTheme.colors.accent, ChipShape)
             .then(
                 when {
