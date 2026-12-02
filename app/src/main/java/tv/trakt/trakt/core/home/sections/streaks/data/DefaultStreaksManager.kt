@@ -124,7 +124,7 @@ internal class DefaultStreaksManager(
         today: LocalDate,
     ): Int {
         var streak = 0
-        // Today not yet over — streak stays alive if yesterday was active
+        // Today not yet over - streak stays alive if yesterday was active
         var day = if (today in activitySet) today else today.minusDays(1)
         while (day in activitySet) {
             streak++

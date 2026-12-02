@@ -100,7 +100,7 @@ internal fun ProfileScreenTimeContent(
     onAllClick: () -> Unit = {},
 ) {
     val subtitle = state.rangeStart?.let { start ->
-        "${start.format(mediumDateFormat())}  –  ${stringResource(R.string.text_stats_today)}"
+        "${start.format(mediumDateFormat())}  -  ${stringResource(R.string.text_stats_today)}"
     }
 
     var animateCollapse by rememberSaveable { mutableStateOf(false) }

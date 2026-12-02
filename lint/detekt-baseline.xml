@@ -59,15 +59,6 @@
     <ID>AccessibilitySemantics:WhatsNewIcon.kt:contentDescription = stringResource(R.string.header_whats_new)</ID>
     <ID>AccessibilitySemantics:WidgetMediaCard.kt:contentDescription = title</ID>
     <ID>AccessibilitySemantics:YearInReviewBanner.kt:contentDescription = stringResource(R.string.button_label_close)</ID>
-    <ID>DashCharacter:DefaultStreaksManager.kt:DefaultStreaksManager$// Today not yet over — streak stays alive if yesterday was active</ID>
-    <ID>DashCharacter:DetailsRatings.kt:—</ID>
-    <ID>DashCharacter:DetailsRatings.kt:— </ID>
-    <ID>DashCharacter:EpisodeActorsView.kt:—</ID>
-    <ID>DashCharacter:KtorClientConfig.kt:// Transient failure (offline, timeout, 5xx) — keep session,</ID>
-    <ID>DashCharacter:MovieActorsView.kt:—</ID>
-    <ID>DashCharacter:ProfileScreenTimeView.kt: – </ID>
-    <ID>DashCharacter:ScreenTimeAllView.kt: – </ID>
-    <ID>DashCharacter:SeasonInfoSection.kt:—</ID>
     <ID>DocumentationOverPrivateFunction:AwardCeremony.kt:private fun List&lt;AwardCeremony.Award&gt;.withShortNames: List&lt;AwardCeremony.Award&gt;</ID>
     <ID>DocumentationOverPrivateFunction:CalendarWidgetDataSource.kt:CalendarWidgetDataSource$private fun Episode.tag: CalendarWidgetTag?</ID>
     <ID>DocumentationOverPrivateFunction:CommentsLanguage.kt:private fun Locale.flagCountry: String</ID>

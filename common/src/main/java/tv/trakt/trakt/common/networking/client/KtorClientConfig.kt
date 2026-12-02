@@ -245,7 +245,7 @@ internal fun HttpClientConfig<*>.applyAuthorizationConfig(
 
                         return@withLock null
                     } catch (error: Exception) {
-                        // Transient failure (offline, timeout, 5xx) — keep session,
+                        // Transient failure (offline, timeout, 5xx) - keep session,
                         // fail only this request; refresh retries on next 401.
                         Timber.w(error, "Failed to refresh auth tokens, keeping session")
                         return@withLock null

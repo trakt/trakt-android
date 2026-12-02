@@ -220,7 +220,7 @@ private fun rangeSubtitle(rangeStart: LocalDate?): String? {
     rangeStart ?: return null
     val format = mediumDateFormat()
     val todayText = stringResource(R.string.text_stats_today)
-    return "${rangeStart.format(format)}  –  $todayText"
+    return "${rangeStart.format(format)}  -  $todayText"
 }
 
 @DeviceSheetPreview

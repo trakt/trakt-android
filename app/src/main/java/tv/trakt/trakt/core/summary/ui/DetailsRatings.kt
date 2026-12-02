@@ -66,8 +66,8 @@ internal fun DetailsRatings(
             val textStyle = TraktTheme.typography.meta.copy(fontSize = 12.sp)
             val iconSpace = spacedBy(4.dp, Alignment.Start)
             val iconTraktSpace = spacedBy(2.dp, Alignment.Start)
-            val emptyText = "—"
-            val emptyImdbText = "— "
+            val emptyText = "-"
+            val emptyImdbText = "- "
 
             // Trakt Rating
             val traktRating = traktRatings ?: 0

@@ -339,7 +339,7 @@ private fun SeasonRatingView(state: AllShowSeasonsState) {
             Text(
                 text = when {
                     traktRating > 0 -> "$traktRating%"
-                    else -> "—"
+                    else -> "-"
                 },
                 color = when {
                     traktRating > 0 -> TraktTheme.colors.textPrimary
