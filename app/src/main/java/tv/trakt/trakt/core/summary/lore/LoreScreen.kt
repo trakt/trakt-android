@@ -132,6 +132,7 @@ private fun LoreContent(
         ScrollableBackdropImage(
             translation = scrollConnection.resultOffset,
             imageUrl = mediaImage,
+            imageAlpha = 0.7F,
         )
 
         Column(
