@@ -6,9 +6,11 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.Center
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.core.summary.lore.ui.LoreButton
 import tv.trakt.trakt.core.summary.lore.ui.earlierTitlesLabel
 
@@ -25,7 +27,9 @@ internal fun MediaLoreView(
     ) {
         Box(
             contentAlignment = Center,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 16.dp),
         ) {
             LoreButton(
                 subtitle = state.lore?.let { earlierTitlesLabel(it) },

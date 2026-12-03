@@ -706,13 +706,13 @@ internal fun MovieDetailsContent(
                         onClick = { onLoreClick?.invoke() },
                         modifier = Modifier
                             .alpha(ratingAlphaMask)
-                            .padding(top = 22.dp)
                             .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
                     )
                 }
 
                 if (!previewMode) {
                     val showStreamings = (state.user != null) && isReleased
+                    val sectionGap = if (loreState.visible) 20.dp else 24.dp
 
                     if (showStreamings) {
                         item {
@@ -725,7 +725,7 @@ internal fun MovieDetailsContent(
                                 onAllStreamingsClick = { onAllStreamingsClick?.invoke() },
                                 modifier = Modifier
                                     .alpha(ratingAlphaMask)
-                                    .padding(top = 24.dp),
+                                    .padding(top = sectionGap),
                             )
                         }
                     }
@@ -752,7 +752,7 @@ internal fun MovieDetailsContent(
                                     .padding(
                                         top = when {
                                             showStreamings -> 32.dp
-                                            else -> 24.dp
+                                            else -> sectionGap
                                         } - TraktTheme.spacing.shadowClipSpace,
                                     ),
                             )

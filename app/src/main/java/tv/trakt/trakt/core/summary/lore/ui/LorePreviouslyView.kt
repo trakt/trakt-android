@@ -295,6 +295,7 @@ private fun LoreRecapCard(
                 contentDescription = null,
                 tint = TraktTheme.colors.textPrimary,
                 modifier = Modifier
+                    .padding(start = 2.dp)
                     .size(14.dp)
                     .rotate(if (expanded) 180F else 0F),
             )

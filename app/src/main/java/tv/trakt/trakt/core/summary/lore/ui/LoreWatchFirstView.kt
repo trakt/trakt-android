@@ -48,10 +48,12 @@ import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private val PosterWidth = 64.dp
+private val PosterWidth = 48.dp
+private val PosterCorner = 8.dp
 private val RingSize = 56.dp
-private val MoreButtonWidth = 32.dp
-private val MoreButtonHeight = 48.dp
+private val MoreButtonWidth = 22.dp
+private val MoreButtonHeight = 40.dp
+private val MoreIconSize = 14.dp
 private val StackPosterWidth = 28.dp
 private val StackPosterCorner = 8.dp
 private val StackPosterOverlap = 12.dp
@@ -285,7 +287,7 @@ internal fun LoreTitleRow(
             Text(
                 text = title.title,
                 color = TraktTheme.colors.textPrimary,
-                style = TraktTheme.typography.cardTitle.copy(fontSize = 16.sp),
+                style = TraktTheme.typography.cardTitle.copy(fontSize = 15.sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -293,7 +295,8 @@ internal fun LoreTitleRow(
                 Text(
                     text = it.toString(),
                     color = TraktTheme.colors.textSecondary,
-                    style = TraktTheme.typography.cardSubtitle.copy(fontSize = 12.sp),
+                    style = TraktTheme.typography.cardSubtitle.copy(fontSize = 11.sp),
+                    maxLines = 1,
                 )
             }
         }
@@ -319,7 +322,7 @@ internal fun LoreMoreButton(
             painter = painterResource(R.drawable.ic_more_vertical),
             contentDescription = null,
             tint = TraktTheme.colors.textPrimary,
-            modifier = Modifier.size(16.dp),
+            modifier = Modifier.size(MoreIconSize),
         )
     }
 }
@@ -335,7 +338,7 @@ internal fun LorePoster(
         title = "",
         imageUrl = url,
         width = PosterWidth,
-        corner = 12.dp,
+        corner = PosterCorner,
         more = false,
         enabled = false,
         watched = watched,

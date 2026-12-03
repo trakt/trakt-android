@@ -152,7 +152,7 @@ private fun LoreContent(
         )
 
         Column(
-            verticalArrangement = spacedBy(8.dp),
+            verticalArrangement = spacedBy(4.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(

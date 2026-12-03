@@ -77,16 +77,18 @@ internal fun LoreView(
         verticalArrangement = spacedBy(20.dp),
         modifier = modifier,
     ) {
-        LoreHeader(
-            lore = lore,
-            mediaType = state.mediaType,
-        )
+        Column(verticalArrangement = spacedBy(16.dp)) {
+            LoreHeader(
+                lore = lore,
+                mediaType = state.mediaType,
+            )
 
-        LoreTabs(
-            selected = state.tab,
-            vip = state.isVip,
-            onTabClick = onTabClick,
-        )
+            LoreTabs(
+                selected = state.tab,
+                vip = state.isVip,
+                onTabClick = onTabClick,
+            )
+        }
 
         if (isProgressShown) {
             LoreProgressView(
