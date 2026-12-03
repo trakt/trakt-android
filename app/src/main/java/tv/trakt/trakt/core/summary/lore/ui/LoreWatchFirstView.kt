@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,17 +36,21 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.lore.LoreTitle
 import tv.trakt.trakt.common.model.lore.MediaLore
+import tv.trakt.trakt.common.ui.theme.colors.Green500
+import tv.trakt.trakt.common.ui.theme.colors.Purple400
 import tv.trakt.trakt.core.summary.lore.model.LoreItem
 import tv.trakt.trakt.core.summary.lore.model.LoreProgress
 import tv.trakt.trakt.core.summary.lore.model.LoreWatched
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.ProgressRing
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val PosterWidth = 64.dp
+private val RingSize = 56.dp
 private val StackPosterWidth = 28.dp
 private val StackPosterCorner = 8.dp
 private val StackPosterOverlap = 12.dp
@@ -82,19 +87,31 @@ internal fun LoreWatchFirstView(
             verticalArrangement = spacedBy(14.dp),
             modifier = Modifier
                 .fillMaxWidth()
+                .shadow(TraktTheme.colors.shadowDynamicSmall, DefaultCardShape)
                 .background(TraktTheme.colors.panelCardContainer, DefaultCardShape)
                 .padding(14.dp),
         ) {
             if (!(loading && hasMustWatch)) {
-                Text(
-                    text = answerLabel(
-                        verdict = watchFirst.verdict,
-                        totalCount = mustWatch.size,
-                        unseenCount = mustWatch.size - progress.seenCount,
-                    ),
-                    color = TraktTheme.colors.textPrimary,
-                    style = TraktTheme.typography.paragraph.copy(fontWeight = W600),
-                )
+                Row(
+                    horizontalArrangement = spacedBy(10.dp),
+                    verticalAlignment = CenterVertically,
+                ) {
+                    if (hasMustWatch && signedIn) {
+                        LoreProgressRing(
+                            seenCount = progress.seenCount,
+                            totalCount = mustWatch.size,
+                        )
+                    }
+                    Text(
+                        text = answerLabel(
+                            verdict = watchFirst.verdict,
+                            totalCount = mustWatch.size,
+                            unseenCount = mustWatch.size - progress.seenCount,
+                        ),
+                        color = TraktTheme.colors.textPrimary,
+                        style = TraktTheme.typography.paragraph.copy(fontWeight = W600),
+                    )
+                }
             }
 
             if (hasMustWatch) {
@@ -125,6 +142,27 @@ internal fun LoreWatchFirstView(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun LoreProgressRing(
+    seenCount: Int,
+    totalCount: Int,
+) {
+    ProgressRing(
+        progress = seenCount.toFloat() / totalCount,
+        color = when (seenCount) {
+            totalCount -> Green500
+            else -> Purple400
+        },
+        size = RingSize,
+    ) {
+        Text(
+            text = "$seenCount/$totalCount",
+            color = TraktTheme.colors.textPrimary,
+            style = TraktTheme.typography.heading6,
+        )
     }
 }
 
@@ -200,9 +238,6 @@ private fun LorePosterStack(titles: List<LoreTitle>) {
                 corner = StackPosterCorner,
                 more = false,
                 enabled = false,
-                modifier = Modifier
-                    .width(StackPosterWidth)
-                    .border(1.5.dp, TraktTheme.colors.commentReplyContainer, shape),
             )
         }
     }
