@@ -44,8 +44,8 @@ import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.summary.lore.model.LoreTab
 import tv.trakt.trakt.core.summary.lore.model.LoreWatched
 import tv.trakt.trakt.core.summary.lore.ui.LoreView
-import tv.trakt.trakt.core.summary.lore.ui.PreviewLore
 import tv.trakt.trakt.core.summary.lore.ui.PreviewFilmPart1
+import tv.trakt.trakt.core.summary.lore.ui.PreviewLore
 import tv.trakt.trakt.core.summary.lore.ui.PreviewLoreNotNeeded
 import tv.trakt.trakt.core.summary.lore.ui.PreviewLoreWithShow
 import tv.trakt.trakt.core.summary.lore.ui.PreviewLoreWithoutWatchFirst
