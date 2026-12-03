@@ -41,7 +41,7 @@ Compose `when` handlers must be exhaustive — no `else ->` branches that swallo
 ## Code Smells to Avoid
 
 - **Nested conditionals** — refactor into guard clauses or separate functions.
-- **God ViewModels** — >~300 lines = smell; split by concern. See `viewmodel.md`.
+- **God ViewModels** — >~600 lines = smell; split by concern. See `viewmodel.md`.
 - **Abstraction leaks** — callers shouldn't know how type is built.
 - **Singleton-style lookups inside types** — accept deps via Koin `module { … }` + constructor injection. No `KoinJavaComponent.getKoin().get<T>()` inside class body.
 - **`!!` non-null assertions** outside previews. Use `requireNotNull`, `checkNotNull` or a `?:`
@@ -81,8 +81,9 @@ fun fetch(options: FetchOptions): Response
   - **`viewModel { }`** — every ViewModel.
 - **Prefer the constructor-reference DSL** (`singleOf`, `factoryOf`, `viewModelOf`, `workerOf`) over
   the lambda form, and bind interfaces with `bind`: `singleOf(::FooRepositoryImpl) bind FooRepository::class`.
-  Use the lambda form only for parametrised definitions, qualified params, `get(named(…))` or
-  inline-built values (lint: `KoinConstructorDsl`). Example: `core/lists/di/ListsModule.kt`.
+  Use the lambda form only for parametrised definitions, qualified params, `get(named(…))`,
+  inline-built values or constructors with more than 22 parameters, which the `Of` overloads do
+  not cover (lint: `KoinConstructorDsl`). Example: `core/lists/di/ListsModule.kt`.
 - No mixing Koin with Hilt/Dagger. Codebase standardised on Koin.
 - Compose: ViewModels via `koinViewModel()`. Composables take collaborators as params, never from a
   service locator inside the body (lint: `ForbiddenImport` bans `koinInject` and `GlobalContext`).

@@ -200,6 +200,8 @@ private fun HeaderView(modifier: GlanceModifier = GlanceModifier) {
     }
 }
 
+// Glance LazyColumn has no overscrollEffect parameter.
+@Suppress("MissingOverscrollEffect")
 @Composable
 private fun DaysListView(
     days: List<CalendarWidgetDay>,

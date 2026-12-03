@@ -146,7 +146,7 @@ internal class CheckInService : Service() {
         }
 
         try {
-            checkInManager.checkActive(applicationContext)
+            checkInManager.checkActive()
             progressTimestamp = now
         } catch (error: Exception) {
             error.rethrowCancellation {
@@ -183,7 +183,7 @@ internal class CheckInService : Service() {
         val endsAtText = getString(R.string.text_ends_at, endsAt)
 
         val notification = NotificationCompat
-            .Builder(applicationContext, TraktNotificationChannel.CHECK_IN.id)
+            .Builder(applicationContext, TraktNotificationChannel.CheckIn.id)
             .setForegroundServiceBehavior(FOREGROUND_SERVICE_IMMEDIATE)
             .setSmallIcon(R.drawable.ic_trakt_icon_notification)
             .setSubText(getString(R.string.button_text_checkin))
@@ -225,8 +225,8 @@ internal class CheckInService : Service() {
             Timber.d("Check-in ended, stopping service")
             try {
                 when {
-                    serviceData.expiresAt <= now -> checkInManager.stop(context = applicationContext)
-                    else -> checkInManager.finish(context = applicationContext)
+                    serviceData.expiresAt <= now -> checkInManager.stop()
+                    else -> checkInManager.finish()
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {

@@ -18,18 +18,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
+import org.koin.androidx.compose.koinViewModel
 import timber.log.Timber
 import tv.trakt.trakt.common.model.CustomDate
 import tv.trakt.trakt.common.model.DateSelectionResult
 import tv.trakt.trakt.common.model.Now
 import tv.trakt.trakt.common.model.ReleaseDate
 import tv.trakt.trakt.common.model.UnknownDate
-import tv.trakt.trakt.core.checkin.data.CheckInManager
 import tv.trakt.trakt.core.notifications.data.work.ScheduleNotificationsWorker
-import tv.trakt.trakt.core.notifications.usecases.EnableNotificationsUseCase
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.components.dateselection.otherdatepicker.OtherDatePickerSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -40,6 +39,7 @@ internal fun DateSelectionSheet(
         initialValue = Hidden,
         enabledValues = setOf(Hidden, Expanded),
     ),
+    viewModel: DateSelectionViewModel = koinViewModel(),
     active: Boolean = false,
     title: String,
     subtitle: String? = null,
@@ -51,13 +51,9 @@ internal fun DateSelectionSheet(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    val checkInManager = koinInject<CheckInManager>()
-    val notificationsUseCase = koinInject<EnableNotificationsUseCase>()
+    val selectionState by viewModel.state.collectAsStateWithLifecycle()
 
     var otherDatePicker by remember { mutableStateOf(false) }
-    val hasActiveCheckIn = remember(checkInManager.isActive()) {
-        checkInManager.isActive()
-    }
 
     if (active) {
         TraktBottomSheet(
@@ -68,7 +64,7 @@ internal fun DateSelectionSheet(
                 title = title,
                 subtitle = subtitle,
                 nowWatchingVisible = nowWatchingVisible,
-                nowWatchingEnabled = !hasActiveCheckIn,
+                nowWatchingEnabled = !selectionState.hasActiveCheckIn,
                 onNowWatchingClick = {
                     scope.dismissWithAction(
                         sheet = state,
@@ -103,7 +99,7 @@ internal fun DateSelectionSheet(
                 onPermissionGranted = {
                     scope.launch {
                         state.hide()
-                        notificationsUseCase.enableNotifications(true)
+                        viewModel.enableNotifications()
                         ScheduleNotificationsWorker.schedule(context.applicationContext)
                     }.invokeOnCompletion {
                         if (!state.isVisible) {

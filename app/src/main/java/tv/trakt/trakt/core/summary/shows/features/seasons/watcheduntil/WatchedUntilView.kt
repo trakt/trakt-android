@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
+import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.core.summary.shows.features.seasons.watcheduntil.WatchedUntilAction.Now
@@ -38,7 +39,6 @@ import tv.trakt.trakt.ui.components.dateselection.TraktTimePicker
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.Instant
 import java.time.LocalDateTime
-import java.time.ZoneId
 import java.time.ZoneOffset.UTC
 
 internal enum class WatchedUntilAction {
@@ -212,7 +212,7 @@ private fun WatchedUntilContent(
         onDateTimeSelected = { dateTimeUtc ->
             val localDateTime = LocalDateTime.ofInstant(dateTimeUtc, UTC)
             otherAnchor = minOf(
-                localDateTime.atZone(ZoneId.systemDefault()).toInstant(),
+                localDateTime.toLocal().toInstant(),
                 nowUtcInstant(),
             )
             otherBound = pendingBound

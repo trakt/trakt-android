@@ -2,7 +2,6 @@
 
 package tv.trakt.trakt.core.home.sections.upnext
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.toImmutableList
@@ -63,7 +62,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class HomeUpNextViewModel(
-    private val appContext: Context,
     private val getUpNextUseCase: GetUpNextUseCase,
     private val updateHistoryUseCase: UpdateEpisodeHistoryUseCase,
     private val loadUserProgressUseCase: LoadUserProgressUseCase,
@@ -87,9 +85,9 @@ internal class HomeUpNextViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                MediaMode.Media -> CollapsingKey.HOME_MEDIA_UP_NEXT
-                Shows -> CollapsingKey.HOME_SHOWS_UP_NEXT
-                Movies -> CollapsingKey.HOME_MOVIES_UP_NEXT
+                MediaMode.Media -> CollapsingKey.HomeMediaUpNext
+                Shows -> CollapsingKey.HomeShowsUpNext
+                Movies -> CollapsingKey.HomeMoviesUpNext
             }
         },
     )
@@ -344,7 +342,6 @@ internal class HomeUpNextViewModel(
                 }
 
                 checkInManager.startEpisode(
-                    context = appContext,
                     showId = showId,
                     seasonEpisode = seasonEpisode,
                     origin = origin,

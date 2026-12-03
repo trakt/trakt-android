@@ -79,7 +79,7 @@ import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.comments.model.CommentsFilter
 import tv.trakt.trakt.core.comments.model.CommentsMedia
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
-import tv.trakt.trakt.core.ratings.ui.UserRatingBar
+import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.summary.episodes.features.actors.EpisodeActorsView
 import tv.trakt.trakt.core.summary.episodes.features.comments.EpisodeCommentsView
@@ -450,7 +450,7 @@ internal fun EpisodeDetailsContent(
     ) {
         if (state.show != null) {
             DetailsBackground(
-                imageUrl = state.show.images?.getFanartUrl(Size.THUMB),
+                imageUrl = state.show.images?.getFanartUrl(Size.Thumb),
                 color = state.show.colors?.colors?.second,
                 colorAlpha = when (TraktTheme.colors.isLight) {
                     true -> 0.33F

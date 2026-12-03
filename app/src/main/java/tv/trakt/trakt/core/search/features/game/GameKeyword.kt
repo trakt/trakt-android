@@ -9,9 +9,9 @@ private val NonWordRegex = Regex("[^\\p{L}\\p{N}\\s]")
 private val WhitespaceRegex = Regex("\\s+")
 
 private val GameCardFilters = setOf(
-    SearchFilter.MEDIA,
-    SearchFilter.SHOWS,
-    SearchFilter.MOVIES,
+    SearchFilter.Media,
+    SearchFilter.Shows,
+    SearchFilter.Movies,
 )
 
 internal val SearchState.showGameCard: Boolean

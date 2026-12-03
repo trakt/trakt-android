@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.shows.features.releases
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -10,7 +11,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.shows.usecase.GetReleasesShowsUseCase
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.calendar.CalendarItem
 
+@Suppress("UNCHECKED_CAST")
 internal class ShowsReleasesViewAllViewModel(
     private val getItemsUseCase: GetReleasesShowsUseCase,
 ) : ViewModel() {
@@ -48,11 +51,11 @@ internal class ShowsReleasesViewAllViewModel(
         loadingState,
         itemsState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         ShowsReleasesViewAllState(
-            isLoading = s1,
-            items = s2,
-            error = s3,
+            isLoading = state[0] as Boolean,
+            items = state[1] as ImmutableList<CalendarItem.EpisodeItem>?,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

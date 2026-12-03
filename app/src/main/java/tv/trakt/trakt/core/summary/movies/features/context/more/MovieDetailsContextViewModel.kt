@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -16,8 +15,10 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Movie
+import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.streamings.StreamingService
 
+@Suppress("UNCHECKED_CAST")
 internal class MovieDetailsContextViewModel(
     private val movie: Movie,
     private val sessionManager: SessionManager,
@@ -83,15 +84,15 @@ internal class MovieDetailsContextViewModel(
         analytics.playback.logStreamOn(service.source)
     }
 
-    val state: StateFlow<MovieDetailsContextState> = combine(
+    val state = combine(
         userState,
         streamingsState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         MovieDetailsContextState(
-            user = s1,
-            streamings = s2,
-            error = s3,
+            user = state[0] as User?,
+            streamings = state[1] as MovieDetailsContextState.StreamingsState,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

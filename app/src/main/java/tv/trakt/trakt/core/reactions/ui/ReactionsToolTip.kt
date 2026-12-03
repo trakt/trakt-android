@@ -187,8 +187,8 @@ private fun Preview() {
             reactions = ReactionsSummary(
                 reactionsCount = 14,
                 distribution = mapOf(
-                    Reaction.LOVE to 2,
-                    Reaction.LAUGH to 1,
+                    Reaction.Love to 2,
+                    Reaction.Laugh to 1,
                 ).toImmutableMap(),
             ),
         )
@@ -200,13 +200,13 @@ private fun Preview() {
 private fun Preview2() {
     TraktThemeLightDark {
         ReactionsToolTipContent(
-            userReaction = Reaction.SPOILER,
+            userReaction = Reaction.Spoiler,
             userEnabled = false,
             reactions = ReactionsSummary(
                 reactionsCount = 14,
                 distribution = mapOf(
-                    Reaction.LOVE to 2,
-                    Reaction.LAUGH to 1,
+                    Reaction.Love to 2,
+                    Reaction.Laugh to 1,
                 ).toImmutableMap(),
             ),
         )

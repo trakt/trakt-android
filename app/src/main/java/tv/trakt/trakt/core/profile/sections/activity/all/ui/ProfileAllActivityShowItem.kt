@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight.Companion.W500
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.longDateTimeFormat
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Images
@@ -27,7 +28,6 @@ import tv.trakt.trakt.core.home.sections.activity.views.ActivityRateButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun ProfileAllActivityShowItem(
@@ -42,7 +42,7 @@ internal fun ProfileAllActivityShowItem(
         titleOriginal = null,
         subtitle = stringResource(R.string.translated_value_type_show),
         contentImageUrl = item.show.images?.getPosterUrl(),
-        containerImageUrl = item.show.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.show.images?.getFanartUrl(Images.Size.Thumb),
         onClick = onClick,
         onImageClick = onClick,
         more = false,
@@ -74,7 +74,6 @@ internal fun ProfileAllActivityShowItem(
                     val rating = remember(item) { item.userRating }
                     ActivityRateButton(
                         rating = rating,
-                        title = item.show.title,
                         onRateClick = onRateClick,
                         modifier = Modifier.offset(x = 4.dp, y = 4.dp),
                     )
@@ -93,7 +92,7 @@ private fun Preview() {
         ProfileAllActivityShowItem(
             item = ProfileRatingItem.ShowItem(
                 rating = 3,
-                ratedAt = Instant.now(),
+                ratedAt = nowUtcInstant(),
                 show = PreviewData.show1,
             ),
             modifier = Modifier.fillMaxWidth(),

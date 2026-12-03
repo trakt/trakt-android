@@ -234,7 +234,7 @@ internal class LayerMotionShader(
     }
 }
 
-/** The share of the image visible per axis when it covers [canvasSize], centred. */
+// The share of the image visible per axis when it covers `canvasSize`, centred.
 private fun coverFit(
     image: Bitmap,
     canvasSize: Size,

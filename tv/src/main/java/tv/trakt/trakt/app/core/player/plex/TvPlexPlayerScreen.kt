@@ -1,7 +1,6 @@
 package tv.trakt.trakt.app.core.player.plex
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -48,6 +47,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -73,23 +73,22 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
+import org.koin.androidx.compose.koinViewModel
 import timber.log.Timber
 import tv.trakt.trakt.app.core.player.plex.audio.TvPlexPlayerAudioDialog
 import tv.trakt.trakt.app.core.player.plex.controls.TvPlexPlayerControls
 import tv.trakt.trakt.app.core.player.plex.subtitles.TvPlexPlayerSubtitlesDialog
 import tv.trakt.trakt.app.core.player.plex.subtitles.model.SubtitleSize
-import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient
 import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient.Snapshot
 import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient.State
 import tv.trakt.trakt.app.core.scrobble.data.work.PostScrobbleStartWorker
 import tv.trakt.trakt.app.core.scrobble.data.work.PostScrobbleStopWorker
 import tv.trakt.trakt.app.ui.theme.TraktTheme
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.resources.R
 import java.lang.System.currentTimeMillis
 import kotlin.time.Duration.Companion.seconds
 
@@ -105,15 +104,13 @@ internal fun TvPlexPlayerScreen(
     mediaType: MediaType,
     ratingKey: String?,
     token: String?,
+    viewModel: TvPlexPlayerViewModel = koinViewModel(),
 ) {
-    val activity = LocalActivity.current
     val appContext = LocalContext.current.applicationContext
-    val analytics = koinInject<Analytics>()
-    val timelineClient = koinInject<PlexTimelineClient>()
 
     val player = retain {
         ExoPlayer
-            .Builder(activity!!.applicationContext)
+            .Builder(appContext)
             .build()
     }
 
@@ -140,7 +137,7 @@ internal fun TvPlexPlayerScreen(
     var subtitlesControlsVisible by retain { mutableStateOf(false) }
     var subtitlesTracks by remember { mutableStateOf<ImmutableList<Tracks.Group>>(EmptyImmutableList) }
     var selectedSubtitleTrack by remember { mutableStateOf<Tracks.Group?>(null) }
-    var selectedSubtitleSize by remember { mutableStateOf(SubtitleSize.DEFAULT) }
+    var selectedSubtitleSize by remember { mutableStateOf(SubtitleSize.Default) }
 
     val audioFocus = remember { FocusRequester() }
     var audioControlsVisible by retain { mutableStateOf(false) }
@@ -193,7 +190,7 @@ internal fun TvPlexPlayerScreen(
 
         timelineScope.launch {
             for (snapshot in timelines) {
-                timelineClient.report(
+                viewModel.reportTimeline(
                     ratingKey = ratingKey,
                     token = token,
                     snapshot = snapshot,
@@ -238,7 +235,7 @@ internal fun TvPlexPlayerScreen(
                         },
                     )
 
-                    analytics.playback.logPlaybackStart(mediaType = mediaType.name)
+                    viewModel.logPlaybackStart(mediaType)
                 }
             }
 
@@ -270,7 +267,7 @@ internal fun TvPlexPlayerScreen(
 
                 val nextIndex = currentUrlIndex.intValue + 1
                 if (nextIndex < allUrls.size) {
-                    Timber.d("Primary URL failed, retrying with secondary URL [$nextIndex]: ${allUrls[nextIndex]}")
+                    Timber.d("Primary URL failed, retrying with secondary URL [%s]: %s", nextIndex, allUrls[nextIndex])
                     currentUrlIndex.intValue = nextIndex
 
                     player.setMediaItem(MediaItem.fromUri(allUrls[nextIndex]))
@@ -302,13 +299,17 @@ internal fun TvPlexPlayerScreen(
 
                 textGroups.forEachIndexed { i, group ->
                     val format = group.getTrackFormat(0)
-                    Timber.d("ExoPlayer text[$i]: lang=${format.language} label=${format.label}")
+                    Timber.d("ExoPlayer text[%s]: lang=%s label=%s", i, format.language, format.label)
                 }
 
                 audioGroups.forEachIndexed { i, group ->
                     val format = group.getTrackFormat(0)
                     Timber.d(
-                        "ExoPlayer audio[$i]: lang=${format.language} label=${format.label} channels=${format.channelCount}",
+                        "ExoPlayer audio[%s]: lang=%s label=%s channels=%s",
+                        i,
+                        format.language,
+                        format.label,
+                        format.channelCount,
                     )
                 }
             }
@@ -339,7 +340,7 @@ internal fun TvPlexPlayerScreen(
             )
 
             if (isError.value == null) {
-                analytics.playback.logPlaybackStop(mediaType = mediaType.name)
+                viewModel.logPlaybackStop(mediaType)
             }
         }
     }
@@ -581,7 +582,7 @@ internal fun TvPlexPlayerScreen(
                     .focusProperties { canFocus = false },
             ) {
                 Text(
-                    text = "Source URL: $videoUrl",
+                    text = stringResource(R.string.text_player_source_url, videoUrl),
                     color = Color.White,
                 )
                 Text(

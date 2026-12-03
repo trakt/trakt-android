@@ -40,11 +40,11 @@ import tv.trakt.trakt.LocalCheckInVisibility
 import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.common.core.search.SearchState
 import tv.trakt.trakt.common.core.search.SearchViewModel
-import tv.trakt.trakt.common.core.search.model.SearchFilter.LISTS
-import tv.trakt.trakt.common.core.search.model.SearchFilter.MEDIA
-import tv.trakt.trakt.common.core.search.model.SearchFilter.MOVIES
-import tv.trakt.trakt.common.core.search.model.SearchFilter.PEOPLE
-import tv.trakt.trakt.common.core.search.model.SearchFilter.SHOWS
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Lists
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Media
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Movies
+import tv.trakt.trakt.common.core.search.model.SearchFilter.People
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Shows
 import tv.trakt.trakt.common.core.search.model.SearchInput
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.model.Movie
@@ -60,8 +60,8 @@ import tv.trakt.trakt.core.search.features.game.ui.GameSearchCard
 import tv.trakt.trakt.core.search.views.SearchGridItem
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.TraktHeader
+import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.mediacards.skeletons.CustomListSkeletonCard
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.HorizontalImageAspectRatio
@@ -300,9 +300,9 @@ private fun LazyGridScope.popularSearchesContent(
     item(span = { GridItemSpan(maxLineSpan) }) {
         TraktHeader(
             title = when (state.input.filter) {
-                MEDIA, SHOWS, MOVIES -> stringResource(R.string.list_title_most_popular_searches)
-                PEOPLE -> stringResource(R.string.list_title_birthdays_this_month)
-                LISTS -> stringResource(R.string.list_title_popular_lists)
+                Media, Shows, Movies -> stringResource(R.string.list_title_most_popular_searches)
+                People -> stringResource(R.string.list_title_birthdays_this_month)
+                Lists -> stringResource(R.string.list_title_popular_lists)
             },
             modifier = Modifier
                 .padding(top = topPadding)
@@ -314,7 +314,7 @@ private fun LazyGridScope.popularSearchesContent(
     }
 
     if (error == null) {
-        val isLists = state.input.filter == LISTS
+        val isLists = state.input.filter == Lists
         val popularItems = state.popularResults?.items ?: EmptyImmutableList
 
         if (popularItems.isEmpty() && state.popularLoading.isLoading) {
@@ -400,7 +400,7 @@ private fun LazyGridScope.searchingContent(
 
     when {
         resultItems.isNotEmpty() -> {
-            val isLists = state.input.filter == LISTS
+            val isLists = state.input.filter == Lists
             items(
                 count = resultItems.size,
                 key = { index -> resultItems[index].key },
@@ -439,7 +439,7 @@ private fun LazyGridScope.searchingContent(
 
         else -> {
             loadingSkeletonsItems(
-                isLists = (state.input.filter == LISTS),
+                isLists = (state.input.filter == Lists),
             )
         }
     }

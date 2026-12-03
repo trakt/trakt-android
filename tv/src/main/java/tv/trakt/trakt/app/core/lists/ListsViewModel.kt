@@ -34,7 +34,7 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
-import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.FOREGROUND
+import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Foreground
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.lists.SmartList
@@ -91,7 +91,7 @@ internal class ListsViewModel(
     }
 
     private fun observeApp() {
-        appLifecycleProvider.observeState(FOREGROUND)
+        appLifecycleProvider.observeState(Foreground)
             .filter {
                 watchlistLoadedAt != null &&
                     nowUtc().minusMinutes(REFRESH_DATA_THRESHOLD_MINUTES).isAfter(watchlistLoadedAt)
@@ -134,7 +134,7 @@ internal class ListsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
-                    Timber.e(error, "Error loading: ${error.message}")
+                    Timber.e(error, "Error loading: %s", error.message)
                 }
             }
 
@@ -177,7 +177,7 @@ internal class ListsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
-                    Timber.e("Error loading personal lists: ${error.message}")
+                    Timber.e("Error loading personal lists: %s", error.message)
                 }
             } finally {
                 loadingState.update {
@@ -201,7 +201,7 @@ internal class ListsViewModel(
                     if (!reload) {
                         errorState.update { error }
                     }
-                    Timber.e("Error loading liked lists: ${error.message}")
+                    Timber.e("Error loading liked lists: %s", error.message)
                 }
             } finally {
                 marker = cacheMarkerProvider.getMarker()

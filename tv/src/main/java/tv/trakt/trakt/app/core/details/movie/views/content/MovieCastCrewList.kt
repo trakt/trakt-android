@@ -23,7 +23,7 @@ import tv.trakt.trakt.app.common.ui.mediacards.VerticalMediaCard
 import tv.trakt.trakt.app.helpers.extensions.emptyFocusListItems
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.model.CastPerson
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.Person
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -64,7 +64,7 @@ internal fun MovieCastCrewList(
             ) { index, person ->
                 VerticalMediaCard(
                     title = person.person.name,
-                    imageUrl = person.person.images?.getHeadshotUrl(THUMB),
+                    imageUrl = person.person.images?.getHeadshotUrl(Thumb),
                     onClick = { onClick(person.person) },
                     chipContent = {
                         Column(

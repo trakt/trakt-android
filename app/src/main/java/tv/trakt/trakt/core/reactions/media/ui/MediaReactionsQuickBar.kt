@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
@@ -195,7 +194,7 @@ private fun QuickRow(
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_plus),
-                contentDescription = stringResource(R.string.button_label_popup_reactions),
+                contentDescription = null,
                 tint = TraktTheme.colors.textPrimary,
                 modifier = Modifier.size(20.dp),
             )

@@ -53,9 +53,9 @@ import tv.trakt.trakt.app.BuildConfig
 import tv.trakt.trakt.app.LocalSnackbarState
 import tv.trakt.trakt.app.common.ui.GenericErrorView
 import tv.trakt.trakt.app.common.ui.buttons.PrimaryButton
-import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.LOADING
-import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.REJECTED
-import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.SUCCESS
+import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.Loading
+import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.Rejected
+import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.Success
 import tv.trakt.trakt.app.core.details.ui.BackdropImage
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.auth.model.AuthDeviceCode
@@ -74,7 +74,7 @@ internal fun AuthScreen(
     val localSnack = LocalSnackbarState.current
 
     LaunchedEffect(state.loadingState) {
-        if (state.loadingState == SUCCESS) {
+        if (state.loadingState == Success) {
             onAuthorized()
             localSnack.showSnackbar(localRes.getString(R.string.text_info_signed_in))
         }
@@ -121,7 +121,7 @@ private fun AuthScreenContent(
         )
 
         AnimatedVisibility(
-            visible = state.loadingState == LOADING,
+            visible = state.loadingState == Loading,
             enter = fadeIn(animationSpec = tween(delayMillis = 500)),
             modifier = Modifier.align(Alignment.Center),
         ) {
@@ -137,7 +137,7 @@ private fun AuthScreenContent(
         }
 
         if (state.error == null) {
-            if (state.authDeviceCode != null && state.loadingState != REJECTED) {
+            if (state.authDeviceCode != null && state.loadingState != Rejected) {
                 DeviceCodeContent(
                     focusRequester = content,
                     authDeviceCode = { state.authDeviceCode },
@@ -146,7 +146,7 @@ private fun AuthScreenContent(
                         .padding(start = 48.dp),
                 )
             }
-            if (state.loadingState == REJECTED) {
+            if (state.loadingState == Rejected) {
                 DeviceCodeRejected(
                     focusRequester = retry,
                     onRetryClick = onRetryClick,
@@ -242,7 +242,7 @@ private fun DeviceCodeContent(
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_trakt_icon),
-                    contentDescription = "Logo",
+                    contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(42.dp),
                 )

@@ -13,10 +13,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidApplication
 import org.koin.androidx.workmanager.dsl.worker
-import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
-import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import tv.trakt.trakt.common.core.ratings.usecases.DeleteRatingUseCase
@@ -31,6 +30,8 @@ import tv.trakt.trakt.core.ratings.rateprompt.RatePromptManager
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.ui.RatePromptViewModel
 import tv.trakt.trakt.core.ratings.rateprompt.usecases.IsShowRatingCandidateUseCase
+import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBarViewModel
+import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 
 internal const val RATINGS_PREFERENCES = "ratings_preferences"
 
@@ -63,7 +64,7 @@ internal val ratingsModule = module {
     viewModel { (media: RatePromptMedia) ->
         RatePromptViewModel(
             media = media,
-            appContext = androidApplication(),
+            scheduleRatingUseCase = get(),
             sessionManager = get(),
             ratePromptManager = get(),
             updateMovieFavoritesUseCase = get(),
@@ -79,7 +80,11 @@ internal val ratingsModule = module {
         )
     }
 
+    viewModelOf(::UserRatingBarViewModel)
+
     factoryOf(::GetSeasonRatingsUseCase)
+
+    factoryOf(::ScheduleRatingUseCase)
 
     factoryOf(::PostRatingUseCase)
 

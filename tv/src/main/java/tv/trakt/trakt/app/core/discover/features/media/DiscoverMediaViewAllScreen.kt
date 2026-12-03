@@ -91,7 +91,7 @@ private fun DiscoverMediaViewAllContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedImages?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedImages?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )
@@ -108,6 +108,7 @@ private fun DiscoverMediaViewAllContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(

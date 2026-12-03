@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.lists.sections.watchlist.features.context.movies
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,7 +30,6 @@ import tv.trakt.trakt.core.sync.usecases.UpdateMovieHistoryUseCase
 import tv.trakt.trakt.core.sync.usecases.UpdateMovieWatchlistUseCase
 
 internal class WatchlistMovieContextViewModel(
-    private val appContext: Context,
     private val updateMovieHistoryUseCase: UpdateMovieHistoryUseCase,
     private val updateMovieWatchlistUseCase: UpdateMovieWatchlistUseCase,
     private val userWatchlistLocalSource: UserWatchlistLocalSource,
@@ -113,7 +111,6 @@ internal class WatchlistMovieContextViewModel(
 
                 checkInManager.startMovie(
                     movieId = movieId,
-                    context = appContext,
                 )
                 userWatchlistLocalSource.removeMovies(
                     ids = setOf(movieId),

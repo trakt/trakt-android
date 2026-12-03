@@ -50,7 +50,7 @@ internal class GetProfileLibraryUseCase(
                 } ?: item.episode?.let {
                     LibraryItem.EpisodeItem(
                         episode = Episode.Companion.fromDto(it),
-                        show = Show.Companion.fromDto(item.show!!),
+                        show = Show.Companion.fromDto(requireNotNull(item.show)),
                         collectedAt = item.collectedAt.toInstant(),
                         updatedAt = item.updatedAt.toInstant(),
                         availableOn = item.availableOn

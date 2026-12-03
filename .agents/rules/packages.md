@@ -1,14 +1,15 @@
 ---
 trigger: glob
-globs: '{**/build.gradle.kts,**/settings.gradle.kts,gradle/libs.versions.toml,buildSrc/**,build-logic/**}'
-description: 'Module dependency direction, version catalogue, external deps justification, per-feature module opt-in, convention plugins, lint baseline.'
-applyTo: '{**/build.gradle.kts,**/settings.gradle.kts,gradle/libs.versions.toml,buildSrc/**,build-logic/**}'
+globs: '{**/build.gradle.kts,**/settings.gradle.kts,gradle/libs.versions.toml,buildSrc/**,build-logic/**,lint/**}'
+description: 'Module dependency direction, version catalogue, external deps justification, per-feature module opt-in, convention plugins, project lint checks (detekt rules, Konsist tests, baseline).'
+applyTo: '{**/build.gradle.kts,**/settings.gradle.kts,gradle/libs.versions.toml,buildSrc/**,build-logic/**,lint/**}'
 paths:
   - '**/build.gradle.kts'
   - '**/settings.gradle.kts'
   - 'gradle/libs.versions.toml'
   - 'buildSrc/**/*'
   - 'build-logic/**/*'
+  - 'lint/**/*'
 ---
 
 # Gradle Modules & Dependencies
@@ -133,6 +134,26 @@ only so Android Studio indexes it. No app task depends on it.
 | `lint/rules/`              | Custom detekt rules (the `trakt` rule set) and their tests.          |
 | `lint/architecture/`       | Konsist tests: file locations, naming, bindings, module boundaries.  |
 | `lint/detekt-baseline.xml` | Findings that existed when a rule was added.                         |
+
+### Changing a check
+
+Every detekt rule and Konsist test, their settings and the baseline live in `lint/`. Nothing in
+`app/`, `tv/` or `common/` defines one. To add, change or switch off a check, edit there. Formatting
+is separate: ktlint reads `.editorconfig`, and the pull request and build file checks are the
+scripts in `.github/scripts/`.
+
+| Change                                        | Where                                                         |
+| --------------------------------------------- | ------------------------------------------------------------- |
+| Switch a rule on or off, change its settings  | `lint/detekt.yml`                                             |
+| Change what a custom detekt rule reports      | its file in `lint/rules/src/main/kotlin/.../lint/rules/`      |
+| Add a custom detekt rule                      | new file there, register it in `TraktRuleSetProvider.kt`, then activate it in `lint/detekt.yml` |
+| Test a detekt rule                            | `lint/rules/src/test/kotlin/.../lint/rules/*RulesTest.kt`     |
+| Add or change an architecture check           | `lint/architecture/src/test/kotlin/.../lint/architecture/`    |
+| Drop fixed findings from the baseline         | `./gradlew -p lint detektBaseline`, the diff must only delete |
+
+After any change run `./gradlew -p lint check`, and keep the `(lint: RuleName)` marker in the
+matching `.agents/rules/` file in step: add it for a new rule, say so there when a rule is
+switched off.
 
 - detekt runs through its CLI in light mode: syntax only, no type resolution. Rules that need
   types are not available.

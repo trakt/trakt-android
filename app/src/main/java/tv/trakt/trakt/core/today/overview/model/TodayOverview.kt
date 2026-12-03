@@ -48,7 +48,6 @@ internal data class TodayOverview(
             )
         }
 
-        /** A milestone leads, otherwise the title most followed users were on. */
         private fun pickHero(titles: List<TodayTitleStory>): TodayTitleStory? {
             return titles.firstOrNull { it.milestone != null }
                 ?: titles.sortedByDescending { it.users.size }.firstOrNull()

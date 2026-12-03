@@ -1,12 +1,11 @@
 package tv.trakt.trakt.core.summary.shows.di
 
-import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
-import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
-import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.core.summary.shows.ShowDetailsViewModel
+import tv.trakt.trakt.core.summary.shows.delegates.ShowProgressDelegate
+import tv.trakt.trakt.core.summary.shows.delegates.ShowUserRatingDelegate
 import tv.trakt.trakt.core.summary.shows.features.actors.ShowActorsViewModel
 import tv.trakt.trakt.core.summary.shows.features.actors.usecases.GetShowActorsUseCase
 import tv.trakt.trakt.core.summary.shows.features.actors.usecases.GetShowCreatorUseCase
@@ -59,28 +58,7 @@ internal val showDetailsModule = module {
     viewModelOf(::ShowStreamingsViewModel)
     viewModelOf(::ShowExtrasViewModel)
     viewModelOf(::ShowSeasonsViewModel)
-    viewModel {
-        AllShowSeasonsViewModel(
-            savedStateHandle = get(),
-            appContext = androidApplication(),
-            getShowDetailsUseCase = get(),
-            getSeasonsUseCase = get(),
-            getSeasonsPeopleUseCase = get(),
-            getSeasonCommentsUseCase = get(),
-            getCommentsLanguageUseCase = get(),
-            getCommentRepliesUseCase = get(),
-            getCommentReactionsUseCase = get(),
-            loadUserReactionsUseCase = get(),
-            loadUserRatingsUseCase = get(),
-            dataChanges = get(),
-            loadUserProgressUseCase = get(),
-            updateEpisodeHistoryUseCase = get(),
-            episodeLocalSource = get(),
-            sessionManager = get(),
-            analytics = get(),
-            translationsStore = get(),
-        )
-    }
+    viewModelOf(::AllShowSeasonsViewModel)
     viewModelOf(::ShowActorsViewModel)
     viewModelOf(::ShowRelatedViewModel)
     viewModelOf(::ShowListsViewModel)
@@ -88,29 +66,7 @@ internal val showDetailsModule = module {
     viewModelOf(::WatchedUntilViewModel)
     viewModelOf(::ShowProgressViewModel)
 
-    viewModel {
-        ShowDetailsViewModel(
-            appContext = androidApplication(),
-            savedStateHandle = get(),
-            getDetailsUseCase = get(),
-            getExternalRatingsUseCase = get(),
-            getShowCreatorUseCase = get(),
-            getLocalizedTitlesUseCase = get(),
-            getShowSocialsUseCase = get(),
-            loadProgressUseCase = get(),
-            loadWatchlistUseCase = get(),
-            loadListsUseCase = get(),
-            loadRatingUseCase = get(),
-            loadFavoritesUseCase = get(),
-            updateShowHistoryUseCase = get(),
-            updateShowWatchlistUseCase = get(),
-            updateShowFavoritesUseCase = get(),
-            appReviewUseCase = get(),
-            episodeLocalSource = get(),
-            dataChanges = get(),
-            sessionManager = get(),
-            errorsManager = get(),
-            analytics = get(),
-        )
-    }
+    factoryOf(ShowProgressDelegate::Factory)
+    factoryOf(ShowUserRatingDelegate::Factory)
+    viewModelOf(::ShowDetailsViewModel)
 }

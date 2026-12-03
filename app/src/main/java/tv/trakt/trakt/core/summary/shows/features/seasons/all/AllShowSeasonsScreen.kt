@@ -17,8 +17,8 @@ import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.lists.CustomList
+import tv.trakt.trakt.core.comments.features.translation.external.rememberExternalTranslation
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslationEvent
-import tv.trakt.trakt.core.comments.features.translation.ui.rememberExternalTranslation
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 
 @Composable

@@ -5,5 +5,5 @@ import androidx.compose.runtime.Immutable
 @Immutable
 data class SearchInput(
     val query: String = "",
-    val filter: SearchFilter = SearchFilter.MEDIA,
+    val filter: SearchFilter = SearchFilter.Media,
 )

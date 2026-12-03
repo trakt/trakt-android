@@ -79,7 +79,7 @@ private fun MoviesReleasesViewAllContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )
@@ -95,6 +95,7 @@ private fun MoviesReleasesViewAllContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(

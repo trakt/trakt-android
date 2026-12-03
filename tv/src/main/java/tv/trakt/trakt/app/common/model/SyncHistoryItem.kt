@@ -40,8 +40,8 @@ internal data class SyncHistoryItem(
 
     val backdropImageUrl: String?
         get() = when (type) {
-            "show", "episode" -> show?.images?.getFanartUrl(Images.Size.FULL)
-            "movie" -> movie?.images?.getFanartUrl(Images.Size.FULL)
+            "show", "episode" -> show?.images?.getFanartUrl(Images.Size.Full)
+            "movie" -> movie?.images?.getFanartUrl(Images.Size.Full)
             else -> null
         }
 }

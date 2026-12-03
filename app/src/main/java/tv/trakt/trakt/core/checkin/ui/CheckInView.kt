@@ -639,7 +639,7 @@ private fun Preview() {
                         totalDurationSeconds = { minutesTotal.minutes.inWholeSeconds },
                         durationSeconds = { minutesLeft.minutes.inWholeSeconds },
                         durationMinutes = { minutesLeft.minutes.inWholeMinutes },
-                        expiresAt = Instant.now().plusSeconds(minutesTotal.minutes.inWholeSeconds),
+                        expiresAt = nowUtcInstant().plusSeconds(minutesTotal.minutes.inWholeSeconds),
                         modifier = Modifier.padding(viewPadding),
                     )
                 }

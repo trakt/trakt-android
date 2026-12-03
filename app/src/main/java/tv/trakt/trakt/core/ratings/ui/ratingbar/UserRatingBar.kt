@@ -1,4 +1,4 @@
-package tv.trakt.trakt.core.ratings.ui
+package tv.trakt.trakt.core.ratings.ui.ratingbar
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
@@ -45,17 +46,20 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
-import tv.trakt.trakt.common.core.tutorials.StubTutorialsManager
-import tv.trakt.trakt.common.core.tutorials.TutorialsManager
-import tv.trakt.trakt.common.core.tutorials.model.TutorialKey
+import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.helpers.extensions.DevicePreview
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.ui.theme.colors.Red500
+import tv.trakt.trakt.core.ratings.ui.RatingDelight
+import tv.trakt.trakt.core.ratings.ui.RatingDelightOverlay
+import tv.trakt.trakt.core.ratings.ui.RatingSeparator
+import tv.trakt.trakt.core.ratings.ui.RatingSeparatorWidth
+import tv.trakt.trakt.core.ratings.ui.ratingDelight
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -85,10 +89,11 @@ internal fun UserRatingBar(
     val context = LocalResources.current
     val haptic = LocalHapticFeedback.current
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val tutorials = when {
-        LocalInspectionMode.current -> StubTutorialsManager()
-        else -> koinInject<TutorialsManager>()
+    val viewModel: UserRatingBarViewModel? = when {
+        LocalInspectionMode.current -> null
+        else -> koinViewModel()
     }
+    val barState = viewModel?.state?.collectAsStateWithLifecycle()
 
     val stars = remember(rating) {
         rating?.div(2f) ?: 0f
@@ -154,7 +159,7 @@ internal fun UserRatingBar(
 
     val tutorialX = remember { Animatable(0f) }
     val tutorialAlpha = remember { Animatable(0f) }
-    var tutorialDone by remember { mutableStateOf(false) }
+    val tutorialDone by rememberUpdatedState(barState?.value?.tutorialDone ?: false)
 
     val animatedAlpha: Float by animateFloatAsState(
         when {
@@ -180,10 +185,6 @@ internal fun UserRatingBar(
     val favoriteOffset = when {
         showSeparator -> (ItemsSpacing * 2 + RatingSeparatorWidth + size) / 2
         else -> (ItemsSpacing + size) / 2
-    }
-
-    LaunchedEffect(Unit) {
-        tutorialDone = tutorials.get(TutorialKey.RATING_BAR_SWIPE)
     }
 
     Box(
@@ -344,10 +345,7 @@ internal fun UserRatingBar(
                                 ratingAlphaMaskActive = false
 
                                 if (!tutorialDone) {
-                                    tutorialDone = true
-                                    scope.launch {
-                                        tutorials.acknowledge(TutorialKey.RATING_BAR_SWIPE)
-                                    }
+                                    viewModel?.acknowledgeTutorial()
                                 }
 
                                 dragActiveIndex = -1

@@ -2,6 +2,7 @@ package tv.trakt.trakt.core.settings.features.blocked
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -13,13 +14,16 @@ import timber.log.Timber
 import tv.trakt.trakt.common.core.user.usecases.blocking.BlockUserUseCase
 import tv.trakt.trakt.common.core.user.usecases.blocking.GetBlockedUsersUseCase
 import tv.trakt.trakt.common.helpers.DynamicStringResource
+import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
+import tv.trakt.trakt.common.helpers.StringResource
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.resources.R
 
+@Suppress("UNCHECKED_CAST")
 internal class BlockedUsersViewModel(
     private val getBlockedUsersUseCase: GetBlockedUsersUseCase,
     private val blockUserUseCase: BlockUserUseCase,
@@ -80,11 +84,11 @@ internal class BlockedUsersViewModel(
         usersState,
         loadingState,
         infoState,
-    ) { users, loading, info ->
+    ) { state ->
         BlockedUsersState(
-            users = users,
-            loading = loading,
-            info = info,
+            users = state[0] as ImmutableList<User>,
+            loading = state[1] as LoadingState,
+            info = state[2] as StringResource?,
         )
     }.stateIn(
         scope = viewModelScope,

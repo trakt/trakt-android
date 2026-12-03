@@ -13,7 +13,7 @@ import tv.trakt.trakt.common.networking.api.klipy.model.KlipyGifsRequest
 import tv.trakt.trakt.common.networking.api.klipy.model.KlipyMediaDto
 import tv.trakt.trakt.common.networking.api.klipy.model.KlipyPageDto
 
-/** KLIPY marks sponsored entries with a non-`gif` type; they are not playable GIFs. */
+// KLIPY marks sponsored entries with a non-`gif` type; they are not playable GIFs.
 private const val KLIPY_TYPE_GIF = "gif"
 
 internal fun GifsQuery.toRequest(): KlipyGifsRequest {

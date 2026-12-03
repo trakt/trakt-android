@@ -16,22 +16,22 @@ internal class DebugAnalytics(
     override val vip: Analytics.Vip,
 ) : Analytics {
     override fun setUserId(userId: String?) {
-        Timber.d("setUserId: $userId")
+        Timber.d("setUserId: %s", userId)
     }
 
     override fun setUserProperty(
         key: String,
         value: String?,
     ) {
-        Timber.d("setUserProperty: key=$key, value=$value")
+        Timber.d("setUserProperty: key=%s, value=%s", key, value)
     }
 
     override fun logScreenView(screenName: String) {
-        Timber.d("logScreenView: screenName=$screenName")
+        Timber.d("logScreenView: screenName=%s", screenName)
     }
 
     override fun logUserLogin(source: String) {
-        Timber.d("logUserLogin: source=${source.lowercase()}")
+        Timber.d("logUserLogin: source=%s", source.lowercase())
     }
 
     override fun logUserLogout() {
@@ -43,11 +43,11 @@ internal class DebugAnalytics(
     }
 
     override fun logMediaMode(mode: String) {
-        Timber.d("logMediaMode: mode=${mode.lowercase()}")
+        Timber.d("logMediaMode: mode=%s", mode.lowercase())
     }
 
     override fun logMediaModeClick(mode: String) {
-        Timber.d("logMediaModeClick: mode=${mode.lowercase()}")
+        Timber.d("logMediaModeClick: mode=%s", mode.lowercase())
     }
 
     override fun logShareArrival(
@@ -237,25 +237,25 @@ internal class DebugAnalyticsReactions : Analytics.Reactions {
         reaction: String,
         source: String,
     ) {
-        Timber.d("logReactionAdd: reaction=${reaction.lowercase()}, source=${source.lowercase()}")
+        Timber.d("logReactionAdd: reaction=%s, source=%s", reaction.lowercase(), source.lowercase())
     }
 
     override fun logReactionRemove(source: String) {
-        Timber.d("logReactionRemove: source=${source.lowercase()}")
+        Timber.d("logReactionRemove: source=%s", source.lowercase())
     }
 
     override fun logMediaReactionAdd(
         reaction: String,
         mediaType: String,
     ) {
-        Timber.d("logMediaReactionAdd: reaction=${reaction.lowercase()}, mediaType=${mediaType.lowercase()}")
+        Timber.d("logMediaReactionAdd: reaction=%s, mediaType=%s", reaction.lowercase(), mediaType.lowercase())
     }
 
     override fun logMediaReactionRemove(
         reaction: String,
         mediaType: String,
     ) {
-        Timber.d("logMediaReactionRemove: reaction=${reaction.lowercase()}, mediaType=${mediaType.lowercase()}")
+        Timber.d("logMediaReactionRemove: reaction=%s, mediaType=%s", reaction.lowercase(), mediaType.lowercase())
     }
 }
 
@@ -264,11 +264,11 @@ internal class DebugAnalyticsRatings : Analytics.Ratings {
         rating: Int,
         mediaType: String,
     ) {
-        Timber.d("logRatingAdd: rating=$rating, mediaType=${mediaType.lowercase()}")
+        Timber.d("logRatingAdd: rating=%s, mediaType=%s", rating, mediaType.lowercase())
     }
 
     override fun logRatingRemove(mediaType: String) {
-        Timber.d("logRatingRemove: mediaType=${mediaType.lowercase()}")
+        Timber.d("logRatingRemove: mediaType=%s", mediaType.lowercase())
     }
 
     override fun logRatingChange(
@@ -279,14 +279,14 @@ internal class DebugAnalyticsRatings : Analytics.Ratings {
     }
 
     override fun logFavoriteAdd(mediaType: String) {
-        Timber.d("logFavoriteAdd: mediaType=${mediaType.lowercase()}")
+        Timber.d("logFavoriteAdd: mediaType=%s", mediaType.lowercase())
     }
 
     override fun logFavoriteRemove(
         mediaType: String,
         source: String,
     ) {
-        Timber.d("logFavoriteRemove: mediaType=${mediaType.lowercase()}, source=${source.lowercase()}")
+        Timber.d("logFavoriteRemove: mediaType=%s, source=%s", mediaType.lowercase(), source.lowercase())
     }
 }
 
@@ -338,7 +338,10 @@ internal class DebugAnalyticsProgress : Analytics.Progress {
     ) {
         val dateParam = date ?: "now"
         Timber.d(
-            "logAddWatchedMedia: mediaType=${mediaType.lowercase()}, source=${source.lowercase()}, date=$dateParam",
+            "logAddWatchedMedia: mediaType=%s, source=%s, date=%s",
+            mediaType.lowercase(),
+            source.lowercase(),
+            dateParam,
         )
     }
 
@@ -346,21 +349,21 @@ internal class DebugAnalyticsProgress : Analytics.Progress {
         mediaType: String,
         source: String,
     ) {
-        Timber.d("logAddWatchlistMedia: mediaType=${mediaType.lowercase()}, source=${source.lowercase()}")
+        Timber.d("logAddWatchlistMedia: mediaType=%s, source=%s", mediaType.lowercase(), source.lowercase())
     }
 
     override fun logRemoveWatchlistMedia(
         mediaType: String,
         source: String,
     ) {
-        Timber.d("logRemoveWatchlistMedia: mediaType=${mediaType.lowercase()}, source=${source.lowercase()}")
+        Timber.d("logRemoveWatchlistMedia: mediaType=%s, source=%s", mediaType.lowercase(), source.lowercase())
     }
 
     override fun logRemoveWatchedMedia(
         mediaType: String,
         source: String,
     ) {
-        Timber.d("logRemoveWatchedMedia: mediaType=${mediaType.lowercase()}, source=${source.lowercase()}")
+        Timber.d("logRemoveWatchedMedia: mediaType=%s, source=%s", mediaType.lowercase(), source.lowercase())
     }
 
     override fun logCheckInStart(mediaType: String) {
@@ -382,17 +385,17 @@ internal class DebugAnalyticsProgress : Analytics.Progress {
 
 internal class DebugAnalyticsTrivia : Analytics.Trivia {
     override fun logScreenView(source: String) {
-        Timber.d("logTriviaScreenView: source=$source")
+        Timber.d("logTriviaScreenView: source=%s", source)
     }
 }
 
 internal class DebugAnalyticsPlayback : Analytics.Playback {
     override fun logPlaybackStart(mediaType: String) {
-        Timber.d("logPlaybackStart: mediaType=${mediaType.lowercase()}")
+        Timber.d("logPlaybackStart: mediaType=%s", mediaType.lowercase())
     }
 
     override fun logPlaybackStop(mediaType: String) {
-        Timber.d("logPlaybackStop: mediaType=${mediaType.lowercase()}")
+        Timber.d("logPlaybackStop: mediaType=%s", mediaType.lowercase())
     }
 
     override fun logTrailer(slug: String) {

@@ -5,11 +5,9 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
@@ -46,6 +44,7 @@ import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
 import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
 import tv.trakt.trakt.resources.R
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class EpisodeSeasonViewModel(
@@ -74,7 +73,7 @@ internal class EpisodeSeasonViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.EPISODE_SEASON,
+        key = CollapsingKey.EpisodeSeason,
     )
     private val watchedUntilPromptState = MutableStateFlow(initialState.watchedUntilPrompt)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
@@ -93,7 +92,7 @@ internal class EpisodeSeasonViewModel(
 
     private fun observeData() {
         dataChanges.observe(Kind.History, exclude = origin)
-            .debounce(200L)
+            .debounce(200.milliseconds)
             .onEach {
                 loadData(ignoreErrors = true)
             }
@@ -347,7 +346,7 @@ internal class EpisodeSeasonViewModel(
     }
 
     @Suppress("UNCHECKED_CAST")
-    val state: StateFlow<EpisodeSeasonState> = combine(
+    val state = combine(
         episodeState,
         showState,
         episodesState,

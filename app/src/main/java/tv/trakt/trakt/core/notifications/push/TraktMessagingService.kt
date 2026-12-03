@@ -35,7 +35,7 @@ internal class TraktMessagingService : FirebaseMessagingService() {
      * In the background FCM shows them itself and passes `data` to the launch intent.
      */
     override fun onMessageReceived(message: RemoteMessage) {
-        Timber.d("Push message received: $message")
+        Timber.d("Push message received: %s", message)
 
         val content = message.notification ?: return
         val channel = PushNotificationType.fromValue(message.data[PUSH_EXTRA_TYPE])?.channel ?: return

@@ -209,7 +209,7 @@ private fun CommentHeader(
             if (avatar != null) {
                 AsyncImage(
                     model = avatar,
-                    contentDescription = "User avatar",
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
                     error = painterResource(R.drawable.ic_person_placeholder),
                     modifier = Modifier
@@ -279,7 +279,7 @@ private fun CommentFooter(
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_comment),
-                contentDescription = "Replies",
+                contentDescription = null,
                 tint = TraktTheme.colors.textSecondary,
                 modifier = Modifier.size(18.dp),
             )

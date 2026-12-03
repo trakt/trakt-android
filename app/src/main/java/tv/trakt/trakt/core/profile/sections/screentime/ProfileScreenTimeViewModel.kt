@@ -48,7 +48,7 @@ internal class ProfileScreenTimeViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.PROFILE_SCREEN_TIME,
+        key = CollapsingKey.ProfileScreenTime,
     )
 
     init {

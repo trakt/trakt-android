@@ -62,7 +62,7 @@ internal fun PersonDetailsHeader(
         poster = {
             DetailsHeaderPoster(
                 imageUrl = person.images?.getHeadshotUrl(),
-                imagePlaceholderUrl = person.images?.getPosterUrl(Size.THUMB),
+                imagePlaceholderUrl = person.images?.getPosterUrl(Size.Thumb),
                 accentColor = Shade700,
                 loading = loading,
                 creditsCount = null,

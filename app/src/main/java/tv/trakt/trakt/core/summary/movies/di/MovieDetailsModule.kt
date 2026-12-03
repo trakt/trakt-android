@@ -1,11 +1,13 @@
 package tv.trakt.trakt.core.summary.movies.di
 
-import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.core.summary.movies.MovieDetailsViewModel
+import tv.trakt.trakt.core.summary.movies.delegates.MovieProgressDelegate
+import tv.trakt.trakt.core.summary.movies.delegates.MovieUserRatingDelegate
 import tv.trakt.trakt.core.summary.movies.features.actors.MovieActorsViewModel
 import tv.trakt.trakt.core.summary.movies.features.actors.usecases.GetMovieActorsUseCase
 import tv.trakt.trakt.core.summary.movies.features.actors.usecases.GetMovieDirectorUseCase
@@ -24,6 +26,7 @@ import tv.trakt.trakt.core.summary.movies.features.socials.GetMovieSocialsUseCas
 import tv.trakt.trakt.core.summary.movies.features.streaming.MovieStreamingsViewModel
 import tv.trakt.trakt.core.summary.movies.usecases.GetMovieDetailsUseCase
 import tv.trakt.trakt.core.summary.movies.usecases.GetMovieRatingsUseCase
+import tv.trakt.trakt.core.summary.usecases.GetParentalGuideUseCase
 
 internal val movieDetailsModule = module {
     factoryOf(::GetMovieDetailsUseCase)
@@ -37,34 +40,11 @@ internal val movieDetailsModule = module {
     factoryOf(::GetMovieRelatedUseCase)
     factoryOf(::GetMovieListsUseCase)
     factoryOf(::GetMovieSocialsUseCase)
+    factoryOf(::GetParentalGuideUseCase)
 
-    viewModel {
-        MovieDetailsViewModel(
-            appContext = androidApplication(),
-            savedStateHandle = get(),
-            getDetailsUseCase = get(),
-            getExternalRatingsUseCase = get(),
-            getMovieDirectorUseCase = get(),
-            getLocalizedTitlesUseCase = get(),
-            getMovieSocialsUseCase = get(),
-            loadProgressUseCase = get(),
-            loadWatchlistUseCase = get(),
-            loadListsUseCase = get(),
-            loadRatingUseCase = get(),
-            loadFavoritesUseCase = get(),
-            updateMovieHistoryUseCase = get(),
-            updateMovieWatchlistUseCase = get(),
-            updateMovieFavoritesUseCase = get(),
-            appReviewUseCase = get(),
-            userWatchlistLocalSource = get(),
-            userWatchlistMinLocalSource = get(),
-            dataChanges = get(),
-            sessionManager = get(),
-            checkInManager = get(),
-            errorsManager = get(),
-            analytics = get(),
-        )
-    }
+    factoryOf(MovieProgressDelegate::Factory)
+    factoryOf(MovieUserRatingDelegate::Factory)
+    viewModelOf(::MovieDetailsViewModel)
 
     viewModel { (movie: Movie) ->
         MovieInfoViewModel(
@@ -72,7 +52,7 @@ internal val movieDetailsModule = module {
             getStatsUseCase = get(),
             getStudiosUseCase = get(),
             getCrewUseCase = get(),
-            parentalGuideSource = get(),
+            getParentalGuideUseCase = get(),
         )
     }
 

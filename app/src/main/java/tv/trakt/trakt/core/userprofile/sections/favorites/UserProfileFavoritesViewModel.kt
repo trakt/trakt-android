@@ -42,7 +42,7 @@ internal class UserProfileFavoritesViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.USER_PROFILE_FAVORITES,
+        key = CollapsingKey.UserProfileFavorites,
     )
 
     init {

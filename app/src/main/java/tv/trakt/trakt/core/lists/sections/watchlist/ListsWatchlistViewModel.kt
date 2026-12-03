@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -20,15 +19,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
-import tv.trakt.trakt.common.auth.session.helpers.distinctUntilSessionChanged
 import tv.trakt.trakt.common.auth.session.helpers.observeSessionChanges
 import tv.trakt.trakt.common.core.lists.model.WatchlistItem
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
-import tv.trakt.trakt.common.data.local.MovieLocalSource
-import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -54,6 +50,7 @@ import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
 import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class ListsWatchlistViewModel(
     private val filterManager: GlobalFilterManager,
@@ -76,9 +73,9 @@ internal class ListsWatchlistViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                Media -> CollapsingKey.LISTS_MEDIA_WATCHLIST
-                Shows -> CollapsingKey.LISTS_SHOWS_WATCHLIST
-                Movies -> CollapsingKey.LISTS_MOVIES_WATCHLIST
+                Media -> CollapsingKey.ListsMediaWatchlist
+                Shows -> CollapsingKey.ListsShowsWatchlist
+                Movies -> CollapsingKey.ListsMoviesWatchlist
             }
         },
     )
@@ -125,7 +122,7 @@ internal class ListsWatchlistViewModel(
     @OptIn(FlowPreview::class)
     private fun observeWatchlist() {
         dataChanges.observe(Kind.Watchlist)
-            .debounce(200)
+            .debounce(200.milliseconds)
             .onEach {
                 loadData(ignoreErrors = true)
             }.launchIn(viewModelScope)

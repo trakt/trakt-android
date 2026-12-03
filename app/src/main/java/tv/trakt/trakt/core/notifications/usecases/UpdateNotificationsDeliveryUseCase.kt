@@ -15,7 +15,7 @@ internal class UpdateNotificationsDeliveryUseCase(
     suspend fun setDeliveryTime(value: DeliveryAdjustment): DeliveryAdjustment {
         dataStore.updateData {
             it.toMutablePreferences().apply {
-                this[KEY_NOTIFICATION_DELIVERY_TIME] = value.name
+                this[KEY_NOTIFICATION_DELIVERY_TIME] = value.preferenceValue
             }
         }
 
@@ -24,8 +24,8 @@ internal class UpdateNotificationsDeliveryUseCase(
 
     suspend fun getDeliveryTime(): DeliveryAdjustment {
         val preferences = dataStore.data.map { prefs ->
-            val name = prefs[KEY_NOTIFICATION_DELIVERY_TIME] ?: DeliveryAdjustment.DISABLED.name
-            DeliveryAdjustment.valueOf(name)
+            val stored = prefs[KEY_NOTIFICATION_DELIVERY_TIME]
+            DeliveryAdjustment.entries.find { it.preferenceValue == stored } ?: DeliveryAdjustment.Disabled
         }
         return preferences.first()
     }

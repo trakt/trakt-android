@@ -190,6 +190,8 @@ private fun shareOf(
 }
 
 // Keeps empty slots at item height, so a partly filled last page matches the others.
+// Keeps the invisible sizing placeholder out of screen readers.
+@Suppress("AccessibilitySemantics")
 @Composable
 private fun SummaryItemPlaceholder() {
     SummaryItem(

@@ -53,10 +53,8 @@ private fun RichLine.toMarkdown(): String {
     }
 }
 
-/**
- * Keeps paragraph text from being read as a heading, quote or list. Ordered markers are escaped
- * on the delimiter because a backslash before a digit is rendered literally.
- */
+// Keeps paragraph text from being read as a heading, quote or list. Ordered markers are escaped
+// on the delimiter because a backslash before a digit is rendered literally.
 private fun String.escapeBlockStart(): String {
     val content = trimStart()
     val indent = substring(0, length - content.length)
@@ -67,10 +65,8 @@ private fun String.escapeBlockStart(): String {
     }
 }
 
-/**
- * Markdown emphasis cannot start or end on whitespace, so a space only keeps the styles
- * shared by the visible characters on both of its sides.
- */
+// Markdown emphasis cannot start or end on whitespace, so a space only keeps the styles
+// shared by the visible characters on both of its sides.
 private fun List<RichRun>.normalizeWhitespace(): List<RichRun> {
     val chars = flatMap { run -> run.text.map { it to run.style } }
     val styles = chars.mapIndexed { index, (char, style) ->

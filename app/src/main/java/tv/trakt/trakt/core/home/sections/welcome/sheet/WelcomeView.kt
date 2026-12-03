@@ -52,8 +52,8 @@ import tv.trakt.trakt.common.ui.theme.colors.Shade200
 import tv.trakt.trakt.common.ui.theme.colors.Shade910
 import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.PARALLAX_RATIO
-import tv.trakt.trakt.ui.components.ScrollableBackdropImage
+import tv.trakt.trakt.ui.components.backdropimage.PARALLAX_RATIO
+import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.components.vip.VipChip
 import tv.trakt.trakt.ui.components.vip.onUpsellSeen
@@ -129,7 +129,7 @@ internal fun WelcomeView(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState(), overscrollEffect = null),
         ) {
             Row(
                 verticalAlignment = CenterVertically,

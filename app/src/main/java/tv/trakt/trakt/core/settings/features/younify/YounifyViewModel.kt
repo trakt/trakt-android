@@ -1,3 +1,5 @@
+// The Younify SDK needs the Activity context and result registry to launch its linking UI.
+@file:Suppress("ViewModelForbiddenImport")
 @file:OptIn(FlowPreview::class)
 
 package tv.trakt.trakt.core.settings.features.younify
@@ -51,6 +53,7 @@ import tv.younify.sdk.connect.RenewTokensCallback
 import tv.younify.sdk.connect.StreamingService
 import tv.younify.sdk.connect.TokenHandler
 import tv.younify.sdk.connect.UserConsentRequiredException
+import kotlin.time.Duration.Companion.milliseconds
 
 internal class YounifyViewModel(
     private val younify: Connect,
@@ -88,7 +91,7 @@ internal class YounifyViewModel(
     private fun loadUser() {
         sessionManager.observeProfile()
             .distinctUntilChanged()
-            .debounce(200)
+            .debounce(200.milliseconds)
             .onEach { user ->
                 userState.update { user }
             }
@@ -174,7 +177,7 @@ internal class YounifyViewModel(
                 .filter { it.id in traktServicesMap }
                 .sortedWith(
                     compareByDescending<StreamingService> {
-                        it.linkStatus == LinkStatus.LINKED
+                        it.linkStatus == LinkStatus.Linked
                     }.thenBy {
                         traktServicesMap[it.id]?.vip == true
                     }.thenBy {
@@ -203,7 +206,7 @@ internal class YounifyViewModel(
                 )
 
                 if (resultSuccess) {
-                    Timber.d("Successfully linked service ${service.name}")
+                    Timber.d("Successfully linked service %s", service.name)
 
                     if (promptSync) {
                         syncDataPromptState.update { service.id }
@@ -273,21 +276,21 @@ internal class YounifyViewModel(
         }
 
         when (service.linkStatus) {
-            LinkStatus.UNLINKED -> linkService(
+            LinkStatus.Unlinked -> linkService(
                 service = service,
                 promptSync = true,
                 context = context,
                 registry = registry,
             )
 
-            LinkStatus.BROKEN -> linkService(
+            LinkStatus.Broken -> linkService(
                 service = service,
                 promptSync = false,
                 context = context,
                 registry = registry,
             )
 
-            LinkStatus.LINKED -> Unit
+            LinkStatus.Linked -> Unit
         }
     }
 
@@ -396,7 +399,7 @@ internal class YounifyViewModel(
             level: LogLevel,
             message: String,
         ) {
-            logsState.update { it.plus(message) }
+            logsState.update { (it + message).toImmutableList() }
             Timber.log(level.value, "Younify: $message")
         }
     }
@@ -428,7 +431,7 @@ internal class YounifyViewModel(
             loading = state[4] as LoadingState,
             info = state[5] as StringResource?,
             error = state[6] as StringResource?,
-            logs = state[7] as List<String>,
+            logs = state[7] as ImmutableList<String>,
         )
     }.stateIn(
         scope = viewModelScope,

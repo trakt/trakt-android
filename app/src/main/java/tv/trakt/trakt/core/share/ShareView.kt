@@ -123,7 +123,7 @@ private fun ShareContent(
                         )
                         .crossfade(true)
                         .build(),
-                    contentDescription = "",
+                    contentDescription = null,
                     contentScale = when (selectedVariant) {
                         Default, Feed -> ContentScale.Fit
                         Story -> ContentScale.FillHeight

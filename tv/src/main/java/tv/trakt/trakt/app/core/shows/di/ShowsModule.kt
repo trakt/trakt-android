@@ -1,6 +1,7 @@
 package tv.trakt.trakt.app.core.shows.di
 
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.shows.features.anticipated.ShowsAnticipatedViewAllViewModel
 import tv.trakt.trakt.app.core.shows.features.popular.ShowsPopularViewAllViewModel
@@ -13,66 +14,21 @@ import tv.trakt.trakt.app.core.shows.usecase.GetReleasesShowsUseCase
 import tv.trakt.trakt.app.core.shows.usecase.GetTrendingShowsUseCase
 
 internal val showsModule = module {
-    factory {
-        GetTrendingShowsUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetTrendingShowsUseCase)
 
-    factory {
-        GetPopularShowsUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetPopularShowsUseCase)
 
-    factory {
-        GetAnticipatedShowsUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetAnticipatedShowsUseCase)
 
-    factory {
-        GetRecommendedShowsUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetRecommendedShowsUseCase)
 
-    factory {
-        GetReleasesShowsUseCase(
-            remoteSource = get(),
-            localShowSource = get(),
-            localEpisodeSource = get(),
-        )
-    }
+    factoryOf(::GetReleasesShowsUseCase)
 
-    viewModel {
-        ShowsReleasesViewAllViewModel(
-            getItemsUseCase = get(),
-        )
-    }
+    viewModelOf(::ShowsReleasesViewAllViewModel)
 
-    viewModel {
-        ShowsTrendingViewAllViewModel(
-            getItemsUseCase = get(),
-            collectionStateProvider = get(),
-        )
-    }
+    viewModelOf(::ShowsTrendingViewAllViewModel)
 
-    viewModel {
-        ShowsPopularViewAllViewModel(
-            getItemsUseCase = get(),
-            collectionStateProvider = get(),
-        )
-    }
+    viewModelOf(::ShowsPopularViewAllViewModel)
 
-    viewModel {
-        ShowsAnticipatedViewAllViewModel(
-            getItemsUseCase = get(),
-            collectionStateProvider = get(),
-        )
-    }
+    viewModelOf(::ShowsAnticipatedViewAllViewModel)
 }

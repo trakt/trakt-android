@@ -165,7 +165,7 @@ data class LoreTitle(
                 type = type,
                 title = dto.title,
                 year = dto.year,
-                posterUrl = dto.poster?.let { images.getPosterUrl(Images.Size.THUMB) },
+                posterUrl = dto.poster?.let { images.getPosterUrl(Images.Size.Thumb) },
             )
         }
     }

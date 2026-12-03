@@ -4,13 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.data.local.UserListsLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -20,6 +20,7 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.sorting.Sorting
 import tv.trakt.trakt.core.lists.sheets.edit.usecases.EditListUseCase
 
+@Suppress("UNCHECKED_CAST")
 internal class EditListViewModel(
     private val editListUseCase: EditListUseCase,
     private val userListsLocalSource: UserListsLocalSource,
@@ -92,15 +93,15 @@ internal class EditListViewModel(
         }
     }
 
-    val state: StateFlow<EditListState> = combine(
+    val state = combine(
         loadingEditState,
         loadingDeleteState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         EditListState(
-            loadingEdit = s1,
-            loadingDelete = s2,
-            error = s3,
+            loadingEdit = state[0] as LoadingState,
+            loadingDelete = state[1] as LoadingState,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

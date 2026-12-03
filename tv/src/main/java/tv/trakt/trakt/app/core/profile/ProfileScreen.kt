@@ -62,7 +62,7 @@ import tv.trakt.trakt.app.helpers.extensions.requestSafeFocus
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
-import tv.trakt.trakt.common.model.Images.Size.FULL
+import tv.trakt.trakt.common.model.Images.Size.Full
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.resources.R
@@ -101,6 +101,8 @@ internal fun ProfileScreen(
     )
 }
 
+// Version label, not translated.
+@Suppress("HardcodedComposeText")
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun ProfileScreenContent(
@@ -171,6 +173,7 @@ private fun ProfileScreenContent(
             contentPadding = PaddingValues(
                 vertical = TraktTheme.spacing.mainContentVerticalSpace + 8.dp,
             ),
+            overscrollEffect = null,
             modifier = Modifier
                 .focusRestorer()
                 .focusProperties {
@@ -275,8 +278,8 @@ private fun ProfileScreenContent(
                     onFocused = { item ->
                         focusedSection = "library"
                         focusedImageUrl = when (item) {
-                            is LibraryItem.MovieItem -> item.movie.images?.getFanartUrl(FULL)
-                            is LibraryItem.EpisodeItem -> item.show.images?.getFanartUrl(FULL)
+                            is LibraryItem.MovieItem -> item.movie.images?.getFanartUrl(Full)
+                            is LibraryItem.EpisodeItem -> item.show.images?.getFanartUrl(Full)
                             null -> null
                         }
                     },
@@ -312,9 +315,10 @@ private fun ProfileHeader(
                 color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.heading4,
             )
-            if (!state.user?.location.isNullOrBlank()) {
+            val location = state.user?.location
+            if (!location.isNullOrBlank()) {
                 Text(
-                    text = state.user.location!!,
+                    text = location,
                     color = TraktTheme.colors.textSecondary,
                     style = TraktTheme.typography.heading6,
                 )
@@ -339,7 +343,7 @@ private fun ProfileAvatar(
         if (profile?.hasAvatar == true) {
             AsyncImage(
                 model = profile.images?.avatar?.full,
-                contentDescription = "User avatar",
+                contentDescription = null,
                 contentScale = ContentScale.Crop,
                 error = painterResource(R.drawable.ic_person_placeholder),
                 modifier = Modifier

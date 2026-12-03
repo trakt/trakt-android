@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.plus
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentList
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.app.common.model.SyncHistoryItem
 import tv.trakt.trakt.app.core.profile.ProfileConfig.HISTORY_ALL_PAGE_LIMIT
 import tv.trakt.trakt.app.core.profile.sections.history.usecases.GetProfileHistoryUseCase
 import tv.trakt.trakt.app.core.profile.sections.history.usecases.SyncProfileHistoryUseCase
@@ -23,6 +25,7 @@ import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaMode
 import java.time.ZonedDateTime
 
+@Suppress("UNCHECKED_CAST")
 internal class ProfileHistoryViewAllViewModel(
     savedStateHandle: SavedStateHandle,
     private val getHistoryCase: GetProfileHistoryUseCase,
@@ -129,12 +132,12 @@ internal class ProfileHistoryViewAllViewModel(
         loadingPageState,
         itemsState,
         errorState,
-    ) { s1, s2, s3, s4 ->
+    ) { state ->
         ProfileHistoryViewAllState(
-            isLoading = s1,
-            isLoadingPage = s2,
-            items = s3,
-            error = s4,
+            isLoading = state[0] as Boolean,
+            isLoadingPage = state[1] as Boolean,
+            items = state[2] as ImmutableList<SyncHistoryItem>?,
+            error = state[3] as Exception?,
             mode = mode,
         )
     }.stateIn(

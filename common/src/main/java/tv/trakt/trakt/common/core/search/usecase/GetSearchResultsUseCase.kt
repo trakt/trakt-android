@@ -16,12 +16,8 @@ private const val DEFAULT_EXACT_SEARCH_LIMIT = 20
 private const val TRENDING_SHOWS = "shows"
 private const val TRENDING_MOVIES = "movies"
 
-/**
- * Score at or above which an exact hit may outrank fuzzy results. The API's confidence
- * bands are whole numbers (2 certain, 1 strong, 0 deep) and this threshold deliberately
- * sits between strong and deep, matching web. Magnitudes are not comparable across
- * search sources, so bucket on the threshold rather than sorting by raw score.
- */
+// Score from which an exact hit may outrank fuzzy results. It sits between the API's strong (1)
+// and deep (0) confidence bands; raw scores are not comparable across search sources.
 private const val CONFIDENT_EXACT_SCORE = 0.5
 
 class GetSearchResultsUseCase(
@@ -99,11 +95,8 @@ class GetSearchResultsUseCase(
         }
     }
 
-    /**
-     * Only an unambiguous exact hit leads, followed by what others search for with the same
-     * query. A title shared with other entries trails the fuzzy results rather than displacing
-     * what the user most likely meant.
-     */
+    // Only an unambiguous exact hit leads, followed by what others search for with the same query.
+    // A title shared with other entries trails the fuzzy results rather than displacing them.
     private fun weave(
         exactResults: List<SearchItemDto>,
         trendingResults: List<SearchItemDto>,
@@ -137,10 +130,8 @@ class GetSearchResultsUseCase(
         )
     }
 
-    /**
-     * The exact and trending passes enrich the fuzzy one, so their failure degrades the
-     * results instead of failing the whole search.
-     */
+    // The exact and trending passes enrich the fuzzy one, so their failure degrades the
+    // results instead of failing the whole search.
     private suspend fun <T> enrichmentOrEmpty(fetch: suspend () -> List<T>): List<T> {
         return try {
             fetch()

@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.settings.categories.notifications
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,15 +12,14 @@ import timber.log.Timber
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
-import tv.trakt.trakt.core.notifications.data.work.ScheduleNotificationsWorker
-import tv.trakt.trakt.core.notifications.data.work.mir.ScheduleMonthReviewNotificationWorker
 import tv.trakt.trakt.core.notifications.model.DeliveryAdjustment
 import tv.trakt.trakt.core.notifications.usecases.EnableNotificationsUseCase
+import tv.trakt.trakt.core.notifications.usecases.ScheduleNotificationsUseCase
 import tv.trakt.trakt.core.notifications.usecases.UpdateNotificationsDeliveryUseCase
 
 @Suppress("UNCHECKED_CAST")
 internal class NotificationSettingsViewModel(
-    private val appContext: Context,
+    private val scheduleNotificationsUseCase: ScheduleNotificationsUseCase,
     private val enableNotificationsUseCase: EnableNotificationsUseCase,
     private val updateNotificationsDeliveryUseCase: UpdateNotificationsDeliveryUseCase,
     private val analytics: Analytics,
@@ -63,11 +61,11 @@ internal class NotificationSettingsViewModel(
                 }
 
                 if (enable) {
-                    ScheduleNotificationsWorker.schedule(appContext)
-                    ScheduleMonthReviewNotificationWorker.schedule(appContext)
+                    scheduleNotificationsUseCase.schedule()
+                    scheduleNotificationsUseCase.scheduleMonthReview()
                 } else {
-                    ScheduleNotificationsWorker.clear(appContext)
-                    ScheduleMonthReviewNotificationWorker.clear(appContext)
+                    scheduleNotificationsUseCase.clear()
+                    scheduleNotificationsUseCase.clearMonthReview()
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -85,7 +83,7 @@ internal class NotificationSettingsViewModel(
                 }
 
                 if (enabledState.value) {
-                    ScheduleNotificationsWorker.schedule(appContext)
+                    scheduleNotificationsUseCase.schedule()
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {

@@ -56,7 +56,7 @@ internal class SmartListTemplatesViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.LISTS_SMART_TEMPLATES,
+        key = CollapsingKey.ListsSmartTemplates,
     )
 
     private var dataJob: Job? = null

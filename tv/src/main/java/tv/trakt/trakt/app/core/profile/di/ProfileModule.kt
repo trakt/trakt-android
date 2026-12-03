@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.profile.ProfileViewModel
@@ -41,53 +42,17 @@ internal val profileModule = module {
         )
     }
 
-    factory {
-        GetProfileHistoryUseCase(
-            remoteUserSource = get(),
-            localMoviesSource = get(),
-            localEpisodesSource = get(),
-        )
-    }
+    factoryOf(::GetProfileHistoryUseCase)
 
-    factory {
-        GetProfileLibraryUseCase(
-            remoteSource = get(),
-            localMoviesSource = get(),
-            localEpisodesSource = get(),
-        )
-    }
+    factoryOf(::GetProfileLibraryUseCase)
 
-    factory {
-        SyncProfileHistoryUseCase(
-            localShowsSyncSource = get(),
-            localMoviesSyncSource = get(),
-            localEpisodesSyncSource = get(),
-        )
-    }
+    factoryOf(::SyncProfileHistoryUseCase)
 
-    factory {
-        GetFavoriteShowsUseCase(
-            remoteUserSource = get(),
-            localShowsSource = get(),
-            getListSortRatingsUseCase = get(),
-        )
-    }
+    factoryOf(::GetFavoriteShowsUseCase)
 
-    factory {
-        GetFavoriteMoviesUseCase(
-            remoteUserSource = get(),
-            localMoviesSource = get(),
-            getListSortRatingsUseCase = get(),
-        )
-    }
+    factoryOf(::GetFavoriteMoviesUseCase)
 
-    factory {
-        LoadUserLikedListsUseCase(
-            sessionManager = get(),
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::LoadUserLikedListsUseCase)
 
     factoryOf(::LoadUserWatchlistUseCase)
     factoryOf(::LoadUserProgressUseCase)
@@ -100,49 +65,15 @@ internal val profileModule = module {
         )
     }
 
-    viewModel {
-        ProfileHistoryViewModel(
-            getHistoryCase = get(),
-            syncHistoryCase = get(),
-            dataChanges = get(),
-            appLifecycleProvider = get(),
-        )
-    }
+    viewModelOf(::ProfileHistoryViewModel)
 
-    viewModel {
-        ProfileHistoryViewAllViewModel(
-            savedStateHandle = get(),
-            getHistoryCase = get(),
-            syncHistoryCase = get(),
-        )
-    }
+    viewModelOf(::ProfileHistoryViewAllViewModel)
 
-    viewModel {
-        ProfileFavoritesViewModel(
-            getFavoriteShowsCase = get(),
-            getFavoriteMoviesCase = get(),
-            appLifecycleProvider = get(),
-        )
-    }
+    viewModelOf(::ProfileFavoritesViewModel)
 
-    viewModel {
-        ProfileFavoritesViewAllViewModel(
-            getFavoriteShowsCase = get(),
-            getFavoriteMoviesCase = get(),
-            analytics = get(),
-        )
-    }
+    viewModelOf(::ProfileFavoritesViewAllViewModel)
 
-    viewModel {
-        ProfileLibraryViewModel(
-            getLibraryUseCase = get(),
-            appLifecycleProvider = get(),
-        )
-    }
+    viewModelOf(::ProfileLibraryViewModel)
 
-    viewModel {
-        ProfileLibraryViewAllViewModel(
-            getLibraryUseCase = get(),
-        )
-    }
+    viewModelOf(::ProfileLibraryViewAllViewModel)
 }

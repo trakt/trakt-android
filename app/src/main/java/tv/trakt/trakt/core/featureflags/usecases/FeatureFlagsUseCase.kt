@@ -131,7 +131,6 @@ internal class FeatureFlagsUseCase(
         }
     }
 
-    /** Director previews start switched on; other previews wait for the user to opt in. */
     private fun previewEnabled(
         flag: FeatureFlag,
         audience: FeatureFlagAudience,

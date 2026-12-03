@@ -79,9 +79,9 @@ val CheckInState.title: String?
 val CheckInState.image: String?
     get() {
         return when (this) {
-            is ActiveMovie -> movie.images?.getFanartUrl(Size.THUMB)
-            is ActiveEpisode -> show.images?.getFanartUrl(Size.THUMB)
-                .withFallback(episode.images?.getScreenshotUrl(Size.THUMB))
+            is ActiveMovie -> movie.images?.getFanartUrl(Size.Thumb)
+            is ActiveEpisode -> show.images?.getFanartUrl(Size.Thumb)
+                .withFallback(episode.images?.getScreenshotUrl(Size.Thumb))
             else -> null
         }
     }

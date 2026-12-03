@@ -42,7 +42,7 @@ internal class ShowStreamingsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.SHOW_WHERE_TO_WATCH,
+        key = CollapsingKey.ShowWhereToWatch,
     )
 
     init {

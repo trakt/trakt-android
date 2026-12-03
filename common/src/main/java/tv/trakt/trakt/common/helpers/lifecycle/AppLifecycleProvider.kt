@@ -8,7 +8,7 @@ interface AppLifecycleProvider {
     fun observeState(state: State): Flow<State>
 
     enum class State {
-        FOREGROUND,
-        BACKGROUND,
+        Foreground,
+        Background,
     }
 }

@@ -116,7 +116,7 @@ internal fun VerticalMediaCard(
                                     .data(imageUrl)
                                     .crossfade(true)
                                     .build(),
-                                contentDescription = "Card image",
+                                contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize(),
                                 onError = { isError = true },
@@ -124,7 +124,7 @@ internal fun VerticalMediaCard(
                         } else {
                             Image(
                                 painter = painterResource(R.drawable.ic_trakt_icon),
-                                contentDescription = title,
+                                contentDescription = null,
                                 contentScale = ContentScale.Fit,
                                 colorFilter = ColorFilter.tint(TraktTheme.colors.placeholderContent),
                                 modifier = Modifier

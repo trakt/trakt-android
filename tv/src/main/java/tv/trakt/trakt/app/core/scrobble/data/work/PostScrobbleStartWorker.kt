@@ -88,7 +88,7 @@ internal class PostScrobbleStartWorker(
             }
 
             if (mediaType == MediaType.Movie) {
-                Timber.d("Posting scrobble start for movie ID $mediaId with progress $progress")
+                Timber.d("Posting scrobble start for movie ID %s with progress %s", mediaId, progress)
                 scrobbleApi.postScrobbleStart(
                     postScrobbleStartRequest = PostScrobbleStartRequest(
                         progress = progress.coerceIn(0f, 100f),
@@ -108,7 +108,7 @@ internal class PostScrobbleStartWorker(
             }
 
             if (mediaType == MediaType.Episode) {
-                Timber.d("Posting scrobble start for episode ID $mediaId with progress $progress")
+                Timber.d("Posting scrobble start for episode ID %s with progress %s", mediaId, progress)
                 scrobbleApi.postScrobbleStart(
                     postScrobbleStartRequest = PostScrobbleStartRequest(
                         progress = progress.coerceIn(0f, 100f),

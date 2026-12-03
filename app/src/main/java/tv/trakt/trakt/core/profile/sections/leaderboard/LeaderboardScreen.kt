@@ -54,8 +54,8 @@ import tv.trakt.trakt.core.profile.sections.leaderboard.ui.PODIUM_SIZE
 import tv.trakt.trakt.core.profile.sections.leaderboard.ui.isPodiumEntry
 import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.TraktHeader
+import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.vip.VipBanner
 import tv.trakt.trakt.ui.components.vip.onUpsellSeen
 import tv.trakt.trakt.ui.theme.TraktTheme

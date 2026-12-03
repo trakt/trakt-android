@@ -70,7 +70,7 @@ internal class PostNotificationWorker(
                 )
             }
 
-            Timber.d("Notification scheduled: ${data.mediaType} - ${data.mediaId} at ${data.targetDate.toLocal()}.")
+            Timber.d("Notification scheduled: %s - %s at %s.", data.mediaType, data.mediaId, data.targetDate.toLocal())
         }
     }
 
@@ -162,7 +162,7 @@ internal class PostNotificationWorker(
                 Json.encodeToString(
                     NotificationIntentExtras(
                         mediaId = mediaId,
-                        mediaType = MediaType.valueOf(mediaType!!),
+                        mediaType = MediaType.valueOf(requireNotNull(mediaType)),
                         extraId = if (extraId != -1) extraId else null,
                         extraValue1 = if (extraVal1 != -1) extraVal1 else null,
                         extraValue2 = if (extraVal2 != -1) extraVal2 else null,

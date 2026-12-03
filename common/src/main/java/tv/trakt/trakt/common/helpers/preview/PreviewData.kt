@@ -2,6 +2,7 @@ package tv.trakt.trakt.common.helpers.preview
 
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.Comment
@@ -30,7 +31,6 @@ import tv.trakt.trakt.common.model.realitycheck.DocumentaryCheck
 import tv.trakt.trakt.common.model.realitycheck.DocumentaryTier
 import tv.trakt.trakt.common.model.realitycheck.RealityCheck
 import tv.trakt.trakt.common.model.realitycheck.RealityTier
-import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit.DAYS
 import kotlin.time.Duration.Companion.minutes
 
@@ -179,24 +179,24 @@ object PreviewData {
 
     val newPremiereEpisode = newEpisode.copy(
         ids = episode1.ids.copy(trakt = TraktId(3)),
-        type = EpisodeType.SEASON_PREMIERE,
+        type = EpisodeType.SeasonPremiere,
     )
 
     val newFinaleEpisode = newEpisode.copy(
         ids = episode1.ids.copy(trakt = TraktId(4)),
-        type = EpisodeType.SEASON_FINALE,
+        type = EpisodeType.SeasonFinale,
     )
 
     val premiereEpisode = episode1.copy(
         ids = episode1.ids.copy(trakt = TraktId(5)),
-        type = EpisodeType.SERIES_PREMIERE,
+        type = EpisodeType.SeriesPremiere,
         firstAired = nowUtcInstant().plus(3, DAYS),
         effectiveReleaseDate = nowUtcInstant().plus(3, DAYS),
     )
 
     val finaleEpisode = premiereEpisode.copy(
         ids = episode1.ids.copy(trakt = TraktId(6)),
-        type = EpisodeType.SERIES_FINALE,
+        type = EpisodeType.SeriesFinale,
     )
 
     val newMovie = movie1.copy(
@@ -221,8 +221,8 @@ object PreviewData {
             ).toImmutableList(),
         ),
         overview = "Lorem ipsum dolor sit amet",
-        firstAired = ZonedDateTime.now(),
-        updatedAt = ZonedDateTime.now(),
+        firstAired = nowLocal(),
+        updatedAt = nowLocal(),
     )
 
     val customList1 = CustomList(
@@ -236,8 +236,8 @@ object PreviewData {
         privacy = CustomList.Privacy.Public,
         displayNumbers = true,
         allowComments = true,
-        createdAt = ZonedDateTime.now(),
-        updatedAt = ZonedDateTime.now(),
+        createdAt = nowLocal(),
+        updatedAt = nowLocal(),
         shareLink = "",
         type = Type.Official,
         likes = 12,
@@ -258,8 +258,8 @@ object PreviewData {
     val comment1 = Comment(
         id = 1,
         parentId = 0,
-        createdAt = ZonedDateTime.now(),
-        updatedAt = ZonedDateTime.now(),
+        createdAt = nowLocal(),
+        updatedAt = nowLocal(),
         comment = "This is a sample comment that provides feedback or discussion about a movie, show, or episode. " +
             "It is intended to give viewers an idea of what others think without revealing too much.",
         isSpoiler = false,

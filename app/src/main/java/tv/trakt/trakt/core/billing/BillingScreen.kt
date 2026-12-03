@@ -70,13 +70,13 @@ import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.common.ui.theme.colors.Red500
 import tv.trakt.trakt.core.billing.model.InternalVersionError
 import tv.trakt.trakt.core.billing.model.VipBillingError
-import tv.trakt.trakt.core.billing.model.VipBillingOffer.MONTHLY_STANDARD
-import tv.trakt.trakt.core.billing.model.VipBillingOffer.MONTHLY_STANDARD_TRIAL
+import tv.trakt.trakt.core.billing.model.VipBillingOffer.MonthlyStandard
+import tv.trakt.trakt.core.billing.model.VipBillingOffer.MonthlyStandardTrial
 import tv.trakt.trakt.core.billing.model.VipUsageLimit
 import tv.trakt.trakt.core.billing.ui.VipUsageLimitsView
 import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.ScrollableBackdropImage
+import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.components.vip.VipChip
 import tv.trakt.trakt.ui.theme.HorizontalImageAspectRatio
@@ -633,16 +633,16 @@ private fun PaymentDialogContent(
     val freeTrialOffer = remember(product) {
         product?.subscriptionOfferDetails
             ?.firstOrNull {
-                it.offerId == MONTHLY_STANDARD_TRIAL.id ||
-                    it.basePlanId == MONTHLY_STANDARD_TRIAL.id
+                it.offerId == MonthlyStandardTrial.id ||
+                    it.basePlanId == MonthlyStandardTrial.id
             }
     }
 
     val standardOffer = remember(product) {
         product?.subscriptionOfferDetails
             ?.firstOrNull {
-                it.offerId == MONTHLY_STANDARD.id ||
-                    it.basePlanId == MONTHLY_STANDARD.id
+                it.offerId == MonthlyStandard.id ||
+                    it.basePlanId == MonthlyStandard.id
             }
     }
 

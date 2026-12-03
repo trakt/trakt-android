@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import tv.trakt.trakt.common.data.remote.MediaRemoteSource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -20,11 +19,12 @@ import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson
 import tv.trakt.trakt.common.model.recommended.RecommendedSource
+import tv.trakt.trakt.core.home.sections.recommended.usecase.GetRecommendationReasonsUseCase
 
 @Suppress("UNCHECKED_CAST")
 internal class WhyThisViewModel(
     private val item: RecommendedItem,
-    private val remoteSource: MediaRemoteSource,
+    private val getRecommendationReasonsUseCase: GetRecommendationReasonsUseCase,
 ) : ViewModel() {
     private val initialState = WhyThisState(sources = item.sources)
 
@@ -43,7 +43,7 @@ internal class WhyThisViewModel(
             try {
                 loadingState.update { Loading }
 
-                val reasons = remoteSource.getRecommendationReasons(
+                val reasons = getRecommendationReasonsUseCase.getReasons(
                     type = item.type,
                     mediaId = item.id,
                 )

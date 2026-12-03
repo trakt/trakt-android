@@ -24,9 +24,11 @@ import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.isTodayOrBefore
 import tv.trakt.trakt.common.helpers.extensions.longDateFormat
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.timeFormat
+import tv.trakt.trakt.common.helpers.extensions.toInstant
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.CrewPerson
@@ -44,7 +46,6 @@ import tv.trakt.trakt.core.summary.people.model.crewJobStringRes
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TextLineLoadingIndicator
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
@@ -507,7 +508,7 @@ private fun PreviewUpcoming() {
     TraktTheme {
         DetailsMetaInfo(
             movie = PreviewData.movie1.copy(
-                released = LocalDate.now().plusMonths(2),
+                released = nowLocalDay().plusMonths(2),
             ),
         )
     }
@@ -562,7 +563,7 @@ private fun PreviewShowAiring() {
         DetailsMetaInfo(
             show = PreviewData.show1.copy(
                 status = MediaStatus.ReturningSeries,
-                releasedAt = Instant.parse("2020-01-01T00:00:00Z"),
+                releasedAt = "2020-01-01T00:00:00Z".toInstant(),
                 airs = Show.Airs(
                     day = "Thursday",
                     time = "21:00",

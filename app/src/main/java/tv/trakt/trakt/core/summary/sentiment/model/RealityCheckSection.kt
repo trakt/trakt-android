@@ -5,10 +5,10 @@ import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
 internal enum class RealityCheckSection(
     val collapsingKey: CollapsingKey,
 ) {
-    RealStory(CollapsingKey.REALITY_CHECK_REAL_STORY),
-    Claims(CollapsingKey.REALITY_CHECK_CLAIMS),
-    People(CollapsingKey.REALITY_CHECK_PEOPLE),
-    Timeline(CollapsingKey.REALITY_CHECK_TIMELINE),
-    LeftOut(CollapsingKey.REALITY_CHECK_LEFT_OUT),
-    Disputes(CollapsingKey.REALITY_CHECK_DISPUTES),
+    RealStory(CollapsingKey.RealityCheckRealStory),
+    Claims(CollapsingKey.RealityCheckClaims),
+    People(CollapsingKey.RealityCheckPeople),
+    Timeline(CollapsingKey.RealityCheckTimeline),
+    LeftOut(CollapsingKey.RealityCheckLeftOut),
+    Disputes(CollapsingKey.RealityCheckDisputes),
 }

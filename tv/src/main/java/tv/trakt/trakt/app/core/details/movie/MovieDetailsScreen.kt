@@ -81,6 +81,7 @@ import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget.MovieTarget
 import tv.trakt.trakt.common.helpers.extensions.customAnnotatedString
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.CastPerson
 import tv.trakt.trakt.common.model.Comment
@@ -94,7 +95,6 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.theme.colors.Red400
 import tv.trakt.trakt.resources.R
-import java.time.ZonedDateTime
 import kotlin.math.roundToInt
 
 private val sections = listOf(
@@ -180,7 +180,7 @@ internal fun MovieDetailsScreen(
                         manager.launchReviewFlow(activity, reviewInfo)
                         Timber.d("Review flow launched")
                     } else {
-                        Timber.e("Review flow error: ${request.exception}")
+                        Timber.e("Review flow error: %s", request.exception)
                     }
                 }
             }
@@ -264,7 +264,7 @@ private fun MovieDetailsScreenContent(
         val scrollState = rememberScrollState()
 
         BackdropImage(
-            imageUrl = state.movieDetails?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = state.movieDetails?.images?.getFanartUrl(Images.Size.Full),
             blur = 4.dp,
             imageAlpha = 0.85F,
             saturation = 0.95F,
@@ -289,7 +289,7 @@ private fun MovieDetailsScreenContent(
                     verticalArrangement = spacedBy(24.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .verticalScroll(scrollState)
+                        .verticalScroll(scrollState, overscrollEffect = null)
                         .padding(bottom = TraktTheme.spacing.mainContentVerticalSpace)
                         .alpha(if (contentActive) 1F else 0F),
                 ) {
@@ -327,7 +327,7 @@ private fun MovieDetailsScreenContent(
                                 PersonDestination(
                                     personId = it.ids.trakt.value,
                                     sourceId = state.movieDetails.ids.trakt.value,
-                                    backdropUrl = state.movieDetails.images?.getFanartUrl(Images.Size.FULL),
+                                    backdropUrl = state.movieDetails.images?.getFanartUrl(Images.Size.Full),
                                 ),
                             )
                         },
@@ -676,7 +676,7 @@ private fun Preview() {
                         site = "youtube",
                         type = "behind the scenes",
                         official = true,
-                        publishedAt = ZonedDateTime.now(),
+                        publishedAt = nowLocal(),
                     ),
                     ExtraVideo(
                         title = "Featurette: Thailand 2",
@@ -684,7 +684,7 @@ private fun Preview() {
                         site = "youtube",
                         type = "trailer",
                         official = true,
-                        publishedAt = ZonedDateTime.now(),
+                        publishedAt = nowLocal(),
                     ),
                 ).toImmutableList(),
                 movieCast = listOf(

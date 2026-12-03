@@ -55,7 +55,7 @@ import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.extensions.toLocalDay
 import tv.trakt.trakt.common.helpers.extensions.toLocalTime
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.activity.HomeActivityItem
 import tv.trakt.trakt.common.model.activity.HomeActivityItem.EpisodeItem
 import tv.trakt.trakt.common.model.activity.HomeActivityItem.MovieItem
@@ -71,7 +71,6 @@ import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.Instant
 import java.time.LocalDateTime
-import java.time.ZoneId
 import java.time.ZoneOffset.UTC
 
 private const val NEXT_PAGE_OFFSET = 5
@@ -266,7 +265,7 @@ private fun OtherDatePickerContent(
             onDateTimeSelected = { dateTimeUtc ->
                 val localDateTime = LocalDateTime.ofInstant(dateTimeUtc, UTC)
                 selectedDate = minOf(
-                    localDateTime.atZone(ZoneId.systemDefault()).toInstant(),
+                    localDateTime.toLocal().toInstant(),
                     nowUtcInstant(),
                 )
                 editingDate = false
@@ -493,7 +492,7 @@ private fun HistoryItemRow(
             width = 40.dp,
             corner = 8.dp,
             more = false,
-            imageUrl = item.images?.getPosterUrl(THUMB),
+            imageUrl = item.images?.getPosterUrl(Thumb),
         )
 
         Column(

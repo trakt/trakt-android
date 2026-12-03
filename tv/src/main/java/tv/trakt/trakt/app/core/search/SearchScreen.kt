@@ -47,11 +47,11 @@ import tv.trakt.trakt.app.helpers.extensions.requestSafeFocus
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.core.search.SearchState
 import tv.trakt.trakt.common.core.search.SearchViewModel
-import tv.trakt.trakt.common.core.search.model.SearchFilter.LISTS
-import tv.trakt.trakt.common.core.search.model.SearchFilter.MEDIA
-import tv.trakt.trakt.common.core.search.model.SearchFilter.MOVIES
-import tv.trakt.trakt.common.core.search.model.SearchFilter.PEOPLE
-import tv.trakt.trakt.common.core.search.model.SearchFilter.SHOWS
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Lists
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Media
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Movies
+import tv.trakt.trakt.common.core.search.model.SearchFilter.People
+import tv.trakt.trakt.common.core.search.model.SearchFilter.Shows
 import tv.trakt.trakt.common.core.search.model.SearchInput
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.model.Images.Size
@@ -96,7 +96,7 @@ internal fun SearchScreen(
                 PersonDestination(
                     personId = it.ids.trakt.value,
                     sourceId = 0,
-                    backdropUrl = it.images?.getFanartUrl(Size.FULL),
+                    backdropUrl = it.images?.getFanartUrl(Size.Full),
                 ),
             )
         }
@@ -149,7 +149,7 @@ private fun SearchScreenContent(
     }
 
     val isSearching = state.input.query.isNotBlank()
-    val isLists = state.input.filter == LISTS
+    val isLists = state.input.filter == Lists
 
     val items = when {
         isSearching -> state.searchResult?.items
@@ -265,9 +265,9 @@ private fun SearchScreenContent(
                         text = when {
                             isSearching -> stringResource(state.input.filter.displayRes)
                             else -> when (state.input.filter) {
-                                MEDIA, SHOWS, MOVIES -> stringResource(R.string.list_title_most_popular_searches)
-                                PEOPLE -> stringResource(R.string.list_title_birthdays_this_month)
-                                LISTS -> stringResource(R.string.list_title_popular_lists)
+                                Media, Shows, Movies -> stringResource(R.string.list_title_most_popular_searches)
+                                People -> stringResource(R.string.list_title_birthdays_this_month)
+                                Lists -> stringResource(R.string.list_title_popular_lists)
                             }
                         },
                         color = TraktTheme.colors.textPrimary,
@@ -309,7 +309,7 @@ private fun SearchScreenContent(
                                     .onFocusChanged {
                                         if (it.isFocused) {
                                             focusedItemKey = item.key
-                                            focusedImageUrl = item.images?.getFanartUrl(Size.FULL)
+                                            focusedImageUrl = item.images?.getFanartUrl(Size.Full)
                                         }
                                     },
                             )

@@ -40,7 +40,6 @@ internal fun AttentionIcon(
     painter: Painter,
     modifier: Modifier = Modifier,
     size: Dp = 24.dp,
-    contentDescription: String? = null,
 ) {
     var entranceDone by rememberSaveable { mutableStateOf(false) }
     val scale = remember { Animatable(if (entranceDone) 1F else 0F) }
@@ -89,7 +88,7 @@ internal fun AttentionIcon(
     ) {
         Icon(
             painter = painter,
-            contentDescription = contentDescription,
+            contentDescription = null,
             tint = TraktTheme.colors.textPrimary,
             modifier = Modifier
                 .size(size)

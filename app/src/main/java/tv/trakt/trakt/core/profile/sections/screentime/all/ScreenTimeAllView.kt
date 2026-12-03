@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentMapOf
 import tv.trakt.trakt.common.helpers.extensions.DeviceSheetPreview
 import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.model.profile.ScreenTimeData
 import tv.trakt.trakt.common.model.profile.ScreenTimeData.Stats
@@ -69,6 +70,7 @@ private fun ScreenTimeAllContent(
         modifier = modifier
             .verticalScroll(
                 state = rememberScrollState(),
+                overscrollEffect = null,
             ),
     ) {
         TraktHeader(
@@ -219,7 +221,7 @@ private fun rangeSubtitle(rangeStart: LocalDate?): String? {
     rangeStart ?: return null
     val format = mediumDateFormat()
     val todayText = stringResource(R.string.text_stats_today)
-    return "${rangeStart.format(format)}  –  $todayText"
+    return "${rangeStart.format(format)}  -  $todayText"
 }
 
 @DeviceSheetPreview
@@ -227,7 +229,7 @@ private fun rangeSubtitle(rangeStart: LocalDate?): String? {
 private fun Preview() {
     TraktTheme {
         ScreenTimeAllContent(
-            rangeStart = LocalDate.now().minusDays(6),
+            rangeStart = nowLocalDay().minusDays(6),
             data = ScreenTimeData(
                 stats = Stats(
                     totalTime = 12.hours + 6.minutes,

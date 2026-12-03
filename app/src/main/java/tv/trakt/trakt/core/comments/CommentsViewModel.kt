@@ -2,7 +2,6 @@
 
 package tv.trakt.trakt.core.comments
 
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -17,7 +16,6 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,7 +30,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
-import tv.trakt.trakt.common.core.comments.usecases.GetCommentReactionsUseCase
 import tv.trakt.trakt.common.core.comments.usecases.GetCommentRepliesUseCase
 import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
@@ -64,11 +61,7 @@ import tv.trakt.trakt.core.comments.usecases.GetCommentsLanguageUseCase
 import tv.trakt.trakt.core.comments.usecases.GetCommentsUseCase
 import tv.trakt.trakt.core.reactions.CommentReactionsDelegate
 import tv.trakt.trakt.core.reactions.data.ReactionSource
-import tv.trakt.trakt.core.reactions.data.work.DeleteReactionWorker
-import tv.trakt.trakt.core.reactions.data.work.PostReactionWorker
-import tv.trakt.trakt.core.user.usecases.reactions.LoadUserReactionsUseCase
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 @OptIn(FlowPreview::class)
 internal class CommentsViewModel(
@@ -261,7 +254,7 @@ internal class CommentsViewModel(
             )
 
             MediaType.Episode -> getCommentsUseCase.getEpisodeComments(
-                showId = destination.mediaShowId!!.toTraktId(),
+                showId = requireNotNull(destination.mediaShowId).toTraktId(),
                 seasonEpisode = SeasonEpisode(
                     season = destination.mediaSeason ?: -1,
                     episode = destination.mediaEpisode ?: -1,

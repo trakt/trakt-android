@@ -132,7 +132,7 @@ private fun CustomListMediaContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )
@@ -148,6 +148,7 @@ private fun CustomListMediaContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 val firstItemFocusRequester = {

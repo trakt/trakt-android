@@ -31,8 +31,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import tv.trakt.trakt.app.common.ui.chips.MediaModeFilters
 import tv.trakt.trakt.app.core.details.ui.BackdropImage
-import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.AUTHENTICATED
-import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.UNAUTHENTICATED
+import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.Authenticated
+import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.Unauthenticated
 import tv.trakt.trakt.app.core.home.sections.history.HomeHistoryView
 import tv.trakt.trakt.app.core.home.sections.recommended.HomeRecommendedView
 import tv.trakt.trakt.app.core.home.sections.shows.upcoming.HomeUpcomingView
@@ -73,12 +73,12 @@ internal fun HomeScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(state.authentication) {
-        if (state.authentication == UNAUTHENTICATED) {
+        if (state.authentication == Unauthenticated) {
             onNavigateToAuth()
         }
     }
 
-    if (state.authentication == AUTHENTICATED) {
+    if (state.authentication == Authenticated) {
         HomeScreenContent(
             state = state,
             onModeClick = viewModel::setMode,
@@ -168,6 +168,7 @@ private fun HomeScreenContent(
             contentPadding = PaddingValues(
                 vertical = TraktTheme.spacing.mainContentVerticalSpace + 8.dp,
             ),
+            overscrollEffect = null,
             modifier = Modifier
                 .focusRestorer()
                 .focusProperties {
@@ -212,7 +213,7 @@ private fun HomeScreenContent(
                     },
                     onFocused = { images ->
                         focusedSection = "upNext"
-                        focusedImageUrl = images?.getFanartUrl(Size.FULL)
+                        focusedImageUrl = images?.getFanartUrl(Size.Full)
                     },
                     modifier = Modifier
                         .focusRequester(focusRequesters.getValue("upNext")),
@@ -244,7 +245,7 @@ private fun HomeScreenContent(
                     onNavigateToMovie = onNavigateToMovie,
                     onFocused = { show ->
                         focusedSection = "upcomingSchedule"
-                        focusedImageUrl = show?.images?.getFanartUrl(Size.FULL)
+                        focusedImageUrl = show?.images?.getFanartUrl(Size.Full)
                     },
                     onLoaded = { refocusOnLoad("upcomingSchedule") },
                     modifier = Modifier
@@ -261,7 +262,7 @@ private fun HomeScreenContent(
                     onNavigateToViewAll = onNavigateToRecommended,
                     onFocused = { item ->
                         focusedSection = "recommended"
-                        focusedImageUrl = item?.images?.getFanartUrl(Size.FULL)
+                        focusedImageUrl = item?.images?.getFanartUrl(Size.Full)
                     },
                     onLoaded = { refocusOnLoad("recommended") },
                     modifier = Modifier
@@ -295,7 +296,7 @@ private fun HomeScreenContent(
                     onNavigateToViewAll = onNavigateToSocialActivity,
                     onFocused = { item ->
                         focusedSection = "socialActivity"
-                        focusedImageUrl = item?.images?.getFanartUrl(Size.FULL)
+                        focusedImageUrl = item?.images?.getFanartUrl(Size.Full)
                     },
                     onLoaded = { refocusOnLoad("socialActivity") },
                     modifier = Modifier

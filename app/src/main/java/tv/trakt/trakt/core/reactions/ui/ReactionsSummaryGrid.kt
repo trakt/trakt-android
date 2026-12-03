@@ -33,16 +33,16 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val firstRowReactions = listOf(
-    Reaction.LIKE,
-    Reaction.DISLIKE,
-    Reaction.LOVE,
-    Reaction.LAUGH,
+    Reaction.Like,
+    Reaction.Dislike,
+    Reaction.Love,
+    Reaction.Laugh,
 )
 
 private val secondRowReactions = listOf(
-    Reaction.SHOCKED,
-    Reaction.BRAVO,
-    Reaction.SPOILER,
+    Reaction.Shocked,
+    Reaction.Bravo,
+    Reaction.Spoiler,
 )
 
 @Composable
@@ -165,8 +165,8 @@ private fun Preview() {
             reactions = ReactionsSummary(
                 reactionsCount = 14,
                 distribution = mapOf(
-                    Reaction.LOVE to 2,
-                    Reaction.LAUGH to 1,
+                    Reaction.Love to 2,
+                    Reaction.Laugh to 1,
                 ).toImmutableMap(),
             ),
         )
@@ -178,12 +178,12 @@ private fun Preview() {
 private fun Preview2() {
     TraktThemeLightDark {
         ReactionsSummaryGrid(
-            userReaction = Reaction.LOVE,
+            userReaction = Reaction.Love,
             reactions = ReactionsSummary(
                 reactionsCount = 14,
                 distribution = mapOf(
-                    Reaction.LOVE to 2,
-                    Reaction.LAUGH to 1,
+                    Reaction.Love to 2,
+                    Reaction.Laugh to 1,
                 ).toImmutableMap(),
             ),
         )

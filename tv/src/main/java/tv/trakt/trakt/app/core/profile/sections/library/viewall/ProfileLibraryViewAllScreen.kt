@@ -102,8 +102,8 @@ private fun ProfileLibraryViewAllContent(
     ) {
         BackdropImage(
             imageUrl = when (val item = focusedItem) {
-                is LibraryItem.MovieItem -> item.movie.images?.getFanartUrl(Images.Size.FULL)
-                is LibraryItem.EpisodeItem -> item.show.images?.getFanartUrl(Images.Size.FULL)
+                is LibraryItem.MovieItem -> item.movie.images?.getFanartUrl(Images.Size.Full)
+                is LibraryItem.EpisodeItem -> item.show.images?.getFanartUrl(Images.Size.Full)
                 null -> null
             },
             saturation = 0F,
@@ -121,6 +121,7 @@ private fun ProfileLibraryViewAllContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Column(

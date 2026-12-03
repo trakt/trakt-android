@@ -87,7 +87,7 @@ import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.notes.NotesViewModel
 import tv.trakt.trakt.core.notes.ui.NoteEditorSheet
 import tv.trakt.trakt.core.notes.ui.NotesSheet
-import tv.trakt.trakt.core.ratings.ui.UserRatingBar
+import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.share.ShareSheet
 import tv.trakt.trakt.core.summary.livingposter.LivingPosterView
@@ -572,7 +572,7 @@ internal fun MovieDetailsContent(
             }
 
             DetailsBackground(
-                imageUrl = movie.images?.getFanartUrl(Images.Size.THUMB),
+                imageUrl = movie.images?.getFanartUrl(Images.Size.Thumb),
                 color = movie.colors?.colors?.second,
                 translation = listScrollConnection.resultOffset,
                 modifier = Modifier.alpha(ratingAlphaMask),

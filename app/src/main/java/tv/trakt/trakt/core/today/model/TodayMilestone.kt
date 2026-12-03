@@ -22,12 +22,12 @@ internal data class TodayMilestone(
             val isPilot = season == 1 && episode.number == 1
 
             val type = when (episode.type) {
-                EpisodeType.SERIES_FINALE -> Type.SeriesEnd
-                EpisodeType.SEASON_FINALE -> Type.SeasonEnd
-                EpisodeType.SERIES_PREMIERE -> Type.SeriesStart
-                EpisodeType.SEASON_PREMIERE -> if (isPilot) Type.SeriesStart else Type.SeasonStart
-                EpisodeType.MID_SEASON_PREMIERE,
-                EpisodeType.MID_SEASON_FINALE,
+                EpisodeType.SeriesFinale -> Type.SeriesEnd
+                EpisodeType.SeasonFinale -> Type.SeasonEnd
+                EpisodeType.SeriesPremiere -> Type.SeriesStart
+                EpisodeType.SeasonPremiere -> if (isPilot) Type.SeriesStart else Type.SeasonStart
+                EpisodeType.MidSeasonPremiere,
+                EpisodeType.MidSeasonFinale,
                 null,
                 -> if (isPilot) Type.SeriesStart else null
             } ?: return null

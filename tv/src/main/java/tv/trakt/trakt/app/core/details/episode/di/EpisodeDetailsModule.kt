@@ -1,8 +1,11 @@
 package tv.trakt.trakt.app.core.details.episode.di
 
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.details.episode.EpisodeDetailsViewModel
+import tv.trakt.trakt.app.core.details.episode.delegates.EpisodeHistoryDelegate
+import tv.trakt.trakt.app.core.details.episode.delegates.EpisodeUserRatingDelegate
 import tv.trakt.trakt.app.core.details.episode.usecases.GetCastCrewUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.GetCommentsUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.GetEpisodeDetailsUseCase
@@ -14,86 +17,23 @@ import tv.trakt.trakt.app.core.details.episode.usecases.streamings.GetPlexUseCas
 
 internal val episodeDetailsModule = module {
 
-    factory {
-        GetEpisodeDetailsUseCase(
-            localSource = get(),
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetEpisodeDetailsUseCase)
 
-    factory {
-        GetExternalRatingsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetExternalRatingsUseCase)
 
-    factory {
-        GetPlexUseCase(
-            remoteSyncSource = get(),
-            remoteEpisodeSyncSource = get(),
-            remoteShowSource = get(),
-            remotePlexSource = get(),
-            localShowSource = get(),
-        )
-    }
+    factoryOf(::GetPlexUseCase)
 
-    factory {
-        GetCastCrewUseCase(
-            remoteSource = get(),
-            peopleLocalSource = get(),
-        )
-    }
+    factoryOf(::GetCastCrewUseCase)
 
-    factory {
-        GetCommentsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetCommentsUseCase)
 
-    factory {
-        GetEpisodeSeasonUseCase(
-            remoteSource = get(),
-            localEpisodeSource = get(),
-        )
-    }
+    factoryOf(::GetEpisodeSeasonUseCase)
 
-    factory {
-        GetEpisodeHistoryUseCase(
-            remoteSource = get(),
-            syncLocalSource = get(),
-        )
-    }
+    factoryOf(::GetEpisodeHistoryUseCase)
 
-    factory {
-        ChangeHistoryUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::ChangeHistoryUseCase)
 
-    viewModel {
-        EpisodeDetailsViewModel(
-            savedStateHandle = get(),
-            sessionManager = get(),
-            getLocalizedTitlesUseCase = get(),
-            tutorialsManager = get(),
-            getShowDetailsUseCase = get(),
-            getEpisodeDetailsUseCase = get(),
-            getExternalRatingsUseCase = get(),
-            getStreamingsUseCase = get(),
-            getPlexUseCase = get(),
-            getCastCrewUseCase = get(),
-            getRelatedShowsUseCase = get(),
-            getCommentsUseCase = get(),
-            getSeasonUseCase = get(),
-            getHistoryUseCase = get(),
-            changeHistoryUseCase = get(),
-            getUserRatingUseCase = get(),
-            changeRatingUseCase = get(),
-            isWatchedUseCase = get(),
-            appReviewUseCase = get(),
-            dropPlaybackUseCase = get(),
-            loadUserProgressUseCase = get(),
-            dataChanges = get(),
-        )
-    }
+    factoryOf(EpisodeHistoryDelegate::Factory)
+    factoryOf(EpisodeUserRatingDelegate::Factory)
+    viewModelOf(::EpisodeDetailsViewModel)
 }

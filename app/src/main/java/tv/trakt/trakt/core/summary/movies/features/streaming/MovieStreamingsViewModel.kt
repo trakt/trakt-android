@@ -45,7 +45,7 @@ internal class MovieStreamingsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.MOVIE_WHERE_TO_WATCH,
+        key = CollapsingKey.MovieWhereToWatch,
     )
     private val errorState = MutableStateFlow(initialState.error)
 

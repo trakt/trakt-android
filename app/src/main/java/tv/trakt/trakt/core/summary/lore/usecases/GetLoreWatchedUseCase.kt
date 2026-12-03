@@ -23,14 +23,11 @@ internal class GetLoreWatchedUseCase(
     suspend fun getWatched(shows: List<LoreTitle>): LoreWatched {
         return LoreWatched(
             movieIds = getWatchedMovies(),
-            showIds = getWatchedShows(shows),
+            showIds = getShowsWithAllAiredEpisodesWatched(shows),
         )
     }
 
-    /**
-     * A show counts as seen once every aired episode outside specials is watched.
-     */
-    private suspend fun getWatchedShows(shows: List<LoreTitle>): ImmutableSet<TraktId> {
+    private suspend fun getShowsWithAllAiredEpisodesWatched(shows: List<LoreTitle>): ImmutableSet<TraktId> {
         if (shows.isEmpty()) {
             return persistentSetOf()
         }

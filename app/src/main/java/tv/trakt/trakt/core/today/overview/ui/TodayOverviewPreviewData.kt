@@ -3,18 +3,18 @@ package tv.trakt.trakt.core.today.overview.ui
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.core.today.model.TodayFriendAction
 import tv.trakt.trakt.core.today.model.TodayMilestone
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.overview.model.TodayPersonAction
 import tv.trakt.trakt.core.today.overview.model.TodayPersonGroup
-import java.time.Instant
 
 internal val PreviewTodayAction = TodayFriendAction(
     key = "1",
     user = PreviewData.user1,
-    activityAt = Instant.now(),
+    activityAt = nowUtcInstant(),
     target = FollowingActivity.Target.EpisodeTarget(
         show = PreviewData.show1,
         episode = PreviewData.episode1,
@@ -31,7 +31,7 @@ internal val PreviewTodayStory = TodayTitleStory(
     users = persistentListOf(PreviewData.user1),
     averageRating = 8F,
     milestone = PreviewTodayAction.milestone,
-    latestAt = Instant.now(),
+    latestAt = nowUtcInstant(),
 )
 
 internal val PreviewTodayPersonAction = TodayPersonAction(
@@ -42,5 +42,5 @@ internal val PreviewTodayPersonAction = TodayPersonAction(
 internal val PreviewTodayPersonGroup = TodayPersonGroup(
     user = PreviewData.user1,
     actions = persistentListOf(PreviewTodayPersonAction),
-    latestAt = Instant.now(),
+    latestAt = nowUtcInstant(),
 )

@@ -12,7 +12,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
@@ -23,6 +22,8 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.app.core.details.movie.MovieDetailsState.CollectionState
 import tv.trakt.trakt.app.core.details.movie.MovieDetailsState.StreamingsState
+import tv.trakt.trakt.app.core.details.movie.delegates.MovieCollectionDelegate
+import tv.trakt.trakt.app.core.details.movie.delegates.MovieUserRatingDelegate
 import tv.trakt.trakt.app.core.details.movie.navigation.MovieDestination
 import tv.trakt.trakt.app.core.details.movie.usecases.GetCastCrewUseCase
 import tv.trakt.trakt.app.core.details.movie.usecases.GetCommentsUseCase
@@ -31,20 +32,10 @@ import tv.trakt.trakt.app.core.details.movie.usecases.GetExternalRatingsUseCase
 import tv.trakt.trakt.app.core.details.movie.usecases.GetExtraVideosUseCase
 import tv.trakt.trakt.app.core.details.movie.usecases.GetMovieDetailsUseCase
 import tv.trakt.trakt.app.core.details.movie.usecases.GetRelatedMoviesUseCase
-import tv.trakt.trakt.app.core.details.movie.usecases.collection.ChangeHistoryUseCase
-import tv.trakt.trakt.app.core.details.movie.usecases.collection.ChangeWatchlistUseCase
-import tv.trakt.trakt.app.core.details.movie.usecases.collection.GetCollectionUseCase
 import tv.trakt.trakt.app.core.details.movie.usecases.streamings.GetPlexUseCase
 import tv.trakt.trakt.app.core.details.ratings.UserRatingState
-import tv.trakt.trakt.app.core.details.ratings.usecases.ChangeFavoriteUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.ChangeRatingUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.GetUserRatingUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.IsFavoriteUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.IsWatchedUseCase
 import tv.trakt.trakt.app.core.plex.usecase.DropPlaybackUseCase
 import tv.trakt.trakt.common.auth.session.SessionManager
-import tv.trakt.trakt.common.core.lists.usecases.ListItemLimitException
-import tv.trakt.trakt.common.core.lists.usecases.toStringResource
 import tv.trakt.trakt.common.core.streamings.model.StreamingsRequest
 import tv.trakt.trakt.common.core.streamings.usecase.GetPriorityStreamingUseCase
 import tv.trakt.trakt.common.core.streamings.usecase.GetYouTubeSpecialUseCase
@@ -55,10 +46,7 @@ import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.core.tutorials.TutorialsManager
 import tv.trakt.trakt.common.core.tutorials.model.TutorialKey
-import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserWatchlistUseCase
-import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.firebase.inappreview.RequestAppReviewUseCase
-import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.StaticStringResource
 import tv.trakt.trakt.common.helpers.StringResource
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
@@ -75,7 +63,6 @@ import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.streamings.YouTubeSpecial
 import tv.trakt.trakt.common.model.toTraktId
-import tv.trakt.trakt.resources.R
 import kotlin.time.Duration.Companion.milliseconds
 
 internal class MovieDetailsViewModel(
@@ -91,21 +78,13 @@ internal class MovieDetailsViewModel(
     private val getPlexUseCase: GetPlexUseCase,
     private val getYouTubeSpecialUseCase: GetYouTubeSpecialUseCase,
     private val dropPlaybackUseCase: DropPlaybackUseCase,
-    private val getCollectionUseCase: GetCollectionUseCase,
-    private val watchlistUseCase: ChangeWatchlistUseCase,
-    private val historyUseCase: ChangeHistoryUseCase,
-    private val getUserRatingUseCase: GetUserRatingUseCase,
-    private val changeRatingUseCase: ChangeRatingUseCase,
-    private val isWatchedUseCase: IsWatchedUseCase,
-    private val isFavoriteUseCase: IsFavoriteUseCase,
-    private val changeFavoriteUseCase: ChangeFavoriteUseCase,
     private val appReviewUseCase: RequestAppReviewUseCase,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
     private val dataChanges: DataChanges,
-    private val loadUserProgressUseCase: LoadUserProgressUseCase,
-    private val loadUserWatchlistUseCase: LoadUserWatchlistUseCase,
     private val sessionManager: SessionManager,
     private val tutorialsManager: TutorialsManager,
+    collectionFactory: MovieCollectionDelegate.Factory,
+    ratingsFactory: MovieUserRatingDelegate.Factory,
 ) : ViewModel() {
     private val initialState = MovieDetailsState()
     private val origin = ChangeOrigin.unique()
@@ -118,20 +97,30 @@ internal class MovieDetailsViewModel(
     private val movieCommentsState = MutableStateFlow(initialState.movieComments)
     private val movieListsState = MutableStateFlow(initialState.movieLists)
     private val movieStreamingsState = MutableStateFlow(initialState.movieStreamings)
-    private val movieCollectionState = MutableStateFlow(initialState.movieCollection)
     private val movieTranslationState = MutableStateFlow(initialState.movieTranslation)
-    private val userRatingState = MutableStateFlow(initialState.userRating)
     private val userState = MutableStateFlow(initialState.user)
     private val loadingState = MutableStateFlow(initialState.isLoading)
     private val reviewState = MutableStateFlow(initialState.isReviewRequest)
     private val snackMessageState = MutableStateFlow(initialState.snackMessage)
 
-    private var userDataLoaded = false
-
     private val movie = savedStateHandle.toRoute<MovieDestination>()
 
+    private val collection = collectionFactory.create(
+        scope = viewModelScope,
+        movieId = movie.movieId.toTraktId(),
+        origin = origin,
+        onMessage = ::showSnackMessage,
+        requestReview = ::requestReviewIfNeeded,
+    )
+    private val ratings = ratingsFactory.create(
+        scope = viewModelScope,
+        movieId = movie.movieId.toTraktId(),
+        onMessage = ::showSnackMessage,
+        currentMovie = { movieDetailsState.value },
+    )
+
     init {
-        loadUserData()
+        ratings.load()
         loadData(TraktId(movie.movieId))
         observeData()
     }
@@ -148,7 +137,7 @@ internal class MovieDetailsViewModel(
                     loadTranslations(movieId)
 
                     viewModelScope.launch {
-                        val collectionAsync = async { loadCollection(movieId, force = false) }
+                        val collectionAsync = async { collection.load(force = false) }
                         val streamingsAsync = async { loadStreamings(it.ids, user) }
                         awaitAll(collectionAsync, streamingsAsync)
                     }
@@ -163,7 +152,7 @@ internal class MovieDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading movie details: ${error.message}")
+                    Timber.e("Error loading movie details: %s", error.message)
                 }
             }
         }
@@ -173,7 +162,7 @@ internal class MovieDetailsViewModel(
     private fun observeData() {
         dataChanges.observe(Kind.Progress)
             .debounce(250.milliseconds)
-            .onEach { loadWatched() }
+            .onEach { ratings.loadWatched() }
             .launchIn(viewModelScope)
 
         dataChanges.observe(Kind.History, exclude = origin)
@@ -182,7 +171,7 @@ internal class MovieDetailsViewModel(
                 val movie = movieDetailsState.value ?: return@onEach
                 val user = userState.value ?: return@onEach
                 viewModelScope.launch {
-                    val collectionAsync = async { loadCollection(movie.ids.trakt, force = true) }
+                    val collectionAsync = async { collection.load(force = true) }
                     val streamingsAsync = async { loadStreamings(movieIds = movie.ids, user = user) }
                     awaitAll(collectionAsync, streamingsAsync)
                 }
@@ -210,7 +199,7 @@ internal class MovieDetailsViewModel(
             } catch (e: Exception) {
                 e.rethrowCancellation {
                     showSnackMessage(StaticStringResource(e.toString()))
-                    Timber.e("Error loading external ratings: ${e.message}")
+                    Timber.e("Error loading external ratings: %s", e.message)
                 }
             }
         }
@@ -224,7 +213,7 @@ internal class MovieDetailsViewModel(
             } catch (e: Exception) {
                 e.rethrowCancellation {
                     showSnackMessage(StaticStringResource(e.toString()))
-                    Timber.e("Error loading extra videos: ${e.message}")
+                    Timber.e("Error loading extra videos: %s", e.message)
                 }
             }
         }
@@ -238,7 +227,7 @@ internal class MovieDetailsViewModel(
             } catch (e: Exception) {
                 e.rethrowCancellation {
                     showSnackMessage(StaticStringResource(e.toString()))
-                    Timber.e("Error loading cast and crew: ${e.message}")
+                    Timber.e("Error loading cast and crew: %s", e.message)
                 }
             }
         }
@@ -252,7 +241,7 @@ internal class MovieDetailsViewModel(
             } catch (e: Exception) {
                 e.rethrowCancellation {
                     showSnackMessage(StaticStringResource(e.toString()))
-                    Timber.e("Error loading related movies: ${e.message}")
+                    Timber.e("Error loading related movies: %s", e.message)
                 }
             }
         }
@@ -266,7 +255,7 @@ internal class MovieDetailsViewModel(
             } catch (e: Exception) {
                 e.rethrowCancellation {
                     showSnackMessage(StaticStringResource(e.toString()))
-                    Timber.e("Error loading comments: ${e.message}")
+                    Timber.e("Error loading comments: %s", e.message)
                 }
             }
         }
@@ -287,7 +276,7 @@ internal class MovieDetailsViewModel(
             } catch (e: Exception) {
                 e.rethrowCancellation {
                     showSnackMessage(StaticStringResource(e.toString()))
-                    Timber.e(e, "Error loading lists: ${e.message}")
+                    Timber.e(e, "Error loading lists: %s", e.message)
                 }
             }
         }
@@ -342,7 +331,7 @@ internal class MovieDetailsViewModel(
             e.rethrowCancellation {
                 showSnackMessage(StaticStringResource(e.toString()))
                 movieStreamingsState.update { StreamingsState() }
-                Timber.e("Error loading streaming services: ${e.message}")
+                Timber.e("Error loading streaming services: %s", e.message)
             }
         }
     }
@@ -363,247 +352,15 @@ internal class MovieDetailsViewModel(
         }
     }
 
-    private fun loadUserData() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-            try {
-                val mediaId = movie.movieId.toTraktId()
-                coroutineScope {
-                    val ratingAsync = async { getUserRatingUseCase.getRating(mediaId, MediaType.Movie) }
-                    val watchedAsync = async { isWatchedUseCase.isMovieWatched(mediaId) }
-                    val favoriteAsync = async { isFavoriteUseCase.isMovieFavorite(mediaId) }
-                    val rating = ratingAsync.await()
-                    val watched = watchedAsync.await()
-                    val favorite = favoriteAsync.await()
-                    userRatingState.update {
-                        it.copy(rating = rating, watched = watched, favorite = favorite)
-                    }
-                }
-                userDataLoaded = true
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.e(error, "Error loading user rating data")
-                }
-            }
-        }
-    }
+    fun addHistory(customDate: DateSelectionResult? = null) = collection.addHistory(customDate)
 
-    private fun loadWatched() {
-        viewModelScope.launch {
-            if (!userDataLoaded || !sessionManager.isAuthenticated()) {
-                return@launch
-            }
-            try {
-                val watched = isWatchedUseCase.isMovieWatched(movie.movieId.toTraktId())
-                userRatingState.update { it.copy(watched = watched) }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.e(error, "Error loading watched status")
-                }
-            }
-        }
-    }
+    fun removeHistory() = collection.removeHistory()
 
-    private suspend fun loadCollection(
-        movieId: TraktId,
-        force: Boolean,
-    ) {
-        if (!sessionManager.isAuthenticated()) {
-            return
-        }
+    fun toggleWatchlist() = collection.toggleWatchlist()
 
-        try {
-            movieCollectionState.update {
-                it.copy(
-                    isHistoryLoading = true,
-                    isWatchlistLoading = true,
-                )
-            }
+    fun toggleFavorite() = ratings.toggleFavorite()
 
-            coroutineScope {
-                val watchedAsync = async { getCollectionUseCase.getWatchedMovie(movieId, force) }
-                val watchlistAsync = async { getCollectionUseCase.getWatchlistMovie(movieId, force) }
-
-                val watched = watchedAsync.await()
-                movieCollectionState.update {
-                    it.copy(
-                        isHistoryLoading = false,
-                        isHistory = watched != null,
-                        historyCount = watched?.plays ?: 0,
-                    )
-                }
-
-                val watchlist = watchlistAsync.await()
-                movieCollectionState.update {
-                    it.copy(
-                        isWatchlistLoading = false,
-                        isWatchlist = watchlist != null,
-                    )
-                }
-            }
-        } catch (error: Exception) {
-            error.rethrowCancellation {
-                showSnackMessage(StaticStringResource(error.toString()))
-                movieCollectionState.update { CollectionState() }
-                Timber.e("Error loading history: ${error.message}")
-            }
-        }
-    }
-
-    fun addHistory(customDate: DateSelectionResult? = null) {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated() || movieCollectionState.value.isHistoryLoading) {
-                return@launch
-            }
-            try {
-                movieCollectionState.update { it.copy(isHistoryLoading = true) }
-
-                historyUseCase.addToHistory(
-                    movieId = movie.movieId.toTraktId(),
-                    plays = movieCollectionState.value.historyCount,
-                    customDate = customDate,
-                )
-                loadUserProgressUseCase.loadMoviesProgress()
-                dataChanges.notify(Kind.History, Kind.Progress, origin = origin)
-
-                movieCollectionState.update {
-                    it.copy(
-                        isWatchlist = false,
-                        isHistory = true,
-                        isHistoryLoading = false,
-                        historyCount = it.historyCount + 1,
-                    )
-                }
-
-                requestReviewIfNeeded()
-                showSnackMessage(DynamicStringResource(R.string.text_info_history_added))
-            } catch (e: Exception) {
-                e.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(e.toString()))
-                    Timber.e("Error toggling history: ${e.message}")
-                }
-            }
-        }
-    }
-
-    fun removeHistory() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated() || movieCollectionState.value.isHistoryLoading) {
-                return@launch
-            }
-            try {
-                movieCollectionState.update { it.copy(isHistoryLoading = true) }
-
-                historyUseCase.removeFromHistory(movie.movieId.toTraktId())
-                loadUserProgressUseCase.loadMoviesProgress()
-                dataChanges.notify(Kind.History, Kind.Progress, origin = origin)
-
-                movieCollectionState.update {
-                    it.copy(
-                        isHistory = false,
-                        isHistoryLoading = false,
-                        historyCount = 0,
-                    )
-                }
-
-                showSnackMessage(DynamicStringResource(R.string.text_info_history_removed))
-            } catch (e: Exception) {
-                e.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(e.toString()))
-                    Timber.e("Error removing from history: ${e.message}")
-                }
-            }
-        }
-    }
-
-    fun toggleWatchlist() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-
-            try {
-                movieCollectionState.update { it.copy(isWatchlistLoading = true) }
-
-                if (movieCollectionState.value.isWatchlist) {
-                    watchlistUseCase.removeFromWatchlist(movie.movieId.toTraktId())
-                    movieCollectionState.update {
-                        it.copy(isWatchlist = false, isWatchlistLoading = false)
-                    }
-                    showSnackMessage(DynamicStringResource(R.string.text_info_watchlist_removed))
-                } else {
-                    watchlistUseCase.addToWatchlist(movie.movieId.toTraktId())
-                    movieCollectionState.update {
-                        it.copy(isWatchlist = true, isWatchlistLoading = false)
-                    }
-                    showSnackMessage(DynamicStringResource(R.string.text_info_watchlist_added))
-                }
-
-                loadUserWatchlistUseCase.loadWatchlist()
-                dataChanges.notify(Kind.Watchlist)
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error toggling watchlist: ${error.message}")
-                }
-            }
-        }
-    }
-
-    fun toggleFavorite() {
-        viewModelScope.launch {
-            val details = movieDetailsState.value ?: return@launch
-            if (!sessionManager.isAuthenticated() || userRatingState.value.favoriteLoading) {
-                return@launch
-            }
-            val favorite = !userRatingState.value.favorite
-            try {
-                userRatingState.update { it.copy(favorite = favorite, favoriteLoading = true) }
-                changeFavoriteUseCase.changeMovieFavorite(details, favorite)
-                userRatingState.update { it.copy(favoriteLoading = false) }
-                showSnackMessage(
-                    DynamicStringResource(
-                        if (favorite) R.string.text_info_favorites_added else R.string.text_info_favorites_removed,
-                    ),
-                )
-            } catch (error: ListItemLimitException) {
-                userRatingState.update { it.copy(favorite = !favorite, favoriteLoading = false) }
-                showSnackMessage(error.toStringResource())
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    userRatingState.update { it.copy(favorite = !favorite, favoriteLoading = false) }
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e(error, "Error changing favorite")
-                }
-            }
-        }
-    }
-
-    fun changeRating(rating: Int?) {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated() || userRatingState.value.loading) {
-                return@launch
-            }
-            val previousRating = userRatingState.value.rating
-            try {
-                userRatingState.update { it.copy(rating = rating, loading = true) }
-                changeRatingUseCase.changeRating(
-                    mediaId = movie.movieId.toTraktId(),
-                    mediaType = MediaType.Movie,
-                    rating = rating,
-                )
-                userRatingState.update { it.copy(loading = false) }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    userRatingState.update { it.copy(rating = previousRating, loading = false) }
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e(error, "Error changing rating")
-                }
-            }
-        }
-    }
+    fun changeRating(rating: Int?) = ratings.changeRating(rating)
 
     fun dropMoviePlayback() {
         viewModelScope.launch {
@@ -621,7 +378,7 @@ internal class MovieDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     movieStreamingsState.update { it.copy(loading = false) }
-                    Timber.e("Error dropping movie playback: ${error.message}")
+                    Timber.e("Error dropping movie playback: %s", error.message)
                 }
             }
         }
@@ -640,7 +397,7 @@ internal class MovieDetailsViewModel(
 
     fun clearWatchNowTip() {
         viewModelScope.launch {
-            tutorialsManager.acknowledge(TutorialKey.WATCH_NOW_MORE)
+            tutorialsManager.acknowledge(TutorialKey.WatchNowMore)
             movieStreamingsState.update { it.copy(info = null) }
         }
     }
@@ -653,7 +410,7 @@ internal class MovieDetailsViewModel(
         reviewState.update { false }
     }
 
-    val state: StateFlow<MovieDetailsState> = combine(
+    val state = combine(
         loadingState,
         movieDetailsState,
         movieRatingsState,
@@ -663,12 +420,12 @@ internal class MovieDetailsViewModel(
         movieCommentsState,
         movieListsState,
         movieStreamingsState,
-        movieCollectionState,
+        collection.collection,
         movieTranslationState,
         userState,
         snackMessageState,
         reviewState,
-        userRatingState,
+        ratings.userRating,
     ) { states ->
         @Suppress("UNCHECKED_CAST")
         MovieDetailsState(

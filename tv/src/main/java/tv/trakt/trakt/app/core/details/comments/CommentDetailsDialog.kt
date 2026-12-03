@@ -121,7 +121,7 @@ private fun CommentDetailsContent(
                 shape = RoundedCornerShape(24.dp),
             )
             .clip(RoundedCornerShape(24.dp))
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState(), overscrollEffect = null)
             .background(TraktTheme.colors.commentContainer)
             .padding(
                 vertical = 20.dp,
@@ -246,7 +246,7 @@ private fun CommentHeader(
             if (avatar != null) {
                 AsyncImage(
                     model = avatar,
-                    contentDescription = "User avatar",
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
                     error = painterResource(R.drawable.ic_person_placeholder),
                     modifier = Modifier

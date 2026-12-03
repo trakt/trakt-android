@@ -264,14 +264,9 @@ private fun SourceLogoTile(
 
     val logoFilter = remember(service.color, containerColor) {
         ColorFilter.tint(
-            when {
-                service.color != null && getContrastRatio(service.color!!, backgroundColor) >= 3f -> {
-                    service.color!!
-                }
-                else -> {
-                    contentColor
-                }
-            },
+            service.color
+                ?.takeIf { getContrastRatio(it, backgroundColor) >= 3f }
+                ?: contentColor,
         )
     }
 
@@ -305,7 +300,7 @@ private fun SourceLogoTile(
         ) {
             AsyncImage(
                 model = remember(service.logo) { context.logoRequest(service.logo) },
-                contentDescription = service.name,
+                contentDescription = null,
                 contentScale = ContentScale.Fit,
                 colorFilter = logoFilter,
                 modifier = Modifier.height(

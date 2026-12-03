@@ -41,7 +41,7 @@ internal fun AllProgressShowView(
         titleOriginal = item.show.titleOriginal,
         subtitle = genresText,
         contentImageUrl = item.show.images?.getPosterUrl(),
-        containerImageUrl = item.show.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.show.images?.getFanartUrl(Images.Size.Thumb),
         more = true,
         onClick = onClick,
         onLongClick = onLongClick,

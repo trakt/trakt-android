@@ -9,17 +9,17 @@ enum class LiteRating(
     @param:DrawableRes val iconRes: Int,
     val tint: Color,
 ) {
-    LIKE(R.drawable.ic_thumb_up_fill, Color.Companion.White),
-    DISLIKE(R.drawable.ic_thumb_down_fill, Color.Companion.White),
-    LOVE(R.drawable.ic_heart_on, Red500),
+    Like(R.drawable.ic_thumb_up_fill, Color.Companion.White),
+    Dislike(R.drawable.ic_thumb_down_fill, Color.Companion.White),
+    Love(R.drawable.ic_heart_on, Red500),
     ;
 
     companion object {
         fun fromValue(value: Int): LiteRating {
             return when (value.coerceIn(0..10)) {
-                in 0..5 -> DISLIKE
-                in 6..8 -> LIKE
-                in 9..10 -> LOVE
+                in 0..5 -> Dislike
+                in 6..8 -> Like
+                in 9..10 -> Love
                 else -> throw IllegalArgumentException("Invalid rating value: $value")
             }
         }

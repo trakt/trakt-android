@@ -39,6 +39,7 @@ import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.DevicePreview
 import tv.trakt.trakt.common.helpers.extensions.DevicePreviewRtl
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Ids
 import tv.trakt.trakt.common.model.Images
@@ -57,7 +58,6 @@ import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.HorizontalImageAspectRatio
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
-import java.time.ZonedDateTime
 
 @Composable
 internal fun SmartListCard(
@@ -269,8 +269,8 @@ private fun Preview() {
                     ids = Ids(trakt = TraktId(1), slug = SlugId("smart")),
                     name = "Unwatched sci-fi from the 2010s",
                     privacy = null,
-                    createdAt = ZonedDateTime.now(),
-                    updatedAt = ZonedDateTime.now(),
+                    createdAt = nowLocal(),
+                    updatedAt = nowLocal(),
                     images = Images(
                         posters = persistentListOf(
                             "https://trakt.tv/images/posters/000/000/001/thumb/1.jpg",

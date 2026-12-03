@@ -2,7 +2,6 @@
 
 package tv.trakt.trakt.core.home.sections.watchlist
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
@@ -34,8 +33,6 @@ import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
-import tv.trakt.trakt.common.data.local.MovieLocalSource
-import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.data.local.UserWatchlistLocalSource
 import tv.trakt.trakt.common.data.local.UserWatchlistMinimalLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
@@ -74,7 +71,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class HomeWatchlistViewModel(
-    private val appContext: Context,
     private val getMoviesUseCase: GetHomeMoviesWatchlistUseCase,
     private val getShowsUseCase: GetHomeShowsWatchlistUseCase,
     private val addHistoryUseCase: AddHomeHistoryUseCase,
@@ -101,9 +97,9 @@ internal class HomeWatchlistViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                MediaMode.Media -> CollapsingKey.HOME_MEDIA_START_WATCHING
-                MediaMode.Shows -> CollapsingKey.HOME_SHOWS_START_WATCHING
-                MediaMode.Movies -> CollapsingKey.HOME_MOVIES_START_WATCHING
+                MediaMode.Media -> CollapsingKey.HomeMediaStartWatching
+                MediaMode.Shows -> CollapsingKey.HomeShowsStartWatching
+                MediaMode.Movies -> CollapsingKey.HomeMoviesStartWatching
             }
         },
     )
@@ -378,7 +374,6 @@ internal class HomeWatchlistViewModel(
                 checkInManager.startMovie(
                     movieId = movieId,
                     origin = origin,
-                    context = appContext,
                 )
 
                 removeItem(
@@ -430,7 +425,6 @@ internal class HomeWatchlistViewModel(
                     showId = showId,
                     seasonEpisode = seasonEpisode,
                     origin = origin,
-                    context = appContext,
                 )
 
                 removeItem(

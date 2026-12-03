@@ -49,6 +49,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.User
@@ -63,7 +64,6 @@ import tv.trakt.trakt.core.today.stories.watched.TodayWatchedButton
 import tv.trakt.trakt.core.today.stories.watchlist.TodayWatchlistButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 private const val POSTER_RATIO = 2F / 3F
 private const val FLIP_DURATION_MS = 200
@@ -234,7 +234,7 @@ private fun TodayFlipPoster(
     )
 
     // Warm the back face image so it is ready by the time the card flips.
-    val fanartUrl = media.images?.getFanartUrl(Images.Size.MEDIUM)
+    val fanartUrl = media.images?.getFanartUrl(Images.Size.Medium)
     LaunchedEffect(fanartUrl) {
         if (fanartUrl == null) return@LaunchedEffect
         context.imageLoader.execute(
@@ -286,7 +286,7 @@ private fun TodayFlipPoster(
         )
 
         AsyncImage(
-            model = media.images?.getPosterUrl(Images.Size.MEDIUM),
+            model = media.images?.getPosterUrl(Images.Size.Medium),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -411,7 +411,7 @@ private fun Preview() {
     val action = TodayFriendAction(
         key = "1",
         user = PreviewData.user1,
-        activityAt = Instant.now(),
+        activityAt = nowUtcInstant(),
         target = FollowingActivity.Target.EpisodeTarget(
             show = PreviewData.show1,
             episode = PreviewData.episode1,
@@ -426,7 +426,7 @@ private fun Preview() {
         users = persistentListOf(PreviewData.user1),
         averageRating = null,
         milestone = action.milestone,
-        latestAt = Instant.now(),
+        latestAt = nowUtcInstant(),
     )
 
     TraktTheme {

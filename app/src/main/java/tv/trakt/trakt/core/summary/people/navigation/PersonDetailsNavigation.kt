@@ -48,7 +48,7 @@ internal fun NavController.navigateToPerson(
     creditsRole: PersonCreditsRole? = null,
 ) {
     if (personId.value <= 0) {
-        Timber.d("Invalid personId: ${personId.value}")
+        Timber.d("Invalid personId: %s", personId.value)
         return
     }
 

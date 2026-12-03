@@ -34,7 +34,6 @@ import tv.trakt.trakt.ui.components.chips.InfoChip
 import tv.trakt.trakt.ui.components.mediacards.HorizontalMediaCard
 import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun ActivityMovieItemView(
@@ -120,7 +119,6 @@ internal fun ActivityMovieItemView(
                 when {
                     onRateClick != null -> ActivityRateButton(
                         rating = itemRating,
-                        title = item.movie.title,
                         onRateClick = onRateClick,
                         modifier = Modifier.padding(start = 8.dp),
                     )
@@ -138,7 +136,7 @@ internal fun ActivityMovieItemView(
 private val PreviewMovieItem = HomeActivityItem.MovieItem(
     id = 1,
     activity = "watch",
-    activityAt = Instant.now(),
+    activityAt = nowUtcInstant(),
     user = PreviewData.user1,
     userRating = null,
     movie = PreviewData.movie1,

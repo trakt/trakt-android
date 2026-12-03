@@ -76,7 +76,6 @@ internal fun ProfileRatingShowItemView(
                 val rating = remember(item) { item.userRating }
                 ActivityRateButton(
                     rating = rating,
-                    title = item.show.title,
                     onRateClick = onRateClick,
                     modifier = Modifier.padding(start = 8.dp),
                 )

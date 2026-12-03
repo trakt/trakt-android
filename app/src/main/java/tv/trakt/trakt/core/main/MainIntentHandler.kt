@@ -276,7 +276,7 @@ private fun handleShortcutIntent(
     navController: NavController,
     onRequestFocus: () -> Unit = {},
 ) {
-    Timber.d("Handling shortcut intent with extras: ${intent?.extras}")
+    Timber.d("Handling shortcut intent with extras: %s", intent?.extras)
 
     if (intent == null) {
         Timber.d("Intent is null, returning...")
@@ -360,7 +360,7 @@ private fun handleNotificationIntent(
     onMonthReview: (MonthReviewIntentExtras) -> Unit,
 ) {
     val extras = intent?.extras
-    Timber.d("Handling notification intent with extras: ${intent?.extras}")
+    Timber.d("Handling notification intent with extras: %s", intent?.extras)
 
     if (intent == null) {
         Timber.d("Intent is null, returning...")

@@ -3,7 +3,7 @@ package tv.trakt.trakt.core.lists.features.details.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import tv.trakt.trakt.common.helpers.coil.withFallback
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.sorting.SortType.Runtime
 import tv.trakt.trakt.common.model.sorting.SortType.UserRating
 import tv.trakt.trakt.common.model.sorting.Sorting
@@ -32,9 +32,9 @@ internal fun ListDetailsEpisodeView(
         more = onLongClick != null,
         contentImageUrl = item.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(THUMB)
-            else -> item.episode.images?.getScreenshotUrl(THUMB)
-                .withFallback(item.show.images?.getFanartUrl(THUMB))
+            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(Thumb)
+            else -> item.episode.images?.getScreenshotUrl(Thumb)
+                .withFallback(item.show.images?.getFanartUrl(Thumb))
         },
         onClick = { onClick(item) },
         onImageClick = { onClick(item) },

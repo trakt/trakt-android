@@ -82,7 +82,7 @@ private fun ShowsReleasesViewAllContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedItem?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )
@@ -98,6 +98,7 @@ private fun ShowsReleasesViewAllContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(

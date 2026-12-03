@@ -7,7 +7,7 @@ internal class UnlinkYounifyServiceUseCase(
     private val remoteSource: YounifyRemoteSource,
 ) {
     suspend fun unlinkService(serviceId: String) {
-        Timber.d("Unlinking Younify service: $serviceId")
+        Timber.d("Unlinking Younify service: %s", serviceId)
         remoteSource.postYounifyUnlink(
             serviceId = serviceId,
         )

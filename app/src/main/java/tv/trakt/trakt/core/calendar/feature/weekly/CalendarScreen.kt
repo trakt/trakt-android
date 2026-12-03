@@ -922,7 +922,7 @@ private fun Preview() {
         CalendarScreen(
             scope = rememberCoroutineScope(),
             state = CalendarState(
-                selectedStartDay = LocalDate.now().with(MONDAY),
+                selectedStartDay = nowLocalDay().with(MONDAY),
                 loading = LoadingState.Loading,
             ),
         )

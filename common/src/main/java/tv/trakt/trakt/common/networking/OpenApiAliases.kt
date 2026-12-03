@@ -47,7 +47,6 @@ import org.openapitools.client.models.GetShowsSeasons200ResponseInner
 import org.openapitools.client.models.GetSmartListsItems200ResponseInner
 import org.openapitools.client.models.GetSmartListsTemplates200ResponseInner
 import org.openapitools.client.models.GetSyncCollectionAll200ResponseInner
-import org.openapitools.client.models.GetSyncProgressEpisodesResponse
 import org.openapitools.client.models.GetSyncProgressMovies200ResponseInner
 import org.openapitools.client.models.GetSyncProgressUpNextStandard200ResponseInner
 import org.openapitools.client.models.GetSyncProgressUpNextStandard200ResponseInnerProgressNextEpisode
@@ -87,6 +86,7 @@ import org.openapitools.client.models.GetWatchnowSourcesAll200ResponseInnerValue
 import org.openapitools.client.models.PostSyncHistoryAdd200Response
 import org.openapitools.client.models.PostUsersListsListConvertToSmartListRequest
 import org.openapitools.client.models.PutUsersSmartListsSmartListUpdateRequest
+import tv.trakt.trakt.common.data.dto.GetSyncProgressEpisodesResponse
 
 /**
  * Type aliases for OpenAPI models used in the app.

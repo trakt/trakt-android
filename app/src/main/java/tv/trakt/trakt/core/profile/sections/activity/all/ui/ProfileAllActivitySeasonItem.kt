@@ -19,15 +19,15 @@ import androidx.compose.ui.text.font.FontWeight.Companion.W500
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.longDateTimeFormat
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.profile.ProfileRatingItem
 import tv.trakt.trakt.core.home.sections.activity.views.ActivityRateButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun ProfileAllActivitySeasonItem(
@@ -46,7 +46,7 @@ internal fun ProfileAllActivitySeasonItem(
             else -> stringResource(R.string.text_season_number, item.season.number)
         },
         contentImageUrl = item.show.images?.getPosterUrl(),
-        containerImageUrl = item.show.images?.getFanartUrl(THUMB),
+        containerImageUrl = item.show.images?.getFanartUrl(Thumb),
         onClick = onClick,
         onImageClick = onShowClick,
         more = false,
@@ -78,7 +78,6 @@ internal fun ProfileAllActivitySeasonItem(
                     val rating = remember(item) { item.userRating }
                     ActivityRateButton(
                         rating = rating,
-                        title = item.show.title,
                         onRateClick = onRateClick,
                         modifier = Modifier.offset(x = 4.dp, y = 4.dp),
                     )
@@ -97,7 +96,7 @@ private fun Preview() {
         ProfileAllActivitySeasonItem(
             item = ProfileRatingItem.SeasonItem(
                 rating = 3,
-                ratedAt = Instant.now(),
+                ratedAt = nowUtcInstant(),
                 show = PreviewData.show1,
                 season = PreviewData.season1,
             ),

@@ -20,7 +20,7 @@ import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role.Acting
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role.Directing
@@ -46,7 +46,7 @@ internal fun WhyThisPersonView(
             modifier = Modifier.fillMaxWidth(),
         ) {
             AsyncImage(
-                model = reason.person.images?.getHeadshotUrl(THUMB),
+                model = reason.person.images?.getHeadshotUrl(Thumb),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier

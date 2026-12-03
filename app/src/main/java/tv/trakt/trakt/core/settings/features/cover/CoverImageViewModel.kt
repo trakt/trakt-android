@@ -16,8 +16,10 @@ import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.settings.usecases.UpdateUserSettingsUseCase
 
+@Suppress("UNCHECKED_CAST")
 internal class CoverImageViewModel(
     mediaId: TraktId,
     mediaTitle: String,
@@ -64,15 +66,15 @@ internal class CoverImageViewModel(
         sessionManager.observeProfile(),
         loadingState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         CoverImageState(
             mediaId = mediaId,
             mediaTitle = mediaTitle,
             mediaType = mediaType,
             mediaImage = mediaImage,
-            user = s1,
-            loading = s2,
-            error = s3,
+            user = state[0] as User?,
+            loading = state[1] as LoadingState,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

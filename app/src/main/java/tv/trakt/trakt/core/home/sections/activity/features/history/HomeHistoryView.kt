@@ -41,6 +41,7 @@ import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
@@ -58,7 +59,6 @@ import tv.trakt.trakt.ui.components.EmptyListCard
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.skeletons.EpisodeSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun HomeHistoryView(
@@ -391,7 +391,7 @@ private fun Preview4() {
                         user = PreviewData.user1,
                         userRating = null,
                         activity = "watch",
-                        activityAt = Instant.now(),
+                        activityAt = nowUtcInstant(),
                         episode = PreviewData.episode1,
                         show = PreviewData.show1,
                     ),
@@ -400,7 +400,7 @@ private fun Preview4() {
                         user = PreviewData.user1,
                         userRating = null,
                         activity = "watch",
-                        activityAt = Instant.now(),
+                        activityAt = nowUtcInstant(),
                         movie = PreviewData.movie1,
                     ),
                 ),

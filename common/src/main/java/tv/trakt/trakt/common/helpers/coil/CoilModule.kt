@@ -6,7 +6,6 @@ import coil3.gif.AnimatedImageDecoder
 import coil3.svg.SvgDecoder
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
-import org.koin.mp.KoinPlatform
 import kotlin.time.Duration.Companion.seconds
 
 val coilModule = module {
@@ -36,6 +35,6 @@ val coilModule = module {
     }
 }
 
-fun registerCoilImageLoader() {
-    SingletonImageLoader.setSafe { _ -> KoinPlatform.getKoin().get<ImageLoader>() }
+fun registerCoilImageLoader(imageLoader: () -> ImageLoader) {
+    SingletonImageLoader.setSafe { _ -> imageLoader() }
 }

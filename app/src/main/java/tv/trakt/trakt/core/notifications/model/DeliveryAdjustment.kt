@@ -7,11 +7,12 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
 enum class DeliveryAdjustment(
+    val preferenceValue: String,
     val duration: Duration,
     @param:StringRes val displayString: Int,
 ) {
-    DISABLED(Duration.ZERO, R.string.text_settings_notification_time_now),
-    MINUTES_30(30.minutes, R.string.text_settings_notification_time_30_min),
-    MINUTES_60(1.hours, R.string.text_settings_notification_time_60_min),
-    MINUTES_180(3.hours, R.string.text_settings_notification_time_180_min),
+    Disabled("DISABLED", Duration.ZERO, R.string.text_settings_notification_time_now),
+    Minutes30("MINUTES_30", 30.minutes, R.string.text_settings_notification_time_30_min),
+    Minutes60("MINUTES_60", 1.hours, R.string.text_settings_notification_time_60_min),
+    Minutes180("MINUTES_180", 3.hours, R.string.text_settings_notification_time_180_min),
 }

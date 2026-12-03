@@ -47,7 +47,7 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.CastPerson
 import tv.trakt.trakt.common.model.Person
-import tv.trakt.trakt.core.ratings.ui.UserRatingBar
+import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.AllShowSeasonsState
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsPeopleMode
@@ -339,7 +339,7 @@ private fun SeasonRatingView(state: AllShowSeasonsState) {
             Text(
                 text = when {
                     traktRating > 0 -> "$traktRating%"
-                    else -> "—"
+                    else -> "-"
                 },
                 color = when {
                     traktRating > 0 -> TraktTheme.colors.textPrimary
@@ -377,6 +377,7 @@ private fun PreviewSeasonInfoSection() {
         val searchState = rememberTextFieldState()
 
         LazyColumn(
+            overscrollEffect = null,
             modifier = Modifier
                 .fillMaxSize()
                 .background(TraktTheme.colors.backgroundPrimary),

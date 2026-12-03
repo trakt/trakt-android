@@ -60,7 +60,7 @@ class LoadUserLibraryUseCase(
                 } ?: item.episode?.let {
                     LibraryItem.EpisodeItem(
                         episode = Episode.fromDto(it),
-                        show = Show.fromDto(item.show!!),
+                        show = Show.fromDto(requireNotNull(item.show)),
                         collectedAt = item.collectedAt.toInstant(),
                         updatedAt = item.updatedAt.toInstant(),
                         availableOn = item.availableOn

@@ -203,7 +203,7 @@ private fun HeaderView(modifier: GlanceModifier = GlanceModifier) {
     }
 }
 
-/** Glance has no arrangement spacing, so the gaps between rows come from [Spacer]. */
+// Glance has no arrangement spacing, so the gaps between rows come from `Spacer`.
 @Composable
 private fun ItemsGridView(
     items: List<ContinueWatchingWidgetItem>,

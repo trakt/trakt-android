@@ -16,9 +16,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.EmojiSupportMatch
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
@@ -83,10 +81,6 @@ internal fun MediaReactionEmoji(
         modifier = modifier
             .size(size)
             .alpha(animatedAlpha)
-            .semantics {
-                contentDescription = reaction.displayName
-                this.selected = selected
-            }
             .ifOrElse(
                 condition = onClick != null || onLongClick != null,
                 // Long press stays available on dimmed emoji, only the click is blocked.

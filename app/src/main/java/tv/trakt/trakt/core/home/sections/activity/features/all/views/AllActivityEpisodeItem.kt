@@ -28,7 +28,7 @@ import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.relativePastDateString
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.activity.HomeActivityItem
@@ -39,7 +39,6 @@ import tv.trakt.trakt.helpers.extensions.isSpoilerHidden
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 import java.time.format.DateTimeFormatter
 
 @Composable
@@ -71,9 +70,9 @@ internal fun AllActivityEpisodeItem(
         subtitle = item.episode.seasonEpisodeString(),
         contentImageUrl = item.show.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(THUMB)
-            else -> item.episode.images?.getScreenshotUrl(THUMB)
-                .withFallback(item.episode.images?.getFanartUrl(THUMB))
+            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(Thumb)
+            else -> item.episode.images?.getScreenshotUrl(Thumb)
+                .withFallback(item.episode.images?.getFanartUrl(Thumb))
         },
         onClick = onClick,
         onImageClick = onShowClick,
@@ -122,7 +121,6 @@ internal fun AllActivityEpisodeItem(
                     when {
                         onRateClick != null -> ActivityRateButton(
                             rating = itemRating,
-                            title = item.show.title,
                             onRateClick = onRateClick,
                             modifier = Modifier.offset(x = 4.dp, y = 4.dp),
                         )
@@ -150,7 +148,7 @@ internal fun AllActivityEpisodeItem(
 private val PreviewEpisodeItem = HomeActivityItem.EpisodeItem(
     id = 1L,
     activity = "watched",
-    activityAt = Instant.now(),
+    activityAt = nowUtcInstant(),
     user = PreviewData.user1,
     userRating = null,
     show = PreviewData.show1,

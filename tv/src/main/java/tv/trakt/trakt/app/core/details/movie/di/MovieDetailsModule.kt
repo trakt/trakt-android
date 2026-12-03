@@ -1,8 +1,11 @@
 package tv.trakt.trakt.app.core.details.movie.di
 
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.details.movie.MovieDetailsViewModel
+import tv.trakt.trakt.app.core.details.movie.delegates.MovieCollectionDelegate
+import tv.trakt.trakt.app.core.details.movie.delegates.MovieUserRatingDelegate
 import tv.trakt.trakt.app.core.details.movie.usecases.GetCastCrewUseCase
 import tv.trakt.trakt.app.core.details.movie.usecases.GetCommentsUseCase
 import tv.trakt.trakt.app.core.details.movie.usecases.GetCustomListsUseCase
@@ -17,119 +20,31 @@ import tv.trakt.trakt.app.core.details.movie.usecases.streamings.GetPlexUseCase
 import tv.trakt.trakt.app.core.plex.usecase.DropPlaybackUseCase
 
 internal val movieDetailsModule = module {
-    factory {
-        GetMovieDetailsUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetMovieDetailsUseCase)
 
-    factory {
-        GetExternalRatingsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetExternalRatingsUseCase)
 
-    factory {
-        GetExtraVideosUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetExtraVideosUseCase)
 
-    factory {
-        GetCastCrewUseCase(
-            remoteSource = get(),
-            peopleLocalSource = get(),
-        )
-    }
+    factoryOf(::GetCastCrewUseCase)
 
-    factory {
-        GetRelatedMoviesUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::GetRelatedMoviesUseCase)
 
-    factory {
-        GetCommentsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetCommentsUseCase)
 
-    factory {
-        GetCustomListsUseCase(
-            remoteSource = get(),
-        )
-    }
+    factoryOf(::GetCustomListsUseCase)
 
-    factory {
-        GetPlexUseCase(
-            remoteSyncSource = get(),
-            remoteMovieSource = get(),
-            remotePlexSource = get(),
-            localMovieSource = get(),
-        )
-    }
+    factoryOf(::GetPlexUseCase)
 
-    factory {
-        DropPlaybackUseCase(
-            remoteMovieSyncSource = get(),
-            remoteEpisodeSyncSource = get(),
-            remoteScrobbleSource = get(),
-            cacheMarkerProvider = get(),
-        )
-    }
+    factoryOf(::DropPlaybackUseCase)
 
-    factory {
-        GetCollectionUseCase(
-            remoteSource = get(),
-            syncLocalSource = get(),
-        )
-    }
+    factoryOf(::GetCollectionUseCase)
 
-    factory {
-        ChangeWatchlistUseCase(
-            remoteSource = get(),
-            syncLocalSource = get(),
-        )
-    }
+    factoryOf(::ChangeWatchlistUseCase)
 
-    factory {
-        ChangeHistoryUseCase(
-            remoteSource = get(),
-            syncLocalSource = get(),
-        )
-    }
+    factoryOf(::ChangeHistoryUseCase)
 
-    viewModel {
-        MovieDetailsViewModel(
-            savedStateHandle = get(),
-            getDetailsUseCase = get(),
-            getLocalizedTitlesUseCase = get(),
-            getExternalRatingsUseCase = get(),
-            getExtraVideosUseCase = get(),
-            getCastCrewUseCase = get(),
-            getRelatedMoviesUseCase = get(),
-            getCommentsUseCase = get(),
-            getListsUseCase = get(),
-            getStreamingsUseCase = get(),
-            getPlexUseCase = get(),
-            getYouTubeSpecialUseCase = get(),
-            getCollectionUseCase = get(),
-            dropPlaybackUseCase = get(),
-            watchlistUseCase = get(),
-            historyUseCase = get(),
-            getUserRatingUseCase = get(),
-            changeRatingUseCase = get(),
-            isWatchedUseCase = get(),
-            isFavoriteUseCase = get(),
-            changeFavoriteUseCase = get(),
-            appReviewUseCase = get(),
-            loadUserWatchlistUseCase = get(),
-            loadUserProgressUseCase = get(),
-            dataChanges = get(),
-            sessionManager = get(),
-            tutorialsManager = get(),
-        )
-    }
+    factoryOf(MovieCollectionDelegate::Factory)
+    factoryOf(MovieUserRatingDelegate::Factory)
+    viewModelOf(::MovieDetailsViewModel)
 }

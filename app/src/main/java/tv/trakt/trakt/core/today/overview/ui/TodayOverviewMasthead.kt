@@ -38,6 +38,7 @@ import tv.trakt.trakt.common.helpers.extensions.dayMonthFormat
 import tv.trakt.trakt.common.helpers.extensions.fullDayFormat
 import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.rememberAppLocale
+import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.overview.model.TodayRange
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -46,7 +47,6 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.text.NumberFormat
-import java.time.ZoneId
 
 private val SkeletonShape = RoundedCornerShape(100)
 private val SummarySkeletonWidth = 140.dp
@@ -210,16 +210,15 @@ private fun dateLine(
     day: TodayDayKind,
     range: TodayRange,
 ): String {
-    val zone = ZoneId.systemDefault()
     if (day == TodayDayKind.Yesterday) {
-        return range.start.atZone(zone).format(fullDayFormat())
+        return range.start.toLocal().format(fullDayFormat())
     }
 
     val format = dayMonthFormat()
     return stringResource(
         R.string.text_today_date_range,
-        range.start.atZone(zone).format(format),
-        range.end.atZone(zone).format(format),
+        range.start.toLocal().format(format),
+        range.end.toLocal().format(format),
     )
 }
 

@@ -72,7 +72,7 @@ import tv.trakt.trakt.common.model.reactions.MediaReactionsSummary
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
 import tv.trakt.trakt.core.ratings.ui.RatingSeparator
-import tv.trakt.trakt.core.ratings.ui.UserRatingBar
+import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.reactions.media.MediaReactionsView
 import tv.trakt.trakt.core.reactions.media.MediaReactionsViewModel
 import tv.trakt.trakt.core.reactions.media.ui.MediaReactionsBadge
@@ -132,7 +132,7 @@ internal fun RatePromptView(
     ) {
         ExpandedView(
             key = media.id.toString(),
-            image = media.images?.getFanartUrl(Size.THUMB),
+            image = media.images?.getFanartUrl(Size.Thumb),
             title = media.title,
             subtitle = stringResource(
                 remember(media.id) { ratePrompts.random() },

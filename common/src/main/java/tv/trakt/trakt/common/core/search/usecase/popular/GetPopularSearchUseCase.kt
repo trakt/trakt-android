@@ -58,7 +58,7 @@ internal class GetPopularSearchUseCase(
             limit = POPULAR_SEARCH_LIMIT,
         ).asyncMap {
             PopularShowEntity.create(
-                show = Show.fromDto(it.show!!),
+                show = Show.fromDto(requireNotNull(it.show)),
                 rank = it.count,
                 createdAt = nowUtcInstant(),
             )
@@ -72,7 +72,7 @@ internal class GetPopularSearchUseCase(
             limit = POPULAR_SEARCH_LIMIT,
         ).asyncMap {
             PopularMovieEntity.create(
-                movie = Movie.fromDto(it.movie!!),
+                movie = Movie.fromDto(requireNotNull(it.movie)),
                 rank = it.count,
                 createdAt = nowUtcInstant(),
             )
@@ -86,7 +86,7 @@ internal class GetPopularSearchUseCase(
             limit = POPULAR_LISTS_SEARCH_LIMIT,
         ).asyncMap {
             PopularListEntity.create(
-                list = CustomList.fromDto(it.list!!),
+                list = CustomList.fromDto(requireNotNull(it.list)),
                 createdAt = nowUtcInstant(),
             )
         }.also {

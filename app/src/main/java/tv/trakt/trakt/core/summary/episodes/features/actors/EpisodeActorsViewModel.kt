@@ -6,7 +6,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -39,7 +38,7 @@ internal class EpisodeActorsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.EPISODE_ACTORS,
+        key = CollapsingKey.EpisodeActors,
     )
 
     init {
@@ -74,7 +73,7 @@ internal class EpisodeActorsViewModel(
     }
 
     @Suppress("UNCHECKED_CAST")
-    val state: StateFlow<EpisodeActorsState> = combine(
+    val state = combine(
         itemsState,
         loadingState,
         errorState,

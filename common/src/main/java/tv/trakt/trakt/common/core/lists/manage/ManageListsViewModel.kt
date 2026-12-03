@@ -22,12 +22,12 @@ import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget.SeasonTarget
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget.ShowTarget
 import tv.trakt.trakt.common.core.lists.usecases.AddPersonalListItemUseCase
 import tv.trakt.trakt.common.core.lists.usecases.GetCollaborationsListsUseCase
+import tv.trakt.trakt.common.core.lists.usecases.GetListDetailsUseCase
 import tv.trakt.trakt.common.core.lists.usecases.ListItemLimitException
 import tv.trakt.trakt.common.core.lists.usecases.RemovePersonalListItemUseCase
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserListsUseCase
-import tv.trakt.trakt.common.data.remote.ListsRemoteSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.errors.GlobalErrorsManager
@@ -45,7 +45,7 @@ class ManageListsViewModel(
     private val loadListsUseCase: LoadUserListsUseCase,
     private val addListItemUseCase: AddPersonalListItemUseCase,
     private val removeListItemUseCase: RemovePersonalListItemUseCase,
-    private val listsRemoteSource: ListsRemoteSource,
+    private val getListDetailsUseCase: GetListDetailsUseCase,
     private val getCollaborationsUseCase: GetCollaborationsListsUseCase,
     private val dataChanges: DataChanges,
     private val errorsManager: GlobalErrorsManager,
@@ -161,7 +161,7 @@ class ManageListsViewModel(
         viewModelScope.launch {
             try {
                 val details = when (list.ownerId) {
-                    userState.value?.ids?.trakt -> CustomList.fromDto(listsRemoteSource.getList(list.id))
+                    userState.value?.ids?.trakt -> getListDetailsUseCase.getList(list.id)
                     else -> loadCollaborationList(list.id)
                 }
                 openListFlow.emit(details)

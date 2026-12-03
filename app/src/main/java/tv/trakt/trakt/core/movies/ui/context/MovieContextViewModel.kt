@@ -1,13 +1,11 @@
 package tv.trakt.trakt.core.movies.ui.context
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -40,7 +38,6 @@ import tv.trakt.trakt.core.sync.usecases.UpdateMovieHistoryUseCase
 import tv.trakt.trakt.core.sync.usecases.UpdateMovieWatchlistUseCase
 
 internal class MovieContextViewModel(
-    private val appContext: Context,
     private val movie: Movie,
     private val list: CustomList?,
     private val updateMovieWatchlistUseCase: UpdateMovieWatchlistUseCase,
@@ -221,7 +218,6 @@ internal class MovieContextViewModel(
 
                 checkInManager.startMovie(
                     movieId = movie.ids.trakt,
-                    context = appContext,
                 )
                 userWatchlistLocalSource.removeMovies(
                     ids = setOf(movie.ids.trakt),
@@ -319,7 +315,7 @@ internal class MovieContextViewModel(
             loadingListState.value.isLoading
     }
 
-    val state: StateFlow<MovieContextState> = combine(
+    val state = combine(
         isWatchlistState,
         isWatchedState,
         loadingWatchedState,

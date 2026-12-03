@@ -145,7 +145,7 @@ private fun ContentList(
             VerticalMediaCard(
                 width = TraktTheme.size.verticalMediaBigCardSize,
                 title = item.title,
-                imageUrl = item.images?.getPosterUrl(Images.Size.MEDIUM),
+                imageUrl = item.images?.getPosterUrl(Images.Size.Medium),
                 watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
                 watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
                 watchlist = collection.isWatchlist(item.id, item.type),

@@ -23,7 +23,6 @@ import tv.trakt.trakt.common.helpers.errors.DefaultGlobalErrorsManager
 import tv.trakt.trakt.common.helpers.errors.GlobalErrorsManager
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
 import tv.trakt.trakt.common.helpers.lifecycle.DefaultAppLifecycleProvider
-import tv.trakt.trakt.core.auth.di.AUTH_PREFERENCES
 import tv.trakt.trakt.core.home.sections.welcome.usecases.DismissWelcomeBannerUseCase
 import tv.trakt.trakt.core.main.MainViewModel
 import tv.trakt.trakt.core.main.ui.locked.LockedAccountViewModel
@@ -37,6 +36,9 @@ import tv.trakt.trakt.core.main.usecases.YearInReviewBannerUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
 import tv.trakt.trakt.helpers.collapsing.DefaultCollapsingManager
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
+import tv.trakt.trakt.ui.components.backdropimage.BackdropImageViewModel
+import tv.trakt.trakt.ui.components.dateselection.DateSelectionViewModel
+import tv.trakt.trakt.ui.components.headerbar.HeaderBarViewModel
 
 internal const val MAIN_PREFERENCES = "main_preferences"
 internal const val WHATS_NEW_PREFERENCES = "whats_new_preferences"
@@ -87,12 +89,15 @@ internal val mainModule = module {
     viewModelOf(::SeasonalSplashViewModel)
     viewModelOf(::LockedAccountViewModel)
     viewModelOf(::MaintenanceViewModel)
+    viewModelOf(::HeaderBarViewModel)
+    viewModelOf(::BackdropImageViewModel)
+    viewModelOf(::DateSelectionViewModel)
 
     factoryOf(::MaintenanceModeUseCase)
 
     viewModel {
         MainViewModel(
-            appContext = androidApplication(),
+            scheduleNotificationsUseCase = get(),
             sessionManager = get(),
             checkInManager = get(),
             ratePromptManager = get(),
@@ -100,7 +105,7 @@ internal val mainModule = module {
             loadUserWatchlistUseCase = get(),
             loadUserListsUseCase = get(),
             loadUserRatingsUseCase = get(),
-            authorizePreferences = get(named(AUTH_PREFERENCES)),
+            observeAuthCodeUseCase = get(),
             authorizeUseCase = get(),
             getUserUseCase = get(),
             logoutUseCase = get(),

@@ -62,7 +62,7 @@ internal fun WidgetMediaCard(
             if (image != null) {
                 Image(
                     provider = ImageProvider(image),
-                    contentDescription = title,
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = GlanceModifier.fillMaxSize(),
                 )

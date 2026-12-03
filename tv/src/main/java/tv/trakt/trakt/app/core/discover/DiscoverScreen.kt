@@ -165,7 +165,7 @@ private fun DiscoverScreenContent(
             },
     ) {
         BackdropImage(
-            imageUrl = (focusedImages ?: state.trending?.firstOrNull()?.images)?.getFanartUrl(Size.FULL),
+            imageUrl = (focusedImages ?: state.trending?.firstOrNull()?.images)?.getFanartUrl(Size.Full),
             saturation = 0F,
             crossfade = true,
         )
@@ -192,6 +192,7 @@ private fun DiscoverScreenContent(
                     top = TraktTheme.spacing.mainContentVerticalSpace + 8.dp,
                     bottom = TraktTheme.spacing.mainContentVerticalSpace,
                 ),
+                overscrollEffect = null,
                 modifier = Modifier.focusGroup(),
             ) {
                 item {

@@ -59,9 +59,9 @@ internal fun AllUpNextShowView(
         subtitle = item.progress.nextEpisode?.seasonEpisodeString() ?: "N/A",
         contentImageUrl = item.show.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.progress.nextEpisode?.isSpoilerHidden() == true -> item.show.images?.getFanartUrl(Images.Size.THUMB)
-            else -> item.progress.nextEpisode?.images?.getScreenshotUrl(Images.Size.THUMB)
-                .withFallback(item.show.images?.getFanartUrl(Images.Size.THUMB))
+            item.progress.nextEpisode?.isSpoilerHidden() == true -> item.show.images?.getFanartUrl(Images.Size.Thumb)
+            else -> item.progress.nextEpisode?.images?.getScreenshotUrl(Images.Size.Thumb)
+                .withFallback(item.show.images?.getFanartUrl(Images.Size.Thumb))
         },
         onClick = onClick,
         onLongClick = onLongClick,
@@ -184,7 +184,7 @@ private fun Preview() {
                 PreviewData.newFinaleEpisode to false,
                 PreviewData.premiereEpisode to false,
                 PreviewData.finaleEpisode to false,
-                PreviewData.episode1.copy(type = EpisodeType.MID_SEASON_PREMIERE) to true,
+                PreviewData.episode1.copy(type = EpisodeType.MidSeasonPremiere) to true,
             ).forEach { (episode, isLatestAired) ->
                 AllUpNextShowView(
                     item = UpNextShow(

@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.home.sections.startwatching.viewall
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.async
@@ -23,11 +24,13 @@ import tv.trakt.trakt.app.core.sync.data.local.shows.ShowsSyncLocalSource
 import tv.trakt.trakt.common.data.local.MediaModeLocalSource
 import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.ifMovies
 import tv.trakt.trakt.common.model.ifShows
 import tv.trakt.trakt.common.model.pagination.Pagination
 import java.time.ZonedDateTime
 
+@Suppress("UNCHECKED_CAST")
 internal class WatchlistViewAllViewModel(
     private val getShowsUseCase: GetHomeShowsWatchlistItemsUseCase,
     private val getMoviesUseCase: GetHomeMoviesWatchlistItemsUseCase,
@@ -184,13 +187,13 @@ internal class WatchlistViewAllViewModel(
         itemsState,
         errorState,
         modeState,
-    ) { s1, s2, s3, s4, s5 ->
+    ) { state ->
         WatchlistViewAllState(
-            isLoading = s1,
-            isLoadingPage = s2,
-            items = s3,
-            error = s4,
-            mode = s5,
+            isLoading = state[0] as Boolean,
+            isLoadingPage = state[1] as Boolean,
+            items = state[2] as ImmutableList<WatchlistItem>?,
+            error = state[3] as Exception?,
+            mode = state[4] as MediaMode,
         )
     }.stateIn(
         scope = viewModelScope,

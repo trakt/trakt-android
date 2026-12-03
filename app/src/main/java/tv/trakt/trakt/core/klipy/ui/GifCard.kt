@@ -54,7 +54,7 @@ internal fun GifCard(
                 .crossfade(true)
                 .build(),
             placeholder = rememberBlurPreviewPainter(gif.blurPreview),
-            contentDescription = gif.title.ifBlank { null },
+            contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )

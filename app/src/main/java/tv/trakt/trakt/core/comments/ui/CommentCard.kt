@@ -505,7 +505,6 @@ private fun CommentHeader(
         ) {
             UserAvatar(
                 user = comment.user,
-                contentDescription = "User avatar",
             )
         }
 
@@ -618,7 +617,7 @@ private fun CommentFooter(
                             else -> R.drawable.ic_chevron_down_small
                         },
                     ),
-                    contentDescription = "Replies",
+                    contentDescription = null,
                     tint = when {
                         repliesLoading -> TraktTheme.colors.textSecondary.copy(alpha = 0.5f)
                         else -> TraktTheme.colors.accentPalette.shade400
@@ -699,7 +698,7 @@ private fun CommentFooter(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_comment),
-                            contentDescription = "Replies",
+                            contentDescription = null,
                             tint = TraktTheme.colors.textPrimary,
                             modifier = Modifier.size(18.dp),
                         )

@@ -82,9 +82,9 @@ internal class HomeHistoryViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                MediaMode.Media -> CollapsingKey.HOME_MEDIA_HISTORY
-                MediaMode.Shows -> CollapsingKey.HOME_SHOWS_HISTORY
-                MediaMode.Movies -> CollapsingKey.HOME_MOVIES_HISTORY
+                MediaMode.Media -> CollapsingKey.HomeMediaHistory
+                MediaMode.Shows -> CollapsingKey.HomeShowsHistory
+                MediaMode.Movies -> CollapsingKey.HomeMoviesHistory
             }
         },
     )

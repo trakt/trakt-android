@@ -47,6 +47,7 @@ import tv.trakt.trakt.app.core.details.ui.dateselection.DateSelectionMenu
 import tv.trakt.trakt.app.core.player.plex.TvPlexPlayerActivity
 import tv.trakt.trakt.app.helpers.extensions.requestSafeFocus
 import tv.trakt.trakt.app.ui.theme.TraktTheme
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.openPlexLink
 import tv.trakt.trakt.common.helpers.extensions.openWatchNowLink
 import tv.trakt.trakt.common.model.DateSelectionResult
@@ -54,7 +55,6 @@ import tv.trakt.trakt.common.model.ExtraVideo
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.ui.theme.colors.Purple500
 import tv.trakt.trakt.resources.R
-import java.time.ZonedDateTime
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -452,7 +452,7 @@ private fun Preview1() {
                         site = "youtube",
                         type = "trailer",
                         official = true,
-                        publishedAt = ZonedDateTime.now(),
+                        publishedAt = nowLocal(),
                     ),
                 ).toImmutableList(),
             ),

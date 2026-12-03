@@ -22,14 +22,13 @@ import androidx.compose.ui.unit.em
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableMap
 import tv.trakt.trakt.common.core.favorites.FavoriteItem
+import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.ZoneId
 
 internal fun List<FavoriteItem>.toFavoritesYearHeaders(): ImmutableMap<String, Int> {
-    val zone = ZoneId.systemDefault()
     return mapIndexedNotNull { index, item ->
-        val year = item.listedAt.atZone(zone).year
-        val previousYear = getOrNull(index - 1)?.listedAt?.atZone(zone)?.year
+        val year = item.listedAt.toLocal().year
+        val previousYear = getOrNull(index - 1)?.listedAt?.toLocal()?.year
         if (year == previousYear) null else item.key to year
     }.toMap().toImmutableMap()
 }

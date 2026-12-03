@@ -65,7 +65,7 @@ internal fun WatchedTimestampsList(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(max = TimestampsMaxHeight)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState(), overscrollEffect = null),
         ) {
             episodes.forEachIndexed { index, episode ->
                 EpisodeRow(

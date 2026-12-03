@@ -21,7 +21,7 @@ internal class SoundtrackPlayback {
     var playing by mutableStateOf(false)
         private set
 
-    /** Set from a play request until the embed reports playback started. */
+    // Set from a play request until the embed reports playback started.
     private var loading by mutableStateOf(false)
 
     fun play(track: SoundtrackTrack) {

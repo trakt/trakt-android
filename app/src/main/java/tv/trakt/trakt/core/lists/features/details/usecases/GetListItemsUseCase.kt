@@ -83,7 +83,7 @@ internal class GetListItemsUseCase(
             ).asyncMap {
                 when (it.type.value) {
                     MediaType.Show.value -> {
-                        val show = Show.fromDto(it.show!!)
+                        val show = Show.fromDto(requireNotNull(it.show))
                         CustomListItem.ShowItem(
                             itemId = it.id,
                             rank = it.rank,
@@ -93,7 +93,7 @@ internal class GetListItemsUseCase(
                         )
                     }
                     MediaType.Movie.value -> {
-                        val movie = Movie.fromDto(it.movie!!)
+                        val movie = Movie.fromDto(requireNotNull(it.movie))
                         CustomListItem.MovieItem(
                             itemId = it.id,
                             rank = it.rank,
@@ -106,15 +106,15 @@ internal class GetListItemsUseCase(
                         CustomListItem.SeasonItem(
                             itemId = it.id,
                             rank = it.rank,
-                            show = Show.fromDto(it.show!!),
-                            season = Season.fromDto(it.season!!),
+                            show = Show.fromDto(requireNotNull(it.show)),
+                            season = Season.fromDto(requireNotNull(it.season)),
                             listedAt = it.listedAt.toInstant(),
                             userRating = null,
                         )
                     }
                     MediaType.Episode.value -> {
-                        val show = Show.fromDto(it.show!!)
-                        val episode = Episode.fromDto(it.episode!!)
+                        val show = Show.fromDto(requireNotNull(it.show))
+                        val episode = Episode.fromDto(requireNotNull(it.episode))
                         CustomListItem.EpisodeItem(
                             itemId = it.id,
                             rank = it.rank,

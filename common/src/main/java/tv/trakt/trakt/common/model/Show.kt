@@ -11,6 +11,7 @@ import kotlinx.serialization.Serializable
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.toHttpsUrl
 import tv.trakt.trakt.common.helpers.extensions.toInstant
+import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.serializers.ImmutableListSerializer
 import tv.trakt.trakt.common.helpers.serializers.InstantSerializer
 import tv.trakt.trakt.common.model.MediaStatus.Canceled
@@ -93,10 +94,7 @@ data class Show(
         val time: String,
         val timezone: String,
     ) {
-        fun toZonedDateTime(
-            zone: ZoneId = ZoneId.systemDefault(),
-            now: Instant = Instant.now(),
-        ): ZonedDateTime? {
+        fun toZonedDateTime(now: Instant = nowUtcInstant()): ZonedDateTime? {
             val dayOfWeek = runCatching { DayOfWeek.valueOf(day.uppercase()) }.getOrNull() ?: return null
             val localTime = runCatching { LocalTime.parse(time) }.getOrNull() ?: return null
             val broadcastZone = runCatching { ZoneId.of(timezone) }.getOrNull() ?: return null
@@ -104,7 +102,7 @@ data class Show(
             return now.atZone(broadcastZone)
                 .with(TemporalAdjusters.nextOrSame(dayOfWeek))
                 .with(localTime)
-                .withZoneSameInstant(zone)
+                .toLocal()
         }
 
         companion object {

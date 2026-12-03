@@ -1,12 +1,13 @@
 package tv.trakt.trakt.core.summary.episodes.di
 
-import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsViewModel
+import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeUserRatingDelegate
 import tv.trakt.trakt.core.summary.episodes.features.actors.EpisodeActorsViewModel
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeActorsUseCase
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeDirectorUseCase
@@ -36,26 +37,8 @@ internal val episodeDetailsModule = module {
     factoryOf(::GetEpisodeCrewUseCase)
     factoryOf(::GetEpisodeSocialsUseCase)
 
-    viewModel {
-        EpisodeDetailsViewModel(
-            appContext = androidApplication(),
-            savedStateHandle = get(),
-            getShowDetailsUseCase = get(),
-            getEpisodeDetailsUseCase = get(),
-            getEpisodeDirectorUseCase = get(),
-            getLocalizedTitlesUseCase = get(),
-            getEpisodeSocialsUseCase = get(),
-            getRatingsUseCase = get(),
-            loadProgressUseCase = get(),
-            loadRatingUseCase = get(),
-            updateHistoryUseCase = get(),
-            dataChanges = get(),
-            episodeLocalSource = get(),
-            sessionManager = get(),
-            checkInManager = get(),
-            analytics = get(),
-        )
-    }
+    factoryOf(EpisodeUserRatingDelegate::Factory)
+    viewModelOf(::EpisodeDetailsViewModel)
 
     viewModel { (show: Show, episode: Episode) ->
         EpisodeInfoViewModel(

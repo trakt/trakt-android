@@ -50,7 +50,7 @@ import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.model.Episode
-import tv.trakt.trakt.common.model.Images.Size.FULL
+import tv.trakt.trakt.common.model.Images.Size.Full
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
@@ -118,8 +118,8 @@ private fun UpNextViewAllContent(
     ) {
         BackdropImage(
             imageUrl = when (val item = focusedItem) {
-                is ProgressShow -> item.progress.nextEpisode?.images?.getScreenshotUrl(FULL)
-                is ProgressMovie -> item.movie.images?.getFanartUrl(FULL)
+                is ProgressShow -> item.progress.nextEpisode?.images?.getScreenshotUrl(Full)
+                is ProgressMovie -> item.movie.images?.getFanartUrl(Full)
                 else -> null
             },
             saturation = 0F,
@@ -137,6 +137,7 @@ private fun UpNextViewAllContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Column(

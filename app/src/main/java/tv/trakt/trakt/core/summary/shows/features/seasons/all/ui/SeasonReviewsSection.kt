@@ -101,7 +101,7 @@ internal fun LazyListScope.SeasonReviewsSection(
                 if (state.user != null) {
                     Icon(
                         painter = painterResource(R.drawable.ic_comment_plus),
-                        contentDescription = stringResource(R.string.dialog_title_comment),
+                        contentDescription = null,
                         tint = TraktTheme.colors.textPrimary,
                         modifier = Modifier
                             .size(21.dp)
@@ -255,6 +255,7 @@ private fun PreviewSeasonReviewsSection() {
 
         CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
             LazyColumn(
+                overscrollEffect = null,
                 modifier = Modifier
                     .fillMaxSize()
                     .background(TraktTheme.colors.backgroundPrimary),
@@ -294,6 +295,7 @@ private fun PreviewSeasonReviewsSectionEmptyLanguage() {
         )
 
         LazyColumn(
+            overscrollEffect = null,
             modifier = Modifier
                 .fillMaxSize()
                 .background(TraktTheme.colors.backgroundPrimary),

@@ -207,7 +207,6 @@ private fun DrawScope.drawFoil(
     }
 }
 
-/** A soft gloss that follows the tilt and a warm band sweeping across every few seconds. */
 private fun DrawScope.drawShimmer(
     mask: Painter,
     intensity: Float,

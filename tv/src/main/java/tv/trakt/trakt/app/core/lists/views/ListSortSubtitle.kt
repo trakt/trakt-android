@@ -19,6 +19,7 @@ import tv.trakt.trakt.app.core.lists.model.ListSortValues
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
+import tv.trakt.trakt.common.helpers.extensions.toInstant
 import tv.trakt.trakt.common.helpers.extensions.toLocalDay
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaType
@@ -26,7 +27,6 @@ import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.model.sorting.SortOrder
 import tv.trakt.trakt.common.model.sorting.SortType
 import tv.trakt.trakt.common.model.sorting.Sorting
-import java.time.Instant
 
 private val sortIconSize = 12.dp
 
@@ -111,7 +111,7 @@ private fun Preview() {
     val movie = PreviewData.movie1
     val values = ListSortValues.of(
         movie = movie,
-        listedAt = Instant.parse("2026-03-12T10:00:00Z"),
+        listedAt = "2026-03-12T10:00:00Z".toInstant(),
         userRating = UserRating(
             mediaId = movie.ids.trakt,
             mediaType = MediaType.Movie,

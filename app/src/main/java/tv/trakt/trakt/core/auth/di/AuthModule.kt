@@ -12,9 +12,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidApplication
+import org.koin.core.module.dsl.factoryOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import tv.trakt.trakt.core.auth.usecase.AuthorizeUserUseCase
+import tv.trakt.trakt.core.auth.usecase.ObserveAuthCodeUseCase
 
 internal const val AUTH_PREFERENCES = "auth_preferences_mobile"
 
@@ -25,10 +27,11 @@ val authModule = module {
         )
     }
 
+    factoryOf(::AuthorizeUserUseCase)
+
     factory {
-        AuthorizeUserUseCase(
-            tokenProvider = get(),
-            remoteSource = get(),
+        ObserveAuthCodeUseCase(
+            authorizePreferences = get(named(AUTH_PREFERENCES)),
         )
     }
 }

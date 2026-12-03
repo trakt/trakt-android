@@ -34,6 +34,7 @@ import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.model.profile.ScreenTimeData
@@ -48,7 +49,6 @@ import tv.trakt.trakt.core.profile.sections.screentime.ui.ScreenTimeStatCardSkel
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.LocalDate
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -100,7 +100,7 @@ internal fun ProfileScreenTimeContent(
     onAllClick: () -> Unit = {},
 ) {
     val subtitle = state.rangeStart?.let { start ->
-        "${start.format(mediumDateFormat())}  –  ${stringResource(R.string.text_stats_today)}"
+        "${start.format(mediumDateFormat())}  -  ${stringResource(R.string.text_stats_today)}"
     }
 
     var animateCollapse by rememberSaveable { mutableStateOf(false) }
@@ -303,7 +303,7 @@ private fun ProfileScreenTimeContentPreview() {
     TraktTheme {
         ProfileScreenTimeContent(
             state = ProfileScreenTimeState(
-                rangeStart = LocalDate.now().minusDays(6),
+                rangeStart = nowLocalDay().minusDays(6),
                 data = ScreenTimeData(
                     stats = Stats(
                         totalTime = 12.hours + 6.minutes,

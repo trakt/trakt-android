@@ -296,9 +296,9 @@ internal class MediaCommentsViewModel(
 
 private val CommentsMedia.collapsingKey: CollapsingKey
     get() = when (this) {
-        is CommentsMedia.ForMovie -> CollapsingKey.MOVIE_COMMENTS
-        is CommentsMedia.ForShow -> CollapsingKey.SHOW_COMMENTS
-        is CommentsMedia.ForEpisode -> CollapsingKey.EPISODE_COMMENTS
+        is CommentsMedia.ForMovie -> CollapsingKey.MovieComments
+        is CommentsMedia.ForShow -> CollapsingKey.ShowComments
+        is CommentsMedia.ForEpisode -> CollapsingKey.EpisodeComments
     }
 
 private val CommentsMedia.reactionSource: ReactionSource

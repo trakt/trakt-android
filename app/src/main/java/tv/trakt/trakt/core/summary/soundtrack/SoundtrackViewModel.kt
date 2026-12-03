@@ -50,8 +50,8 @@ internal class SoundtrackViewModel(
     private val analytics: Analytics,
 ) : ViewModel() {
     private val collapsingKey = when (mediaType) {
-        MediaType.Show -> CollapsingKey.SHOW_SOUNDTRACK
-        MediaType.Movie, MediaType.Season, MediaType.Episode -> CollapsingKey.MOVIE_SOUNDTRACK
+        MediaType.Show -> CollapsingKey.ShowSoundtrack
+        MediaType.Movie, MediaType.Season, MediaType.Episode -> CollapsingKey.MovieSoundtrack
     }
     private val initialState = SoundtrackState()
 

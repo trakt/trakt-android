@@ -14,7 +14,7 @@ internal class GetCollectionLimitServersUseCase(
      */
     suspend fun getServers(): ImmutableList<String?> {
         return remoteSource.getSyncConnections()
-            .filter { it.provider == LibraryFilter.DIGITAL.value && it.collectionLimitReached }
+            .filter { it.provider == LibraryFilter.Digital.value && it.collectionLimitReached }
             .map { it.serverName }
             .toImmutableList()
     }

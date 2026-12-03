@@ -44,7 +44,7 @@ internal class EpisodeStreamingsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.EPISODE_WHERE_TO_WATCH,
+        key = CollapsingKey.EpisodeWhereToWatch,
     )
 
     init {

@@ -140,7 +140,7 @@ internal fun QualityOverTimeCard(
                 ) {
                     seasons.forEach { season ->
                         Text(
-                            text = "S${season.number}",
+                            text = stringResource(R.string.label_season_short, season.number),
                             style = TraktTheme.typography.cardTitle.copy(fontSize = 10.sp),
                             color = TraktTheme.colors.textPrimary,
                             maxLines = 1,

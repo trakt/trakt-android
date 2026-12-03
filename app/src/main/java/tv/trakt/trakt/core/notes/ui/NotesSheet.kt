@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.relativeDateString
 import tv.trakt.trakt.common.model.NoteType
 import tv.trakt.trakt.common.model.UserNote
@@ -49,7 +50,6 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.ZonedDateTime
 
 @Composable
 internal fun NotesSheet(
@@ -251,8 +251,8 @@ private fun Preview() {
                     id = 1,
                     text = "Rewatched it again and it still holds up.",
                     type = NoteType.Favorites,
-                    createdAt = ZonedDateTime.now(),
-                    updatedAt = ZonedDateTime.now(),
+                    createdAt = nowLocal(),
+                    updatedAt = nowLocal(),
                 ),
             ),
             deleting = false,

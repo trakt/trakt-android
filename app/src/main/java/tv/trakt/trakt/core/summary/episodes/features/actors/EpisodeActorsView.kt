@@ -180,7 +180,7 @@ private fun ContentList(
                         )
 
                         Text(
-                            text = item.characters.firstOrNull() ?: "—",
+                            text = item.characters.firstOrNull() ?: "-",
                             style = TraktTheme.typography.cardSubtitle,
                             color = TraktTheme.colors.textSecondary,
                             maxLines = 1,

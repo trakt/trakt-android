@@ -26,6 +26,7 @@ import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.core.today.stories.watched.TodayWatchedButton
@@ -33,7 +34,6 @@ import tv.trakt.trakt.core.today.stories.watched.TodayWatchedButtonContent
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 private const val POSTER_RATIO = 2F / 3F
 
@@ -125,7 +125,7 @@ private fun NewEpisodePreview() {
             item = TodayForYouItem.UpNext(
                 show = PreviewData.show1,
                 episode = PreviewData.episode1,
-                releasedAt = Instant.now(),
+                releasedAt = nowUtcInstant(),
             ),
         )
     }
@@ -138,7 +138,7 @@ private fun ReleasedMoviePreview() {
         TodayForYouRow(
             item = TodayForYouItem.StartWatching(
                 media = TodayMedia.MovieMedia(PreviewData.movie1),
-                releasedAt = Instant.now(),
+                releasedAt = nowUtcInstant(),
             ),
         )
     }
@@ -153,7 +153,7 @@ private fun ReleasedShowLongTitlePreview() {
                 media = TodayMedia.ShowMedia(
                     PreviewData.show1.copy(title = "A very long show title that does not fit on one line"),
                 ),
-                releasedAt = Instant.now(),
+                releasedAt = nowUtcInstant(),
             ),
         )
     }

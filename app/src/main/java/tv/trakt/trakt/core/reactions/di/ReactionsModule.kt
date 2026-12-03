@@ -15,10 +15,12 @@ import tv.trakt.trakt.core.reactions.media.usecases.LoadUserMediaReactionsUseCas
 import tv.trakt.trakt.core.reactions.media.usecases.PostMediaReactionUseCase
 import tv.trakt.trakt.core.reactions.usecases.DeleteCommentReactionUseCase
 import tv.trakt.trakt.core.reactions.usecases.PostCommentReactionUseCase
+import tv.trakt.trakt.core.reactions.usecases.ScheduleCommentReactionUseCase
 
 internal val reactionsModule = module {
     factoryOf(::PostCommentReactionUseCase)
     factoryOf(::DeleteCommentReactionUseCase)
+    factoryOf(::ScheduleCommentReactionUseCase)
 
     factoryOf(::GetMediaReactionsSummaryUseCase)
     factoryOf(::LoadUserMediaReactionsUseCase)

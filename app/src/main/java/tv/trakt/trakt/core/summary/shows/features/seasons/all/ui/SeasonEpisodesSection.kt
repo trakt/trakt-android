@@ -113,7 +113,7 @@ internal fun LazyListScope.SeasonEpisodesSection(
                 key = { it.episode.ids.trakt.value },
             ) { item ->
                 EpisodeListItem(
-                    show = state.show!!,
+                    show = requireNotNull(state.show),
                     episode = item,
                     spoilersHidden = state.user?.settings?.hideSpoilers == true,
                     onClick = onEpisodeClick,
@@ -154,6 +154,7 @@ private fun PreviewSeasonEpisodesSection() {
             horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
         )
         LazyColumn(
+            overscrollEffect = null,
             modifier = Modifier
                 .fillMaxSize()
                 .background(TraktTheme.colors.backgroundPrimary),

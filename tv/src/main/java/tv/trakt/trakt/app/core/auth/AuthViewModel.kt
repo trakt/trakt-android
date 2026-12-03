@@ -9,19 +9,19 @@ import io.ktor.client.plugins.ClientRequestException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
 import timber.log.Timber
-import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.LOADING
-import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.REJECTED
-import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.SUCCESS
+import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.Loading
+import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.Rejected
+import tv.trakt.trakt.app.core.auth.AuthState.LoadingState.Success
 import tv.trakt.trakt.app.core.auth.usecases.GetDeviceCodeUseCase
 import tv.trakt.trakt.app.core.auth.usecases.GetDeviceTokenUseCase
-import tv.trakt.trakt.common.auth.model.AuthDeviceTokenCode.PENDING
+import tv.trakt.trakt.common.auth.model.AuthDeviceCode
+import tv.trakt.trakt.common.auth.model.AuthDeviceTokenCode.Pending
 import tv.trakt.trakt.common.auth.model.AuthDeviceTokenState.Failure
 import tv.trakt.trakt.common.auth.model.AuthDeviceTokenState.Success
 import tv.trakt.trakt.common.auth.session.SessionManager
@@ -32,6 +32,7 @@ import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import kotlin.time.Duration
 
+@Suppress("UNCHECKED_CAST")
 internal class AuthViewModel(
     private val getDeviceCodeUseCase: GetDeviceCodeUseCase,
     private val getDeviceTokenUseCase: GetDeviceTokenUseCase,
@@ -59,7 +60,7 @@ internal class AuthViewModel(
     fun loadData() {
         viewModelScope.launch {
             try {
-                loadingState.update { LOADING }
+                loadingState.update { Loading }
                 val authData = getDeviceCodeUseCase.getDeviceCode()
 
                 deviceCodeState.update { authData }
@@ -88,7 +89,7 @@ internal class AuthViewModel(
     ) {
         if (nowUtc().isAfter(deviceCodeState.value?.expiresAt)) {
             deviceCodeState.update { null }
-            loadingState.update { REJECTED }
+            loadingState.update { Rejected }
             return
         }
 
@@ -103,13 +104,13 @@ internal class AuthViewModel(
                             analytics.setUserProperty("director", user.isDirector.toString().lowercase())
                         }
                         deviceCodeState.update { null }
-                        loadingState.update { SUCCESS }
+                        loadingState.update { Success }
                         Timber.i("Device token received successfully")
                     }
 
                     is Failure -> {
                         when (state.code) {
-                            PENDING -> {
+                            Pending -> {
                                 delay(delayDuration)
                                 pollDeviceToken(
                                     deviceCode = deviceCode,
@@ -119,7 +120,7 @@ internal class AuthViewModel(
 
                             else -> {
                                 deviceCodeState.update { null }
-                                loadingState.update { REJECTED }
+                                loadingState.update { Rejected }
                             }
                         }
                     }
@@ -153,17 +154,17 @@ internal class AuthViewModel(
         Timber.e(error, "Error polling device token")
     }
 
-    val state: StateFlow<AuthState> = combine(
+    val state = combine(
         loadingState,
         deviceCodeState,
         backgroundState,
         errorState,
-    ) { s1, s2, s3, s4 ->
+    ) { state ->
         AuthState(
-            loadingState = s1,
-            authDeviceCode = s2,
-            backgroundUrl = s3,
-            error = s4,
+            loadingState = state[0] as AuthState.LoadingState?,
+            authDeviceCode = state[1] as AuthDeviceCode?,
+            backgroundUrl = state[2] as String?,
+            error = state[3] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

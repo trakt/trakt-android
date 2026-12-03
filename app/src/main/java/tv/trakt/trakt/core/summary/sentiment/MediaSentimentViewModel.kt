@@ -65,8 +65,8 @@ internal class MediaSentimentViewModel(
         manager = collapsingManager,
         scope = viewModelScope,
         key = when (mediaType) {
-            MediaType.Movie -> CollapsingKey.MOVIE_SENTIMENT
-            MediaType.Show -> CollapsingKey.SHOW_SENTIMENT
+            MediaType.Movie -> CollapsingKey.MovieSentiment
+            MediaType.Show -> CollapsingKey.ShowSentiment
             MediaType.Season, MediaType.Episode -> error("Sentiment is not available for $mediaType")
         },
     )

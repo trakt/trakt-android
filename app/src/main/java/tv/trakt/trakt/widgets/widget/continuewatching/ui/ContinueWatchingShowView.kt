@@ -49,7 +49,7 @@ internal fun ContinueWatchingShowView(
 
                 item.episodeId != null -> Image(
                     provider = ImageProvider(R.drawable.ic_check_2),
-                    contentDescription = context.getString(R.string.button_text_mark_as_watched),
+                    contentDescription = null,
                     colorFilter = ColorFilter.tint(WidgetTheme.colors.textPrimary),
                     modifier = GlanceModifier
                         .size(WidgetDimensions.checkIconSize)

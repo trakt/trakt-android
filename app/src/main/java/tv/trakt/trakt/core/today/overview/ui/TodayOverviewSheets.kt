@@ -172,7 +172,7 @@ private fun TodayTitleSheetView(
     onPlayClick: () -> Unit = {},
 ) {
     TodaySheetColumn(
-        backdropUrl = story.media.images?.getFanartUrl(Images.Size.MEDIUM),
+        backdropUrl = story.media.images?.getFanartUrl(Images.Size.Medium),
         modifier = modifier,
     ) {
         TodaySheetHeader(
@@ -250,7 +250,7 @@ private fun TodayPersonSheetView(
     val count = group.actions.size
 
     TodaySheetColumn(
-        backdropUrl = group.latest?.media?.images?.getFanartUrl(Images.Size.MEDIUM),
+        backdropUrl = group.latest?.media?.images?.getFanartUrl(Images.Size.Medium),
         modifier = modifier,
     ) {
         TodaySheetHeader(

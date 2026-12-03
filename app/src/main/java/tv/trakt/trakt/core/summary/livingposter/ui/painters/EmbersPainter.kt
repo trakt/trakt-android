@@ -270,7 +270,6 @@ internal class EmbersPainter(
         }
     }
 
-    /** Ripples the bottom of the background with a travelling wave, strongest at the base. */
     private fun DrawScope.paintHaze(scene: EffectScene) {
         val unit = scene.unit
         val top = (box.y + box.height * HAZE_TOP) * unit
@@ -299,7 +298,7 @@ internal class EmbersPainter(
         )
     }
 
-    /** Fallback below API 33: redraws the band in thin strips, each nudged by the same wave. */
+    // Fallback below API 33: redraws the band in thin strips, each nudged by the same wave.
     private fun DrawScope.paintHazeStrips(scene: EffectScene) {
         val backdrop = scene.sources.backdrop ?: return
         val unit = scene.unit

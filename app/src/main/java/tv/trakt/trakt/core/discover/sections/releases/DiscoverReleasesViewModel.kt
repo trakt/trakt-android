@@ -60,9 +60,9 @@ internal class DiscoverReleasesViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                Media -> CollapsingKey.DISCOVER_MEDIA_RELEASES
-                Shows -> CollapsingKey.DISCOVER_SHOWS_RELEASES
-                Movies -> CollapsingKey.DISCOVER_MOVIES_RELEASES
+                Media -> CollapsingKey.DiscoverMediaReleases
+                Shows -> CollapsingKey.DiscoverShowsReleases
+                Movies -> CollapsingKey.DiscoverMoviesReleases
             }
         },
     )

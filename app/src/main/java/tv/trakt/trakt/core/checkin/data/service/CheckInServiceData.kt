@@ -34,11 +34,11 @@ internal data class CheckInServiceData(
 
         fun fromBundle(bundle: Bundle): CheckInServiceData {
             return CheckInServiceData(
-                title = bundle.getString(TITLE, "")!!,
+                title = bundle.getString(TITLE).orEmpty(),
                 mediaTitle = bundle.getString(MEDIA_TITLE),
                 mediaImage = bundle.getString(MEDIA_IMAGE),
                 mediaId = bundle.getInt(MEDIA_ID, -1),
-                mediaType = MediaType.valueOf(bundle.getString(MEDIA_TYPE)!!),
+                mediaType = MediaType.valueOf(requireNotNull(bundle.getString(MEDIA_TYPE))),
                 startedAt = Instant.ofEpochMilli(bundle.getLong(STARTED_AT)),
                 expiresAt = Instant.ofEpochMilli(bundle.getLong(EXPIRES_AT)),
                 endsAt = Instant.ofEpochMilli(bundle.getLong(ENDS_AT)),

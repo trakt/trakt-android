@@ -3,7 +3,7 @@ package tv.trakt.trakt.common.firebase.analytics.implementation.hal
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 
 /**
- * Event names and dim keys accepted by HAL, mirroring trakt-web's `AnalyticsEvent.ts`.
+ * Event names and dim keys accepted by HAL.
  * HAL refuses the whole batch on an unknown event name, so new names must be allowlisted
  * in trakt-workers `EVENT_CONTRACTS.ts` before a client emits them.
  */

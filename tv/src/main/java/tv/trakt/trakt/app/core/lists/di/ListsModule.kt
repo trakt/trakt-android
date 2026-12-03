@@ -3,7 +3,6 @@ package tv.trakt.trakt.app.core.lists.di
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
-import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.lists.ListsViewModel
@@ -28,78 +27,25 @@ internal val listsModule = module {
 
     factoryOf(::GetListsMediaWatchlistUseCase)
 
-    factory {
-        GetListsShowsWatchlistUseCase(
-            remoteSyncSource = get(),
-            localShowSource = get(),
-            getListSortRatingsUseCase = get(),
-        )
-    }
+    factoryOf(::GetListsShowsWatchlistUseCase)
 
-    factory {
-        GetListsMoviesWatchlistUseCase(
-            remoteSyncSource = get(),
-            localMovieSource = get(),
-            getListSortRatingsUseCase = get(),
-        )
-    }
+    factoryOf(::GetListsMoviesWatchlistUseCase)
 
     factoryOf(::GetListSortRatingsUseCase)
     factoryOf(::GetListsSmartUseCase)
     factoryOf(::GetSmartListItemsUseCase)
 
-    factory {
-        GetListsPersonalUseCase(
-            remoteProfileSource = get(),
-        )
-    }
+    factoryOf(::GetListsPersonalUseCase)
 
-    factory {
-        GetListsLikedUseCase(
-            remoteProfileSource = get(),
-        )
-    }
+    factoryOf(::GetListsLikedUseCase)
 
-    factory {
-        GetPersonalListItemsUseCase(
-            remoteSource = get(),
-            localShowSource = get(),
-            localMovieSource = get(),
-            getListSortRatingsUseCase = get(),
-        )
-    }
+    factoryOf(::GetPersonalListItemsUseCase)
 
-    factory {
-        AddLikedListUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::AddLikedListUseCase)
 
-    factory {
-        RemoveLikedListUseCase(
-            remoteSource = get(),
-            localSource = get(),
-        )
-    }
+    factoryOf(::RemoveLikedListUseCase)
 
-    viewModel {
-        ListsViewModel(
-            getMediaWatchlistUseCase = get(),
-            getShowsWatchlistUseCase = get(),
-            getMoviesWatchlistUseCase = get(),
-            getSmartUseCase = get(),
-            getPersonalUseCase = get(),
-            getLikedUseCase = get(),
-            showsLocalSyncSource = get(),
-            moviesLocalSyncSource = get(),
-            appLifecycleProvider = get(),
-            cacheMarkerProvider = get(),
-            collectionStateProvider = get(),
-            mediaModeLocalSource = get(),
-            analytics = get(),
-        )
-    }
+    viewModelOf(::ListsViewModel)
 
     viewModelOf(::MediaWatchlistViewModel)
 
@@ -109,12 +55,5 @@ internal val listsModule = module {
 
     viewModelOf(::SmartListViewModel)
 
-    viewModel {
-        PersonalListViewModel(
-            savedStateHandle = get(),
-            getListItemsUseCase = get(),
-            collectionStateProvider = get(),
-            analytics = get(),
-        )
-    }
+    viewModelOf(::PersonalListViewModel)
 }

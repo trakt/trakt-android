@@ -14,6 +14,7 @@ import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import tv.trakt.trakt.common.model.discover.DiscoverSection
@@ -73,16 +74,7 @@ internal val discoverModule = module {
         )
     }
 
-    viewModel {
-        DiscoverViewModel(
-            sessionManager = get(),
-            analytics = get(),
-            upsellImpressions = get(),
-            collectionStateProvider = get(),
-            getCalendarViewUseCase = get(),
-            mixtapeHintUseCase = get(),
-        )
-    }
+    viewModelOf(::DiscoverViewModel)
 
     viewModel {
         AllDiscoverViewModel(

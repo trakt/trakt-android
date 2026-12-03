@@ -101,7 +101,7 @@ private fun AdjustNotificationTimeContent(
 private fun Preview() {
     TraktThemeLightDark {
         AdjustNotificationTimeContent(
-            current = DeliveryAdjustment.MINUTES_30,
+            current = DeliveryAdjustment.Minutes30,
         )
     }
 }

@@ -95,7 +95,7 @@ private fun ShowsAnticipatedContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedShow?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedShow?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )
@@ -111,6 +111,7 @@ private fun ShowsAnticipatedContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(

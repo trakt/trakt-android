@@ -62,8 +62,8 @@ import tv.trakt.trakt.core.profile.sections.progress.model.ProgressSorting
 import tv.trakt.trakt.core.profile.sections.progress.views.ProgressFilters
 import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.TraktHeader
+import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.components.sorting.sheets.SortSelectionSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -243,7 +243,7 @@ private fun TitleBar(
         if (sortVisible) {
             Icon(
                 painter = painterResource(R.drawable.ic_sort),
-                contentDescription = stringResource(R.string.button_label_sort_list),
+                contentDescription = null,
                 tint = TraktTheme.colors.textPrimary,
                 modifier = Modifier
                     .size(22.dp)

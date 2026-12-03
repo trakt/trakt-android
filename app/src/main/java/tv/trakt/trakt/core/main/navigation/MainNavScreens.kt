@@ -297,7 +297,7 @@ internal fun NavGraphBuilder.showsScreens(
                 navigateToPerson(
                     personId = person.ids.trakt,
                     sourceMediaId = show.ids.trakt,
-                    backdropUrl = show.images?.getFanartUrl(Size.THUMB),
+                    backdropUrl = show.images?.getFanartUrl(Size.Thumb),
                     creditsRole = role,
                 )
             },
@@ -305,7 +305,7 @@ internal fun NavGraphBuilder.showsScreens(
                 navigateToPerson(
                     personSlug = slug,
                     sourceMediaId = show.ids.trakt,
-                    backdropUrl = show.images?.getFanartUrl(Size.THUMB),
+                    backdropUrl = show.images?.getFanartUrl(Size.Thumb),
                 )
             },
             onNavigateToTrivia = { show ->
@@ -418,7 +418,7 @@ internal fun NavGraphBuilder.episodesScreens(
                 navigateToPerson(
                     personId = person.ids.trakt,
                     sourceMediaId = show.ids.trakt,
-                    backdropUrl = show.images?.getFanartUrl(Size.THUMB),
+                    backdropUrl = show.images?.getFanartUrl(Size.Thumb),
                     creditsRole = role,
                 )
             },
@@ -496,7 +496,7 @@ internal fun NavGraphBuilder.moviesScreens(
                 navigateToPerson(
                     personId = person.ids.trakt,
                     sourceMediaId = movie.ids.trakt,
-                    backdropUrl = movie.images?.getFanartUrl(Size.THUMB),
+                    backdropUrl = movie.images?.getFanartUrl(Size.Thumb),
                     creditsRole = role,
                 )
             },
@@ -504,7 +504,7 @@ internal fun NavGraphBuilder.moviesScreens(
                 navigateToPerson(
                     personSlug = slug,
                     sourceMediaId = movie.ids.trakt,
-                    backdropUrl = movie.images?.getFanartUrl(Size.THUMB),
+                    backdropUrl = movie.images?.getFanartUrl(Size.Thumb),
                 )
             },
             onNavigateToTrivia = { movie ->
@@ -916,7 +916,7 @@ internal fun NavGraphBuilder.allShowSeasonsScreens(
                 navigateToPerson(
                     personId = person.ids.trakt,
                     sourceMediaId = show.ids.trakt,
-                    backdropUrl = show.images?.getFanartUrl(Size.THUMB),
+                    backdropUrl = show.images?.getFanartUrl(Size.Thumb),
                     creditsRole = role,
                 )
             },

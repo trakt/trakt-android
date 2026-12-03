@@ -59,7 +59,7 @@ internal fun YearInReviewBanner(
 
             Icon(
                 painter = painterResource(R.drawable.ic_close),
-                contentDescription = stringResource(R.string.button_label_close),
+                contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier
                     .padding(end = 8.dp)

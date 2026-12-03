@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import tv.trakt.trakt.common.data.remote.ParentalGuideRemoteSource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -29,6 +28,7 @@ import tv.trakt.trakt.core.summary.shows.features.info.usecase.GetShowCrewUseCas
 import tv.trakt.trakt.core.summary.shows.features.info.usecase.GetShowNetworksUseCase
 import tv.trakt.trakt.core.summary.shows.features.info.usecase.GetShowStatsUseCase
 import tv.trakt.trakt.core.summary.shows.features.info.usecase.GetShowStudiosUseCase
+import tv.trakt.trakt.core.summary.usecases.GetParentalGuideUseCase
 
 internal class ShowInfoViewModel(
     private val show: Show,
@@ -36,7 +36,7 @@ internal class ShowInfoViewModel(
     private val getStudiosUseCase: GetShowStudiosUseCase,
     private val getNetworksUseCase: GetShowNetworksUseCase,
     private val getCrewUseCase: GetShowCrewUseCase,
-    private val parentalGuideSource: ParentalGuideRemoteSource,
+    private val getParentalGuideUseCase: GetParentalGuideUseCase,
 ) : ViewModel() {
     private val initialState = ShowInfoState()
 
@@ -129,7 +129,7 @@ internal class ShowInfoViewModel(
     private suspend fun loadParentalGuide() {
         try {
             parentalGuideState.update {
-                parentalGuideSource.getParentalGuide(
+                getParentalGuideUseCase.getParentalGuide(
                     type = MediaType.Show,
                     mediaId = show.ids.trakt,
                 )

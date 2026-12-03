@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
@@ -128,7 +128,7 @@ private fun LazyListScope.listItems(
             titleOriginal = item.titleOriginal,
             subtitle = genresText,
             contentImageUrl = item.images?.getPosterUrl(),
-            containerImageUrl = item.images?.getFanartUrl(THUMB),
+            containerImageUrl = item.images?.getFanartUrl(Thumb),
             onClick = onClick?.let { { onClick(item) } },
             onLongClick = onLongClick?.let { { onLongClick(item) } },
             footerContent = {

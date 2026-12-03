@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.home.sections.shows.upnext
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -10,7 +11,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.filter
@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.app.Config.REFRESH_DATA_THRESHOLD_MINUTES
+import tv.trakt.trakt.app.core.home.sections.shows.upnext.model.ProgressItem
 import tv.trakt.trakt.app.core.home.sections.shows.upnext.usecases.GetMoviesUpNextUseCase
 import tv.trakt.trakt.app.core.home.sections.shows.upnext.usecases.GetShowsUpNextUseCase
 import tv.trakt.trakt.app.core.sync.data.local.episodes.EpisodesSyncLocalSource
@@ -31,12 +32,14 @@ import tv.trakt.trakt.common.data.local.MediaModeLocalSource
 import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
-import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.FOREGROUND
+import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Foreground
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.ifMovies
 import tv.trakt.trakt.common.model.ifShows
 import java.time.ZonedDateTime
+import kotlin.time.Duration.Companion.milliseconds
 
+@Suppress("UNCHECKED_CAST")
 internal class HomeUpNextViewModel(
     private val getShowsUpNextUseCase: GetShowsUpNextUseCase,
     private val getMoviesUpNextUseCase: GetMoviesUpNextUseCase,
@@ -63,7 +66,7 @@ internal class HomeUpNextViewModel(
     }
 
     private fun observeApp() {
-        appLifecycleProvider.observeState(FOREGROUND)
+        appLifecycleProvider.observeState(Foreground)
             .filter {
                 loadedAt != null &&
                     nowUtc().minusMinutes(REFRESH_DATA_THRESHOLD_MINUTES).isAfter(loadedAt)
@@ -77,7 +80,7 @@ internal class HomeUpNextViewModel(
     @OptIn(FlowPreview::class)
     private fun observeData() {
         dataChanges.observe(Kind.History)
-            .debounce(250)
+            .debounce(250.milliseconds)
             .onEach {
                 loadData(showLoading = false)
             }
@@ -170,15 +173,15 @@ internal class HomeUpNextViewModel(
         }
     }
 
-    val state: StateFlow<HomeUpNextState> = combine(
+    val state = combine(
         loadingState,
         itemsState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         HomeUpNextState(
-            isLoading = s1,
-            items = s2,
-            error = s3,
+            isLoading = state[0] as Boolean,
+            items = state[1] as ImmutableList<ProgressItem>?,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

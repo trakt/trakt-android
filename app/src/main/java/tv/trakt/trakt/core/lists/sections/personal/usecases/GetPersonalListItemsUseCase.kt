@@ -190,7 +190,7 @@ internal class GetPersonalListItemsUseCase(
     ): CustomListItem {
         return when (dto.type.value) {
             MediaType.Show.value -> {
-                val show = Show.fromDto(dto.show!!)
+                val show = Show.fromDto(requireNotNull(dto.show))
                 CustomListItem.ShowItem(
                     itemId = dto.id,
                     rank = dto.rank,
@@ -200,7 +200,7 @@ internal class GetPersonalListItemsUseCase(
                 )
             }
             MediaType.Movie.value -> {
-                val movie = Movie.fromDto(dto.movie!!)
+                val movie = Movie.fromDto(requireNotNull(dto.movie))
                 CustomListItem.MovieItem(
                     itemId = dto.id,
                     rank = dto.rank,
@@ -213,15 +213,15 @@ internal class GetPersonalListItemsUseCase(
                 CustomListItem.SeasonItem(
                     itemId = dto.id,
                     rank = dto.rank,
-                    season = Season.fromDto(dto.season!!),
-                    show = Show.fromDto(dto.show!!),
+                    season = Season.fromDto(requireNotNull(dto.season)),
+                    show = Show.fromDto(requireNotNull(dto.show)),
                     listedAt = dto.listedAt.toInstant(),
                     userRating = null,
                 )
             }
             MediaType.Episode.value -> {
-                val show = Show.fromDto(dto.show!!)
-                val episode = Episode.fromDto(dto.episode!!)
+                val show = Show.fromDto(requireNotNull(dto.show))
+                val episode = Episode.fromDto(requireNotNull(dto.episode))
                 CustomListItem.EpisodeItem(
                     itemId = dto.id,
                     rank = dto.rank,

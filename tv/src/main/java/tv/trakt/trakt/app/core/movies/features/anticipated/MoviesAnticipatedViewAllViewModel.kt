@@ -2,6 +2,7 @@ package tv.trakt.trakt.app.core.movies.features.anticipated
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.plus
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentList
@@ -14,8 +15,11 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.movies.MoviesConfig.MOVIES_PAGE_LIMIT
 import tv.trakt.trakt.app.core.movies.usecase.GetAnticipatedMoviesUseCase
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
+import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.discover.DiscoverItem
 
+@Suppress("UNCHECKED_CAST")
 internal class MoviesAnticipatedViewAllViewModel(
     private val getItemsUseCase: GetAnticipatedMoviesUseCase,
     private val collectionStateProvider: CollectionStateProvider,
@@ -102,13 +106,13 @@ internal class MoviesAnticipatedViewAllViewModel(
         moviesState,
         collectionStateProvider.stateFlow,
         errorState,
-    ) { s1, s2, s3, s4, s5 ->
+    ) { state ->
         MoviesAnticipatedViewAllState(
-            isLoading = s1,
-            isLoadingPage = s2,
-            movies = s3,
-            collection = s4,
-            error = s5,
+            isLoading = state[0] as Boolean,
+            isLoadingPage = state[1] as Boolean,
+            movies = state[2] as ImmutableList<DiscoverItem.MovieItem>?,
+            collection = state[3] as UserCollectionState,
+            error = state[4] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

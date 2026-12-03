@@ -105,7 +105,7 @@ private fun TvPlexPlayerAudioContent(
             horizontalAlignment = Alignment.Start,
             verticalArrangement = spacedBy(8.dp),
             modifier = Modifier
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState(), overscrollEffect = null)
                 .padding(top = 8.dp, bottom = 16.dp)
                 .focusGroup()
                 .focusRequester(focusRequester)

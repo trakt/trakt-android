@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.lists.model.CustomListItem
@@ -42,7 +43,6 @@ import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
 import tv.trakt.trakt.ui.components.dateselection.DateSelectionSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun ListItemContextView(
@@ -289,7 +289,7 @@ private fun Preview() {
                 episode = PreviewData.episode1,
                 itemId = 1,
                 rank = 1,
-                listedAt = Instant.now(),
+                listedAt = nowUtcInstant(),
             ),
             state = ListItemContextState(isAuthenticated = true),
             removable = true,

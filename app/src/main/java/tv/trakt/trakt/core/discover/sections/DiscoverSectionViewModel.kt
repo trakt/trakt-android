@@ -182,27 +182,27 @@ internal class DiscoverSectionViewModel(
 private fun DiscoverSection.collapsingKey(mode: MediaMode): CollapsingKey {
     return when (this) {
         DiscoverSection.Trending -> when (mode) {
-            Media -> CollapsingKey.DISCOVER_MEDIA_TRENDING
-            Shows -> CollapsingKey.DISCOVER_SHOWS_TRENDING
-            Movies -> CollapsingKey.DISCOVER_MOVIES_TRENDING
+            Media -> CollapsingKey.DiscoverMediaTrending
+            Shows -> CollapsingKey.DiscoverShowsTrending
+            Movies -> CollapsingKey.DiscoverMoviesTrending
         }
 
         DiscoverSection.Popular -> when (mode) {
-            Media -> CollapsingKey.DISCOVER_MEDIA_POPULAR
-            Shows -> CollapsingKey.DISCOVER_SHOWS_POPULAR
-            Movies -> CollapsingKey.DISCOVER_MOVIES_POPULAR
+            Media -> CollapsingKey.DiscoverMediaPopular
+            Shows -> CollapsingKey.DiscoverShowsPopular
+            Movies -> CollapsingKey.DiscoverMoviesPopular
         }
 
         DiscoverSection.Anticipated -> when (mode) {
-            Media -> CollapsingKey.DISCOVER_MEDIA_ANTICIPATED
-            Shows -> CollapsingKey.DISCOVER_SHOWS_ANTICIPATED
-            Movies -> CollapsingKey.DISCOVER_MOVIES_ANTICIPATED
+            Media -> CollapsingKey.DiscoverMediaAnticipated
+            Shows -> CollapsingKey.DiscoverShowsAnticipated
+            Movies -> CollapsingKey.DiscoverMoviesAnticipated
         }
 
         DiscoverSection.Recommended -> when (mode) {
-            Media -> CollapsingKey.DISCOVER_MEDIA_RECOMMENDED
-            Shows -> CollapsingKey.DISCOVER_SHOWS_RECOMMENDED
-            Movies -> CollapsingKey.DISCOVER_MOVIES_RECOMMENDED
+            Media -> CollapsingKey.DiscoverMediaRecommended
+            Shows -> CollapsingKey.DiscoverShowsRecommended
+            Movies -> CollapsingKey.DiscoverMoviesRecommended
         }
     }
 }

@@ -35,6 +35,9 @@ areas such as `analytics.*` calls, so still read by area:
 - Gradle (`build.gradle.kts`, `settings.gradle.kts`,
   `gradle/libs.versions.toml`, `buildSrc/`, `build-logic/`), new external
   deps: `packages.md`
+- Lint rules and checks (`lint/**`: `lint/detekt.yml`, custom detekt rules,
+  Konsist tests, `lint/detekt-baseline.xml`), adding, changing or switching
+  off a check: `packages.md`
 - Analytics events, screen views, the `Analytics` interface and backends
   (`common/.../firebase/analytics/`, any `analytics.*` call): `analytics.md`
 - Preview features and feature flags (`core/featureflags/`, `FeatureFlag`,

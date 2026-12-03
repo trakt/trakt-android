@@ -1,15 +1,10 @@
 package tv.trakt.trakt.core.summary.shows.features.seasons.all
 
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import kotlinx.collections.immutable.ImmutableMap
-import kotlinx.collections.immutable.persistentMapOf
-import kotlinx.collections.immutable.toImmutableList
-import kotlinx.collections.immutable.toImmutableMap
-import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -36,14 +31,11 @@ import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.core.user.usecases.ratings.LoadUserRatingsUseCase
 import tv.trakt.trakt.common.data.local.EpisodeLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
-import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.StringResource
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
-import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableSet
-import tv.trakt.trakt.common.helpers.extensions.asyncMap
 import tv.trakt.trakt.common.helpers.extensions.isNotNull
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
@@ -64,8 +56,12 @@ import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslatio
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
 import tv.trakt.trakt.core.comments.model.CommentsFilter
 import tv.trakt.trakt.core.comments.usecases.GetCommentsLanguageUseCase
-import tv.trakt.trakt.core.summary.shows.features.seasons.all.helpers.SeasonRatingController
-import tv.trakt.trakt.core.summary.shows.features.seasons.all.helpers.SeasonReactionsController
+import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
+import tv.trakt.trakt.core.reactions.usecases.ScheduleCommentReactionUseCase
+import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonCommentsController
+import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonHistoryController
+import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonRatingController
+import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonReactionsController
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.navigation.AllShowSeasonsDestination
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.usecases.GetSeasonCommentsUseCase
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.usecases.GetSeasonPeopleUseCase
@@ -79,13 +75,13 @@ import tv.trakt.trakt.core.summary.shows.features.seasons.usecases.GetShowSeason
 import tv.trakt.trakt.core.summary.shows.usecases.GetShowDetailsUseCase
 import tv.trakt.trakt.core.sync.usecases.UpdateEpisodeHistoryUseCase
 import tv.trakt.trakt.core.user.usecases.reactions.LoadUserReactionsUseCase
-import tv.trakt.trakt.resources.R
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class AllShowSeasonsViewModel(
     savedStateHandle: SavedStateHandle,
-    private val appContext: Context,
+    private val scheduleReactionUseCase: ScheduleCommentReactionUseCase,
+    private val scheduleRatingUseCase: ScheduleRatingUseCase,
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getSeasonsUseCase: GetShowSeasonsUseCase,
     private val getSeasonsPeopleUseCase: GetSeasonPeopleUseCase,
@@ -103,31 +99,27 @@ internal class AllShowSeasonsViewModel(
     private val analytics: Analytics,
     private val translationsStore: CommentTranslationsStore,
 ) : ViewModel() {
-    private val initialState = AllShowSeasonsState()
-    private val origin = ChangeOrigin.unique()
-
     private val destination = savedStateHandle.toRoute<AllShowSeasonsDestination>()
     private val showId = destination.showId.toTraktId()
 
-    private val backgroundState = MutableStateFlow(destination.backgroundUrl)
+    private val initialState = AllShowSeasonsState(backgroundUrl = destination.backgroundUrl)
+    private val origin = ChangeOrigin.unique()
+
+    private val backgroundState = MutableStateFlow(initialState.backgroundUrl)
     private val userState = MutableStateFlow(initialState.user)
     private val showState = MutableStateFlow(initialState.show)
     private val modeState = MutableStateFlow(initialState.mode)
     private val peopleModeState = MutableStateFlow(initialState.peopleMode)
-    private val commentsFilterState = MutableStateFlow(initialState.commentsMode)
-    private val commentsLanguageState = MutableStateFlow(initialState.commentsLanguage)
     private val itemsState = MutableStateFlow(initialState.items)
     private val loadingState = MutableStateFlow(initialState.loading)
-    private val loadingEpisodeState = MutableStateFlow(initialState.loadingEpisode)
-    private val loadingSeasonState = MutableStateFlow(initialState.loadingSeason)
-    private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)
+    private val navigateEpisodeState = MutableStateFlow(initialState.navigateEpisode)
     private val infoState = MutableStateFlow(initialState.info)
     private val errorState = MutableStateFlow(initialState.error)
     private val watchedUntilPromptState = MutableStateFlow(initialState.watchedUntilPrompt)
 
     private val reactions = SeasonReactionsController(
         scope = viewModelScope,
-        appContext = appContext,
+        scheduleReactionUseCase = scheduleReactionUseCase,
         getCommentReactionsUseCase = getCommentReactionsUseCase,
         loadUserReactionsUseCase = loadUserReactionsUseCase,
         sessionManager = sessionManager,
@@ -136,16 +128,39 @@ internal class AllShowSeasonsViewModel(
 
     private val rating = SeasonRatingController(
         scope = viewModelScope,
-        appContext = appContext,
+        scheduleRatingUseCase = scheduleRatingUseCase,
         loadUserRatingsUseCase = loadUserRatingsUseCase,
         sessionManager = sessionManager,
         dataChanges = dataChanges,
         currentSeason = { itemsState.value.selectedSeason },
     )
 
+    private val history = SeasonHistoryController(
+        scope = viewModelScope,
+        sessionManager = sessionManager,
+        loadUserProgressUseCase = loadUserProgressUseCase,
+        updateEpisodeHistoryUseCase = updateEpisodeHistoryUseCase,
+        analytics = analytics,
+        showId = showId,
+        origin = origin,
+        itemsState = itemsState,
+        onInfo = { info -> infoState.update { info } },
+        onError = { error -> errorState.update { error } },
+        onWatchedUntilPrompt = { episode -> watchedUntilPromptState.update { episode } },
+    )
+
+    private val comments = SeasonCommentsController(
+        scope = viewModelScope,
+        getSeasonCommentsUseCase = getSeasonCommentsUseCase,
+        getCommentsLanguageUseCase = getCommentsLanguageUseCase,
+        getCommentRepliesUseCase = getCommentRepliesUseCase,
+        showId = showId,
+        itemsState = itemsState,
+        currentMode = { modeState.value },
+        currentUser = { userState.value },
+    )
+
     private var seasonPeopleJob: Job? = null
-    private var seasonCommentsJob: Job? = null
-    private var seasonRepliesJob: Job? = null
 
     init {
         loadData()
@@ -236,8 +251,8 @@ internal class AllShowSeasonsViewModel(
 
     fun loadSeason(season: SeasonItem) {
         if (
-            loadingEpisodeState.value.isLoading ||
-            loadingSeasonState.value.isLoading ||
+            history.loadingEpisode.value.isLoading ||
+            history.loadingSeason.value.isLoading ||
             itemsState.value.isSeasonLoading ||
             season.season.number == itemsState.value.selectedSeason?.number
         ) {
@@ -345,101 +360,38 @@ internal class AllShowSeasonsViewModel(
     fun loadSeasonComments(
         season: Season,
         clear: Boolean,
+    ) = comments.loadSeasonComments(season = season, clear = clear)
+
+    fun loadSeasonCommentReplies(commentId: Int) = comments.loadSeasonCommentReplies(commentId)
+
+    fun setCommentsLanguage(language: String?) = comments.setCommentsLanguage(language)
+
+    fun setCommentsFilter(filter: CommentsFilter) = comments.setCommentsFilter(filter)
+
+    fun addToWatched(
+        episode: Episode,
+        customDate: DateSelectionResult? = null,
     ) {
-        if (modeState.value != SeasonsMode.Reviews) {
-            return
-        }
-
-        seasonCommentsJob?.cancel()
-        seasonCommentsJob = viewModelScope.launch {
-            try {
-                itemsState.update {
-                    if (clear) {
-                        it.copy(
-                            selectedSeasonComments = EmptyImmutableList,
-                            selectedSeasonReplies = persistentMapOf(),
-                            selectedSeasonRepliesLoading = EmptyImmutableSet,
-                            isSeasonCommentsLoading = true,
-                        )
-                    } else {
-                        it.copy(
-                            isSeasonCommentsLoading = true,
-                        )
-                    }
-                }
-
-                val comments = getSeasonCommentsUseCase.getComments(
-                    showId = showId,
-                    season = season.number,
-                    user = userState.value,
-                    filter = commentsFilterState.value,
-                    language = loadCommentsLanguage(),
-                )
-
-                itemsState.update {
-                    it.copy(
-                        selectedSeasonComments = comments,
-                    )
-                }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.recordError(error)
-                }
-            } finally {
-                seasonCommentsJob = null
-                itemsState.update {
-                    it.copy(
-                        isSeasonCommentsLoading = false,
-                    )
-                }
-            }
-        }
+        if (loadingState.value.isLoading) return
+        history.addToWatched(episode, customDate)
     }
 
-    fun loadSeasonCommentReplies(commentId: Int) {
-        // Already loading replies.
-        if (seasonRepliesJob?.isActive == true) {
-            return
-        }
+    fun addToWatched(
+        season: ShowSeasons,
+        customDate: DateSelectionResult? = null,
+    ) {
+        if (loadingState.value.isLoading) return
+        history.addToWatched(season, customDate)
+    }
 
-        // Replies already loaded for this comment: collapse them.
-        if (itemsState.value.selectedSeasonReplies.containsKey(commentId)) {
-            itemsState.update {
-                val mutable = it.selectedSeasonReplies.toMutableMap()
-                mutable.remove(commentId)
-                it.copy(selectedSeasonReplies = mutable.toImmutableMap())
-            }
-            return
-        }
+    fun removeFromWatched(episode: Episode) {
+        if (loadingState.value.isLoading) return
+        history.removeFromWatched(episode)
+    }
 
-        seasonRepliesJob = viewModelScope.launch {
-            try {
-                itemsState.update {
-                    val mutable = it.selectedSeasonRepliesLoading.toMutableSet()
-                    mutable.add(commentId)
-                    it.copy(selectedSeasonRepliesLoading = mutable.toImmutableSet())
-                }
-
-                val replies = getCommentRepliesUseCase.getCommentReplies(commentId)
-
-                itemsState.update {
-                    val mutable = it.selectedSeasonReplies.toMutableMap()
-                    mutable[commentId] = replies
-                    it.copy(selectedSeasonReplies = mutable.toImmutableMap())
-                }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.recordError(error)
-                }
-            } finally {
-                seasonRepliesJob = null
-                itemsState.update {
-                    val mutable = it.selectedSeasonRepliesLoading.toMutableSet()
-                    mutable.remove(commentId)
-                    it.copy(selectedSeasonRepliesLoading = mutable.toImmutableSet())
-                }
-            }
-        }
+    fun removeFromWatched(season: Season) {
+        if (loadingState.value.isLoading) return
+        history.removeFromWatched(season)
     }
 
     fun logSpoilerReveal() {
@@ -506,293 +458,19 @@ internal class AllShowSeasonsViewModel(
         peopleModeState.update { peopleMode }
     }
 
-    private suspend fun loadCommentsLanguage(): String? {
-        val language = getCommentsLanguageUseCase.getLanguage()
-        commentsLanguageState.update { language }
-        return language
-    }
-
-    fun setCommentsLanguage(language: String?) {
-        if (itemsState.value.isSeasonCommentsLoading || commentsLanguageState.value == language) {
-            return
-        }
-
-        viewModelScope.launch {
-            getCommentsLanguageUseCase.setLanguage(language)
-            commentsLanguageState.update { language }
-            itemsState.value.selectedSeason?.let {
-                loadSeasonComments(
-                    season = it,
-                    clear = true,
-                )
-            }
-        }
-    }
-
-    fun setCommentsFilter(filter: CommentsFilter) {
-        if (commentsFilterState.value == filter) {
-            return
-        }
-
-        commentsFilterState.update { filter }
-        itemsState.value.selectedSeason?.let {
-            loadSeasonComments(
-                season = it,
-                clear = true,
-            )
-        }
-    }
-
-    fun addToWatched(
-        episode: Episode,
-        customDate: DateSelectionResult? = null,
-    ) {
-        if (loadingState.value.isLoading ||
-            loadingEpisodeState.value.isLoading ||
-            loadingSeasonState.value.isLoading
-        ) {
-            return
-        }
-
-        val promptWatchedUntil = itemsState.value.shouldPromptWatchedUntil(episode)
-
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) return@launch
-
-            try {
-                loadingEpisodeState.update { Loading }
-                setLoadingEpisode(episode)
-
-                updateEpisodeHistoryUseCase.addToHistory(
-                    episodeId = episode.ids.trakt,
-                    customDate = customDate,
-                    origin = origin,
-                )
-                val progress = loadUserProgressUseCase.loadLocalShows()
-                    .firstOrNull { it.showId == showId }
-
-                itemsState.update {
-                    it.copy(
-                        seasons = markWatchedSeasons(
-                            inputSeasons = it.seasons,
-                            progress = progress?.seasons,
-                        ),
-                        selectedSeasonEpisodes = markWatchedEpisodes(
-                            inputEpisodes = itemsState.value.selectedSeasonEpisodes,
-                            progress = progress?.seasons,
-                            checkable = true,
-                        ),
-                    )
-                }
-
-                if (promptWatchedUntil) {
-                    watchedUntilPromptState.update { episode }
-                }
-
-                infoState.update { DynamicStringResource(R.string.text_info_history_added) }
-                analytics.progress.logAddWatchedMedia(
-                    mediaType = "episode",
-                    source = "all_show_seasons_screen",
-                    date = customDate?.analyticsStrings,
-                )
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    errorState.update { error }
-                    Timber.recordError(error)
-                }
-            } finally {
-                loadingEpisodeState.update { Done }
-            }
-        }
-    }
-
-    fun addToWatched(
-        season: ShowSeasons,
-        customDate: DateSelectionResult? = null,
-    ) {
-        if (loadingState.value.isLoading ||
-            loadingEpisodeState.value.isLoading ||
-            loadingSeasonState.value.isLoading
-        ) {
-            return
-        }
-
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) return@launch
-
-            try {
-                loadingSeasonState.update { Loading }
-
-                val episodesToAdd = season.selectedSeasonEpisodes
-                    .filter { !it.isWatched && it.episode.isReleased }
-                    .map { it.episode.ids.trakt }
-
-                updateEpisodeHistoryUseCase.addToHistory(
-                    episodeIds = episodesToAdd,
-                    customDate = customDate,
-                    origin = origin,
-                )
-                val progress = loadUserProgressUseCase.loadLocalShows()
-                    .firstOrNull { it.showId == showId }
-
-                itemsState.update {
-                    it.copy(
-                        seasons = markWatchedSeasons(
-                            inputSeasons = it.seasons,
-                            progress = progress?.seasons,
-                        ),
-                        selectedSeasonEpisodes = markWatchedEpisodes(
-                            inputEpisodes = itemsState.value.selectedSeasonEpisodes,
-                            progress = progress?.seasons,
-                            checkable = true,
-                        ),
-                    )
-                }
-
-                infoState.update { DynamicStringResource(R.string.text_info_history_added) }
-                analytics.progress.logAddWatchedMedia(
-                    mediaType = "season",
-                    source = "all_show_seasons_screen",
-                    date = customDate?.analyticsStrings,
-                )
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    errorState.update { error }
-                    Timber.recordError(error)
-                }
-            } finally {
-                loadingSeasonState.update { Done }
-            }
-        }
-    }
-
-    fun removeFromWatched(episode: Episode) {
-        if (loadingState.value.isLoading ||
-            loadingEpisodeState.value.isLoading ||
-            loadingSeasonState.value.isLoading
-        ) {
-            return
-        }
-
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) return@launch
-
-            try {
-                loadingEpisodeState.update { Loading }
-                setLoadingEpisode(episode)
-
-                updateEpisodeHistoryUseCase.removeEpisodeFromHistory(
-                    episodeId = episode.ids.trakt.value,
-                    origin = origin,
-                )
-                val progress = loadUserProgressUseCase.loadLocalShows()
-                    .firstOrNull { it.showId == showId }
-
-                itemsState.update {
-                    it.copy(
-                        seasons = markWatchedSeasons(
-                            inputSeasons = it.seasons,
-                            progress = progress?.seasons,
-                        ),
-                        selectedSeasonEpisodes = markWatchedEpisodes(
-                            inputEpisodes = itemsState.value.selectedSeasonEpisodes,
-                            progress = progress?.seasons,
-                            checkable = true,
-                        ),
-                    )
-                }
-
-                infoState.update { DynamicStringResource(R.string.text_info_history_removed) }
-                analytics.progress.logRemoveWatchedMedia(
-                    mediaType = "episode",
-                    source = "all_show_seasons_screen",
-                )
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    errorState.update { error }
-                    Timber.recordError(error)
-                }
-            } finally {
-                loadingEpisodeState.update { Done }
-            }
-        }
-    }
-
-    fun removeFromWatched(season: Season) {
-        if (loadingState.value.isLoading ||
-            loadingEpisodeState.value.isLoading ||
-            loadingSeasonState.value.isLoading
-        ) {
-            return
-        }
-
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) return@launch
-
-            try {
-                loadingSeasonState.update { Loading }
-
-                updateEpisodeHistoryUseCase.removeSeasonFromHistory(
-                    seasonId = season.ids.trakt.value,
-                    origin = origin,
-                )
-                val progress = loadUserProgressUseCase.loadLocalShows()
-                    .firstOrNull { it.showId == showId }
-
-                itemsState.update {
-                    it.copy(
-                        seasons = markWatchedSeasons(
-                            inputSeasons = it.seasons,
-                            progress = progress?.seasons,
-                        ),
-                        selectedSeasonEpisodes = markWatchedEpisodes(
-                            inputEpisodes = itemsState.value.selectedSeasonEpisodes,
-                            progress = progress?.seasons,
-                            checkable = true,
-                        ),
-                    )
-                }
-
-                infoState.update { DynamicStringResource(R.string.text_info_history_removed) }
-                analytics.progress.logRemoveWatchedMedia(
-                    mediaType = "season",
-                    source = "all_show_seasons_screen",
-                )
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    errorState.update { error }
-                    Timber.recordError(error)
-                }
-            } finally {
-                loadingSeasonState.update { Done }
-            }
-        }
-    }
-
     fun navigateToEpisode(episode: Episode) {
         if (loadingState.value.isLoading ||
-            loadingEpisodeState.value.isLoading ||
-            loadingSeasonState.value.isLoading
+            history.loadingEpisode.value.isLoading ||
+            history.loadingSeason.value.isLoading
         ) {
             return
         }
 
         viewModelScope.launch {
             episodeLocalSource.upsertEpisodes(listOf(episode))
-            navigateEpisode.update {
+            navigateEpisodeState.update {
                 Pair(showId, episode)
             }
-        }
-    }
-
-    private suspend fun setLoadingEpisode(episode: Episode) {
-        itemsState.update {
-            it.copy(
-                selectedSeasonEpisodes = it.selectedSeasonEpisodes
-                    .asyncMap { e ->
-                        e.copy(isLoading = episode.ids.trakt == e.episode.ids.trakt)
-                    }.toImmutableList(),
-            )
         }
     }
 
@@ -805,7 +483,7 @@ internal class AllShowSeasonsViewModel(
     }
 
     fun clearNavigation() {
-        navigateEpisode.update { null }
+        navigateEpisodeState.update { null }
     }
 
     fun clearWatchedUntilPrompt() {
@@ -818,19 +496,19 @@ internal class AllShowSeasonsViewModel(
         userState,
         modeState,
         peopleModeState,
-        commentsFilterState,
+        comments.filter,
         backgroundState,
         itemsState,
         loadingState,
-        loadingEpisodeState,
-        loadingSeasonState,
-        navigateEpisode,
+        history.loadingEpisode,
+        history.loadingSeason,
+        navigateEpisodeState,
         infoState,
         errorState,
         reactions.commentReactions,
         reactions.userReactions,
         rating.rating,
-        commentsLanguageState,
+        comments.language,
         translationsStore.translations,
         watchedUntilPromptState,
     ) { state ->
@@ -858,7 +536,7 @@ internal class AllShowSeasonsViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = AllShowSeasonsState(backgroundUrl = destination.backgroundUrl),
+        initialValue = initialState,
     )
 
     val events: Flow<CommentTranslationEvent>

@@ -41,7 +41,7 @@ internal fun GenericErrorView(
     ) {
         Icon(
             imageVector = Icons.Rounded.Warning,
-            contentDescription = "Warning",
+            contentDescription = null,
             tint = TraktTheme.colors.accent,
             modifier = Modifier
                 .size(72.dp)
@@ -61,7 +61,7 @@ internal fun GenericErrorView(
             textAlign = TextAlign.Center,
         )
         Text(
-            text = "Code: ${error.message ?: "Unknown error."}",
+            text = stringResource(R.string.text_error_code, error.message ?: stringResource(R.string.text_unknown)),
             color = TraktTheme.colors.textSecondary,
             style = TraktTheme.typography.heading6,
             textAlign = TextAlign.Center,

@@ -32,6 +32,8 @@ import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Text
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 
+// Invisible placeholder text that only reserves the line height.
+@Suppress("HardcodedComposeText")
 @Composable
 internal fun VerticalMediaSkeletonCard(
     modifier: Modifier = Modifier,

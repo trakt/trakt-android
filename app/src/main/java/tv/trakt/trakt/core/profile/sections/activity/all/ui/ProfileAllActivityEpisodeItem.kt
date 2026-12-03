@@ -19,15 +19,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.longDateTimeFormat
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
-import tv.trakt.trakt.common.model.Images.Size.THUMB
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.profile.ProfileRatingItem
 import tv.trakt.trakt.core.home.sections.activity.views.ActivityRateButton
 import tv.trakt.trakt.helpers.extensions.isSpoilerHidden
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.time.Instant
 
 @Composable
 internal fun ProfileAllActivityEpisodeItem(
@@ -44,9 +44,9 @@ internal fun ProfileAllActivityEpisodeItem(
         subtitle = item.episode.seasonEpisodeString(),
         contentImageUrl = item.show.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(THUMB)
-            else -> item.episode.images?.getScreenshotUrl(THUMB)
-                .withFallback(item.episode.images?.getFanartUrl(THUMB))
+            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(Thumb)
+            else -> item.episode.images?.getScreenshotUrl(Thumb)
+                .withFallback(item.episode.images?.getFanartUrl(Thumb))
         },
         onClick = onClick,
         onImageClick = onShowClick,
@@ -79,7 +79,6 @@ internal fun ProfileAllActivityEpisodeItem(
                     val rating = remember(item) { item.userRating }
                     ActivityRateButton(
                         rating = rating,
-                        title = item.show.title,
                         onRateClick = onRateClick,
                         modifier = Modifier.offset(x = 4.dp, y = 4.dp),
                     )
@@ -98,7 +97,7 @@ private fun Preview() {
         ProfileAllActivityEpisodeItem(
             item = ProfileRatingItem.EpisodeItem(
                 rating = 3,
-                ratedAt = Instant.now(),
+                ratedAt = nowUtcInstant(),
                 show = PreviewData.show1,
                 episode = PreviewData.episode1,
             ),

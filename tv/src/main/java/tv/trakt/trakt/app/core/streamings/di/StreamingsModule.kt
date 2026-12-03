@@ -5,7 +5,9 @@ import android.provider.Settings
 import androidx.lifecycle.SavedStateHandle
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
+import tv.trakt.trakt.app.core.player.plex.TvPlexPlayerViewModel
 import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient
 import tv.trakt.trakt.app.core.streamings.AllStreamingsViewModel
 
@@ -20,6 +22,8 @@ internal val plexDataModule = module {
                 .orEmpty(),
         )
     }
+
+    viewModelOf(::TvPlexPlayerViewModel)
 }
 
 internal val allStreamingsModule = module {

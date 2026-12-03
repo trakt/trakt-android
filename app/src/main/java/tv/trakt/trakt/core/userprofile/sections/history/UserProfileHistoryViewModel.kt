@@ -38,7 +38,7 @@ internal class UserProfileHistoryViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.USER_PROFILE_HISTORY,
+        key = CollapsingKey.UserProfileHistory,
     )
 
     init {

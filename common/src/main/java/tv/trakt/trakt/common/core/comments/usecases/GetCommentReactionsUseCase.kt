@@ -5,9 +5,6 @@ import tv.trakt.trakt.common.data.remote.CommentsRemoteSource
 import tv.trakt.trakt.common.model.reactions.Reaction
 import tv.trakt.trakt.common.model.reactions.ReactionsSummary
 
-private val supportedReactions = Reaction.entries
-    .map { it.name.uppercase() }
-
 class GetCommentReactionsUseCase(
     private val remoteSource: CommentsRemoteSource,
 ) {
@@ -16,8 +13,8 @@ class GetCommentReactionsUseCase(
         return ReactionsSummary(
             reactionsCount = remoteReactions.reactionCount,
             distribution = remoteReactions.distribution
-                .filterKeys { supportedReactions.contains(it.uppercase()) }
-                .mapKeys { Reaction.valueOf(it.key.uppercase()) }
+                .mapNotNull { (type, count) -> Reaction.fromValue(type)?.let { it to count } }
+                .toMap()
                 .toImmutableMap(),
         )
     }

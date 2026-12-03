@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -15,6 +14,7 @@ import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -25,6 +25,7 @@ import tv.trakt.trakt.core.home.sections.upnext.usecases.DropPlaybackUseCase
 import tv.trakt.trakt.core.sync.usecases.UpdateMovieHistoryUseCase
 import tv.trakt.trakt.core.sync.usecases.UpdateShowHistoryUseCase
 
+@Suppress("UNCHECKED_CAST")
 internal class UpNextItemContextViewModel(
     private val updateShowHistoryUseCase: UpdateShowHistoryUseCase,
     private val updateMovieHistoryUseCase: UpdateMovieHistoryUseCase,
@@ -156,15 +157,15 @@ internal class UpNextItemContextViewModel(
         return loadingWatchedState.value.isLoading || loadingDropState.value.isLoading
     }
 
-    val state: StateFlow<UpNextItemContextState> = combine(
+    val state = combine(
         loadingWatchedState,
         loadingDropState,
         errorState,
-    ) { s1, s2, s3 ->
+    ) { state ->
         UpNextItemContextState(
-            loadingWatched = s1,
-            loadingDrop = s2,
-            error = s3,
+            loadingWatched = state[0] as LoadingState,
+            loadingDrop = state[1] as LoadingState,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

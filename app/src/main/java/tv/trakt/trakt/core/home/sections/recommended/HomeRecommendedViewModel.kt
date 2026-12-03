@@ -62,9 +62,9 @@ internal class HomeRecommendedViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                Media -> CollapsingKey.DISCOVER_MEDIA_RECOMMENDED
-                Shows -> CollapsingKey.DISCOVER_SHOWS_RECOMMENDED
-                Movies -> CollapsingKey.DISCOVER_MOVIES_RECOMMENDED
+                Media -> CollapsingKey.DiscoverMediaRecommended
+                Shows -> CollapsingKey.DiscoverShowsRecommended
+                Movies -> CollapsingKey.DiscoverMoviesRecommended
             }
         },
     )

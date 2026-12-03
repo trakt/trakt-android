@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.SEASONAL_THEME
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
-import java.time.LocalDate
 
 internal class SeasonalThemeUseCase(
     private val dataStore: DataStore<Preferences>,
@@ -80,7 +80,7 @@ internal class SeasonalThemeUseCase(
         prefix: String,
         season: SeasonalTheme,
     ): Preferences.Key<Boolean> {
-        val year = season.seasonYear(LocalDate.now())
+        val year = season.seasonYear(nowLocalDay())
         return booleanPreferencesKey("${prefix}_${season.remoteValue}_$year")
     }
 }

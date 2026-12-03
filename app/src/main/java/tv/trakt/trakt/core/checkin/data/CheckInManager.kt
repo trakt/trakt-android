@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.checkin.data
 
-import android.content.Context
 import kotlinx.coroutines.flow.Flow
 import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
 import tv.trakt.trakt.common.model.SeasonEpisode
@@ -11,17 +10,15 @@ internal interface CheckInManager {
     suspend fun startMovie(
         movieId: TraktId,
         origin: ChangeOrigin? = null,
-        context: Context,
     )
 
     suspend fun startEpisode(
         showId: TraktId,
         seasonEpisode: SeasonEpisode,
         origin: ChangeOrigin? = null,
-        context: Context,
     )
 
-    suspend fun checkActive(context: Context)
+    suspend fun checkActive()
 
     fun isActive(): Boolean
 
@@ -29,10 +26,7 @@ internal interface CheckInManager {
 
     fun observe(): Flow<CheckInState>
 
-    suspend fun stop(
-        origin: ChangeOrigin? = null,
-        context: Context,
-    )
+    suspend fun stop(origin: ChangeOrigin? = null)
 
-    suspend fun finish(context: Context)
+    suspend fun finish()
 }

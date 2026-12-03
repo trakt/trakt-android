@@ -2,13 +2,11 @@
 
 package tv.trakt.trakt.core.comments.features.details
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -23,7 +21,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
-import tv.trakt.trakt.common.core.comments.usecases.GetCommentReactionsUseCase
 import tv.trakt.trakt.common.core.comments.usecases.GetCommentRepliesUseCase
 import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
@@ -44,11 +41,7 @@ import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslatio
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
 import tv.trakt.trakt.core.reactions.CommentReactionsDelegate
 import tv.trakt.trakt.core.reactions.data.ReactionSource
-import tv.trakt.trakt.core.reactions.data.work.DeleteReactionWorker
-import tv.trakt.trakt.core.reactions.data.work.PostReactionWorker
-import tv.trakt.trakt.core.user.usecases.reactions.LoadUserReactionsUseCase
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 internal class CommentDetailsViewModel(
     private val comment: Comment,
@@ -63,7 +56,7 @@ internal class CommentDetailsViewModel(
     private val origin = ChangeOrigin.unique()
 
     private val commentState = MutableStateFlow(comment)
-    private val commentReplies = MutableStateFlow(initialState.replies)
+    private val repliesState = MutableStateFlow(initialState.replies)
     private val userState = MutableStateFlow(initialState.user)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
@@ -110,7 +103,7 @@ internal class CommentDetailsViewModel(
                     val replies = repliesAsync.await()
                     userReactionsAsync.await()
 
-                    commentReplies.update { replies }
+                    repliesState.update { replies }
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -142,7 +135,7 @@ internal class CommentDetailsViewModel(
     }
 
     fun addReply(comment: Comment) {
-        commentReplies.update { current ->
+        repliesState.update { current ->
             val mutable = current?.toMutableList() ?: mutableListOf()
             mutable.add(comment)
             mutable.toImmutableList()
@@ -152,7 +145,7 @@ internal class CommentDetailsViewModel(
     }
 
     fun deleteReply(replyId: Int) {
-        commentReplies.update { current ->
+        repliesState.update { current ->
             current?.filterNot { it.id == replyId }?.toImmutableList()
         }
 
@@ -172,7 +165,7 @@ internal class CommentDetailsViewModel(
 
     val state = combine(
         commentState,
-        commentReplies,
+        repliesState,
         reactions.summaries,
         reactions.userReactions,
         userState,

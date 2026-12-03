@@ -41,6 +41,7 @@ import tv.trakt.trakt.app.core.details.episode.usecases.streamings.GetPlexUseCas
 import tv.trakt.trakt.app.core.details.ui.dateselection.DateSelectionMenu
 import tv.trakt.trakt.app.core.player.plex.TvPlexPlayerActivity
 import tv.trakt.trakt.app.ui.theme.TraktTheme
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.openPlexLink
 import tv.trakt.trakt.common.helpers.extensions.openWatchNowLink
 import tv.trakt.trakt.common.model.DateSelectionResult
@@ -53,7 +54,6 @@ import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.ui.theme.colors.Purple500
 import tv.trakt.trakt.resources.R
-import java.time.ZonedDateTime
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -450,7 +450,7 @@ private fun previewHistoryItem(): SyncHistoryEpisodeItem {
     val rating = Rating(rating = 8F, votes = 100)
     return SyncHistoryEpisodeItem(
         id = 1,
-        watchedAt = ZonedDateTime.now(),
+        watchedAt = nowLocal(),
         episode = Episode(
             ids = ids,
             type = null,

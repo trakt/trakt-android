@@ -9,7 +9,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -32,6 +31,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import coil3.compose.AsyncImagePainter
 import coil3.compose.rememberAsyncImagePainter
@@ -92,19 +92,19 @@ internal fun LivingPosterStage(
         .mapNotNull { item -> item.maskUrl?.let { item.key to it } }
         .associate { (itemKey, url) -> key(itemKey) { itemKey to rememberLayerPainter(url) } }
 
-    val layerStates = layerPainters.mapValues { (_, painter) -> painter.state.collectAsState().value }
+    val layerStates = layerPainters.mapValues { (_, painter) -> painter.state.collectAsStateWithLifecycle().value }
     val layersLoaded = layerStates.values.all { it is AsyncImagePainter.State.Success }
-    val maskStates = maskPainters.mapValues { (_, painter) -> painter.state.collectAsState().value }
+    val maskStates = maskPainters.mapValues { (_, painter) -> painter.state.collectAsStateWithLifecycle().value }
     val masksSettled = maskStates.values.all {
         it is AsyncImagePainter.State.Success || it is AsyncImagePainter.State.Error
     }
     val readyMasks = maskPainters.filterKeys { maskStates[it] is AsyncImagePainter.State.Success }
-    val shadowStates = shadowPainters.mapValues { (_, painter) -> painter.state.collectAsState().value }
+    val shadowStates = shadowPainters.mapValues { (_, painter) -> painter.state.collectAsStateWithLifecycle().value }
     val readyShadows = shadowPainters.filterKeys { shadowStates[it] is AsyncImagePainter.State.Success }
 
     val motionMapUrl = remember(stack) { stack.firstNotNullOfOrNull { it.motion?.mapUrl } }
     val motionMapState = motionMapUrl
-        ?.let { url -> key(url) { rememberLayerPainter(url).state.collectAsState().value } }
+        ?.let { url -> key(url) { rememberLayerPainter(url).state.collectAsStateWithLifecycle().value } }
     val motionMapSettled = motionMapState == null ||
         motionMapState is AsyncImagePainter.State.Success ||
         motionMapState is AsyncImagePainter.State.Error
@@ -268,7 +268,6 @@ private fun DrawScope.drawPainted(
     if (item.isScreen) withLayer(blendMode = BlendMode.Screen) { paintAll() } else paintAll()
 }
 
-/** Draws the moving version of the item at [key], or returns false so the still one is drawn. */
 private fun DrawScope.drawMotion(
     key: String,
     painting: StackPainting,
@@ -318,7 +317,6 @@ private fun ImmutableList<LivingPosterStackItem>.toMotionShaders(): Map<String, 
         .toMap()
 }
 
-/** Samples the background for twinkle placement, only when the poster has stars. */
 @Composable
 private fun rememberSkySample(
     stack: ImmutableList<LivingPosterStackItem>,
@@ -365,7 +363,6 @@ private class LivingPosterMotion {
     var seconds by mutableFloatStateOf(0F)
 }
 
-/** Advances the effect clock and, with [tiltEnabled], follows the gyroscope while the screen is started. */
 @Composable
 private fun rememberLivingPosterMotion(tiltEnabled: Boolean): LivingPosterMotion {
     val motion = remember { LivingPosterMotion() }

@@ -4,7 +4,6 @@
 package tv.trakt.trakt.core.billing
 
 import android.app.Activity
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -16,7 +15,6 @@ import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams.ProductDetailsParams
 import com.android.billingclient.api.BillingFlowParams.newBuilder
 import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.PendingPurchasesParams
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.Purchase.PurchaseState
@@ -33,10 +31,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -53,16 +47,16 @@ import tv.trakt.trakt.core.billing.model.CancelledError
 import tv.trakt.trakt.core.billing.model.InternalVersionError
 import tv.trakt.trakt.core.billing.model.PendingPurchaseProduct
 import tv.trakt.trakt.core.billing.model.VipBillingError
-import tv.trakt.trakt.core.billing.model.VipBillingOffer.MONTHLY_STANDARD
-import tv.trakt.trakt.core.billing.model.VipBillingOffer.MONTHLY_STANDARD_TRIAL
+import tv.trakt.trakt.core.billing.model.VipBillingOffer.MonthlyStandard
+import tv.trakt.trakt.core.billing.model.VipBillingOffer.MonthlyStandardTrial
 import tv.trakt.trakt.core.billing.model.VipBillingProduct
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.billing.model.VipUsageLimit
 import tv.trakt.trakt.core.billing.model.toVipFailureCode
 import tv.trakt.trakt.core.billing.navigation.BillingDestination
+import tv.trakt.trakt.core.billing.usecases.CreateBillingClientUseCase
 import tv.trakt.trakt.core.billing.usecases.GetVipUsageLimitsUseCase
 import tv.trakt.trakt.core.billing.usecases.VerifyPurchaseUseCase
-import kotlin.time.Duration.Companion.milliseconds
 
 private const val VIP_FLOW = "new"
 private const val KEY_OPEN_LOGGED = "vip_open_logged"
@@ -73,7 +67,7 @@ private val AUTO_OPEN_SOURCES = setOf(VipUpsellSource.Onboarding.value, VipUpsel
 internal class BillingViewModel(
     private val savedStateHandle: SavedStateHandle,
     private val analytics: Analytics,
-    private val appContext: Context,
+    private val createBillingClientUseCase: CreateBillingClientUseCase,
     private val sessionManager: SessionManager,
     private val verifyPurchaseUseCase: VerifyPurchaseUseCase,
     private val loadUserUseCase: LoadUserProfileUseCase,
@@ -87,7 +81,7 @@ internal class BillingViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
 
-    private lateinit var billingClient: BillingClient
+    private var billingClient: BillingClient? = null
     private var pendingPurchaseProduct: PendingPurchaseProduct? = null
 
     private val source = savedStateHandle.toRoute<BillingDestination>().source
@@ -103,7 +97,7 @@ internal class BillingViewModel(
                 val error = VipBillingError.fromBillingResponseCode(result.responseCode)
                 logCheckoutOutcome(error)
                 if (error is CancelledError) {
-                    Timber.d("Purchase cancelled by user: ${it.skuId}")
+                    Timber.d("Purchase cancelled by user: %s", it.skuId)
                 } else {
                     handleError(error = error)
                 }
@@ -169,30 +163,22 @@ internal class BillingViewModel(
     }
 
     private fun initPlayBilling() {
-        if (appContext.packageName != "tv.trakt.trakt") {
+        if (!createBillingClientUseCase.isPlayStoreBuild) {
             handleError(InternalVersionError())
             return
         }
 
-        billingClient = BillingClient.newBuilder(appContext)
-            .setListener(purchasesUpdatedListener)
-            .enableAutoServiceReconnection()
-            .enablePendingPurchases(
-                PendingPurchasesParams.newBuilder()
-                    .enableOneTimeProducts()
-                    .build(),
-            )
-            .build()
+        billingClient = createBillingClientUseCase.create(purchasesUpdatedListener)
     }
 
     private fun startPlayBilling() {
-        if (appContext.packageName != "tv.trakt.trakt") {
+        if (!createBillingClientUseCase.isPlayStoreBuild) {
             handleError(InternalVersionError())
             return
         }
 
         loadingState.update { LoadingState.Loading }
-        billingClient.startConnection(billingStateListener)
+        checkNotNull(billingClient).startConnection(billingStateListener)
         Timber.d("Starting Billing Client connection")
     }
 
@@ -200,7 +186,7 @@ internal class BillingViewModel(
         viewModelScope.launch {
             try {
                 val purchasesResult = withContext(Dispatchers.IO) {
-                    billingClient.queryPurchasesAsync(
+                    checkNotNull(billingClient).queryPurchasesAsync(
                         QueryPurchasesParams.newBuilder()
                             .setProductType(ProductType.SUBS)
                             .build(),
@@ -214,7 +200,7 @@ internal class BillingViewModel(
                     return@launch
                 }
 
-                Timber.d("Purchases loaded: ${purchasesResult.purchasesList.size} purchases found")
+                Timber.d("Purchases loaded: %s purchases found", purchasesResult.purchasesList.size)
 
                 if (purchasesResult.purchasesList.isEmpty()) {
                     Timber.d("No purchases found")
@@ -259,12 +245,15 @@ internal class BillingViewModel(
 
             try {
                 val productDetailsResult = withContext(Dispatchers.IO) {
-                    billingClient.queryProductDetails(params.build())
+                    checkNotNull(billingClient).queryProductDetails(params.build())
                 }
 
                 val responseCode = productDetailsResult.billingResult.responseCode
                 if (responseCode == BillingResponseCode.OK) {
-                    Timber.d("Products details loaded: ${productDetailsResult.productDetailsList?.size} products found")
+                    Timber.d(
+                        "Products details loaded: %s products found",
+                        productDetailsResult.productDetailsList?.size,
+                    )
                     if (productDetailsResult.productDetailsList.isNullOrEmpty()) {
                         val error = VipBillingError.fromBillingResponseCode(BillingResponseCode.ITEM_UNAVAILABLE)
                         handleError(error)
@@ -295,10 +284,10 @@ internal class BillingViewModel(
         }
 
         val freeTrialOffer = product.subscriptionOfferDetails
-            ?.firstOrNull { it.offerId == MONTHLY_STANDARD_TRIAL.id }
+            ?.firstOrNull { it.offerId == MonthlyStandardTrial.id }
 
         val standardOffer = product.subscriptionOfferDetails
-            ?.firstOrNull { it.offerId == MONTHLY_STANDARD.id }
+            ?.firstOrNull { it.offerId == MonthlyStandard.id }
 
         val offer = when {
             freeTrialOffer != null -> freeTrialOffer
@@ -318,7 +307,7 @@ internal class BillingViewModel(
             .build()
 
         loadingState.update { LoadingState.Loading }
-        val billingResult = billingClient.launchBillingFlow(activity, billingFlowParams)
+        val billingResult = checkNotNull(billingClient).launchBillingFlow(activity, billingFlowParams)
         val responseCode = billingResult.responseCode
 
         val plan = VipBillingProduct.entries.find { it.sku == product.productId }?.plan
@@ -350,13 +339,13 @@ internal class BillingViewModel(
     private suspend fun handlePurchaseAsync(purchase: Purchase) {
         if (purchase.purchaseState == PurchaseState.UNSPECIFIED_STATE) {
             // TODO Handle, inform user?
-            Timber.e("Purchase in unspecified state: ${purchase.products}")
+            Timber.e("Purchase in unspecified state: %s", purchase.products)
             return
         }
 
         if (purchase.purchaseState == PurchaseState.PENDING) {
             // TODO Handle, inform user?
-            Timber.w("Purchase is pending: ${purchase.products}")
+            Timber.w("Purchase is pending: %s", purchase.products)
             return
         }
 
@@ -367,7 +356,7 @@ internal class BillingViewModel(
                 purchase = purchase,
                 pendingPurchaseProduct = pendingPurchaseProduct,
             )
-            Timber.d("Purchase verified successfully: ${purchase.products.firstOrNull()}")
+            Timber.d("Purchase verified successfully: %s", purchase.products.firstOrNull())
         } catch (error: Exception) {
             error.rethrowCancellation {
                 savedStateHandle.remove<String>(KEY_PENDING_PLAN)
@@ -427,9 +416,7 @@ internal class BillingViewModel(
     }
 
     override fun onCleared() {
-        if (::billingClient.isInitialized) {
-            billingClient.endConnection()
-        }
+        billingClient?.endConnection()
         super.onCleared()
     }
 

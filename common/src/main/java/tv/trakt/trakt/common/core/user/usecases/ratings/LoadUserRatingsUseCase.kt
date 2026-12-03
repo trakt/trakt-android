@@ -61,7 +61,7 @@ class LoadUserRatingsUseCase(
         return remoteSource.getRatingsShows()
             .asyncMap {
                 UserRating(
-                    mediaId = it.show!!.ids.trakt.toTraktId(),
+                    mediaId = requireNotNull(it.show).ids.trakt.toTraktId(),
                     mediaType = MediaType.Show,
                     rating = it.rating,
                 )
@@ -77,7 +77,7 @@ class LoadUserRatingsUseCase(
         return remoteSource.getRatingsMovies()
             .asyncMap {
                 UserRating(
-                    mediaId = it.movie!!.ids.trakt.toTraktId(),
+                    mediaId = requireNotNull(it.movie).ids.trakt.toTraktId(),
                     mediaType = MediaType.Movie,
                     rating = it.rating,
                 )
@@ -93,7 +93,7 @@ class LoadUserRatingsUseCase(
         return remoteSource.getRatingsEpisodes()
             .asyncMap {
                 UserRating(
-                    mediaId = it.episode!!.ids.trakt.toTraktId(),
+                    mediaId = requireNotNull(it.episode).ids.trakt.toTraktId(),
                     mediaType = MediaType.Episode,
                     rating = it.rating,
                 )
@@ -109,7 +109,7 @@ class LoadUserRatingsUseCase(
         return remoteSource.getRatingsSeasons()
             .asyncMap {
                 UserRating(
-                    mediaId = it.season!!.ids.trakt.toTraktId(),
+                    mediaId = requireNotNull(it.season).ids.trakt.toTraktId(),
                     mediaType = MediaType.Season,
                     rating = it.rating,
                 )

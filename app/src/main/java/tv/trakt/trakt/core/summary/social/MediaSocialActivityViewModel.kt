@@ -5,20 +5,27 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
 
+@Suppress("UNCHECKED_CAST")
 internal class MediaSocialActivityViewModel(
     activity: ImmutableList<MediaSocialActivity>,
 ) : ViewModel() {
-    private val activityState = MutableStateFlow(activity)
+    private val initialState = MediaSocialActivityState(activity = activity)
 
-    val state = activityState
-        .map { MediaSocialActivityState(activity = it) }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = MediaSocialActivityState(activity = activity),
+    private val activityState = MutableStateFlow(initialState.activity)
+
+    val state = combine(
+        activityState,
+    ) { state ->
+        MediaSocialActivityState(
+            activity = state[0] as ImmutableList<MediaSocialActivity>?,
         )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = initialState,
+    )
 }

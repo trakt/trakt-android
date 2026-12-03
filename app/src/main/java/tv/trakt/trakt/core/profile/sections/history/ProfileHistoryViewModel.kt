@@ -81,7 +81,7 @@ internal class ProfileHistoryViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.PROFILE_HISTORY,
+        key = CollapsingKey.ProfileHistory,
     )
     private val errorState = MutableStateFlow(initialState.error)
 

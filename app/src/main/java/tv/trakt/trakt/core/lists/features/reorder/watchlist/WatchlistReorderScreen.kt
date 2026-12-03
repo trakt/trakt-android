@@ -36,7 +36,7 @@ internal fun WatchlistReorderScreen(
                         title = item.title,
                         subtitle = item.year?.toString().orEmpty(),
                         posterUrl = item.images?.getPosterUrl(),
-                        backdropUrl = item.images?.getFanartUrl(Images.Size.THUMB),
+                        backdropUrl = item.images?.getFanartUrl(Images.Size.Thumb),
                     )
                 }
                 ?.toImmutableList(),

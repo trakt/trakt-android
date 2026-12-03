@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -35,7 +34,7 @@ internal class MovieActorsViewModel(
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
-        key = CollapsingKey.MOVIE_ACTORS,
+        key = CollapsingKey.MovieActors,
     )
     private val errorState = MutableStateFlow(initialState.error)
 
@@ -67,7 +66,7 @@ internal class MovieActorsViewModel(
     }
 
     @Suppress("UNCHECKED_CAST")
-    val state: StateFlow<MovieActorsState> = combine(
+    val state = combine(
         itemsState,
         loadingState,
         collapse.state,

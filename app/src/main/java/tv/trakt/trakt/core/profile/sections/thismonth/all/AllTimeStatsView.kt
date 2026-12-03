@@ -72,7 +72,7 @@ internal fun AllTimeStatsView(
 
     Column(
         verticalArrangement = spacedBy(20.dp),
-        modifier = modifier.verticalScroll(rememberScrollState()),
+        modifier = modifier.verticalScroll(rememberScrollState(), overscrollEffect = null),
     ) {
         TraktHeader(
             title = stringResource(R.string.page_title_all_time_stats),

@@ -34,6 +34,7 @@ import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableSet
+import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.DateSelectionResult
@@ -79,7 +80,7 @@ internal class CalendarViewModel(
 
     private val initialState = CalendarState(
         source = source,
-        selectedStartDay = LocalDate.now().with(MONDAY),
+        selectedStartDay = nowLocalDay().with(MONDAY),
     )
 
     private val selectedStartDayState = MutableStateFlow(initialState.selectedStartDay)
@@ -93,9 +94,9 @@ internal class CalendarViewModel(
     private val errorState = MutableStateFlow(initialState.error)
     private val viewHintState = MutableStateFlow(initialState.viewHint)
 
-    private val navigateShow = MutableStateFlow(initialState.navigateShow)
-    private val navigateMovie = MutableStateFlow(initialState.navigateMovie)
-    private val navigateEpisode = MutableStateFlow(initialState.navigateEpisode)
+    private val navigateShowState = MutableStateFlow(initialState.navigateShow)
+    private val navigateMovieState = MutableStateFlow(initialState.navigateMovie)
+    private val navigateEpisodeState = MutableStateFlow(initialState.navigateEpisode)
 
     private var dataJob: Job? = null
     private var processingJob: Job? = null
@@ -191,7 +192,7 @@ internal class CalendarViewModel(
     }
 
     fun loadTodayData() {
-        val today = LocalDate.now().with(MONDAY)
+        val today = nowLocalDay().with(MONDAY)
         if (selectedStartDayState.value != today) {
             selectedStartDayState.update { today }
             loadData()
@@ -340,22 +341,22 @@ internal class CalendarViewModel(
     // Navigation
 
     fun navigateToShow(show: Show) {
-        if (navigateShow.value != null || processingJob?.isActive == true) {
+        if (navigateShowState.value != null || processingJob?.isActive == true) {
             return
         }
         processingJob = viewModelScope.launch {
             saveCalendarMediaUseCase.saveShow(show)
-            navigateShow.update { show.ids.trakt }
+            navigateShowState.update { show.ids.trakt }
         }
     }
 
     fun navigateToMovie(movie: Movie) {
-        if (navigateMovie.value != null || processingJob?.isActive == true) {
+        if (navigateMovieState.value != null || processingJob?.isActive == true) {
             return
         }
         processingJob = viewModelScope.launch {
             saveCalendarMediaUseCase.saveMovie(movie)
-            navigateMovie.update { movie.ids.trakt }
+            navigateMovieState.update { movie.ids.trakt }
         }
     }
 
@@ -363,22 +364,22 @@ internal class CalendarViewModel(
         show: Show,
         episode: Episode,
     ) {
-        if (navigateEpisode.value != null || processingJob?.isActive == true) {
+        if (navigateEpisodeState.value != null || processingJob?.isActive == true) {
             return
         }
         processingJob = viewModelScope.launch {
             saveCalendarMediaUseCase.saveEpisode(show = show, episode = episode)
 
-            navigateEpisode.update {
+            navigateEpisodeState.update {
                 Pair(show.ids.trakt, episode)
             }
         }
     }
 
     fun clearNavigation() {
-        navigateShow.update { null }
-        navigateMovie.update { null }
-        navigateEpisode.update { null }
+        navigateShowState.update { null }
+        navigateMovieState.update { null }
+        navigateEpisodeState.update { null }
         processingJob = null
     }
 
@@ -397,9 +398,9 @@ internal class CalendarViewModel(
         sessionManager.observeProfile(),
         itemsState,
         itemsLoadingState,
-        navigateShow,
-        navigateMovie,
-        navigateEpisode,
+        navigateShowState,
+        navigateMovieState,
+        navigateEpisodeState,
         loadingState,
         loadingMoreState,
         infoState,

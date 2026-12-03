@@ -11,6 +11,7 @@ import tv.trakt.trakt.resources.R
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -70,6 +71,12 @@ fun fullDayFormat(): DateTimeFormatter {
             .ofPattern("EEEE,  d MMM")
             .withLocale(appLocale)
     }
+}
+
+fun dayDateFormat(locale: Locale): DateTimeFormatter {
+    return DateTimeFormatter
+        .ofPattern("EEEE, d MMM")
+        .withLocale(locale)
 }
 
 @Composable
@@ -179,6 +186,10 @@ fun Instant.toLocalDay(): LocalDate = this.atZone(ZoneId.systemDefault()).toLoca
 
 fun Instant.toLocalTime(): LocalTime = this.atZone(ZoneId.systemDefault()).toLocalTime()
 
+fun LocalDateTime.toLocal(): ZonedDateTime = this.atZone(ZoneId.systemDefault())
+
+fun LocalDate.atStartOfLocalDay(): ZonedDateTime = this.atStartOfDay(ZoneId.systemDefault())
+
 fun LocalDate.isTodayOrBefore(): Boolean {
     val today = LocalDate.now()
     return this.isEqual(today) || this.isBefore(today)
@@ -200,6 +211,11 @@ fun String.toZonedDateTime(): ZonedDateTime {
             ZonedDateTime.parse(this, nitroFormatter).withFixedOffsetZone()
         }
     }
+}
+
+// Alternate API pattern with a zone name: "2017-01-05 17:06:25 UTC"
+fun String.toZonedDateTimeWithZoneName(): ZonedDateTime {
+    return ZonedDateTime.parse(this, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z"))
 }
 
 @Composable

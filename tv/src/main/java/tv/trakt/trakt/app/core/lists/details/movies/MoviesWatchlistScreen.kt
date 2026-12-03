@@ -92,7 +92,7 @@ private fun MoviesWatchlistContent(
             },
     ) {
         BackdropImage(
-            imageUrl = focusedMovie?.images?.getFanartUrl(Images.Size.FULL),
+            imageUrl = focusedMovie?.images?.getFanartUrl(Images.Size.Full),
             saturation = 0F,
             crossfade = true,
         )
@@ -108,6 +108,7 @@ private fun MoviesWatchlistContent(
                 top = 30.dp,
                 bottom = TraktTheme.spacing.mainContentVerticalSpace,
             ),
+            overscrollEffect = null,
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Row(

@@ -106,7 +106,7 @@ internal fun TraktTimePicker(
                             },
                     )
                     Text(
-                        text = "OK",
+                        text = stringResource(R.string.button_text_ok),
                         style = TraktTheme.typography.buttonPrimary.copy(
                             fontWeight = W500,
                         ),
@@ -192,7 +192,7 @@ internal fun TraktDatePicker(
                             },
                     )
                     Text(
-                        text = "OK",
+                        text = stringResource(R.string.button_text_ok),
                         style = TraktTheme.typography.buttonPrimary.copy(
                             fontWeight = W500,
                         ),

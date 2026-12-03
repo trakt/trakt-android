@@ -74,7 +74,7 @@ internal class ScheduleNotificationsWorker(
 
     override suspend fun doWork(): Result {
         val forceRemote = inputData.getBoolean("forceRemote", false)
-        Timber.d("Scheduling notifications (forceRemote=$forceRemote)...")
+        Timber.d("Scheduling notifications (forceRemote=%s)...", forceRemote)
 
         try {
             if (!sessionManager.isAuthenticated()) {
@@ -162,13 +162,13 @@ internal class ScheduleNotificationsWorker(
         deliveryAdjustment: DeliveryAdjustment,
     ) {
         var targetDate = item.releasedAt?.truncatedTo(ChronoUnit.MINUTES)?.toLocal()
-        if (deliveryAdjustment != DeliveryAdjustment.DISABLED) {
-            Timber.d("Applying delivery adjustment: ${deliveryAdjustment.duration}")
+        if (deliveryAdjustment != DeliveryAdjustment.Disabled) {
+            Timber.d("Applying delivery adjustment: %s", deliveryAdjustment.duration)
             targetDate = targetDate?.minus(deliveryAdjustment.duration.toJavaDuration())
         }
 
         if (targetDate == null) {
-            Timber.d("Target date is null for item: ${item.id.value}, skipping notification.")
+            Timber.d("Target date is null for item: %s, skipping notification.", item.id.value)
             return
         }
 
@@ -184,8 +184,8 @@ internal class ScheduleNotificationsWorker(
             data = PostNotificationData(
                 targetDate = targetDate.toInstant(),
                 channel = when (item) {
-                    is EpisodeItem -> TraktNotificationChannel.SHOWS
-                    is MovieItem -> TraktNotificationChannel.MOVIES
+                    is EpisodeItem -> TraktNotificationChannel.Shows
+                    is MovieItem -> TraktNotificationChannel.Movies
                 },
                 mediaId = item.id.value,
                 mediaType = when (item) {
@@ -233,8 +233,8 @@ internal class ScheduleNotificationsWorker(
         val lastEpisode = episodes.last()
 
         var targetDate = firstEpisode.releasedAt?.truncatedTo(ChronoUnit.MINUTES)?.toLocal()
-        if (deliveryAdjustment != DeliveryAdjustment.DISABLED) {
-            Timber.d("Applying delivery adjustment: ${deliveryAdjustment.duration}")
+        if (deliveryAdjustment != DeliveryAdjustment.Disabled) {
+            Timber.d("Applying delivery adjustment: %s", deliveryAdjustment.duration)
             targetDate = targetDate?.minus(deliveryAdjustment.duration.toJavaDuration())
         }
 
@@ -254,7 +254,7 @@ internal class ScheduleNotificationsWorker(
             appContext = applicationContext,
             data = PostNotificationData(
                 targetDate = targetDate.toInstant(),
-                channel = TraktNotificationChannel.SHOWS,
+                channel = TraktNotificationChannel.Shows,
                 mediaId = firstEpisode.id.value,
                 mediaType = MediaType.Episode,
                 mediaImage = firstEpisode.images?.getPosterUrl(),

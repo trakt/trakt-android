@@ -62,7 +62,7 @@ import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.rememberThousandsFormat
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.ExternalRating
-import tv.trakt.trakt.common.model.Images.Size.MEDIUM
+import tv.trakt.trakt.common.model.Images.Size.Medium
 import tv.trakt.trakt.common.model.MediaGenre.Anime
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.ui.theme.colors.Purple400
@@ -93,7 +93,7 @@ internal fun MovieHeader(
     ) {
         Box {
             PosterImage(
-                posterUrl = movie.images?.getPosterUrl(size = MEDIUM),
+                posterUrl = movie.images?.getPosterUrl(size = Medium),
                 modifier = Modifier
                     .onKeyEvent {
                         if (!isPosterFocused) {

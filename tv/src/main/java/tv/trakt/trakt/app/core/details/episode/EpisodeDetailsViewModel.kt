@@ -14,7 +14,6 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
@@ -25,19 +24,16 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.app.core.details.episode.EpisodeDetailsState.HistoryState
 import tv.trakt.trakt.app.core.details.episode.EpisodeDetailsState.StreamingsState
+import tv.trakt.trakt.app.core.details.episode.delegates.EpisodeHistoryDelegate
+import tv.trakt.trakt.app.core.details.episode.delegates.EpisodeUserRatingDelegate
 import tv.trakt.trakt.app.core.details.episode.navigation.EpisodeDestination
 import tv.trakt.trakt.app.core.details.episode.usecases.GetCastCrewUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.GetCommentsUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.GetEpisodeDetailsUseCase
-import tv.trakt.trakt.app.core.details.episode.usecases.GetEpisodeHistoryUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.GetEpisodeSeasonUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.GetExternalRatingsUseCase
-import tv.trakt.trakt.app.core.details.episode.usecases.collection.ChangeHistoryUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.streamings.GetPlexUseCase
 import tv.trakt.trakt.app.core.details.ratings.UserRatingState
-import tv.trakt.trakt.app.core.details.ratings.usecases.ChangeRatingUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.GetUserRatingUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.IsWatchedUseCase
 import tv.trakt.trakt.app.core.details.show.usecases.GetRelatedShowsUseCase
 import tv.trakt.trakt.app.core.details.show.usecases.GetShowDetailsUseCase
 import tv.trakt.trakt.app.core.plex.usecase.DropPlaybackUseCase
@@ -53,10 +49,8 @@ import tv.trakt.trakt.common.core.tutorials.TutorialsManager
 import tv.trakt.trakt.common.core.tutorials.model.TutorialKey
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.firebase.inappreview.RequestAppReviewUseCase
-import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.StaticStringResource
 import tv.trakt.trakt.common.helpers.StringResource
-import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.CastPerson
 import tv.trakt.trakt.common.model.Comment
@@ -70,7 +64,6 @@ import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.toTraktId
-import tv.trakt.trakt.resources.R
 import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -88,15 +81,12 @@ internal class EpisodeDetailsViewModel(
     private val getCommentsUseCase: GetCommentsUseCase,
     private val getRelatedShowsUseCase: GetRelatedShowsUseCase,
     private val getSeasonUseCase: GetEpisodeSeasonUseCase,
-    private val getHistoryUseCase: GetEpisodeHistoryUseCase,
-    private val changeHistoryUseCase: ChangeHistoryUseCase,
-    private val getUserRatingUseCase: GetUserRatingUseCase,
-    private val changeRatingUseCase: ChangeRatingUseCase,
-    private val isWatchedUseCase: IsWatchedUseCase,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
     private val loadUserProgressUseCase: LoadUserProgressUseCase,
     private val appReviewUseCase: RequestAppReviewUseCase,
     private val dataChanges: DataChanges,
+    historyFactory: EpisodeHistoryDelegate.Factory,
+    ratingsFactory: EpisodeUserRatingDelegate.Factory,
 ) : ViewModel() {
     private val initialState = EpisodeDetailsState()
     private val origin = ChangeOrigin.unique()
@@ -110,19 +100,30 @@ internal class EpisodeDetailsViewModel(
     private val episodeRelatedState = MutableStateFlow(initialState.episodeRelated)
     private val episodeCommentsState = MutableStateFlow(initialState.episodeComments)
     private val episodeSeasonState = MutableStateFlow(initialState.episodeSeason)
-    private val episodeHistoryState = MutableStateFlow(initialState.episodeHistory)
     private val episodeTranslationState = MutableStateFlow(initialState.episodeTranslation)
-    private val userRatingState = MutableStateFlow(initialState.userRating)
     private val loadingState = MutableStateFlow(initialState.isLoading)
     private val reviewState = MutableStateFlow(initialState.isReviewRequest)
     private val snackMessageState = MutableStateFlow(initialState.snackMessage)
 
-    private var userDataLoaded = false
-
     private val destination = savedStateHandle.toRoute<EpisodeDestination>()
 
+    private val history = historyFactory.create(
+        scope = viewModelScope,
+        episodeId = destination.episodeId.toTraktId(),
+        origin = origin,
+        onMessage = ::showSnackMessage,
+        requestReview = ::requestReviewIfNeeded,
+    )
+    private val ratings = ratingsFactory.create(
+        scope = viewModelScope,
+        showId = destination.showId.toTraktId(),
+        episodeId = destination.episodeId.toTraktId(),
+        onMessage = ::showSnackMessage,
+        currentEpisode = { episodeDetailsState.value },
+    )
+
     init {
-        loadUserData()
+        ratings.load()
         observeData()
         observeProgress()
 
@@ -168,7 +169,7 @@ internal class EpisodeDetailsViewModel(
                     loadTranslations(showId, episodeId, seasonEpisode)
 
                     viewModelScope.launch {
-                        val historyAsync = async { loadHistory(episode.ids.trakt) }
+                        val historyAsync = async { history.load(episode.ids.trakt) }
                         val streamingsAsync = async { loadStreamings(show.ids, episode, user) }
                         awaitAll(historyAsync, streamingsAsync)
                     }
@@ -182,7 +183,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading details: ${error.message}")
+                    Timber.e("Error loading details: %s", error.message)
                 }
             }
         }
@@ -197,7 +198,7 @@ internal class EpisodeDetailsViewModel(
                 val user = userState.value ?: return@onEach
 
                 viewModelScope.launch {
-                    val historyAsync = async { loadHistory(episode.ids.trakt) }
+                    val historyAsync = async { history.load(episode.ids.trakt) }
                     val streamingsAsync = async { loadStreamings(show.ids, episode, user) }
                     awaitAll(historyAsync, streamingsAsync)
                 }
@@ -209,7 +210,7 @@ internal class EpisodeDetailsViewModel(
         dataChanges.observe(Kind.Progress)
             .debounce(300.milliseconds)
             .onEach {
-                loadWatched()
+                ratings.loadWatched()
                 loadSeason(
                     showId = destination.showId.toTraktId(),
                     seasonEpisode = SeasonEpisode(
@@ -255,7 +256,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading external ratings: ${error.message}")
+                    Timber.e("Error loading external ratings: %s", error.message)
                 }
             }
         }
@@ -318,7 +319,7 @@ internal class EpisodeDetailsViewModel(
         } catch (error: Exception) {
             error.rethrowCancellation {
                 showSnackMessage(StaticStringResource(error.toString()))
-                Timber.e("Error loading streaming services: ${error.message}")
+                Timber.e("Error loading streaming services: %s", error.message)
                 episodeStreamingsState.update { StreamingsState() }
             }
         }
@@ -335,7 +336,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading cast and crew: ${error.message}")
+                    Timber.e("Error loading cast and crew: %s", error.message)
                 }
             }
         }
@@ -368,81 +369,8 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading season: ${error.message}")
+                    Timber.e("Error loading season: %s", error.message)
                 }
-            }
-        }
-    }
-
-    private fun loadUserData() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-            try {
-                val showId = destination.showId.toTraktId()
-                val episodeId = destination.episodeId.toTraktId()
-                coroutineScope {
-                    val ratingAsync = async { getUserRatingUseCase.getRating(episodeId, MediaType.Episode) }
-                    val watchedAsync = async { isWatchedUseCase.isEpisodeWatched(showId, episodeId) }
-                    val rating = ratingAsync.await()
-                    val watched = watchedAsync.await()
-                    userRatingState.update { it.copy(rating = rating, watched = watched) }
-                }
-                userDataLoaded = true
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.e(error, "Error loading user rating data")
-                }
-            }
-        }
-    }
-
-    private fun loadWatched() {
-        viewModelScope.launch {
-            if (!userDataLoaded || !sessionManager.isAuthenticated()) {
-                return@launch
-            }
-            try {
-                val watched = isWatchedUseCase.isEpisodeWatched(
-                    showId = destination.showId.toTraktId(),
-                    episodeId = destination.episodeId.toTraktId(),
-                )
-                userRatingState.update { it.copy(watched = watched) }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.e(error, "Error loading watched status")
-                }
-            }
-        }
-    }
-
-    private suspend fun loadHistory(episodeId: TraktId) {
-        if (!sessionManager.isAuthenticated()) {
-            return
-        }
-
-        try {
-            episodeHistoryState.update {
-                HistoryState(
-                    isLoading = true,
-                    episodes = it.episodes,
-                )
-            }
-
-            val episodes = getHistoryUseCase.getEpisodeHistory(episodeId, null)
-
-            episodeHistoryState.update {
-                HistoryState(
-                    isLoading = false,
-                    episodes = episodes,
-                )
-            }
-        } catch (error: Exception) {
-            error.rethrowCancellation {
-                showSnackMessage(StaticStringResource(error.toString()))
-                episodeHistoryState.update { HistoryState() }
-                Timber.e("Error loading history: ${error.message}")
             }
         }
     }
@@ -458,7 +386,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e(error, "Error loading comments: ${error.message}")
+                    Timber.e(error, "Error loading comments: %s", error.message)
                 }
             }
         }
@@ -472,133 +400,19 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading related shows: ${error.message}")
+                    Timber.e("Error loading related shows: %s", error.message)
                 }
             }
         }
     }
 
-    fun addToHistory(customDate: DateSelectionResult? = null) {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated() || episodeHistoryState.value.isLoading) {
-                return@launch
-            }
-            try {
-                episodeHistoryState.update { it.copy(isLoading = true) }
-                val episodeId = destination.episodeId.toTraktId()
+    fun addToHistory(customDate: DateSelectionResult? = null) = history.addToHistory(customDate)
 
-                changeHistoryUseCase.addToHistory(episodeId, customDate)
-                val episodes = getHistoryUseCase.getEpisodeHistory(episodeId, nowUtc())
+    fun removeFromHistory(episodePlayId: Long) = history.removeFromHistory(episodePlayId)
 
-                loadUserProgressUseCase.loadShowsProgress()
-                dataChanges.notify(Kind.History, Kind.Progress, origin = origin)
+    fun removeAllFromHistory() = history.removeAllFromHistory()
 
-                episodeHistoryState.update {
-                    it.copy(
-                        isLoading = false,
-                        episodes = episodes,
-                    )
-                }
-
-                requestReviewIfNeeded()
-                showSnackMessage(DynamicStringResource(R.string.text_info_history_added))
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error adding history: ${error.message}")
-                }
-            }
-        }
-    }
-
-    fun removeFromHistory(episodePlayId: Long) {
-        viewModelScope.launch {
-            if (episodePlayId <= 0 || !sessionManager.isAuthenticated() || episodeHistoryState.value.isLoading) {
-                return@launch
-            }
-            try {
-                episodeHistoryState.update { it.copy(isLoading = true) }
-                val episodeId = destination.episodeId.toTraktId()
-
-                changeHistoryUseCase.removeFromHistory(episodePlayId)
-                val episodes = getHistoryUseCase.getEpisodeHistory(episodeId, nowUtc())
-
-                loadUserProgressUseCase.loadShowsProgress()
-                dataChanges.notify(Kind.History, Kind.Progress, origin = origin)
-
-                episodeHistoryState.update {
-                    it.copy(
-                        isLoading = false,
-                        episodes = episodes,
-                    )
-                }
-
-                showSnackMessage(DynamicStringResource(R.string.text_info_history_removed))
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error removing history: ${error.message}")
-                }
-            }
-        }
-    }
-
-    fun removeAllFromHistory() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated() || episodeHistoryState.value.isLoading) {
-                return@launch
-            }
-            try {
-                episodeHistoryState.update { it.copy(isLoading = true) }
-                val episodeId = destination.episodeId.toTraktId()
-
-                changeHistoryUseCase.removeEpisodeFromHistory(episodeId)
-                val episodes = getHistoryUseCase.getEpisodeHistory(episodeId, nowUtc())
-
-                loadUserProgressUseCase.loadShowsProgress()
-                dataChanges.notify(Kind.History, Kind.Progress, origin = origin)
-
-                episodeHistoryState.update {
-                    it.copy(
-                        isLoading = false,
-                        episodes = episodes,
-                    )
-                }
-
-                showSnackMessage(DynamicStringResource(R.string.text_info_history_removed))
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error removing all history: ${error.message}")
-                }
-            }
-        }
-    }
-
-    fun changeRating(rating: Int?) {
-        viewModelScope.launch {
-            val episodeId = episodeDetailsState.value?.ids?.trakt ?: return@launch
-            if (!sessionManager.isAuthenticated() || userRatingState.value.loading) {
-                return@launch
-            }
-            val previousRating = userRatingState.value.rating
-            try {
-                userRatingState.update { it.copy(rating = rating, loading = true) }
-                changeRatingUseCase.changeRating(
-                    mediaId = episodeId,
-                    mediaType = MediaType.Episode,
-                    rating = rating,
-                )
-                userRatingState.update { it.copy(loading = false) }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    userRatingState.update { it.copy(rating = previousRating, loading = false) }
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e(error, "Error changing rating")
-                }
-            }
-        }
-    }
+    fun changeRating(rating: Int?) = ratings.changeRating(rating)
 
     fun dropEpisodePlayback() {
         viewModelScope.launch {
@@ -621,7 +435,7 @@ internal class EpisodeDetailsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     episodeStreamingsState.update { it.copy(loading = false) }
-                    Timber.e("Error dropping playback: ${error.message}")
+                    Timber.e("Error dropping playback: %s", error.message)
                 }
             }
         }
@@ -640,7 +454,7 @@ internal class EpisodeDetailsViewModel(
 
     fun clearWatchNowTip() {
         viewModelScope.launch {
-            tutorialsManager.acknowledge(TutorialKey.WATCH_NOW_MORE)
+            tutorialsManager.acknowledge(TutorialKey.WatchNowMore)
             episodeStreamingsState.update { it.copy(info = null) }
         }
     }
@@ -654,7 +468,7 @@ internal class EpisodeDetailsViewModel(
     }
 
     @Suppress("UNCHECKED_CAST")
-    val state: StateFlow<EpisodeDetailsState> = combine(
+    val state = combine(
         userState,
         showDetailsState,
         episodeDetailsState,
@@ -664,12 +478,12 @@ internal class EpisodeDetailsViewModel(
         episodeRelatedState,
         episodeCommentsState,
         episodeSeasonState,
-        episodeHistoryState,
+        history.history,
         episodeTranslationState,
         loadingState,
         snackMessageState,
         reviewState,
-        userRatingState,
+        ratings.userRating,
     ) { states ->
         EpisodeDetailsState(
             user = states[0] as User?,

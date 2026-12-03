@@ -36,6 +36,7 @@ import tv.trakt.trakt.core.comments.features.translation.data.CommentTranslation
 import tv.trakt.trakt.core.comments.features.translation.data.GeminiNanoCommentTranslator
 import tv.trakt.trakt.core.comments.features.translation.data.MlKitCommentTranslator
 import tv.trakt.trakt.core.comments.features.translation.download.CommentTranslationDownloadViewModel
+import tv.trakt.trakt.core.comments.features.translation.external.ExternalTranslationViewModel
 import tv.trakt.trakt.core.comments.model.CommentsMedia
 import tv.trakt.trakt.core.comments.model.MentionSource
 import tv.trakt.trakt.core.comments.usecases.DeleteCommentUseCase
@@ -72,6 +73,7 @@ internal val commentsDataModule = module {
 
 internal val commentsModule = module {
     viewModelOf(::CommentTranslationDownloadViewModel)
+    viewModelOf(::ExternalTranslationViewModel)
 
     factoryOf(::GetCommentRepliesUseCase)
     factoryOf(::GetCommentReactionsUseCase)
@@ -104,21 +106,7 @@ internal val commentsModule = module {
         )
     }
 
-    viewModel {
-        CommentsViewModel(
-            savedStateHandle = get(),
-            getFilterUseCase = get(),
-            getLanguageUseCase = get(),
-            getCommentsUseCase = get(),
-            getCommentRepliesUseCase = get(),
-            sessionManager = get(),
-            loadProgressUseCase = get(),
-            dataChanges = get(),
-            translationsStore = get(),
-            analytics = get(),
-            reactionsFactory = get(),
-        )
-    }
+    viewModelOf(::CommentsViewModel)
 
     viewModel { (media: CommentsMedia) ->
         MediaCommentsViewModel(

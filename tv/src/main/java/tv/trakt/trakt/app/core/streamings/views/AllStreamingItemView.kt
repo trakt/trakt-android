@@ -94,7 +94,7 @@ internal fun AllStreamingItemView(
                 ) {
                     AsyncImage(
                         model = "https://$logo",
-                        contentDescription = "Logo",
+                        contentDescription = null,
                         contentScale = ContentScale.Fit,
                         colorFilter = ColorFilter.tint(contentColor),
                         modifier = Modifier.width(54.dp),
@@ -102,7 +102,7 @@ internal fun AllStreamingItemView(
                     if (!channel.isNullOrBlank()) {
                         AsyncImage(
                             model = "https://$channel",
-                            contentDescription = "Channel Logo",
+                            contentDescription = null,
                             contentScale = ContentScale.Fit,
                             colorFilter = ColorFilter.tint(contentColor),
                             modifier = Modifier.width(42.dp),
@@ -151,7 +151,7 @@ internal fun AllStreamingItemView(
                     flagRes?.let {
                         Image(
                             painter = painterResource(flagRes),
-                            contentDescription = "Flag",
+                            contentDescription = null,
                             modifier = Modifier
                                 .height(12.dp)
                                 .clip(RoundedCornerShape(2.dp)),

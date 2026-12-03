@@ -12,10 +12,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidContext
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.main.MainViewModel
+import tv.trakt.trakt.app.core.main.usecases.ShowSplashUseCase
 import tv.trakt.trakt.common.helpers.errors.DefaultGlobalErrorsManager
 import tv.trakt.trakt.common.helpers.errors.GlobalErrorsManager
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
@@ -39,17 +40,13 @@ internal val mainModule = module {
         DefaultGlobalErrorsManager()
     }
 
-    viewModel {
-        MainViewModel(
-            sessionManager = get(),
+    factory {
+        ShowSplashUseCase(
             mainDataStore = get(named(MAIN_PREFERENCES)),
-            loadUserProfileUseCase = get(),
-            loadUserProgressUseCase = get(),
-            loadUserRatingsUseCase = get(),
-            loadUserFavoritesUseCase = get(),
-            analytics = get(),
         )
     }
+
+    viewModelOf(::MainViewModel)
 }
 
 fun createStore(

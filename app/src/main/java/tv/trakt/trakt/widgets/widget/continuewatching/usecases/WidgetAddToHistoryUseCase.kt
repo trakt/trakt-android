@@ -27,7 +27,7 @@ internal class WidgetAddToHistoryUseCase(
         loadUserProgress()
     }
 
-    /** Progress powers the app's own lists; a failure here must not undo the recorded play. */
+    // Progress powers the app's own lists; a failure here must not undo the recorded play.
     private suspend fun loadUserProgress() {
         try {
             loadUserProgressUseCase.loadShowsProgress()

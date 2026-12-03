@@ -119,7 +119,7 @@ private fun LockedAccountContent(
                 verticalArrangement = spacedBy(ContentSpace, Alignment.CenterVertically),
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(rememberScrollState(), overscrollEffect = null)
                     .padding(
                         horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
                         vertical = TouchTargetSize,

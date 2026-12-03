@@ -34,7 +34,7 @@ internal fun AllLibraryEpisodeView(
         titleOriginal = item.show.titleOriginal,
         subtitle = item.episode.seasonEpisodeString(),
         contentImageUrl = item.show.images?.getPosterUrl(),
-        containerImageUrl = item.show.images?.getFanartUrl(Images.Size.THUMB),
+        containerImageUrl = item.show.images?.getFanartUrl(Images.Size.Thumb),
         more = false,
         onClick = onClick,
         onImageClick = onClick,

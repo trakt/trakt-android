@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.home.sections.upcoming
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
@@ -9,11 +8,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -21,13 +18,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
-import tv.trakt.trakt.common.auth.session.helpers.distinctUntilSessionChanged
 import tv.trakt.trakt.common.auth.session.helpers.observeSessionChanges
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
-import tv.trakt.trakt.common.data.local.EpisodeLocalSource
-import tv.trakt.trakt.common.data.local.MovieLocalSource
-import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
@@ -50,7 +43,7 @@ import tv.trakt.trakt.core.calendar.usecases.GetCalendarTypeUseCase
 import tv.trakt.trakt.core.discover.sections.releases.model.ReleaseType
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
 import tv.trakt.trakt.core.home.sections.upcoming.usecases.GetUpcomingUseCase
-import tv.trakt.trakt.core.notifications.data.work.ScheduleNotificationsWorker
+import tv.trakt.trakt.core.notifications.usecases.ScheduleNotificationsUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
 import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
@@ -60,7 +53,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @Suppress("UNCHECKED_CAST")
 @OptIn(FlowPreview::class)
 internal class HomeUpcomingViewModel(
-    private val appContext: Context,
+    private val scheduleNotificationsUseCase: ScheduleNotificationsUseCase,
     private val filterManager: GlobalFilterManager,
     private val getUpcomingUseCase: GetUpcomingUseCase,
     private val getCalendarTypeUseCase: GetCalendarTypeUseCase,
@@ -81,9 +74,9 @@ internal class HomeUpcomingViewModel(
         scope = viewModelScope,
         key = {
             when (filterState.value.mode) {
-                MediaMode.Media -> CollapsingKey.HOME_MEDIA_UPCOMING
-                MediaMode.Shows -> CollapsingKey.HOME_SHOWS_UPCOMING
-                MediaMode.Movies -> CollapsingKey.HOME_MOVIES_UPCOMING
+                MediaMode.Media -> CollapsingKey.HomeMediaUpcoming
+                MediaMode.Shows -> CollapsingKey.HomeShowsUpcoming
+                MediaMode.Movies -> CollapsingKey.HomeMoviesUpcoming
             }
         },
     )
@@ -166,7 +159,7 @@ internal class HomeUpcomingViewModel(
                     )
                 }
 
-                ScheduleNotificationsWorker.schedule(appContext)
+                scheduleNotificationsUseCase.schedule()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     if (!ignoreErrors) {
@@ -226,7 +219,7 @@ internal class HomeUpcomingViewModel(
         navigation.clear()
     }
 
-    val state: StateFlow<HomeUpcomingState> = combine(
+    val state = combine(
         loadingState,
         sessionManager.observeProfile(),
         itemsState,

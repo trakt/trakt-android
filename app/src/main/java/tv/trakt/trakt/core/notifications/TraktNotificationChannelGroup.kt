@@ -6,19 +6,19 @@ enum class TraktNotificationChannelGroup(
     val id: String,
     val title: String,
 ) {
-    MEDIA(
+    Media(
         id = "id_channel_group_media",
         title = "Media",
     ),
-    CHECK_IN(
+    CheckIn(
         id = "id_channel_group_checkin",
         title = "Now Watching (Check In)",
     ),
-    RECAP(
+    Recap(
         id = "id_channel_group_recap",
         title = "Recap",
     ),
-    SOCIAL(
+    Social(
         id = "id_channel_group_social",
         title = "Social",
     ),

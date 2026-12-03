@@ -2,12 +2,12 @@ package tv.trakt.trakt.app.core.profile.sections.favorites
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.launchIn
@@ -18,16 +18,18 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.app.Config.REFRESH_DATA_THRESHOLD_MINUTES
 import tv.trakt.trakt.app.core.profile.ProfileConfig.PROFILE_FAVORITES_SECTION_LIMIT
+import tv.trakt.trakt.app.core.profile.sections.favorites.model.FavoriteItem
 import tv.trakt.trakt.app.core.profile.sections.favorites.model.interleaveFavorites
 import tv.trakt.trakt.app.core.profile.sections.favorites.usecases.GetFavoriteMoviesUseCase
 import tv.trakt.trakt.app.core.profile.sections.favorites.usecases.GetFavoriteShowsUseCase
 import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
-import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.FOREGROUND
+import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider.State.Foreground
 import tv.trakt.trakt.common.model.sorting.Sorting
 import java.time.ZonedDateTime
 
+@Suppress("UNCHECKED_CAST")
 internal class ProfileFavoritesViewModel(
     private val getFavoriteShowsCase: GetFavoriteShowsUseCase,
     private val getFavoriteMoviesCase: GetFavoriteMoviesUseCase,
@@ -47,7 +49,7 @@ internal class ProfileFavoritesViewModel(
     }
 
     private fun observeApp() {
-        appLifecycleProvider.observeState(FOREGROUND)
+        appLifecycleProvider.observeState(Foreground)
             .filter {
                 loadedAt != null &&
                     nowUtc().minusMinutes(REFRESH_DATA_THRESHOLD_MINUTES).isAfter(loadedAt)
@@ -97,15 +99,15 @@ internal class ProfileFavoritesViewModel(
         }
     }
 
-    val state: StateFlow<ProfileFavoritesState> = combine(
+    val state = combine(
         loadingState,
         itemsState,
         errorState,
-    ) { loading, items, error ->
+    ) { state ->
         ProfileFavoritesState(
-            isLoading = loading,
-            items = items,
-            error = error,
+            isLoading = state[0] as Boolean,
+            items = state[1] as ImmutableList<FavoriteItem>?,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

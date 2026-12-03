@@ -79,6 +79,7 @@ import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget.ShowTarget
 import tv.trakt.trakt.common.helpers.extensions.customAnnotatedString
+import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.CastPerson
 import tv.trakt.trakt.common.model.Comment
@@ -94,7 +95,6 @@ import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.theme.colors.Red400
 import tv.trakt.trakt.resources.R
-import java.time.ZonedDateTime
 import kotlin.math.roundToInt
 
 private val sections = listOf(
@@ -266,7 +266,7 @@ private fun ShowDetailsScreenContent(
         val scrollState = rememberScrollState()
 
         BackdropImage(
-            imageUrl = state.showDetails?.images?.getFanartUrl(Size.FULL),
+            imageUrl = state.showDetails?.images?.getFanartUrl(Size.Full),
             blur = 4.dp,
             imageAlpha = 0.85F,
             saturation = 0.95F,
@@ -290,7 +290,7 @@ private fun ShowDetailsScreenContent(
                     verticalArrangement = spacedBy(24.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .verticalScroll(scrollState)
+                        .verticalScroll(scrollState, overscrollEffect = null)
                         .padding(bottom = TraktTheme.spacing.mainContentVerticalSpace)
                         .alpha(if (contentActive) 1F else 0F),
                 ) {
@@ -327,7 +327,7 @@ private fun ShowDetailsScreenContent(
                                 PersonDestination(
                                     personId = it.ids.trakt.value,
                                     sourceId = state.showDetails.ids.trakt.value,
-                                    backdropUrl = state.showDetails.images?.getFanartUrl(Size.FULL),
+                                    backdropUrl = state.showDetails.images?.getFanartUrl(Size.Full),
                                 ),
                             )
                         },
@@ -730,7 +730,7 @@ private fun MainScreenPreview() {
                         site = "youtube",
                         type = "behind the scenes",
                         official = true,
-                        publishedAt = ZonedDateTime.now(),
+                        publishedAt = nowLocal(),
                     ),
                     ExtraVideo(
                         title = "Featurette: Thailand 2",
@@ -738,7 +738,7 @@ private fun MainScreenPreview() {
                         site = "youtube",
                         type = "trailer",
                         official = true,
-                        publishedAt = ZonedDateTime.now(),
+                        publishedAt = nowLocal(),
                     ),
                 ).toImmutableList(),
                 showCast = listOf(

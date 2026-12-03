@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.movies.di
 
-import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
@@ -76,7 +75,6 @@ internal val moviesModule = module {
 
     viewModel { params ->
         MovieContextViewModel(
-            appContext = androidApplication(),
             movie = params.get(),
             list = params.getOrNull(),
             updateMovieHistoryUseCase = get(),

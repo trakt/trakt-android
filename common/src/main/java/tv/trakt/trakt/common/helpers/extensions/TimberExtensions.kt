@@ -42,14 +42,14 @@ fun Timber.Forest.recordError(
     }
 
     if (ignoredExceptions.any { it.isInstance(error) }) {
-        Timber.d("Ignored error type: ${error::class.java.simpleName}")
+        Timber.d("Ignored error type: %s", error::class.java.simpleName)
         return
     }
 
     if (error is ClientRequestException) {
         val httpCode = error.response.status.value
         if (httpCode in 400..401) {
-            Timber.d("Ignored HTTP error with status code: $httpCode")
+            Timber.d("Ignored HTTP error with status code: %s", httpCode)
             return
         }
     }
@@ -60,7 +60,7 @@ fun Timber.Forest.recordError(
         Firebase.crashlytics.recordException(error)
     }
 
-    Timber.d("Recorded error to Crashlytics: $error")
+    Timber.d("Recorded error to Crashlytics: %s", error)
 }
 
 /**

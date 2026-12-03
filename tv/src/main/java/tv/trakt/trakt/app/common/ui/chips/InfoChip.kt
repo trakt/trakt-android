@@ -50,7 +50,7 @@ internal fun InfoChip(
         if (iconVector != null) {
             Icon(
                 imageVector = iconVector,
-                contentDescription = text,
+                contentDescription = null,
                 tint = TraktTheme.colors.chipContent,
                 modifier = Modifier.size(12.dp),
             )
@@ -58,7 +58,7 @@ internal fun InfoChip(
         if (iconPainter != null) {
             Icon(
                 painter = iconPainter,
-                contentDescription = text,
+                contentDescription = null,
                 tint = TraktTheme.colors.chipContent,
                 modifier = Modifier.size(12.dp),
             )

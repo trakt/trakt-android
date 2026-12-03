@@ -131,10 +131,11 @@ class ViewModelRulesTest {
     @Test
     fun `view model size is limited`() {
         val rule = ViewModelSize(TestConfig("maxLines" to 3))
-        val code = "class HomeViewModel\n\n\n\n"
+        val code = "class HomeViewModel\nclass A\nclass B\nclass C"
 
         rule.assertFindings(1, code, fileName = "HomeViewModel.kt")
         rule.assertFindings(0, code, fileName = "HomeScreen.kt")
         rule.assertFindings(0, "class HomeViewModel", fileName = "HomeViewModel.kt")
+        rule.assertFindings(0, "class HomeViewModel\nclass A\nclass B\n\n", fileName = "HomeViewModel.kt")
     }
 }
