@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">A lista estará visível para todos os usuários.</string>
   <string name="text_lists_item_limit_reached_free">Suas listas estão cheias: seu plano comporta %s itens em todas as listas. O VIP aumenta esse limite.</string>
   <string name="text_lists_item_limit_reached_vip">Suas listas estão cheias: elas comportam %s itens em todas as listas.</string>
+  <string name="text_living_poster_reduced_motion">Os pôsteres animados ficam estáticos quando a redução de movimento está ativada.</string>
+  <string name="text_living_poster_unavailable">Este título ainda não tem um pôster animado.</string>
   <string name="text_location">Localização</string>
   <string name="text_login_failed_message">Verifique sua conexão e tente novamente.</string>
   <string name="text_login_failed_title">Não foi possível iniciar o login</string>

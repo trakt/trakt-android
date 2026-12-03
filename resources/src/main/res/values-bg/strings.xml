@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Списъкът ще бъде видим за всички потребители.</string>
   <string name="text_lists_item_limit_reached_free">Списъците ви са пълни: планът ви побира %s елемента във всички списъци. VIP увеличава този лимит.</string>
   <string name="text_lists_item_limit_reached_vip">Списъците ви са пълни: те съдържат %s елемента във всички списъци.</string>
+  <string name="text_living_poster_reduced_motion">Живите постери остават статични, когато е включено намаляването на движението.</string>
+  <string name="text_living_poster_unavailable">Това заглавие все още няма жив постер.</string>
   <string name="text_location">Местоположение</string>
   <string name="text_login_failed_message">Проверете връзката си и опитайте отново.</string>
   <string name="text_login_failed_title">Неуспешно стартиране на влизане</string>

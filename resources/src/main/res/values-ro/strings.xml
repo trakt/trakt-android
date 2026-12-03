@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Lista va fi vizibilă pentru toți utilizatorii.</string>
   <string name="text_lists_item_limit_reached_free">Listele tale sunt pline: planul tău permite %s elemente în toate listele. VIP mărește această limită.</string>
   <string name="text_lists_item_limit_reached_vip">Listele tale sunt pline: conțin %s elemente în toate listele.</string>
+  <string name="text_living_poster_reduced_motion">Posterele animate rămân statice când reducerea mișcării este activată.</string>
+  <string name="text_living_poster_unavailable">Acest titlu nu are încă un poster animat.</string>
   <string name="text_location">Locație</string>
   <string name="text_login_failed_message">Verifică-ți conexiunea și încearcă din nou.</string>
   <string name="text_login_failed_title">Nu s-a putut începe autentificarea</string>

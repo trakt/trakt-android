@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">A lista minden felhasználó számára látható lesz.</string>
   <string name="text_lists_item_limit_reached_free">A listáid megteltek: a csomagod összesen %s elemet engedélyez az összes listán. A VIP növeli ezt a korlátot.</string>
   <string name="text_lists_item_limit_reached_vip">A listáid megteltek: összesen %s elemet tartalmaznak az összes listán.</string>
+  <string name="text_living_poster_reduced_motion">Az élő poszterek mozdulatlanok maradnak, ha a csökkentett mozgás be van kapcsolva.</string>
+  <string name="text_living_poster_unavailable">Ehhez a címhez még nincs élő poszter.</string>
   <string name="text_location">Hely</string>
   <string name="text_login_failed_message">Ellenőrizze az internetkapcsolatát, majd próbálja újra.</string>
   <string name="text_login_failed_title">Nem sikerült elindítani a bejelentkezést</string>

@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Η λίστα θα είναι ορατή σε όλους τους χρήστες.</string>
   <string name="text_lists_item_limit_reached_free">Οι λίστες σας γέμισαν: το πρόγραμμά σας υποστηρίζει %s στοιχεία σε όλες τις λίστες. Το VIP αυξάνει αυτό το όριο.</string>
   <string name="text_lists_item_limit_reached_vip">Οι λίστες σας γέμισαν: περιέχουν %s στοιχεία σε όλες τις λίστες.</string>
+  <string name="text_living_poster_reduced_motion">Οι ζωντανές αφίσες παραμένουν στατικές όταν είναι ενεργοποιημένη η μείωση κίνησης.</string>
+  <string name="text_living_poster_unavailable">Αυτός ο τίτλος δεν έχει ακόμη ζωντανή αφίσα.</string>
   <string name="text_location">Τοποθεσία</string>
   <string name="text_login_failed_message">Ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά.</string>
   <string name="text_login_failed_title">Δεν ήταν δυνατή η έναρξη σύνδεσης</string>

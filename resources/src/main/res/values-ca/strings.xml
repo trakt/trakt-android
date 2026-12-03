@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">La llista serà visible per a tots els usuaris.</string>
   <string name="text_lists_item_limit_reached_free">Les teves llistes estan plenes: el teu pla admet %s elements entre totes les llistes. VIP augmenta aquest límit.</string>
   <string name="text_lists_item_limit_reached_vip">Les teves llistes estan plenes: contenen %s elements entre totes les llistes.</string>
+  <string name="text_living_poster_reduced_motion">Els pòsters animats es mantenen immòbils quan la reducció de moviment està activada.</string>
+  <string name="text_living_poster_unavailable">Aquest títol encara no té cap pòster animat.</string>
   <string name="text_location">Ubicació</string>
   <string name="text_login_failed_message">Comprova la teva connexió i torna-ho a intentar.</string>
   <string name="text_login_failed_title">No s\'ha pogut iniciar la sessió</string>

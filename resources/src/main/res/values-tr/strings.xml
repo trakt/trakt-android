@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Liste tüm kullanıcılara görünür olacaktır.</string>
   <string name="text_lists_item_limit_reached_free">Listeleriniz dolu: planınız tüm listeler genelinde %s öge barındırır. VIP bu limiti artırır.</string>
   <string name="text_lists_item_limit_reached_vip">Listeleriniz dolu: tüm listeler genelinde %s öge barındırıyorlar.</string>
+  <string name="text_living_poster_reduced_motion">Canlı afişler, Hareketi Azalt açıkken hareketsiz kalır.</string>
+  <string name="text_living_poster_unavailable">Bu yapımın henüz canlı afişi yok.</string>
   <string name="text_location">Konum</string>
   <string name="text_login_failed_message">Bağlantınızı kontrol edin ve tekrar deneyin.</string>
   <string name="text_login_failed_title">Oturum açma başlatılamadı</string>

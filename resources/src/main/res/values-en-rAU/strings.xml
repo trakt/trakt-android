@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">List will be visible to all users.</string>
   <string name="text_lists_item_limit_reached_free">Your lists are full: your plan holds %s items across all lists. VIP raises that limit.</string>
   <string name="text_lists_item_limit_reached_vip">Your lists are full: they hold %s items across all lists.</string>
+  <string name="text_living_poster_reduced_motion">Living posters stay still when reduced motion is on.</string>
+  <string name="text_living_poster_unavailable">This title has no living poster yet.</string>
   <string name="text_location">Location</string>
   <string name="text_login_failed_message">Check your connection and try again.</string>
   <string name="text_login_failed_title">Couldn\'t start sign in</string>

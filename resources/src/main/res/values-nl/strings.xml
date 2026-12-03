@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Lijst is zichtbaar voor alle gebruikers.</string>
   <string name="text_lists_item_limit_reached_free">Je lijsten zijn vol: je abonnement biedt ruimte voor %s items over alle lijsten. VIP verhoogt die limiet.</string>
   <string name="text_lists_item_limit_reached_vip">Je lijsten zijn vol: ze bevatten %s items over alle lijsten.</string>
+  <string name="text_living_poster_reduced_motion">Living posters blijven stilstaan wanneer verminderde beweging is ingeschakeld.</string>
+  <string name="text_living_poster_unavailable">Deze titel heeft nog geen living poster.</string>
   <string name="text_location">Locatie</string>
   <string name="text_login_failed_message">Controleer je verbinding en probeer het opnieuw.</string>
   <string name="text_login_failed_title">Kon niet aanmelden starten</string>

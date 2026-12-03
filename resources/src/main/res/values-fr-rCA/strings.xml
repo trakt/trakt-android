@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">La liste sera visible par tous les utilisateurs.</string>
   <string name="text_lists_item_limit_reached_free">Vos listes sont pleines : votre forfait permet %s éléments sur l\'ensemble des listes. VIP augmente cette limite.</string>
   <string name="text_lists_item_limit_reached_vip">Vos listes sont pleines : elles contiennent %s éléments sur l\'ensemble des listes.</string>
+  <string name="text_living_poster_reduced_motion">Les affiches animées restent immobiles lorsque la réduction des mouvements est activée.</string>
+  <string name="text_living_poster_unavailable">Ce titre n\'a pas encore d\'affiche animée.</string>
   <string name="text_location">Localisation</string>
   <string name="text_login_failed_message">Vérifiez votre connexion et réessayez.</string>
   <string name="text_login_failed_title">Impossible de lancer la connexion</string>

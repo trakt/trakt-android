@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Listen vil være synlig for alle brugere.</string>
   <string name="text_lists_item_limit_reached_free">Dine lister er fulde: Dit abonnement har plads til %s elementer på tværs af alle lister. VIP hæver den grænse.</string>
   <string name="text_lists_item_limit_reached_vip">Dine lister er fulde: De har plads til %s elementer på tværs af alle lister.</string>
+  <string name="text_living_poster_reduced_motion">Levende plakater forbliver stillestående, når reduceret bevægelse er slået til.</string>
+  <string name="text_living_poster_unavailable">Denne titel har endnu ingen levende plakat.</string>
   <string name="text_location">Sted</string>
   <string name="text_login_failed_message">Tjek din forbindelse, og prøv igen.</string>
   <string name="text_login_failed_title">Kunne ikke starte login</string>

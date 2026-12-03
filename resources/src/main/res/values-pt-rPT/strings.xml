@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Todos os utilizadores podem ver esta lista.</string>
   <string name="text_lists_item_limit_reached_free">Atingiste o limite de %s itens no conjunto das tuas listas. O VIP aumenta esse limite.</string>
   <string name="text_lists_item_limit_reached_vip">Atingiste o limite de %s itens no conjunto das tuas listas.</string>
+  <string name="text_living_poster_reduced_motion">Os cartazes não são animados quando a opção de movimento reduzido está ativada.</string>
+  <string name="text_living_poster_unavailable">Este título ainda não tem um cartaz animado.</string>
   <string name="text_location">Localização</string>
   <string name="text_login_failed_message">Verifica a tua ligação e tenta novamente.</string>
   <string name="text_login_failed_title">Não foi possível iniciar sessão</string>

@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">このリストはすべてのユーザーに表示されます。</string>
   <string name="text_lists_item_limit_reached_free">リストが上限に達しました：ご利用のプランではすべてのリスト合計で%s件まで登録できます。VIPなら上限を引き上げられます。</string>
   <string name="text_lists_item_limit_reached_vip">リストが上限に達しました：すべてのリスト合計で%s件まで登録できます。</string>
+  <string name="text_living_poster_reduced_motion">「視覚効果を減らす」がオンの場合、リビングポスターは静止したままになります。</string>
+  <string name="text_living_poster_unavailable">この作品にはまだリビングポスターがありません。</string>
   <string name="text_location">所在地</string>
   <string name="text_login_failed_message">接続を確認して、もう一度お試しください。</string>
   <string name="text_login_failed_title">ログインを開始できませんでした</string>

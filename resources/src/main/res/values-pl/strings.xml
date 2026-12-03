@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Lista będzie widoczna dla wszystkich użytkowników.</string>
   <string name="text_lists_item_limit_reached_free">Twoje listy są pełne: Twój plan obejmuje łącznie %s pozycji na wszystkich listach. VIP zwiększa ten limit.</string>
   <string name="text_lists_item_limit_reached_vip">Twoje listy są pełne: zawierają łącznie %s pozycji na wszystkich listach.</string>
+  <string name="text_living_poster_reduced_motion">Żywe plakaty pozostają nieruchome, gdy włączona jest redukcja ruchu.</string>
+  <string name="text_living_poster_unavailable">Ten tytuł nie ma jeszcze żywego plakatu.</string>
   <string name="text_location">Lokalizacja</string>
   <string name="text_login_failed_message">Sprawdź połączenie i spróbuj ponownie.</string>
   <string name="text_login_failed_title">Nie można rozpocząć logowania</string>

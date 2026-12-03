@@ -2301,6 +2301,8 @@
   <string name="text_list_public_info">Daftar akan terlihat oleh semua pengguna.</string>
   <string name="text_lists_item_limit_reached_free">Daftar Anda sudah penuh: paket Anda menampung %s item di semua daftar. VIP menaikkan batas tersebut.</string>
   <string name="text_lists_item_limit_reached_vip">Daftar Anda sudah penuh: menampung %s item di semua daftar.</string>
+  <string name="text_living_poster_reduced_motion">Living poster tidak bergerak saat pengurangan gerakan aktif.</string>
+  <string name="text_living_poster_unavailable">Judul ini belum memiliki living poster.</string>
   <string name="text_location">Lokasi</string>
   <string name="text_login_failed_message">Periksa koneksi Anda dan coba lagi.</string>
   <string name="text_login_failed_title">Gagal memulai masuk</string>
