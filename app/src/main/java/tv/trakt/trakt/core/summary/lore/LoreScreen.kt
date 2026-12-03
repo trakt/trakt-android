@@ -30,15 +30,27 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.collections.immutable.persistentListOf
+import tv.trakt.trakt.common.core.user.SpoilerState
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.SlugId
+import tv.trakt.trakt.common.model.lore.MediaLore
+import tv.trakt.trakt.common.ui.composables.LocalSpoilerState
 import tv.trakt.trakt.core.applinks.rememberAppLinkUriHandler
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.summary.lore.model.LoreTab
+import tv.trakt.trakt.core.summary.lore.model.LoreWatched
 import tv.trakt.trakt.core.summary.lore.ui.LoreView
 import tv.trakt.trakt.core.summary.lore.ui.PreviewLore
+import tv.trakt.trakt.core.summary.lore.ui.PreviewFilmPart1
+import tv.trakt.trakt.core.summary.lore.ui.PreviewLoreNotNeeded
+import tv.trakt.trakt.core.summary.lore.ui.PreviewLoreWithShow
+import tv.trakt.trakt.core.summary.lore.ui.PreviewLoreWithoutWatchFirst
+import tv.trakt.trakt.core.summary.lore.ui.PreviewVipUser
+import tv.trakt.trakt.core.summary.lore.ui.previewWatched
 import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -160,18 +172,192 @@ private fun TitleBar(
     }
 }
 
-@PreviewTraktLightDark
 @Composable
-private fun Preview() {
+private fun LorePreviewContent(
+    state: MediaLoreState,
+    mediaTitle: String = "Dune: Part Two",
+) {
     TraktThemePreview {
         LoreContent(
-            state = MediaLoreState(
-                enabled = true,
-                lore = PreviewLore,
-                user = PreviewData.user1,
-            ),
-            mediaTitle = "Dune: Part Two",
+            state = state,
+            mediaTitle = mediaTitle,
             mediaImage = null,
         )
     }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SetupNothingWatchedPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLore,
+            user = PreviewData.user1,
+            watched = LoreWatched.None,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SetupPartiallyWatchedPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            mediaType = MediaType.Show,
+            enabled = true,
+            lore = PreviewLoreWithShow,
+            user = PreviewData.user1,
+            watched = previewWatched(PreviewFilmPart1),
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SetupCaughtUpPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLore,
+            user = PreviewData.user1,
+            watched = previewWatched(PreviewFilmPart1),
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SetupHistoryLoadingPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLore,
+            user = PreviewData.user1,
+            watched = null,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SetupSignedOutPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLore,
+            user = null,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SetupNotNeededPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLoreNotNeeded,
+            user = PreviewData.user1,
+            watched = LoreWatched.None,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SetupWithoutWatchFirstPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLoreWithoutWatchFirst,
+            user = PreviewData.user1,
+            watched = previewWatched(PreviewFilmPart1),
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun LoreTabPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLore,
+            user = PreviewVipUser,
+            watched = previewWatched(PreviewFilmPart1),
+            tab = LoreTab.Lore,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun LoreTabSpoilersHiddenPreview() {
+    CompositionLocalProvider(LocalSpoilerState provides SpoilerState(enabled = true)) {
+        LorePreviewContent(
+            state = MediaLoreState(
+                mediaType = MediaType.Show,
+                enabled = true,
+                lore = PreviewLoreWithShow,
+                user = PreviewVipUser,
+                watched = LoreWatched.None,
+                tab = LoreTab.Lore,
+            ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun LoreTabEmptyPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLore.copy(
+                lore = persistentListOf(),
+                previously = persistentListOf(),
+            ),
+            user = PreviewVipUser,
+            watched = LoreWatched.None,
+            tab = LoreTab.Lore,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun LoreTabLockedPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            enabled = true,
+            lore = PreviewLore.copy(
+                locked = MediaLore.Locked(lore = 3, previously = 1),
+                lore = persistentListOf(),
+                previously = persistentListOf(),
+            ),
+            user = PreviewData.user1,
+            watched = LoreWatched.None,
+            tab = LoreTab.Lore,
+        ),
+    )
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun LoreTabLockedSignedOutPreview() {
+    LorePreviewContent(
+        state = MediaLoreState(
+            mediaType = MediaType.Show,
+            enabled = true,
+            lore = PreviewLoreWithShow.copy(
+                locked = MediaLore.Locked(lore = 2, previously = 2),
+                lore = persistentListOf(),
+                previously = persistentListOf(),
+            ),
+            user = null,
+            tab = LoreTab.Lore,
+        ),
+        mediaTitle = "Dune: Prophecy",
+    )
 }

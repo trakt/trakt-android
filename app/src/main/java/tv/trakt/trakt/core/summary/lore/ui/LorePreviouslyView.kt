@@ -35,6 +35,7 @@ import tv.trakt.trakt.core.summary.lore.model.LoreWatched
 import tv.trakt.trakt.core.summary.lore.model.isMustWatch
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.spoilerBlur
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -54,19 +55,15 @@ internal fun LorePreviouslyView(
         verticalArrangement = spacedBy(14.dp),
         modifier = modifier,
     ) {
-        Column(verticalArrangement = spacedBy(2.dp)) {
-            LoreSectionHeader(text = stringResource(R.string.header_movie_lore_previously))
-            Text(
-                text = stringResource(
-                    when {
-                        hasShows -> R.string.text_movie_lore_previously_caption_titles
-                        else -> R.string.text_movie_lore_previously_caption
-                    },
-                ),
-                color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.meta,
-            )
-        }
+        TraktHeader(
+            title = stringResource(R.string.header_movie_lore_previously),
+            subtitle = stringResource(
+                when {
+                    hasShows -> R.string.text_movie_lore_previously_caption_titles
+                    else -> R.string.text_movie_lore_previously_caption
+                },
+            ),
+        )
 
         lore.previously.forEach { recap ->
             val title = recap.title
@@ -102,7 +99,7 @@ private fun LoreRecapCard(
     onRevealClick: () -> Unit,
 ) {
     Column(
-        verticalArrangement = spacedBy(10.dp),
+        verticalArrangement = spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
@@ -112,7 +109,7 @@ private fun LoreRecapCard(
         LoreTitleRow(
             title = recap.title,
             seen = seen,
-            trailing = {
+            tag = {
                 when {
                     guarded -> LoreRevealButton(onClick = onRevealClick)
                     mustWatch -> LoreMustWatchTag()
@@ -128,7 +125,8 @@ private fun LoreRecapCard(
             LoreMarkdown(
                 text = recap.summary,
                 color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.paragraphSmall.copy(lineHeight = 1.4.em),
+                style = TraktTheme.typography.paragraphSmaller
+                    .copy(lineHeight = 1.4.em),
             )
         }
     }

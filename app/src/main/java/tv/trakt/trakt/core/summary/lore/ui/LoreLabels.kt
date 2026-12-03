@@ -31,47 +31,50 @@ private fun pairLabel(
 
 @Composable
 @ReadOnlyComposable
-internal fun earlierTitlesLabel(lore: MediaLore): String? {
+private fun earlierChipLabels(lore: MediaLore): List<String> {
     val filmCount = lore.earlier.size
     val showCount = lore.shows.size
 
-    if (showCount == 0) {
-        if (filmCount == 0) return null
-        return countLabel(
+    val filmsLabel = when {
+        filmCount == 0 -> null
+        showCount == 0 -> countLabel(
             count = filmCount,
             one = R.string.text_movie_lore_earlier_films_one,
             other = R.string.text_movie_lore_earlier_films_other,
         )
-    }
-
-    val showsLabel = countLabel(
-        count = showCount,
-        one = R.string.text_movie_lore_shows_count_one,
-        other = R.string.text_movie_lore_shows_count_other,
-    )
-    if (filmCount == 0) return showsLabel
-
-    return pairLabel(
-        first = countLabel(
+        else -> countLabel(
             count = filmCount,
             one = R.string.text_movie_lore_films_count_one,
             other = R.string.text_movie_lore_films_count_other,
-        ),
-        second = showsLabel,
-    )
+        )
+    }
+    val showsLabel = when {
+        showCount == 0 -> null
+        else -> countLabel(
+            count = showCount,
+            one = R.string.text_movie_lore_shows_count_one,
+            other = R.string.text_movie_lore_shows_count_other,
+        )
+    }
+    return listOfNotNull(filmsLabel, showsLabel)
+}
+
+@Composable
+@ReadOnlyComposable
+internal fun earlierTitlesLabel(lore: MediaLore): String? {
+    val labels = earlierChipLabels(lore)
+    return when (labels.size) {
+        0 -> null
+        1 -> labels.first()
+        else -> pairLabel(first = labels[0], second = labels[1])
+    }
 }
 
 @Composable
 @ReadOnlyComposable
 internal fun heroLabel(lore: MediaLore): String? {
-    val kindLabel = lore.kind?.let { kindLabel(it) }
-    val earlierLabel = earlierTitlesLabel(lore)
-
-    return when {
-        kindLabel == null -> earlierLabel
-        earlierLabel == null -> kindLabel
-        else -> pairLabel(kindLabel, earlierLabel)
-    }
+    val labels = listOfNotNull(lore.kind?.let { kindLabel(it) }) + earlierChipLabels(lore)
+    return labels.reduceOrNull { first, second -> pairLabel(first, second) }
 }
 
 @Composable

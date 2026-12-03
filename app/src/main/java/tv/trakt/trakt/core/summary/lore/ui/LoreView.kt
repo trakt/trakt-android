@@ -2,6 +2,7 @@ package tv.trakt.trakt.core.summary.lore.ui
 
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,9 +12,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -21,6 +24,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -40,6 +44,7 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
+import tv.trakt.trakt.ui.components.chips.InfoChip
 import tv.trakt.trakt.ui.components.vip.VipBanner
 import tv.trakt.trakt.ui.components.vip.onUpsellSeen
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -71,6 +76,12 @@ internal fun LoreView(
             mediaType = state.mediaType,
         )
 
+        LoreTabs(
+            selected = state.tab,
+            vip = state.isVip,
+            onTabClick = onTabClick,
+        )
+
         if (isProgressShown) {
             LoreProgressView(
                 progress = progress,
@@ -79,12 +90,6 @@ internal fun LoreView(
                 loading = state.isHistoryLoading,
             )
         }
-
-        LoreTabs(
-            selected = state.tab,
-            vip = state.isVip,
-            onTabClick = onTabClick,
-        )
 
         when (state.tab) {
             LoreTab.Setup -> {
@@ -125,19 +130,16 @@ private fun LoreHeader(
     lore: MediaLore,
     mediaType: MediaType,
 ) {
-    Column(verticalArrangement = spacedBy(4.dp)) {
+    FlowRow(
+        horizontalArrangement = spacedBy(TraktTheme.spacing.chipsSpace),
+        verticalArrangement = spacedBy(TraktTheme.spacing.chipsSpace),
+    ) {
         heroLabel(lore)?.let {
-            Text(
-                text = it,
-                color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.meta,
-            )
+            InfoChip(text = it)
         }
 
-        Text(
+        InfoChip(
             text = noSpoilersLabel(mediaType),
-            color = TraktTheme.colors.textSecondary,
-            style = TraktTheme.typography.meta,
         )
     }
 }
@@ -161,17 +163,22 @@ private fun LoreTabs(
                     },
                 ),
                 height = 32.dp,
-                endAlwaysVisible = true,
-                endContent = when {
+                leadingAlwaysVisible = true,
+                leadingContent = when {
                     tab == LoreTab.Lore && !vip -> {
                         {
                             Icon(
                                 painter = painterResource(R.drawable.ic_crown),
                                 contentDescription = null,
-                                tint = TraktTheme.colors.vipAccent,
+                                tint = when {
+                                    tab == selected -> TraktTheme.colors.textPrimaryOnAccent
+                                    else -> TraktTheme.colors.textPrimary
+                                },
                                 modifier = Modifier
-                                    .padding(start = 4.dp)
-                                    .size(12.dp),
+                                    .size(15.dp)
+                                    .graphicsLayer {
+                                        translationY = -1.dp.toPx()
+                                    },
                             )
                         }
                     }
@@ -218,14 +225,14 @@ private fun LoreSetup(lines: List<String>) {
         LoreMarkdown(
             text = lead,
             color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.paragraph.copy(fontWeight = W600, lineHeight = 1.4.em),
+            style = TraktTheme.typography.paragraph.copy(fontWeight = W600, lineHeight = 1.2.em),
         )
 
         lines.drop(1).forEach { line ->
             LoreMarkdown(
                 text = line,
                 color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.paragraphSmall.copy(lineHeight = 1.4.em),
+                style = TraktTheme.typography.paragraphSmall.copy(lineHeight = 1.2.em),
             )
         }
     }
@@ -276,7 +283,7 @@ private fun LoreLoreTab(
         }
 
         if (lore.lore.isNotEmpty()) {
-            LoreWorld(points = lore.lore)
+            LoreWorldView(points = lore.lore)
         }
 
         if (lore.previously.isNotEmpty()) {
@@ -295,62 +302,34 @@ private fun LoreLoreTab(
 }
 
 @Composable
-private fun LoreWorld(points: List<String>) {
-    Column(verticalArrangement = spacedBy(12.dp)) {
-        LoreSectionHeader(text = stringResource(R.string.header_movie_lore_world))
-
-        points.forEach { point ->
-            Row(horizontalArrangement = spacedBy(10.dp)) {
-                Text(
-                    text = "•",
-                    color = TraktTheme.colors.accent,
-                    style = TraktTheme.typography.paragraphSmall,
-                )
-                LoreMarkdown(
-                    text = point,
-                    color = TraktTheme.colors.textSecondary,
-                    style = TraktTheme.typography.paragraphSmall.copy(lineHeight = 1.4.em),
-                )
-            }
-        }
-    }
-}
-
-@Composable
 private fun LoreSource(attribution: String) {
     val uriHandler = LocalUriHandler.current
 
     Row(
-        horizontalArrangement = spacedBy(4.dp),
+        horizontalArrangement = spacedBy(4.dp, Alignment.CenterHorizontally),
         verticalAlignment = CenterVertically,
+        modifier = Modifier.fillMaxWidth(),
     ) {
+        val style = TraktTheme.typography.paragraphSmaller
+            .copy(fontSize = 11.sp)
         Text(
             text = stringResource(R.string.text_recap_source_adapted_wikipedia),
             color = TraktTheme.colors.textSecondary,
-            style = TraktTheme.typography.meta,
+            style = style,
             modifier = Modifier.onClick { uriHandler.openUri(attribution) },
         )
         Text(
-            text = "·",
+            text = "•",
             color = TraktTheme.colors.textSecondary,
-            style = TraktTheme.typography.meta,
+            style = style,
         )
         Text(
             text = stringResource(R.string.text_recap_source_license),
             color = TraktTheme.colors.textSecondary,
-            style = TraktTheme.typography.meta,
+            style = style,
             modifier = Modifier.onClick { uriHandler.openUri(CC_BY_SA_URL) },
         )
     }
-}
-
-@Composable
-internal fun LoreSectionHeader(text: String) {
-    Text(
-        text = text,
-        color = TraktTheme.colors.textPrimary,
-        style = TraktTheme.typography.heading5,
-    )
 }
 
 @Composable
@@ -405,7 +384,11 @@ internal val PreviewLore = MediaLore(
     earlier = persistentListOf(PreviewLoreTitles[0]),
     attribution = "https://en.wikipedia.org/wiki/Dune",
     locked = null,
-    lore = persistentListOf("Arrakis is the only source of the spice melange."),
+    lore = persistentListOf(
+        "Arrakis is the only source of the spice melange.",
+        "Whoever controls the spice controls the empire.",
+        "The Fremen have survived the desert for generations.",
+    ),
     previously = persistentListOf(
         MediaLore.Recap(
             title = PreviewLoreTitles[0],
