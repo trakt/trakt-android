@@ -249,7 +249,7 @@ private fun LoreSetupTab(
 }
 
 @Composable
-private fun LoreSetup(lines: List<String>) {
+internal fun LoreSetup(lines: List<String>) {
     val lead = lines.firstOrNull() ?: return
 
     Column(verticalArrangement = spacedBy(12.dp)) {
@@ -341,7 +341,7 @@ private fun LoreLoreTab(
 }
 
 @Composable
-private fun LoreSource(attribution: String) {
+internal fun LoreSource(attribution: String) {
     val uriHandler = LocalUriHandler.current
 
     Row(

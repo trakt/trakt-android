@@ -221,6 +221,18 @@ internal class CompositeAnalytics(
         targets.forEach { it.logLoreTab(mediaType, tab) }
     }
 
+    override fun logRecapOpen() {
+        targets.forEach { it.logRecapOpen() }
+    }
+
+    override fun logRecapTab(tab: String) {
+        targets.forEach { it.logRecapTab(tab) }
+    }
+
+    override fun logRecapChapter() {
+        targets.forEach { it.logRecapChapter() }
+    }
+
     override fun logLoreReveal(mediaType: String) {
         targets.forEach { it.logLoreReveal(mediaType) }
     }

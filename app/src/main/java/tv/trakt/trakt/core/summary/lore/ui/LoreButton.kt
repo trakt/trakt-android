@@ -44,6 +44,7 @@ internal fun LoreButton(
     subtitle: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    title: String = stringResource(R.string.button_text_before_you_watch),
 ) {
     Row(
         verticalAlignment = CenterVertically,
@@ -69,7 +70,7 @@ internal fun LoreButton(
             verticalArrangement = spacedBy(1.dp),
         ) {
             Text(
-                text = stringResource(R.string.button_text_before_you_watch),
+                text = title,
                 color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.buttonTertiary,
                 maxLines = 1,

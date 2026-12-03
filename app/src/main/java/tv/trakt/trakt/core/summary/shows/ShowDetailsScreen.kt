@@ -98,6 +98,9 @@ import tv.trakt.trakt.core.summary.lore.MediaLoreState
 import tv.trakt.trakt.core.summary.lore.MediaLoreView
 import tv.trakt.trakt.core.summary.lore.MediaLoreViewModel
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
+import tv.trakt.trakt.core.summary.recap.SeasonRecapState
+import tv.trakt.trakt.core.summary.recap.SeasonRecapView
+import tv.trakt.trakt.core.summary.recap.SeasonRecapViewModel
 import tv.trakt.trakt.core.summary.sentiment.model.MediaInsights
 import tv.trakt.trakt.core.summary.shows.features.actors.ShowActorsView
 import tv.trakt.trakt.core.summary.shows.features.comments.ShowCommentsView
@@ -135,6 +138,7 @@ internal fun ShowDetailsScreen(
     viewModel: ShowDetailsViewModel,
     notesViewModel: NotesViewModel,
     loreViewModel: MediaLoreViewModel,
+    recapViewModel: SeasonRecapViewModel,
     onShowClick: ((Show) -> Unit),
     onEpisodeClick: (showId: TraktId, episode: Episode) -> Unit,
     onCommentsClick: ((Show, CommentsFilter) -> Unit),
@@ -142,6 +146,7 @@ internal fun ShowDetailsScreen(
     onPersonClick: ((Show, Person, PersonCreditsRole) -> Unit),
     onTriviaClick: ((Show) -> Unit)? = null,
     onLoreClick: ((Show) -> Unit)? = null,
+    onRecapClick: ((Show) -> Unit)? = null,
     onPersonLinkClick: ((Show, SlugId) -> Unit)? = null,
     onSentimentClick: ((Show, MediaInsights) -> Unit)? = null,
     onTrailerClick: (String) -> Unit,
@@ -165,6 +170,7 @@ internal fun ShowDetailsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val notesState by notesViewModel.state.collectAsStateWithLifecycle()
     val loreState by loreViewModel.state.collectAsStateWithLifecycle()
+    val recapState by recapViewModel.state.collectAsStateWithLifecycle()
 
     val scope = rememberCoroutineScope()
     var notesSheet by remember { mutableStateOf(false) }
@@ -283,6 +289,13 @@ internal fun ShowDetailsScreen(
         onTriviaClick = {
             state.show?.let { show ->
                 onTriviaClick?.invoke(show)
+            }
+        },
+        recapState = recapState,
+        onRecapClick = {
+            state.show?.let { show ->
+                recapViewModel.onOpen()
+                onRecapClick?.invoke(show)
             }
         },
         loreState = loreState,
@@ -577,6 +590,7 @@ internal fun ShowDetailsScreen(
 internal fun ShowDetailsContent(
     state: ShowDetailsState,
     loreState: MediaLoreState = MediaLoreState(),
+    recapState: SeasonRecapState = SeasonRecapState(),
     modifier: Modifier = Modifier,
     onShowClick: ((Show) -> Unit)? = null,
     onEpisodeClick: ((Episode) -> Unit)? = null,
@@ -603,6 +617,7 @@ internal fun ShowDetailsContent(
     onFavoriteClick: (() -> Unit)? = null,
     onTriviaClick: (() -> Unit)? = null,
     onLoreClick: (() -> Unit)? = null,
+    onRecapClick: (() -> Unit)? = null,
     onPersonLinkClick: ((SlugId) -> Unit)? = null,
     onSentimentClick: ((MediaInsights) -> Unit)? = null,
     onAllSeasonsClick: ((Show, Int?) -> Unit)? = null,
@@ -800,6 +815,16 @@ internal fun ShowDetailsContent(
                     MediaLoreView(
                         state = loreState,
                         onClick = { onLoreClick?.invoke() },
+                        modifier = Modifier
+                            .alpha(ratingAlphaMask)
+                            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
+                    )
+                }
+
+                item {
+                    SeasonRecapView(
+                        state = recapState,
+                        onClick = { onRecapClick?.invoke() },
                         modifier = Modifier
                             .alpha(ratingAlphaMask)
                             .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),

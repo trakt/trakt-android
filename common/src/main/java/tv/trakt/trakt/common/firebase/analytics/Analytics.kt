@@ -304,6 +304,22 @@ interface Analytics {
     fun logLoreReveal(mediaType: String)
 
     /**
+     * Logs opening the season recap of a show.
+     */
+    fun logRecapOpen()
+
+    /**
+     * Logs switching tabs on the season recap.
+     * @param tab The selected tab (recap, story).
+     */
+    fun logRecapTab(tab: String)
+
+    /**
+     * Logs expanding an In depth chapter on the season recap.
+     */
+    fun logRecapChapter()
+
+    /**
      * Logs toggling the seasonal theme and its discover filters.
      * @param id The seasonal theme id (halloween, christmas).
      * @param enabled Whether the seasonal theme is now on.

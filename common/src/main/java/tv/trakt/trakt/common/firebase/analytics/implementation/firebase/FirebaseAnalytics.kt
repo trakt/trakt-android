@@ -121,6 +121,9 @@ internal class FirebaseAnalytics(
         const val LORE_OPEN = "lore_open"
         const val LORE_TAB = "lore_tab"
         const val LORE_REVEAL = "lore_reveal"
+        const val RECAP_OPEN = "recap_open"
+        const val RECAP_TAB = "recap_tab"
+        const val RECAP_CHAPTER = "recap_chapter"
     }
 
     init {
@@ -162,6 +165,9 @@ internal class FirebaseAnalytics(
             LORE_OPEN,
             LORE_TAB,
             LORE_REVEAL,
+            RECAP_OPEN,
+            RECAP_TAB,
+            RECAP_CHAPTER,
         )
     }
 
@@ -529,6 +535,21 @@ internal class FirebaseAnalytics(
                 PARAMETER_TAB to tab,
             ),
         )
+    }
+
+    override fun logRecapOpen() {
+        firebaseAnalytics.logEvent(eventName(RECAP_OPEN), null)
+    }
+
+    override fun logRecapTab(tab: String) {
+        firebaseAnalytics.logEvent(
+            eventName(RECAP_TAB),
+            bundleOf(PARAMETER_TAB to tab),
+        )
+    }
+
+    override fun logRecapChapter() {
+        firebaseAnalytics.logEvent(eventName(RECAP_CHAPTER), null)
     }
 
     override fun logLoreReveal(mediaType: String) {

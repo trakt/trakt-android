@@ -29,6 +29,11 @@ internal enum class FeatureFlag(
         title = R.string.preview_feature_title_movie_lore,
         description = R.string.preview_feature_description_movie_lore,
     ),
+    SeasonRecap(
+        id = "season-recap",
+        title = R.string.preview_feature_title_season_recap,
+        description = R.string.preview_feature_description_season_recap,
+    ),
     ;
 
     val remoteKey: String
