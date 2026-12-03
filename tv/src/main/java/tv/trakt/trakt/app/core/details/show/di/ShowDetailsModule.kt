@@ -1,9 +1,11 @@
 package tv.trakt.trakt.app.core.details.show.di
 
 import org.koin.core.module.dsl.factoryOf
-import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.details.show.ShowDetailsViewModel
+import tv.trakt.trakt.app.core.details.show.delegates.ShowCollectionDelegate
+import tv.trakt.trakt.app.core.details.show.delegates.ShowUserRatingDelegate
 import tv.trakt.trakt.app.core.details.show.usecases.GetCastCrewUseCase
 import tv.trakt.trakt.app.core.details.show.usecases.GetCommentsUseCase
 import tv.trakt.trakt.app.core.details.show.usecases.GetCustomListsUseCase
@@ -41,33 +43,7 @@ internal val showDetailsModule = module {
 
     factoryOf(::GetShowSeasonsUseCase)
 
-    viewModel {
-        ShowDetailsViewModel(
-            savedStateHandle = get(),
-            getDetailsUseCase = get(),
-            getLocalizedTitlesUseCase = get(),
-            getExternalRatingsUseCase = get(),
-            getExtraVideosUseCase = get(),
-            getCastCrewUseCase = get(),
-            getRelatedShowsUseCase = get(),
-            getCommentsUseCase = get(),
-            getListsUseCase = get(),
-            getStreamingsUseCase = get(),
-            getPlexUseCase = get(),
-            getCollectionUseCase = get(),
-            getSeasonsUseCase = get(),
-            watchlistUseCase = get(),
-            getUserRatingUseCase = get(),
-            changeRatingUseCase = get(),
-            isWatchedUseCase = get(),
-            isFavoriteUseCase = get(),
-            changeFavoriteUseCase = get(),
-            historyUseCase = get(),
-            dataChanges = get(),
-            sessionManager = get(),
-            tutorialsManager = get(),
-            loadUserProgressUseCase = get(),
-            loadUserWatchlistUseCase = get(),
-        )
-    }
+    factoryOf(ShowCollectionDelegate::Factory)
+    factoryOf(ShowUserRatingDelegate::Factory)
+    viewModelOf(::ShowDetailsViewModel)
 }

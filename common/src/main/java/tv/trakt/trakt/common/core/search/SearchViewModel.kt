@@ -6,8 +6,6 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -30,9 +28,8 @@ import tv.trakt.trakt.common.core.search.model.SearchFilter.People
 import tv.trakt.trakt.common.core.search.model.SearchFilter.Shows
 import tv.trakt.trakt.common.core.search.model.SearchInput
 import tv.trakt.trakt.common.core.search.model.SearchItem
-import tv.trakt.trakt.common.core.search.usecase.GetBirthdayPeopleUseCase
 import tv.trakt.trakt.common.core.search.usecase.GetSearchResultsUseCase
-import tv.trakt.trakt.common.core.search.usecase.popular.GetPopularSearchUseCase
+import tv.trakt.trakt.common.core.search.usecase.popular.GetPopularSearchResultsUseCase
 import tv.trakt.trakt.common.core.search.usecase.popular.PostUserSearchUseCase
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
@@ -43,8 +40,6 @@ import tv.trakt.trakt.common.data.local.PeopleLocalSource
 import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
-import tv.trakt.trakt.common.helpers.extensions.asyncMap
-import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.Movie
@@ -59,10 +54,9 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 class SearchViewModel internal constructor(
-    private val getPopularSearchesUseCase: GetPopularSearchUseCase,
+    private val getPopularSearchResultsUseCase: GetPopularSearchResultsUseCase,
     private val postUserSearchUseCase: PostUserSearchUseCase,
     private val getSearchResultsUseCase: GetSearchResultsUseCase,
-    private val getBirthdayPeopleUseCase: GetBirthdayPeopleUseCase,
     private val loadUserLikedListsUseCase: LoadUserLikedListsUseCase,
     private val showLocalSource: ShowLocalSource,
     private val movieLocalSource: MovieLocalSource,
@@ -148,212 +142,30 @@ class SearchViewModel internal constructor(
     }
 
     private suspend fun loadLocalPopularSearches() {
-        return coroutineScope {
-            if (searchingState.value) {
-                return@coroutineScope
-            }
-
-            val showsAsync = async {
-                getPopularSearchesUseCase.getLocalShows()
-            }
-            val moviesAsync = async {
-                getPopularSearchesUseCase.getLocalMovies()
-            }
-            val peopleAsync = async {
-                var localPeople = getBirthdayPeopleUseCase.getLocalPeople()
-                if (localPeople.firstOrNull()?.birthday?.monthValue != nowUtc().monthValue) {
-                    // If the month of the first person's birthday is not the current month, local data is outdated.
-                    // Clear it to fetch fresh.
-                    localPeople = emptyList<Person>().toImmutableList()
-                }
-                localPeople
-            }
-            val listsAsync = async {
-                getPopularSearchesUseCase.getLocalLists()
-            }
-
-            val filter = inputState.value.filter
-            val shows = when (filter) {
-                in arrayOf(Media, Shows) -> showsAsync.await()
-                else -> emptyList()
-            }
-            val movies = when (filter) {
-                in arrayOf(Media, Movies) -> moviesAsync.await()
-                else -> emptyList()
-            }
-            val people = when (filter) {
-                in arrayOf(People) -> peopleAsync.await()
-                else -> emptyList()
-            }
-            val lists = when (filter) {
-                in arrayOf(Lists) -> listsAsync.await()
-                else -> emptyList()
-            }
-
-            val results = when (filter) {
-                Lists -> {
-                    SearchResult(
-                        items = lists
-                            .asyncMap {
-                                SearchItem.List(
-                                    list = it.list,
-                                    liked = userLikedListsState.value.contains(it.list.ids.trakt),
-                                )
-                            }
-                            .toImmutableList(),
-                    )
-                }
-
-                People -> {
-                    SearchResult(
-                        items = people
-                            .asyncMap {
-                                SearchItem.Person(
-                                    rank = 0,
-                                    person = it,
-                                    showBirthday = true,
-                                )
-                            }
-                            .toImmutableList(),
-                    )
-                }
-
-                else -> {
-                    SearchResult(
-                        items = buildList {
-                            val showItems = shows.asyncMap {
-                                SearchItem.Show(
-                                    rank = it.rank.toLong(),
-                                    show = it.show,
-                                )
-                            }
-                            val movieItems = movies.asyncMap {
-                                SearchItem.Movie(
-                                    rank = it.rank.toLong(),
-                                    movie = it.movie,
-                                )
-                            }
-                            addAll(showItems)
-                            addAll(movieItems)
-                        }
-                            .sortedByDescending { it.rank }
-                            .toImmutableList(),
-                    )
-                }
-            }
-
-            popularResultState.update { results }
+        if (searchingState.value) {
+            return
         }
+
+        val results = getPopularSearchResultsUseCase.getLocalResults(
+            filter = inputState.value.filter,
+            isListLiked = { userLikedListsState.value.contains(it) },
+        )
+        popularResultState.update { results }
     }
 
     private suspend fun loadPopularSearches() {
-        return coroutineScope {
-            if (searchingState.value) {
-                return@coroutineScope
-            }
-
-            popularLoadingState.update { LoadingState.Loading }
-
-            val showsAsync = async {
-                if (getPopularSearchesUseCase.isLocalShowsValid()) {
-                    getPopularSearchesUseCase.getLocalShows()
-                } else {
-                    getPopularSearchesUseCase.getShows()
-                }
-            }
-            val moviesAsync = async {
-                if (getPopularSearchesUseCase.isLocalMoviesValid()) {
-                    getPopularSearchesUseCase.getLocalMovies()
-                } else {
-                    getPopularSearchesUseCase.getMovies()
-                }
-            }
-            val peopleAsync = async {
-                if (getBirthdayPeopleUseCase.isLocalPeopleValid()) {
-                    getBirthdayPeopleUseCase.getLocalPeople()
-                } else {
-                    getBirthdayPeopleUseCase.getPeople()
-                }
-            }
-            val listsAsync = async {
-                if (getPopularSearchesUseCase.isLocalListsValid()) {
-                    getPopularSearchesUseCase.getLocalLists()
-                } else {
-                    getPopularSearchesUseCase.getLists()
-                }
-            }
-
-            val filter = inputState.value.filter
-            val shows = when (filter) {
-                in arrayOf(Media, Shows) -> showsAsync.await()
-                else -> emptyList()
-            }
-            val movies = when (filter) {
-                in arrayOf(Media, Movies) -> moviesAsync.await()
-                else -> emptyList()
-            }
-            val people = when (filter) {
-                in arrayOf(People) -> peopleAsync.await()
-                else -> emptyList()
-            }
-            val lists = when (filter) {
-                in arrayOf(Lists) -> listsAsync.await()
-                else -> emptyList()
-            }
-
-            val results = when (filter) {
-                Lists -> {
-                    SearchResult(
-                        items = lists
-                            .asyncMap {
-                                SearchItem.List(
-                                    list = it.list,
-                                    liked = userLikedListsState.value.contains(it.list.ids.trakt),
-                                )
-                            }
-                            .toImmutableList(),
-                    )
-                }
-                People -> {
-                    SearchResult(
-                        items = people
-                            .asyncMap {
-                                SearchItem.Person(
-                                    rank = 0,
-                                    person = it,
-                                    showBirthday = true,
-                                )
-                            }
-                            .toImmutableList(),
-                    )
-                }
-                else -> {
-                    SearchResult(
-                        items = buildList {
-                            val showItems = shows.asyncMap {
-                                SearchItem.Show(
-                                    rank = it.rank.toLong(),
-                                    show = it.show,
-                                )
-                            }
-                            val movieItems = movies.asyncMap {
-                                SearchItem.Movie(
-                                    rank = it.rank.toLong(),
-                                    movie = it.movie,
-                                )
-                            }
-                            addAll(showItems)
-                            addAll(movieItems)
-                        }
-                            .sortedByDescending { it.rank }
-                            .toImmutableList(),
-                    )
-                }
-            }
-
-            popularResultState.update { results }
-            popularLoadingState.update { LoadingState.Done }
+        if (searchingState.value) {
+            return
         }
+
+        popularLoadingState.update { LoadingState.Loading }
+
+        val results = getPopularSearchResultsUseCase.getResults(
+            filter = inputState.value.filter,
+            isListLiked = { userLikedListsState.value.contains(it) },
+        )
+        popularResultState.update { results }
+        popularLoadingState.update { LoadingState.Done }
     }
 
     private fun loadLikedLists() {

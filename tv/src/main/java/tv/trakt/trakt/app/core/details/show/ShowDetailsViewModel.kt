@@ -24,13 +24,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.app.core.details.ratings.UserRatingState
-import tv.trakt.trakt.app.core.details.ratings.usecases.ChangeFavoriteUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.ChangeRatingUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.GetUserRatingUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.IsFavoriteUseCase
-import tv.trakt.trakt.app.core.details.ratings.usecases.IsWatchedUseCase
 import tv.trakt.trakt.app.core.details.show.ShowDetailsState.CollectionState
 import tv.trakt.trakt.app.core.details.show.ShowDetailsState.StreamingsState
+import tv.trakt.trakt.app.core.details.show.delegates.ShowCollectionDelegate
+import tv.trakt.trakt.app.core.details.show.delegates.ShowUserRatingDelegate
 import tv.trakt.trakt.app.core.details.show.models.ShowSeasons
 import tv.trakt.trakt.app.core.details.show.navigation.ShowDestination
 import tv.trakt.trakt.app.core.details.show.usecases.GetCastCrewUseCase
@@ -41,13 +38,8 @@ import tv.trakt.trakt.app.core.details.show.usecases.GetExtraVideosUseCase
 import tv.trakt.trakt.app.core.details.show.usecases.GetRelatedShowsUseCase
 import tv.trakt.trakt.app.core.details.show.usecases.GetShowDetailsUseCase
 import tv.trakt.trakt.app.core.details.show.usecases.GetShowSeasonsUseCase
-import tv.trakt.trakt.app.core.details.show.usecases.collection.ChangeHistoryUseCase
-import tv.trakt.trakt.app.core.details.show.usecases.collection.ChangeWatchlistUseCase
-import tv.trakt.trakt.app.core.details.show.usecases.collection.GetCollectionUseCase
 import tv.trakt.trakt.app.core.details.show.usecases.streamings.GetPlexUseCase
 import tv.trakt.trakt.common.auth.session.SessionManager
-import tv.trakt.trakt.common.core.lists.usecases.ListItemLimitException
-import tv.trakt.trakt.common.core.lists.usecases.toStringResource
 import tv.trakt.trakt.common.core.streamings.model.StreamingsRequest
 import tv.trakt.trakt.common.core.streamings.usecase.GetPriorityStreamingUseCase
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
@@ -56,9 +48,6 @@ import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.core.tutorials.TutorialsManager
 import tv.trakt.trakt.common.core.tutorials.model.TutorialKey
-import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserWatchlistUseCase
-import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
-import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.StaticStringResource
 import tv.trakt.trakt.common.helpers.StringResource
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
@@ -74,7 +63,6 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.toTraktId
-import tv.trakt.trakt.resources.R
 import kotlin.time.Duration.Companion.milliseconds
 
 internal class ShowDetailsViewModel(
@@ -90,19 +78,11 @@ internal class ShowDetailsViewModel(
     private val getPlexUseCase: GetPlexUseCase,
     private val getListsUseCase: GetCustomListsUseCase,
     private val getSeasonsUseCase: GetShowSeasonsUseCase,
-    private val getCollectionUseCase: GetCollectionUseCase,
-    private val historyUseCase: ChangeHistoryUseCase,
-    private val watchlistUseCase: ChangeWatchlistUseCase,
-    private val getUserRatingUseCase: GetUserRatingUseCase,
-    private val changeRatingUseCase: ChangeRatingUseCase,
-    private val isWatchedUseCase: IsWatchedUseCase,
-    private val isFavoriteUseCase: IsFavoriteUseCase,
-    private val changeFavoriteUseCase: ChangeFavoriteUseCase,
-    private val loadUserProgressUseCase: LoadUserProgressUseCase,
-    private val loadUserWatchlistUseCase: LoadUserWatchlistUseCase,
     private val dataChanges: DataChanges,
     private val sessionManager: SessionManager,
     private val tutorialsManager: TutorialsManager,
+    collectionFactory: ShowCollectionDelegate.Factory,
+    ratingsFactory: ShowUserRatingDelegate.Factory,
 ) : ViewModel() {
     private val initialState = ShowDetailsState()
 
@@ -116,19 +96,28 @@ internal class ShowDetailsViewModel(
     private val showListsState = MutableStateFlow(initialState.showLists)
     private val showStreamingsState = MutableStateFlow(initialState.showStreamings)
     private val showSeasonsState = MutableStateFlow(initialState.showSeasons)
-    private val showCollectionState = MutableStateFlow(initialState.showCollection)
     private val showTranslationState = MutableStateFlow(initialState.showTranslation)
-    private val userRatingState = MutableStateFlow(initialState.userRating)
     private val userState = MutableStateFlow(initialState.user)
     private val snackMessageState = MutableStateFlow(initialState.snackMessage)
-
-    private var userDataLoaded = false
 
     private val show = savedStateHandle.toRoute<ShowDestination>()
     private var loadingJob: Job? = null
 
+    private val collection = collectionFactory.create(
+        scope = viewModelScope,
+        showId = show.showId.toTraktId(),
+        onMessage = ::showSnackMessage,
+        currentShow = { showDetailsState.value },
+    )
+    private val ratings = ratingsFactory.create(
+        scope = viewModelScope,
+        showId = show.showId.toTraktId(),
+        onMessage = ::showSnackMessage,
+        currentShow = { showDetailsState.value },
+    )
+
     init {
-        loadUserData()
+        ratings.load()
         loadData(show.showId.toTraktId())
         observeProgress()
     }
@@ -138,7 +127,7 @@ internal class ShowDetailsViewModel(
             .debounce(300.milliseconds)
             .onEach {
                 loadSeasons(show.showId.toTraktId())
-                loadWatched()
+                ratings.loadWatched()
             }
             .launchIn(viewModelScope)
     }
@@ -152,7 +141,7 @@ internal class ShowDetailsViewModel(
                     userState.update { user }
                     showDetailsState.update { show }
 
-                    loadCollection(showId)
+                    collection.load()
                     loadTranslations(showId)
                     loadStreamings(it.ids, user)
 
@@ -397,257 +386,15 @@ internal class ShowDetailsViewModel(
         }
     }
 
-    private fun loadUserData() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-            try {
-                val mediaId = show.showId.toTraktId()
-                coroutineScope {
-                    val ratingAsync = async { getUserRatingUseCase.getRating(mediaId, MediaType.Show) }
-                    val watchedAsync = async { isWatchedUseCase.isShowWatched(mediaId) }
-                    val favoriteAsync = async { isFavoriteUseCase.isShowFavorite(mediaId) }
-                    val rating = ratingAsync.await()
-                    val watched = watchedAsync.await()
-                    val favorite = favoriteAsync.await()
-                    userRatingState.update {
-                        it.copy(rating = rating, watched = watched, favorite = favorite)
-                    }
-                }
-                userDataLoaded = true
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.e(error, "Error loading user rating data")
-                }
-            }
-        }
-    }
+    fun toggleHistory(customDate: DateSelectionResult? = null) = collection.toggleHistory(customDate)
 
-    private fun loadWatched() {
-        viewModelScope.launch {
-            if (!userDataLoaded || !sessionManager.isAuthenticated()) {
-                return@launch
-            }
-            try {
-                val watched = isWatchedUseCase.isShowWatched(show.showId.toTraktId())
-                userRatingState.update { it.copy(watched = watched) }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.e(error, "Error loading watched status")
-                }
-            }
-        }
-    }
+    fun removeAllFromHistory() = collection.removeAllFromHistory()
 
-    private fun loadCollection(showId: TraktId) {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
+    fun toggleWatchlist() = collection.toggleWatchlist()
 
-            try {
-                showCollectionState.update {
-                    it.copy(
-                        isWatchedLoading = true,
-                        isWatchlistLoading = true,
-                    )
-                }
+    fun toggleFavorite() = ratings.toggleFavorite()
 
-                coroutineScope {
-                    val show = checkNotNull(showDetailsState.value) {
-                        "Show details must be loaded before loading collection"
-                    }
-
-                    val watchedAsync = async { getCollectionUseCase.getWatchedShow(show) }
-                    val watchlistAsync = async { getCollectionUseCase.getWatchlistShow(showId) }
-
-                    val watched = watchedAsync.await()
-                    showCollectionState.update {
-                        it.copy(
-                            isWatchedLoading = false,
-                            isWatched = watched != null,
-                            episodesPlays = watched?.episodesPlays ?: 0,
-                            episodesPlaysWithoutSpecials = watched?.episodesPlaysWithoutSpecials ?: 0,
-                            episodesAiredCount = watched?.episodesAired ?: 0,
-                        )
-                    }
-
-                    val watchlist = watchlistAsync.await()
-                    showCollectionState.update {
-                        it.copy(
-                            isWatchlistLoading = false,
-                            isWatchlist = watchlist != null,
-                        )
-                    }
-                }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error loading collection: %s", error.message)
-                    showCollectionState.update { CollectionState() }
-                }
-            }
-        }
-    }
-
-    fun toggleHistory(customDate: DateSelectionResult? = null) {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated() || showCollectionState.value.isWatchedLoading) {
-                return@launch
-            }
-            try {
-                showCollectionState.update { it.copy(isWatchedLoading = true) }
-
-                val watched = historyUseCase.addToHistory(
-                    showId = show.showId.toTraktId(),
-                    episodesPlays = showCollectionState.value.episodesPlays,
-                    episodesPlaysWithoutSpecials = showCollectionState.value.episodesPlaysWithoutSpecials,
-                    episodesAiredCount = showCollectionState.value.episodesAiredCount,
-                    customDate = customDate,
-                )
-
-                loadUserProgressUseCase.loadShowsProgress()
-                dataChanges.notify(Kind.History, Kind.Progress)
-
-                showCollectionState.update {
-                    it.copy(
-                        isWatchlist = false,
-                        isWatched = true,
-                        isWatchedLoading = false,
-                        episodesPlays = watched.episodesPlays,
-                        episodesPlaysWithoutSpecials = watched.episodesPlaysWithoutSpecials,
-                        episodesAiredCount = it.episodesAiredCount,
-                    )
-                }
-
-                showSnackMessage(DynamicStringResource(R.string.text_info_history_added))
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error toggling history: %s", error.message)
-                }
-            }
-        }
-    }
-
-    fun removeAllFromHistory() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated() || showCollectionState.value.isWatchedLoading) {
-                return@launch
-            }
-            try {
-                showCollectionState.update { it.copy(isWatchedLoading = true) }
-
-                historyUseCase.removeFromHistory(show.showId.toTraktId())
-
-                loadUserProgressUseCase.loadShowsProgress()
-                dataChanges.notify(Kind.History, Kind.Progress)
-
-                showCollectionState.update {
-                    it.copy(
-                        isWatched = false,
-                        isWatchedLoading = false,
-                        episodesPlays = 0,
-                    )
-                }
-
-                showSnackMessage(DynamicStringResource(R.string.text_info_history_removed))
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error removing show history: %s", error.message)
-                }
-            }
-        }
-    }
-
-    fun toggleFavorite() {
-        viewModelScope.launch {
-            val details = showDetailsState.value ?: return@launch
-            if (!sessionManager.isAuthenticated() || userRatingState.value.favoriteLoading) {
-                return@launch
-            }
-            val favorite = !userRatingState.value.favorite
-            try {
-                userRatingState.update { it.copy(favorite = favorite, favoriteLoading = true) }
-                changeFavoriteUseCase.changeShowFavorite(details, favorite)
-                userRatingState.update { it.copy(favoriteLoading = false) }
-                showSnackMessage(
-                    DynamicStringResource(
-                        if (favorite) R.string.text_info_favorites_added else R.string.text_info_favorites_removed,
-                    ),
-                )
-            } catch (error: ListItemLimitException) {
-                userRatingState.update { it.copy(favorite = !favorite, favoriteLoading = false) }
-                showSnackMessage(error.toStringResource())
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    userRatingState.update { it.copy(favorite = !favorite, favoriteLoading = false) }
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e(error, "Error changing favorite")
-                }
-            }
-        }
-    }
-
-    fun changeRating(rating: Int?) {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated() || userRatingState.value.loading) {
-                return@launch
-            }
-            val previousRating = userRatingState.value.rating
-            try {
-                userRatingState.update { it.copy(rating = rating, loading = true) }
-                changeRatingUseCase.changeRating(
-                    mediaId = show.showId.toTraktId(),
-                    mediaType = MediaType.Show,
-                    rating = rating,
-                )
-                userRatingState.update { it.copy(loading = false) }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    userRatingState.update { it.copy(rating = previousRating, loading = false) }
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e(error, "Error changing rating")
-                }
-            }
-        }
-    }
-
-    fun toggleWatchlist() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-
-            try {
-                showCollectionState.update { it.copy(isWatchlistLoading = true) }
-
-                if (showCollectionState.value.isWatchlist) {
-                    watchlistUseCase.removeFromWatchlist(show.showId.toTraktId())
-                    showCollectionState.update {
-                        it.copy(isWatchlist = false, isWatchlistLoading = false)
-                    }
-                    showSnackMessage(DynamicStringResource(R.string.text_info_watchlist_removed))
-                } else {
-                    watchlistUseCase.addToWatchlist(show.showId.toTraktId())
-                    showCollectionState.update {
-                        it.copy(isWatchlist = true, isWatchlistLoading = false)
-                    }
-                    showSnackMessage(DynamicStringResource(R.string.text_info_watchlist_added))
-                }
-
-                loadUserWatchlistUseCase.loadWatchlist()
-                dataChanges.notify(Kind.Watchlist)
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    showSnackMessage(StaticStringResource(error.toString()))
-                    Timber.e("Error toggling watchlist: %s", error.message)
-                }
-            }
-        }
-    }
+    fun changeRating(rating: Int?) = ratings.changeRating(rating)
 
     private fun showSnackMessage(message: StringResource) {
         snackMessageState.update { message }
@@ -675,12 +422,12 @@ internal class ShowDetailsViewModel(
         showCommentsState,
         showListsState,
         showStreamingsState,
-        showCollectionState,
+        collection.collection,
         showSeasonsState,
         userState,
         snackMessageState,
         showTranslationState,
-        userRatingState,
+        ratings.userRating,
     ) { states ->
         ShowDetailsState(
             isLoading = states[0] as Boolean,

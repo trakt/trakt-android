@@ -4,6 +4,8 @@ import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.app.core.details.episode.EpisodeDetailsViewModel
+import tv.trakt.trakt.app.core.details.episode.delegates.EpisodeHistoryDelegate
+import tv.trakt.trakt.app.core.details.episode.delegates.EpisodeUserRatingDelegate
 import tv.trakt.trakt.app.core.details.episode.usecases.GetCastCrewUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.GetCommentsUseCase
 import tv.trakt.trakt.app.core.details.episode.usecases.GetEpisodeDetailsUseCase
@@ -31,5 +33,7 @@ internal val episodeDetailsModule = module {
 
     factoryOf(::ChangeHistoryUseCase)
 
+    factoryOf(EpisodeHistoryDelegate::Factory)
+    factoryOf(EpisodeUserRatingDelegate::Factory)
     viewModelOf(::EpisodeDetailsViewModel)
 }

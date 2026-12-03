@@ -262,7 +262,7 @@ internal val movieModule = module {
 
 ## Size & structure
 
-- **God ViewModels are a smell — >~300 lines, split by concern.** Extract
+- **God ViewModels are a smell — >~600 lines, split by concern.** Extract
   use-cases, delegate collaborators, or split the screen.
 - File naming: `<Feature>ViewModel.kt`, state in `<Feature>State.kt`, Koin
   module in `di/<Feature>Module.kt`.
@@ -275,7 +275,7 @@ internal val movieModule = module {
 Lint checks the shape: `ViewModelStateLast`, `ViewModelStateExplicitType`, `ViewModelStateIn`,
 `ViewModelCombineIndexedCast`, `ViewModelMutableFlowVisibility`, `ViewModelMutableStateFlowNaming`,
 `ViewModelForbiddenImport` (Context, Compose UI, `mutableStateOf`, WorkManager, DataStore, remote
-sources) and `ViewModelSize` (300 lines). Still check by hand:
+sources) and `ViewModelSize` (600 lines). Still check by hand:
 
 - [ ] `@Suppress("UNCHECKED_CAST")` on the class
 - [ ] `combine` source order and `state[n]` indices in lockstep

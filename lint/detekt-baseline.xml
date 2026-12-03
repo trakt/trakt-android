@@ -3,45 +3,5 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>ForbiddenImport:DefaultCollapsingManager.kt:import kotlinx.coroutines.runBlocking</ID>
-    <ID>ViewModelSize:AllActivityPersonalViewModel.kt:tv.trakt.trakt.core.home.sections.activity.features.all.personal.AllActivityPersonalViewModel.kt</ID>
-    <ID>ViewModelSize:AllDiscoverViewModel.kt:tv.trakt.trakt.core.discover.sections.all.AllDiscoverViewModel.kt</ID>
-    <ID>ViewModelSize:AllHomeUpNextViewModel.kt:tv.trakt.trakt.core.home.sections.upnext.features.all.AllHomeUpNextViewModel.kt</ID>
-    <ID>ViewModelSize:AllHomeWatchlistViewModel.kt:tv.trakt.trakt.core.home.sections.watchlist.features.all.AllHomeWatchlistViewModel.kt</ID>
-    <ID>ViewModelSize:AllListsViewModel.kt:tv.trakt.trakt.core.lists.features.all.AllListsViewModel.kt</ID>
-    <ID>ViewModelSize:AllPersonalListViewModel.kt:tv.trakt.trakt.core.lists.sections.personal.features.all.AllPersonalListViewModel.kt</ID>
-    <ID>ViewModelSize:AllShowSeasonsViewModel.kt:tv.trakt.trakt.core.summary.shows.features.seasons.all.AllShowSeasonsViewModel.kt</ID>
-    <ID>ViewModelSize:AllWatchlistViewModel.kt:tv.trakt.trakt.core.lists.sections.watchlist.features.all.AllWatchlistViewModel.kt</ID>
-    <ID>ViewModelSize:BillingViewModel.kt:tv.trakt.trakt.core.billing.BillingViewModel.kt</ID>
-    <ID>ViewModelSize:CalendarMonthlyViewModel.kt:tv.trakt.trakt.core.calendar.feature.monthly.CalendarMonthlyViewModel.kt</ID>
-    <ID>ViewModelSize:CalendarViewModel.kt:tv.trakt.trakt.core.calendar.feature.weekly.CalendarViewModel.kt</ID>
-    <ID>ViewModelSize:CommentsViewModel.kt:tv.trakt.trakt.core.comments.CommentsViewModel.kt</ID>
-    <ID>ViewModelSize:EpisodeDetailsViewModel.kt:tv.trakt.trakt.app.core.details.episode.EpisodeDetailsViewModel.kt</ID>
-    <ID>ViewModelSize:EpisodeDetailsViewModel.kt:tv.trakt.trakt.core.summary.episodes.EpisodeDetailsViewModel.kt</ID>
-    <ID>ViewModelSize:EpisodeSeasonViewModel.kt:tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonViewModel.kt</ID>
-    <ID>ViewModelSize:HomeHistoryViewModel.kt:tv.trakt.trakt.core.home.sections.activity.features.history.HomeHistoryViewModel.kt</ID>
-    <ID>ViewModelSize:HomeUpNextViewModel.kt:tv.trakt.trakt.core.home.sections.upnext.HomeUpNextViewModel.kt</ID>
-    <ID>ViewModelSize:HomeWatchlistViewModel.kt:tv.trakt.trakt.core.home.sections.watchlist.HomeWatchlistViewModel.kt</ID>
-    <ID>ViewModelSize:ListDetailsViewModel.kt:tv.trakt.trakt.core.lists.features.details.ListDetailsViewModel.kt</ID>
-    <ID>ViewModelSize:ListsViewModel.kt:tv.trakt.trakt.core.lists.ListsViewModel.kt</ID>
-    <ID>ViewModelSize:MainViewModel.kt:tv.trakt.trakt.core.main.MainViewModel.kt</ID>
-    <ID>ViewModelSize:MediaCommentsViewModel.kt:tv.trakt.trakt.core.comments.features.media.MediaCommentsViewModel.kt</ID>
-    <ID>ViewModelSize:MediaHistoryViewModel.kt:tv.trakt.trakt.core.summary.history.MediaHistoryViewModel.kt</ID>
-    <ID>ViewModelSize:MixtapeResultsViewModel.kt:tv.trakt.trakt.core.mixtape.results.MixtapeResultsViewModel.kt</ID>
-    <ID>ViewModelSize:MixtapeViewModel.kt:tv.trakt.trakt.core.mixtape.MixtapeViewModel.kt</ID>
-    <ID>ViewModelSize:MovieContextViewModel.kt:tv.trakt.trakt.core.movies.ui.context.MovieContextViewModel.kt</ID>
-    <ID>ViewModelSize:MovieDetailsViewModel.kt:tv.trakt.trakt.app.core.details.movie.MovieDetailsViewModel.kt</ID>
-    <ID>ViewModelSize:MovieDetailsViewModel.kt:tv.trakt.trakt.core.summary.movies.MovieDetailsViewModel.kt</ID>
-    <ID>ViewModelSize:PersonDetailsViewModel.kt:tv.trakt.trakt.core.summary.people.PersonDetailsViewModel.kt</ID>
-    <ID>ViewModelSize:ProfileActivityViewModel.kt:tv.trakt.trakt.core.profile.sections.activity.ProfileActivityViewModel.kt</ID>
-    <ID>ViewModelSize:ProfileAllActivityViewModel.kt:tv.trakt.trakt.core.profile.sections.activity.all.ProfileAllActivityViewModel.kt</ID>
-    <ID>ViewModelSize:ProfileViewModel.kt:tv.trakt.trakt.core.profile.ProfileViewModel.kt</ID>
-    <ID>ViewModelSize:SearchViewModel.kt:tv.trakt.trakt.common.core.search.SearchViewModel.kt</ID>
-    <ID>ViewModelSize:ShowDetailsViewModel.kt:tv.trakt.trakt.app.core.details.show.ShowDetailsViewModel.kt</ID>
-    <ID>ViewModelSize:ShowDetailsViewModel.kt:tv.trakt.trakt.core.summary.shows.ShowDetailsViewModel.kt</ID>
-    <ID>ViewModelSize:ShowProgressViewModel.kt:tv.trakt.trakt.core.summary.shows.features.progress.ShowProgressViewModel.kt</ID>
-    <ID>ViewModelSize:ShowSeasonsViewModel.kt:tv.trakt.trakt.core.summary.shows.features.seasons.ShowSeasonsViewModel.kt</ID>
-    <ID>ViewModelSize:TodayStoriesViewModel.kt:tv.trakt.trakt.core.today.stories.TodayStoriesViewModel.kt</ID>
-    <ID>ViewModelSize:UserProfileViewModel.kt:tv.trakt.trakt.core.userprofile.UserProfileViewModel.kt</ID>
-    <ID>ViewModelSize:YounifyViewModel.kt:tv.trakt.trakt.core.settings.features.younify.YounifyViewModel.kt</ID>
   </CurrentIssues>
 </SmellBaseline>

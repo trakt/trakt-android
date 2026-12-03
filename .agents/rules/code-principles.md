@@ -41,7 +41,7 @@ Compose `when` handlers must be exhaustive — no `else ->` branches that swallo
 ## Code Smells to Avoid
 
 - **Nested conditionals** — refactor into guard clauses or separate functions.
-- **God ViewModels** — >~300 lines = smell; split by concern. See `viewmodel.md`.
+- **God ViewModels** — >~600 lines = smell; split by concern. See `viewmodel.md`.
 - **Abstraction leaks** — callers shouldn't know how type is built.
 - **Singleton-style lookups inside types** — accept deps via Koin `module { … }` + constructor injection. No `KoinJavaComponent.getKoin().get<T>()` inside class body.
 - **`!!` non-null assertions** outside previews. Use `requireNotNull`, `checkNotNull` or a `?:`

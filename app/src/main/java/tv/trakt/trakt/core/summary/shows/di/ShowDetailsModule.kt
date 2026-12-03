@@ -4,6 +4,8 @@ import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.core.summary.shows.ShowDetailsViewModel
+import tv.trakt.trakt.core.summary.shows.delegates.ShowProgressDelegate
+import tv.trakt.trakt.core.summary.shows.delegates.ShowUserRatingDelegate
 import tv.trakt.trakt.core.summary.shows.features.actors.ShowActorsViewModel
 import tv.trakt.trakt.core.summary.shows.features.actors.usecases.GetShowActorsUseCase
 import tv.trakt.trakt.core.summary.shows.features.actors.usecases.GetShowCreatorUseCase
@@ -64,5 +66,7 @@ internal val showDetailsModule = module {
     viewModelOf(::WatchedUntilViewModel)
     viewModelOf(::ShowProgressViewModel)
 
+    factoryOf(ShowProgressDelegate::Factory)
+    factoryOf(ShowUserRatingDelegate::Factory)
     viewModelOf(::ShowDetailsViewModel)
 }

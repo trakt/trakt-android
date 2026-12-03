@@ -6,7 +6,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,7 +26,6 @@ import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
-import tv.trakt.trakt.common.core.user.usecases.ratings.LoadUserRatingsUseCase
 import tv.trakt.trakt.common.data.local.EpisodeLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.DynamicStringResource
@@ -46,11 +44,10 @@ import tv.trakt.trakt.common.model.SeasonEpisode
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
-import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.checkin.data.CheckInManager
-import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsState.UserRatingsState
+import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeUserRatingDelegate
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeDirectorUseCase
 import tv.trakt.trakt.core.summary.episodes.features.socials.GetEpisodeSocialsUseCase
 import tv.trakt.trakt.core.summary.episodes.navigation.EpisodeDetailsDestination
@@ -65,7 +62,6 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(FlowPreview::class)
 internal class EpisodeDetailsViewModel(
     savedStateHandle: SavedStateHandle,
-    private val scheduleRatingUseCase: ScheduleRatingUseCase,
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getEpisodeDetailsUseCase: GetEpisodeDetailsUseCase,
     private val getEpisodeDirectorUseCase: GetEpisodeDirectorUseCase,
@@ -73,13 +69,13 @@ internal class EpisodeDetailsViewModel(
     private val getEpisodeSocialsUseCase: GetEpisodeSocialsUseCase,
     private val getRatingsUseCase: GetEpisodeRatingsUseCase,
     private val loadProgressUseCase: LoadUserProgressUseCase,
-    private val loadRatingUseCase: LoadUserRatingsUseCase,
     private val updateHistoryUseCase: UpdateEpisodeHistoryUseCase,
     private val dataChanges: DataChanges,
     private val episodeLocalSource: EpisodeLocalSource,
     private val sessionManager: SessionManager,
     private val checkInManager: CheckInManager,
     private val analytics: Analytics,
+    ratingsFactory: EpisodeUserRatingDelegate.Factory,
 ) : ViewModel() {
     private val initialState = EpisodeDetailsState()
     private val origin = ChangeOrigin.unique()
@@ -96,7 +92,6 @@ internal class EpisodeDetailsViewModel(
     private val showState = MutableStateFlow(initialState.show)
     private val episodeState = MutableStateFlow(initialState.episode)
     private val episodeRatingsState = MutableStateFlow(initialState.episodeRatings)
-    private val episodeUserRatingsState = MutableStateFlow(initialState.episodeUserRating)
     private val episodeProgressState = MutableStateFlow(initialState.episodeProgress)
     private val episodeCreatorState = MutableStateFlow(initialState.episodeCreator)
     private val episodeTranslationState = MutableStateFlow(initialState.episodeTranslation)
@@ -108,13 +103,17 @@ internal class EpisodeDetailsViewModel(
     private val errorState = MutableStateFlow(initialState.error)
     private val userState = MutableStateFlow(initialState.user)
 
-    private var ratingJob: Job? = null
+    private val ratings = ratingsFactory.create(
+        scope = viewModelScope,
+        episodeId = episodeId,
+        origin = origin,
+    )
 
     init {
         observeUser()
         loadData()
         loadProgressData()
-        loadUserRatingData()
+        ratings.load()
         loadCreator()
 
         observeData()
@@ -130,7 +129,7 @@ internal class EpisodeDetailsViewModel(
         dataChanges.observe(Kind.Ratings, exclude = origin)
             .debounce(200.milliseconds)
             .onEach {
-                refreshUserRating()
+                ratings.refresh()
             }
             .launchIn(viewModelScope)
     }
@@ -309,57 +308,6 @@ internal class EpisodeDetailsViewModel(
         }
     }
 
-    private fun loadUserRatingData() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-            try {
-                episodeUserRatingsState.update {
-                    UserRatingsState(
-                        loading = Loading,
-                    )
-                }
-
-                if (!loadRatingUseCase.isEpisodesLoaded()) {
-                    loadRatingUseCase.loadEpisodes()
-                }
-
-                val userRatings = loadRatingUseCase.loadLocalEpisodes()
-                val userRating = userRatings[episodeId]
-
-                episodeUserRatingsState.update {
-                    UserRatingsState(
-                        rating = userRating,
-                        loading = Done,
-                    )
-                }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.recordError(error)
-                }
-            }
-        }
-    }
-
-    private fun refreshUserRating() {
-        viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-            try {
-                val userRating = loadRatingUseCase.loadLocalEpisodes()[episodeId]
-                episodeUserRatingsState.update { state ->
-                    state?.copy(rating = userRating)
-                }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.recordError(error)
-                }
-            }
-        }
-    }
-
     private fun loadCreator() {
         viewModelScope.launch {
             try {
@@ -515,72 +463,12 @@ internal class EpisodeDetailsViewModel(
         }
     }
 
-    // Ratings
-
     fun addRating(newRating: Int) {
-        ratingJob?.cancel()
-        ratingJob = viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-
-            val episodeRating = episodeUserRatingsState.value?.rating?.rating
-            if (episodeRating == newRating) {
-                Timber.d("Rating is already %s, skipping update", newRating)
-                return@launch
-            }
-
-            episodeUserRatingsState.update {
-                UserRatingsState(
-                    rating = UserRating(
-                        mediaId = episodeId,
-                        mediaType = Episode,
-                        rating = newRating,
-                    ),
-                    loading = Done,
-                )
-            }
-
-            scheduleRatingUseCase.schedule(
-                mediaId = episodeId,
-                mediaType = Episode,
-                rating = newRating,
-                origin = origin,
-            )
-        }
+        ratings.addRating(newRating)
     }
 
     fun removeRating() {
-        ratingJob?.cancel()
-        ratingJob = viewModelScope.launch {
-            if (!sessionManager.isAuthenticated()) {
-                return@launch
-            }
-
-            if (episodeUserRatingsState.value?.rating?.rating == 0) {
-                Timber.d("Rating is already 0, skipping removal")
-                return@launch
-            }
-
-            episodeUserRatingsState.update {
-                UserRatingsState(
-                    rating = UserRating(
-                        mediaId = episodeId,
-                        mediaType = Episode,
-                        rating = 0,
-                        favorite = it?.rating?.favorite == true,
-                    ),
-                    loading = Done,
-                )
-            }
-
-            scheduleRatingUseCase.schedule(
-                mediaId = episodeId,
-                mediaType = Episode,
-                rating = 0, // A rating of 0 indicates removal of rating
-                origin = origin,
-            )
-        }
+        ratings.removeRating()
     }
 
     // Misc
@@ -624,7 +512,7 @@ internal class EpisodeDetailsViewModel(
         showState,
         episodeState,
         episodeRatingsState,
-        episodeUserRatingsState,
+        ratings.userRating,
         episodeProgressState,
         episodeCreatorState,
         episodeTranslationState,

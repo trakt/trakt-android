@@ -2,9 +2,12 @@ package tv.trakt.trakt.core.summary.movies.di
 
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.core.summary.movies.MovieDetailsViewModel
+import tv.trakt.trakt.core.summary.movies.delegates.MovieProgressDelegate
+import tv.trakt.trakt.core.summary.movies.delegates.MovieUserRatingDelegate
 import tv.trakt.trakt.core.summary.movies.features.actors.MovieActorsViewModel
 import tv.trakt.trakt.core.summary.movies.features.actors.usecases.GetMovieActorsUseCase
 import tv.trakt.trakt.core.summary.movies.features.actors.usecases.GetMovieDirectorUseCase
@@ -39,33 +42,9 @@ internal val movieDetailsModule = module {
     factoryOf(::GetMovieSocialsUseCase)
     factoryOf(::GetParentalGuideUseCase)
 
-    viewModel {
-        MovieDetailsViewModel(
-            scheduleRatingUseCase = get(),
-            savedStateHandle = get(),
-            getDetailsUseCase = get(),
-            getExternalRatingsUseCase = get(),
-            getMovieDirectorUseCase = get(),
-            getLocalizedTitlesUseCase = get(),
-            getMovieSocialsUseCase = get(),
-            loadProgressUseCase = get(),
-            loadWatchlistUseCase = get(),
-            loadListsUseCase = get(),
-            loadRatingUseCase = get(),
-            loadFavoritesUseCase = get(),
-            updateMovieHistoryUseCase = get(),
-            updateMovieWatchlistUseCase = get(),
-            updateMovieFavoritesUseCase = get(),
-            appReviewUseCase = get(),
-            userWatchlistLocalSource = get(),
-            userWatchlistMinLocalSource = get(),
-            dataChanges = get(),
-            sessionManager = get(),
-            checkInManager = get(),
-            errorsManager = get(),
-            analytics = get(),
-        )
-    }
+    factoryOf(MovieProgressDelegate::Factory)
+    factoryOf(MovieUserRatingDelegate::Factory)
+    viewModelOf(::MovieDetailsViewModel)
 
     viewModel { (movie: Movie) ->
         MovieInfoViewModel(

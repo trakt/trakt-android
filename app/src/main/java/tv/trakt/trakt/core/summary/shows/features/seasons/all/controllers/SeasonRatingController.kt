@@ -1,4 +1,4 @@
-package tv.trakt.trakt.core.summary.shows.features.seasons.all.helpers
+package tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview

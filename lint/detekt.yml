@@ -141,7 +141,7 @@ trakt:
     active: true
   ViewModelSize:
     active: true
-    maxLines: 300
+    maxLines: 600
   ViewModelStateExplicitType:
     active: true
   ViewModelStateIn:

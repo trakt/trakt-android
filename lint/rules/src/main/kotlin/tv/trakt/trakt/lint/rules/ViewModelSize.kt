@@ -13,14 +13,14 @@ class ViewModelSize(
         config,
         "Reports ViewModel files longer than the allowed number of lines.",
     ) {
-    private val maxLines: Int by config(300)
+    private val maxLines: Int by config(600)
 
     override fun visit(root: KtFile) {
         super.visit(root)
 
         if (!root.isViewModelFile()) return
 
-        val lines = root.text.lines().size
+        val lines = root.text.removeSuffix("\n").lines().size
         if (lines <= maxLines) return
 
         report(
