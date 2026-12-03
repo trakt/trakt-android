@@ -26,9 +26,13 @@ internal class LazyContentOffset(
         items: List<Pair<Any, Int>>,
         firstItemPosition: Int?,
     ): Float? {
+        if (items.isEmpty()) {
+            // Also empty before the first measure after a restore, so keep the saved offset.
+            return offset ?: 0F
+        }
+
         val current = items.toMap()
         offset = when {
-            items.isEmpty() -> 0F
             firstItemPosition != null -> (-firstItemPosition).coerceAtLeast(0).toFloat()
             positions.isEmpty() -> offset
             else -> anchorDelta(current)?.let { delta -> offset?.plus(delta) }
