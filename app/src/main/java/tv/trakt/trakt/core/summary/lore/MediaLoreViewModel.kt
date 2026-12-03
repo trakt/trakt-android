@@ -21,6 +21,8 @@ import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
+import tv.trakt.trakt.common.core.user.CollectionStateProvider
+import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
@@ -30,11 +32,14 @@ import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.model.lore.LoreTitle
 import tv.trakt.trakt.common.model.lore.MediaLore
 import tv.trakt.trakt.core.featureflags.model.FeatureFlag
 import tv.trakt.trakt.core.featureflags.usecases.FeatureFlagsUseCase
+import tv.trakt.trakt.core.summary.lore.model.LoreMenuMedia
 import tv.trakt.trakt.core.summary.lore.model.LoreTab
 import tv.trakt.trakt.core.summary.lore.model.LoreWatched
+import tv.trakt.trakt.core.summary.lore.usecases.GetLoreMenuMediaUseCase
 import tv.trakt.trakt.core.summary.lore.usecases.GetLoreWatchedUseCase
 import tv.trakt.trakt.core.summary.lore.usecases.GetMediaLoreUseCase
 import kotlin.time.Duration.Companion.milliseconds
@@ -45,6 +50,8 @@ internal class MediaLoreViewModel(
     private val mediaId: TraktId,
     private val getLoreUseCase: GetMediaLoreUseCase,
     private val getWatchedUseCase: GetLoreWatchedUseCase,
+    private val getMenuMediaUseCase: GetLoreMenuMediaUseCase,
+    private val collectionStateProvider: CollectionStateProvider,
     private val featureFlagsUseCase: FeatureFlagsUseCase,
     private val sessionManager: SessionManager,
     private val dataChanges: DataChanges,
@@ -59,14 +66,17 @@ internal class MediaLoreViewModel(
     private val firstSeasonWatchedState = MutableStateFlow(initialState.firstSeasonWatched)
     private val tabState = MutableStateFlow(initialState.tab)
     private val loadingState = MutableStateFlow(initialState.loading)
+    private val menuState = MutableStateFlow(initialState.menu)
 
     private var loadJob: Job? = null
     private var watchedJob: Job? = null
+    private var menuJob: Job? = null
 
     init {
         observeEnabled()
         observeVip()
         observeHistory()
+        collectionStateProvider.launchIn(viewModelScope)
     }
 
     private fun observeEnabled() {
@@ -190,6 +200,24 @@ internal class MediaLoreViewModel(
         analytics.vip.logUpsellImpression(initialState.upsellSource.value)
     }
 
+    fun openMenu(title: LoreTitle) {
+        if (menuJob?.isActive == true) return
+        menuJob = viewModelScope.launch {
+            try {
+                val media = getMenuMediaUseCase.getMedia(title)
+                menuState.update { media }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
+    }
+
+    fun closeMenu() {
+        menuState.update { null }
+    }
+
     val state = combine(
         enabledState,
         loreState,
@@ -198,6 +226,8 @@ internal class MediaLoreViewModel(
         firstSeasonWatchedState,
         tabState,
         loadingState,
+        menuState,
+        collectionStateProvider.stateFlow,
     ) { state ->
         MediaLoreState(
             mediaType = mediaType,
@@ -208,6 +238,8 @@ internal class MediaLoreViewModel(
             firstSeasonWatched = state[4] as Boolean?,
             tab = state[5] as LoreTab,
             loading = state[6] as LoadingState,
+            menu = state[7] as LoreMenuMedia?,
+            collection = state[8] as UserCollectionState,
         )
     }.stateIn(
         scope = viewModelScope,

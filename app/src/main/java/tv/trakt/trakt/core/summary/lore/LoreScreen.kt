@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package tv.trakt.trakt.core.summary.lore
 
 import androidx.compose.foundation.background
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -36,11 +39,15 @@ import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.lore.LoreTitle
 import tv.trakt.trakt.common.model.lore.MediaLore
 import tv.trakt.trakt.common.ui.composables.LocalSpoilerState
 import tv.trakt.trakt.core.applinks.rememberAppLinkUriHandler
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
+import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
+import tv.trakt.trakt.core.summary.lore.model.LoreMenuMedia
 import tv.trakt.trakt.core.summary.lore.model.LoreTab
 import tv.trakt.trakt.core.summary.lore.model.LoreWatched
 import tv.trakt.trakt.core.summary.lore.ui.LoreView
@@ -66,6 +73,7 @@ internal fun LoreScreen(
     onNavigateToPerson: (SlugId) -> Unit,
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToShow: (TraktId) -> Unit,
+    onNavigateToList: (CustomList) -> Unit,
     onNavigateVip: (VipUpsellSource) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
@@ -88,9 +96,22 @@ internal fun LoreScreen(
                     MediaType.Movie, MediaType.Season, MediaType.Episode -> onNavigateToMovie(title.id)
                 }
             },
+            onTitleMoreClick = viewModel::openMenu,
             onBackClick = onNavigateBack,
         )
     }
+
+    MovieContextSheet(
+        movie = (state.menu as? LoreMenuMedia.Movie)?.movie,
+        onListClick = onNavigateToList,
+        onDismiss = viewModel::closeMenu,
+    )
+
+    ShowContextSheet(
+        show = (state.menu as? LoreMenuMedia.Show)?.show,
+        onListClick = onNavigateToList,
+        onDismiss = viewModel::closeMenu,
+    )
 }
 
 @Composable
@@ -104,6 +125,7 @@ private fun LoreContent(
     onVipClick: () -> Unit = {},
     onVipSeen: () -> Unit = {},
     onTitleClick: (LoreTitle) -> Unit = {},
+    onTitleMoreClick: (LoreTitle) -> Unit = {},
     onBackClick: () -> Unit = {},
 ) {
     val scrollState = rememberScrollState()
@@ -153,6 +175,7 @@ private fun LoreContent(
                 onVipClick = onVipClick,
                 onVipSeen = onVipSeen,
                 onTitleClick = onTitleClick,
+                onTitleMoreClick = onTitleMoreClick,
             )
         }
     }

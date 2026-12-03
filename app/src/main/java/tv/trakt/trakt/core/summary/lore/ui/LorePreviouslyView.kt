@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.persistentSetOf
 import tv.trakt.trakt.common.core.user.SpoilerState
+import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
@@ -69,7 +70,9 @@ internal fun LorePreviouslyView(
     watched: LoreWatched,
     onRevealClick: () -> Unit,
     modifier: Modifier = Modifier,
+    collection: UserCollectionState = UserCollectionState.Default,
     onTitleClick: (LoreTitle) -> Unit = {},
+    onTitleMoreClick: ((LoreTitle) -> Unit)? = null,
 ) {
     val spoilersHidden = LocalSpoilerState.current.enabled
     var revealed by remember { mutableStateOf(persistentSetOf<String>()) }
@@ -103,6 +106,7 @@ internal fun LorePreviouslyView(
                         LoreTimelinePoster(
                             url = title.posterUrl,
                             watched = seen,
+                            watchlist = collection.isWatchlist(title.id, title.type),
                             modifier = Modifier.onClick { onTitleClick(title) },
                         )
                     },
@@ -122,6 +126,7 @@ internal fun LorePreviouslyView(
                             revealed = revealed.adding(title.key)
                             onRevealClick()
                         },
+                        onMoreClick = onTitleMoreClick?.let { { it(title) } },
                     )
                 }
             }
@@ -207,6 +212,7 @@ private fun LoreTimelinePoster(
     url: String?,
     watched: Boolean,
     modifier: Modifier = Modifier,
+    watchlist: Boolean = false,
 ) {
     Box(modifier = modifier.size(width = PosterWidth, height = PosterHeight)) {
         VerticalMediaCard(
@@ -220,6 +226,7 @@ private fun LoreTimelinePoster(
             more = false,
             enabled = false,
             watched = watched,
+            watchlist = watchlist,
             modifier = Modifier.width(PosterWidth),
         )
     }
@@ -233,6 +240,7 @@ private fun LoreRecapCard(
     expanded: Boolean,
     onToggleClick: () -> Unit,
     onRevealClick: () -> Unit,
+    onMoreClick: (() -> Unit)?,
 ) {
     val shape = RoundedCornerShape(16.dp)
 
@@ -256,6 +264,11 @@ private fun LoreRecapCard(
                 verticalArrangement = spacedBy(1.dp),
                 modifier = Modifier.weight(1F),
             ) {
+                if (mustWatch) {
+                    LoreMustWatchTag(
+                        modifier = Modifier.padding(bottom = 4.dp),
+                    )
+                }
                 Text(
                     text = recap.title.title,
                     color = TraktTheme.colors.textPrimary,
@@ -273,9 +286,8 @@ private fun LoreRecapCard(
                 }
             }
 
-            when {
-                guarded -> LoreRevealButton(onClick = onRevealClick)
-                mustWatch -> LoreMustWatchTag()
+            onMoreClick?.let {
+                LoreMoreButton(onClick = it)
             }
 
             Icon(
@@ -293,7 +305,18 @@ private fun LoreRecapCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = CardPadding)
-                    .then(if (guarded) Modifier.spoilerBlur() else Modifier),
+                    .then(
+                        when {
+                            guarded -> {
+                                Modifier
+                                    .spoilerBlur()
+                                    .onClick(onClick = onRevealClick)
+                            }
+                            else -> {
+                                Modifier
+                            }
+                        },
+                    ),
             ) {
                 LoreMarkdown(
                     text = recap.summary,
@@ -309,41 +332,16 @@ private fun LoreRecapCard(
 }
 
 @Composable
-private fun LoreRevealButton(onClick: () -> Unit) {
-    Row(
-        horizontalArrangement = spacedBy(4.dp),
-        verticalAlignment = CenterVertically,
-        modifier = Modifier
-            .clip(RoundedCornerShape(100))
-            .border(1.dp, TraktTheme.colors.chipContainer, RoundedCornerShape(100))
-            .onClick(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_eye_off),
-            contentDescription = null,
-            tint = TraktTheme.colors.textPrimary,
-            modifier = Modifier.size(14.dp),
-        )
-        Text(
-            text = stringResource(R.string.button_text_movie_lore_show_spoiler),
-            color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.meta,
-        )
-    }
-}
-
-@Composable
-private fun LoreMustWatchTag() {
+private fun LoreMustWatchTag(modifier: Modifier = Modifier) {
     Text(
         text = stringResource(R.string.tag_text_movie_lore_must_watch),
         color = TraktTheme.colors.tagChipContentOnAccent,
         style = TraktTheme.typography.meta,
         maxLines = 1,
-        modifier = Modifier
+        modifier = modifier
             .clip(RoundedCornerShape(100))
             .background(TraktTheme.colors.accent)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }
 

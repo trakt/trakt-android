@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -28,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
@@ -48,6 +50,8 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val PosterWidth = 64.dp
 private val RingSize = 56.dp
+private val MoreButtonWidth = 32.dp
+private val MoreButtonHeight = 48.dp
 private val StackPosterWidth = 28.dp
 private val StackPosterCorner = 8.dp
 private val StackPosterOverlap = 12.dp
@@ -60,7 +64,9 @@ internal fun LoreWatchFirstView(
     signedIn: Boolean,
     loading: Boolean,
     modifier: Modifier = Modifier,
+    collection: UserCollectionState = UserCollectionState.Default,
     onTitleClick: (LoreTitle) -> Unit = {},
+    onTitleMoreClick: ((LoreTitle) -> Unit)? = null,
 ) {
     val mustWatch = progress.mustWatch
     val optional = progress.optional
@@ -117,7 +123,9 @@ internal fun LoreWatchFirstView(
                         LoreTitleRow(
                             title = item.title,
                             seen = signedIn && !loading && item.seen,
+                            watchlist = collection.isWatchlist(item.title.id, item.title.type),
                             modifier = Modifier.onClick { onTitleClick(item.title) },
+                            onMoreClick = onTitleMoreClick?.let { { it(item.title) } },
                         )
                     }
                 }
@@ -135,7 +143,9 @@ internal fun LoreWatchFirstView(
                     items = optional,
                     hasShows = optional.any { it.title.type == MediaType.Show },
                     seenVisible = signedIn && !loading,
+                    collection = collection,
                     onTitleClick = onTitleClick,
+                    onTitleMoreClick = onTitleMoreClick,
                 )
             }
         }
@@ -168,7 +178,9 @@ private fun LoreOptionalTitles(
     items: List<LoreItem>,
     hasShows: Boolean,
     seenVisible: Boolean,
+    collection: UserCollectionState,
     onTitleClick: (LoreTitle) -> Unit,
+    onTitleMoreClick: ((LoreTitle) -> Unit)?,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
 
@@ -215,7 +227,9 @@ private fun LoreOptionalTitles(
                     LoreTitleRow(
                         title = item.title,
                         seen = seenVisible && item.seen,
+                        watchlist = collection.isWatchlist(item.title.id, item.title.type),
                         modifier = Modifier.onClick { onTitleClick(item.title) },
+                        onMoreClick = onTitleMoreClick?.let { { it(item.title) } },
                     )
                 }
             }
@@ -244,7 +258,9 @@ internal fun LoreTitleRow(
     title: LoreTitle,
     seen: Boolean,
     modifier: Modifier = Modifier,
+    watchlist: Boolean = false,
     tag: @Composable (() -> Unit)? = null,
+    onMoreClick: (() -> Unit)? = null,
 ) {
     Row(
         horizontalArrangement = spacedBy(12.dp),
@@ -254,6 +270,7 @@ internal fun LoreTitleRow(
         LorePoster(
             url = title.posterUrl,
             watched = seen,
+            watchlist = watchlist,
         )
 
         Column(
@@ -280,6 +297,30 @@ internal fun LoreTitleRow(
                 )
             }
         }
+
+        onMoreClick?.let {
+            LoreMoreButton(onClick = it)
+        }
+    }
+}
+
+@Composable
+internal fun LoreMoreButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        contentAlignment = Alignment.CenterEnd,
+        modifier = modifier
+            .size(width = MoreButtonWidth, height = MoreButtonHeight)
+            .onClick(onClick = onClick),
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_more_vertical),
+            contentDescription = null,
+            tint = TraktTheme.colors.textPrimary,
+            modifier = Modifier.size(16.dp),
+        )
     }
 }
 
@@ -288,6 +329,7 @@ internal fun LorePoster(
     url: String?,
     watched: Boolean,
     modifier: Modifier = Modifier,
+    watchlist: Boolean = false,
 ) {
     VerticalMediaCard(
         title = "",
@@ -297,6 +339,7 @@ internal fun LorePoster(
         more = false,
         enabled = false,
         watched = watched,
+        watchlist = watchlist,
         elevation = CardDefaults.cardElevation(
             defaultElevation = TraktTheme.colors.shadowSmall,
             pressedElevation = TraktTheme.colors.shadowSmall,

@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
+import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
@@ -64,6 +65,7 @@ internal fun LoreView(
     onVipClick: () -> Unit = {},
     onVipSeen: () -> Unit = {},
     onTitleClick: (LoreTitle) -> Unit = {},
+    onTitleMoreClick: (LoreTitle) -> Unit = {},
 ) {
     val lore = state.lore ?: return
     val progress = remember(lore, state.watched) { state.progress } ?: return
@@ -102,7 +104,9 @@ internal fun LoreView(
                     progress = progress,
                     signedIn = state.isSignedIn,
                     loading = state.isHistoryLoading,
+                    collection = state.collection,
                     onTitleClick = onTitleClick,
+                    onTitleMoreClick = onTitleMoreClick.takeIf { state.isSignedIn },
                 )
             }
 
@@ -123,8 +127,10 @@ internal fun LoreView(
                         mediaType = state.mediaType,
                         mediaTitle = mediaTitle,
                         watched = state.watched ?: LoreWatched.None,
+                        collection = state.collection,
                         onRevealClick = onRevealClick,
                         onTitleClick = onTitleClick,
+                        onTitleMoreClick = onTitleMoreClick.takeIf { state.isSignedIn },
                     )
                 }
             }
@@ -215,7 +221,9 @@ private fun LoreSetupTab(
     progress: LoreProgress,
     signedIn: Boolean,
     loading: Boolean,
+    collection: UserCollectionState,
     onTitleClick: (LoreTitle) -> Unit,
+    onTitleMoreClick: ((LoreTitle) -> Unit)?,
 ) {
     Column(verticalArrangement = spacedBy(SectionSpace)) {
         LoreSetup(lines = lore.setup)
@@ -226,7 +234,9 @@ private fun LoreSetupTab(
                 progress = progress,
                 signedIn = signedIn,
                 loading = loading,
+                collection = collection,
                 onTitleClick = onTitleClick,
+                onTitleMoreClick = onTitleMoreClick,
             )
         }
 
@@ -291,8 +301,10 @@ private fun LoreLoreTab(
     mediaType: MediaType,
     mediaTitle: String,
     watched: LoreWatched,
+    collection: UserCollectionState,
     onRevealClick: () -> Unit,
     onTitleClick: (LoreTitle) -> Unit,
+    onTitleMoreClick: ((LoreTitle) -> Unit)?,
 ) {
     Column(verticalArrangement = spacedBy(SectionSpace)) {
         if (lore.lore.isEmpty() && lore.previously.isEmpty()) {
@@ -313,8 +325,10 @@ private fun LoreLoreTab(
                 mediaTitle = mediaTitle,
                 mediaPoster = mediaPoster,
                 watched = watched,
+                collection = collection,
                 onRevealClick = onRevealClick,
                 onTitleClick = onTitleClick,
+                onTitleMoreClick = onTitleMoreClick,
             )
         }
 

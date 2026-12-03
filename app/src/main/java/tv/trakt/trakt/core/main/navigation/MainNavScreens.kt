@@ -970,6 +970,7 @@ internal fun NavGraphBuilder.loreScreens(controller: NavHostController) {
             },
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateToShow = { navigateToShow(it) },
+            onNavigateToList = { navigateToListDetails(it) },
             onNavigateVip = { navigateToBilling(source = it) },
             onNavigateBack = { popBackStack() },
         )

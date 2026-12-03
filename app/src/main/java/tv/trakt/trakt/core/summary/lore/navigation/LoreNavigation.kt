@@ -11,6 +11,7 @@ import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.summary.lore.LoreScreen
 
@@ -35,6 +36,7 @@ internal fun NavGraphBuilder.loreScreen(
     onNavigateToPerson: (SlugId, LoreDestination) -> Unit,
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToShow: (TraktId) -> Unit,
+    onNavigateToList: (CustomList) -> Unit,
     onNavigateVip: (VipUpsellSource) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
@@ -55,6 +57,7 @@ internal fun NavGraphBuilder.loreScreen(
             onNavigateToPerson = { slug -> onNavigateToPerson(slug, dest) },
             onNavigateToMovie = onNavigateToMovie,
             onNavigateToShow = onNavigateToShow,
+            onNavigateToList = onNavigateToList,
             onNavigateVip = onNavigateVip,
             onNavigateBack = onNavigateBack,
         )
