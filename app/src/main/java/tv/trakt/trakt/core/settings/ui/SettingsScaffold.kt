@@ -20,17 +20,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.core.settings.SECTION_SPACING_DP
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
@@ -54,25 +51,22 @@ internal fun SettingsScaffold(
             .plus(TraktTheme.spacing.mainPageBottomSpace),
     )
 
-    val scrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
+    val scrollState = rememberScrollState()
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(scrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         ScrollableBackdropImage(
             showProfileImage = true,
-            translation = scrollConnection.resultOffset,
+            scrollState = scrollState,
         )
 
         Column(
             modifier = Modifier
                 .verticalScroll(
-                    state = rememberScrollState(),
+                    state = scrollState,
                     overscrollEffect = null,
                 )
                 .padding(contentPadding),

@@ -31,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Alignment.Companion.CenterVertically
@@ -41,7 +40,6 @@ import androidx.compose.ui.graphics.Brush.Companion.verticalGradient
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
@@ -74,7 +72,6 @@ import tv.trakt.trakt.core.billing.model.VipBillingOffer.MonthlyStandard
 import tv.trakt.trakt.core.billing.model.VipBillingOffer.MonthlyStandardTrial
 import tv.trakt.trakt.core.billing.model.VipUsageLimit
 import tv.trakt.trakt.core.billing.ui.VipUsageLimitsView
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
@@ -147,18 +144,15 @@ private fun BillingScreen(
         )
     }
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
+    val scrollState = rememberScrollState()
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(backgroundColor1)
-            .nestedScroll(listScrollConnection),
+            .background(backgroundColor1),
     ) {
         ScrollableBackdropImage(
-            translation = listScrollConnection.resultOffset,
+            scrollState = scrollState,
             imageAlpha = 0.85F,
             imageUrl = remember {
                 if (inspection) {
@@ -173,7 +167,7 @@ private fun BillingScreen(
         Column(
             modifier = Modifier
                 .verticalScroll(
-                    state = rememberScrollState(),
+                    state = scrollState,
                     overscrollEffect = null,
                 )
                 .padding(contentPadding),

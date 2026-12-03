@@ -33,14 +33,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -68,7 +66,6 @@ import tv.trakt.trakt.common.ui.theme.colors.Red400
 import tv.trakt.trakt.common.ui.theme.colors.Red500
 import tv.trakt.trakt.core.settings.features.younify.model.LinkStatus
 import tv.trakt.trakt.core.settings.features.younify.model.linkStatus
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
@@ -223,25 +220,22 @@ private fun YounifyScreenContent(
             .plus(TraktTheme.size.navigationBarHeight * 2),
     )
 
-    val scrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
+    val scrollState = rememberScrollState()
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(scrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         ScrollableBackdropImage(
             showProfileImage = true,
-            translation = scrollConnection.resultOffset,
+            scrollState = scrollState,
         )
 
         Column(
             modifier = Modifier
                 .verticalScroll(
-                    state = rememberScrollState(),
+                    state = scrollState,
                     overscrollEffect = null,
                 )
                 .padding(contentPadding),

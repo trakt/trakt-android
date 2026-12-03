@@ -33,7 +33,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.Center
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
@@ -41,7 +40,6 @@ import androidx.compose.ui.Alignment.Companion.TopCenter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.Confirm
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -95,7 +93,6 @@ import tv.trakt.trakt.core.summary.social.ui.MediaSocialView
 import tv.trakt.trakt.core.summary.ui.DetailsActions
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.header.EpisodeDetailsHeader
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.spoilerFreeTitle
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.SpoilerBlur
@@ -430,10 +427,6 @@ internal fun EpisodeDetailsContent(
 
     val listState = rememberLazyListState()
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     var ratingAlphaMaskActive by remember { mutableStateOf(false) }
     val ratingAlphaMask: Float by animateFloatAsState(
         targetValue = if (ratingAlphaMaskActive) 0.1F else 1F,
@@ -445,8 +438,7 @@ internal fun EpisodeDetailsContent(
         contentAlignment = TopCenter,
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         if (state.show != null) {
             DetailsBackground(
@@ -456,7 +448,7 @@ internal fun EpisodeDetailsContent(
                     true -> 0.33F
                     false -> 0.63F
                 },
-                translation = listScrollConnection.resultOffset,
+                scrollState = listState,
                 modifier = Modifier.alpha(ratingAlphaMask),
             )
         }

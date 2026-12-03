@@ -36,13 +36,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.TopCenter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -90,7 +88,6 @@ import tv.trakt.trakt.core.summary.people.ui.MoviesCreditsList
 import tv.trakt.trakt.core.summary.people.ui.ShowsCreditsList
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.header.PersonDetailsHeader
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
@@ -226,12 +223,6 @@ internal fun PersonDetailsContent(
 
     val listState = rememberLazyListState()
 
-    val listScrollConnection = rememberSaveable(
-        saver = SimpleScrollConnection.Saver,
-    ) {
-        SimpleScrollConnection()
-    }
-
     val sectionPadding = PaddingValues(
         horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
     )
@@ -249,12 +240,11 @@ internal fun PersonDetailsContent(
         contentAlignment = TopCenter,
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         DetailsBackground(
             imageUrl = state.personBackdropUrl,
-            translation = listScrollConnection.resultOffset,
+            scrollState = listState,
             color = TraktTheme.colors.backgroundPrimary,
         )
 

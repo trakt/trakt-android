@@ -23,11 +23,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -52,7 +50,6 @@ import tv.trakt.trakt.core.profile.sections.leaderboard.ui.LeaderboardPodiumSkel
 import tv.trakt.trakt.core.profile.sections.leaderboard.ui.LeaderboardPodiumView
 import tv.trakt.trakt.core.profile.sections.leaderboard.ui.PODIUM_SIZE
 import tv.trakt.trakt.core.profile.sections.leaderboard.ui.isPodiumEntry
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
@@ -99,10 +96,6 @@ private fun LeaderboardContent(
     val items = state.items ?: EmptyImmutableList
     val listState = rememberLazyListState()
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     val isScrolledToBottom by remember(items.size) {
         derivedStateOf {
             val info = listState.layoutInfo
@@ -147,12 +140,11 @@ private fun LeaderboardContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         ScrollableBackdropImage(
             showProfileImage = true,
-            translation = listScrollConnection.resultOffset,
+            scrollState = listState,
         )
 
         LazyColumn(

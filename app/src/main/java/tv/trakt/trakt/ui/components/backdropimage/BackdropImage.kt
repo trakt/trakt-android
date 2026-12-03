@@ -15,7 +15,6 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -102,23 +101,14 @@ internal fun ScrollableBackdropImage(
     showProfileImage: Boolean = false,
 ) {
     val localPreview = LocalInspectionMode.current
-
-    val firstItemVisible by remember {
-        derivedStateOf { scrollState.firstVisibleItemIndex == 0 }
-    }
+    val contentOffset = rememberContentOffset(scrollState)
 
     if (!localPreview) {
         BackdropImage(
             imageUrl = imageUrl,
             imageAlpha = imageAlpha,
             showProfileImage = showProfileImage,
-            modifier = modifier.graphicsLayer {
-                if (firstItemVisible) {
-                    translationY = (-PARALLAX_RATIO * scrollState.firstVisibleItemScrollOffset)
-                } else {
-                    alpha = 0F
-                }
-            },
+            modifier = modifier.parallax(contentOffset, PARALLAX_RATIO),
         )
     }
 }
@@ -131,21 +121,13 @@ internal fun ScrollableBackdropImage(
     imageAlpha: Float = TraktTheme.colors.backgroundImageAlpha,
     showProfileImage: Boolean = false,
 ) {
-    val firstItemVisible by remember {
-        derivedStateOf { scrollState.firstVisibleItemIndex == 0 }
-    }
+    val contentOffset = rememberContentOffset(scrollState)
 
     BackdropImage(
         imageUrl = imageUrl,
         imageAlpha = imageAlpha,
         showProfileImage = showProfileImage,
-        modifier = modifier.graphicsLayer {
-            if (firstItemVisible) {
-                translationY = (-PARALLAX_RATIO * scrollState.firstVisibleItemScrollOffset)
-            } else {
-                alpha = 0F
-            }
-        },
+        modifier = modifier.parallax(contentOffset, PARALLAX_RATIO),
     )
 }
 

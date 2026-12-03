@@ -45,13 +45,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.Confirm
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -96,7 +98,6 @@ import tv.trakt.trakt.core.discover.sections.releases.model.ReleaseType
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.TraktHeader
@@ -303,9 +304,6 @@ private fun CalendarScreen(
     val scrollOffset = with(LocalDensity.current) { DayHeaderSpacing.roundToPx() }
 
     val gridState = rememberLazyGridState()
-    val scrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
 
     val itemsKeys by remember(state.items) {
         derivedStateOf {
@@ -399,17 +397,21 @@ private fun CalendarScreen(
     var lastTapFocusedDay by remember { mutableStateOf<LocalDate?>(null) }
     var scrollingUp by remember { mutableStateOf(false) }
     val directionThreshold = with(LocalDensity.current) { 32.dp.toPx() }
-    LaunchedEffect(scrollConnection) {
-        var lastOffset = scrollConnection.resultOffset
-        var accumulated = 0F
-        snapshotFlow { scrollConnection.resultOffset }
-            .collect { offset ->
-                if (lastTapFocusedDay != null && offset != 0F) {
-                    lastTapFocusedDay = null
+    val scrollConnection = remember(directionThreshold) {
+        object : NestedScrollConnection {
+            private var accumulated = 0F
+
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource,
+            ): Offset {
+                val delta = consumed.y
+                if (delta == 0F) {
+                    return Offset.Zero
                 }
 
-                val delta = offset - lastOffset
-                lastOffset = offset
+                lastTapFocusedDay = null
 
                 // Reset accumulation on direction change so travel counts from the turn.
                 accumulated = when {
@@ -421,7 +423,9 @@ private fun CalendarScreen(
                     accumulated > directionThreshold -> scrollingUp = true
                     accumulated < -directionThreshold -> scrollingUp = false
                 }
+                return Offset.Zero
             }
+        }
     }
 
     val scrollToToday = {

@@ -12,9 +12,12 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Modifier
@@ -128,8 +131,11 @@ internal fun LivingPosterStage(
     val backdropBitmap = remember(backdropState) { backdropState?.result?.image?.toBitmap() }
     val sky by rememberSkySample(stack, backdropState)
     val motion = rememberLivingPosterMotion(tiltEnabled)
-    val motionStart by produceState<Float?>(initialValue = null, ready) {
-        value = if (ready) motion.seconds else null
+    var motionStart by rememberSaveable(stack) { mutableStateOf<Float?>(null) }
+    LaunchedEffect(ready) {
+        if (ready && motionStart == null) {
+            motionStart = motion.seconds
+        }
     }
     val motionLayerBitmaps = remember(layerStates, motionShaders) {
         motionShaders.orEmpty().keys.associateWith { itemKey ->
@@ -357,15 +363,24 @@ private fun rememberLayerPainter(
 }
 
 @Stable
-private class LivingPosterMotion {
+private class LivingPosterMotion(
+    seconds: Float = 0F,
+) {
     var tiltX by mutableFloatStateOf(0F)
     var tiltY by mutableFloatStateOf(0F)
-    var seconds by mutableFloatStateOf(0F)
+    var seconds by mutableFloatStateOf(seconds)
+
+    companion object {
+        val Saver = Saver<LivingPosterMotion, Float>(
+            save = { it.seconds },
+            restore = { LivingPosterMotion(it) },
+        )
+    }
 }
 
 @Composable
 private fun rememberLivingPosterMotion(tiltEnabled: Boolean): LivingPosterMotion {
-    val motion = remember { LivingPosterMotion() }
+    val motion = rememberSaveable(saver = LivingPosterMotion.Saver) { LivingPosterMotion() }
     val context = LocalContext.current
     val displayRotation = LocalView.current.display?.rotation ?: Surface.ROTATION_0
     val lifecycle = LocalLifecycleOwner.current.lifecycle

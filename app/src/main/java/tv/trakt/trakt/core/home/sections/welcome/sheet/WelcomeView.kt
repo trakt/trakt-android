@@ -21,7 +21,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Alignment.Companion.CenterVertically
@@ -35,7 +34,6 @@ import androidx.compose.ui.graphics.RadialGradientShader
 import androidx.compose.ui.graphics.Shader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -50,7 +48,6 @@ import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.MOBILE_BACKGROUND
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.ui.theme.colors.Shade200
 import tv.trakt.trakt.common.ui.theme.colors.Shade910
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.backdropimage.PARALLAX_RATIO
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
@@ -76,9 +73,7 @@ internal fun WelcomeView(
     val preview = LocalInspectionMode.current
     val uriHandler = LocalUriHandler.current
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
+    val scrollState = rememberScrollState()
 
     val backgroundColor1 = TraktTheme.colors.dialogContainer
     val backgroundGradient = remember {
@@ -92,15 +87,14 @@ internal fun WelcomeView(
 
     Box(
         modifier = modifier
-            .fillMaxWidth()
-            .nestedScroll(listScrollConnection),
+            .fillMaxWidth(),
     ) {
         Box(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .graphicsLayer {
-                    translationY = listScrollConnection.resultOffset * PARALLAX_RATIO
+                    translationY = -PARALLAX_RATIO * scrollState.value
                 },
         ) {
             ScrollableBackdropImage(
@@ -129,7 +123,7 @@ internal fun WelcomeView(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
-                .verticalScroll(rememberScrollState(), overscrollEffect = null),
+                .verticalScroll(scrollState, overscrollEffect = null),
         ) {
             Row(
                 verticalAlignment = CenterVertically,
