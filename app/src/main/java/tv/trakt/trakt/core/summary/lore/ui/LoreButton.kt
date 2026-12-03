@@ -1,5 +1,6 @@
 package tv.trakt.trakt.core.summary.lore.ui
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.spacedBy
@@ -45,6 +46,7 @@ internal fun LoreButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     title: String = stringResource(R.string.button_text_before_you_watch),
+    @DrawableRes icon: Int = R.drawable.ic_book,
 ) {
     Row(
         verticalAlignment = CenterVertically,
@@ -60,7 +62,7 @@ internal fun LoreButton(
             .padding(ButtonPadding),
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_book),
+            painter = painterResource(icon),
             contentDescription = null,
             tint = TraktTheme.colors.textPrimary,
             modifier = Modifier.size(ButtonIconSize),

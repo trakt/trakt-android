@@ -34,6 +34,7 @@ internal fun NavGraphBuilder.movieDetailsScreen(
     onNavigateToList: (Movie, CustomList) -> Unit,
     onNavigateToTrivia: (Movie) -> Unit,
     onNavigateToLore: (Movie) -> Unit,
+    onNavigateToAwards: (Movie) -> Unit,
     onNavigateToPersonLink: (Movie, SlugId) -> Unit,
     onNavigateToSentiment: (Movie, MediaInsights) -> Unit,
     onNavigateToTrailer: (String) -> Unit,
@@ -59,6 +60,9 @@ internal fun NavGraphBuilder.movieDetailsScreen(
             loreViewModel = koinViewModel(
                 parameters = { parametersOf(MediaType.Movie, movieId) },
             ),
+            awardsViewModel = koinViewModel(
+                parameters = { parametersOf(MediaType.Movie, movieId) },
+            ),
             onMovieClick = { onNavigateToMovie(it.ids.trakt) },
             onCommentsClick = { movie, filter ->
                 onNavigateToComments(movie, filter)
@@ -67,6 +71,7 @@ internal fun NavGraphBuilder.movieDetailsScreen(
             onPersonClick = { movie, person, role -> onNavigateToPerson(movie, person, role) },
             onTriviaClick = { movie -> onNavigateToTrivia(movie) },
             onLoreClick = { movie -> onNavigateToLore(movie) },
+            onAwardsClick = { movie -> onNavigateToAwards(movie) },
             onPersonLinkClick = { movie, slug -> onNavigateToPersonLink(movie, slug) },
             onSentimentClick = { movie, insights -> onNavigateToSentiment(movie, insights) },
             onTrailerClick = { url -> onNavigateToTrailer(url) },

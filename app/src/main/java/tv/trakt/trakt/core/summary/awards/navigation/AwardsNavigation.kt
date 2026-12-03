@@ -1,0 +1,60 @@
+package tv.trakt.trakt.core.summary.awards.navigation
+
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
+import kotlinx.serialization.Serializable
+import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
+import tv.trakt.trakt.common.model.MediaType
+import tv.trakt.trakt.common.model.SlugId
+import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.core.summary.awards.AwardsScreen
+
+@Serializable
+internal data class AwardsDestination(
+    val mediaId: Int,
+    val mediaType: MediaType,
+    val mediaTitle: String,
+    val mediaImage: String?,
+)
+
+internal fun NavGraphBuilder.awardsScreen(
+    onNavigateToPerson: (SlugId, AwardsDestination) -> Unit,
+    onNavigateBack: () -> Unit,
+) {
+    composable<AwardsDestination> { entry ->
+        val dest = entry.toRoute<AwardsDestination>()
+        AwardsScreen(
+            viewModel = koinViewModel(
+                parameters = {
+                    parametersOf(
+                        dest.mediaType,
+                        TraktId(dest.mediaId),
+                    )
+                },
+            ),
+            mediaTitle = dest.mediaTitle,
+            mediaImage = dest.mediaImage,
+            onNavigateToPerson = { slug -> onNavigateToPerson(slug, dest) },
+            onNavigateBack = onNavigateBack,
+        )
+    }
+}
+
+internal fun NavController.navigateToAwards(
+    mediaId: TraktId,
+    mediaType: MediaType,
+    mediaTitle: String,
+    mediaImage: String?,
+) {
+    navigate(
+        route = AwardsDestination(
+            mediaId = mediaId.value,
+            mediaType = mediaType,
+            mediaTitle = mediaTitle,
+            mediaImage = mediaImage,
+        ),
+    )
+}

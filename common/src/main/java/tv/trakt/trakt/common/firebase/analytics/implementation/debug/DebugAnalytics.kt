@@ -232,6 +232,13 @@ internal class DebugAnalytics(
         Timber.d("logRecapChapter")
     }
 
+    override fun logAwardsOpen(
+        source: String,
+        type: String,
+    ) {
+        Timber.d("logAwardsOpen: source=%s, type=%s", source, type)
+    }
+
     override fun logLoreReveal(mediaType: String) {
         Timber.d("logLoreReveal: mediaType=%s", mediaType)
     }

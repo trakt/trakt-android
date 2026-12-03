@@ -37,6 +37,7 @@ internal fun NavGraphBuilder.showDetailsScreen(
     onNavigateToTrivia: (Show) -> Unit,
     onNavigateToLore: (Show) -> Unit,
     onNavigateToRecap: (Show) -> Unit,
+    onNavigateToAwards: (Show) -> Unit,
     onNavigateToPersonLink: (Show, SlugId) -> Unit,
     onNavigateToSentiment: (Show, MediaInsights) -> Unit,
     onNavigateToTrailer: (String) -> Unit,
@@ -66,6 +67,9 @@ internal fun NavGraphBuilder.showDetailsScreen(
             recapViewModel = koinViewModel(
                 parameters = { parametersOf(showId) },
             ),
+            awardsViewModel = koinViewModel(
+                parameters = { parametersOf(MediaType.Show, showId) },
+            ),
             onShowClick = { onNavigateToShow(it.ids.trakt) },
             onEpisodeClick = { showId, episode -> onNavigateToEpisode(showId, episode) },
             onCommentsClick = { show, filter ->
@@ -76,6 +80,7 @@ internal fun NavGraphBuilder.showDetailsScreen(
             onTriviaClick = { show -> onNavigateToTrivia(show) },
             onLoreClick = { show -> onNavigateToLore(show) },
             onRecapClick = { show -> onNavigateToRecap(show) },
+            onAwardsClick = { show -> onNavigateToAwards(show) },
             onPersonLinkClick = { show, slug -> onNavigateToPersonLink(show, slug) },
             onSentimentClick = { show, insights -> onNavigateToSentiment(show, insights) },
             onTrailerClick = { url -> onNavigateToTrailer(url) },

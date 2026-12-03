@@ -10,6 +10,7 @@ import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.lists.ParentalGuideCategory
+import tv.trakt.trakt.common.networking.AwardDto
 import tv.trakt.trakt.common.networking.CalendarMediaDto
 import tv.trakt.trakt.common.networking.CalendarShowDto
 import tv.trakt.trakt.common.networking.CastCrewDto
@@ -419,6 +420,13 @@ class ShowsRemoteSource(
 
     suspend fun getExtras(showId: TraktId): List<ExtraVideoDto> {
         val response = showsApi.getShowsVideos(
+            id = showId.value.toString(),
+        )
+        return response.body()
+    }
+
+    suspend fun getAwards(showId: TraktId): List<AwardDto> {
+        val response = showsApi.getShowsAwards(
             id = showId.value.toString(),
         )
         return response.body()

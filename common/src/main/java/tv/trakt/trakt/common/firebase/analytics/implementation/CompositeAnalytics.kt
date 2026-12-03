@@ -233,6 +233,13 @@ internal class CompositeAnalytics(
         targets.forEach { it.logRecapChapter() }
     }
 
+    override fun logAwardsOpen(
+        source: String,
+        type: String,
+    ) {
+        targets.forEach { it.logAwardsOpen(source, type) }
+    }
+
     override fun logLoreReveal(mediaType: String) {
         targets.forEach { it.logLoreReveal(mediaType) }
     }

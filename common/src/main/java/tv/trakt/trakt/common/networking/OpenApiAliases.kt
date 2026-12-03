@@ -20,6 +20,7 @@ import org.openapitools.client.models.GetCountriesList200ResponseInner
 import org.openapitools.client.models.GetMediaAnticipated200ResponseInner
 import org.openapitools.client.models.GetMediaPopular200ResponseInner
 import org.openapitools.client.models.GetMediaTrending200ResponseInner
+import org.openapitools.client.models.GetMoviesAwards200ResponseInner
 import org.openapitools.client.models.GetMoviesPeople200Response
 import org.openapitools.client.models.GetMoviesPeople200ResponseCastInner
 import org.openapitools.client.models.GetMoviesPeople200ResponseCastInnerPerson
@@ -114,6 +115,7 @@ typealias ExternalMovieRatingsDto = GetMoviesRatings200Response
 typealias ExternalSeasonRatingsDto = GetShowsSeasonRatings200Response
 typealias ExternalShowRatingsDto = GetShowsRatings200Response
 typealias ExtraVideoDto = GetMoviesVideos200ResponseInner
+typealias AwardDto = GetMoviesAwards200ResponseInner
 typealias LanguageDto = GetCountriesList200ResponseInner
 typealias LastEpisodeDto = GetSyncProgressUpNextStandard200ResponseInnerProgressNextEpisode
 typealias LikedListDto = GetUsersLikes200ResponseInner

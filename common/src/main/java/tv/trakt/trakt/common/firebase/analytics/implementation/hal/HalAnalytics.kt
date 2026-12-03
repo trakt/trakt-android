@@ -21,6 +21,7 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.D
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_TYPE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_VALUE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_ADD_NOTE
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_AWARDS
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_BANNER_DISMISS
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_BLOCK
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_CALENDAR_PERIOD
@@ -336,6 +337,13 @@ internal class HalAnalytics(
 
     override fun logRecapChapter() {
         events.track(EVENT_RECAP_CHAPTER)
+    }
+
+    override fun logAwardsOpen(
+        source: String,
+        type: String,
+    ) {
+        events.track(EVENT_AWARDS, dims = mapOf(DIM_SOURCE to source, DIM_TYPE to type))
     }
 
     private fun String.isShow(): Boolean = halMediaMode(this) == "show"
