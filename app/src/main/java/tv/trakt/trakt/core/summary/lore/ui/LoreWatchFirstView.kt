@@ -1,6 +1,7 @@
 package tv.trakt.trakt.core.summary.lore.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -49,6 +50,10 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val PosterWidth = 64.dp
 private val ProgressBarHeight = 6.dp
+private val StackPosterWidth = 28.dp
+private val StackPosterCorner = 6.dp
+private val StackPosterOverlap = 10.dp
+private const val STACK_SIZE = 3
 
 @Composable
 internal fun LoreProgressView(
@@ -320,16 +325,29 @@ private fun LoreOptionalTitles(
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
 
-    Column(verticalArrangement = spacedBy(10.dp)) {
+    Column(
+        verticalArrangement = spacedBy(10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .shadow(TraktTheme.colors.shadowDynamicSmall, DefaultCardShape)
+            .background(TraktTheme.colors.commentReplyContainer, DefaultCardShape)
+            .padding(12.dp),
+    ) {
         Row(
-            horizontalArrangement = spacedBy(6.dp),
+            horizontalArrangement = spacedBy(10.dp),
             verticalAlignment = CenterVertically,
-            modifier = Modifier.onClick { expanded = !expanded },
+            modifier = Modifier
+                .fillMaxWidth()
+                .onClick { expanded = !expanded },
         ) {
+            LorePosterStack(
+                titles = items.take(STACK_SIZE).map { it.title },
+            )
             Text(
                 text = optionalTitlesLabel(count = items.size, hasShows = hasShows),
                 color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
+                modifier = Modifier.weight(1F),
             )
             Icon(
                 painter = painterResource(R.drawable.ic_chevron_down_small),
@@ -351,6 +369,26 @@ private fun LoreOptionalTitles(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun LorePosterStack(titles: List<LoreTitle>) {
+    val shape = RoundedCornerShape(StackPosterCorner)
+    Row(horizontalArrangement = spacedBy(-StackPosterOverlap)) {
+        titles.forEach { title ->
+            VerticalMediaCard(
+                title = "",
+                imageUrl = title.posterUrl,
+                width = StackPosterWidth,
+                corner = StackPosterCorner,
+                more = false,
+                enabled = false,
+                modifier = Modifier
+                    .width(StackPosterWidth)
+                    .border(1.5.dp, TraktTheme.colors.commentReplyContainer, shape),
+            )
         }
     }
 }
