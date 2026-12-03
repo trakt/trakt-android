@@ -38,6 +38,9 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_LOGIN_FAILED
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_LOGIN_START
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_LOGOUT
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MOVIE_LORE_OPEN
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MOVIE_LORE_REVEAL
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MOVIE_LORE_TAB
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MUTE_SHARER
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_PAGE_VIEW
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_REPORT
@@ -47,6 +50,9 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SETTINGS
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHARE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHARE_ARRIVAL
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHOW_LORE_OPEN
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHOW_LORE_REVEAL
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHOW_LORE_TAB
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SPOILER_REVEAL
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_STREAMING_SERVICE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SUMMARY_DRILLDOWN
@@ -298,6 +304,26 @@ internal class HalAnalytics(
     override fun logInsightsTab(tab: String) {
         events.track(EVENT_INSIGHTS_TAB, dims = mapOf(DIM_TAB to tab))
     }
+
+    override fun logLoreOpen(mediaType: String) {
+        events.track(if (mediaType.isShow()) EVENT_SHOW_LORE_OPEN else EVENT_MOVIE_LORE_OPEN)
+    }
+
+    override fun logLoreTab(
+        mediaType: String,
+        tab: String,
+    ) {
+        events.track(
+            if (mediaType.isShow()) EVENT_SHOW_LORE_TAB else EVENT_MOVIE_LORE_TAB,
+            dims = mapOf(DIM_TAB to tab),
+        )
+    }
+
+    override fun logLoreReveal(mediaType: String) {
+        events.track(if (mediaType.isShow()) EVENT_SHOW_LORE_REVEAL else EVENT_MOVIE_LORE_REVEAL)
+    }
+
+    private fun String.isShow(): Boolean = halMediaMode(this) == "show"
 
     override fun logSeasonalFilter(
         id: String,

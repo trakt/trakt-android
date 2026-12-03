@@ -209,6 +209,21 @@ internal class DebugAnalytics(
         Timber.d("logInsightsTab: tab=%s", tab)
     }
 
+    override fun logLoreOpen(mediaType: String) {
+        Timber.d("logLoreOpen: mediaType=%s", mediaType)
+    }
+
+    override fun logLoreTab(
+        mediaType: String,
+        tab: String,
+    ) {
+        Timber.d("logLoreTab: mediaType=%s, tab=%s", mediaType, tab)
+    }
+
+    override fun logLoreReveal(mediaType: String) {
+        Timber.d("logLoreReveal: mediaType=%s", mediaType)
+    }
+
     override fun logSeasonalFilter(
         id: String,
         enabled: Boolean,

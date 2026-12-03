@@ -91,6 +91,9 @@ import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.share.ShareSheet
 import tv.trakt.trakt.core.summary.livingposter.LivingPosterView
+import tv.trakt.trakt.core.summary.lore.MediaLoreState
+import tv.trakt.trakt.core.summary.lore.MediaLoreView
+import tv.trakt.trakt.core.summary.lore.MediaLoreViewModel
 import tv.trakt.trakt.core.summary.movies.features.actors.MovieActorsView
 import tv.trakt.trakt.core.summary.movies.features.comments.MovieCommentsView
 import tv.trakt.trakt.core.summary.movies.features.context.more.MovieDetailsContextSheet
@@ -125,11 +128,13 @@ internal fun MovieDetailsScreen(
     modifier: Modifier = Modifier,
     viewModel: MovieDetailsViewModel,
     notesViewModel: NotesViewModel,
+    loreViewModel: MediaLoreViewModel,
     onMovieClick: ((Movie) -> Unit),
     onCommentsClick: ((Movie, CommentsFilter) -> Unit),
     onListClick: ((Movie, CustomList) -> Unit),
     onPersonClick: ((Movie, Person, PersonCreditsRole) -> Unit),
     onTriviaClick: (Movie) -> Unit,
+    onLoreClick: ((Movie) -> Unit)? = null,
     onPersonLinkClick: ((Movie, SlugId) -> Unit)? = null,
     onSentimentClick: ((Movie, MediaInsights) -> Unit)? = null,
     onTrailerClick: (String) -> Unit,
@@ -151,6 +156,7 @@ internal fun MovieDetailsScreen(
 
     val state by viewModel.state.collectAsStateWithLifecycle()
     val notesState by notesViewModel.state.collectAsStateWithLifecycle()
+    val loreState by loreViewModel.state.collectAsStateWithLifecycle()
 
     val scope = rememberCoroutineScope()
     var notesSheet by remember { mutableStateOf(false) }
@@ -263,6 +269,13 @@ internal fun MovieDetailsScreen(
         onTriviaClick = {
             state.movie?.let { movie ->
                 onTriviaClick(movie)
+            }
+        },
+        loreState = loreState,
+        onLoreClick = {
+            state.movie?.let { movie ->
+                loreViewModel.onOpen()
+                onLoreClick?.invoke(movie)
             }
         },
         onPersonLinkClick = { slug ->
@@ -480,6 +493,7 @@ internal fun MovieDetailsScreen(
 @Composable
 internal fun MovieDetailsContent(
     state: MovieDetailsState,
+    loreState: MediaLoreState = MediaLoreState(),
     modifier: Modifier = Modifier,
     onMovieClick: ((Movie) -> Unit)? = null,
     onTrackClick: (() -> Unit)? = null,
@@ -506,6 +520,7 @@ internal fun MovieDetailsContent(
     onNavigateToUser: ((User) -> Unit)? = null,
     onVipClick: ((VipUpsellSource) -> Unit)? = null,
     onTriviaClick: (() -> Unit)? = null,
+    onLoreClick: (() -> Unit)? = null,
     onPersonLinkClick: ((SlugId) -> Unit)? = null,
     onSentimentClick: ((MediaInsights) -> Unit)? = null,
     onAllStreamingsClick: (() -> Unit)? = null,
@@ -691,6 +706,17 @@ internal fun MovieDetailsContent(
                                 .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
                         )
                     }
+                }
+
+                item {
+                    MediaLoreView(
+                        state = loreState,
+                        onClick = { onLoreClick?.invoke() },
+                        modifier = Modifier
+                            .alpha(ratingAlphaMask)
+                            .padding(top = 22.dp)
+                            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
+                    )
                 }
 
                 if (!previewMode) {

@@ -96,6 +96,9 @@ import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.share.ShareSheet
 import tv.trakt.trakt.core.summary.livingposter.LivingPosterView
+import tv.trakt.trakt.core.summary.lore.MediaLoreState
+import tv.trakt.trakt.core.summary.lore.MediaLoreView
+import tv.trakt.trakt.core.summary.lore.MediaLoreViewModel
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.sentiment.model.MediaInsights
 import tv.trakt.trakt.core.summary.shows.features.actors.ShowActorsView
@@ -134,12 +137,14 @@ internal fun ShowDetailsScreen(
     modifier: Modifier = Modifier,
     viewModel: ShowDetailsViewModel,
     notesViewModel: NotesViewModel,
+    loreViewModel: MediaLoreViewModel,
     onShowClick: ((Show) -> Unit),
     onEpisodeClick: (showId: TraktId, episode: Episode) -> Unit,
     onCommentsClick: ((Show, CommentsFilter) -> Unit),
     onListClick: ((Show, CustomList) -> Unit),
     onPersonClick: ((Show, Person, PersonCreditsRole) -> Unit),
     onTriviaClick: ((Show) -> Unit)? = null,
+    onLoreClick: ((Show) -> Unit)? = null,
     onPersonLinkClick: ((Show, SlugId) -> Unit)? = null,
     onSentimentClick: ((Show, MediaInsights) -> Unit)? = null,
     onTrailerClick: (String) -> Unit,
@@ -162,6 +167,7 @@ internal fun ShowDetailsScreen(
 
     val state by viewModel.state.collectAsStateWithLifecycle()
     val notesState by notesViewModel.state.collectAsStateWithLifecycle()
+    val loreState by loreViewModel.state.collectAsStateWithLifecycle()
 
     val scope = rememberCoroutineScope()
     var notesSheet by remember { mutableStateOf(false) }
@@ -280,6 +286,13 @@ internal fun ShowDetailsScreen(
         onTriviaClick = {
             state.show?.let { show ->
                 onTriviaClick?.invoke(show)
+            }
+        },
+        loreState = loreState,
+        onLoreClick = {
+            state.show?.let { show ->
+                loreViewModel.onOpen()
+                onLoreClick?.invoke(show)
             }
         },
         onPersonLinkClick = { slug ->
@@ -566,6 +579,7 @@ internal fun ShowDetailsScreen(
 @Composable
 internal fun ShowDetailsContent(
     state: ShowDetailsState,
+    loreState: MediaLoreState = MediaLoreState(),
     modifier: Modifier = Modifier,
     onShowClick: ((Show) -> Unit)? = null,
     onEpisodeClick: ((Episode) -> Unit)? = null,
@@ -591,6 +605,7 @@ internal fun ShowDetailsContent(
     onRatingRemoveClick: (() -> Unit)? = null,
     onFavoriteClick: (() -> Unit)? = null,
     onTriviaClick: (() -> Unit)? = null,
+    onLoreClick: (() -> Unit)? = null,
     onPersonLinkClick: ((SlugId) -> Unit)? = null,
     onSentimentClick: ((MediaInsights) -> Unit)? = null,
     onAllSeasonsClick: ((Show, Int?) -> Unit)? = null,
@@ -787,6 +802,17 @@ internal fun ShowDetailsContent(
                                 .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
                         )
                     }
+                }
+
+                item {
+                    MediaLoreView(
+                        state = loreState,
+                        onClick = { onLoreClick?.invoke() },
+                        modifier = Modifier
+                            .alpha(ratingAlphaMask)
+                            .padding(top = 22.dp)
+                            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
+                    )
                 }
 
                 if (!previewMode) {

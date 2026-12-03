@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -70,6 +71,7 @@ internal fun VerticalMediaCard(
     title: String,
     imageUrl: String?,
     modifier: Modifier = Modifier,
+    titleStyle: TextStyle = TraktTheme.typography.buttonTertiary,
     width: Dp = Dp.Unspecified,
     corner: Dp = 15.dp,
     elevation: CardElevation = CardDefaults.cardElevation(
@@ -177,7 +179,7 @@ internal fun VerticalMediaCard(
 
                             Text(
                                 text = title.uppercase(),
-                                style = TraktTheme.typography.buttonTertiary,
+                                style = titleStyle,
                                 color = TraktTheme.colors.textPrimary,
                                 textAlign = TextAlign.Center,
                                 maxLines = 2,
