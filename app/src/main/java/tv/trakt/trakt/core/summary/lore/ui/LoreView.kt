@@ -56,6 +56,7 @@ internal fun LoreView(
     state: MediaLoreState,
     mediaTitle: String,
     modifier: Modifier = Modifier,
+    mediaPoster: String? = null,
     onTabClick: (LoreTab) -> Unit = {},
     onRevealClick: () -> Unit = {},
     onVipClick: () -> Unit = {},
@@ -113,6 +114,7 @@ internal fun LoreView(
                     )
                 } else {
                     LoreLoreTab(
+                        mediaPoster = mediaPoster,
                         lore = lore,
                         mediaType = state.mediaType,
                         mediaTitle = mediaTitle,
@@ -221,7 +223,7 @@ private fun LoreSetupTab(
 private fun LoreSetup(lines: List<String>) {
     val lead = lines.firstOrNull() ?: return
 
-    Column(verticalArrangement = spacedBy(10.dp)) {
+    Column(verticalArrangement = spacedBy(12.dp)) {
         LoreMarkdown(
             text = lead,
             color = TraktTheme.colors.textPrimary,
@@ -232,7 +234,7 @@ private fun LoreSetup(lines: List<String>) {
             LoreMarkdown(
                 text = line,
                 color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.paragraphSmall.copy(lineHeight = 1.2.em),
+                style = TraktTheme.typography.paragraphSmaller.copy(lineHeight = 1.3.em),
             )
         }
     }
@@ -267,6 +269,7 @@ private fun LoreLockedTab(
 
 @Composable
 private fun LoreLoreTab(
+    mediaPoster: String?,
     lore: MediaLore,
     mediaType: MediaType,
     mediaTitle: String,
@@ -290,6 +293,7 @@ private fun LoreLoreTab(
             LorePreviouslyView(
                 lore = lore,
                 mediaTitle = mediaTitle,
+                mediaPoster = mediaPoster,
                 watched = watched,
                 onRevealClick = onRevealClick,
             )
@@ -311,7 +315,7 @@ private fun LoreSource(attribution: String) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         val style = TraktTheme.typography.paragraphSmaller
-            .copy(fontSize = 11.sp)
+            .copy(fontSize = 10.sp)
         Text(
             text = stringResource(R.string.text_recap_source_adapted_wikipedia),
             color = TraktTheme.colors.textSecondary,

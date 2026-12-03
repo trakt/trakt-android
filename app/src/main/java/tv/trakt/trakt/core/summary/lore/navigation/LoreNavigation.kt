@@ -7,6 +7,7 @@ import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
@@ -20,6 +21,15 @@ internal data class LoreDestination(
     val mediaTitle: String,
     val mediaImage: String?,
 )
+
+private fun LoreDestination.posterUrl(): String? {
+    val id = TraktId(mediaId)
+    val images = when (mediaType) {
+        MediaType.Show -> Images.forShow(id)
+        MediaType.Movie, MediaType.Season, MediaType.Episode -> Images.forMovie(id)
+    }
+    return images.getPosterUrl()
+}
 
 internal fun NavGraphBuilder.loreScreen(
     onNavigateToPerson: (SlugId, LoreDestination) -> Unit,
@@ -39,6 +49,7 @@ internal fun NavGraphBuilder.loreScreen(
             ),
             mediaTitle = dest.mediaTitle,
             mediaImage = dest.mediaImage,
+            mediaPoster = dest.posterUrl(),
             onNavigateToPerson = { slug -> onNavigateToPerson(slug, dest) },
             onNavigateVip = onNavigateVip,
             onNavigateBack = onNavigateBack,

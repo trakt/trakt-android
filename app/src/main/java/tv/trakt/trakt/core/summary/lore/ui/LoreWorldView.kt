@@ -23,11 +23,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -111,8 +113,8 @@ private fun LoreWorldCard(
         verticalArrangement = spacedBy(3.dp),
         modifier = modifier
             .fillMaxWidth()
-            .clip(DefaultCardShape)
-            .background(TraktTheme.colors.panelCardContainer)
+            .shadow(TraktTheme.colors.shadowDynamicSmall, DefaultCardShape)
+            .background(TraktTheme.colors.panelCardContainer, DefaultCardShape)
             .padding(
                 horizontal = 16.dp,
                 vertical = 16.dp,
@@ -129,7 +131,10 @@ private fun LoreWorldCard(
         LoreMarkdown(
             text = text,
             color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.paragraphSmaller,
+            style = TraktTheme.typography.paragraphSmaller
+                .copy(
+                    lineHeight = 1.3.em,
+                ),
         )
     }
 }

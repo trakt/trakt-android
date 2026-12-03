@@ -27,6 +27,7 @@ private fun pairLabel(
     second: String,
 ): String {
     return stringResource(R.string.text_recap_meta_pair, first, second)
+        .replace("·", "•")
 }
 
 @Composable

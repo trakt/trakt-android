@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.lore.ui
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
@@ -25,11 +24,13 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -83,8 +84,8 @@ internal fun LoreProgressView(
         verticalArrangement = spacedBy(10.dp),
         modifier = modifier
             .fillMaxWidth()
-            .clip(DefaultCardShape)
-            .background(TraktTheme.colors.panelCardContainer)
+            .shadow(TraktTheme.colors.shadowDynamicSmall, DefaultCardShape)
+            .background(TraktTheme.colors.panelCardContainer, DefaultCardShape)
             .padding(14.dp),
     ) {
         Row(
@@ -101,6 +102,8 @@ internal fun LoreProgressView(
                     )
                     else -> stringResource(R.string.text_movie_lore_progress_no_must_watch)
                 },
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
                 modifier = Modifier.weight(1F, fill = false),
@@ -108,7 +111,10 @@ internal fun LoreProgressView(
 
             when {
                 loading -> Unit
-                isCaughtUp -> LoreBadge(text = stringResource(R.string.text_movie_lore_caught_up))
+                isCaughtUp -> LoreBadge(
+                    text = stringResource(R.string.text_movie_lore_caught_up),
+                    iconRes = R.drawable.ic_check,
+                )
                 mustWatchTotal > 0 -> LoreBadge(
                     text = stringResource(R.string.text_movie_lore_progress_to_go, toGoCount),
                 )
@@ -163,7 +169,7 @@ private fun LoreProgressBar(
     loading: Boolean,
 ) {
     Row(
-        horizontalArrangement = spacedBy(3.dp),
+        horizontalArrangement = spacedBy(4.dp),
         modifier = Modifier
             .fillMaxWidth()
             .height(ProgressBarHeight),
@@ -172,7 +178,7 @@ private fun LoreProgressBar(
             LoreProgressStep(seen = item.seen && !loading, optional = false)
         }
         if (mustWatch.isNotEmpty() && optional.isNotEmpty()) {
-            Box(modifier = Modifier.width(6.dp))
+            Box(modifier = Modifier.width(8.dp))
         }
         optional.forEach { item ->
             LoreProgressStep(seen = item.seen && !loading, optional = true)
@@ -199,18 +205,34 @@ private fun RowScope.LoreProgressStep(
 }
 
 @Composable
-private fun LoreBadge(text: String) {
-    Text(
-        text = text,
-        color = TraktTheme.colors.textPrimaryOnAccent,
-        style = TraktTheme.typography.meta,
-        maxLines = 1,
+private fun LoreBadge(
+    text: String,
+    iconRes: Int? = null,
+) {
+    Row(
+        horizontalArrangement = spacedBy(4.dp),
+        verticalAlignment = CenterVertically,
         modifier = Modifier
             .padding(start = 16.dp)
             .clip(RoundedCornerShape(100))
             .background(TraktTheme.colors.chipContainer)
-            .padding(horizontal = 8.dp, vertical = 5.dp),
-    )
+            .padding(horizontal = 9.dp, vertical = 5.dp),
+    ) {
+        iconRes?.let {
+            Icon(
+                painter = painterResource(it),
+                contentDescription = null,
+                tint = TraktTheme.colors.textPrimaryOnAccent,
+                modifier = Modifier.size(12.dp),
+            )
+        }
+        Text(
+            text = text,
+            color = TraktTheme.colors.textPrimaryOnAccent,
+            style = TraktTheme.typography.meta,
+            maxLines = 1,
+        )
+    }
 }
 
 @Composable
@@ -260,7 +282,7 @@ internal fun LoreWatchFirstView(
             }
 
             if (hasMustWatch) {
-                Column(verticalArrangement = spacedBy(12.dp)) {
+                Column(verticalArrangement = spacedBy(14.dp)) {
                     mustWatch.forEach { item ->
                         LoreTitleRow(
                             title = item.title,
@@ -273,7 +295,8 @@ internal fun LoreWatchFirstView(
             LoreMarkdown(
                 text = watchFirst.note,
                 color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.paragraphSmall,
+                style = TraktTheme.typography.paragraphSmaller
+                    .copy(lineHeight = 1.4.em),
             )
 
             if (optional.isNotEmpty()) {
@@ -316,7 +339,7 @@ private fun LoreOptionalTitles(
             )
         }
 
-        AnimatedVisibility(visible = expanded) {
+        if (expanded) {
             Column(verticalArrangement = spacedBy(10.dp)) {
                 items.forEach { item ->
                     LoreTitleRow(
@@ -342,13 +365,12 @@ internal fun LoreTitleRow(
         modifier = modifier.fillMaxWidth(),
     ) {
         LorePoster(
-            title = title.title,
             url = title.posterUrl,
             watched = seen,
         )
 
         Column(
-            verticalArrangement = spacedBy(2.dp),
+            verticalArrangement = spacedBy(1.dp),
             modifier = Modifier.weight(1F),
         ) {
             tag?.let {
@@ -376,13 +398,12 @@ internal fun LoreTitleRow(
 
 @Composable
 internal fun LorePoster(
-    title: String,
     url: String?,
     watched: Boolean,
     modifier: Modifier = Modifier,
 ) {
     VerticalMediaCard(
-        title = title,
+        title = "",
         imageUrl = url,
         width = PosterWidth,
         corner = 10.dp,
