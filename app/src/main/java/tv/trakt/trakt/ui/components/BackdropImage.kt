@@ -1,6 +1,7 @@
 package tv.trakt.trakt.ui.components
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -70,6 +71,27 @@ internal fun ScrollableBackdropImage(
             showProfileImage = showProfileImage,
             modifier = modifier.graphicsLayer {
                 translationY = translation * PARALLAX_RATIO
+            },
+        )
+    }
+}
+
+@Composable
+internal fun ScrollableBackdropImage(
+    scrollState: ScrollState,
+    modifier: Modifier = Modifier,
+    imageUrl: String? = null,
+    imageAlpha: Float = TraktTheme.colors.backgroundImageAlpha,
+    showProfileImage: Boolean = false,
+) {
+    val localPreview = LocalInspectionMode.current
+    if (!localPreview) {
+        BackdropImage(
+            imageUrl = imageUrl,
+            imageAlpha = imageAlpha,
+            showProfileImage = showProfileImage,
+            modifier = modifier.graphicsLayer {
+                translationY = -PARALLAX_RATIO * scrollState.value
             },
         )
     }

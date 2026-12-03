@@ -1,7 +1,6 @@
 package tv.trakt.trakt.core.summary.lore.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,9 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -228,7 +225,6 @@ private fun LoreOptionalTitles(
 
 @Composable
 private fun LorePosterStack(titles: List<LoreTitle>) {
-    val shape = RoundedCornerShape(StackPosterCorner)
     Row(horizontalArrangement = spacedBy(-StackPosterOverlap)) {
         titles.forEach { title ->
             VerticalMediaCard(

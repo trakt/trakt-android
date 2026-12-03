@@ -20,11 +20,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -53,7 +51,6 @@ import tv.trakt.trakt.core.summary.lore.ui.PreviewLoreWithShow
 import tv.trakt.trakt.core.summary.lore.ui.PreviewLoreWithoutWatchFirst
 import tv.trakt.trakt.core.summary.lore.ui.PreviewVipUser
 import tv.trakt.trakt.core.summary.lore.ui.previewWatched
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.ScrollableBackdropImage
@@ -109,9 +106,7 @@ private fun LoreContent(
     onTitleClick: (LoreTitle) -> Unit = {},
     onBackClick: () -> Unit = {},
 ) {
-    val scrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
+    val scrollState = rememberScrollState()
 
     val contentPadding = PaddingValues(
         start = TraktTheme.spacing.mainPageHorizontalSpace,
@@ -126,13 +121,12 @@ private fun LoreContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(scrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         ScrollableBackdropImage(
-            translation = scrollConnection.resultOffset,
+            scrollState = scrollState,
             imageUrl = mediaImage,
-            imageAlpha = 0.7F,
+            imageAlpha = 0.65F,
         )
 
         Column(
@@ -140,7 +134,7 @@ private fun LoreContent(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(
-                    state = rememberScrollState(),
+                    state = scrollState,
                     overscrollEffect = null,
                 )
                 .padding(contentPadding),
