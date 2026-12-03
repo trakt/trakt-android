@@ -46,6 +46,8 @@ import tv.trakt.trakt.ui.extensions.isAtLeastLarge
 import tv.trakt.trakt.ui.extensions.isAtLeastMedium
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+private const val RESTORED_OVERLAY_FADE_MS = 250
+
 @Composable
 fun DetailsHeaderPoster(
     modifier: Modifier = Modifier,
@@ -144,7 +146,7 @@ fun DetailsHeaderPoster(
                         }
 
                         overlayRevealed -> {
-                            overlayAlpha.snapTo(1F)
+                            overlayAlpha.animateTo(1F, tween(RESTORED_OVERLAY_FADE_MS))
                         }
 
                         else -> {
