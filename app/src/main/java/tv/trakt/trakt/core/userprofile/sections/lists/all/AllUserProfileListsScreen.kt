@@ -27,11 +27,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -50,7 +48,6 @@ import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType
 import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType.Collaborations
 import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType.Personal
 import tv.trakt.trakt.core.lists.sections.personal.ui.ListsFilters
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
@@ -92,10 +89,6 @@ private fun AllUserProfileListsContent(
 ) {
     val listState = rememberLazyListState()
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     val isScrolledToBottom by remember(state.items) {
         derivedStateOf {
             !state.items.isNullOrEmpty() &&
@@ -112,8 +105,7 @@ private fun AllUserProfileListsContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         val contentVerticalPadding = PaddingValues(
             top = WindowInsets.statusBars.asPaddingValues()
@@ -128,7 +120,7 @@ private fun AllUserProfileListsContent(
         )
 
         ScrollableBackdropImage(
-            translation = listScrollConnection.resultOffset,
+            scrollState = listState,
         )
 
         val listVisible = remember(state.items?.size, state.loading) {

@@ -29,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -48,7 +47,6 @@ import tv.trakt.trakt.core.summary.soundtrack.ui.SoundtrackSegmentRow
 import tv.trakt.trakt.core.summary.soundtrack.ui.SoundtrackSkeleton
 import tv.trakt.trakt.core.summary.soundtrack.ui.previewTrack
 import tv.trakt.trakt.core.summary.soundtrack.ui.rememberSoundtrackPlayback
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.EmptyListCard
@@ -83,9 +81,6 @@ private fun AllSoundtrackContent(
     onBackClick: () -> Unit = {},
 ) {
     val listState = rememberLazyListState()
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
 
     val playback = rememberSoundtrackPlayback()
     var seasonOnly by rememberSaveable { mutableStateOf(false) }
@@ -120,12 +115,11 @@ private fun AllSoundtrackContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         ScrollableBackdropImage(
             imageUrl = state.backgroundUrl,
-            translation = listScrollConnection.resultOffset,
+            scrollState = listState,
         )
 
         LazyColumn(

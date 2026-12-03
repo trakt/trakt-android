@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -14,7 +16,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush.Companion.verticalGradient
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -28,6 +29,8 @@ import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import tv.trakt.trakt.ui.components.backdropimage.parallax
+import tv.trakt.trakt.ui.components.backdropimage.rememberContentOffset
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val PARALLAX_RATIO = 0.7F
@@ -36,15 +39,16 @@ private const val PARALLAX_RATIO = 0.7F
 @Composable
 internal fun DetailsBackground(
     imageUrl: String?,
+    scrollState: LazyListState,
     modifier: Modifier = Modifier,
     color: Color? = null,
     colorAlpha: Float = 0.63F,
-    translation: Float = 0F,
     aspectRatio: Float = TraktTheme.size.detailsBackgroundRatio,
 ) {
     val configuration = LocalConfiguration.current
     val screenWidth = configuration.screenWidthDp.dp
     val background = TraktTheme.colors.backgroundPrimary
+    val contentOffset = rememberContentOffset(scrollState)
 
     val grayGradient = remember {
         verticalGradient(
@@ -68,9 +72,7 @@ internal fun DetailsBackground(
         modifier = modifier
             .width(screenWidth)
             .aspectRatio(aspectRatio)
-            .graphicsLayer {
-                translationY = translation * PARALLAX_RATIO
-            },
+            .parallax(contentOffset, PARALLAX_RATIO),
     ) {
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
@@ -115,6 +117,7 @@ private fun Preview() {
         CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
             DetailsBackground(
                 imageUrl = "https://trakt.tv/assets/placeholders/thumb/fanart-96d5731216f272365311029c1d1a9388.png",
+                scrollState = rememberLazyListState(),
             )
         }
     }

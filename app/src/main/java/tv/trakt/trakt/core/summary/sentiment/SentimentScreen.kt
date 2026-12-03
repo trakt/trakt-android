@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Alignment.Companion.CenterVertically
@@ -40,7 +39,6 @@ import androidx.compose.ui.graphics.Shader
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -77,7 +75,6 @@ import tv.trakt.trakt.core.summary.sentiment.views.InsightsSegments
 import tv.trakt.trakt.core.summary.sentiment.views.MatchContent
 import tv.trakt.trakt.core.summary.sentiment.views.RealityCheckContent
 import tv.trakt.trakt.core.summary.sentiment.views.markdownSections
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
@@ -128,10 +125,6 @@ private fun SentimentContent(
     val listState = rememberLazyListState()
     val linkUriHandler = rememberAppLinkUriHandler(onPersonClick = onPersonLinkClick)
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     val contentPadding = PaddingValues(
         start = TraktTheme.spacing.mainPageHorizontalSpace,
         end = TraktTheme.spacing.mainPageHorizontalSpace,
@@ -145,11 +138,10 @@ private fun SentimentContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         ScrollableBackdropImage(
-            translation = listScrollConnection.resultOffset,
+            scrollState = listState,
             imageUrl = state.backgroundUrl,
         )
 

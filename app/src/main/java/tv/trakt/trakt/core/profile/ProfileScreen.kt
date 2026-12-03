@@ -36,7 +36,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
@@ -81,7 +80,6 @@ import tv.trakt.trakt.core.profile.sections.thismonth.all.AllTimeStatsSheet
 import tv.trakt.trakt.core.profile.sections.yir.model.ProfileYearInReview
 import tv.trakt.trakt.core.profile.sections.yir.usecases.PROFILE_YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.helpers.ScreenHeaderState
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.helpers.rememberHeaderState
 import tv.trakt.trakt.resources.R
@@ -233,10 +231,6 @@ private fun ProfileScreen(
 
     val listState = rememberLazyListState()
 
-    val backdropScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     val isScrolledToTop by remember {
         derivedStateOf {
             listState.firstVisibleItemIndex == 0 &&
@@ -254,12 +248,11 @@ private fun ProfileScreen(
         modifier = modifier
             .fillMaxSize()
             .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(headerState.connection)
-            .nestedScroll(backdropScrollConnection),
+            .nestedScroll(headerState.connection),
     ) {
         ScrollableBackdropImage(
             showProfileImage = true,
-            translation = backdropScrollConnection.resultOffset,
+            scrollState = listState,
         )
 
         LazyColumn(

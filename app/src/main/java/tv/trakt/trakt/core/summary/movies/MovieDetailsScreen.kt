@@ -33,7 +33,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.Center
@@ -41,7 +40,6 @@ import androidx.compose.ui.Alignment.Companion.TopCenter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.Confirm
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -113,7 +111,6 @@ import tv.trakt.trakt.core.summary.ui.DetailsActions
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.DetailsSocialRow
 import tv.trakt.trakt.core.summary.ui.header.MovieDetailsHeader
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.SpoilerBlur
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
@@ -547,10 +544,6 @@ internal fun MovieDetailsContent(
 
     val listState = rememberLazyListState()
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     var ratingAlphaMaskActive by remember { mutableStateOf(false) }
     val ratingAlphaMask: Float by animateFloatAsState(
         targetValue = if (ratingAlphaMaskActive) 0.1F else 1F,
@@ -562,8 +555,7 @@ internal fun MovieDetailsContent(
         contentAlignment = TopCenter,
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         state.movie?.let { movie ->
             val isReleased = remember { movie.isReleased }
@@ -574,7 +566,7 @@ internal fun MovieDetailsContent(
             DetailsBackground(
                 imageUrl = movie.images?.getFanartUrl(Images.Size.Thumb),
                 color = movie.colors?.colors?.second,
-                translation = listScrollConnection.resultOffset,
+                scrollState = listState,
                 modifier = Modifier.alpha(ratingAlphaMask),
             )
 

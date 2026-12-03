@@ -21,9 +21,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -52,7 +50,6 @@ import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsMode
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsPeopleMode
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons
 import tv.trakt.trakt.core.summary.shows.features.seasons.ui.ShowSeasonsList
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
@@ -96,10 +93,6 @@ internal fun AllShowSeasonsContent(
     val peopleSearchState = rememberTextFieldState()
     val listState = rememberLazyListState()
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     val contentPadding = PaddingValues(
         horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
     )
@@ -107,12 +100,11 @@ internal fun AllShowSeasonsContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         ScrollableBackdropImage(
             imageUrl = state.backgroundUrl,
-            translation = listScrollConnection.resultOffset,
+            scrollState = listState,
             imageAlpha = 0.1F,
         )
 

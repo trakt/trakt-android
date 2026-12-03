@@ -29,11 +29,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -79,7 +77,6 @@ import tv.trakt.trakt.core.today.overview.ui.TodayPlayButton
 import tv.trakt.trakt.core.today.overview.ui.TodayTileSkeleton
 import tv.trakt.trakt.core.today.overview.ui.TodayTitleSheet
 import tv.trakt.trakt.core.today.overview.ui.TodayTitleTile
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
@@ -174,9 +171,6 @@ private fun TodayOverviewContent(
     onPersonClick: (TodayPersonGroup) -> Unit = {},
 ) {
     val listState = rememberLazyListState()
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
     val horizontalPadding = TraktTheme.spacing.mainPageHorizontalSpace
     val overview = state.overview ?: TodayOverview()
     val bodyModifier = Modifier
@@ -196,8 +190,7 @@ private fun TodayOverviewContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         LazyColumn(
             state = listState,

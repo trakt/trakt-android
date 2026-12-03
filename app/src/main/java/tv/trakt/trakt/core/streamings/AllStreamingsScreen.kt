@@ -35,7 +35,6 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -66,7 +65,6 @@ import tv.trakt.trakt.core.streamings.ui.AllStreamingsServiceGroup
 import tv.trakt.trakt.core.streamings.ui.AllStreamingsSkeletonRow
 import tv.trakt.trakt.core.streamings.ui.AllStreamingsYouTubeSpecialItem
 import tv.trakt.trakt.core.streamings.ui.countryName
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.InputField
 import tv.trakt.trakt.ui.components.TraktHeader
@@ -113,19 +111,15 @@ private fun AllStreamingsContent(
 ) {
     val listState = rememberLazyListState()
     val searchState = rememberTextFieldState()
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         ScrollableBackdropImage(
             imageUrl = state.media.background,
-            translation = listScrollConnection.resultOffset,
+            scrollState = listState,
         )
 
         val horizontalPadding = TraktTheme.spacing.mainPageHorizontalSpace

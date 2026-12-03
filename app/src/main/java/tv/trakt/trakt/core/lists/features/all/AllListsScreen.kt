@@ -38,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
@@ -83,7 +82,6 @@ import tv.trakt.trakt.core.lists.sheets.EditListSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.LeaveCollaborationConfirmation
 import tv.trakt.trakt.core.lists.sheets.collaborators.ManageCollaboratorsSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.showListMovedSnackbar
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.TraktSectionHeader
@@ -283,10 +281,6 @@ private fun AllListsScreen(
 ) {
     val listState = rememberLazyListState()
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     val isScrolledToBottom by remember(state.items) {
         derivedStateOf {
             !state.items.isNullOrEmpty() &&
@@ -303,8 +297,7 @@ private fun AllListsScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         val contentVerticalPadding = PaddingValues(
             top = WindowInsets.statusBars.asPaddingValues()
@@ -319,7 +312,7 @@ private fun AllListsScreen(
         )
 
         ScrollableBackdropImage(
-            translation = listScrollConnection.resultOffset,
+            scrollState = listState,
         )
 
         val listVisible = remember(state.items?.size, state.loading) {

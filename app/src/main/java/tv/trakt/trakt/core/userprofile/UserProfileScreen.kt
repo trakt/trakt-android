@@ -51,7 +51,6 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
@@ -102,7 +101,6 @@ import tv.trakt.trakt.core.userprofile.sections.match.ui.UserMatchPill
 import tv.trakt.trakt.core.userprofile.sections.match.ui.UserMatchPreviewData
 import tv.trakt.trakt.core.userprofile.sections.match.ui.UserMatchSheet
 import tv.trakt.trakt.core.userprofile.sections.social.UserProfileSocialView
-import tv.trakt.trakt.helpers.SimpleScrollConnection
 import tv.trakt.trakt.helpers.extensions.TraktThemeLight
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
@@ -305,20 +303,15 @@ private fun UserProfileContent(
 
     val listState = rememberLazyListState()
 
-    val listScrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
-        SimpleScrollConnection()
-    }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary)
-            .nestedScroll(listScrollConnection),
+            .background(TraktTheme.colors.backgroundPrimary),
     ) {
         if (!state.user.settings?.coverImage.isNullOrBlank()) {
             ScrollableBackdropImage(
                 imageUrl = state.user.settings?.coverImage,
-                translation = listScrollConnection.resultOffset,
+                scrollState = listState,
             )
         }
 
