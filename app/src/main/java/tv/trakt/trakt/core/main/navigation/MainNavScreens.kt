@@ -104,6 +104,8 @@ import tv.trakt.trakt.core.summary.episodes.navigation.navigateToEpisode
 import tv.trakt.trakt.core.summary.history.model.MediaHistoryType
 import tv.trakt.trakt.core.summary.history.navigation.mediaHistoryScreen
 import tv.trakt.trakt.core.summary.history.navigation.navigateToMediaHistory
+import tv.trakt.trakt.core.summary.lore.navigation.loreScreen
+import tv.trakt.trakt.core.summary.lore.navigation.navigateToLore
 import tv.trakt.trakt.core.summary.movies.navigation.movieDetailsScreen
 import tv.trakt.trakt.core.summary.movies.navigation.navigateToMovie
 import tv.trakt.trakt.core.summary.people.all.allPersonCreditsScreen
@@ -315,6 +317,14 @@ internal fun NavGraphBuilder.showsScreens(
                     navSource = "show_summary",
                 )
             },
+            onNavigateToLore = { show ->
+                navigateToLore(
+                    mediaId = show.ids.trakt,
+                    mediaType = Show,
+                    mediaTitle = show.title,
+                    mediaImage = show.images?.getFanartUrl(),
+                )
+            },
             onNavigateToSentiment = { show, insights ->
                 navigateToSentiment(
                     mediaId = show.ids.trakt,
@@ -504,6 +514,14 @@ internal fun NavGraphBuilder.moviesScreens(
                     mediaImage = movie.images?.getFanartUrl(),
                     mediaTitle = movie.title,
                     navSource = "movie_summary",
+                )
+            },
+            onNavigateToLore = { movie ->
+                navigateToLore(
+                    mediaId = movie.ids.trakt,
+                    mediaType = Movie,
+                    mediaTitle = movie.title,
+                    mediaImage = movie.images?.getFanartUrl(),
                 )
             },
             onNavigateToSentiment = { movie, insights ->
@@ -935,6 +953,25 @@ internal fun NavGraphBuilder.triviaScreens(controller: NavHostController) {
                     backdropUrl = trivia.mediaImage,
                 )
             },
+            onNavigateBack = { popBackStack() },
+        )
+    }
+}
+
+internal fun NavGraphBuilder.loreScreens(controller: NavHostController) {
+    with(controller) {
+        loreScreen(
+            onNavigateToPerson = { slug, lore ->
+                navigateToPerson(
+                    personSlug = slug,
+                    sourceMediaId = TraktId(lore.mediaId),
+                    backdropUrl = lore.mediaImage,
+                )
+            },
+            onNavigateToMovie = { navigateToMovie(it) },
+            onNavigateToShow = { navigateToShow(it) },
+            onNavigateToList = { navigateToListDetails(it) },
+            onNavigateVip = { navigateToBilling(source = it) },
             onNavigateBack = { popBackStack() },
         )
     }

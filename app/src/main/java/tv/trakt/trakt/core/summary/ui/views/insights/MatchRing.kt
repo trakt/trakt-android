@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.ui.views.insights
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -14,10 +13,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
@@ -34,11 +29,8 @@ import tv.trakt.trakt.common.model.MediaMatch
 import tv.trakt.trakt.common.ui.theme.colors.Purple400
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.ProgressRing
 import tv.trakt.trakt.ui.theme.TraktTheme
-
-private const val RING_VIEWPORT = 40F
-private const val RING_RADIUS = 16F
-private const val RING_STROKE = 4F
 
 private val BadgeSize = 16.dp
 private val BadgeOffset = 0.dp
@@ -64,40 +56,17 @@ internal fun MatchRing(
     size: MatchRingSize = MatchRingSize.Card,
     badge: (@Composable () -> Unit)? = null,
 ) {
-    val trackColor = TraktTheme.colors.textSecondary.copy(alpha = 0.25F)
     val valueColor = when {
         score != null && score < MediaMatch.LOW_THRESHOLD -> TraktTheme.colors.textSecondary
         else -> Purple400
     }
 
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier.size(size.ring),
+    ProgressRing(
+        progress = score?.let { it / 100F },
+        color = valueColor,
+        size = size.ring,
+        modifier = modifier,
     ) {
-        Canvas(modifier = Modifier.size(size.ring)) {
-            val scale = this.size.minDimension / RING_VIEWPORT
-            val radius = RING_RADIUS * scale
-            val stroke = Stroke(width = RING_STROKE * scale, cap = StrokeCap.Round)
-
-            drawCircle(
-                color = trackColor,
-                radius = radius,
-                style = Stroke(width = RING_STROKE * scale),
-            )
-
-            if (score != null) {
-                drawArc(
-                    color = valueColor,
-                    startAngle = -90F,
-                    sweepAngle = 360F * score / 100F,
-                    useCenter = false,
-                    topLeft = Offset(center.x - radius, center.y - radius),
-                    size = Size(radius * 2, radius * 2),
-                    style = stroke,
-                )
-            }
-        }
-
         Text(
             text = buildAnnotatedString {
                 if (score == null) {

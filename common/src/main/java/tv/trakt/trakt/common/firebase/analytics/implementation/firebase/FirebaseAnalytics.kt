@@ -118,6 +118,9 @@ internal class FirebaseAnalytics(
         const val SEASONAL_FILTER = "seasonal_filter"
         const val INSIGHTS_OPEN = "insights_open"
         const val INSIGHTS_TAB = "insights_tab"
+        const val LORE_OPEN = "lore_open"
+        const val LORE_TAB = "lore_tab"
+        const val LORE_REVEAL = "lore_reveal"
     }
 
     init {
@@ -156,6 +159,9 @@ internal class FirebaseAnalytics(
             SEASONAL_FILTER,
             INSIGHTS_OPEN,
             INSIGHTS_TAB,
+            LORE_OPEN,
+            LORE_TAB,
+            LORE_REVEAL,
         )
     }
 
@@ -502,6 +508,33 @@ internal class FirebaseAnalytics(
         firebaseAnalytics.logEvent(
             eventName(INSIGHTS_TAB),
             bundleOf(PARAMETER_TAB to tab),
+        )
+    }
+
+    override fun logLoreOpen(mediaType: String) {
+        firebaseAnalytics.logEvent(
+            eventName(LORE_OPEN),
+            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
+        )
+    }
+
+    override fun logLoreTab(
+        mediaType: String,
+        tab: String,
+    ) {
+        firebaseAnalytics.logEvent(
+            eventName(LORE_TAB),
+            bundleOf(
+                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
+                PARAMETER_TAB to tab,
+            ),
+        )
+    }
+
+    override fun logLoreReveal(mediaType: String) {
+        firebaseAnalytics.logEvent(
+            eventName(LORE_REVEAL),
+            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
         )
     }
 

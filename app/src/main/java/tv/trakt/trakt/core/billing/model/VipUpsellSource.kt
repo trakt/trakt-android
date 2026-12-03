@@ -13,6 +13,8 @@ internal enum class VipUpsellSource(
     Trivia("trivia"),
     Sentiment("sentiment"),
     RealityCheck("reality-check"),
+    MovieLore("movie-lore"),
+    ShowLore("show-lore"),
     ConnectedApps("connected-apps"),
     Onboarding("onboarding"),
     VipLimit("vip-limit"),
