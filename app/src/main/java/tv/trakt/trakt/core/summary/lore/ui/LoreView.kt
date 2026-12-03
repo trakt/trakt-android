@@ -61,6 +61,7 @@ internal fun LoreView(
     onRevealClick: () -> Unit = {},
     onVipClick: () -> Unit = {},
     onVipSeen: () -> Unit = {},
+    onTitleClick: (LoreTitle) -> Unit = {},
 ) {
     val lore = state.lore ?: return
     val progress = remember(lore, state.watched) { state.progress } ?: return
@@ -99,6 +100,7 @@ internal fun LoreView(
                     progress = progress,
                     signedIn = state.isSignedIn,
                     loading = state.isHistoryLoading,
+                    onTitleClick = onTitleClick,
                 )
             }
 
@@ -120,6 +122,7 @@ internal fun LoreView(
                         mediaTitle = mediaTitle,
                         watched = state.watched ?: LoreWatched.None,
                         onRevealClick = onRevealClick,
+                        onTitleClick = onTitleClick,
                     )
                 }
             }
@@ -200,6 +203,7 @@ private fun LoreSetupTab(
     progress: LoreProgress,
     signedIn: Boolean,
     loading: Boolean,
+    onTitleClick: (LoreTitle) -> Unit,
 ) {
     Column(verticalArrangement = spacedBy(SectionSpace)) {
         LoreSetup(lines = lore.setup)
@@ -210,6 +214,7 @@ private fun LoreSetupTab(
                 progress = progress,
                 signedIn = signedIn,
                 loading = loading,
+                onTitleClick = onTitleClick,
             )
         }
 
@@ -275,6 +280,7 @@ private fun LoreLoreTab(
     mediaTitle: String,
     watched: LoreWatched,
     onRevealClick: () -> Unit,
+    onTitleClick: (LoreTitle) -> Unit,
 ) {
     Column(verticalArrangement = spacedBy(SectionSpace)) {
         if (lore.lore.isEmpty() && lore.previously.isEmpty()) {
@@ -296,6 +302,7 @@ private fun LoreLoreTab(
                 mediaPoster = mediaPoster,
                 watched = watched,
                 onRevealClick = onRevealClick,
+                onTitleClick = onTitleClick,
             )
         }
 

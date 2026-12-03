@@ -42,6 +42,7 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.lore.LoreTitle
 import tv.trakt.trakt.common.model.lore.MediaLore
 import tv.trakt.trakt.common.ui.composables.LocalSpoilerState
 import tv.trakt.trakt.core.summary.lore.model.LoreWatched
@@ -68,6 +69,7 @@ internal fun LorePreviouslyView(
     watched: LoreWatched,
     onRevealClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onTitleClick: (LoreTitle) -> Unit = {},
 ) {
     val spoilersHidden = LocalSpoilerState.current.enabled
     var revealed by remember { mutableStateOf(persistentSetOf<String>()) }
@@ -101,6 +103,7 @@ internal fun LorePreviouslyView(
                         LoreTimelinePoster(
                             url = title.posterUrl,
                             watched = seen,
+                            modifier = Modifier.onClick { onTitleClick(title) },
                         )
                     },
                 ) {
@@ -203,8 +206,9 @@ private fun LoreTimelineItem(
 private fun LoreTimelinePoster(
     url: String?,
     watched: Boolean,
+    modifier: Modifier = Modifier,
 ) {
-    Box(modifier = Modifier.size(width = PosterWidth, height = PosterHeight)) {
+    Box(modifier = modifier.size(width = PosterWidth, height = PosterHeight)) {
         VerticalMediaCard(
             title = "",
             titleStyle = TraktTheme.typography.buttonTertiary.copy(

@@ -114,6 +114,7 @@ internal class MediaLoreViewModel(
                 val lore = getLoreUseCase.getLore(
                     type = mediaType,
                     id = mediaId,
+                    isVip = user?.isAnyVip == true,
                 )
                 loreState.update { lore }
 

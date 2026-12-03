@@ -33,6 +33,8 @@ private fun LoreDestination.posterUrl(): String? {
 
 internal fun NavGraphBuilder.loreScreen(
     onNavigateToPerson: (SlugId, LoreDestination) -> Unit,
+    onNavigateToMovie: (TraktId) -> Unit,
+    onNavigateToShow: (TraktId) -> Unit,
     onNavigateVip: (VipUpsellSource) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
@@ -51,6 +53,8 @@ internal fun NavGraphBuilder.loreScreen(
             mediaImage = dest.mediaImage,
             mediaPoster = dest.posterUrl(),
             onNavigateToPerson = { slug -> onNavigateToPerson(slug, dest) },
+            onNavigateToMovie = onNavigateToMovie,
+            onNavigateToShow = onNavigateToShow,
             onNavigateVip = onNavigateVip,
             onNavigateBack = onNavigateBack,
         )

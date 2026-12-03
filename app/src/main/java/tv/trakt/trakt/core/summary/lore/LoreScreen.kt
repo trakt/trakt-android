@@ -37,6 +37,8 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.SlugId
+import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.lore.LoreTitle
 import tv.trakt.trakt.common.model.lore.MediaLore
 import tv.trakt.trakt.common.ui.composables.LocalSpoilerState
 import tv.trakt.trakt.core.applinks.rememberAppLinkUriHandler
@@ -65,6 +67,8 @@ internal fun LoreScreen(
     mediaImage: String?,
     mediaPoster: String?,
     onNavigateToPerson: (SlugId) -> Unit,
+    onNavigateToMovie: (TraktId) -> Unit,
+    onNavigateToShow: (TraktId) -> Unit,
     onNavigateVip: (VipUpsellSource) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
@@ -81,6 +85,12 @@ internal fun LoreScreen(
             onRevealClick = viewModel::onReveal,
             onVipClick = { onNavigateVip(state.upsellSource) },
             onVipSeen = viewModel::onUpsellSeen,
+            onTitleClick = { title ->
+                when (title.type) {
+                    MediaType.Show -> onNavigateToShow(title.id)
+                    MediaType.Movie, MediaType.Season, MediaType.Episode -> onNavigateToMovie(title.id)
+                }
+            },
             onBackClick = onNavigateBack,
         )
     }
@@ -96,6 +106,7 @@ private fun LoreContent(
     onRevealClick: () -> Unit = {},
     onVipClick: () -> Unit = {},
     onVipSeen: () -> Unit = {},
+    onTitleClick: (LoreTitle) -> Unit = {},
     onBackClick: () -> Unit = {},
 ) {
     val scrollConnection = rememberSaveable(saver = SimpleScrollConnection.Saver) {
@@ -146,6 +157,7 @@ private fun LoreContent(
                 onRevealClick = onRevealClick,
                 onVipClick = onVipClick,
                 onVipSeen = onVipSeen,
+                onTitleClick = onTitleClick,
             )
         }
     }

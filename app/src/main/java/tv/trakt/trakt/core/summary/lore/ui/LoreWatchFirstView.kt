@@ -47,7 +47,6 @@ import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private val CardShape = RoundedCornerShape(16.dp)
 private val PosterWidth = 64.dp
 private val ProgressBarHeight = 6.dp
 
@@ -242,6 +241,7 @@ internal fun LoreWatchFirstView(
     signedIn: Boolean,
     loading: Boolean,
     modifier: Modifier = Modifier,
+    onTitleClick: (LoreTitle) -> Unit = {},
 ) {
     val mustWatch = progress.mustWatch
     val optional = progress.optional
@@ -265,8 +265,7 @@ internal fun LoreWatchFirstView(
             verticalArrangement = spacedBy(14.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(CardShape)
-                .background(TraktTheme.colors.panelCardContainer)
+                .background(TraktTheme.colors.panelCardContainer, DefaultCardShape)
                 .padding(14.dp),
         ) {
             if (!(loading && hasMustWatch)) {
@@ -287,6 +286,7 @@ internal fun LoreWatchFirstView(
                         LoreTitleRow(
                             title = item.title,
                             seen = signedIn && !loading && item.seen,
+                            modifier = Modifier.onClick { onTitleClick(item.title) },
                         )
                     }
                 }
@@ -304,6 +304,7 @@ internal fun LoreWatchFirstView(
                     items = optional,
                     hasShows = optional.any { it.title.type == MediaType.Show },
                     seenVisible = signedIn && !loading,
+                    onTitleClick = onTitleClick,
                 )
             }
         }
@@ -315,6 +316,7 @@ private fun LoreOptionalTitles(
     items: List<LoreItem>,
     hasShows: Boolean,
     seenVisible: Boolean,
+    onTitleClick: (LoreTitle) -> Unit,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
 
@@ -345,6 +347,7 @@ private fun LoreOptionalTitles(
                     LoreTitleRow(
                         title = item.title,
                         seen = seenVisible && item.seen,
+                        modifier = Modifier.onClick { onTitleClick(item.title) },
                     )
                 }
             }

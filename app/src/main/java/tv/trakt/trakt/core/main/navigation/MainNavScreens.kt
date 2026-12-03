@@ -968,6 +968,8 @@ internal fun NavGraphBuilder.loreScreens(controller: NavHostController) {
                     backdropUrl = lore.mediaImage,
                 )
             },
+            onNavigateToMovie = { navigateToMovie(it) },
+            onNavigateToShow = { navigateToShow(it) },
             onNavigateVip = { navigateToBilling(source = it) },
             onNavigateBack = { popBackStack() },
         )
