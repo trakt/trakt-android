@@ -32,13 +32,12 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private val ButtonShape = RoundedCornerShape(percent = 50)
 private val ButtonPadding = PaddingValues(
     start = 15.dp,
-    end = 8.dp,
+    end = 15.dp,
     top = 7.dp,
     bottom = 7.dp,
 )
 private val ButtonMinHeight = 38.dp
 private val ButtonIconSize = 18.dp
-private val ChevronIconSize = 16.dp
 
 @Composable
 internal fun LoreButton(
@@ -91,13 +90,6 @@ internal fun LoreButton(
                 )
             }
         }
-
-        Icon(
-            painter = painterResource(R.drawable.ic_chevron_right),
-            contentDescription = null,
-            tint = TraktTheme.colors.textSecondary,
-            modifier = Modifier.size(ChevronIconSize),
-        )
     }
 }
 
