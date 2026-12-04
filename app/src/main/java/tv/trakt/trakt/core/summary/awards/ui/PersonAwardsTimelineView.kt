@@ -427,15 +427,25 @@ private fun TimelineEntryRow(
             },
     ) {
         AwardTag(won = entry.won)
-        Text(
-            text = listOfNotNull(entry.category, entry.media?.title, entry.year.toString())
-                .joinToString(META_SEPARATOR),
-            color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.paragraphSmaller,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+        Column(
+            verticalArrangement = spacedBy(1.dp),
             modifier = Modifier.weight(1F),
-        )
+        ) {
+            Text(
+                text = entry.category,
+                color = TraktTheme.colors.textPrimary,
+                style = TraktTheme.typography.paragraphSmaller,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = listOfNotNull(entry.media?.title, entry.year.toString()).joinToString(META_SEPARATOR),
+                color = TraktTheme.colors.textSecondary,
+                style = TraktTheme.typography.paragraphSmaller,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 
