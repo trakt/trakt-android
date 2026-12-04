@@ -2,7 +2,6 @@ package tv.trakt.trakt.core.settings.features.preview
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -12,10 +11,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.core.featureflags.model.FeatureFlag
-import tv.trakt.trakt.core.featureflags.model.FeatureFlagPreview
 import tv.trakt.trakt.core.featureflags.usecases.FeatureFlagsUseCase
 
-@Suppress("UNCHECKED_CAST")
 internal class PreviewFeaturesViewModel(
     private val featureFlagsUseCase: FeatureFlagsUseCase,
 ) : ViewModel() {
@@ -55,7 +52,7 @@ internal class PreviewFeaturesViewModel(
         featuresState,
     ) { state ->
         PreviewFeaturesState(
-            features = state[0] as ImmutableList<FeatureFlagPreview>?,
+            features = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

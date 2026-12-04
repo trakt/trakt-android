@@ -64,7 +64,7 @@ internal class CommentTranslationsStore(
             return true
         }
         if (current is Translated && current.isOf(comment)) {
-            itemsState.update { it.remove(comment.id) }
+            itemsState.update { it.removing(comment.id) }
             return true
         }
 
@@ -116,7 +116,7 @@ internal class CommentTranslationsStore(
 
                 val downloaded = translator.isDownloaded(source)
                 if (!downloaded && !allowMeteredDownload && translator.isOnMeteredNetwork()) {
-                    itemsState.update { it.remove(comment.id) }
+                    itemsState.update { it.removing(comment.id) }
                     pendingDownloadState.update {
                         PendingDownload(
                             request = CommentTranslationDownloadRequest(
@@ -140,16 +140,16 @@ internal class CommentTranslationsStore(
                         text = result.getOrThrow(),
                         source = comment.commentNoSpoilers,
                     )
-                    itemsState.update { it.put(comment.id, translated) }
+                    itemsState.update { it.putting(comment.id, translated) }
                     return true
                 }
             }
         } catch (error: CancellationException) {
-            itemsState.update { it.remove(comment.id) }
+            itemsState.update { it.removing(comment.id) }
             throw error
         }
 
-        itemsState.update { it.remove(comment.id) }
+        itemsState.update { it.removing(comment.id) }
         return false
     }
 
@@ -160,16 +160,16 @@ internal class CommentTranslationsStore(
         downloaded: Boolean,
     ): Result<String> {
         if (!downloaded) {
-            itemsState.update { it.put(comment.id, Downloading(translator.downloadType)) }
+            itemsState.update { it.putting(comment.id, Downloading(translator.downloadType)) }
 
             translator.download(source) { progress ->
-                itemsState.update { it.put(comment.id, Downloading(translator.downloadType, progress)) }
+                itemsState.update { it.putting(comment.id, Downloading(translator.downloadType, progress)) }
             }.onFailure {
                 return Result.failure(it)
             }
         }
 
-        itemsState.update { it.put(comment.id, Translating) }
+        itemsState.update { it.putting(comment.id, Translating) }
 
         val text = comment.commentNoSpoilers
         return translator.translate(

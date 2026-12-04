@@ -32,7 +32,7 @@ internal fun LazyListScope.emptyFocusListVerticalItems() {
 }
 
 internal fun FocusRequester.requestSafeFocus() {
-    runCatching {
+    val _ = runCatching {
         requestFocus()
     }
 }

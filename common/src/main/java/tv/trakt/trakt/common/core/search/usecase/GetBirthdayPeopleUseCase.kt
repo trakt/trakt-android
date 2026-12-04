@@ -30,7 +30,7 @@ internal class GetBirthdayPeopleUseCase(
             .sortedWith(
                 compareByDescending<Person> {
                     it.birthday?.monthValue == today.monthValue &&
-                        it.birthday?.dayOfMonth == today.dayOfMonth
+                        it.birthday.dayOfMonth == today.dayOfMonth
                 }.thenBy { it.birthday?.dayOfYear },
             )
             .toImmutableList()
@@ -46,7 +46,7 @@ internal class GetBirthdayPeopleUseCase(
             .sortedWith(
                 compareByDescending<Person> {
                     it.birthday?.monthValue == today.monthValue &&
-                        it.birthday?.dayOfMonth == today.dayOfMonth
+                        it.birthday.dayOfMonth == today.dayOfMonth
                 }.thenBy { it.birthday?.dayOfYear },
             )
             .toImmutableList()

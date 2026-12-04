@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -71,7 +71,7 @@ private fun EpisodeInfoView(
                         .padding(horizontal = 23.dp),
                 )
 
-                val windowClass = currentWindowAdaptiveInfo().windowSizeClass
+                val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
                 DetailsMetaInfo(
                     episode = episode,
                     episodeNetwork = state.show?.network,

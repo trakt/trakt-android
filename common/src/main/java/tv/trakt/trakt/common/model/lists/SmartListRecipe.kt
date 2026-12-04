@@ -4,6 +4,7 @@ import android.content.res.Resources
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import tv.trakt.trakt.common.helpers.extensions.countryLocale
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.globalfilter.EXCLUSION_PREFIX
 import tv.trakt.trakt.resources.R
@@ -311,7 +312,7 @@ private class RecipeBuilder(
     }
 
     private fun countryName(code: String): String {
-        val name = Locale("", code.uppercase(Locale.ROOT)).getDisplayCountry(locale)
+        val name = countryLocale(code).getDisplayCountry(locale)
         return name.ifBlank { code.uppercase(locale) }
     }
 }

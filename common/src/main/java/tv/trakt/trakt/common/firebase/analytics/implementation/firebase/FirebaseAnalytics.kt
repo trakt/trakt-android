@@ -1,10 +1,11 @@
 package tv.trakt.trakt.common.firebase.analytics.implementation.firebase
 
-import androidx.core.os.bundleOf
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.FirebaseAnalytics.Event.LOGIN
 import com.google.firebase.analytics.FirebaseAnalytics.Event.SCREEN_VIEW
 import com.google.firebase.analytics.FirebaseAnalytics.Param
+import com.google.firebase.analytics.ParametersBuilder
+import com.google.firebase.analytics.logEvent
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 
@@ -186,17 +187,15 @@ internal class FirebaseAnalytics(
     }
 
     override fun logScreenView(screenName: String) {
-        firebaseAnalytics.logEvent(
-            eventName(SCREEN_VIEW),
-            bundleOf(Param.SCREEN_NAME to screenName),
-        )
+        firebaseAnalytics.logEvent(eventName(SCREEN_VIEW)) {
+            param(Param.SCREEN_NAME, screenName)
+        }
     }
 
     override fun logUserLogin(source: String) {
-        firebaseAnalytics.logEvent(
-            eventName(LOGIN),
-            bundleOf(PARAMETER_SOURCE to source.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(LOGIN)) {
+            param(PARAMETER_SOURCE, source.lowercase())
+        }
     }
 
     override fun logUserLogout() {
@@ -214,69 +213,55 @@ internal class FirebaseAnalytics(
     }
 
     override fun logMediaModeClick(mode: String) {
-        firebaseAnalytics.logEvent(
-            eventName(MEDIA_MODE_CLICK),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mode.lowercase(),
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(MEDIA_MODE_CLICK)) {
+            param(PARAMETER_MEDIA_TYPE, mode.lowercase())
+        }
     }
 
     override fun logMediaMode(mode: String) {
-        firebaseAnalytics.logEvent(
-            eventName(MEDIA_MODE),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mode.lowercase(),
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(MEDIA_MODE)) {
+            param(PARAMETER_MEDIA_TYPE, mode.lowercase())
+        }
     }
 
     override fun logShareArrival(
         type: String,
         result: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(SHARE_ARRIVAL),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to type.lowercase(),
-                PARAMETER_RESULT to result.lowercase(),
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(SHARE_ARRIVAL)) {
+            param(PARAMETER_MEDIA_TYPE, type.lowercase())
+            param(PARAMETER_RESULT, result.lowercase())
+        }
     }
 
     override fun logSearch(mode: String) {
-        firebaseAnalytics.logEvent(
-            eventName(SEARCH),
-            bundleOf(PARAMETER_MODE to mode.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(SEARCH)) {
+            param(PARAMETER_MODE, mode.lowercase())
+        }
     }
 
     override fun logNoteAdd(type: String) {
-        firebaseAnalytics.logEvent(
-            eventName(NOTE_ADD),
-            bundleOf(PARAMETER_TYPE to type.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(NOTE_ADD)) {
+            param(PARAMETER_TYPE, type.lowercase())
+        }
     }
 
     override fun logNoteEdit(type: String) {
-        firebaseAnalytics.logEvent(
-            eventName(NOTE_EDIT),
-            bundleOf(PARAMETER_TYPE to type.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(NOTE_EDIT)) {
+            param(PARAMETER_TYPE, type.lowercase())
+        }
     }
 
     override fun logNoteDelete(type: String) {
-        firebaseAnalytics.logEvent(
-            eventName(NOTE_DELETE),
-            bundleOf(PARAMETER_TYPE to type.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(NOTE_DELETE)) {
+            param(PARAMETER_TYPE, type.lowercase())
+        }
     }
 
     override fun logVipGate(feature: String) {
-        firebaseAnalytics.logEvent(
-            eventName(VIP_GATE),
-            bundleOf(PARAMETER_FEATURE to feature.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(VIP_GATE)) {
+            param(PARAMETER_FEATURE, feature.lowercase())
+        }
     }
 
     override fun logVipUpgrade(
@@ -284,76 +269,63 @@ internal class FirebaseAnalytics(
         source: String,
         flow: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(VIP_UPGRADE),
-            bundleOf(
-                PARAMETER_PLAN to plan.lowercase(),
-                PARAMETER_SOURCE to source,
-                PARAMETER_FLOW to flow,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(VIP_UPGRADE)) {
+            param(PARAMETER_PLAN, plan.lowercase())
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_FLOW, flow)
+        }
     }
 
     override fun logVipUpsell(source: String) {
-        firebaseAnalytics.logEvent(
-            eventName(VIP_UPSELL),
-            bundleOf(PARAMETER_SOURCE to source),
-        )
+        firebaseAnalytics.logEvent(eventName(VIP_UPSELL)) {
+            param(PARAMETER_SOURCE, source)
+        }
     }
 
     override fun logShare(
         source: String,
         type: String?,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(SHARE),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_TYPE to type?.lowercase(),
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(SHARE)) {
+            param(PARAMETER_SOURCE, source)
+            type?.let { param(PARAMETER_TYPE, it.lowercase()) }
+        }
     }
 
     override fun logFollow(action: String) {
-        firebaseAnalytics.logEvent(
-            eventName(SOCIAL_FOLLOW),
-            bundleOf(PARAMETER_ACTION to action),
-        )
+        firebaseAnalytics.logEvent(eventName(SOCIAL_FOLLOW)) {
+            param(PARAMETER_ACTION, action)
+        }
     }
 
     override fun logBlock(blocked: Boolean) {
-        firebaseAnalytics.logEvent(
-            eventName(SOCIAL_BLOCK),
-            bundleOf(PARAMETER_ACTION to if (blocked) "block" else "unblock"),
-        )
+        firebaseAnalytics.logEvent(eventName(SOCIAL_BLOCK)) {
+            param(PARAMETER_ACTION, if (blocked) "block" else "unblock")
+        }
     }
 
     override fun logTheme(theme: String) {
-        firebaseAnalytics.logEvent(
-            eventName(SETTINGS_THEME),
-            bundleOf(PARAMETER_THEME to theme.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(SETTINGS_THEME)) {
+            param(PARAMETER_THEME, theme.lowercase())
+        }
     }
 
     override fun logCoverImage(mediaType: String) {
-        firebaseAnalytics.logEvent(
-            eventName(SETTINGS_COVER_IMAGE),
-            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(SETTINGS_COVER_IMAGE)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logSettings(settings: String) {
-        firebaseAnalytics.logEvent(
-            eventName(SETTINGS_CHANGE),
-            bundleOf(PARAMETER_SETTINGS to settings.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(SETTINGS_CHANGE)) {
+            param(PARAMETER_SETTINGS, settings.lowercase())
+        }
     }
 
     override fun logCalendarPeriod(action: String) {
-        firebaseAnalytics.logEvent(
-            eventName(CALENDAR_PERIOD),
-            bundleOf(PARAMETER_ACTION to action),
-        )
+        firebaseAnalytics.logEvent(eventName(CALENDAR_PERIOD)) {
+            param(PARAMETER_ACTION, action)
+        }
     }
 
     override fun logFilter(
@@ -361,54 +333,43 @@ internal class FirebaseAnalytics(
         set: Boolean,
         mode: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(FILTER_CHANGE),
-            bundleOf(
-                PARAMETER_ID to id,
-                PARAMETER_ACTION to if (set) "set" else "reset",
-                PARAMETER_MODE to mode.lowercase(),
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(FILTER_CHANGE)) {
+            param(PARAMETER_ID, id)
+            param(PARAMETER_ACTION, if (set) "set" else "reset")
+            param(PARAMETER_MODE, mode.lowercase())
+        }
     }
 
     override fun logLoginStart(source: String) {
-        firebaseAnalytics.logEvent(
-            eventName(LOGIN_START),
-            bundleOf(PARAMETER_SOURCE to source),
-        )
+        firebaseAnalytics.logEvent(eventName(LOGIN_START)) {
+            param(PARAMETER_SOURCE, source)
+        }
     }
 
     override fun logLoginFailed(error: String) {
-        firebaseAnalytics.logEvent(
-            eventName(LOGIN_FAIL),
-            bundleOf(PARAMETER_ERROR to error),
-        )
+        firebaseAnalytics.logEvent(eventName(LOGIN_FAIL)) {
+            param(PARAMETER_ERROR, error)
+        }
     }
 
     override fun logStreamingService(
         action: String,
         service: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(STREAMING_SERVICE),
-            bundleOf(
-                PARAMETER_ACTION to action,
-                PARAMETER_SERVICE to service,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(STREAMING_SERVICE)) {
+            param(PARAMETER_ACTION, action)
+            param(PARAMETER_SERVICE, service)
+        }
     }
 
     override fun logLightsaber(
         ignited: Boolean,
         mediaType: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(EASTER_EGG_LIGHTSABER),
-            bundleOf(
-                PARAMETER_STATE to if (ignited) "on" else "off",
-                PARAMETER_MEDIA_TYPE to mediaType,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(EASTER_EGG_LIGHTSABER)) {
+            param(PARAMETER_STATE, if (ignited) "on" else "off")
+            param(PARAMETER_MEDIA_TYPE, mediaType)
+        }
     }
 
     override fun logMuteSharer() {
@@ -419,17 +380,15 @@ internal class FirebaseAnalytics(
     }
 
     override fun logReportOpen(type: String) {
-        firebaseAnalytics.logEvent(
-            eventName(REPORT_OPEN),
-            bundleOf(PARAMETER_TYPE to type),
-        )
+        firebaseAnalytics.logEvent(eventName(REPORT_OPEN)) {
+            param(PARAMETER_TYPE, type)
+        }
     }
 
     override fun logSpoilerReveal(type: String) {
-        firebaseAnalytics.logEvent(
-            eventName(SPOILER_REVEAL),
-            bundleOf(PARAMETER_TYPE to type),
-        )
+        firebaseAnalytics.logEvent(eventName(SPOILER_REVEAL)) {
+            param(PARAMETER_TYPE, type)
+        }
     }
 
     override fun logReport(
@@ -437,106 +396,83 @@ internal class FirebaseAnalytics(
         reason: String,
         outcome: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(REPORT_SEND),
-            bundleOf(
-                PARAMETER_TYPE to type,
-                PARAMETER_REASON to reason,
-                PARAMETER_OUTCOME to outcome,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(REPORT_SEND)) {
+            param(PARAMETER_TYPE, type)
+            param(PARAMETER_REASON, reason)
+            param(PARAMETER_OUTCOME, outcome)
+        }
     }
 
     override fun logDrilldown(
         source: String,
         type: String?,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(STATS_DRILLDOWN),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_TYPE to type,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(STATS_DRILLDOWN)) {
+            param(PARAMETER_SOURCE, source)
+            type?.let { param(PARAMETER_TYPE, it) }
+        }
     }
 
     override fun logSummaryDrilldown(
         source: String,
         type: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(SUMMARY_DRILLDOWN),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_TYPE to type,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(SUMMARY_DRILLDOWN)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_TYPE, type)
+        }
     }
 
     override fun logLink(
         source: String,
         target: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(LINK_OPEN),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_TARGET to target,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(LINK_OPEN)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_TARGET, target)
+        }
     }
 
     override fun logBannerDismiss(
         id: String,
         value: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(BANNER_DISMISS),
-            bundleOf(
-                PARAMETER_ID to id,
-                PARAMETER_VALUE to value,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(BANNER_DISMISS)) {
+            param(PARAMETER_ID, id)
+            param(PARAMETER_VALUE, value)
+        }
     }
 
     override fun logInsightsOpen(
         source: String,
         tab: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(INSIGHTS_OPEN),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_TAB to tab,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(INSIGHTS_OPEN)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_TAB, tab)
+        }
     }
 
     override fun logInsightsTab(tab: String) {
-        firebaseAnalytics.logEvent(
-            eventName(INSIGHTS_TAB),
-            bundleOf(PARAMETER_TAB to tab),
-        )
+        firebaseAnalytics.logEvent(eventName(INSIGHTS_TAB)) {
+            param(PARAMETER_TAB, tab)
+        }
     }
 
     override fun logLoreOpen(mediaType: String) {
-        firebaseAnalytics.logEvent(
-            eventName(LORE_OPEN),
-            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(LORE_OPEN)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logLoreTab(
         mediaType: String,
         tab: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(LORE_TAB),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-                PARAMETER_TAB to tab,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(LORE_TAB)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            param(PARAMETER_TAB, tab)
+        }
     }
 
     override fun logRecapOpen() {
@@ -544,10 +480,9 @@ internal class FirebaseAnalytics(
     }
 
     override fun logRecapTab(tab: String) {
-        firebaseAnalytics.logEvent(
-            eventName(RECAP_TAB),
-            bundleOf(PARAMETER_TAB to tab),
-        )
+        firebaseAnalytics.logEvent(eventName(RECAP_TAB)) {
+            param(PARAMETER_TAB, tab)
+        }
     }
 
     override fun logRecapChapter() {
@@ -558,33 +493,26 @@ internal class FirebaseAnalytics(
         source: String,
         type: String,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(AWARDS_OPEN),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_TYPE to type,
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(AWARDS_OPEN)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_TYPE, type)
+        }
     }
 
     override fun logLoreReveal(mediaType: String) {
-        firebaseAnalytics.logEvent(
-            eventName(LORE_REVEAL),
-            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
-        )
+        firebaseAnalytics.logEvent(eventName(LORE_REVEAL)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logSeasonalFilter(
         id: String,
         enabled: Boolean,
     ) {
-        firebaseAnalytics.logEvent(
-            eventName(SEASONAL_FILTER),
-            bundleOf(
-                PARAMETER_ID to id,
-                PARAMETER_STATE to if (enabled) "enabled" else "disabled",
-            ),
-        )
+        firebaseAnalytics.logEvent(eventName(SEASONAL_FILTER)) {
+            param(PARAMETER_ID, id)
+            param(PARAMETER_STATE, if (enabled) "enabled" else "disabled")
+        }
     }
 }
 
@@ -609,48 +537,36 @@ internal class FirebaseAnalyticsReactions(
         reaction: String,
         source: String,
     ) {
-        firebase.logEvent(
-            eventName(REACTIONS_ADD),
-            bundleOf(
-                PARAMETER_REACTION to reaction.lowercase(),
-                PARAMETER_SOURCE to source.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(REACTIONS_ADD)) {
+            param(PARAMETER_REACTION, reaction.lowercase())
+            param(PARAMETER_SOURCE, source.lowercase())
+        }
     }
 
     override fun logReactionRemove(source: String) {
-        firebase.logEvent(
-            eventName(REACTIONS_REMOVE),
-            bundleOf(
-                PARAMETER_SOURCE to source.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(REACTIONS_REMOVE)) {
+            param(PARAMETER_SOURCE, source.lowercase())
+        }
     }
 
     override fun logMediaReactionAdd(
         reaction: String,
         mediaType: String,
     ) {
-        firebase.logEvent(
-            eventName(MEDIA_REACTIONS_ADD),
-            bundleOf(
-                PARAMETER_REACTION to reaction.lowercase(),
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(MEDIA_REACTIONS_ADD)) {
+            param(PARAMETER_REACTION, reaction.lowercase())
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logMediaReactionRemove(
         reaction: String,
         mediaType: String,
     ) {
-        firebase.logEvent(
-            eventName(MEDIA_REACTIONS_REMOVE),
-            bundleOf(
-                PARAMETER_REACTION to reaction.lowercase(),
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(MEDIA_REACTIONS_REMOVE)) {
+            param(PARAMETER_REACTION, reaction.lowercase())
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 }
 
@@ -677,57 +593,42 @@ internal class FirebaseAnalyticsRatings(
         rating: Int,
         mediaType: String,
     ) {
-        firebase.logEvent(
-            eventName(RATINGS_ADD),
-            bundleOf(
-                PARAMETER_RATING to rating,
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(RATINGS_ADD)) {
+            param(PARAMETER_RATING, rating.toLong())
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logRatingChange(
         rating: Int,
         mediaType: String,
     ) {
-        firebase.logEvent(
-            eventName(RATINGS_CHANGE),
-            bundleOf(
-                PARAMETER_RATING to rating,
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(RATINGS_CHANGE)) {
+            param(PARAMETER_RATING, rating.toLong())
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logRatingRemove(mediaType: String) {
-        firebase.logEvent(
-            eventName(RATINGS_REMOVE),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(RATINGS_REMOVE)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logFavoriteAdd(mediaType: String) {
-        firebase.logEvent(
-            eventName(FAVORITES_ADD),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(FAVORITES_ADD)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logFavoriteRemove(
         mediaType: String,
         source: String,
     ) {
-        firebase.logEvent(
-            eventName(FAVORITES_REMOVE),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-                PARAMETER_SOURCE to source.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(FAVORITES_REMOVE)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            param(PARAMETER_SOURCE, source.lowercase())
+        }
     }
 }
 
@@ -754,27 +655,22 @@ internal class FirebaseAnalyticsComments(
         mediaType: String,
         content: Analytics.CommentContent,
     ) {
-        firebase.logEvent(
-            eventName(COMMENTS_ADD),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-                PARAMETER_CONTENT to content.parameterValue(),
-            ),
-        )
+        firebase.logEvent(eventName(COMMENTS_ADD)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            param(PARAMETER_CONTENT, content.parameterValue())
+        }
     }
 
     override fun logReplyAdd(content: Analytics.CommentContent) {
-        firebase.logEvent(
-            eventName(COMMENTS_ADD),
-            bundleOf(PARAMETER_CONTENT to content.parameterValue()),
-        )
+        firebase.logEvent(eventName(COMMENTS_ADD)) {
+            param(PARAMETER_CONTENT, content.parameterValue())
+        }
     }
 
     override fun logCommentEdit(content: Analytics.CommentContent) {
-        firebase.logEvent(
-            eventName(COMMENTS_EDIT),
-            bundleOf(PARAMETER_CONTENT to content.parameterValue()),
-        )
+        firebase.logEvent(eventName(COMMENTS_EDIT)) {
+            param(PARAMETER_CONTENT, content.parameterValue())
+        }
     }
 
     override fun logCommentRemove() {
@@ -792,12 +688,9 @@ internal class FirebaseAnalyticsComments(
     }
 
     override fun logCommentTranslate(characters: Int) {
-        firebase.logEvent(
-            eventName(COMMENTS_TRANSLATE),
-            bundleOf(
-                PARAMETER_COUNT to characters.toLong(),
-            ),
-        )
+        firebase.logEvent(eventName(COMMENTS_TRANSLATE)) {
+            param(PARAMETER_COUNT, characters.toLong())
+        }
     }
 
     override fun logSpoilerReveal() {
@@ -811,13 +704,10 @@ internal class FirebaseAnalyticsComments(
         action: String,
         source: String,
     ) {
-        firebase.logEvent(
-            eventName(COMMENTS_GIF_PICKER),
-            bundleOf(
-                PARAMETER_ACTION to action,
-                PARAMETER_SOURCE to source,
-            ),
-        )
+        firebase.logEvent(eventName(COMMENTS_GIF_PICKER)) {
+            param(PARAMETER_ACTION, action)
+            param(PARAMETER_SOURCE, source)
+        }
     }
 }
 
@@ -848,81 +738,65 @@ internal class FirebaseAnalyticsProgress(
         source: String,
         date: String?,
     ) {
-        firebase.logEvent(
-            eventName(PROGRESS_WATCHED_ADD),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-                PARAMETER_SOURCE to source.lowercase(),
-                PARAMETER_DATE to (date ?: "now").lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(PROGRESS_WATCHED_ADD)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            param(PARAMETER_SOURCE, source.lowercase())
+            param(PARAMETER_DATE, (date ?: "now").lowercase())
+        }
     }
 
     override fun logRemoveWatchedMedia(
         mediaType: String,
         source: String,
     ) {
-        firebase.logEvent(
-            eventName(PROGRESS_WATCHED_REMOVE),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-                PARAMETER_SOURCE to source.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(PROGRESS_WATCHED_REMOVE)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            param(PARAMETER_SOURCE, source.lowercase())
+        }
     }
 
     override fun logAddWatchlistMedia(
         mediaType: String,
         source: String,
     ) {
-        firebase.logEvent(
-            eventName(PROGRESS_WATCHLIST_ADD),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-                PARAMETER_SOURCE to source.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(PROGRESS_WATCHLIST_ADD)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            param(PARAMETER_SOURCE, source.lowercase())
+        }
     }
 
     override fun logRemoveWatchlistMedia(
         mediaType: String,
         source: String,
     ) {
-        firebase.logEvent(
-            eventName(PROGRESS_WATCHLIST_REMOVE),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-                PARAMETER_SOURCE to source.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(PROGRESS_WATCHLIST_REMOVE)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            param(PARAMETER_SOURCE, source.lowercase())
+        }
     }
 
     override fun logCheckInStart(mediaType: String) {
-        firebase.logEvent(
-            eventName(CHECKIN_START),
-            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
-        )
+        firebase.logEvent(eventName(CHECKIN_START)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logCheckInStop(mediaType: String) {
-        firebase.logEvent(
-            eventName(CHECKIN_STOP),
-            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
-        )
+        firebase.logEvent(eventName(CHECKIN_STOP)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logDrop(mediaType: String) {
-        firebase.logEvent(
-            eventName(PROGRESS_DROP),
-            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
-        )
+        firebase.logEvent(eventName(PROGRESS_DROP)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logHideRecommendation(mediaType: String) {
-        firebase.logEvent(
-            eventName(RECOMMENDATION_HIDE),
-            bundleOf(PARAMETER_MEDIA_TYPE to mediaType.lowercase()),
-        )
+        firebase.logEvent(eventName(RECOMMENDATION_HIDE)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 }
 
@@ -934,12 +808,9 @@ internal class FirebaseAnalyticsTrivia(
     }
 
     override fun logScreenView(source: String) {
-        firebase.logEvent(
-            eventName(TRIVIA_SCREEN),
-            bundleOf(
-                PARAMETER_SOURCE to source.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(TRIVIA_SCREEN)) {
+            param(PARAMETER_SOURCE, source.lowercase())
+        }
     }
 }
 
@@ -960,41 +831,31 @@ internal class FirebaseAnalyticsPlayback(
     }
 
     override fun logPlaybackStart(mediaType: String) {
-        firebase.logEvent(
-            eventName(PLEX_PLAY_START),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(PLEX_PLAY_START)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logPlaybackStop(mediaType: String) {
-        firebase.logEvent(
-            eventName(PLEX_PLAY_STOP),
-            bundleOf(
-                PARAMETER_MEDIA_TYPE to mediaType.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(PLEX_PLAY_STOP)) {
+            param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+        }
     }
 
     override fun logTrailer(slug: String) {
-        firebase.logEvent(
-            eventName(MEDIA_TRAILER),
-            bundleOf(PARAMETER_SLUG to slug),
-        )
+        firebase.logEvent(eventName(MEDIA_TRAILER)) {
+            param(PARAMETER_SLUG, slug)
+        }
     }
 
     override fun logExtras(
         slug: String,
         type: String,
     ) {
-        firebase.logEvent(
-            eventName(MEDIA_EXTRAS),
-            bundleOf(
-                PARAMETER_SLUG to slug,
-                PARAMETER_TYPE to type.lowercase(),
-            ),
-        )
+        firebase.logEvent(eventName(MEDIA_EXTRAS)) {
+            param(PARAMETER_SLUG, slug)
+            param(PARAMETER_TYPE, type.lowercase())
+        }
     }
 
     override fun logSoundtrack(
@@ -1002,21 +863,17 @@ internal class FirebaseAnalyticsPlayback(
         position: Int,
         matchedOn: String,
     ) {
-        firebase.logEvent(
-            eventName(MEDIA_SOUNDTRACK),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_POSITION to position.toLong(),
-                PARAMETER_MATCHED_ON to matchedOn,
-            ),
-        )
+        firebase.logEvent(eventName(MEDIA_SOUNDTRACK)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_POSITION, position.toLong())
+            param(PARAMETER_MATCHED_ON, matchedOn)
+        }
     }
 
     override fun logStreamOn(source: String) {
-        firebase.logEvent(
-            eventName(MEDIA_STREAM_ON),
-            bundleOf(PARAMETER_SOURCE to source),
-        )
+        firebase.logEvent(eventName(MEDIA_STREAM_ON)) {
+            param(PARAMETER_SOURCE, source)
+        }
     }
 }
 
@@ -1068,10 +925,9 @@ internal class FirebaseAnalyticsLists(
     override fun logListLike(liked: Boolean) = log(if (liked) LISTS_LIKE else LISTS_UNLIKE)
 
     override fun logListCollaborator(action: String) {
-        firebase.logEvent(
-            eventName(LISTS_COLLABORATOR),
-            bundleOf(PARAMETER_ACTION to action),
-        )
+        firebase.logEvent(eventName(LISTS_COLLABORATOR)) {
+            param(PARAMETER_ACTION, action)
+        }
     }
 
     override fun logSmartListCreate() = log(SMART_LISTS_CREATE)
@@ -1084,13 +940,10 @@ internal class FirebaseAnalyticsLists(
         sortBy: String,
         sortHow: String,
     ) {
-        firebase.logEvent(
-            eventName(LISTS_SORT),
-            bundleOf(
-                PARAMETER_SORT_BY to sortBy,
-                PARAMETER_SORT_HOW to sortHow,
-            ),
-        )
+        firebase.logEvent(eventName(LISTS_SORT)) {
+            param(PARAMETER_SORT_BY, sortBy)
+            param(PARAMETER_SORT_HOW, sortHow)
+        }
     }
 
     private fun log(name: String) {
@@ -1117,13 +970,10 @@ internal class FirebaseAnalyticsMixtape(
         source: String,
         type: String,
     ) {
-        firebase.logEvent(
-            eventName(MIXTAPE_OPEN),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_TYPE to type,
-            ),
-        )
+        firebase.logEvent(eventName(MIXTAPE_OPEN)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_TYPE, type)
+        }
     }
 
     override fun logPick(
@@ -1131,27 +981,21 @@ internal class FirebaseAnalyticsMixtape(
         type: String,
         picks: Int,
     ) {
-        firebase.logEvent(
-            eventName(MIXTAPE_PICK),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_TYPE to type,
-                PARAMETER_PICKS to picks,
-            ),
-        )
+        firebase.logEvent(eventName(MIXTAPE_PICK)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_TYPE, type)
+            param(PARAMETER_PICKS, picks.toLong())
+        }
     }
 
     override fun logNoFits(
         type: String,
         picks: Int,
     ) {
-        firebase.logEvent(
-            eventName(MIXTAPE_NO_FITS),
-            bundleOf(
-                PARAMETER_TYPE to type,
-                PARAMETER_PICKS to picks,
-            ),
-        )
+        firebase.logEvent(eventName(MIXTAPE_NO_FITS)) {
+            param(PARAMETER_TYPE, type)
+            param(PARAMETER_PICKS, picks.toLong())
+        }
     }
 
     override fun logMix(
@@ -1159,14 +1003,11 @@ internal class FirebaseAnalyticsMixtape(
         picks: Int,
         fits: Int,
     ) {
-        firebase.logEvent(
-            eventName(MIXTAPE_MIX),
-            bundleOf(
-                PARAMETER_TYPE to type,
-                PARAMETER_PICKS to picks,
-                PARAMETER_FITS to fits,
-            ),
-        )
+        firebase.logEvent(eventName(MIXTAPE_MIX)) {
+            param(PARAMETER_TYPE, type)
+            param(PARAMETER_PICKS, picks.toLong())
+            param(PARAMETER_FITS, fits.toLong())
+        }
     }
 
     override fun logResult(
@@ -1174,14 +1015,11 @@ internal class FirebaseAnalyticsMixtape(
         position: Int,
         type: String,
     ) {
-        firebase.logEvent(
-            eventName(MIXTAPE_RESULT),
-            bundleOf(
-                PARAMETER_ACTION to action,
-                PARAMETER_POSITION to position,
-                PARAMETER_TYPE to type,
-            ),
-        )
+        firebase.logEvent(eventName(MIXTAPE_RESULT)) {
+            param(PARAMETER_ACTION, action)
+            param(PARAMETER_POSITION, position.toLong())
+            param(PARAMETER_TYPE, type)
+        }
     }
 }
 
@@ -1205,20 +1043,16 @@ internal class FirebaseAnalyticsToday(
         source: String,
         hasUnseen: Boolean,
     ) {
-        firebase.logEvent(
-            eventName(TODAY_OPEN),
-            bundleOf(
-                PARAMETER_SOURCE to source,
-                PARAMETER_STATE to if (hasUnseen) "unseen" else "seen",
-            ),
-        )
+        firebase.logEvent(eventName(TODAY_OPEN)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_STATE, if (hasUnseen) "unseen" else "seen")
+        }
     }
 
     override fun logStory(type: String) {
-        firebase.logEvent(
-            eventName(TODAY_STORY),
-            bundleOf(PARAMETER_TYPE to type),
-        )
+        firebase.logEvent(eventName(TODAY_STORY)) {
+            param(PARAMETER_TYPE, type)
+        }
     }
 
     override fun logClose(
@@ -1227,42 +1061,34 @@ internal class FirebaseAnalyticsToday(
         frames: Int,
         groups: Int,
     ) {
-        firebase.logEvent(
-            eventName(TODAY_CLOSE),
-            bundleOf(
-                PARAMETER_REASON to reason,
-                PARAMETER_DURATION to durationMs,
-                PARAMETER_FRAMES to frames,
-                PARAMETER_GROUPS to groups,
-            ),
-        )
+        firebase.logEvent(eventName(TODAY_CLOSE)) {
+            param(PARAMETER_REASON, reason)
+            param(PARAMETER_DURATION, durationMs)
+            param(PARAMETER_FRAMES, frames.toLong())
+            param(PARAMETER_GROUPS, groups.toLong())
+        }
     }
 
     override fun logAction(
         action: String,
         frame: String,
     ) {
-        firebase.logEvent(
-            eventName(TODAY_ACTION),
-            bundleOf(
-                PARAMETER_ACTION to action,
-                PARAMETER_FRAME to frame,
-            ),
-        )
+        firebase.logEvent(eventName(TODAY_ACTION)) {
+            param(PARAMETER_ACTION, action)
+            param(PARAMETER_FRAME, frame)
+        }
     }
 
     override fun logGrouping(grouping: String) {
-        firebase.logEvent(
-            eventName(TODAY_GROUPING),
-            bundleOf(PARAMETER_GROUPING to grouping),
-        )
+        firebase.logEvent(eventName(TODAY_GROUPING)) {
+            param(PARAMETER_GROUPING, grouping)
+        }
     }
 
     override fun logDay(day: String) {
-        firebase.logEvent(
-            eventName(TODAY_DAY),
-            bundleOf(PARAMETER_DAY to day),
-        )
+        firebase.logEvent(eventName(TODAY_DAY)) {
+            param(PARAMETER_DAY, day)
+        }
     }
 }
 
@@ -1290,17 +1116,19 @@ internal class FirebaseAnalyticsVip(
     }
 
     override fun logUpsellImpression(source: String) {
-        firebase.logEvent(eventName(VIP_UPSELL_SEEN), bundleOf(PARAMETER_SOURCE to source))
+        firebase.logEvent(eventName(VIP_UPSELL_SEEN)) {
+            param(PARAMETER_SOURCE, source)
+        }
     }
 
     override fun logView(
         source: String,
         flow: String,
     ) {
-        firebase.logEvent(
-            eventName(VIP_VIEW),
-            bundleOf(PARAMETER_SOURCE to source, PARAMETER_FLOW to flow),
-        )
+        firebase.logEvent(eventName(VIP_VIEW)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_FLOW, flow)
+        }
     }
 
     override fun logCheckoutCanceled(
@@ -1308,7 +1136,9 @@ internal class FirebaseAnalyticsVip(
         source: String,
         flow: String,
     ) {
-        firebase.logEvent(eventName(VIP_CHECKOUT_CANCEL), purchaseBundle(plan, source, flow))
+        firebase.logEvent(eventName(VIP_CHECKOUT_CANCEL)) {
+            purchaseParams(plan, source, flow)
+        }
     }
 
     override fun logCheckoutFailed(
@@ -1317,10 +1147,10 @@ internal class FirebaseAnalyticsVip(
         flow: String,
         error: String,
     ) {
-        firebase.logEvent(
-            eventName(VIP_CHECKOUT_FAIL),
-            purchaseBundle(plan, source, flow).apply { putString(PARAMETER_ERROR, error) },
-        )
+        firebase.logEvent(eventName(VIP_CHECKOUT_FAIL)) {
+            purchaseParams(plan, source, flow)
+            param(PARAMETER_ERROR, error)
+        }
     }
 
     override fun logConfirmed(
@@ -1328,7 +1158,9 @@ internal class FirebaseAnalyticsVip(
         source: String,
         flow: String,
     ) {
-        firebase.logEvent(eventName(VIP_CONFIRMED), purchaseBundle(plan, source, flow))
+        firebase.logEvent(eventName(VIP_CONFIRMED)) {
+            purchaseParams(plan, source, flow)
+        }
     }
 
     override fun logConfirmFailed(
@@ -1337,19 +1169,19 @@ internal class FirebaseAnalyticsVip(
         flow: String,
         error: String,
     ) {
-        firebase.logEvent(
-            eventName(VIP_CONFIRM_FAIL),
-            purchaseBundle(plan, source, flow).apply { putString(PARAMETER_ERROR, error) },
-        )
+        firebase.logEvent(eventName(VIP_CONFIRM_FAIL)) {
+            purchaseParams(plan, source, flow)
+            param(PARAMETER_ERROR, error)
+        }
     }
 
-    private fun purchaseBundle(
+    private fun ParametersBuilder.purchaseParams(
         plan: String,
         source: String,
         flow: String,
-    ) = bundleOf(
-        PARAMETER_PLAN to plan.lowercase(),
-        PARAMETER_SOURCE to source,
-        PARAMETER_FLOW to flow,
-    )
+    ) {
+        param(PARAMETER_PLAN, plan.lowercase())
+        param(PARAMETER_SOURCE, source)
+        param(PARAMETER_FLOW, flow)
+    }
 }

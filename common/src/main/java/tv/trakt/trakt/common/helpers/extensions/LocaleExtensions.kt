@@ -33,3 +33,5 @@ fun countryFlag(country: String): String? {
         .map { String(Character.toChars(offset + it.code)) }
         .joinToString(separator = "")
 }
+
+fun countryLocale(country: String): Locale = Locale.forLanguageTag("und-$country")

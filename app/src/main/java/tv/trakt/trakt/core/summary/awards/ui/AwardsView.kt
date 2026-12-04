@@ -72,7 +72,8 @@ internal fun AwardsView(
                     modifier = Modifier
                         .fillMaxWidth()
                         .onClick {
-                            collapsedIds = if (expanded) collapsedIds.add(group.id) else collapsedIds.remove(group.id)
+                            collapsedIds =
+                                if (expanded) collapsedIds.adding(group.id) else collapsedIds.removing(group.id)
                         },
                 ) {
                     TraktHeader(

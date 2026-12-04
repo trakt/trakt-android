@@ -1,3 +1,5 @@
+@file:OptIn(FlowPreview::class)
+
 package tv.trakt.trakt.core.home
 
 import androidx.lifecycle.ViewModel
@@ -6,6 +8,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

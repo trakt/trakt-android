@@ -10,14 +10,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.core.comments.features.translation.data.CommentTranslationsStore
-import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslationDownloadRequest
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslationEvent
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslationEvent.OpenExternalTranslation
 
 /**
  * Hosted at the app root so a confirmed download keeps running after the user leaves the comments screen.
  */
-@Suppress("UNCHECKED_CAST")
 internal class CommentTranslationDownloadViewModel(
     private val translationsStore: CommentTranslationsStore,
 ) : ViewModel() {
@@ -39,7 +37,7 @@ internal class CommentTranslationDownloadViewModel(
         translationsStore.pendingDownload,
     ) { state ->
         CommentTranslationDownloadState(
-            request = state[0] as CommentTranslationDownloadRequest?,
+            request = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

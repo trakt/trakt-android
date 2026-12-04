@@ -179,10 +179,11 @@ private fun ProfileScreenContent(
                 .focusProperties {
                     // Prevent focus escaping the list vertically (e.g. to the side
                     // menu) when a fast D-pad scroll targets a not-yet-focusable item.
-                    exit = { direction ->
-                        when (direction) {
-                            FocusDirection.Down, FocusDirection.Up -> FocusRequester.Cancel
-                            else -> FocusRequester.Default
+                    onExit = {
+                        if (requestedFocusDirection == FocusDirection.Down ||
+                            requestedFocusDirection == FocusDirection.Up
+                        ) {
+                            cancelFocusChange()
                         }
                     }
                 }

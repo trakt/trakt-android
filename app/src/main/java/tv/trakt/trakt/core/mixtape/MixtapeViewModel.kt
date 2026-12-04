@@ -239,12 +239,12 @@ internal class MixtapeViewModel(
         kind: MixtapePicker.Kind,
         failed: Boolean,
     ) {
-        failedState.update { if (failed) it.add(kind) else it.remove(kind) }
+        failedState.update { if (failed) it.adding(kind) else it.removing(kind) }
     }
 
     private fun addKnown(items: List<MixtapeItem>) {
         knownState.update { known ->
-            known.putAll(items.filter { it.type == typeState.value }.associateBy { it.id })
+            known.puttingAll(items.filter { it.type == typeState.value }.associateBy { it.id })
         }
     }
 
@@ -281,7 +281,7 @@ internal class MixtapeViewModel(
     fun retry() {
         val failed = failedState.value
         retriesState.update { retries ->
-            failed.fold(retries) { acc, kind -> acc.put(kind, (acc[kind] ?: 0) + 1) }
+            failed.fold(retries) { acc, kind -> acc.putting(kind, (acc[kind] ?: 0) + 1) }
         }
     }
 

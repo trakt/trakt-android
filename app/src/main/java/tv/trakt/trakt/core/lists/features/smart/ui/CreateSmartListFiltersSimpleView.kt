@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +41,7 @@ import tv.trakt.trakt.core.filters.views.dropdowns.DropdownOption
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownView
 import tv.trakt.trakt.core.lists.features.smart.CreateSmartListState
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.TraktRangeSlider
 import tv.trakt.trakt.ui.components.switch.TraktSwitch
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -495,7 +495,7 @@ private fun RatingFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeRatingValue.value,
             enabled = enabled,
             valueRange = 0f..100f,

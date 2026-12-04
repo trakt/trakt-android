@@ -11,7 +11,6 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.core.tutorials.TutorialsManager
 import tv.trakt.trakt.common.core.tutorials.model.TutorialKey
 
-@Suppress("UNCHECKED_CAST")
 internal class UserRatingBarViewModel(
     private val tutorialsManager: TutorialsManager,
 ) : ViewModel() {
@@ -44,7 +43,7 @@ internal class UserRatingBarViewModel(
         tutorialDoneState,
     ) { state ->
         UserRatingBarState(
-            tutorialDone = state[0] as Boolean,
+            tutorialDone = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

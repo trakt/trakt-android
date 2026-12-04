@@ -6,10 +6,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import tv.trakt.trakt.core.checkin.data.CheckInManager
-import tv.trakt.trakt.core.checkin.model.CheckInState
 import tv.trakt.trakt.core.notifications.usecases.EnableNotificationsUseCase
 
-@Suppress("UNCHECKED_CAST")
 internal class DateSelectionViewModel(
     checkInManager: CheckInManager,
     private val enableNotificationsUseCase: EnableNotificationsUseCase,
@@ -24,7 +22,7 @@ internal class DateSelectionViewModel(
         checkInManager.observe(),
     ) { state ->
         DateSelectionState(
-            checkIn = state[0] as CheckInState,
+            checkIn = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

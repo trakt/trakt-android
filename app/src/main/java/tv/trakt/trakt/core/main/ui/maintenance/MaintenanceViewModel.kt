@@ -10,10 +10,8 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import tv.trakt.trakt.common.firebase.analytics.Analytics
-import tv.trakt.trakt.core.main.model.MaintenanceMode
 import tv.trakt.trakt.core.main.usecases.MaintenanceModeUseCase
 
-@Suppress("UNCHECKED_CAST")
 internal class MaintenanceViewModel(
     private val maintenanceModeUseCase: MaintenanceModeUseCase,
     private val analytics: Analytics,
@@ -41,7 +39,7 @@ internal class MaintenanceViewModel(
         maintenanceState,
     ) { state ->
         MaintenanceState(
-            maintenance = state[0] as MaintenanceMode?,
+            maintenance = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

@@ -108,7 +108,7 @@ private fun GifPickerContent(
     // Open with the keyboard up: the sheet window needs a frame to attach before it can take focus.
     LaunchedEffect(Unit) {
         withFrameNanos { }
-        runCatching { focusRequester.requestFocus() }
+        val _ = runCatching { focusRequester.requestFocus() }
     }
 
     LaunchedEffect(Unit) {

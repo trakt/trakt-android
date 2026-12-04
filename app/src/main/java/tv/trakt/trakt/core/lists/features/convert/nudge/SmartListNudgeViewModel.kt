@@ -21,7 +21,6 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
-import tv.trakt.trakt.common.model.lists.SmartListDraftsSummary
 import tv.trakt.trakt.core.lists.features.convert.usecases.GetSmartListDraftsSummaryUseCase
 import tv.trakt.trakt.core.lists.features.convert.usecases.SmartListDismissalsUseCase
 import kotlin.time.Duration.Companion.milliseconds
@@ -31,7 +30,6 @@ private const val NUDGE_ID = "bar"
 private const val NUDGE_DISMISSED_VALUE = "dismissed"
 
 @OptIn(FlowPreview::class)
-@Suppress("UNCHECKED_CAST")
 internal class SmartListNudgeViewModel(
     private val getSummaryUseCase: GetSmartListDraftsSummaryUseCase,
     private val dismissalsUseCase: SmartListDismissalsUseCase,
@@ -105,7 +103,7 @@ internal class SmartListNudgeViewModel(
         summaryState,
     ) { state ->
         SmartListNudgeState(
-            summary = state[0] as SmartListDraftsSummary?,
+            summary = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

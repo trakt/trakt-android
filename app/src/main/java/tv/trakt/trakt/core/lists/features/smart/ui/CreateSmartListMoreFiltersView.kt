@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import tv.trakt.trakt.common.helpers.extensions.countryLocale
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.rememberThousandsFormat
 import tv.trakt.trakt.common.model.MediaMode
@@ -61,6 +61,7 @@ import tv.trakt.trakt.core.lists.features.smart.search.toSearchValueLabel
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.CountBadge
+import tv.trakt.trakt.ui.components.TraktRangeSlider
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.switch.TraktSwitch
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -250,7 +251,7 @@ private fun SearchSettings(
             ),
             options = persistentListOf<ChipOption<SmartListPeopleRole?>>(
                 ChipOption(null, stringResource(R.string.option_text_role_any)),
-            ).addAll(
+            ).addingAll(
                 SmartListPeopleRole.entries.map { ChipOption(it, stringResource(it.displayRes)) },
             ),
             selected = filters.peopleRole,
@@ -332,7 +333,7 @@ private fun LanguageFilters(
             .toImmutableList()
     }
     val countryValue = filters.watchnowCountry
-        ?.let { code -> DropdownOption<String?>(code, Locale("", code).displayCountry) }
+        ?.let { code -> DropdownOption<String?>(code, countryLocale(code).displayCountry) }
         ?: countryAny
 
     Row(
@@ -379,7 +380,7 @@ private fun ReleaseAndVotesFilters(
             title = stringResource(R.string.header_smart_list_released_within),
             options = persistentListOf<ChipOption<Int?>>(
                 ChipOption(null, stringResource(R.string.option_text_any_time)),
-            ).addAll(
+            ).addingAll(
                 ReleaseWindowDays.map {
                     ChipOption(it, stringResource(R.string.option_text_last_days, it.toString()))
                 },
@@ -414,7 +415,7 @@ private fun VotesFilter(
 ) {
     val options = persistentListOf<ChipOption<Int?>>(
         ChipOption(null, stringResource(R.string.option_text_any_votes)),
-    ).addAll(
+    ).addingAll(
         VoteSteps.map {
             ChipOption(it, stringResource(R.string.option_text_votes_from, rememberThousandsFormat(it)))
         },
@@ -486,7 +487,7 @@ private fun RatingRangeFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeValue.value,
             enabled = enabled,
             valueRange = fullRange,

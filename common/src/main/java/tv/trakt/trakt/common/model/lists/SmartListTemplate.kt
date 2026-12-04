@@ -37,8 +37,8 @@ data class SmartListTemplate(
                 posters = items
                     .mapNotNull { item ->
                         when {
-                            item.show != null -> item.show?.let { Images.forShow(TraktId(it.ids.trakt)) }
-                            item.movie != null -> item.movie?.let { Images.forMovie(TraktId(it.ids.trakt)) }
+                            item.show != null -> Images.forShow(TraktId(item.show.ids.trakt))
+                            item.movie != null -> Images.forMovie(TraktId(item.movie.ids.trakt))
                             else -> null
                         }?.poster?.firstOrNull()
                     }

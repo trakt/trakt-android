@@ -31,7 +31,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableIntStateOf
@@ -68,7 +68,7 @@ internal fun OnboardingScreen(
     modifier: Modifier = Modifier,
     onLogin: (LoginSource) -> Unit,
 ) {
-    val windowClass = currentWindowAdaptiveInfo().windowSizeClass
+    val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val contentVerticalPadding = PaddingValues(
         top = WindowInsets.statusBars.asPaddingValues()
             .calculateTopPadding()

@@ -157,7 +157,7 @@ internal class ShowDetailsViewModel(
                     )
                 }
                 showState.update { show }
-                progress.setAired(show.airedEpisodes ?: 0)
+                progress.setAired(show.airedEpisodes)
                 lightsaberState.update { hasLightsaber(show.title) }
 
                 loadTranslations()

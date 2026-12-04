@@ -31,12 +31,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ktlint
-          key: ktlint-1.7.1
+          key: ktlint-1.8.0
 
       - name: Setup ktlint
         run: |
           if [ ! -f ktlint ]; then
-            curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.7.1/ktlint
+            curl -sSLO https://github.com/pinterest/ktlint/releases/download/1.8.0/ktlint
             chmod a+x ktlint
           fi
 

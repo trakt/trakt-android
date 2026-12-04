@@ -26,6 +26,8 @@ import tv.trakt.trakt.resources.R
 private const val PUSH_NOTIFICATION_ID = 0
 
 internal class TraktMessagingService : FirebaseMessagingService() {
+    // The backend targets FCM registration tokens; installation IDs need a server change first.
+    @Suppress("OVERRIDE_DEPRECATION")
     override fun onNewToken(token: String) {
         SyncPushTokenWorker.schedule(applicationContext)
     }

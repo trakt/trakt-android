@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import tv.trakt.trakt.common.helpers.extensions.countryLocale
 import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaStatus
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
@@ -50,10 +50,10 @@ import tv.trakt.trakt.core.filters.views.dropdowns.toFilterValues
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaModeFilters
 import tv.trakt.trakt.ui.components.TraktHeader
+import tv.trakt.trakt.ui.components.TraktRangeSlider
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.switch.TraktSwitch
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.util.Locale
 
 @Composable
 internal fun GlobalFiltersAdvancedView(
@@ -414,7 +414,7 @@ private fun RegionFilter(
             else -> countries.map { code ->
                 DropdownOption(
                     raw = code,
-                    displayString = Locale("", code).displayCountry,
+                    displayString = countryLocale(code).displayCountry,
                 )
             }
         }
@@ -434,7 +434,7 @@ private fun RegionFilter(
     val excludedValues: List<DropdownOption<String?>> = state.filter.excludedCountries.orEmpty().map { code ->
         DropdownOption(
             raw = code,
-            displayString = Locale("", code).displayCountry,
+            displayString = countryLocale(code).displayCountry,
         )
     }
 
@@ -561,7 +561,7 @@ private fun YearsFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeYearsValue.value,
             valueRange = 1930f..2040f,
             steps = 109, // Step every 1 year
@@ -657,7 +657,7 @@ private fun RuntimeFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeRuntimeValue.value,
             valueRange = 0f..500f,
             steps = 499, // Step every 1 min
@@ -753,7 +753,7 @@ private fun RatingFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeRatingValue.value,
             valueRange = 0f..100f,
             steps = 99, // Step every 1%

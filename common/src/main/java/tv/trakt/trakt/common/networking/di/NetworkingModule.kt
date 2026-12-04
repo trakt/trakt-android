@@ -4,6 +4,7 @@ import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.cache.storage.CacheStorage
 import io.ktor.client.plugins.cache.storage.FileStorage
+import kotlinx.io.files.Path
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.qualifier.named
@@ -61,7 +62,7 @@ val networkingModule = module {
     single<CacheStorage> {
         val cacheDir = androidContext().cacheDir.resolve("ktor")
         val cacheFile = Files.createDirectories(cacheDir.toPath()).toFile()
-        FileStorage(cacheFile)
+        FileStorage(Path(cacheFile.path))
     }
 
     single<KtorClientFactory> {

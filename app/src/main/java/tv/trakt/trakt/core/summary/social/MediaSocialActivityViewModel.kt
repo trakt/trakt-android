@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
 
-@Suppress("UNCHECKED_CAST")
 internal class MediaSocialActivityViewModel(
     activity: ImmutableList<MediaSocialActivity>,
 ) : ViewModel() {
@@ -21,7 +20,7 @@ internal class MediaSocialActivityViewModel(
         activityState,
     ) { state ->
         MediaSocialActivityState(
-            activity = state[0] as ImmutableList<MediaSocialActivity>?,
+            activity = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

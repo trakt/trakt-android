@@ -1,7 +1,10 @@
+@file:OptIn(FlowPreview::class)
+
 package tv.trakt.trakt.core.home.sections.nudge
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
