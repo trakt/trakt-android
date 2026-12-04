@@ -285,7 +285,8 @@ internal fun PersonDetailsContent(
                             .padding(
                                 start = TraktTheme.spacing.mainPageHorizontalSpace,
                                 end = TraktTheme.spacing.mainPageHorizontalSpace,
-                                bottom = 24.dp,
+                                top = 10.dp,
+                                bottom = 18.dp,
                             ),
                     )
                 }
