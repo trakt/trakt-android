@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.auth.session.SessionManager
 
-@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class BackdropImageViewModel(
     private val sessionManager: SessionManager,
 ) : ViewModel() {
@@ -29,7 +28,7 @@ internal class BackdropImageViewModel(
         userImageUrlState,
     ) { state ->
         BackdropImageState(
-            userImageUrl = state[0] as String?,
+            userImageUrl = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

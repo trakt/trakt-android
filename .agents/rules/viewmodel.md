@@ -105,9 +105,9 @@ Non-negotiable shape:
   order and the `state[n]` indices in lockstep. Adding a source appends to both
   lists; never renumber by hand halfway.
 - **`@Suppress("UNCHECKED_CAST")` on the class.** The array casts are unchecked
-  by construction; the suppression is expected, not a smell. When every source
-  has the same type the casts are redundant: add `"USELESS_CAST"` to the same
-  annotation instead of dropping them.
+  by construction; the suppression is expected, not a smell. A single-source
+  `combine` yields a typed array: read `state[0]` without a cast and drop the
+  suppression.
 - **`stateIn` with named arguments**: `scope = viewModelScope`,
   `started = SharingStarted.WhileSubscribed(5_000)`,
   `initialValue = initialState` (lint: `ViewModelStateIn`).

@@ -11,10 +11,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import tv.trakt.trakt.common.firebase.analytics.Analytics
-import tv.trakt.trakt.common.networking.helpers.AccountLock
 import tv.trakt.trakt.common.networking.helpers.AccountLockMonitor
 
-@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class LockedAccountViewModel(
     private val accountLockMonitor: AccountLockMonitor,
     private val analytics: Analytics,
@@ -42,7 +40,7 @@ internal class LockedAccountViewModel(
         accountLockMonitor.observeLock(),
     ) { state ->
         LockedAccountState(
-            lock = state[0] as AccountLock?,
+            lock = state[0],
         )
     }.stateIn(
         scope = viewModelScope,

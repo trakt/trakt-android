@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -34,7 +33,6 @@ import tv.trakt.trakt.core.summary.shows.usecases.GetShowDetailsUseCase
 import tv.trakt.trakt.core.userprofile.usecases.GetUserProfileDetailsUseCase
 import java.net.HttpURLConnection.HTTP_NOT_FOUND
 
-@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class AppLinkViewModel(
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getMovieDetailsUseCase: GetMovieDetailsUseCase,
@@ -129,7 +127,7 @@ internal class AppLinkViewModel(
         loadingState,
     ) { state ->
         AppLinkState(
-            loading = state[0] as LoadingState,
+            loading = state[0],
         )
     }.stateIn(
         scope = viewModelScope,
