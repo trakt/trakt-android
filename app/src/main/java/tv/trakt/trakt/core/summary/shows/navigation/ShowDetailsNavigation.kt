@@ -19,6 +19,7 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.comments.model.CommentsFilter
+import tv.trakt.trakt.core.summary.awards.model.AwardsTarget
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.sentiment.model.MediaInsights
 import tv.trakt.trakt.core.summary.shows.ShowDetailsScreen
@@ -67,7 +68,7 @@ internal fun NavGraphBuilder.showDetailsScreen(
                 parameters = { parametersOf(showId) },
             ),
             awardsViewModel = koinViewModel(
-                parameters = { parametersOf(MediaType.Show, showId) },
+                parameters = { parametersOf(AwardsTarget.Show(showId)) },
             ),
             onShowClick = { onNavigateToShow(it.ids.trakt) },
             onEpisodeClick = { showId, episode -> onNavigateToEpisode(showId, episode) },

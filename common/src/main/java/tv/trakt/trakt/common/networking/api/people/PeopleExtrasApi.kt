@@ -15,6 +15,7 @@ import org.openapitools.client.infrastructure.HttpResponse
 import org.openapitools.client.infrastructure.RequestConfig
 import org.openapitools.client.infrastructure.RequestMethod
 import org.openapitools.client.infrastructure.wrap
+import tv.trakt.trakt.common.data.dto.PersonAwardDto
 import tv.trakt.trakt.common.networking.PersonDto
 import tv.trakt.trakt.common.networking.PersonMoviesDto
 import tv.trakt.trakt.common.networking.PersonShowsDto
@@ -69,6 +70,22 @@ open class PeopleExtrasApi(
         filters: Map<String, String>,
     ): HttpResponse<PersonShowsDto> {
         return getPeopleCredits("/people/$id/shows", extended, filters)
+    }
+
+    open suspend fun getPeopleAwards(id: String): HttpResponse<List<PersonAwardDto>> {
+        val localVariableConfig = RequestConfig<Any?>(
+            RequestMethod.GET,
+            "/people/$id/awards",
+            query = mutableMapOf(),
+            headers = mutableMapOf(),
+            requiresAuthentication = false,
+        )
+
+        return request(
+            localVariableConfig,
+            EmptyContent,
+            listOf("traktAPI", "traktOAuth"),
+        ).wrap()
     }
 
     private suspend inline fun <reified T : Any> getPeopleCredits(

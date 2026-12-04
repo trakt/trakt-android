@@ -12,6 +12,7 @@ internal data class AwardGroup(
     val key: AwardCeremonyKey,
     val name: String,
     val entries: ImmutableList<AwardEntry>,
+    val decade: Int? = null,
 ) {
     val wins: Int
         get() = entries.count { it.won == true }
@@ -42,5 +43,22 @@ internal data class AwardGroup(
                 }
                 .sortedBy { it.key.ordinal }
         }
+
+        fun fromDecades(entries: List<AwardEntry>): List<AwardGroup> {
+            return entries
+                .sortedByDescending { it.year }
+                .groupBy { it.year / DECADE * DECADE }
+                .map { (decade, items) ->
+                    AwardGroup(
+                        id = "decade-$decade",
+                        key = AwardCeremonyKey.Other,
+                        name = decade.toString(),
+                        entries = items.toImmutableList(),
+                        decade = decade,
+                    )
+                }
+        }
+
+        private const val DECADE = 10
     }
 }

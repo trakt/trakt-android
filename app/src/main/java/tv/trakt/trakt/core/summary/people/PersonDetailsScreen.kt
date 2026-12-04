@@ -66,12 +66,14 @@ import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
 import tv.trakt.trakt.common.helpers.extensions.toShareUrl
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaMode
+import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.SocialIds
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.awards.AwardMedia
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.common.ui.theme.colors.Shade900
@@ -80,6 +82,11 @@ import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
+import tv.trakt.trakt.core.summary.awards.AwardsSheet
+import tv.trakt.trakt.core.summary.awards.AwardsState
+import tv.trakt.trakt.core.summary.awards.AwardsViewModel
+import tv.trakt.trakt.core.summary.awards.ui.PersonAwardsChip
+import tv.trakt.trakt.core.summary.awards.ui.PersonAwardsTimelineView
 import tv.trakt.trakt.core.summary.people.all.AllPersonCreditsDestination
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
@@ -98,6 +105,7 @@ import java.util.Locale
 internal fun PersonDetailsScreen(
     modifier: Modifier = Modifier,
     viewModel: PersonDetailsViewModel,
+    awardsViewModel: AwardsViewModel,
     onNavigateToShow: (TraktId) -> Unit,
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToList: (CustomList) -> Unit,
@@ -105,10 +113,12 @@ internal fun PersonDetailsScreen(
     onNavigateBack: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val awardsState by awardsViewModel.state.collectAsStateWithLifecycle()
 
     var contextShowSheet by remember { mutableStateOf<Show?>(null) }
     var contextMovieSheet by remember { mutableStateOf<Movie?>(null) }
     var filtersSheet by remember { mutableStateOf(false) }
+    var awardsSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(
         state.navigateShow,
@@ -132,7 +142,18 @@ internal fun PersonDetailsScreen(
 
     PersonDetailsContent(
         state = state,
+        awardsState = awardsState,
         modifier = modifier,
+        onAwardsClick = { source ->
+            awardsViewModel.onOpen(source)
+            awardsSheet = true
+        },
+        onAwardMediaClick = { media ->
+            when (media.type) {
+                MediaType.Show -> onNavigateToShow(media.id)
+                else -> onNavigateToMovie(media.id)
+            }
+        },
         onShowClick = {
             when {
                 viewModel.isCurrentMediaId(it.ids.trakt) -> onNavigateBack()
@@ -189,6 +210,20 @@ internal fun PersonDetailsScreen(
         },
     )
 
+    AwardsSheet(
+        active = awardsSheet,
+        groups = awardsState.decades,
+        mediaTitle = state.personDetails?.name.orEmpty(),
+        onPersonClick = {},
+        onMediaClick = { media ->
+            when (media.type) {
+                MediaType.Show -> onNavigateToShow(media.id)
+                else -> onNavigateToMovie(media.id)
+            }
+        },
+        onDismiss = { awardsSheet = false },
+    )
+
     GlobalFiltersSheet(
         active = filtersSheet,
         options = GlobalFiltersOptions(
@@ -206,6 +241,9 @@ internal fun PersonDetailsScreen(
 internal fun PersonDetailsContent(
     state: PersonDetailsState,
     modifier: Modifier = Modifier,
+    awardsState: AwardsState = AwardsState(),
+    onAwardsClick: ((String) -> Unit)? = null,
+    onAwardMediaClick: ((AwardMedia) -> Unit)? = null,
     onShowClick: ((Show) -> Unit)? = null,
     onShowLongClick: ((Show) -> Unit)? = null,
     onMovieClick: ((Movie) -> Unit)? = null,
@@ -306,6 +344,41 @@ internal fun PersonDetailsContent(
                                 .fillMaxWidth()
                                 .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
                         )
+                    }
+                }
+
+                item {
+                    PersonAwardsChip(
+                        awardsState = awardsState,
+                        onClick = { onAwardsClick?.invoke(AwardsViewModel.SOURCE_CHIP) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
+                    )
+                }
+
+                item {
+                    val topGroup = awardsState.groups.firstOrNull()
+                    AnimatedVisibility(
+                        visible = awardsState.visible && topGroup != null,
+                        enter = fadeIn(),
+                        exit = fadeOut(),
+                    ) {
+                        if (topGroup != null) {
+                            PersonAwardsTimelineView(
+                                entries = awardsState.entries,
+                                topGroup = topGroup,
+                                careerStart = state.careerStart,
+                                nowYear = nowLocalDay().year,
+                                onMoreClick = { onAwardsClick?.invoke(AwardsViewModel.SOURCE_TIMELINE) },
+                                onMediaClick = { onAwardMediaClick?.invoke(it) },
+                                headerPadding = sectionPadding,
+                                cardPadding = sectionPadding,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 24.dp),
+                            )
+                        }
                     }
                 }
 

@@ -40,6 +40,7 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.awards.AwardCeremonyKey
 import tv.trakt.trakt.common.model.awards.AwardEntry
+import tv.trakt.trakt.common.model.awards.AwardMedia
 import tv.trakt.trakt.core.summary.awards.model.AwardGroup
 import tv.trakt.trakt.core.summary.recap.ui.RecapCard
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -56,6 +57,7 @@ internal fun AwardsView(
     groups: ImmutableList<AwardGroup>,
     onPersonClick: (SlugId) -> Unit,
     modifier: Modifier = Modifier,
+    onMediaClick: (AwardMedia) -> Unit = {},
 ) {
     var collapsedIds by remember { mutableStateOf(persistentSetOf<String>()) }
 
@@ -76,7 +78,7 @@ internal fun AwardsView(
                         },
                 ) {
                     TraktHeader(
-                        title = group.name,
+                        title = group.decade?.let { stringResource(R.string.text_award_decade, it) } ?: group.name,
                         subtitle = groupMeta(group)?.replace("·", "•"),
                         modifier = Modifier.weight(1F),
                     )
@@ -105,6 +107,7 @@ internal fun AwardsView(
                                 AwardRow(
                                     entry = entry,
                                     onPersonClick = onPersonClick,
+                                    onMediaClick = onMediaClick,
                                 )
                             }
                         }
@@ -117,6 +120,7 @@ internal fun AwardsView(
 
 @Composable
 private fun groupMeta(group: AwardGroup): String? {
+    if (group.decade != null) return null
     val latest = group.years.firstOrNull() ?: return null
     val first = group.years.last()
     val edition = group.edition
@@ -146,6 +150,7 @@ private fun groupTally(group: AwardGroup): AnnotatedString {
 private fun AwardRow(
     entry: AwardEntry,
     onPersonClick: (SlugId) -> Unit,
+    onMediaClick: (AwardMedia) -> Unit,
 ) {
     Row(
         verticalAlignment = CenterVertically,
@@ -169,6 +174,15 @@ private fun AwardRow(
                 color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
             )
+            val media = entry.media
+            if (media != null) {
+                Text(
+                    text = listOf(media.title, entry.ceremonyName, entry.year.toString()).joinToString(META_SEPARATOR),
+                    color = TraktTheme.colors.textSecondary,
+                    style = TraktTheme.typography.paragraphSmaller,
+                    modifier = Modifier.onClick { onMediaClick(media) },
+                )
+            }
             if (entry.personName != null) {
                 Text(
                     text = entry.personName.orEmpty(),
@@ -233,7 +247,7 @@ private fun AwardImage(
 }
 
 @Composable
-private fun AwardTag(won: Boolean?) {
+internal fun AwardTag(won: Boolean?) {
     val text = when (won) {
         true -> stringResource(R.string.tag_text_award_won)
         false -> stringResource(R.string.tag_text_award_nominee)

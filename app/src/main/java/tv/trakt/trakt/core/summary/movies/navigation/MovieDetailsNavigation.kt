@@ -18,6 +18,7 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.comments.model.CommentsFilter
+import tv.trakt.trakt.core.summary.awards.model.AwardsTarget
 import tv.trakt.trakt.core.summary.movies.MovieDetailsScreen
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.sentiment.model.MediaInsights
@@ -60,7 +61,7 @@ internal fun NavGraphBuilder.movieDetailsScreen(
                 parameters = { parametersOf(MediaType.Movie, movieId) },
             ),
             awardsViewModel = koinViewModel(
-                parameters = { parametersOf(MediaType.Movie, movieId) },
+                parameters = { parametersOf(AwardsTarget.Movie(movieId)) },
             ),
             onMovieClick = { onNavigateToMovie(it.ids.trakt) },
             onCommentsClick = { movie, filter ->

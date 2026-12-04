@@ -10,6 +10,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.core.summary.people.model.PersonCreditItem
+import java.time.ZoneOffset.UTC
 
 @Immutable
 internal data class PersonDetailsState(
@@ -27,4 +28,11 @@ internal data class PersonDetailsState(
     val navigateMovie: TraktId? = null,
     val error: Exception? = null,
     val spoilersHidden: Boolean = true,
-)
+) {
+    val careerStart: Int?
+        get() = listOfNotNull(personShowCredits, personMovieCredits)
+            .flatMap { it.values.flatten() }
+            .mapNotNull { it.released?.atZone(UTC)?.year }
+            .filter { it > 0 }
+            .minOrNull()
+}

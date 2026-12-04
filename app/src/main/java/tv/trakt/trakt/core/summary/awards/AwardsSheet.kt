@@ -26,6 +26,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.model.SlugId
+import tv.trakt.trakt.common.model.awards.AwardMedia
 import tv.trakt.trakt.core.summary.awards.model.AwardGroup
 import tv.trakt.trakt.core.summary.awards.ui.AwardsView
 import tv.trakt.trakt.resources.R
@@ -45,6 +46,7 @@ internal fun AwardsSheet(
     mediaTitle: String,
     onPersonClick: (SlugId) -> Unit,
     onDismiss: () -> Unit,
+    onMediaClick: (AwardMedia) -> Unit = {},
 ) {
     val sheetScope = rememberCoroutineScope()
     val maxHeight = LocalWindowInfo.current.containerDpSize.height * SHEET_MAX_HEIGHT_FRACTION
@@ -75,6 +77,13 @@ internal fun AwardsSheet(
 
                 AwardsView(
                     groups = groups,
+                    onMediaClick = { media ->
+                        sheetScope.dismissWithAction(
+                            sheet = state,
+                            onDismiss = onDismiss,
+                            action = { onMediaClick(media) },
+                        )
+                    },
                     onPersonClick = { slug ->
                         sheetScope.dismissWithAction(
                             sheet = state,

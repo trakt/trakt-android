@@ -21,6 +21,8 @@ import org.openapitools.client.models.GetMediaAnticipated200ResponseInner
 import org.openapitools.client.models.GetMediaPopular200ResponseInner
 import org.openapitools.client.models.GetMediaTrending200ResponseInner
 import org.openapitools.client.models.GetMoviesAwards200ResponseInner
+import org.openapitools.client.models.GetMoviesAwards200ResponseInnerAward
+import org.openapitools.client.models.GetMoviesAwards200ResponseInnerCeremony
 import org.openapitools.client.models.GetMoviesPeople200Response
 import org.openapitools.client.models.GetMoviesPeople200ResponseCastInner
 import org.openapitools.client.models.GetMoviesPeople200ResponseCastInnerPerson
@@ -32,6 +34,8 @@ import org.openapitools.client.models.GetMoviesTranslations200ResponseInner
 import org.openapitools.client.models.GetMoviesVideos200ResponseInner
 import org.openapitools.client.models.GetMoviesWatchnow200ResponseValue
 import org.openapitools.client.models.GetMoviesWatchnow200ResponseValueCableInner
+import org.openapitools.client.models.GetPeopleAwards200ResponseInnerOneOf1Show
+import org.openapitools.client.models.GetPeopleAwards200ResponseInnerOneOfMovie
 import org.openapitools.client.models.GetPeopleMovies200Response
 import org.openapitools.client.models.GetPeopleShows200Response
 import org.openapitools.client.models.GetRecommendationsMoviesRecommend200ResponseInner
@@ -116,6 +120,10 @@ typealias ExternalSeasonRatingsDto = GetShowsSeasonRatings200Response
 typealias ExternalShowRatingsDto = GetShowsRatings200Response
 typealias ExtraVideoDto = GetMoviesVideos200ResponseInner
 typealias AwardDto = GetMoviesAwards200ResponseInner
+typealias AwardCategoryDto = GetMoviesAwards200ResponseInnerAward
+typealias AwardEventDto = GetMoviesAwards200ResponseInnerCeremony
+typealias AwardMovieDto = GetPeopleAwards200ResponseInnerOneOfMovie
+typealias AwardShowDto = GetPeopleAwards200ResponseInnerOneOf1Show
 typealias LanguageDto = GetCountriesList200ResponseInner
 typealias LastEpisodeDto = GetSyncProgressUpNextStandard200ResponseInnerProgressNextEpisode
 typealias LikedListDto = GetUsersLikes200ResponseInner
