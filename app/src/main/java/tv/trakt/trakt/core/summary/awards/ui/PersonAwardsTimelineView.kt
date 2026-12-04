@@ -13,11 +13,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
@@ -42,6 +39,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
+import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -66,9 +64,10 @@ private val DotSize = 8.dp
 private val SelectedDotSize = 12.dp
 private val TrackHeight = 12.dp
 private val DecadeMarkHeight = 8.dp
-private val LabelRowHeight = 16.dp
+private val LabelRowHeight = 14.dp
 private val MilestoneMaxWidth = 180.dp
 private val MinPointSpacing = 12.dp
+private val WinLabelMinGap = 40.dp
 private val CardBleed = 14.dp
 
 @Composable
@@ -121,7 +120,8 @@ internal fun PersonAwardsTimelineView(
                         text = stringResource(R.string.text_award_career_since, topGroup.name, timeline.start)
                             .replace("·", "•"),
                         color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.paragraphSmaller,
+                        style = TraktTheme.typography.paragraphSmaller
+                            .copy(fontSize = 12.sp),
                     )
                 }
 
@@ -133,8 +133,7 @@ internal fun PersonAwardsTimelineView(
                 )
 
                 if (timeline.isScrubbable) {
-                    TimelineLegend(hasWins = wins.isNotEmpty())
-                    Column(verticalArrangement = spacedBy(8.dp)) {
+                    Column(verticalArrangement = spacedBy(10.dp)) {
                         listed.forEach { entry ->
                             TimelineEntryRow(entry = entry, onMediaClick = onMediaClick)
                         }
@@ -209,6 +208,7 @@ private fun TimelineTrack(
         ) {
             TimelineTrackContent(
                 timeline = timeline,
+                trackWidth = trackWidth,
                 selectedYear = selectedYear,
                 dimmed = dimmed,
                 rtl = rtl,
@@ -221,6 +221,7 @@ private fun TimelineTrack(
 @Composable
 private fun TimelineTrackContent(
     timeline: AwardTimeline,
+    trackWidth: Dp,
     selectedYear: Int?,
     dimmed: Boolean,
     rtl: Boolean,
@@ -240,12 +241,16 @@ private fun TimelineTrackContent(
         }
 
         if (timeline.winLabels.isNotEmpty()) {
+            val raised = remember(timeline, trackWidth) {
+                raisedWinLabels(timeline.winLabels, trackWidth)
+            }
+            val rows = if (raised.isEmpty()) 1 else 2
             Box(modifier = Modifier.fillMaxWidth()) {
                 timeline.winLabels.forEach { label ->
                     ClampedAtFraction(
                         x = label.x,
-                        height = LabelRowHeight * 2,
-                        topOffset = if (label.isLow) LabelRowHeight else 0.dp,
+                        height = LabelRowHeight * rows,
+                        topOffset = if (label.year in raised) 0.dp else LabelRowHeight * (rows - 1),
                     ) {
                         Text(
                             text = label.year.toString(),
@@ -274,7 +279,7 @@ private fun TimelineTrackContent(
                 val markHalf = DecadeMarkHeight.toPx() / 2
                 timeline.decadeMarks.forEach { x ->
                     drawLine(
-                        color = nomineeColor.copy(alpha = 0.5F),
+                        color = axisColor,
                         start = Offset(toPx(x), centerY - markHalf),
                         end = Offset(toPx(x), centerY + markHalf),
                         strokeWidth = 1.dp.toPx(),
@@ -336,6 +341,21 @@ private fun TimelineTrackContent(
     }
 }
 
+private fun raisedWinLabels(
+    labels: List<AwardTimeline.WinLabel>,
+    trackWidth: Dp,
+): Set<Int> {
+    return labels
+        .fold(Pair(emptySet<Int>(), null as Float?)) { (raised, lastLowX), label ->
+            val clashes = lastLowX != null && trackWidth * (label.x - lastLowX) < WinLabelMinGap
+            when {
+                clashes -> Pair(raised + label.year, lastLowX)
+                else -> Pair(raised, label.x)
+            }
+        }
+        .first
+}
+
 @Composable
 private fun ClampedAtFraction(
     x: Float,
@@ -388,47 +408,6 @@ private fun MilestoneLabel(
             modifier = Modifier.onClick(enabled = entry.media != null) {
                 entry.media?.let(onMediaClick)
             },
-        )
-    }
-}
-
-@Composable
-private fun TimelineLegend(hasWins: Boolean) {
-    Row(
-        horizontalArrangement = spacedBy(16.dp),
-        verticalAlignment = CenterVertically,
-    ) {
-        if (hasWins) {
-            LegendItem(
-                color = TraktTheme.colors.awardWinner,
-                text = stringResource(R.string.tag_text_award_won),
-            )
-        }
-        LegendItem(
-            color = TraktTheme.colors.textSecondary,
-            text = stringResource(R.string.tag_text_award_nominee),
-        )
-    }
-}
-
-@Composable
-private fun LegendItem(
-    color: Color,
-    text: String,
-) {
-    Row(
-        horizontalArrangement = spacedBy(6.dp),
-        verticalAlignment = CenterVertically,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(DotSize)
-                .background(color, CircleShape),
-        )
-        Text(
-            text = text,
-            color = TraktTheme.colors.textSecondary,
-            style = TraktTheme.typography.meta,
         )
     }
 }

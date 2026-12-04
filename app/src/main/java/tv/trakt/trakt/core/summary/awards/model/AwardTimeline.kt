@@ -45,7 +45,6 @@ internal data class AwardTimeline(
     data class WinLabel(
         val year: Int,
         val x: Float,
-        val isLow: Boolean,
     )
 
     fun nearestYear(x: Float): Year? = years.minByOrNull { abs(it.x - x) }
@@ -107,7 +106,7 @@ internal data class AwardTimeline(
                 else -> {
                     years
                         .filter { it.isWon }
-                        .mapIndexed { index, year -> WinLabel(year = year.year, x = year.x, isLow = index % 2 == 1) }
+                        .map { year -> WinLabel(year = year.year, x = year.x) }
                 }
             }
 
