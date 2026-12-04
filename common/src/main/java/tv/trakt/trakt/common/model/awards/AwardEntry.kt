@@ -2,6 +2,7 @@ package tv.trakt.trakt.common.model.awards
 
 import androidx.compose.runtime.Immutable
 import tv.trakt.trakt.common.model.Images
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.common.networking.AwardDto
@@ -35,7 +36,7 @@ data class AwardEntry(
                 personSlug = dto.person?.ids?.slug?.let { SlugId(it) },
                 personName = dto.person?.name,
                 personImageUrl = dto.person?.ids?.trakt?.let {
-                    Images.forPerson(it.toTraktId()).getHeadshotUrl()
+                    Images.forPerson(it.toTraktId()).getHeadshotUrl(Thumb)
                 },
             )
         }
