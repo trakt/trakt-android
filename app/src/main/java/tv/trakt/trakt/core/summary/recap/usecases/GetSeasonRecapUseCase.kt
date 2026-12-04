@@ -19,7 +19,14 @@ internal class GetSeasonRecapUseCase(
     private val recapRemoteSource: RecapRemoteSource,
     private val recapLocalSource: RecapLocalSource,
 ) {
-    suspend fun getCaughtUp(showId: TraktId): CaughtUp? {
+    suspend fun hasCachedSeasons(showId: TraktId): Boolean {
+        return recapLocalSource.getSeasons(showId) != null
+    }
+
+    suspend fun getCaughtUp(
+        showId: TraktId,
+        refresh: Boolean = false,
+    ): CaughtUp? {
         val progress = when {
             loadUserProgressUseCase.isShowsLoaded() -> loadUserProgressUseCase.loadLocalShows()
             else -> loadUserProgressUseCase.loadShowsProgress(notifyUpdate = false)
@@ -29,9 +36,8 @@ internal class GetSeasonRecapUseCase(
             season.number to season.episodes.count { it.plays.isNotEmpty() }
         }
 
-        val seasons = showsRemoteSource.getSeasons(showId)
-            .map { Season.fromDto(it) }
-            .filter { !it.isSpecial && (it.airedEpisodes ?: 0) > 0 }
+        val seasons = recapLocalSource.getSeasons(showId).takeUnless { refresh }
+            ?: loadSeasons(showId)
 
         val finished = seasons.filter { (watched[it.number] ?: 0) >= (it.airedEpisodes ?: 0) }
         val latest = finished.maxByOrNull { it.number } ?: return null
@@ -47,6 +53,14 @@ internal class GetSeasonRecapUseCase(
                 )
             }.toImmutableList(),
         )
+    }
+
+    private suspend fun loadSeasons(showId: TraktId): List<Season> {
+        val seasons = showsRemoteSource.getSeasons(showId)
+            .map { Season.fromDto(it) }
+            .filter { !it.isSpecial && (it.airedEpisodes ?: 0) > 0 }
+        recapLocalSource.upsertSeasons(showId = showId, seasons = seasons)
+        return seasons
     }
 
     suspend fun getRecap(

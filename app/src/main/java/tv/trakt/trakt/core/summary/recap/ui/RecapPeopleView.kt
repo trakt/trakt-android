@@ -43,33 +43,36 @@ internal fun RecapPeopleView(
     onPersonClick: (SlugId) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (lines.isEmpty()) return
-
     val (personLines, openLines) = lines.partition { it.people.isNotEmpty() }
 
-    Column(
-        verticalArrangement = spacedBy(12.dp),
-        modifier = modifier,
-    ) {
-        if (personLines.isNotEmpty()) {
-            TraktHeader(
-                title = stringResource(R.string.header_recap_where_things_stand),
-                subtitle = caption,
-            )
-            personLines.forEach { line ->
-                RecapPersonCard(line = line, onPersonClick = onPersonClick)
+    if (lines.isNotEmpty()) {
+        Column(
+            verticalArrangement = spacedBy(12.dp),
+            modifier = modifier,
+        ) {
+            if (personLines.isNotEmpty()) {
+                TraktHeader(
+                    title = stringResource(R.string.header_recap_where_things_stand),
+                    subtitle = caption,
+                )
+                personLines.forEach { line ->
+                    RecapPersonCard(line = line, onPersonClick = onPersonClick)
+                }
             }
-        }
 
-        if (openLines.isNotEmpty()) {
-            TraktHeader(title = stringResource(R.string.header_recap_open_thread))
-            openLines.forEach { line ->
-                RecapCard {
-                    LoreMarkdown(
-                        text = line.text,
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.paragraphSmaller.copy(lineHeight = 1.4.em),
-                    )
+            if (openLines.isNotEmpty()) {
+                TraktHeader(
+                    title = stringResource(R.string.header_recap_open_thread),
+                    modifier = Modifier.padding(top = 16.dp),
+                )
+                openLines.forEach { line ->
+                    RecapCard {
+                        LoreMarkdown(
+                            text = line.text,
+                            color = TraktTheme.colors.textSecondary,
+                            style = TraktTheme.typography.paragraphSmaller.copy(lineHeight = 1.4.em),
+                        )
+                    }
                 }
             }
         }

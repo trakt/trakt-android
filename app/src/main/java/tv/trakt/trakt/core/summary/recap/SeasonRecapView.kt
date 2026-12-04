@@ -27,19 +27,21 @@ internal fun SeasonRecapView(
         enter = fadeIn(tween(200)) + expandVertically(tween(200)),
         modifier = modifier,
     ) {
-        val caughtUp = state.caughtUp ?: return@AnimatedVisibility
-        Box(
-            contentAlignment = Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 17.dp),
-        ) {
-            LoreButton(
-                title = stringResource(R.string.button_text_catch_up),
-                subtitle = recapScopeLabel(caughtUp),
-                icon = R.drawable.ic_replay,
-                onClick = onClick,
-            )
+        val caughtUp = state.caughtUp
+        if (caughtUp != null) {
+            Box(
+                contentAlignment = Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 17.dp),
+            ) {
+                LoreButton(
+                    title = stringResource(R.string.button_text_catch_up),
+                    subtitle = recapScopeLabel(caughtUp),
+                    icon = R.drawable.ic_replay,
+                    onClick = onClick,
+                )
+            }
         }
     }
 }

@@ -26,7 +26,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -71,7 +70,6 @@ internal fun RecapStoryTimeline(
                     SeasonNode(
                         number = segment.season,
                         open = open,
-                        modifier = Modifier.padding(top = CardPadding),
                     )
                 },
             ) {
@@ -102,7 +100,8 @@ internal fun RecapStoryTimeline(
                         .heightIn(min = NodeSize),
                 ) {
                     Text(
-                        text = stringResource(R.string.text_recap_story_up_next, it),
+                        text = stringResource(R.string.text_recap_story_up_next, it)
+                            .replace("·", "•"),
                         color = TraktTheme.colors.textSecondary,
                         style = TraktTheme.typography.paragraphSmall,
                     )
@@ -152,7 +151,6 @@ private fun PendingSeasonNode(number: Int) {
                     cornerRadius = CornerRadius(radius, radius),
                     style = Stroke(
                         width = 1.5.dp.toPx(),
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx())),
                     ),
                 )
             },

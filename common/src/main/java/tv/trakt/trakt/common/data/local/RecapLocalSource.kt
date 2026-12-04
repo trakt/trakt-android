@@ -2,6 +2,7 @@ package tv.trakt.trakt.common.data.local
 
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import tv.trakt.trakt.common.model.Season
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.recap.SeasonRecap
 import tv.trakt.trakt.common.model.recap.ShowRecapStory
@@ -10,6 +11,22 @@ class RecapLocalSource {
     private val mutex = Mutex()
     private val recaps = mutableMapOf<Key, SeasonRecap>()
     private val stories = mutableMapOf<Key, ShowRecapStory>()
+    private val seasons = mutableMapOf<TraktId, List<Season>>()
+
+    suspend fun getSeasons(showId: TraktId): List<Season>? {
+        return mutex.withLock {
+            seasons[showId]
+        }
+    }
+
+    suspend fun upsertSeasons(
+        showId: TraktId,
+        seasons: List<Season>,
+    ) {
+        mutex.withLock {
+            this.seasons[showId] = seasons
+        }
+    }
 
     suspend fun getRecap(key: Key): SeasonRecap? {
         return mutex.withLock {

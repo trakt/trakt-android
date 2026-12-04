@@ -2,17 +2,14 @@ package tv.trakt.trakt.core.summary.recap.ui
 
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,11 +26,11 @@ import tv.trakt.trakt.core.summary.recap.SeasonRecapState
 import tv.trakt.trakt.core.summary.recap.model.CaughtUp
 import tv.trakt.trakt.core.summary.recap.model.RecapTab
 import tv.trakt.trakt.core.summary.recap.model.splitRecapSummary
+import tv.trakt.trakt.core.summary.recap.ui.RecapPreviewData.chapters
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
-import tv.trakt.trakt.ui.components.chips.InfoChip
 import tv.trakt.trakt.ui.components.vip.VipBanner
 import tv.trakt.trakt.ui.components.vip.onUpsellSeen
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -50,55 +47,47 @@ internal fun RecapView(
     onVipSeen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val recap = state.recap ?: return
-    val caughtUp = state.caughtUp ?: return
+    val recap = state.recap
+    val caughtUp = state.caughtUp
     val tab = if (state.hasTabs) state.tab else RecapTab.Recap
 
-    Column(
-        verticalArrangement = spacedBy(16.dp),
-        modifier = modifier,
-    ) {
-        FlowRow(
-            horizontalArrangement = spacedBy(TraktTheme.spacing.chipsSpace),
-            verticalArrangement = spacedBy(TraktTheme.spacing.chipsSpace),
+    if (recap != null && caughtUp != null) {
+        Column(
+            verticalArrangement = spacedBy(16.dp),
+            modifier = modifier,
         ) {
-            InfoChip(
-                text = recapScopeLabel(caughtUp),
-                modifier = Modifier.shadow(TraktTheme.colors.shadowSmall, CircleShape),
-            )
-            recapProgressLabel(caughtUp)?.let {
-                InfoChip(
-                    text = it,
-                    modifier = Modifier.shadow(TraktTheme.colors.shadowSmall, CircleShape),
+            if (state.hasTabs || !state.isVip) {
+                RecapTabs(
+                    selected = tab,
+                    vip = state.isVip,
+                    onTabClick = onTabClick,
                 )
             }
-        }
 
-        if (state.hasTabs || !state.isVip) {
-            RecapTabs(
-                selected = tab,
-                vip = state.isVip,
-                onTabClick = onTabClick,
-            )
-        }
-
-        when (tab) {
-            RecapTab.Recap -> RecapTabContent(
-                recap = recap,
-                isVip = state.isVip,
-                onChapterOpen = onChapterOpen,
-                onPersonClick = onPersonClick,
-                onVipClick = onVipClick,
-                onVipSeen = onVipSeen,
-            )
-            RecapTab.Story -> RecapStoryContent(
-                story = state.story,
+            RecapProgressView(
                 caughtUp = caughtUp,
-                isVip = state.isVip,
-                onPersonClick = onPersonClick,
-                onVipClick = onVipClick,
-                onVipSeen = onVipSeen,
+                recap = recap,
+                modifier = Modifier.padding(top = 8.dp),
             )
+
+            when (tab) {
+                RecapTab.Recap -> RecapTabContent(
+                    recap = recap,
+                    isVip = state.isVip,
+                    onChapterOpen = onChapterOpen,
+                    onPersonClick = onPersonClick,
+                    onVipClick = onVipClick,
+                    onVipSeen = onVipSeen,
+                )
+                RecapTab.Story -> RecapStoryContent(
+                    story = state.story,
+                    caughtUp = caughtUp,
+                    isVip = state.isVip,
+                    onPersonClick = onPersonClick,
+                    onVipClick = onVipClick,
+                    onVipSeen = onVipSeen,
+                )
+            }
         }
     }
 }
@@ -176,13 +165,16 @@ private fun RecapTabContent(
             onPersonClick = onPersonClick,
         )
 
-        RecapChaptersView(
-            chapters = recap.chapters,
-            isVip = isVip,
-            onChapterOpen = onChapterOpen,
-            onVipClick = onVipClick,
-            onVipSeen = onVipSeen,
-        )
+        if (!isVip || chapters.isNotEmpty()) {
+            RecapChaptersView(
+                chapters = recap.chapters,
+                isVip = isVip,
+                onChapterOpen = onChapterOpen,
+                onVipClick = onVipClick,
+                onVipSeen = onVipSeen,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+        }
 
         recap.attribution?.let { LoreSource(attribution = it) }
     }
@@ -205,26 +197,25 @@ private fun RecapStoryContent(
                 .fillMaxWidth()
                 .onUpsellSeen(onVipSeen),
         )
-        return
-    }
+    } else {
+        val nextSeason = caughtUp.nextSeason
 
-    val nextSeason = caughtUp.nextSeason
+        Column(verticalArrangement = spacedBy(SectionSpace)) {
+            RecapStoryTimeline(
+                segments = story.segments,
+                seasons = caughtUp.seasons,
+                nextSeason = nextSeason,
+            )
 
-    Column(verticalArrangement = spacedBy(SectionSpace)) {
-        RecapStoryTimeline(
-            segments = story.segments,
-            seasons = caughtUp.seasons,
-            nextSeason = nextSeason,
-        )
-
-        RecapPeopleView(
-            lines = story.lines,
-            caption = when (nextSeason) {
-                null -> stringResource(R.string.text_recap_at_the_finale)
-                else -> stringResource(R.string.text_recap_before_season, nextSeason)
-            },
-            onPersonClick = onPersonClick,
-        )
+            RecapPeopleView(
+                lines = story.lines,
+                caption = when (nextSeason) {
+                    null -> stringResource(R.string.text_recap_at_the_finale)
+                    else -> stringResource(R.string.text_recap_before_season, nextSeason)
+                },
+                onPersonClick = onPersonClick,
+            )
+        }
     }
 }
 
