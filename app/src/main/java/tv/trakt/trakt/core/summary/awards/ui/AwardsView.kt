@@ -62,7 +62,7 @@ internal fun AwardsView(
                             .copy(fontSize = 12.sp),
                     )
                 }
-                RecapCard {
+                RecapCard(containerColor = TraktTheme.colors.dialogOnContainer) {
                     Column(verticalArrangement = spacedBy(12.dp)) {
                         group.entries.forEach { entry ->
                             AwardRow(

@@ -56,7 +56,7 @@ internal fun AwardsSheet(
             onDismiss = onDismiss,
         ) {
             Column(
-                verticalArrangement = spacedBy(4.dp),
+                verticalArrangement = spacedBy(24.dp),
                 modifier = Modifier
                     .heightIn(max = maxHeight)
                     .verticalScroll(
