@@ -327,7 +327,7 @@ private fun LoreRecapCard(
                     text = recap.summary,
                     color = TraktTheme.colors.textSecondary,
                     style = TraktTheme.typography.paragraphSmaller.copy(
-                        fontSize = 12.sp,
+                        fontSize = 13.sp,
                         lineHeight = 1.4.em,
                     ),
                 )

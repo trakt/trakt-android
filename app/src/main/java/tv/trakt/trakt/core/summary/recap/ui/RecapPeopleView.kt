@@ -34,7 +34,7 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private val HeadshotSize = 44.dp
+private val HeadshotSize = 48.dp
 private val CardPadding = 14.dp
 
 @Composable
@@ -44,7 +44,7 @@ internal fun RecapPeopleView(
     onPersonClick: (SlugId) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val (personLines, openLines) = lines.partition { it.people.isNotEmpty() }
+    val [personLines, openLines] = lines.partition { it.people.isNotEmpty() }
 
     if (lines.isNotEmpty()) {
         Column(
@@ -86,7 +86,7 @@ private fun RecapPersonCard(
     onPersonClick: (SlugId) -> Unit,
 ) {
     RecapCard {
-        Column(verticalArrangement = spacedBy(10.dp)) {
+        Column(verticalArrangement = spacedBy(12.dp)) {
             line.people.forEach { person ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

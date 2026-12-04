@@ -49,7 +49,7 @@ import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val NodeSize = 28.dp
-private val CardPadding = 14.dp
+private val CardPadding = 16.dp
 private val ParagraphBreak = Regex("\n{2,}")
 
 @Composable
@@ -186,7 +186,7 @@ private fun StorySeasonCard(
     val lead = paragraphs.first()
     val more = paragraphs.drop(1).joinToString("\n\n")
     val textStyle = TraktTheme.typography.paragraphSmaller.copy(
-        fontSize = 12.sp,
+        fontSize = 13.sp,
         lineHeight = 1.4.em,
     )
 
