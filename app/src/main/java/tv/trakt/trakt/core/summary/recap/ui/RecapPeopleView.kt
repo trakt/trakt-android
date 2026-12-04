@@ -33,7 +33,7 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private val HeadshotSize = 40.dp
+private val HeadshotSize = 44.dp
 private val CardPadding = 14.dp
 
 @Composable
@@ -96,11 +96,11 @@ private fun RecapPersonCard(
                         model = person.imageUrl,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        placeholder = painterResource(R.drawable.ic_person_placeholder),
                         error = painterResource(R.drawable.ic_person_placeholder),
                         fallback = painterResource(R.drawable.ic_person_placeholder),
                         modifier = Modifier
                             .size(HeadshotSize)
+                            .shadow(TraktTheme.colors.shadowSmall, CircleShape)
                             .clip(CircleShape)
                             .background(TraktTheme.colors.dialogOnContainer),
                     )

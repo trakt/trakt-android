@@ -66,6 +66,7 @@ internal fun RecapView(
             RecapProgressView(
                 caughtUp = caughtUp,
                 recap = recap,
+                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
             )
 
             when (tab) {
