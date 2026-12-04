@@ -98,11 +98,10 @@ private fun RecapContent(
         ScrollableBackdropImage(
             scrollState = scrollState,
             imageUrl = showImage,
-            imageAlpha = 0.65F,
+            imageAlpha = 0.55F,
         )
 
         Column(
-            verticalArrangement = spacedBy(4.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(

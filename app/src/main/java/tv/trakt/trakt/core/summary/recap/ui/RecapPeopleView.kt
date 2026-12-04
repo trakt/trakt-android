@@ -15,22 +15,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.ImmutableList
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.recap.RecapLine
 import tv.trakt.trakt.core.summary.lore.ui.LoreMarkdown
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private val HeadshotSize = 40.dp
+private val HeadshotSize = 44.dp
 private val CardPadding = 14.dp
 
 @Composable
@@ -40,33 +43,36 @@ internal fun RecapPeopleView(
     onPersonClick: (SlugId) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (lines.isEmpty()) return
-
     val (personLines, openLines) = lines.partition { it.people.isNotEmpty() }
 
-    Column(
-        verticalArrangement = spacedBy(12.dp),
-        modifier = modifier,
-    ) {
-        if (personLines.isNotEmpty()) {
-            TraktHeader(
-                title = stringResource(R.string.header_recap_where_things_stand),
-                subtitle = caption,
-            )
-            personLines.forEach { line ->
-                RecapPersonCard(line = line, onPersonClick = onPersonClick)
+    if (lines.isNotEmpty()) {
+        Column(
+            verticalArrangement = spacedBy(12.dp),
+            modifier = modifier,
+        ) {
+            if (personLines.isNotEmpty()) {
+                TraktHeader(
+                    title = stringResource(R.string.header_recap_where_things_stand),
+                    subtitle = caption,
+                )
+                personLines.forEach { line ->
+                    RecapPersonCard(line = line, onPersonClick = onPersonClick)
+                }
             }
-        }
 
-        if (openLines.isNotEmpty()) {
-            TraktHeader(title = stringResource(R.string.header_recap_open_thread))
-            openLines.forEach { line ->
-                RecapCard {
-                    LoreMarkdown(
-                        text = line.text,
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.paragraphSmaller.copy(lineHeight = 1.4.em),
-                    )
+            if (openLines.isNotEmpty()) {
+                TraktHeader(
+                    title = stringResource(R.string.header_recap_open_thread),
+                    modifier = Modifier.padding(top = 16.dp),
+                )
+                openLines.forEach { line ->
+                    RecapCard {
+                        LoreMarkdown(
+                            text = line.text,
+                            color = TraktTheme.colors.textSecondary,
+                            style = TraktTheme.typography.paragraphSmaller.copy(lineHeight = 1.4.em),
+                        )
+                    }
                 }
             }
         }
@@ -87,11 +93,14 @@ private fun RecapPersonCard(
                     modifier = Modifier.onClick { onPersonClick(person.slug) },
                 ) {
                     AsyncImage(
-                        model = person.headshotUrl,
+                        model = person.imageUrl,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
+                        error = painterResource(R.drawable.ic_person_placeholder),
+                        fallback = painterResource(R.drawable.ic_person_placeholder),
                         modifier = Modifier
                             .size(HeadshotSize)
+                            .shadow(TraktTheme.colors.shadowSmall, CircleShape)
                             .clip(CircleShape)
                             .background(TraktTheme.colors.dialogOnContainer),
                     )
@@ -134,5 +143,18 @@ internal fun RecapCard(
             .padding(CardPadding),
     ) {
         content()
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun Preview() {
+    TraktThemePreview {
+        RecapPeopleView(
+            lines = RecapPreviewData.lines,
+            caption = "At the finale",
+            onPersonClick = {},
+            modifier = Modifier.padding(16.dp),
+        )
     }
 }

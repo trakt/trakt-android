@@ -8,7 +8,6 @@ import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.data.remote.ShowsRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.asyncMap
-import tv.trakt.trakt.common.model.Season
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.fromDto
@@ -43,24 +42,6 @@ internal class GetLoreWatchedUseCase(
             }
             .filterNotNull()
             .toImmutableSet()
-    }
-
-    suspend fun isFirstSeasonWatched(showId: TraktId): Boolean {
-        val progress = loadShows().firstOrNull { it.showId == showId } ?: return false
-
-        val watched = progress.seasons
-            .firstOrNull { it.number == 1 }
-            ?.episodes
-            ?.count { it.plays.isNotEmpty() }
-            ?: return false
-
-        val aired = showsRemoteSource.getSeasons(showId)
-            .map { Season.fromDto(it) }
-            .firstOrNull { it.number == 1 }
-            ?.airedEpisodes
-            ?: 0
-
-        return aired > 0 && watched >= aired
     }
 
     private suspend fun getWatchedMovies(): ImmutableSet<TraktId> {

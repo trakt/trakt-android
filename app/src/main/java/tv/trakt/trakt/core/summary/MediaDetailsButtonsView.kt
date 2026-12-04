@@ -44,7 +44,7 @@ internal fun MediaDetailsButtonsView(
             verticalArrangement = spacedBy(8.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 16.dp),
+                .padding(top = 17.dp),
         ) {
             val badge = awardsState.badge
             if (awardsState.visible && badge != null) {
@@ -68,6 +68,7 @@ internal fun MediaDetailsButtonsView(
                 LoreButton(
                     title = stringResource(R.string.button_text_catch_up),
                     subtitle = recapScopeLabel(caughtUp),
+                    icon = R.drawable.ic_replay,
                     onClick = onRecapClick,
                 )
             }

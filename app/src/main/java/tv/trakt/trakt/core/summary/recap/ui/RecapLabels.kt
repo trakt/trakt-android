@@ -12,13 +12,3 @@ internal fun recapScopeLabel(caughtUp: CaughtUp): String {
         else -> stringResource(R.string.text_recap_scope_seasons, caughtUp.season)
     }
 }
-
-@Composable
-internal fun recapProgressLabel(caughtUp: CaughtUp): String? {
-    if (caughtUp.seasons.size < 2) return null
-    return stringResource(
-        R.string.text_recap_story_progress,
-        caughtUp.seasons.count { it <= caughtUp.season },
-        caughtUp.seasons.size,
-    )
-}

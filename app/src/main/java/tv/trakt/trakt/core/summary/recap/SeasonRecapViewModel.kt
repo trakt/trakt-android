@@ -110,25 +110,14 @@ internal class SeasonRecapViewModel(
                     return@launch
                 }
 
+                val cached = getRecapUseCase.hasCachedSeasons(showId)
                 val caughtUp = getRecapUseCase.getCaughtUp(showId)
-                caughtUpState.update { caughtUp }
-                if (caughtUp == null) {
-                    clearRecap()
-                    return@launch
-                }
+                loadRecap(user, caughtUp)
+                loadingState.update { Done }
 
-                val recap = getRecapUseCase.getRecap(showId, caughtUp.season)
-                recapState.update { recap }
-
-                val story = when {
-                    user.isAnyVip && recap?.hasStory == true -> {
-                        loadStory(caughtUp.season)
-                    }
-                    else -> {
-                        null
-                    }
+                if (cached) {
+                    refreshSeasons(user, caughtUp)
                 }
-                storyState.update { story }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     clearRecap()
@@ -140,9 +129,48 @@ internal class SeasonRecapViewModel(
         }
     }
 
-    private suspend fun loadStory(season: Int): ShowRecapStory? {
+    private suspend fun loadRecap(
+        user: User,
+        caughtUp: CaughtUp?,
+    ) {
+        caughtUpState.update { caughtUp }
+        if (caughtUp == null) {
+            clearRecap()
+            return
+        }
+
+        val recap = getRecapUseCase.getRecap(showId, caughtUp.season, user.isAnyVip)
+        recapState.update { recap }
+
+        val story = when {
+            user.isAnyVip && recap?.hasStory == true -> loadStory(caughtUp.season, user.isAnyVip)
+            else -> null
+        }
+        storyState.update { story }
+    }
+
+    private suspend fun refreshSeasons(
+        user: User,
+        current: CaughtUp?,
+    ) {
+        try {
+            val fresh = getRecapUseCase.getCaughtUp(showId, refresh = true)
+            if (fresh != current) {
+                loadRecap(user, fresh)
+            }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+        }
+    }
+
+    private suspend fun loadStory(
+        season: Int,
+        isVip: Boolean,
+    ): ShowRecapStory? {
         return try {
-            getRecapUseCase.getStory(showId, season)
+            getRecapUseCase.getStory(showId, season, isVip)
         } catch (error: Exception) {
             error.rethrowCancellation {
                 Timber.recordError(error)

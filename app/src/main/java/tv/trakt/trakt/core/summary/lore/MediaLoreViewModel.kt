@@ -42,6 +42,7 @@ import tv.trakt.trakt.core.summary.lore.model.LoreWatched
 import tv.trakt.trakt.core.summary.lore.usecases.GetLoreMenuMediaUseCase
 import tv.trakt.trakt.core.summary.lore.usecases.GetLoreWatchedUseCase
 import tv.trakt.trakt.core.summary.lore.usecases.GetMediaLoreUseCase
+import tv.trakt.trakt.core.summary.recap.usecases.GetSeasonRecapUseCase
 import kotlin.time.Duration.Companion.milliseconds
 
 @Suppress("UNCHECKED_CAST")
@@ -51,6 +52,7 @@ internal class MediaLoreViewModel(
     private val getLoreUseCase: GetMediaLoreUseCase,
     private val getWatchedUseCase: GetLoreWatchedUseCase,
     private val getMenuMediaUseCase: GetLoreMenuMediaUseCase,
+    private val getRecapUseCase: GetSeasonRecapUseCase,
     private val collectionStateProvider: CollectionStateProvider,
     private val featureFlagsUseCase: FeatureFlagsUseCase,
     private val sessionManager: SessionManager,
@@ -63,7 +65,7 @@ internal class MediaLoreViewModel(
     private val loreState = MutableStateFlow(initialState.lore)
     private val userState = MutableStateFlow(initialState.user)
     private val watchedState = MutableStateFlow(initialState.watched)
-    private val firstSeasonWatchedState = MutableStateFlow(initialState.firstSeasonWatched)
+    private val caughtUpState = MutableStateFlow(initialState.caughtUp)
     private val tabState = MutableStateFlow(initialState.tab)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val menuState = MutableStateFlow(initialState.menu)
@@ -157,14 +159,14 @@ internal class MediaLoreViewModel(
                 }
 
                 if (mediaType == MediaType.Show) {
-                    firstSeasonWatchedState.update {
-                        getWatchedUseCase.isFirstSeasonWatched(mediaId)
+                    caughtUpState.update {
+                        getRecapUseCase.getCaughtUp(mediaId) != null
                     }
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     watchedState.update { LoreWatched.None }
-                    firstSeasonWatchedState.update { it ?: false }
+                    caughtUpState.update { it ?: false }
                     Timber.recordError(error)
                 }
             }
@@ -176,7 +178,7 @@ internal class MediaLoreViewModel(
         watchedJob?.cancel()
         loreState.update { null }
         watchedState.update { null }
-        firstSeasonWatchedState.update { null }
+        caughtUpState.update { null }
     }
 
     fun onOpen() {
@@ -223,7 +225,7 @@ internal class MediaLoreViewModel(
         loreState,
         userState,
         watchedState,
-        firstSeasonWatchedState,
+        caughtUpState,
         tabState,
         loadingState,
         menuState,
@@ -235,7 +237,7 @@ internal class MediaLoreViewModel(
             lore = state[1] as MediaLore?,
             user = state[2] as User?,
             watched = state[3] as LoreWatched?,
-            firstSeasonWatched = state[4] as Boolean?,
+            caughtUp = state[4] as Boolean?,
             tab = state[5] as LoreTab,
             loading = state[6] as LoadingState,
             menu = state[7] as LoreMenuMedia?,

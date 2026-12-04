@@ -40,6 +40,7 @@ import tv.trakt.trakt.common.data.local.PopularShowsLocalSource
 import tv.trakt.trakt.common.data.local.PortraitTokenLocalSource
 import tv.trakt.trakt.common.data.local.PosterLanguagesLocalSource
 import tv.trakt.trakt.common.data.local.PushTokenLocalSource
+import tv.trakt.trakt.common.data.local.RecapLocalSource
 import tv.trakt.trakt.common.data.local.RecommendedMoviesLocalSource
 import tv.trakt.trakt.common.data.local.RecommendedShowsLocalSource
 import tv.trakt.trakt.common.data.local.ReleasesMoviesLocalSource
@@ -86,6 +87,7 @@ val localSourcesModule = module {
     singleOf(::LeaderboardLocalSource)
     singleOf(::LivingPosterLocalSource)
     singleOf(::LoreLocalSource)
+    singleOf(::RecapLocalSource)
     singleOf(::ListsCollaborationsLocalSource)
     singleOf(::ListsLikedLocalSource)
     singleOf(::ListsPersonalLocalSource)
