@@ -46,60 +46,62 @@ internal fun RecapChaptersView(
 ) {
     var openKey by rememberSaveable { mutableStateOf(initialOpenKey) }
 
-    Column(
-        verticalArrangement = spacedBy(12.dp),
-        modifier = modifier,
-    ) {
-        TraktHeader(
-            title = stringResource(R.string.header_recap_in_depth),
-            subtitle = stringResource(R.string.text_recap_in_depth_locked).takeIf { !isVip },
-        )
-
-        if (!isVip) {
-            VipBanner(
-                description = stringResource(R.string.text_recap_upsell_in_depth),
-                onClick = onVipClick,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .onUpsellSeen(onVipSeen),
+    if (!isVip || chapters.isNotEmpty()) {
+        Column(
+            verticalArrangement = spacedBy(12.dp),
+            modifier = modifier,
+        ) {
+            TraktHeader(
+                title = stringResource(R.string.header_recap_in_depth),
+                subtitle = stringResource(R.string.text_recap_in_depth_locked).takeIf { !isVip },
             )
-        } else {
-            chapters.forEach { chapter ->
-                val isOpen = openKey == chapter.key
-                RecapCard {
-                    Column(verticalArrangement = spacedBy(10.dp)) {
-                        Row(
-                            verticalAlignment = CenterVertically,
-                            horizontalArrangement = SpaceBetween,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .onClick {
-                                    openKey = if (isOpen) null else chapter.key
-                                    if (!isOpen) onChapterOpen()
-                                },
-                        ) {
-                            Text(
-                                text = chapter.title,
-                                color = TraktTheme.colors.textPrimary,
-                                style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
-                                modifier = Modifier.weight(1F),
-                            )
-                            Icon(
-                                painter = painterResource(R.drawable.ic_chevron_down_small),
-                                tint = TraktTheme.colors.textSecondary,
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(16.dp)
-                                    .rotate(if (isOpen) 180F else 0F),
-                            )
-                        }
 
-                        AnimatedVisibility(visible = isOpen) {
-                            LoreMarkdown(
-                                text = chapter.body,
-                                color = TraktTheme.colors.textSecondary,
-                                style = TraktTheme.typography.paragraphSmaller.copy(lineHeight = 1.4.em),
-                            )
+            if (!isVip) {
+                VipBanner(
+                    description = stringResource(R.string.text_recap_upsell_in_depth),
+                    onClick = onVipClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onUpsellSeen(onVipSeen),
+                )
+            } else {
+                chapters.forEach { chapter ->
+                    val isOpen = openKey == chapter.key
+                    RecapCard {
+                        Column(verticalArrangement = spacedBy(10.dp)) {
+                            Row(
+                                verticalAlignment = CenterVertically,
+                                horizontalArrangement = SpaceBetween,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .onClick {
+                                        openKey = if (isOpen) null else chapter.key
+                                        if (!isOpen) onChapterOpen()
+                                    },
+                            ) {
+                                Text(
+                                    text = chapter.title,
+                                    color = TraktTheme.colors.textPrimary,
+                                    style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
+                                    modifier = Modifier.weight(1F),
+                                )
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_chevron_down_small),
+                                    tint = TraktTheme.colors.textSecondary,
+                                    contentDescription = null,
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .rotate(if (isOpen) 180F else 0F),
+                                )
+                            }
+
+                            AnimatedVisibility(visible = isOpen) {
+                                LoreMarkdown(
+                                    text = chapter.body,
+                                    color = TraktTheme.colors.textSecondary,
+                                    style = TraktTheme.typography.paragraphSmaller.copy(lineHeight = 1.4.em),
+                                )
+                            }
                         }
                     }
                 }
