@@ -2,21 +2,30 @@ package tv.trakt.trakt.core.summary.awards.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -32,6 +41,8 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val META_SEPARATOR = " · "
+private val AwardImageSize = 44.dp
+private val AwardPlaceholderIconSize = 22.dp
 
 @Composable
 internal fun AwardsView(
@@ -114,6 +125,13 @@ private fun AwardRow(
         horizontalArrangement = spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
+        AwardImage(
+            imageUrl = entry.personImageUrl,
+            modifier = Modifier.onClick(enabled = entry.personSlug != null) {
+                entry.personSlug?.let(onPersonClick)
+            },
+        )
+
         Column(modifier = Modifier.weight(1F)) {
             Text(
                 text = entry.category,
@@ -138,6 +156,40 @@ private fun AwardRow(
         }
 
         AwardTag(won = entry.won)
+    }
+}
+
+@Composable
+private fun AwardImage(
+    imageUrl: String?,
+    modifier: Modifier = Modifier,
+) {
+    val shape = CircleShape
+    if (imageUrl != null) {
+        AsyncImage(
+            model = imageUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            error = painterResource(R.drawable.ic_person_placeholder),
+            modifier = modifier
+                .size(AwardImageSize)
+                .clip(shape)
+                .background(TraktTheme.colors.chipContainer),
+        )
+    } else {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = modifier
+                .size(AwardImageSize)
+                .background(TraktTheme.colors.chipContainer, shape),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_laurel),
+                contentDescription = null,
+                tint = TraktTheme.colors.textSecondary,
+                modifier = Modifier.size(AwardPlaceholderIconSize),
+            )
+        }
     }
 }
 
@@ -179,6 +231,7 @@ private fun previewEntry(
     won = won,
     personSlug = personName?.let { SlugId(it.lowercase().replace(" ", "-")) },
     personName = personName,
+    personImageUrl = null,
 )
 
 private val PreviewGroups = AwardGroup.fromEntries(
