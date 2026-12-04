@@ -47,7 +47,7 @@ internal fun MediaDetailsButtonsView(
             verticalArrangement = spacedBy(8.dp, Alignment.CenterVertically),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 17.dp),
+                .padding(top = 18.dp),
         ) {
             val badge = awardsState.badge
             if (awardsState.visible && badge != null) {

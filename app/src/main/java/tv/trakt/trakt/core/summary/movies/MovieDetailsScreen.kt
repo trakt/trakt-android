@@ -740,7 +740,7 @@ internal fun MovieDetailsContent(
 
                 if (!previewMode) {
                     val showStreamings = (state.user != null) && isReleased
-                    val sectionGap = if (awardsState.visible || loreState.visible) 16.dp else 24.dp
+                    val sectionGap = if (awardsState.visible || loreState.visible) 17.dp else 24.dp
 
                     if (showStreamings) {
                         item {
