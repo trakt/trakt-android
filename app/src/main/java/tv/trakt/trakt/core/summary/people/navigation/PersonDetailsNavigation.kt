@@ -3,12 +3,15 @@ package tv.trakt.trakt.core.summary.people.navigation
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 import timber.log.Timber
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lists.CustomList
+import tv.trakt.trakt.core.summary.awards.model.AwardsTarget
 import tv.trakt.trakt.core.summary.people.PersonDetailsScreen
 import tv.trakt.trakt.core.summary.people.all.AllPersonCreditsDestination
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
@@ -29,9 +32,13 @@ internal fun NavGraphBuilder.personDetailsScreen(
     onNavigateBack: () -> Unit,
     onNavigateToList: (CustomList) -> Unit,
 ) {
-    composable<PersonDestination> {
+    composable<PersonDestination> { entry ->
+        val route = entry.toRoute<PersonDestination>()
         PersonDetailsScreen(
             viewModel = koinViewModel(),
+            awardsViewModel = koinViewModel(
+                parameters = { parametersOf(AwardsTarget.Person(route.personSlug ?: route.personId.toString())) },
+            ),
             onNavigateBack = onNavigateBack,
             onNavigateToShow = onNavigateToShow,
             onNavigateToMovie = onNavigateToMovie,

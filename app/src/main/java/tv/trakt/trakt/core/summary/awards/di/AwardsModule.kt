@@ -3,18 +3,16 @@ package tv.trakt.trakt.core.summary.awards.di
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
-import tv.trakt.trakt.common.model.MediaType
-import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.summary.awards.AwardsViewModel
+import tv.trakt.trakt.core.summary.awards.model.AwardsTarget
 import tv.trakt.trakt.core.summary.awards.usecases.GetAwardsUseCase
 
 internal val awardsModule = module {
     factoryOf(::GetAwardsUseCase)
 
-    viewModel { (mediaType: MediaType, mediaId: TraktId) ->
+    viewModel { (target: AwardsTarget) ->
         AwardsViewModel(
-            mediaType = mediaType,
-            mediaId = mediaId,
+            target = target,
             getAwardsUseCase = get(),
             featureFlagsUseCase = get(),
             analytics = get(),

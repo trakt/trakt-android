@@ -1,6 +1,7 @@
 package tv.trakt.trakt.common.data.remote
 
 import org.openapitools.client.apis.PeopleApi
+import tv.trakt.trakt.common.data.dto.PersonAwardDto
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
@@ -42,6 +43,10 @@ class PeopleRemoteSource(
             language = language,
         )
         return response.body()
+    }
+
+    suspend fun getAwards(personId: String): List<PersonAwardDto> {
+        return peopleExtrasApi.getPeopleAwards(personId).body()
     }
 
     suspend fun getPersonShowsCredits(

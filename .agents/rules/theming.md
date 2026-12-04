@@ -138,6 +138,9 @@ Text(tag, style = TraktTheme.typography.tag)
 - New text uses semantic styles; no inline `TextStyle(fontSize = 14.sp)` literals.
 - Honour Dynamic Type — Material 3 picks up system font scale by default. Don't fight with absolute
   pixel sizes.
+- **Dot separator is `•` (U+2022), never `·` (U+00B7).** Join inline metadata with `" • "`
+  (`listOf(year, genre).joinToString(" • ")`). Strings shared with web often contain `·`: render
+  them with `.replace("·", "•")` rather than editing the string resource.
 
 ## Spacing
 

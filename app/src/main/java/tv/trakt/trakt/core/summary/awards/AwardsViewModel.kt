@@ -3,6 +3,7 @@ package tv.trakt.trakt.core.summary.awards
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,25 +22,23 @@ import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
-import tv.trakt.trakt.common.model.MediaType
-import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.awards.AwardEntry
 import tv.trakt.trakt.core.featureflags.model.FeatureFlag
 import tv.trakt.trakt.core.featureflags.usecases.FeatureFlagsUseCase
-import tv.trakt.trakt.core.summary.awards.model.AwardGroup
+import tv.trakt.trakt.core.summary.awards.model.AwardsTarget
 import tv.trakt.trakt.core.summary.awards.usecases.GetAwardsUseCase
 
 @Suppress("UNCHECKED_CAST")
 internal class AwardsViewModel(
-    private val mediaType: MediaType,
-    private val mediaId: TraktId,
+    private val target: AwardsTarget,
     private val getAwardsUseCase: GetAwardsUseCase,
     private val featureFlagsUseCase: FeatureFlagsUseCase,
     private val analytics: Analytics,
 ) : ViewModel() {
-    private val initialState = AwardsState(mediaType = mediaType)
+    private val initialState = AwardsState()
 
     private val enabledState = MutableStateFlow(initialState.enabled)
-    private val groupsState = MutableStateFlow(initialState.groups)
+    private val entriesState = MutableStateFlow(initialState.entries)
     private val loadingState = MutableStateFlow(initialState.loading)
 
     private var loadJob: Job? = null
@@ -63,11 +62,11 @@ internal class AwardsViewModel(
         loadJob = viewModelScope.launch {
             try {
                 loadingState.update { Loading }
-                groupsState.update { getAwardsUseCase.getAwards(mediaType, mediaId).toImmutableList() }
+                entriesState.update { getAwardsUseCase.getAwards(target).toImmutableList() }
                 loadingState.update { Done }
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    groupsState.update { emptyList<AwardGroup>().toImmutableList() }
+                    entriesState.update { persistentListOf() }
                     loadingState.update { Done }
                     Timber.recordError(error)
                 }
@@ -77,25 +76,28 @@ internal class AwardsViewModel(
 
     private fun clearData() {
         loadJob?.cancel()
-        groupsState.update { emptyList<AwardGroup>().toImmutableList() }
+        entriesState.update { persistentListOf() }
     }
 
-    fun onOpen() {
+    fun onOpen(source: String = SOURCE_CHIP) {
         analytics.logAwardsOpen(
-            source = OPEN_SOURCE,
-            type = if (mediaType == MediaType.Show) "show" else "movie",
+            source = source,
+            type = when (target) {
+                is AwardsTarget.Movie -> "movie"
+                is AwardsTarget.Show -> "show"
+                is AwardsTarget.Person -> "person"
+            },
         )
     }
 
     val state = combine(
         enabledState,
-        groupsState,
+        entriesState,
         loadingState,
     ) { state ->
         AwardsState(
-            mediaType = mediaType,
             enabled = state[0] as Boolean,
-            groups = state[1] as ImmutableList<AwardGroup>,
+            entries = state[1] as ImmutableList<AwardEntry>,
             loading = state[2] as LoadingState,
         )
     }.stateIn(
@@ -104,7 +106,8 @@ internal class AwardsViewModel(
         initialValue = initialState,
     )
 
-    private companion object {
-        const val OPEN_SOURCE = "chip"
+    companion object {
+        const val SOURCE_CHIP = "chip"
+        const val SOURCE_TIMELINE = "timeline"
     }
 }

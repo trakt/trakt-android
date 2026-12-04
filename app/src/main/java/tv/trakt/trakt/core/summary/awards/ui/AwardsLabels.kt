@@ -15,6 +15,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import tv.trakt.trakt.common.model.awards.AwardCeremonyKey
 import tv.trakt.trakt.core.summary.awards.model.AwardBadge
+import tv.trakt.trakt.core.summary.awards.model.AwardGroup
 import tv.trakt.trakt.resources.R
 
 @Composable
@@ -29,6 +30,70 @@ internal fun awardsBadgeLabel(badge: AwardBadge): String {
         badge.wins > 0 && prize != null -> stringResource(prize)
         badge.wins > 0 -> winsLabel(badge.wins)
         else -> nominationsLabel(badge.nominations)
+    }
+}
+
+@Composable
+internal fun personAwardsBadgeLabel(badge: AwardBadge): String {
+    val prize = badge.ceremony.prizeRes()
+    return when {
+        badge.wins > 0 && prize != null -> stringResource(prize)
+        badge.wins > 0 -> listOf(winsLabel(badge.wins), nominationsLabel(badge.nominations)).joinToString(" • ")
+        else -> nominationsLabel(badge.nominations)
+    }
+}
+
+@Composable
+internal fun awardsHeadline(
+    group: AwardGroup,
+    highlight: SpanStyle,
+): AnnotatedString {
+    val prize = group.key.prizeRes()
+    return when {
+        group.wins > 0 && prize != null -> {
+            AnnotatedString(stringResource(prize), highlight)
+        }
+        group.wins > 0 -> {
+            buildAnnotatedString {
+                val awards = stringResource(R.string.text_award_count, group.wins, awardName(group.key, group.wins))
+                val text = stringResource(R.string.text_award_summary_wins, awards, nominationsLabel(group.nominations))
+                val start = text.indexOf(awards).coerceAtLeast(0)
+                append(text)
+                addStyle(highlight, start, start + awards.length)
+            }
+        }
+        else -> {
+            val id = when (group.nominations) {
+                1 -> R.string.text_award_nomination_summary_one
+                else -> R.string.text_award_nomination_summary_other
+            }
+            AnnotatedString(stringResource(id, group.nominations, awardName(group.key, 1)), highlight)
+        }
+    }
+}
+
+@Composable
+private fun awardName(
+    key: AwardCeremonyKey,
+    count: Int,
+): String {
+    return when (count) {
+        1 -> stringResource(key.singleNameRes())
+        else -> stringResource(key.nameRes())
+    }
+}
+
+@StringRes
+private fun AwardCeremonyKey.singleNameRes(): Int {
+    return when (this) {
+        AwardCeremonyKey.Oscars -> R.string.text_award_name_oscars_one
+        AwardCeremonyKey.GoldenGlobes -> R.string.text_award_name_golden_globes_one
+        AwardCeremonyKey.Emmys -> R.string.text_award_name_emmys_one
+        AwardCeremonyKey.EmmysCreativeArts -> R.string.text_award_name_emmys_creative_arts_one
+        AwardCeremonyKey.Cannes -> R.string.text_award_name_cannes_one
+        AwardCeremonyKey.Venice -> R.string.text_award_name_venice_one
+        AwardCeremonyKey.Berlin -> R.string.text_award_name_berlin_one
+        AwardCeremonyKey.Other -> R.string.text_award_name_other_one
     }
 }
 

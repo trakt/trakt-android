@@ -4,6 +4,7 @@ package tv.trakt.trakt.core.summary.people
 
 import android.content.Context
 import android.content.Intent
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -23,12 +24,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -41,13 +44,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.TopCenter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -66,12 +74,14 @@ import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
 import tv.trakt.trakt.common.helpers.extensions.toShareUrl
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaMode
+import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.SocialIds
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.awards.AwardMedia
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.common.ui.theme.colors.Shade900
@@ -80,6 +90,13 @@ import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
+import tv.trakt.trakt.core.summary.awards.AwardsSheet
+import tv.trakt.trakt.core.summary.awards.AwardsState
+import tv.trakt.trakt.core.summary.awards.AwardsViewModel
+import tv.trakt.trakt.core.summary.awards.model.AwardBadge
+import tv.trakt.trakt.core.summary.awards.ui.PersonAwardsTimelineView
+import tv.trakt.trakt.core.summary.awards.ui.awardsBadgeTitle
+import tv.trakt.trakt.core.summary.awards.ui.personAwardsBadgeLabel
 import tv.trakt.trakt.core.summary.people.all.AllPersonCreditsDestination
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
@@ -94,10 +111,14 @@ import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCa
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.util.Locale
 
+private val FactsLineSpacing = 16.dp
+private val FactIconSize = 14.dp
+
 @Composable
 internal fun PersonDetailsScreen(
     modifier: Modifier = Modifier,
     viewModel: PersonDetailsViewModel,
+    awardsViewModel: AwardsViewModel,
     onNavigateToShow: (TraktId) -> Unit,
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToList: (CustomList) -> Unit,
@@ -105,10 +126,12 @@ internal fun PersonDetailsScreen(
     onNavigateBack: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val awardsState by awardsViewModel.state.collectAsStateWithLifecycle()
 
     var contextShowSheet by remember { mutableStateOf<Show?>(null) }
     var contextMovieSheet by remember { mutableStateOf<Movie?>(null) }
     var filtersSheet by remember { mutableStateOf(false) }
+    var awardsSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(
         state.navigateShow,
@@ -132,7 +155,18 @@ internal fun PersonDetailsScreen(
 
     PersonDetailsContent(
         state = state,
+        awardsState = awardsState,
         modifier = modifier,
+        onAwardsClick = { source ->
+            awardsViewModel.onOpen(source)
+            awardsSheet = true
+        },
+        onAwardMediaClick = { media ->
+            when (media.type) {
+                MediaType.Show -> onNavigateToShow(media.id)
+                else -> onNavigateToMovie(media.id)
+            }
+        },
         onShowClick = {
             when {
                 viewModel.isCurrentMediaId(it.ids.trakt) -> onNavigateBack()
@@ -189,6 +223,20 @@ internal fun PersonDetailsScreen(
         },
     )
 
+    AwardsSheet(
+        active = awardsSheet,
+        groups = awardsState.decades,
+        mediaTitle = state.personDetails?.name.orEmpty(),
+        onPersonClick = {},
+        onMediaClick = { media ->
+            when (media.type) {
+                MediaType.Show -> onNavigateToShow(media.id)
+                else -> onNavigateToMovie(media.id)
+            }
+        },
+        onDismiss = { awardsSheet = false },
+    )
+
     GlobalFiltersSheet(
         active = filtersSheet,
         options = GlobalFiltersOptions(
@@ -206,6 +254,9 @@ internal fun PersonDetailsScreen(
 internal fun PersonDetailsContent(
     state: PersonDetailsState,
     modifier: Modifier = Modifier,
+    awardsState: AwardsState = AwardsState(),
+    onAwardsClick: ((String) -> Unit)? = null,
+    onAwardMediaClick: ((AwardMedia) -> Unit)? = null,
     onShowClick: ((Show) -> Unit)? = null,
     onShowLongClick: ((Show) -> Unit)? = null,
     onMovieClick: ((Movie) -> Unit)? = null,
@@ -280,11 +331,13 @@ internal fun PersonDetailsContent(
                 item {
                     DetailsRow(
                         person = person,
+                        awardsBadge = awardsState.badge.takeIf { awardsState.visible },
+                        onAwardsClick = { onAwardsClick?.invoke(AwardsViewModel.SOURCE_CHIP) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(
-                                start = TraktTheme.spacing.mainPageHorizontalSpace,
-                                end = TraktTheme.spacing.mainPageHorizontalSpace,
+                                start = 24.dp,
+                                end = 24.dp,
                                 top = 10.dp,
                                 bottom = 18.dp,
                             ),
@@ -306,6 +359,31 @@ internal fun PersonDetailsContent(
                                 .fillMaxWidth()
                                 .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
                         )
+                    }
+                }
+
+                item {
+                    val topGroup = awardsState.groups.firstOrNull()
+                    AnimatedVisibility(
+                        visible = awardsState.visible && topGroup != null,
+                        enter = fadeIn(),
+                        exit = fadeOut(),
+                    ) {
+                        if (topGroup != null) {
+                            PersonAwardsTimelineView(
+                                entries = awardsState.entries,
+                                topGroup = topGroup,
+                                careerStart = state.careerStart,
+                                nowYear = nowLocalDay().year,
+                                onMoreClick = { onAwardsClick?.invoke(AwardsViewModel.SOURCE_TIMELINE) },
+                                onMediaClick = { onAwardMediaClick?.invoke(it) },
+                                headerPadding = sectionPadding,
+                                cardPadding = sectionPadding,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 24.dp),
+                            )
+                        }
                     }
                 }
 
@@ -400,6 +478,8 @@ internal fun PersonDetailsContent(
 private fun DetailsRow(
     modifier: Modifier = Modifier,
     person: Person? = null,
+    awardsBadge: AwardBadge? = null,
+    onAwardsClick: () -> Unit = {},
 ) {
     val dateFormat = mediumDateFormat()
     val age = remember(person) { person?.ageInYears(nowLocalDay()) }
@@ -435,15 +515,23 @@ private fun DetailsRow(
             value = person?.birthday?.format(dateFormat)?.capitalize() ?: "N/A",
         ),
         trailingFact,
+        awardsBadge?.let {
+            PersonFact(
+                label = awardsBadgeTitle(it),
+                value = personAwardsBadgeLabel(it),
+                icon = R.drawable.ic_laurel,
+                iconTint = when {
+                    it.wins > 0 -> TraktTheme.colors.awardWinner
+                    else -> TraktTheme.colors.textSecondary
+                },
+                onClick = onAwardsClick,
+            )
+        },
     )
 
-    Row(
+    DividedCenteredFlowRow(
+        gap = if (heightFact != null) 18.dp else 24.dp,
         modifier = modifier,
-        horizontalArrangement = spacedBy(
-            space = if (heightFact != null) 16.dp else 24.dp,
-            alignment = Alignment.CenterHorizontally,
-        ),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
         facts.forEachIndexed { index, fact ->
             if (index > 0) {
@@ -458,9 +546,75 @@ private fun DetailsRow(
             PersonFactColumn(
                 fact = fact,
                 horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.onClick(
+                    enabled = fact.onClick != null,
+                    onClick = { fact.onClick?.invoke() },
+                ),
             )
         }
     }
+}
+
+@Composable
+private fun DividedCenteredFlowRow(
+    gap: Dp,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Layout(
+        content = content,
+        modifier = modifier,
+    ) { measurables, constraints ->
+        val gapPx = gap.roundToPx()
+        val lineGapPx = FactsLineSpacing.roundToPx()
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val facts = placeables.filterIndexed { index, _ -> index % 2 == 0 }
+        val dividers = placeables.filterIndexed { index, _ -> index % 2 == 1 }
+
+        val lines = facts.indices.fold(mutableListOf<MutableList<Int>>()) { lines, index ->
+            val line = lines.lastOrNull()
+            val nextWidth = line?.let {
+                lineWidth(it, facts, dividers, gapPx) + gapPx * 2 + dividers[index - 1].width +
+                    facts[index].width
+            }
+            when {
+                line == null || nextWidth == null || nextWidth > constraints.maxWidth -> lines.add(mutableListOf(index))
+                else -> line.add(index)
+            }
+            lines
+        }
+        val heights = lines.map { line -> line.maxOf { facts[it].height } }
+        val totalHeight = heights.sum() + lineGapPx * (lines.size - 1).coerceAtLeast(0)
+
+        layout(constraints.maxWidth, totalHeight) {
+            var y = 0
+            lines.forEachIndexed { lineIndex, line ->
+                val height = heights[lineIndex]
+                var x = (constraints.maxWidth - lineWidth(line, facts, dividers, gapPx)) / 2
+                line.forEachIndexed { position, index ->
+                    if (position > 0) {
+                        val divider = dividers[index - 1]
+                        x += gapPx
+                        divider.placeRelative(x, y + (height - divider.height) / 2)
+                        x += divider.width + gapPx
+                    }
+                    facts[index].placeRelative(x, y + (height - facts[index].height) / 2)
+                    x += facts[index].width
+                }
+                y += height + lineGapPx
+            }
+        }
+    }
+}
+
+private fun lineWidth(
+    line: List<Int>,
+    facts: List<Placeable>,
+    dividers: List<Placeable>,
+    gapPx: Int,
+): Int {
+    return line.sumOf { facts[it].width } +
+        line.drop(1).sumOf { dividers[it - 1].width + gapPx * 2 }
 }
 
 private fun formatHeight(heightCm: Float): String {
@@ -474,29 +628,45 @@ private fun PersonFactColumn(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
         horizontalAlignment = horizontalAlignment,
         modifier = modifier,
     ) {
         Text(
             text = fact.label.uppercase(),
             style = TraktTheme.typography.meta,
-            color = TraktTheme.colors.textSecondary.copy(alpha = 0.7f),
+            color = TraktTheme.colors.textSecondary,
         )
-        Text(
-            text = fact.value,
-            style = TraktTheme.typography.paragraphSmall,
-            color = TraktTheme.colors.textPrimary,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = Ellipsis,
-        )
+        Row(
+            horizontalArrangement = spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (fact.icon != null) {
+                Icon(
+                    painter = painterResource(fact.icon),
+                    contentDescription = null,
+                    tint = fact.iconTint,
+                    modifier = Modifier.size(FactIconSize),
+                )
+            }
+            Text(
+                text = fact.value,
+                style = TraktTheme.typography.paragraphSmall,
+                color = TraktTheme.colors.textPrimary,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = Ellipsis,
+            )
+        }
     }
 }
 
 private data class PersonFact(
     val label: String,
     val value: String,
+    @DrawableRes val icon: Int? = null,
+    val iconTint: Color = Color.Unspecified,
+    val onClick: (() -> Unit)? = null,
 )
 
 @Composable
