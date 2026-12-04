@@ -7,6 +7,7 @@ import com.google.mlkit.genai.common.DownloadStatus.DownloadProgress
 import com.google.mlkit.genai.common.DownloadStatus.DownloadStarted
 import com.google.mlkit.genai.common.FeatureStatus
 import com.google.mlkit.genai.prompt.Candidate
+import com.google.mlkit.genai.prompt.Feature
 import com.google.mlkit.genai.prompt.GenerateContentRequest
 import com.google.mlkit.genai.prompt.Generation
 import com.google.mlkit.genai.prompt.SystemInstruction
@@ -107,7 +108,7 @@ internal class GeminiNanoCommentTranslator(
                     translation.isNullOrBlank() -> {
                         Result.failure(IllegalStateException("Empty translation"))
                     }
-                    candidate?.finishReason == Candidate.FinishReason.MAX_TOKENS -> {
+                    candidate.finishReason == Candidate.FinishReason.MAX_TOKENS -> {
                         Result.failure(IllegalStateException("Translation was truncated"))
                     }
                     else -> {
@@ -146,7 +147,7 @@ internal class GeminiNanoCommentTranslator(
         }
 
         return when {
-            model.isSystemPromptAvailable() -> generateContentRequest(
+            Feature.SYSTEM_PROMPT in model.getAvailableFeatures() -> generateContentRequest(
                 SystemInstruction(instruction),
                 TextPart(text),
                 config,

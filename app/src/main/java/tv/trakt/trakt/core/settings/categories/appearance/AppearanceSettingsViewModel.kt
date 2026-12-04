@@ -14,7 +14,7 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.core.settings.usecases.ThemeModeUseCase
 import tv.trakt.trakt.ui.theme.model.ThemeMode
 
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class AppearanceSettingsViewModel(
     private val themeModeUseCase: ThemeModeUseCase,
     private val analytics: Analytics,

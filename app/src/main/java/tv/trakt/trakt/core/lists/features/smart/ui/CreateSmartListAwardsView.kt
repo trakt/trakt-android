@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +27,7 @@ import tv.trakt.trakt.core.filters.views.dropdowns.DropdownMultiView
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownOption
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.TraktRangeSlider
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val AWARD_YEARS_MIN = 1930
@@ -153,7 +153,7 @@ private fun AwardYearsFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeValue.value,
             enabled = enabled,
             valueRange = fullRange,

@@ -17,7 +17,7 @@ import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslatio
 /**
  * Hosted at the app root so a confirmed download keeps running after the user leaves the comments screen.
  */
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class CommentTranslationDownloadViewModel(
     private val translationsStore: CommentTranslationsStore,
 ) : ViewModel() {

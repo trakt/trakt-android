@@ -13,6 +13,8 @@ internal class SyncPushTokenUseCase(
     private val remoteSource: UserRemoteSource,
     private val localSource: PushTokenLocalSource,
 ) {
+    // The backend targets FCM registration tokens; installation IDs need a server change first.
+    @Suppress("DEPRECATION")
     suspend fun syncToken() {
         if (!sessionManager.isAuthenticated()) return
 

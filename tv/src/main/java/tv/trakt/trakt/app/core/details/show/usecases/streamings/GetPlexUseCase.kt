@@ -25,8 +25,8 @@ internal class GetPlexUseCase(
 
         val result = remoteSyncSource.getShowsPlexCollection()
         return Result(
-            isPlex = result.containsKey(showId) && show?.ids?.plex != null,
-            plexSlug = show?.ids?.plex,
+            isPlex = result.containsKey(showId) && show.ids.plex != null,
+            plexSlug = show.ids.plex,
         )
     }
 

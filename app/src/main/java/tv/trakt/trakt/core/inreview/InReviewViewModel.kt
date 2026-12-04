@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.core.inreview.navigation.InReviewDestination
 
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class InReviewViewModel(
     savedStateHandle: SavedStateHandle,
     private val sessionManager: SessionManager,

@@ -14,7 +14,7 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.networking.helpers.AccountLock
 import tv.trakt.trakt.common.networking.helpers.AccountLockMonitor
 
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class LockedAccountViewModel(
     private val accountLockMonitor: AccountLockMonitor,
     private val analytics: Analytics,

@@ -146,7 +146,7 @@ internal class ShowProgressViewModel(
 
         try {
             val episodes = getProgressUseCase.getSeasonEpisodes(show.ids.trakt, season)
-            episodesState.update { it.toPersistentMap().put(season, episodes) }
+            episodesState.update { it.toPersistentMap().putting(season, episodes) }
         } catch (error: Exception) {
             error.rethrowCancellation {
                 Timber.recordError(error)
@@ -172,19 +172,19 @@ internal class ShowProgressViewModel(
         if (episodesState.value.containsKey(season) || season in loadingSeasonsState.value) {
             return
         }
-        loadingSeasonsState.update { it.toPersistentSet().add(season) }
+        loadingSeasonsState.update { it.toPersistentSet().adding(season) }
 
         viewModelScope.launch {
             try {
                 val episodes = getProgressUseCase.getSeasonEpisodes(show.ids.trakt, season)
-                episodesState.update { it.toPersistentMap().put(season, episodes) }
+                episodesState.update { it.toPersistentMap().putting(season, episodes) }
                 onLoaded()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.recordError(error)
                 }
             } finally {
-                loadingSeasonsState.update { it.toPersistentSet().remove(season) }
+                loadingSeasonsState.update { it.toPersistentSet().removing(season) }
             }
         }
     }
@@ -211,7 +211,7 @@ internal class ShowProgressViewModel(
         season: Int,
         expanded: Boolean,
     ) {
-        expandedState.update { it.toPersistentMap().put(season, expanded) }
+        expandedState.update { it.toPersistentMap().putting(season, expanded) }
     }
 
     fun addToWatched(

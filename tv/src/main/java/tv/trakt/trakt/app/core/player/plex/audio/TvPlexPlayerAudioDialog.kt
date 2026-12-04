@@ -159,7 +159,7 @@ private fun AudioItem(
 ) {
     val label = remember(format) {
         val languageDisplayText = format.language
-            ?.let { Locale(it, "").displayName }
+            ?.let { Locale.forLanguageTag(it).displayName }
             ?: "Unknown"
 
         buildString {

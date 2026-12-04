@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,6 +31,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.LoadingState
+import tv.trakt.trakt.common.helpers.extensions.countryLocale
 import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaStatus
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter.Availability
@@ -48,9 +48,9 @@ import tv.trakt.trakt.core.filters.views.dropdowns.DropdownOption
 import tv.trakt.trakt.core.filters.views.dropdowns.toFilterValues
 import tv.trakt.trakt.core.lists.features.smart.CreateSmartListState
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.TraktRangeSlider
 import tv.trakt.trakt.ui.components.switch.TraktSwitch
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.util.Locale
 
 private val YearsMin = 1930
 private val YearsMax = 2040
@@ -537,7 +537,7 @@ private fun RegionFilter(
             else -> countries.map { code ->
                 DropdownOption(
                     raw = code,
-                    displayString = Locale("", code).displayCountry,
+                    displayString = countryLocale(code).displayCountry,
                 )
             }
         }
@@ -557,7 +557,7 @@ private fun RegionFilter(
     val excludedValues: List<DropdownOption<String?>> = state.filters.excludedCountries.orEmpty().map { code ->
         DropdownOption(
             raw = code,
-            displayString = Locale("", code).displayCountry,
+            displayString = countryLocale(code).displayCountry,
         )
     }
 
@@ -619,7 +619,7 @@ private fun YearsFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeYearsValue.value,
             enabled = enabled,
             valueRange = YearsMin.toFloat()..YearsMax.toFloat(),
@@ -726,7 +726,7 @@ private fun RuntimeFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeRuntimeValue.value,
             enabled = enabled,
             valueRange = RuntimeMin.toFloat()..RuntimeMax.toFloat(),
@@ -833,7 +833,7 @@ private fun RatingFilter(
             overflow = Ellipsis,
         )
 
-        RangeSlider(
+        TraktRangeSlider(
             value = rangeRatingValue.value,
             enabled = enabled,
             valueRange = RatingMin.toFloat()..RatingMax.toFloat(),

@@ -1,6 +1,6 @@
 package tv.trakt.trakt.ui.theme
 
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -42,7 +42,7 @@ internal fun TraktTheme(
     colors: TraktColors = DarkColors,
     content: @Composable () -> Unit,
 ) {
-    val windowClass = currentWindowAdaptiveInfo().windowSizeClass
+    val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
 
     LaunchedEffect(windowClass.minWidthDp) {
         Timber.i("Window width: %sdp", windowClass.minWidthDp)

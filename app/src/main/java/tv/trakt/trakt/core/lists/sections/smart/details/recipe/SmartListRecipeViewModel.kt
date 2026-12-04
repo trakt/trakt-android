@@ -15,7 +15,7 @@ import tv.trakt.trakt.common.model.lists.AwardCeremony
 import tv.trakt.trakt.common.model.lists.SmartList
 import tv.trakt.trakt.core.lists.features.smart.usecase.GetSmartListFilterOptionsUseCase
 
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class SmartListRecipeViewModel(
     private val list: SmartList,
     private val getFilterOptionsUseCase: GetSmartListFilterOptionsUseCase,

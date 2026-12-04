@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -137,7 +137,7 @@ private fun DetailsView(
     onPersonClick: (person: Person, role: PersonCreditsRole) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val windowClass = currentWindowAdaptiveInfo().windowSizeClass
+    val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
     DetailsMetaInfo(
         movie = movie,
         movieStudios = movieStudios,

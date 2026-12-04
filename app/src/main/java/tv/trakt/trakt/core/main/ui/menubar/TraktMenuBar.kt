@@ -127,7 +127,7 @@ private fun TraktMenuBarContent(
 
     LaunchedEffect(stateHolder.searchState.requestFocus) {
         if (stateHolder.searchState.requestFocus) {
-            runCatching {
+            val _ = runCatching {
                 searchFocusRequester.requestFocus()
             }
         }
@@ -174,7 +174,7 @@ private fun TraktMenuBarContent(
                             if (destination?.hasRoute(item.destination::class) == true) {
                                 onReselected()
                                 if (stateHolder.searchVisible) {
-                                    runCatching {
+                                    val _ = runCatching {
                                         searchFocusRequester.requestFocus()
                                     }
                                 }

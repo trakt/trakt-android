@@ -50,6 +50,7 @@ import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.streamings.model.StreamingServiceRow
 import tv.trakt.trakt.common.helpers.extensions.DevicePreview
 import tv.trakt.trakt.common.helpers.extensions.countryFlag
+import tv.trakt.trakt.common.helpers.extensions.countryLocale
 import tv.trakt.trakt.common.helpers.extensions.getContrastRatio
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.streamings.StreamingService
@@ -62,7 +63,6 @@ import tv.trakt.trakt.common.model.streamings.StreamingType.Subscription
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
-import java.util.Locale
 
 private const val MAX_FLAGS = 6
 
@@ -439,7 +439,7 @@ private fun StreamingService.priceLabel(type: StreamingType): String? {
 }
 
 internal fun countryName(country: String): String {
-    val name = Locale("", country).displayCountry
+    val name = countryLocale(country).displayCountry
     return when {
         name.isBlank() -> country.uppercase()
         else -> name

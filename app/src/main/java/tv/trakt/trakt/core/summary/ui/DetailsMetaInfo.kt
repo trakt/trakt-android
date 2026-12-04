@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
+import tv.trakt.trakt.common.helpers.extensions.countryLocale
 import tv.trakt.trakt.common.helpers.extensions.isTodayOrBefore
 import tv.trakt.trakt.common.helpers.extensions.longDateFormat
 import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
@@ -187,11 +188,10 @@ private fun DetailsMetaInfo(
         }
     }
 
-    @Suppress("DEPRECATION")
     val countryString = remember(country) {
         country?.let {
             runCatching {
-                Locale("", it).displayCountry
+                countryLocale(it).displayCountry
             }.getOrNull()
         }
     }

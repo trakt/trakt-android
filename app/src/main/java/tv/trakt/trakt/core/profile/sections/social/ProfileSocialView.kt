@@ -210,8 +210,6 @@ private fun ContentFilters(
                             maxLines = 1,
                             textAlign = TextAlign.Center,
                         )
-                    } else {
-                        null
                     }
                 },
                 onClick = { onFilterClick(filter) },

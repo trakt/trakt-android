@@ -133,7 +133,7 @@ internal class RichTextEditText(
 
         val editable = text
         if (editable != null) {
-            lines.fold(0) { lineStart, line ->
+            val _ = lines.fold(0) { lineStart, line ->
                 line.runs.fold(lineStart) { start, run ->
                     editable.setRunStyle(run.style, start, start + run.text.length)
                     start + run.text.length

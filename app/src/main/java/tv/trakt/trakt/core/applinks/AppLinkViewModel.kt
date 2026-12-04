@@ -34,7 +34,7 @@ import tv.trakt.trakt.core.summary.shows.usecases.GetShowDetailsUseCase
 import tv.trakt.trakt.core.userprofile.usecases.GetUserProfileDetailsUseCase
 import java.net.HttpURLConnection.HTTP_NOT_FOUND
 
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class AppLinkViewModel(
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getMovieDetailsUseCase: GetMovieDetailsUseCase,

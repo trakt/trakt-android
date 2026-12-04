@@ -15,7 +15,7 @@ import tv.trakt.trakt.core.featureflags.model.FeatureFlag
 import tv.trakt.trakt.core.featureflags.model.FeatureFlagPreview
 import tv.trakt.trakt.core.featureflags.usecases.FeatureFlagsUseCase
 
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class PreviewFeaturesViewModel(
     private val featureFlagsUseCase: FeatureFlagsUseCase,
 ) : ViewModel() {

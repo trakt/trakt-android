@@ -14,7 +14,7 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.settings.data.observeSettingsProfile
 
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class CommunitySettingsViewModel(
     private val sessionManager: SessionManager,
     private val analytics: Analytics,

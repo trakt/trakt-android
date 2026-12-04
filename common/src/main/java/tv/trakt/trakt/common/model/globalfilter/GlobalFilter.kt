@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
+import tv.trakt.trakt.common.helpers.extensions.countryLocale
 import tv.trakt.trakt.common.helpers.serializers.ImmutableListSerializer
 import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaMode
@@ -136,7 +137,7 @@ data class GlobalFilter(
             val AllLocales = entries
                 .flatMap { it.slug.split(',') }
                 .filterNot { it in defunctCountryCodes }
-                .map { code -> java.util.Locale("", code) }
+                .map { code -> countryLocale(code) }
                 .filter { it.country.isNotEmpty() }
                 .distinctBy { it.country }
                 .sortedBy { it.displayCountry }

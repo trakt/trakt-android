@@ -31,7 +31,7 @@ private const val NUDGE_ID = "bar"
 private const val NUDGE_DISMISSED_VALUE = "dismissed"
 
 @OptIn(FlowPreview::class)
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class SmartListNudgeViewModel(
     private val getSummaryUseCase: GetSmartListDraftsSummaryUseCase,
     private val dismissalsUseCase: SmartListDismissalsUseCase,

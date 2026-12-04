@@ -13,7 +13,7 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.core.main.model.MaintenanceMode
 import tv.trakt.trakt.core.main.usecases.MaintenanceModeUseCase
 
-@Suppress("UNCHECKED_CAST")
+@Suppress("UNCHECKED_CAST", "USELESS_CAST")
 internal class MaintenanceViewModel(
     private val maintenanceModeUseCase: MaintenanceModeUseCase,
     private val analytics: Analytics,
