@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -17,20 +16,17 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import kotlinx.collections.immutable.ImmutableList
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.recap.SeasonRecap
 import tv.trakt.trakt.common.model.recap.ShowRecapStory
-import tv.trakt.trakt.core.summary.lore.ui.LoreMarkdown
 import tv.trakt.trakt.core.summary.lore.ui.LoreSetup
 import tv.trakt.trakt.core.summary.lore.ui.LoreSource
 import tv.trakt.trakt.core.summary.lore.ui.LoreWorldView
 import tv.trakt.trakt.core.summary.recap.SeasonRecapState
+import tv.trakt.trakt.core.summary.recap.model.CaughtUp
 import tv.trakt.trakt.core.summary.recap.model.RecapTab
 import tv.trakt.trakt.core.summary.recap.model.splitRecapSummary
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -97,6 +93,7 @@ internal fun RecapView(
             )
             RecapTab.Story -> RecapStoryContent(
                 story = state.story,
+                caughtUp = caughtUp,
                 isVip = state.isVip,
                 onPersonClick = onPersonClick,
                 onVipClick = onVipClick,
@@ -194,6 +191,7 @@ private fun RecapTabContent(
 @Composable
 private fun RecapStoryContent(
     story: ShowRecapStory?,
+    caughtUp: CaughtUp,
     isVip: Boolean,
     onPersonClick: (SlugId) -> Unit,
     onVipClick: () -> Unit,
@@ -210,42 +208,23 @@ private fun RecapStoryContent(
         return
     }
 
-    Column(verticalArrangement = spacedBy(SectionSpace)) {
-        Text(
-            text = stringResource(R.string.text_recap_story_description),
-            color = TraktTheme.colors.textSecondary,
-            style = TraktTheme.typography.paragraphSmall,
-        )
+    val nextSeason = caughtUp.nextSeason
 
-        StorySegments(segments = story.segments)
+    Column(verticalArrangement = spacedBy(SectionSpace)) {
+        RecapStoryTimeline(
+            segments = story.segments,
+            seasons = caughtUp.seasons,
+            nextSeason = nextSeason,
+        )
 
         RecapPeopleView(
             lines = story.lines,
-            caption = stringResource(R.string.text_recap_at_the_finale),
+            caption = when (nextSeason) {
+                null -> stringResource(R.string.text_recap_at_the_finale)
+                else -> stringResource(R.string.text_recap_before_season, nextSeason)
+            },
             onPersonClick = onPersonClick,
         )
-    }
-}
-
-@Composable
-private fun StorySegments(segments: ImmutableList<ShowRecapStory.Segment>) {
-    Column(verticalArrangement = spacedBy(12.dp)) {
-        segments.forEach { segment ->
-            RecapCard {
-                Column(verticalArrangement = spacedBy(6.dp)) {
-                    Text(
-                        text = stringResource(R.string.text_season_number, segment.season),
-                        color = TraktTheme.colors.textPrimary,
-                        style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
-                    )
-                    LoreMarkdown(
-                        text = segment.text,
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.paragraphSmaller.copy(lineHeight = 1.4.em),
-                    )
-                }
-            }
-        }
     }
 }
 

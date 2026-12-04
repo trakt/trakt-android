@@ -12,7 +12,11 @@ internal object RecapPreviewData {
     val caughtUp = CaughtUp(
         season = 2,
         episodes = 10,
-        seasons = listOf(1, 2, 3),
+        seasons = persistentListOf(
+            CaughtUp.Season(number = 1, year = 2022, episodes = 9),
+            CaughtUp.Season(number = 2, year = 2025, episodes = 10),
+            CaughtUp.Season(number = 3, year = null, episodes = 10),
+        ),
     )
 
     val lines = persistentListOf(
@@ -89,7 +93,8 @@ internal object RecapPreviewData {
             ),
             ShowRecapStory.Segment(
                 season = 2,
-                text = "The innies fight back while the outies uncover what Lumon is really building.",
+                text = "The innies fight back while the outies uncover what Lumon is really building.\n\n" +
+                    "Mark's reintegration speeds up, and Helly's double life finally catches up with her.",
             ),
         ),
         lines = lines,

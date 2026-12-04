@@ -1,9 +1,11 @@
 package tv.trakt.trakt.core.summary.recap.usecases
 
+import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.data.local.RecapLocalSource
 import tv.trakt.trakt.common.data.remote.RecapRemoteSource
 import tv.trakt.trakt.common.data.remote.ShowsRemoteSource
+import tv.trakt.trakt.common.helpers.extensions.isTraktUnknown
 import tv.trakt.trakt.common.model.Season
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.fromDto
@@ -37,7 +39,13 @@ internal class GetSeasonRecapUseCase(
         return CaughtUp(
             season = latest.number,
             episodes = latest.airedEpisodes ?: 0,
-            seasons = seasons.map { it.number },
+            seasons = seasons.map {
+                CaughtUp.Season(
+                    number = it.number,
+                    year = it.firstAired?.takeUnless { date -> date.toInstant().isTraktUnknown() }?.year,
+                    episodes = it.airedEpisodes ?: 0,
+                )
+            }.toImmutableList(),
         )
     }
 

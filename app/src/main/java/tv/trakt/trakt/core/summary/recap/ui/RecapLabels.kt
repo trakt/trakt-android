@@ -18,7 +18,7 @@ internal fun recapProgressLabel(caughtUp: CaughtUp): String? {
     if (caughtUp.seasons.size < 2) return null
     return stringResource(
         R.string.text_recap_story_progress,
-        caughtUp.seasons.count { it <= caughtUp.season },
+        caughtUp.seasons.count { it.number <= caughtUp.season },
         caughtUp.seasons.size,
     )
 }
