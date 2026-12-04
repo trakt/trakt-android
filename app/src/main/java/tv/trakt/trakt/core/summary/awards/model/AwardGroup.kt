@@ -19,6 +19,12 @@ internal data class AwardGroup(
     val nominations: Int
         get() = entries.size
 
+    val years: List<Int>
+        get() = entries.map { it.year }.distinct().sortedDescending()
+
+    val edition: Int?
+        get() = entries.firstOrNull()?.edition
+
     val isPending: Boolean
         get() = entries.all { it.won == null }
 

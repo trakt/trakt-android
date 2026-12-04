@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
@@ -24,6 +26,8 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+private const val META_SEPARATOR = " · "
+
 @Composable
 internal fun AwardsView(
     groups: ImmutableList<AwardGroup>,
@@ -35,10 +39,22 @@ internal fun AwardsView(
         modifier = modifier,
     ) {
         groups.forEach { group ->
-            TraktHeader(
-                title = group.name,
-                subtitle = groupTally(group),
-            )
+            Row(
+                verticalAlignment = CenterVertically,
+                horizontalArrangement = spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                TraktHeader(
+                    title = group.name,
+                    subtitle = groupMeta(group),
+                    modifier = Modifier.weight(1F),
+                )
+                Text(
+                    text = groupTally(group),
+                    color = TraktTheme.colors.textSecondary,
+                    style = TraktTheme.typography.meta,
+                )
+            }
             RecapCard {
                 Column(verticalArrangement = spacedBy(12.dp)) {
                     group.entries.forEach { entry ->
@@ -54,11 +70,29 @@ internal fun AwardsView(
 }
 
 @Composable
-private fun groupTally(group: AwardGroup): String {
+private fun groupMeta(group: AwardGroup): String? {
+    val latest = group.years.firstOrNull() ?: return null
+    val first = group.years.last()
+    val edition = group.edition
     return when {
-        group.wins > 0 -> stringResource(R.string.text_award_tally_wins, group.wins, group.nominations)
-        group.isPending -> stringResource(R.string.text_award_tally_pending, group.nominations)
-        else -> nominationsLabel(group.nominations)
+        latest != first -> stringResource(R.string.text_award_year_range, first, latest)
+        edition != null -> listOf(ordinalLabel(edition), latest.toString()).joinToString(META_SEPARATOR)
+        else -> latest.toString()
+    }
+}
+
+@Composable
+private fun groupTally(group: AwardGroup): AnnotatedString {
+    val highlight = SpanStyle(color = TraktTheme.colors.awardWinner, fontWeight = W600)
+    return when {
+        group.wins > 0 -> highlightedStringResource(
+            id = R.string.text_award_tally_wins,
+            highlight = highlight,
+            group.wins,
+            group.nominations,
+        )
+        group.isPending -> AnnotatedString(stringResource(R.string.text_award_tally_pending, group.nominations))
+        else -> AnnotatedString(nominationsLabel(group.nominations))
     }
 }
 

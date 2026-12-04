@@ -55,7 +55,10 @@ internal fun MediaDetailsButtonsView(
                     title = awardsBadgeTitle(badge),
                     subtitle = awardsBadgeLabel(badge),
                     icon = R.drawable.ic_laurel,
-                    iconTint = if (badge.wins > 0) TraktTheme.colors.awardWinner else TraktTheme.colors.textSecondary,
+                    iconTint = when {
+                        badge.wins > 0 -> TraktTheme.colors.awardWinner
+                        else -> TraktTheme.colors.textPrimary
+                    },
                     onClick = onAwardsClick,
                     modifier = Modifier.fillMaxRowHeight(),
                 )
