@@ -10,6 +10,7 @@ import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.lists.ParentalGuideCategory
+import tv.trakt.trakt.common.networking.AwardDto
 import tv.trakt.trakt.common.networking.CalendarMediaDto
 import tv.trakt.trakt.common.networking.CastCrewDto
 import tv.trakt.trakt.common.networking.CommentDto
@@ -263,6 +264,13 @@ class MoviesRemoteSource(
             extended = "all",
         )
 
+        return response.body()
+    }
+
+    suspend fun getAwards(movieId: TraktId): List<AwardDto> {
+        val response = moviesApi.getMoviesAwards(
+            id = movieId.value.toString(),
+        )
         return response.body()
     }
 

@@ -124,6 +124,7 @@ internal class FirebaseAnalytics(
         const val RECAP_OPEN = "recap_open"
         const val RECAP_TAB = "recap_tab"
         const val RECAP_CHAPTER = "recap_chapter"
+        const val AWARDS_OPEN = "awards_open"
     }
 
     init {
@@ -168,6 +169,7 @@ internal class FirebaseAnalytics(
             RECAP_OPEN,
             RECAP_TAB,
             RECAP_CHAPTER,
+            AWARDS_OPEN,
         )
     }
 
@@ -550,6 +552,19 @@ internal class FirebaseAnalytics(
 
     override fun logRecapChapter() {
         firebaseAnalytics.logEvent(eventName(RECAP_CHAPTER), null)
+    }
+
+    override fun logAwardsOpen(
+        source: String,
+        type: String,
+    ) {
+        firebaseAnalytics.logEvent(
+            eventName(AWARDS_OPEN),
+            bundleOf(
+                PARAMETER_SOURCE to source,
+                PARAMETER_TYPE to type,
+            ),
+        )
     }
 
     override fun logLoreReveal(mediaType: String) {

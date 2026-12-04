@@ -88,6 +88,7 @@ internal object HalContract {
     const val EVENT_RECAP_OPEN = "recap.open"
     const val EVENT_RECAP_TAB = "recap.tab"
     const val EVENT_RECAP_CHAPTER = "recap.chapter"
+    const val EVENT_AWARDS = "media-action.awards"
     const val EVENT_MIXTAPE_OPEN = "mixtape.open"
     const val EVENT_MIXTAPE_PICK = "mixtape.pick"
     const val EVENT_MIXTAPE_NO_FITS = "mixtape.no-fits"

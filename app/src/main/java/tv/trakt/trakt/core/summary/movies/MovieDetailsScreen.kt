@@ -88,9 +88,12 @@ import tv.trakt.trakt.core.notes.ui.NotesSheet
 import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.share.ShareSheet
+import tv.trakt.trakt.core.summary.MediaDetailsButtonsView
+import tv.trakt.trakt.core.summary.awards.AwardsSheet
+import tv.trakt.trakt.core.summary.awards.AwardsState
+import tv.trakt.trakt.core.summary.awards.AwardsViewModel
 import tv.trakt.trakt.core.summary.livingposter.LivingPosterView
 import tv.trakt.trakt.core.summary.lore.MediaLoreState
-import tv.trakt.trakt.core.summary.lore.MediaLoreView
 import tv.trakt.trakt.core.summary.lore.MediaLoreViewModel
 import tv.trakt.trakt.core.summary.movies.features.actors.MovieActorsView
 import tv.trakt.trakt.core.summary.movies.features.comments.MovieCommentsView
@@ -103,6 +106,7 @@ import tv.trakt.trakt.core.summary.movies.features.sentiment.MovieSentimentView
 import tv.trakt.trakt.core.summary.movies.features.streaming.MovieStreamingsView
 import tv.trakt.trakt.core.summary.movies.features.trivia.MovieTriviaView
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
+import tv.trakt.trakt.core.summary.recap.SeasonRecapState
 import tv.trakt.trakt.core.summary.sentiment.model.MediaInsights
 import tv.trakt.trakt.core.summary.social.MediaSocialActivitySheet
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
@@ -126,6 +130,7 @@ internal fun MovieDetailsScreen(
     viewModel: MovieDetailsViewModel,
     notesViewModel: NotesViewModel,
     loreViewModel: MediaLoreViewModel,
+    awardsViewModel: AwardsViewModel,
     onMovieClick: ((Movie) -> Unit),
     onCommentsClick: ((Movie, CommentsFilter) -> Unit),
     onListClick: ((Movie, CustomList) -> Unit),
@@ -154,6 +159,7 @@ internal fun MovieDetailsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val notesState by notesViewModel.state.collectAsStateWithLifecycle()
     val loreState by loreViewModel.state.collectAsStateWithLifecycle()
+    val awardsState by awardsViewModel.state.collectAsStateWithLifecycle()
 
     val scope = rememberCoroutineScope()
     var notesSheet by remember { mutableStateOf(false) }
@@ -165,6 +171,7 @@ internal fun MovieDetailsScreen(
     var dateSheet by remember { mutableStateOf(false) }
     var shareSheet by remember { mutableStateOf(false) }
     var coverImageSheet by remember { mutableStateOf<Movie?>(null) }
+    var awardsSheet by remember { mutableStateOf(false) }
     var socialActivitySheet by remember { mutableStateOf<ImmutableList<MediaSocialActivity>?>(null) }
 
     DisposableEffect(Unit) {
@@ -267,6 +274,11 @@ internal fun MovieDetailsScreen(
             state.movie?.let { movie ->
                 onTriviaClick(movie)
             }
+        },
+        awardsState = awardsState,
+        onAwardsClick = {
+            awardsViewModel.onOpen()
+            awardsSheet = true
         },
         loreState = loreState,
         onLoreClick = {
@@ -424,6 +436,16 @@ internal fun MovieDetailsScreen(
         onDismiss = { shareSheet = false },
     )
 
+    AwardsSheet(
+        active = awardsSheet,
+        groups = awardsState.groups,
+        mediaTitle = state.movie?.title.orEmpty(),
+        onPersonClick = { slug ->
+            state.movie?.let { onPersonLinkClick?.invoke(it, slug) }
+        },
+        onDismiss = { awardsSheet = false },
+    )
+
     MediaSocialActivitySheet(
         activity = socialActivitySheet,
         recommendedByPath = state.movie?.let { "/movies/${it.ids.slug.value}" },
@@ -491,6 +513,7 @@ internal fun MovieDetailsScreen(
 internal fun MovieDetailsContent(
     state: MovieDetailsState,
     loreState: MediaLoreState,
+    awardsState: AwardsState = AwardsState(),
     modifier: Modifier = Modifier,
     onMovieClick: ((Movie) -> Unit)? = null,
     onTrackClick: (() -> Unit)? = null,
@@ -518,6 +541,7 @@ internal fun MovieDetailsContent(
     onVipClick: ((VipUpsellSource) -> Unit)? = null,
     onTriviaClick: (() -> Unit)? = null,
     onLoreClick: (() -> Unit)? = null,
+    onAwardsClick: (() -> Unit)? = null,
     onPersonLinkClick: ((SlugId) -> Unit)? = null,
     onSentimentClick: ((MediaInsights) -> Unit)? = null,
     onAllStreamingsClick: (() -> Unit)? = null,
@@ -701,9 +725,13 @@ internal fun MovieDetailsContent(
                 }
 
                 item {
-                    MediaLoreView(
-                        state = loreState,
-                        onClick = { onLoreClick?.invoke() },
+                    MediaDetailsButtonsView(
+                        awardsState = awardsState,
+                        loreState = loreState,
+                        recapState = SeasonRecapState(),
+                        onAwardsClick = { onAwardsClick?.invoke() },
+                        onLoreClick = { onLoreClick?.invoke() },
+                        onRecapClick = {},
                         modifier = Modifier
                             .alpha(ratingAlphaMask)
                             .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
@@ -712,7 +740,7 @@ internal fun MovieDetailsContent(
 
                 if (!previewMode) {
                     val showStreamings = (state.user != null) && isReleased
-                    val sectionGap = if (loreState.visible) 16.dp else 24.dp
+                    val sectionGap = if (awardsState.visible || loreState.visible) 16.dp else 24.dp
 
                     if (showStreamings) {
                         item {

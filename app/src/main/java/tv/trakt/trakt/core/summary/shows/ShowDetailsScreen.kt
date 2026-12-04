@@ -93,13 +93,15 @@ import tv.trakt.trakt.core.notes.ui.NotesSheet
 import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.share.ShareSheet
+import tv.trakt.trakt.core.summary.MediaDetailsButtonsView
+import tv.trakt.trakt.core.summary.awards.AwardsSheet
+import tv.trakt.trakt.core.summary.awards.AwardsState
+import tv.trakt.trakt.core.summary.awards.AwardsViewModel
 import tv.trakt.trakt.core.summary.livingposter.LivingPosterView
 import tv.trakt.trakt.core.summary.lore.MediaLoreState
-import tv.trakt.trakt.core.summary.lore.MediaLoreView
 import tv.trakt.trakt.core.summary.lore.MediaLoreViewModel
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.recap.SeasonRecapState
-import tv.trakt.trakt.core.summary.recap.SeasonRecapView
 import tv.trakt.trakt.core.summary.recap.SeasonRecapViewModel
 import tv.trakt.trakt.core.summary.sentiment.model.MediaInsights
 import tv.trakt.trakt.core.summary.shows.features.actors.ShowActorsView
@@ -139,6 +141,7 @@ internal fun ShowDetailsScreen(
     notesViewModel: NotesViewModel,
     loreViewModel: MediaLoreViewModel,
     recapViewModel: SeasonRecapViewModel,
+    awardsViewModel: AwardsViewModel,
     onShowClick: ((Show) -> Unit),
     onEpisodeClick: (showId: TraktId, episode: Episode) -> Unit,
     onCommentsClick: ((Show, CommentsFilter) -> Unit),
@@ -171,6 +174,7 @@ internal fun ShowDetailsScreen(
     val notesState by notesViewModel.state.collectAsStateWithLifecycle()
     val loreState by loreViewModel.state.collectAsStateWithLifecycle()
     val recapState by recapViewModel.state.collectAsStateWithLifecycle()
+    val awardsState by awardsViewModel.state.collectAsStateWithLifecycle()
 
     val scope = rememberCoroutineScope()
     var notesSheet by remember { mutableStateOf(false) }
@@ -185,6 +189,7 @@ internal fun ShowDetailsScreen(
     var dateSheet by remember { mutableStateOf(false to false) }
     var shareSheet by remember { mutableStateOf(false) }
     var coverImageSheet by remember { mutableStateOf<Show?>(null) }
+    var awardsSheet by remember { mutableStateOf(false) }
     var socialActivitySheet by remember { mutableStateOf<ImmutableList<MediaSocialActivity>?>(null) }
 
     DisposableEffect(Unit) {
@@ -290,6 +295,11 @@ internal fun ShowDetailsScreen(
             state.show?.let { show ->
                 onTriviaClick?.invoke(show)
             }
+        },
+        awardsState = awardsState,
+        onAwardsClick = {
+            awardsViewModel.onOpen()
+            awardsSheet = true
         },
         recapState = recapState,
         onRecapClick = {
@@ -516,6 +526,16 @@ internal fun ShowDetailsScreen(
         onDismiss = { shareSheet = false },
     )
 
+    AwardsSheet(
+        active = awardsSheet,
+        groups = awardsState.groups,
+        mediaTitle = state.show?.title.orEmpty(),
+        onPersonClick = { slug ->
+            state.show?.let { onPersonLinkClick?.invoke(it, slug) }
+        },
+        onDismiss = { awardsSheet = false },
+    )
+
     MediaSocialActivitySheet(
         activity = socialActivitySheet,
         recommendedByPath = state.show?.let { "/shows/${it.ids.slug.value}" },
@@ -591,6 +611,7 @@ internal fun ShowDetailsContent(
     state: ShowDetailsState,
     loreState: MediaLoreState = MediaLoreState(),
     recapState: SeasonRecapState = SeasonRecapState(),
+    awardsState: AwardsState = AwardsState(),
     modifier: Modifier = Modifier,
     onShowClick: ((Show) -> Unit)? = null,
     onEpisodeClick: ((Episode) -> Unit)? = null,
@@ -618,6 +639,7 @@ internal fun ShowDetailsContent(
     onTriviaClick: (() -> Unit)? = null,
     onLoreClick: (() -> Unit)? = null,
     onRecapClick: (() -> Unit)? = null,
+    onAwardsClick: (() -> Unit)? = null,
     onPersonLinkClick: ((SlugId) -> Unit)? = null,
     onSentimentClick: ((MediaInsights) -> Unit)? = null,
     onAllSeasonsClick: ((Show, Int?) -> Unit)? = null,
@@ -812,19 +834,13 @@ internal fun ShowDetailsContent(
                 }
 
                 item {
-                    MediaLoreView(
-                        state = loreState,
-                        onClick = { onLoreClick?.invoke() },
-                        modifier = Modifier
-                            .alpha(ratingAlphaMask)
-                            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
-                    )
-                }
-
-                item {
-                    SeasonRecapView(
-                        state = recapState,
-                        onClick = { onRecapClick?.invoke() },
+                    MediaDetailsButtonsView(
+                        awardsState = awardsState,
+                        loreState = loreState,
+                        recapState = recapState,
+                        onAwardsClick = { onAwardsClick?.invoke() },
+                        onLoreClick = { onLoreClick?.invoke() },
+                        onRecapClick = { onRecapClick?.invoke() },
                         modifier = Modifier
                             .alpha(ratingAlphaMask)
                             .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
@@ -833,7 +849,8 @@ internal fun ShowDetailsContent(
 
                 if (!previewMode) {
                     val showStreamings = (state.user != null) && isReleased
-                    val sectionGap = if (loreState.visible || recapState.visible) 16.dp else 24.dp
+                    val buttonsVisible = awardsState.visible || loreState.visible || recapState.visible
+                    val sectionGap = if (buttonsVisible) 16.dp else 24.dp
 
                     if (showStreamings) {
                         item {

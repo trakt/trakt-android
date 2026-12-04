@@ -79,6 +79,7 @@ import tv.trakt.trakt.core.settings.di.settingsModule
 import tv.trakt.trakt.core.share.di.shareModule
 import tv.trakt.trakt.core.shows.di.showsModule
 import tv.trakt.trakt.core.streamings.di.allStreamingsModule
+import tv.trakt.trakt.core.summary.awards.di.awardsModule
 import tv.trakt.trakt.core.summary.credits.di.allCreditsModule
 import tv.trakt.trakt.core.summary.episodes.di.episodeDetailsModule
 import tv.trakt.trakt.core.summary.history.di.mediaHistoryModule
@@ -186,6 +187,7 @@ internal class TraktApplication : Application() {
                 livingPosterModule,
                 loreModule,
                 recapModule,
+                awardsModule,
                 vipVeteranModule,
                 sentimentModule,
                 allCreditsModule,

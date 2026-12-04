@@ -17,10 +17,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W500
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -46,6 +48,8 @@ internal fun LoreButton(
     modifier: Modifier = Modifier,
     title: String = stringResource(R.string.button_text_before_you_watch),
     @DrawableRes icon: Int = R.drawable.ic_book,
+    iconTint: Color = TraktTheme.colors.textPrimary,
+    iconSize: Dp = ButtonIconSize,
 ) {
     Row(
         verticalAlignment = CenterVertically,
@@ -63,8 +67,8 @@ internal fun LoreButton(
         Icon(
             painter = painterResource(icon),
             contentDescription = null,
-            tint = TraktTheme.colors.textPrimary,
-            modifier = Modifier.size(ButtonIconSize),
+            tint = iconTint,
+            modifier = Modifier.size(iconSize),
         )
 
         Column(

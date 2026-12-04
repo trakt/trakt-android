@@ -66,6 +66,9 @@ internal fun NavGraphBuilder.showDetailsScreen(
             recapViewModel = koinViewModel(
                 parameters = { parametersOf(showId) },
             ),
+            awardsViewModel = koinViewModel(
+                parameters = { parametersOf(MediaType.Show, showId) },
+            ),
             onShowClick = { onNavigateToShow(it.ids.trakt) },
             onEpisodeClick = { showId, episode -> onNavigateToEpisode(showId, episode) },
             onCommentsClick = { show, filter ->

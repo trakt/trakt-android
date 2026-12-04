@@ -320,6 +320,16 @@ interface Analytics {
     fun logRecapChapter()
 
     /**
+     * Logs opening the awards screen of a title.
+     * @param source What opened it (chip).
+     * @param type The details media type (movie, show).
+     */
+    fun logAwardsOpen(
+        source: String,
+        type: String,
+    )
+
+    /**
      * Logs toggling the seasonal theme and its discover filters.
      * @param id The seasonal theme id (halloween, christmas).
      * @param enabled Whether the seasonal theme is now on.

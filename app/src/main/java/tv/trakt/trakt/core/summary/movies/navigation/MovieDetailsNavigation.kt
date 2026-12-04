@@ -59,6 +59,9 @@ internal fun NavGraphBuilder.movieDetailsScreen(
             loreViewModel = koinViewModel(
                 parameters = { parametersOf(MediaType.Movie, movieId) },
             ),
+            awardsViewModel = koinViewModel(
+                parameters = { parametersOf(MediaType.Movie, movieId) },
+            ),
             onMovieClick = { onNavigateToMovie(it.ids.trakt) },
             onCommentsClick = { movie, filter ->
                 onNavigateToComments(movie, filter)
