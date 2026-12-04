@@ -122,7 +122,7 @@ internal class SeasonRecapViewModel(
 
                 val story = when {
                     user.isAnyVip && recap?.hasStory == true -> {
-                        getRecapUseCase.getStory(showId, caughtUp.season)
+                        loadStory(caughtUp.season)
                     }
                     else -> {
                         null
@@ -137,6 +137,17 @@ internal class SeasonRecapViewModel(
             } finally {
                 loadingState.update { Done }
             }
+        }
+    }
+
+    private suspend fun loadStory(season: Int): ShowRecapStory? {
+        return try {
+            getRecapUseCase.getStory(showId, season)
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+            null
         }
     }
 
