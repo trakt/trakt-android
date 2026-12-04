@@ -2,10 +2,11 @@ package tv.trakt.trakt.core.summary.awards.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,10 +14,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,6 +40,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -61,6 +66,7 @@ private val SelectedDotSize = 12.dp
 private val TrackHeight = 24.dp
 private val LabelRowHeight = 16.dp
 private val MilestoneMaxWidth = 180.dp
+private val MinPointSpacing = 36.dp
 
 @Composable
 internal fun PersonAwardsTimelineView(
@@ -147,34 +153,64 @@ private fun TimelineTrack(
     val nomineeColor = TraktTheme.colors.textSecondary
     val axisColor = TraktTheme.colors.chipContainer
     val dimmed = selectedYear != null
+    val scrollState = rememberScrollState()
+    val minGap = remember(timeline) {
+        timeline.years.zipWithNext { a, b -> b.x - a.x }.minOrNull()
+    }
 
+    LaunchedEffect(scrollState.maxValue) {
+        scrollState.scrollTo(scrollState.maxValue)
+    }
+
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val trackWidth = when {
+            minGap == null || minGap <= 0F -> maxWidth
+            else -> max(maxWidth, MinPointSpacing / minGap)
+        }
+
+        Box(
+            modifier = Modifier
+                .horizontalScroll(scrollState, enabled = timeline.isScrubbable)
+                .width(trackWidth)
+                .then(
+                    if (timeline.isScrubbable) {
+                        Modifier.pointerInput(timeline, rtl) {
+                            detectTapGestures { offset ->
+                                val ratio = (offset.x / size.width).coerceIn(0F, 1F)
+                                val year = timeline.nearestYear(if (rtl) 1F - ratio else ratio)?.year
+                                onSelect(if (year == selectedYear) null else year)
+                            }
+                        }
+                    } else {
+                        Modifier
+                    },
+                ),
+        ) {
+            TimelineTrackContent(
+                timeline = timeline,
+                selectedYear = selectedYear,
+                dimmed = dimmed,
+                rtl = rtl,
+                onMediaClick = onMediaClick,
+            )
+        }
+    }
+}
+
+@Composable
+private fun TimelineTrackContent(
+    timeline: AwardTimeline,
+    selectedYear: Int?,
+    dimmed: Boolean,
+    rtl: Boolean,
+    onMediaClick: (AwardMedia) -> Unit,
+) {
+    val wonColor = TraktTheme.colors.awardWinner
+    val nomineeColor = TraktTheme.colors.textSecondary
+    val axisColor = TraktTheme.colors.chipContainer
     Column(
         verticalArrangement = spacedBy(4.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (timeline.isScrubbable) {
-                    Modifier.pointerInput(timeline, rtl) {
-                        awaitEachGesture {
-                            fun select(x: Float) {
-                                val ratio = (x / size.width).coerceIn(0F, 1F)
-                                onSelect(timeline.nearestYear(if (rtl) 1F - ratio else ratio)?.year)
-                            }
-                            val down = awaitFirstDown()
-                            select(down.position.x)
-                            do {
-                                val event = awaitPointerEvent()
-                                event.changes.forEach {
-                                    select(it.position.x)
-                                    it.consume()
-                                }
-                            } while (event.changes.any { it.pressed })
-                        }
-                    }
-                } else {
-                    Modifier
-                },
-            ),
+        modifier = Modifier.fillMaxWidth(),
     ) {
         timeline.milestones.firstOrNull { !it.isBelow }?.let {
             ClampedAtFraction(x = it.x, height = null) {
