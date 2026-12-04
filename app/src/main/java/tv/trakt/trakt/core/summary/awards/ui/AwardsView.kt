@@ -17,11 +17,15 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.SlugId
+import tv.trakt.trakt.common.model.awards.AwardCeremonyKey
 import tv.trakt.trakt.common.model.awards.AwardEntry
 import tv.trakt.trakt.core.summary.awards.model.AwardGroup
 import tv.trakt.trakt.core.summary.recap.ui.RecapCard
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -148,4 +152,63 @@ private fun AwardTag(won: Boolean?) {
             .background(TraktTheme.colors.chipContainer, RoundedCornerShape(percent = 50))
             .padding(horizontal = 10.dp, vertical = 4.dp),
     )
+}
+
+private fun previewEntry(
+    ceremony: AwardCeremonyKey,
+    ceremonyName: String,
+    category: String,
+    year: Int,
+    won: Boolean?,
+    edition: Int? = null,
+    personName: String? = null,
+) = AwardEntry(
+    ceremonySlug = ceremony.name,
+    ceremonyName = ceremonyName,
+    ceremony = ceremony,
+    edition = edition,
+    category = category,
+    year = year,
+    won = won,
+    personSlug = personName?.let { SlugId(it.lowercase().replace(" ", "-")) },
+    personName = personName,
+)
+
+private val PreviewGroups = AwardGroup.fromEntries(
+    listOf(
+        previewEntry(AwardCeremonyKey.Oscars, "Academy Awards", "Best Picture", 2002, won = true, edition = 74),
+        previewEntry(
+            AwardCeremonyKey.Oscars,
+            "Academy Awards",
+            "Best Cinematography",
+            2002,
+            won = true,
+            edition = 74,
+            personName = "Andrew Lesnie",
+        ),
+        previewEntry(
+            AwardCeremonyKey.Oscars,
+            "Academy Awards",
+            "Best Director",
+            2002,
+            won = false,
+            edition = 74,
+            personName = "Peter Jackson",
+        ),
+        previewEntry(AwardCeremonyKey.Cannes, "Cannes Film Festival", "Palme d'Or", 1998, won = false),
+        previewEntry(AwardCeremonyKey.Cannes, "Cannes Film Festival", "Grand Prix", 2002, won = false),
+        previewEntry(AwardCeremonyKey.GoldenGlobes, "Golden Globe Awards", "Best Motion Picture", 2027, won = null),
+    ),
+).toImmutableList()
+
+@PreviewTraktLightDark
+@Composable
+private fun Preview() {
+    TraktThemePreview {
+        AwardsView(
+            groups = PreviewGroups,
+            onPersonClick = {},
+            modifier = Modifier.padding(16.dp),
+        )
+    }
 }
