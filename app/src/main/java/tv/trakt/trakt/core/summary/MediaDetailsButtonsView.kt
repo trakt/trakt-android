@@ -18,12 +18,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.core.summary.awards.AwardsState
 import tv.trakt.trakt.core.summary.awards.ui.awardsBadgeLabel
+import tv.trakt.trakt.core.summary.awards.ui.awardsBadgeTitle
 import tv.trakt.trakt.core.summary.lore.MediaLoreState
 import tv.trakt.trakt.core.summary.lore.ui.LoreButton
 import tv.trakt.trakt.core.summary.lore.ui.earlierTitlesLabel
 import tv.trakt.trakt.core.summary.recap.SeasonRecapState
 import tv.trakt.trakt.core.summary.recap.ui.recapScopeLabel
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
 internal fun MediaDetailsButtonsView(
@@ -50,9 +52,10 @@ internal fun MediaDetailsButtonsView(
             val badge = awardsState.badge
             if (awardsState.visible && badge != null) {
                 LoreButton(
-                    title = stringResource(R.string.header_smart_list_awards),
+                    title = awardsBadgeTitle(badge),
                     subtitle = awardsBadgeLabel(badge),
-                    icon = R.drawable.ic_stars,
+                    icon = R.drawable.ic_laurel,
+                    iconTint = if (badge.wins > 0) TraktTheme.colors.awardWinner else TraktTheme.colors.textSecondary,
                     onClick = onAwardsClick,
                     modifier = Modifier.fillMaxRowHeight(),
                 )
