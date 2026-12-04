@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -165,9 +166,11 @@ internal fun LorePreviouslyView(
 }
 
 @Composable
-private fun LoreTimelineItem(
+internal fun LoreTimelineItem(
     hasNext: Boolean,
     node: @Composable () -> Unit,
+    nodeWidth: Dp = TimelineWidth,
+    lineTop: Dp = 0.dp,
     content: @Composable () -> Unit,
 ) {
     val gap = if (hasNext) ItemGap else 0.dp
@@ -181,12 +184,13 @@ private fun LoreTimelineItem(
         Box(
             contentAlignment = Alignment.TopCenter,
             modifier = Modifier
-                .width(TimelineWidth)
+                .width(nodeWidth)
                 .fillMaxHeight(),
         ) {
             if (hasNext) {
                 Box(
                     modifier = Modifier
+                        .padding(top = lineTop)
                         .fillMaxHeight()
                         .width(LineWidth)
                         .background(TraktTheme.colors.accent),

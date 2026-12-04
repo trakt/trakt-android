@@ -112,6 +112,8 @@ import tv.trakt.trakt.core.summary.people.all.allPersonCreditsScreen
 import tv.trakt.trakt.core.summary.people.all.navigateToAllPersonCredits
 import tv.trakt.trakt.core.summary.people.navigation.navigateToPerson
 import tv.trakt.trakt.core.summary.people.navigation.personDetailsScreen
+import tv.trakt.trakt.core.summary.recap.navigation.navigateToRecap
+import tv.trakt.trakt.core.summary.recap.navigation.recapScreen
 import tv.trakt.trakt.core.summary.sentiment.navigation.navigateToSentiment
 import tv.trakt.trakt.core.summary.sentiment.navigation.sentimentScreen
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.navigation.allShowSeasonsScreen
@@ -323,6 +325,13 @@ internal fun NavGraphBuilder.showsScreens(
                     mediaType = Show,
                     mediaTitle = show.title,
                     mediaImage = show.images?.getFanartUrl(),
+                )
+            },
+            onNavigateToRecap = { show ->
+                navigateToRecap(
+                    showId = show.ids.trakt,
+                    showTitle = show.title,
+                    showImage = show.images?.getFanartUrl(),
                 )
             },
             onNavigateToSentiment = { show, insights ->
@@ -971,6 +980,22 @@ internal fun NavGraphBuilder.loreScreens(controller: NavHostController) {
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToList = { navigateToListDetails(it) },
+            onNavigateVip = { navigateToBilling(source = it) },
+            onNavigateBack = { popBackStack() },
+        )
+    }
+}
+
+internal fun NavGraphBuilder.recapScreens(controller: NavHostController) {
+    with(controller) {
+        recapScreen(
+            onNavigateToPerson = { slug, recap ->
+                navigateToPerson(
+                    personSlug = slug,
+                    sourceMediaId = TraktId(recap.showId),
+                    backdropUrl = recap.showImage,
+                )
+            },
             onNavigateVip = { navigateToBilling(source = it) },
             onNavigateBack = { popBackStack() },
         )

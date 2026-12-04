@@ -148,7 +148,7 @@ private fun LoreContent(
         ScrollableBackdropImage(
             scrollState = scrollState,
             imageUrl = mediaImage,
-            imageAlpha = 0.65F,
+            imageAlpha = 0.55F,
         )
 
         Column(

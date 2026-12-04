@@ -220,6 +220,18 @@ internal class DebugAnalytics(
         Timber.d("logLoreTab: mediaType=%s, tab=%s", mediaType, tab)
     }
 
+    override fun logRecapOpen() {
+        Timber.d("logRecapOpen")
+    }
+
+    override fun logRecapTab(tab: String) {
+        Timber.d("logRecapTab: tab=%s", tab)
+    }
+
+    override fun logRecapChapter() {
+        Timber.d("logRecapChapter")
+    }
+
     override fun logLoreReveal(mediaType: String) {
         Timber.d("logLoreReveal: mediaType=%s", mediaType)
     }

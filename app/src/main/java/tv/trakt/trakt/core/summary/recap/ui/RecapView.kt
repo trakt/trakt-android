@@ -1,0 +1,285 @@
+package tv.trakt.trakt.core.summary.recap.ui
+
+import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.common.model.SlugId
+import tv.trakt.trakt.common.model.recap.SeasonRecap
+import tv.trakt.trakt.common.model.recap.ShowRecapStory
+import tv.trakt.trakt.core.summary.lore.ui.LoreSetup
+import tv.trakt.trakt.core.summary.lore.ui.LoreSource
+import tv.trakt.trakt.core.summary.lore.ui.LoreWorldView
+import tv.trakt.trakt.core.summary.recap.SeasonRecapState
+import tv.trakt.trakt.core.summary.recap.model.CaughtUp
+import tv.trakt.trakt.core.summary.recap.model.RecapTab
+import tv.trakt.trakt.core.summary.recap.model.splitRecapSummary
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
+import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.chips.FilterChip
+import tv.trakt.trakt.ui.components.chips.FilterChipGroup
+import tv.trakt.trakt.ui.components.vip.VipBanner
+import tv.trakt.trakt.ui.components.vip.onUpsellSeen
+import tv.trakt.trakt.ui.theme.TraktTheme
+
+private val SectionSpace = 28.dp
+
+@Composable
+internal fun RecapView(
+    state: SeasonRecapState,
+    onTabClick: (RecapTab) -> Unit,
+    onChapterOpen: () -> Unit,
+    onPersonClick: (SlugId) -> Unit,
+    onVipClick: () -> Unit,
+    onVipSeen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val recap = state.recap
+    val caughtUp = state.caughtUp
+    val tab = if (state.hasTabs) state.tab else RecapTab.Recap
+
+    if (recap != null && caughtUp != null) {
+        Column(
+            verticalArrangement = spacedBy(12.dp),
+            modifier = modifier,
+        ) {
+            if (state.hasTabs || !state.isVip) {
+                RecapTabs(
+                    selected = tab,
+                    vip = state.isVip,
+                    onTabClick = onTabClick,
+                )
+            }
+
+            RecapProgressView(
+                caughtUp = caughtUp,
+                recap = recap,
+                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
+            )
+
+            when (tab) {
+                RecapTab.Recap -> RecapTabContent(
+                    recap = recap,
+                    isVip = state.isVip,
+                    onChapterOpen = onChapterOpen,
+                    onPersonClick = onPersonClick,
+                    onVipClick = onVipClick,
+                    onVipSeen = onVipSeen,
+                )
+                RecapTab.Story -> RecapStoryContent(
+                    story = state.story,
+                    caughtUp = caughtUp,
+                    isVip = state.isVip,
+                    onPersonClick = onPersonClick,
+                    onVipClick = onVipClick,
+                    onVipSeen = onVipSeen,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecapTabs(
+    selected: RecapTab,
+    vip: Boolean,
+    onTabClick: (RecapTab) -> Unit,
+) {
+    FilterChipGroup(
+        paddingVertical = PaddingValues(0.dp),
+    ) {
+        RecapTab.entries.forEach { tab ->
+            FilterChip(
+                selected = tab == selected,
+                text = stringResource(
+                    when (tab) {
+                        RecapTab.Recap -> R.string.tab_text_season_recap
+                        RecapTab.Story -> R.string.tab_text_recap_story
+                    },
+                ),
+                height = 32.dp,
+                leadingAlwaysVisible = true,
+                leadingContent = when {
+                    tab == RecapTab.Story && !vip -> {
+                        {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_crown),
+                                contentDescription = null,
+                                tint = when {
+                                    tab == selected -> TraktTheme.colors.textPrimaryOnAccent
+                                    else -> TraktTheme.colors.textPrimary
+                                },
+                                modifier = Modifier
+                                    .size(15.dp)
+                                    .graphicsLayer { translationY = -1.dp.toPx() },
+                            )
+                        }
+                    }
+                    else -> {
+                        null
+                    }
+                },
+                onClick = { onTabClick(tab) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun RecapTabContent(
+    recap: SeasonRecap,
+    isVip: Boolean,
+    onChapterOpen: () -> Unit,
+    onPersonClick: (SlugId) -> Unit,
+    onVipClick: () -> Unit,
+    onVipSeen: () -> Unit,
+) {
+    val summary = remember(recap.summary) { splitRecapSummary(recap.summary) }
+
+    Column(verticalArrangement = spacedBy(SectionSpace)) {
+        LoreSetup(lines = summary)
+
+        if (recap.keyPoints.isNotEmpty()) {
+            LoreWorldView(
+                points = recap.keyPoints,
+                title = stringResource(R.string.header_recap_key_moments),
+            )
+        }
+
+        RecapPeopleView(
+            lines = recap.lines,
+            caption = stringResource(R.string.text_recap_at_the_finale),
+            onPersonClick = onPersonClick,
+        )
+
+        if (!isVip || recap.chapters.isNotEmpty()) {
+            RecapChaptersView(
+                chapters = recap.chapters,
+                isVip = isVip,
+                onChapterOpen = onChapterOpen,
+                onVipClick = onVipClick,
+                onVipSeen = onVipSeen,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+        }
+
+        recap.attribution?.let { LoreSource(attribution = it) }
+    }
+}
+
+@Composable
+private fun RecapStoryContent(
+    story: ShowRecapStory?,
+    caughtUp: CaughtUp,
+    isVip: Boolean,
+    onPersonClick: (SlugId) -> Unit,
+    onVipClick: () -> Unit,
+    onVipSeen: () -> Unit,
+) {
+    if (!isVip || story == null) {
+        VipBanner(
+            description = stringResource(R.string.text_recap_upsell_story),
+            onClick = onVipClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .onUpsellSeen(onVipSeen),
+        )
+    } else {
+        val nextSeason = caughtUp.nextSeason
+
+        Column(verticalArrangement = spacedBy(SectionSpace)) {
+            RecapStoryTimeline(
+                segments = story.segments,
+                seasons = caughtUp.seasons,
+                nextSeason = nextSeason,
+            )
+
+            RecapPeopleView(
+                lines = story.lines,
+                caption = when (nextSeason) {
+                    null -> stringResource(R.string.text_recap_at_the_finale)
+                    else -> stringResource(R.string.text_recap_before_season, nextSeason)
+                },
+                onPersonClick = onPersonClick,
+            )
+        }
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun Preview() {
+    TraktThemePreview {
+        RecapView(
+            state = SeasonRecapState(
+                enabled = true,
+                user = PreviewData.user1.copy(isVip = true),
+                caughtUp = RecapPreviewData.caughtUp,
+                recap = RecapPreviewData.recap,
+                story = RecapPreviewData.story,
+            ),
+            onTabClick = {},
+            onChapterOpen = {},
+            onPersonClick = {},
+            onVipClick = {},
+            onVipSeen = {},
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun LockedPreview() {
+    TraktThemePreview {
+        RecapView(
+            state = SeasonRecapState(
+                enabled = true,
+                user = PreviewData.user1,
+                caughtUp = RecapPreviewData.caughtUp,
+                recap = RecapPreviewData.recap,
+            ),
+            onTabClick = {},
+            onChapterOpen = {},
+            onPersonClick = {},
+            onVipClick = {},
+            onVipSeen = {},
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun StoryPreview() {
+    TraktThemePreview {
+        RecapView(
+            state = SeasonRecapState(
+                enabled = true,
+                user = PreviewData.user1.copy(isVip = true),
+                caughtUp = RecapPreviewData.caughtUp,
+                recap = RecapPreviewData.recap,
+                story = RecapPreviewData.story,
+                tab = RecapTab.Story,
+            ),
+            onTabClick = {},
+            onChapterOpen = {},
+            onPersonClick = {},
+            onVipClick = {},
+            onVipSeen = {},
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}

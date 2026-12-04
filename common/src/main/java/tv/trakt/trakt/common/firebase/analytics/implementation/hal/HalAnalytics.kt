@@ -43,6 +43,9 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MOVIE_LORE_TAB
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MUTE_SHARER
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_PAGE_VIEW
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_CHAPTER
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_OPEN
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_TAB
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_REPORT
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_REPORT_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SEARCH
@@ -321,6 +324,18 @@ internal class HalAnalytics(
 
     override fun logLoreReveal(mediaType: String) {
         events.track(if (mediaType.isShow()) EVENT_SHOW_LORE_REVEAL else EVENT_MOVIE_LORE_REVEAL)
+    }
+
+    override fun logRecapOpen() {
+        events.track(EVENT_RECAP_OPEN)
+    }
+
+    override fun logRecapTab(tab: String) {
+        events.track(EVENT_RECAP_TAB, dims = mapOf(DIM_TAB to tab))
+    }
+
+    override fun logRecapChapter() {
+        events.track(EVENT_RECAP_CHAPTER)
     }
 
     private fun String.isShow(): Boolean = halMediaMode(this) == "show"

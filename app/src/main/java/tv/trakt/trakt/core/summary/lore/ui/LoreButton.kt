@@ -1,5 +1,6 @@
 package tv.trakt.trakt.core.summary.lore.ui
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.spacedBy
@@ -31,19 +32,20 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private val ButtonShape = RoundedCornerShape(percent = 50)
 private val ButtonPadding = PaddingValues(
     start = 15.dp,
-    end = 8.dp,
+    end = 15.dp,
     top = 7.dp,
     bottom = 7.dp,
 )
 private val ButtonMinHeight = 38.dp
 private val ButtonIconSize = 18.dp
-private val ChevronIconSize = 16.dp
 
 @Composable
 internal fun LoreButton(
     subtitle: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    title: String = stringResource(R.string.button_text_before_you_watch),
+    @DrawableRes icon: Int = R.drawable.ic_book,
 ) {
     Row(
         verticalAlignment = CenterVertically,
@@ -59,7 +61,7 @@ internal fun LoreButton(
             .padding(ButtonPadding),
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_book),
+            painter = painterResource(icon),
             contentDescription = null,
             tint = TraktTheme.colors.textPrimary,
             modifier = Modifier.size(ButtonIconSize),
@@ -69,7 +71,7 @@ internal fun LoreButton(
             verticalArrangement = spacedBy(1.dp),
         ) {
             Text(
-                text = stringResource(R.string.button_text_before_you_watch),
+                text = title,
                 color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.buttonTertiary,
                 maxLines = 1,
@@ -88,13 +90,6 @@ internal fun LoreButton(
                 )
             }
         }
-
-        Icon(
-            painter = painterResource(R.drawable.ic_chevron_right),
-            contentDescription = null,
-            tint = TraktTheme.colors.textSecondary,
-            modifier = Modifier.size(ChevronIconSize),
-        )
     }
 }
 

@@ -65,6 +65,7 @@ internal fun MainNavHost(
         mediaHistoryScreens(navController)
         triviaScreens(navController)
         loreScreens(navController)
+        recapScreens(navController)
         sentimentScreens(navController)
         allCreditsScreens(navController)
         allSoundtrackScreens(navController)

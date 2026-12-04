@@ -24,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -249,7 +250,7 @@ private fun LoreSetupTab(
 }
 
 @Composable
-private fun LoreSetup(lines: List<String>) {
+internal fun LoreSetup(lines: List<String>) {
     val lead = lines.firstOrNull() ?: return
 
     Column(verticalArrangement = spacedBy(12.dp)) {
@@ -341,7 +342,7 @@ private fun LoreLoreTab(
 }
 
 @Composable
-private fun LoreSource(attribution: String) {
+internal fun LoreSource(attribution: String) {
     val uriHandler = LocalUriHandler.current
 
     Row(
@@ -377,12 +378,15 @@ internal fun LoreMarkdown(
     color: Color,
     style: TextStyle,
     modifier: Modifier = Modifier,
+    maxLines: Int = Int.MAX_VALUE,
 ) {
     val linkColor = TraktTheme.colors.textPrimary
     Text(
         text = remember(text, linkColor) { text.toMarkdownText(linkColor) },
         color = color,
         style = style,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
         modifier = modifier,
     )
 }

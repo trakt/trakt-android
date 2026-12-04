@@ -45,6 +45,7 @@ private val NextCardPeek = 80.dp
 internal fun LoreWorldView(
     points: List<String>,
     modifier: Modifier = Modifier,
+    title: String = stringResource(R.string.header_movie_lore_world),
 ) {
     val pagerState = rememberPagerState { points.size }
     val density = LocalDensity.current
@@ -61,7 +62,7 @@ internal fun LoreWorldView(
             horizontalArrangement = spacedBy(12.dp),
         ) {
             TraktHeader(
-                title = stringResource(R.string.header_movie_lore_world),
+                title = title,
                 modifier = Modifier.weight(1F),
             )
 

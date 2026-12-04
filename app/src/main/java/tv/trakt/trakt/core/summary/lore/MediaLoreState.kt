@@ -19,7 +19,7 @@ internal data class MediaLoreState(
     val lore: MediaLore? = null,
     val user: User? = null,
     val watched: LoreWatched? = null,
-    val firstSeasonWatched: Boolean? = null,
+    val caughtUp: Boolean? = null,
     val tab: LoreTab = LoreTab.Setup,
     val loading: LoadingState = LoadingState.Idle,
     val menu: LoreMenuMedia? = null,
@@ -29,7 +29,7 @@ internal data class MediaLoreState(
         get() {
             if (!enabled || lore == null) return false
             if (mediaType != MediaType.Show || !isSignedIn) return true
-            return firstSeasonWatched == false
+            return caughtUp == false
         }
 
     val upsellSource: VipUpsellSource

@@ -15,7 +15,9 @@ import tv.trakt.trakt.common.networking.api.v3.model.V3DocumentaryCheckResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3MediaLoreResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3ParentalGuideResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3RealityCheckResponse
+import tv.trakt.trakt.common.networking.api.v3.model.V3SeasonRecapResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3SentimentResponse
+import tv.trakt.trakt.common.networking.api.v3.model.V3ShowRecapStoryResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3SoundtrackTrackResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3TriviaResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3YouTubeSpecialResponse
@@ -159,6 +161,30 @@ class V3MediaInsightsApi(
         }
         if (response.status == HttpStatusCode.NoContent) {
             return emptyList()
+        }
+        return response.body()
+    }
+
+    suspend fun getSeasonRecap(
+        showId: TraktId,
+        season: Int,
+    ): V3SeasonRecapResponse? {
+        val response = client.get("${baseV3Url}shows/${showId.value}/seasons/$season/recap")
+        if (response.status == HttpStatusCode.NoContent) {
+            return null
+        }
+        return response.body()
+    }
+
+    suspend fun getShowRecapStory(
+        showId: TraktId,
+        through: Int,
+    ): V3ShowRecapStoryResponse? {
+        val response = client.get("${baseV3Url}shows/${showId.value}/recap/story") {
+            parameter("through", through)
+        }
+        if (response.status == HttpStatusCode.NoContent) {
+            return null
         }
         return response.body()
     }

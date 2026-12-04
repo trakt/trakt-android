@@ -29,6 +29,7 @@ import tv.trakt.trakt.common.data.remote.PortraitsRemoteSource
 import tv.trakt.trakt.common.data.remote.RatingsRemoteSource
 import tv.trakt.trakt.common.data.remote.ReactionsRemoteSource
 import tv.trakt.trakt.common.data.remote.RealityCheckRemoteSource
+import tv.trakt.trakt.common.data.remote.RecapRemoteSource
 import tv.trakt.trakt.common.data.remote.SearchRemoteSource
 import tv.trakt.trakt.common.data.remote.ShowsRemoteSource
 import tv.trakt.trakt.common.data.remote.ShowsSyncRemoteSource
@@ -66,6 +67,7 @@ val remoteSourcesModule = module {
     singleOf(::PlexRemoteSource)
     singleOf(::PortraitsRemoteSource)
     singleOf(::RatingsRemoteSource)
+    singleOf(::RecapRemoteSource)
     singleOf(::ReactionsRemoteSource)
     singleOf(::RealityCheckRemoteSource)
     singleOf(::LoreRemoteSource)

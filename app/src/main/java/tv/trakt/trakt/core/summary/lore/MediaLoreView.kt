@@ -29,7 +29,7 @@ internal fun MediaLoreView(
             contentAlignment = Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 16.dp),
+                .padding(top = 17.dp),
         ) {
             LoreButton(
                 subtitle = state.lore?.let { earlierTitlesLabel(it) },

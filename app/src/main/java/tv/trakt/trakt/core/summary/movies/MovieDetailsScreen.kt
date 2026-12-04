@@ -490,7 +490,7 @@ internal fun MovieDetailsScreen(
 @Composable
 internal fun MovieDetailsContent(
     state: MovieDetailsState,
-    loreState: MediaLoreState = MediaLoreState(),
+    loreState: MediaLoreState,
     modifier: Modifier = Modifier,
     onMovieClick: ((Movie) -> Unit)? = null,
     onTrackClick: (() -> Unit)? = null,
@@ -712,7 +712,7 @@ internal fun MovieDetailsContent(
 
                 if (!previewMode) {
                     val showStreamings = (state.user != null) && isReleased
-                    val sectionGap = if (loreState.visible) 20.dp else 24.dp
+                    val sectionGap = if (loreState.visible) 16.dp else 24.dp
 
                     if (showStreamings) {
                         item {
@@ -977,6 +977,7 @@ private fun Preview() {
             state = MovieDetailsState(
                 movie = PreviewData.movie1,
             ),
+            loreState = MediaLoreState(),
         )
     }
 }

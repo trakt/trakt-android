@@ -15,6 +15,7 @@ internal enum class VipUpsellSource(
     RealityCheck("reality-check"),
     MovieLore("movie-lore"),
     ShowLore("show-lore"),
+    SeasonRecap("season-recap"),
     ConnectedApps("connected-apps"),
     Onboarding("onboarding"),
     VipLimit("vip-limit"),
