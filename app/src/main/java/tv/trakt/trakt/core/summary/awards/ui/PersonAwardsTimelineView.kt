@@ -32,6 +32,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -66,7 +67,8 @@ private val SelectedDotSize = 12.dp
 private val TrackHeight = 24.dp
 private val LabelRowHeight = 16.dp
 private val MilestoneMaxWidth = 180.dp
-private val MinPointSpacing = 36.dp
+private val MinPointSpacing = 16.dp
+private val CardBleed = 14.dp
 
 @Composable
 internal fun PersonAwardsTimelineView(
@@ -162,15 +164,32 @@ private fun TimelineTrack(
         scrollState.scrollTo(scrollState.maxValue)
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxWidth()
+            .layout { measurable, constraints ->
+                val bleed = CardBleed.roundToPx()
+                val placeable = measurable.measure(
+                    constraints.copy(
+                        minWidth = constraints.maxWidth + bleed * 2,
+                        maxWidth = constraints.maxWidth + bleed * 2,
+                    ),
+                )
+                layout(constraints.maxWidth, placeable.height) {
+                    placeable.placeRelative(-bleed, 0)
+                }
+            },
+    ) {
+        val visibleWidth = maxWidth - CardBleed * 2
         val trackWidth = when {
-            minGap == null || minGap <= 0F -> maxWidth
-            else -> max(maxWidth, MinPointSpacing / minGap)
+            minGap == null || minGap <= 0F -> visibleWidth
+            else -> max(visibleWidth, MinPointSpacing / minGap)
         }
 
         Box(
             modifier = Modifier
                 .horizontalScroll(scrollState, enabled = timeline.isScrubbable)
+                .padding(horizontal = CardBleed)
                 .width(trackWidth)
                 .then(
                     if (timeline.isScrubbable) {

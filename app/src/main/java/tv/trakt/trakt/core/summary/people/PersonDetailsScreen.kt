@@ -4,6 +4,7 @@ package tv.trakt.trakt.core.summary.people
 
 import android.content.Context
 import android.content.Intent
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -23,12 +24,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -41,8 +44,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.TopCenter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -508,6 +513,11 @@ private fun DetailsRow(
             PersonFact(
                 label = awardsBadgeTitle(it),
                 value = personAwardsBadgeLabel(it),
+                icon = R.drawable.ic_laurel,
+                iconTint = when {
+                    it.wins > 0 -> TraktTheme.colors.awardWinner
+                    else -> TraktTheme.colors.textSecondary
+                },
                 onClick = onAwardsClick,
             )
         },
@@ -543,6 +553,8 @@ private fun DetailsRow(
     }
 }
 
+private val FactIconSize = 14.dp
+
 private fun formatHeight(heightCm: Float): String {
     return String.format(Locale.US, "%.2f m", heightCm / 100)
 }
@@ -561,22 +573,37 @@ private fun PersonFactColumn(
         Text(
             text = fact.label.uppercase(),
             style = TraktTheme.typography.meta,
-            color = TraktTheme.colors.textSecondary.copy(alpha = 0.7f),
+            color = TraktTheme.colors.textSecondary,
         )
-        Text(
-            text = fact.value,
-            style = TraktTheme.typography.paragraphSmall,
-            color = TraktTheme.colors.textPrimary,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = Ellipsis,
-        )
+        Row(
+            horizontalArrangement = spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (fact.icon != null) {
+                Icon(
+                    painter = painterResource(fact.icon),
+                    contentDescription = null,
+                    tint = fact.iconTint,
+                    modifier = Modifier.size(FactIconSize),
+                )
+            }
+            Text(
+                text = fact.value,
+                style = TraktTheme.typography.paragraphSmall,
+                color = TraktTheme.colors.textPrimary,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = Ellipsis,
+            )
+        }
     }
 }
 
 private data class PersonFact(
     val label: String,
     val value: String,
+    @DrawableRes val icon: Int? = null,
+    val iconTint: Color = Color.Unspecified,
     val onClick: (() -> Unit)? = null,
 )
 
