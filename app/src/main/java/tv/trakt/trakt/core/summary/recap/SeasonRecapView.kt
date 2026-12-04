@@ -32,11 +32,12 @@ internal fun SeasonRecapView(
             contentAlignment = Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 16.dp),
+                .padding(top = 17.dp),
         ) {
             LoreButton(
                 title = stringResource(R.string.button_text_catch_up),
                 subtitle = recapScopeLabel(caughtUp),
+                icon = R.drawable.ic_replay,
                 onClick = onClick,
             )
         }

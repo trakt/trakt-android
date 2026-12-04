@@ -21,10 +21,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.ImmutableList
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.recap.RecapLine
 import tv.trakt.trakt.core.summary.lore.ui.LoreMarkdown
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.DefaultCardShape
@@ -134,5 +136,18 @@ internal fun RecapCard(
             .padding(CardPadding),
     ) {
         content()
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun Preview() {
+    TraktThemePreview {
+        RecapPeopleView(
+            lines = RecapPreviewData.lines,
+            caption = "At the finale",
+            onPersonClick = {},
+            modifier = Modifier.padding(16.dp),
+        )
     }
 }

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -20,6 +21,8 @@ import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import kotlinx.collections.immutable.ImmutableList
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.recap.SeasonRecap
 import tv.trakt.trakt.common.model.recap.ShowRecapStory
@@ -30,6 +33,7 @@ import tv.trakt.trakt.core.summary.lore.ui.LoreWorldView
 import tv.trakt.trakt.core.summary.recap.SeasonRecapState
 import tv.trakt.trakt.core.summary.recap.model.RecapTab
 import tv.trakt.trakt.core.summary.recap.model.splitRecapSummary
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
@@ -242,5 +246,71 @@ private fun StorySegments(segments: ImmutableList<ShowRecapStory.Segment>) {
                 }
             }
         }
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun Preview() {
+    TraktThemePreview {
+        RecapView(
+            state = SeasonRecapState(
+                enabled = true,
+                user = PreviewData.user1.copy(isVip = true),
+                caughtUp = RecapPreviewData.caughtUp,
+                recap = RecapPreviewData.recap,
+                story = RecapPreviewData.story,
+            ),
+            onTabClick = {},
+            onChapterOpen = {},
+            onPersonClick = {},
+            onVipClick = {},
+            onVipSeen = {},
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun LockedPreview() {
+    TraktThemePreview {
+        RecapView(
+            state = SeasonRecapState(
+                enabled = true,
+                user = PreviewData.user1,
+                caughtUp = RecapPreviewData.caughtUp,
+                recap = RecapPreviewData.recap,
+            ),
+            onTabClick = {},
+            onChapterOpen = {},
+            onPersonClick = {},
+            onVipClick = {},
+            onVipSeen = {},
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun StoryPreview() {
+    TraktThemePreview {
+        RecapView(
+            state = SeasonRecapState(
+                enabled = true,
+                user = PreviewData.user1.copy(isVip = true),
+                caughtUp = RecapPreviewData.caughtUp,
+                recap = RecapPreviewData.recap,
+                story = RecapPreviewData.story,
+                tab = RecapTab.Story,
+            ),
+            onTabClick = {},
+            onChapterOpen = {},
+            onPersonClick = {},
+            onVipClick = {},
+            onVipSeen = {},
+            modifier = Modifier.padding(16.dp),
+        )
     }
 }

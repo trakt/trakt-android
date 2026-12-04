@@ -22,6 +22,7 @@ internal val loreModule = module {
             getLoreUseCase = get(),
             getWatchedUseCase = get(),
             getMenuMediaUseCase = get(),
+            getRecapUseCase = get(),
             collectionStateProvider = get(),
             featureFlagsUseCase = get(),
             sessionManager = get(),

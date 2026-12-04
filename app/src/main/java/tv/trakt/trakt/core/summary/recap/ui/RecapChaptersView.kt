@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -23,9 +24,11 @@ import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import kotlinx.collections.immutable.ImmutableList
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.recap.SeasonRecap
 import tv.trakt.trakt.core.summary.lore.ui.LoreMarkdown
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.vip.VipBanner
@@ -105,5 +108,35 @@ internal fun RecapChaptersView(
                 }
             }
         }
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun Preview() {
+    TraktThemePreview {
+        RecapChaptersView(
+            chapters = RecapPreviewData.chapters,
+            isVip = true,
+            onChapterOpen = {},
+            onVipClick = {},
+            onVipSeen = {},
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun LockedPreview() {
+    TraktThemePreview {
+        RecapChaptersView(
+            chapters = RecapPreviewData.chapters,
+            isVip = false,
+            onChapterOpen = {},
+            onVipClick = {},
+            onVipSeen = {},
+            modifier = Modifier.padding(16.dp),
+        )
     }
 }
