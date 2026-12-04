@@ -242,16 +242,17 @@ private fun TimelineTrackContent(
         }
 
         if (timeline.winLabels.isNotEmpty()) {
-            val raised = remember(timeline, trackWidth) {
-                raisedWinLabels(timeline.winLabels, trackWidth)
+            val placements = remember(timeline, trackWidth) {
+                winLabelRows(timeline.winLabels, trackWidth)
             }
-            val rows = if (raised.isEmpty()) 1 else 2
+            val rows = if (WinLabelRow.High in placements.values) 2 else 1
             Box(modifier = Modifier.fillMaxWidth()) {
                 timeline.winLabels.forEach { label ->
+                    val row = placements[label.year] ?: return@forEach
                     ClampedAtFraction(
                         x = label.x,
                         height = LabelRowHeight * rows,
-                        topOffset = if (label.year in raised) 0.dp else LabelRowHeight * (rows - 1),
+                        topOffset = if (row == WinLabelRow.High) 0.dp else LabelRowHeight * (rows - 1),
                     ) {
                         Text(
                             text = label.year.toString(),
@@ -342,19 +343,22 @@ private fun TimelineTrackContent(
     }
 }
 
-private fun raisedWinLabels(
+private enum class WinLabelRow { Low, High }
+
+private fun winLabelRows(
     labels: List<AwardTimeline.WinLabel>,
     trackWidth: Dp,
-): Set<Int> {
-    return labels
-        .fold(Pair(emptySet<Int>(), null as Float?)) { (raised, lastLowX), label ->
-            val clashes = lastLowX != null && trackWidth * (label.x - lastLowX) < WinLabelMinGap
-            when {
-                clashes -> Pair(raised + label.year, lastLowX)
-                else -> Pair(raised, label.x)
-            }
+): Map<Int, WinLabelRow> {
+    val lastX = mutableMapOf<WinLabelRow, Float>()
+    return labels.mapNotNull { label ->
+        val row = listOf(WinLabelRow.Low, WinLabelRow.High).firstOrNull { row ->
+            lastX[row]?.let { trackWidth * (label.x - it) >= WinLabelMinGap } ?: true
         }
-        .first
+        row?.let {
+            lastX[it] = label.x
+            label.year to it
+        }
+    }.toMap()
 }
 
 @Composable
