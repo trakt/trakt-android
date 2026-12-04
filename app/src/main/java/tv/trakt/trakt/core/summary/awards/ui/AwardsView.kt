@@ -150,10 +150,13 @@ private fun AwardTag(won: Boolean?) {
     }
     Text(
         text = text,
-        color = if (won == true) TraktTheme.colors.textPrimary else TraktTheme.colors.textSecondary,
+        color = if (won == true) TraktTheme.colors.awardWinnerContent else TraktTheme.colors.textPrimary,
         style = TraktTheme.typography.paragraphSmaller.copy(fontWeight = W600),
         modifier = Modifier
-            .background(TraktTheme.colors.chipContainer, RoundedCornerShape(percent = 50))
+            .background(
+                color = if (won == true) TraktTheme.colors.awardWinnerContainer else TraktTheme.colors.chipContainer,
+                shape = RoundedCornerShape(percent = 50),
+            )
             .padding(horizontal = 10.dp, vertical = 4.dp),
     )
 }

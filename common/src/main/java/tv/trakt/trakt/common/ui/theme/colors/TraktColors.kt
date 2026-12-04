@@ -70,6 +70,8 @@ data class TraktColors(
     val realityAlteredContent: Color = Color.Unspecified,
     // Awards
     val awardWinner: Color = Color.Unspecified,
+    val awardWinnerContainer: Color = Color.Unspecified,
+    val awardWinnerContent: Color = Color.Unspecified,
     // Streaks
     val streakTileEmpty: Color = Color.Unspecified,
     val streakTileToday: Color = Color.Unspecified,
