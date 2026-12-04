@@ -68,7 +68,7 @@ internal fun LoreButton(
             painter = painterResource(icon),
             contentDescription = null,
             tint = iconTint,
-            modifier = Modifier.size(ButtonIconSize),
+            modifier = Modifier.size(iconSize),
         )
 
         Column(

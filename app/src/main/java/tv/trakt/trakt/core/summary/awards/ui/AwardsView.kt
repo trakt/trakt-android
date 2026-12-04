@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -41,7 +42,7 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val META_SEPARATOR = " · "
-private val AwardImageSize = 44.dp
+private val AwardImageSize = 48.dp
 private val AwardPlaceholderIconSize = 22.dp
 
 @Composable
@@ -63,7 +64,7 @@ internal fun AwardsView(
                 ) {
                     TraktHeader(
                         title = group.name,
-                        subtitle = groupMeta(group),
+                        subtitle = groupMeta(group)?.replace("·", "•"),
                         modifier = Modifier.weight(1F),
                     )
                     Text(
@@ -74,7 +75,7 @@ internal fun AwardsView(
                     )
                 }
                 RecapCard(containerColor = TraktTheme.colors.dialogOnContainer) {
-                    Column(verticalArrangement = spacedBy(12.dp)) {
+                    Column(verticalArrangement = spacedBy(16.dp)) {
                         group.entries.forEach { entry ->
                             AwardRow(
                                 entry = entry,
@@ -132,16 +133,14 @@ private fun AwardRow(
             },
         )
 
-        Column(modifier = Modifier.weight(1F)) {
+        Column(
+            verticalArrangement = spacedBy(1.dp),
+            modifier = Modifier.weight(1F),
+        ) {
             Text(
                 text = entry.category,
-                color = if (entry.won == true) TraktTheme.colors.textPrimary else TraktTheme.colors.textSecondary,
+                color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
-            )
-            Text(
-                text = entry.year.toString(),
-                color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.paragraphSmaller,
             )
             if (entry.personName != null) {
                 Text(
@@ -173,6 +172,7 @@ private fun AwardImage(
             error = painterResource(R.drawable.ic_person_placeholder),
             modifier = modifier
                 .size(AwardImageSize)
+                .shadow(TraktTheme.colors.shadowSmall, shape)
                 .clip(shape)
                 .background(TraktTheme.colors.chipContainer),
         )
@@ -181,6 +181,7 @@ private fun AwardImage(
             contentAlignment = Alignment.Center,
             modifier = modifier
                 .size(AwardImageSize)
+                .shadow(TraktTheme.colors.shadowSmall, shape)
                 .background(TraktTheme.colors.chipContainer, shape),
         ) {
             Icon(
