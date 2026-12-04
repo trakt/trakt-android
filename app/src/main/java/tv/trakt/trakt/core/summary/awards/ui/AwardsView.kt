@@ -16,6 +16,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -39,33 +40,36 @@ internal fun AwardsView(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        verticalArrangement = spacedBy(12.dp),
+        verticalArrangement = spacedBy(28.dp),
         modifier = modifier,
     ) {
         groups.forEach { group ->
-            Row(
-                verticalAlignment = CenterVertically,
-                horizontalArrangement = spacedBy(12.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                TraktHeader(
-                    title = group.name,
-                    subtitle = groupMeta(group),
-                    modifier = Modifier.weight(1F),
-                )
-                Text(
-                    text = groupTally(group),
-                    color = TraktTheme.colors.textSecondary,
-                    style = TraktTheme.typography.meta,
-                )
-            }
-            RecapCard {
-                Column(verticalArrangement = spacedBy(12.dp)) {
-                    group.entries.forEach { entry ->
-                        AwardRow(
-                            entry = entry,
-                            onPersonClick = onPersonClick,
-                        )
+            Column(verticalArrangement = spacedBy(12.dp)) {
+                Row(
+                    verticalAlignment = CenterVertically,
+                    horizontalArrangement = spacedBy(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    TraktHeader(
+                        title = group.name,
+                        subtitle = groupMeta(group),
+                        modifier = Modifier.weight(1F),
+                    )
+                    Text(
+                        text = groupTally(group),
+                        color = TraktTheme.colors.textSecondary,
+                        style = TraktTheme.typography.meta
+                            .copy(fontSize = 12.sp),
+                    )
+                }
+                RecapCard {
+                    Column(verticalArrangement = spacedBy(12.dp)) {
+                        group.entries.forEach { entry ->
+                            AwardRow(
+                                entry = entry,
+                                onPersonClick = onPersonClick,
+                            )
+                        }
                     }
                 }
             }
