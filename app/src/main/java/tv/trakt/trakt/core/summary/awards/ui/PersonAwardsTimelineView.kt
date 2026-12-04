@@ -61,7 +61,7 @@ import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val LIST_LIMIT = 3
-private const val META_SEPARATOR = " · "
+private const val META_SEPARATOR = " • "
 private val DotSize = 8.dp
 private val SelectedDotSize = 12.dp
 private val TrackHeight = 12.dp
@@ -118,7 +118,8 @@ internal fun PersonAwardsTimelineView(
                         style = TraktTheme.typography.paragraph.copy(fontWeight = W600),
                     )
                     Text(
-                        text = stringResource(R.string.text_award_career_since, topGroup.name, timeline.start),
+                        text = stringResource(R.string.text_award_career_since, topGroup.name, timeline.start)
+                            .replace("·", "•"),
                         color = TraktTheme.colors.textSecondary,
                         style = TraktTheme.typography.paragraphSmaller,
                     )
