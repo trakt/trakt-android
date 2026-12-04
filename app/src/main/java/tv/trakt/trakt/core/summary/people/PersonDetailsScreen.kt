@@ -85,8 +85,10 @@ import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
 import tv.trakt.trakt.core.summary.awards.AwardsSheet
 import tv.trakt.trakt.core.summary.awards.AwardsState
 import tv.trakt.trakt.core.summary.awards.AwardsViewModel
-import tv.trakt.trakt.core.summary.awards.ui.PersonAwardsChip
+import tv.trakt.trakt.core.summary.awards.model.AwardBadge
 import tv.trakt.trakt.core.summary.awards.ui.PersonAwardsTimelineView
+import tv.trakt.trakt.core.summary.awards.ui.awardsBadgeTitle
+import tv.trakt.trakt.core.summary.awards.ui.personAwardsBadgeLabel
 import tv.trakt.trakt.core.summary.people.all.AllPersonCreditsDestination
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
@@ -318,6 +320,8 @@ internal fun PersonDetailsContent(
                 item {
                     DetailsRow(
                         person = person,
+                        awardsBadge = awardsState.badge.takeIf { awardsState.visible },
+                        onAwardsClick = { onAwardsClick?.invoke(AwardsViewModel.SOURCE_CHIP) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(
@@ -345,16 +349,6 @@ internal fun PersonDetailsContent(
                                 .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
                         )
                     }
-                }
-
-                item {
-                    PersonAwardsChip(
-                        awardsState = awardsState,
-                        onClick = { onAwardsClick?.invoke(AwardsViewModel.SOURCE_CHIP) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
-                    )
                 }
 
                 item {
@@ -473,6 +467,8 @@ internal fun PersonDetailsContent(
 private fun DetailsRow(
     modifier: Modifier = Modifier,
     person: Person? = null,
+    awardsBadge: AwardBadge? = null,
+    onAwardsClick: () -> Unit = {},
 ) {
     val dateFormat = mediumDateFormat()
     val age = remember(person) { person?.ageInYears(nowLocalDay()) }
@@ -508,6 +504,13 @@ private fun DetailsRow(
             value = person?.birthday?.format(dateFormat)?.capitalize() ?: "N/A",
         ),
         trailingFact,
+        awardsBadge?.let {
+            PersonFact(
+                label = awardsBadgeTitle(it),
+                value = personAwardsBadgeLabel(it),
+                onClick = onAwardsClick,
+            )
+        },
     )
 
     Row(
@@ -531,6 +534,10 @@ private fun DetailsRow(
             PersonFactColumn(
                 fact = fact,
                 horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.onClick(
+                    enabled = fact.onClick != null,
+                    onClick = { fact.onClick?.invoke() },
+                ),
             )
         }
     }
@@ -570,6 +577,7 @@ private fun PersonFactColumn(
 private data class PersonFact(
     val label: String,
     val value: String,
+    val onClick: (() -> Unit)? = null,
 )
 
 @Composable
