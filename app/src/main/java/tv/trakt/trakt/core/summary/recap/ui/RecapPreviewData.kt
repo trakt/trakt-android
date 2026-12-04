@@ -29,6 +29,7 @@ internal object RecapPreviewData {
                     name = "Adam Scott",
                     character = "Mark Scout",
                     headshotUrl = null,
+                    portraitUrl = null,
                 ),
             ),
         ),
@@ -41,6 +42,7 @@ internal object RecapPreviewData {
                     name = "Britt Lower",
                     character = "Helly R.",
                     headshotUrl = null,
+                    portraitUrl = null,
                 ),
                 RecapLine.Person(
                     id = TraktId(3),
@@ -48,6 +50,7 @@ internal object RecapPreviewData {
                     name = "John Turturro",
                     character = null,
                     headshotUrl = null,
+                    portraitUrl = null,
                 ),
             ),
         ),

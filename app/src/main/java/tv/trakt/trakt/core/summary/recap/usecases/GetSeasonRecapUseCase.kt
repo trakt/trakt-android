@@ -1,16 +1,22 @@
 package tv.trakt.trakt.core.summary.recap.usecases
 
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.data.local.RecapLocalSource
 import tv.trakt.trakt.common.data.remote.RecapRemoteSource
 import tv.trakt.trakt.common.data.remote.ShowsRemoteSource
+import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.isTraktUnknown
+import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.Season
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.fromDto
+import tv.trakt.trakt.common.model.recap.RecapLine
 import tv.trakt.trakt.common.model.recap.SeasonRecap
 import tv.trakt.trakt.common.model.recap.ShowRecapStory
+import tv.trakt.trakt.core.featureflags.model.FeatureFlag
+import tv.trakt.trakt.core.featureflags.usecases.FeatureFlagsUseCase
 import tv.trakt.trakt.core.summary.recap.model.CaughtUp
 
 internal class GetSeasonRecapUseCase(
@@ -18,6 +24,7 @@ internal class GetSeasonRecapUseCase(
     private val showsRemoteSource: ShowsRemoteSource,
     private val recapRemoteSource: RecapRemoteSource,
     private val recapLocalSource: RecapLocalSource,
+    private val featureFlagsUseCase: FeatureFlagsUseCase,
 ) {
     suspend fun hasCachedSeasons(showId: TraktId): Boolean {
         return recapLocalSource.getSeasons(showId) != null
@@ -69,13 +76,12 @@ internal class GetSeasonRecapUseCase(
         isVip: Boolean,
     ): SeasonRecap? {
         val key = RecapLocalSource.Key(showId = showId, season = season, isVip = isVip)
-        recapLocalSource.getRecap(key)?.let { return it }
+        val recap = recapLocalSource.getRecap(key)
+            ?: recapRemoteSource.getSeasonRecap(showId, season)
+                ?.let(SeasonRecap::fromDto)
+                ?.also { recapLocalSource.upsertRecap(key = key, recap = it) }
 
-        val recap = recapRemoteSource.getSeasonRecap(showId, season)?.let(SeasonRecap::fromDto)
-        if (recap != null) {
-            recapLocalSource.upsertRecap(key = key, recap = recap)
-        }
-        return recap
+        return recap?.copy(lines = withPortraits(recap.lines, showId, season))
     }
 
     suspend fun getStory(
@@ -84,12 +90,39 @@ internal class GetSeasonRecapUseCase(
         isVip: Boolean,
     ): ShowRecapStory? {
         val key = RecapLocalSource.Key(showId = showId, season = through, isVip = isVip)
-        recapLocalSource.getStory(key)?.let { return it }
+        val story = recapLocalSource.getStory(key)
+            ?: recapRemoteSource.getShowRecapStory(showId, through)
+                ?.let(ShowRecapStory::fromDto)
+                ?.also { recapLocalSource.upsertStory(key = key, story = it) }
 
-        val story = recapRemoteSource.getShowRecapStory(showId, through)?.let(ShowRecapStory::fromDto)
-        if (story != null) {
-            recapLocalSource.upsertStory(key = key, story = story)
+        return story?.copy(lines = withPortraits(story.lines, showId, through))
+    }
+
+    private suspend fun withPortraits(
+        lines: ImmutableList<RecapLine>,
+        showId: TraktId,
+        season: Int,
+    ): ImmutableList<RecapLine> {
+        if (!featureFlagsUseCase.isEnabled(FeatureFlag.CharacterPortraits)) {
+            return lines
         }
-        return story
+
+        return lines.map { line ->
+            line.copy(
+                people = line.people.map { person ->
+                    val portraits = Images.forSeasonCharacter(
+                        showId = showId,
+                        season = season,
+                        personId = person.id,
+                    ).getPortraitUrls(Images.Size.Thumb)
+
+                    person.copy(
+                        portraitUrl = portraits.drop(1).fold(portraits.firstOrNull()) { url, fallback ->
+                            url.withFallback(fallback)
+                        },
+                    )
+                }.toImmutableList(),
+            )
+        }.toImmutableList()
     }
 }

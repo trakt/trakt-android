@@ -3,6 +3,7 @@ package tv.trakt.trakt.common.model.recap
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
@@ -96,7 +97,11 @@ data class RecapLine(
         val name: String,
         val character: String?,
         val headshotUrl: String?,
-    )
+        val portraitUrl: String?,
+    ) {
+        val imageUrl: String?
+            get() = portraitUrl.withFallback(headshotUrl)
+    }
 
     companion object {
         fun fromDto(dto: V3RecapLine): RecapLine {
@@ -111,6 +116,7 @@ data class RecapLine(
                         character = it.character?.takeIf { character -> character.isNotBlank() },
                         headshotUrl = Images(headshot = it.person.images?.headshot.orEmpty().toImmutableList())
                             .getHeadshotUrl(Images.Size.Thumb),
+                        portraitUrl = null,
                     )
                 }.toImmutableList(),
             )

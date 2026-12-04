@@ -93,7 +93,7 @@ private fun RecapPersonCard(
                     modifier = Modifier.onClick { onPersonClick(person.slug) },
                 ) {
                     AsyncImage(
-                        model = person.headshotUrl,
+                        model = person.imageUrl,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         placeholder = painterResource(R.drawable.ic_person_placeholder),
