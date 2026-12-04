@@ -102,7 +102,6 @@ private fun RecapContent(
         )
 
         Column(
-            verticalArrangement = spacedBy(4.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(

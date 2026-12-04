@@ -52,7 +52,7 @@ internal fun RecapView(
 
     if (recap != null && caughtUp != null) {
         Column(
-            verticalArrangement = spacedBy(16.dp),
+            verticalArrangement = spacedBy(12.dp),
             modifier = modifier,
         ) {
             if (state.hasTabs || !state.isVip) {
@@ -66,7 +66,6 @@ internal fun RecapView(
             RecapProgressView(
                 caughtUp = caughtUp,
                 recap = recap,
-                modifier = Modifier.padding(top = 8.dp),
             )
 
             when (tab) {
