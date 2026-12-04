@@ -34,8 +34,14 @@ internal fun TraktRangeSlider(
         )
     }
     // Keeps the slider in step with resets that change the value from outside a drag.
-    state.startValue = value.start
-    state.endValue = value.endInclusive
+    // Each setter clamps against the other bound, so move the leading bound first.
+    if (value.start > state.endValue) {
+        state.endValue = value.endInclusive
+        state.startValue = value.start
+    } else {
+        state.startValue = value.start
+        state.endValue = value.endInclusive
+    }
 
     RangeSlider(
         state = state,
