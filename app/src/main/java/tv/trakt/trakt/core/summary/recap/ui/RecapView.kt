@@ -26,7 +26,6 @@ import tv.trakt.trakt.core.summary.recap.SeasonRecapState
 import tv.trakt.trakt.core.summary.recap.model.CaughtUp
 import tv.trakt.trakt.core.summary.recap.model.RecapTab
 import tv.trakt.trakt.core.summary.recap.model.splitRecapSummary
-import tv.trakt.trakt.core.summary.recap.ui.RecapPreviewData.chapters
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.chips.FilterChip
@@ -165,7 +164,7 @@ private fun RecapTabContent(
             onPersonClick = onPersonClick,
         )
 
-        if (!isVip || chapters.isNotEmpty()) {
+        if (!isVip || recap.chapters.isNotEmpty()) {
             RecapChaptersView(
                 chapters = recap.chapters,
                 isVip = isVip,
