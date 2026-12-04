@@ -94,7 +94,7 @@ internal fun AwardsView(
                         tint = TraktTheme.colors.textSecondary,
                         modifier = Modifier
                             .rotate(if (expanded) 0F else -180F)
-                            .size(14.dp),
+                            .size(15.dp),
                     )
                 }
                 if (expanded) {

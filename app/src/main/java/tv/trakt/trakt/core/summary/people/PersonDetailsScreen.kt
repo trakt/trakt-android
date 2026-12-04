@@ -111,6 +111,9 @@ import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCa
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.util.Locale
 
+private val FactsLineSpacing = 16.dp
+private val FactIconSize = 14.dp
+
 @Composable
 internal fun PersonDetailsScreen(
     modifier: Modifier = Modifier,
@@ -333,8 +336,8 @@ internal fun PersonDetailsContent(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(
-                                start = TraktTheme.spacing.mainPageHorizontalSpace,
-                                end = TraktTheme.spacing.mainPageHorizontalSpace,
+                                start = 24.dp,
+                                end = 24.dp,
                                 top = 10.dp,
                                 bottom = 18.dp,
                             ),
@@ -527,7 +530,7 @@ private fun DetailsRow(
     )
 
     DividedCenteredFlowRow(
-        gap = if (heightFact != null) 16.dp else 24.dp,
+        gap = if (heightFact != null) 18.dp else 24.dp,
         modifier = modifier,
     ) {
         facts.forEachIndexed { index, fact ->
@@ -614,10 +617,6 @@ private fun lineWidth(
         line.drop(1).sumOf { dividers[it - 1].width + gapPx * 2 }
 }
 
-private val FactsLineSpacing = 12.dp
-
-private val FactIconSize = 14.dp
-
 private fun formatHeight(heightCm: Float): String {
     return String.format(Locale.US, "%.2f m", heightCm / 100)
 }
@@ -629,7 +628,7 @@ private fun PersonFactColumn(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
         horizontalAlignment = horizontalAlignment,
         modifier = modifier,
     ) {

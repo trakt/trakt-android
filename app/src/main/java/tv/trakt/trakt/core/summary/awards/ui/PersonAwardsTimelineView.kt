@@ -33,6 +33,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight.Companion.W500
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -133,7 +134,7 @@ internal fun PersonAwardsTimelineView(
                 )
 
                 if (timeline.isScrubbable) {
-                    Column(verticalArrangement = spacedBy(10.dp)) {
+                    Column(verticalArrangement = spacedBy(12.dp)) {
                         listed.forEach { entry ->
                             TimelineEntryRow(entry = entry, onMediaClick = onMediaClick)
                         }
@@ -434,14 +435,18 @@ private fun TimelineEntryRow(
             Text(
                 text = entry.category,
                 color = TraktTheme.colors.textPrimary,
-                style = TraktTheme.typography.paragraphSmaller,
+                style = TraktTheme.typography.paragraphSmaller.copy(
+                    fontWeight = W500,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = listOfNotNull(entry.media?.title, entry.year.toString()).joinToString(META_SEPARATOR),
                 color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.paragraphSmaller,
+                style = TraktTheme.typography.paragraphSmaller.copy(
+                    fontSize = 12.sp,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

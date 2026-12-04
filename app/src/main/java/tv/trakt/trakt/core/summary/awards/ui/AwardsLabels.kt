@@ -38,7 +38,7 @@ internal fun personAwardsBadgeLabel(badge: AwardBadge): String {
     val prize = badge.ceremony.prizeRes()
     return when {
         badge.wins > 0 && prize != null -> stringResource(prize)
-        badge.wins > 0 -> listOf(winsLabel(badge.wins), nominationsLabel(badge.nominations)).joinToString(" · ")
+        badge.wins > 0 -> listOf(winsLabel(badge.wins), nominationsLabel(badge.nominations)).joinToString(" • ")
         else -> nominationsLabel(badge.nominations)
     }
 }
