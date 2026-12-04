@@ -64,8 +64,11 @@ internal data class AwardTimeline(
             nowYear: Int,
         ): AwardTimeline {
             val entryYears = entries.map { it.year }
-            val start = (entryYears + (careerStart ?: nowYear)).min()
-            val end = (entryYears + nowYear).max()
+            val careerYear = (entryYears + (careerStart ?: nowYear)).min()
+            val firstAward = entryYears.minOrNull() ?: nowYear
+            val lastAward = entryYears.maxOrNull() ?: nowYear
+            val start = Math.floorDiv(firstAward, DECADE) * DECADE
+            val end = max(lastAward, minOf(Math.floorDiv(lastAward, DECADE) * DECADE + DECADE, nowYear))
             val range = max(end - start, 1)
             val toX = { year: Int -> AXIS_INSET + (year - start).toFloat() / range * AXIS_SPAN }
 
@@ -109,7 +112,7 @@ internal data class AwardTimeline(
             }
 
             return AwardTimeline(
-                start = start,
+                start = careerYear,
                 ticks = ticks.toImmutableList(),
                 years = years.toImmutableList(),
                 milestones = milestones.toImmutableList(),
