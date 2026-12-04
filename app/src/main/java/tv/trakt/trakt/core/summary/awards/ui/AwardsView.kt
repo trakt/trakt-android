@@ -1,5 +1,10 @@
 package tv.trakt.trakt.core.summary.awards.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -13,11 +18,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -28,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -44,6 +55,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private const val META_SEPARATOR = " · "
 private val AwardImageSize = 48.dp
 private val AwardPlaceholderIconSize = 22.dp
+private const val EXPAND_ANIMATION_MILLIS = 150
 
 @Composable
 internal fun AwardsView(
@@ -51,16 +63,28 @@ internal fun AwardsView(
     onPersonClick: (SlugId) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var collapsedIds by remember { mutableStateOf(persistentSetOf<String>()) }
+
     Column(
         verticalArrangement = spacedBy(28.dp),
         modifier = modifier,
     ) {
         groups.forEach { group ->
-            Column(verticalArrangement = spacedBy(12.dp)) {
+            val expanded = group.id !in collapsedIds
+            val chevronRotation by animateFloatAsState(
+                targetValue = if (expanded) 180F else 0F,
+                animationSpec = tween(EXPAND_ANIMATION_MILLIS),
+            )
+
+            Column {
                 Row(
                     verticalAlignment = CenterVertically,
                     horizontalArrangement = spacedBy(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onClick {
+                            collapsedIds = if (expanded) collapsedIds.add(group.id) else collapsedIds.remove(group.id)
+                        },
                 ) {
                     TraktHeader(
                         title = group.name,
@@ -73,14 +97,31 @@ internal fun AwardsView(
                         style = TraktTheme.typography.meta
                             .copy(fontSize = 12.sp),
                     )
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chevron_down_small),
+                        contentDescription = null,
+                        tint = TraktTheme.colors.textSecondary,
+                        modifier = Modifier
+                            .size(12.dp)
+                            .graphicsLayer { rotationZ = chevronRotation },
+                    )
                 }
-                RecapCard(containerColor = TraktTheme.colors.dialogOnContainer) {
-                    Column(verticalArrangement = spacedBy(16.dp)) {
-                        group.entries.forEach { entry ->
-                            AwardRow(
-                                entry = entry,
-                                onPersonClick = onPersonClick,
-                            )
+                AnimatedVisibility(
+                    visible = expanded,
+                    enter = expandVertically(animationSpec = tween(EXPAND_ANIMATION_MILLIS)),
+                    exit = shrinkVertically(animationSpec = tween(EXPAND_ANIMATION_MILLIS)),
+                ) {
+                    RecapCard(
+                        containerColor = TraktTheme.colors.dialogOnContainer,
+                        modifier = Modifier.padding(top = 12.dp),
+                    ) {
+                        Column(verticalArrangement = spacedBy(16.dp)) {
+                            group.entries.forEach { entry ->
+                                AwardRow(
+                                    entry = entry,
+                                    onPersonClick = onPersonClick,
+                                )
+                            }
                         }
                     }
                 }
