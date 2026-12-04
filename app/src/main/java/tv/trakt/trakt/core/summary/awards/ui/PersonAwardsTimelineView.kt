@@ -68,7 +68,7 @@ private val TrackHeight = 12.dp
 private val DecadeMarkHeight = 8.dp
 private val LabelRowHeight = 16.dp
 private val MilestoneMaxWidth = 180.dp
-private val MinPointSpacing = 16.dp
+private val MinPointSpacing = 12.dp
 private val CardBleed = 14.dp
 
 @Composable
