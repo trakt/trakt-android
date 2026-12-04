@@ -45,6 +45,8 @@ import androidx.compose.ui.Alignment.Companion.TopCenter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -53,6 +55,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -523,13 +526,9 @@ private fun DetailsRow(
         },
     )
 
-    Row(
+    DividedCenteredFlowRow(
+        gap = if (heightFact != null) 16.dp else 24.dp,
         modifier = modifier,
-        horizontalArrangement = spacedBy(
-            space = if (heightFact != null) 16.dp else 24.dp,
-            alignment = Alignment.CenterHorizontally,
-        ),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
         facts.forEachIndexed { index, fact ->
             if (index > 0) {
@@ -552,6 +551,70 @@ private fun DetailsRow(
         }
     }
 }
+
+@Composable
+private fun DividedCenteredFlowRow(
+    gap: Dp,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Layout(
+        content = content,
+        modifier = modifier,
+    ) { measurables, constraints ->
+        val gapPx = gap.roundToPx()
+        val lineGapPx = FactsLineSpacing.roundToPx()
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val facts = placeables.filterIndexed { index, _ -> index % 2 == 0 }
+        val dividers = placeables.filterIndexed { index, _ -> index % 2 == 1 }
+
+        val lines = facts.indices.fold(mutableListOf<MutableList<Int>>()) { lines, index ->
+            val line = lines.lastOrNull()
+            val nextWidth = line?.let {
+                lineWidth(it, facts, dividers, gapPx) + gapPx * 2 + dividers[index - 1].width +
+                    facts[index].width
+            }
+            when {
+                line == null || nextWidth == null || nextWidth > constraints.maxWidth -> lines.add(mutableListOf(index))
+                else -> line.add(index)
+            }
+            lines
+        }
+        val heights = lines.map { line -> line.maxOf { facts[it].height } }
+        val totalHeight = heights.sum() + lineGapPx * (lines.size - 1).coerceAtLeast(0)
+
+        layout(constraints.maxWidth, totalHeight) {
+            var y = 0
+            lines.forEachIndexed { lineIndex, line ->
+                val height = heights[lineIndex]
+                var x = (constraints.maxWidth - lineWidth(line, facts, dividers, gapPx)) / 2
+                line.forEachIndexed { position, index ->
+                    if (position > 0) {
+                        val divider = dividers[index - 1]
+                        x += gapPx
+                        divider.placeRelative(x, y + (height - divider.height) / 2)
+                        x += divider.width + gapPx
+                    }
+                    facts[index].placeRelative(x, y + (height - facts[index].height) / 2)
+                    x += facts[index].width
+                }
+                y += height + lineGapPx
+            }
+        }
+    }
+}
+
+private fun lineWidth(
+    line: List<Int>,
+    facts: List<Placeable>,
+    dividers: List<Placeable>,
+    gapPx: Int,
+): Int {
+    return line.sumOf { facts[it].width } +
+        line.drop(1).sumOf { dividers[it - 1].width + gapPx * 2 }
+}
+
+private val FactsLineSpacing = 12.dp
 
 private val FactIconSize = 14.dp
 
