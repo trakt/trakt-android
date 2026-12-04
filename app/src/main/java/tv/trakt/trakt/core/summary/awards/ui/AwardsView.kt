@@ -1,7 +1,6 @@
 package tv.trakt.trakt.core.summary.awards.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,10 +47,9 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private const val META_SEPARATOR = " · "
+private const val META_SEPARATOR = " • "
 private val AwardImageSize = 48.dp
 private val AwardPlaceholderIconSize = 22.dp
-private val ExpandButtonSize = 22.dp
 
 @Composable
 internal fun AwardsView(
@@ -88,21 +86,14 @@ internal fun AwardsView(
                         style = TraktTheme.typography.meta
                             .copy(fontSize = 12.sp),
                     )
-                    Box(
-                        contentAlignment = Alignment.Center,
+                    Icon(
+                        painter = painterResource(R.drawable.ic_arrow_dropdown),
+                        contentDescription = null,
+                        tint = TraktTheme.colors.textSecondary,
                         modifier = Modifier
-                            .size(ExpandButtonSize)
-                            .border(1.dp, TraktTheme.colors.textSecondary, CircleShape),
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_chevron_down_small),
-                            contentDescription = null,
-                            tint = TraktTheme.colors.textPrimary,
-                            modifier = Modifier
-                                .size(10.dp)
-                                .rotate(if (expanded) 180F else 0F),
-                        )
-                    }
+                            .rotate(if (expanded) 0F else -180F)
+                            .size(16.dp),
+                    )
                 }
                 if (expanded) {
                     RecapCard(
