@@ -16,8 +16,8 @@ Proposes a Size for every trakt-android issue in the Backlog column of the org P
 | Size field ID | `PVTSSF_lADOAE01zc4BTaq0zhBtZqU` |
 | Size option IDs | XS `00353ce8`, S `a4ea46fe`, M `7e093684`, L `6b54fab6` (XL `c60556e2` exists but is not used) |
 | Repo filter | `https://github.com/trakt/trakt-android` |
-| Android code | `/Users/michal/Documents/Dev/Android/trakt/trakt-android-2025` |
-| Web code | `/Users/michal/Documents/Dev/Web/trakt-web` (read only, never modify) |
+| Android code | `/Users/michal/Documents/Android/trakt/trakt-android-2025` |
+| Web code | `/Users/michal/Documents/Android/trakt/trakt-web` (read only, never modify) |
 | Review artifact | `https://claude.ai/artifact/F3ETPGkfYGjc7q8SWpnFKR` |
 | Page template | `review-template.html` next to this file |
 
