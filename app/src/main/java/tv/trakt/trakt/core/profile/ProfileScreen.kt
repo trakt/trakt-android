@@ -146,9 +146,7 @@ internal fun ProfileScreen(
                 ProfileYearInReview.Upsell -> {
                     onNavigateToVip(VipUpsellSource.YearInReview2026)
                 }
-                null -> {
-                    Unit
-                }
+                null -> {}
             }
         },
         onYearInReviewDismiss = viewModel::dismissYearInReview,
