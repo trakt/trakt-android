@@ -92,7 +92,7 @@ internal fun AwardsView(
                         tint = TraktTheme.colors.textSecondary,
                         modifier = Modifier
                             .rotate(if (expanded) 0F else -180F)
-                            .size(16.dp),
+                            .size(14.dp),
                     )
                 }
                 if (expanded) {
@@ -154,6 +154,7 @@ private fun AwardRow(
     ) {
         AwardImage(
             imageUrl = entry.personImageUrl,
+            won = entry.won,
             modifier = Modifier.onClick(enabled = entry.personSlug != null) {
                 entry.personSlug?.let(onPersonClick)
             },
@@ -187,6 +188,7 @@ private fun AwardRow(
 @Composable
 private fun AwardImage(
     imageUrl: String?,
+    won: Boolean?,
     modifier: Modifier = Modifier,
 ) {
     val shape = CircleShape
@@ -208,12 +210,22 @@ private fun AwardImage(
             modifier = modifier
                 .size(AwardImageSize)
                 .shadow(TraktTheme.colors.shadowSmall, shape)
-                .background(TraktTheme.colors.chipContainer, shape),
+                .background(TraktTheme.colors.dialogOnContainer, shape)
+                .background(
+                    color = if (won ==
+                        true
+                    ) {
+                        TraktTheme.colors.awardWinnerContainer
+                    } else {
+                        TraktTheme.colors.chipContainer
+                    },
+                    shape = shape,
+                ),
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_laurel),
                 contentDescription = null,
-                tint = TraktTheme.colors.textSecondary,
+                tint = if (won == true) TraktTheme.colors.awardWinnerContent else TraktTheme.colors.textPrimary,
                 modifier = Modifier.size(AwardPlaceholderIconSize),
             )
         }
