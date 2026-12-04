@@ -177,10 +177,15 @@ private fun AwardRow(
             val media = entry.media
             if (media != null) {
                 Text(
-                    text = listOf(media.title, entry.ceremonyName, entry.year.toString()).joinToString(META_SEPARATOR),
-                    color = TraktTheme.colors.textSecondary,
+                    text = media.title,
+                    color = TraktTheme.colors.textPrimary,
                     style = TraktTheme.typography.paragraphSmaller,
                     modifier = Modifier.onClick { onMediaClick(media) },
+                )
+                Text(
+                    text = listOf(entry.ceremonyName, entry.year.toString()).joinToString(META_SEPARATOR),
+                    color = TraktTheme.colors.textSecondary,
+                    style = TraktTheme.typography.paragraphSmaller,
                 )
             }
             if (entry.personName != null) {
