@@ -1,6 +1,7 @@
 package tv.trakt.trakt.core.summary.recap.usecases
 
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
+import tv.trakt.trakt.common.data.local.RecapLocalSource
 import tv.trakt.trakt.common.data.remote.RecapRemoteSource
 import tv.trakt.trakt.common.data.remote.ShowsRemoteSource
 import tv.trakt.trakt.common.model.Season
@@ -14,6 +15,7 @@ internal class GetSeasonRecapUseCase(
     private val loadUserProgressUseCase: LoadUserProgressUseCase,
     private val showsRemoteSource: ShowsRemoteSource,
     private val recapRemoteSource: RecapRemoteSource,
+    private val recapLocalSource: RecapLocalSource,
 ) {
     suspend fun getCaughtUp(showId: TraktId): CaughtUp? {
         val progress = when {
@@ -42,14 +44,30 @@ internal class GetSeasonRecapUseCase(
     suspend fun getRecap(
         showId: TraktId,
         season: Int,
+        isVip: Boolean,
     ): SeasonRecap? {
-        return recapRemoteSource.getSeasonRecap(showId, season)?.let { SeasonRecap.fromDto(it) }
+        val key = RecapLocalSource.Key(showId = showId, season = season, isVip = isVip)
+        recapLocalSource.getRecap(key)?.let { return it }
+
+        val recap = recapRemoteSource.getSeasonRecap(showId, season)?.let(SeasonRecap::fromDto)
+        if (recap != null) {
+            recapLocalSource.upsertRecap(key = key, recap = recap)
+        }
+        return recap
     }
 
     suspend fun getStory(
         showId: TraktId,
         through: Int,
+        isVip: Boolean,
     ): ShowRecapStory? {
-        return recapRemoteSource.getShowRecapStory(showId, through)?.let { ShowRecapStory.fromDto(it) }
+        val key = RecapLocalSource.Key(showId = showId, season = through, isVip = isVip)
+        recapLocalSource.getStory(key)?.let { return it }
+
+        val story = recapRemoteSource.getShowRecapStory(showId, through)?.let(ShowRecapStory::fromDto)
+        if (story != null) {
+            recapLocalSource.upsertStory(key = key, story = story)
+        }
+        return story
     }
 }
