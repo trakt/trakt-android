@@ -97,8 +97,6 @@ import tv.trakt.trakt.core.streamings.navigation.allStreamingsScreen
 import tv.trakt.trakt.core.streamings.navigation.navigateToEpisodeStreamings
 import tv.trakt.trakt.core.streamings.navigation.navigateToMovieStreamings
 import tv.trakt.trakt.core.streamings.navigation.navigateToShowStreamings
-import tv.trakt.trakt.core.summary.awards.navigation.awardsScreen
-import tv.trakt.trakt.core.summary.awards.navigation.navigateToAwards
 import tv.trakt.trakt.core.summary.credits.navigation.allCreditsScreen
 import tv.trakt.trakt.core.summary.credits.navigation.navigateToAllCredits
 import tv.trakt.trakt.core.summary.episodes.navigation.episodeDetailsScreen
@@ -329,14 +327,6 @@ internal fun NavGraphBuilder.showsScreens(
                     mediaImage = show.images?.getFanartUrl(),
                 )
             },
-            onNavigateToAwards = { show ->
-                navigateToAwards(
-                    mediaId = show.ids.trakt,
-                    mediaType = Show,
-                    mediaTitle = show.title,
-                    mediaImage = show.images?.getFanartUrl(),
-                )
-            },
             onNavigateToRecap = { show ->
                 navigateToRecap(
                     showId = show.ids.trakt,
@@ -533,14 +523,6 @@ internal fun NavGraphBuilder.moviesScreens(
                     mediaImage = movie.images?.getFanartUrl(),
                     mediaTitle = movie.title,
                     navSource = "movie_summary",
-                )
-            },
-            onNavigateToAwards = { movie ->
-                navigateToAwards(
-                    mediaId = movie.ids.trakt,
-                    mediaType = Movie,
-                    mediaTitle = movie.title,
-                    mediaImage = movie.images?.getFanartUrl(),
                 )
             },
             onNavigateToLore = { movie ->
@@ -999,21 +981,6 @@ internal fun NavGraphBuilder.loreScreens(controller: NavHostController) {
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToList = { navigateToListDetails(it) },
             onNavigateVip = { navigateToBilling(source = it) },
-            onNavigateBack = { popBackStack() },
-        )
-    }
-}
-
-internal fun NavGraphBuilder.awardsScreens(controller: NavHostController) {
-    with(controller) {
-        awardsScreen(
-            onNavigateToPerson = { slug, awards ->
-                navigateToPerson(
-                    personSlug = slug,
-                    sourceMediaId = TraktId(awards.mediaId),
-                    backdropUrl = awards.mediaImage,
-                )
-            },
             onNavigateBack = { popBackStack() },
         )
     }

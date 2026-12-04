@@ -94,6 +94,7 @@ import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
 import tv.trakt.trakt.core.share.ShareSheet
 import tv.trakt.trakt.core.summary.MediaDetailsButtonsView
+import tv.trakt.trakt.core.summary.awards.AwardsSheet
 import tv.trakt.trakt.core.summary.awards.AwardsState
 import tv.trakt.trakt.core.summary.awards.AwardsViewModel
 import tv.trakt.trakt.core.summary.livingposter.LivingPosterView
@@ -149,7 +150,6 @@ internal fun ShowDetailsScreen(
     onTriviaClick: ((Show) -> Unit)? = null,
     onLoreClick: ((Show) -> Unit)? = null,
     onRecapClick: ((Show) -> Unit)? = null,
-    onAwardsClick: ((Show) -> Unit)? = null,
     onPersonLinkClick: ((Show, SlugId) -> Unit)? = null,
     onSentimentClick: ((Show, MediaInsights) -> Unit)? = null,
     onTrailerClick: (String) -> Unit,
@@ -189,6 +189,7 @@ internal fun ShowDetailsScreen(
     var dateSheet by remember { mutableStateOf(false to false) }
     var shareSheet by remember { mutableStateOf(false) }
     var coverImageSheet by remember { mutableStateOf<Show?>(null) }
+    var awardsSheet by remember { mutableStateOf(false) }
     var socialActivitySheet by remember { mutableStateOf<ImmutableList<MediaSocialActivity>?>(null) }
 
     DisposableEffect(Unit) {
@@ -297,10 +298,8 @@ internal fun ShowDetailsScreen(
         },
         awardsState = awardsState,
         onAwardsClick = {
-            state.show?.let { show ->
-                awardsViewModel.onOpen()
-                onAwardsClick?.invoke(show)
-            }
+            awardsViewModel.onOpen()
+            awardsSheet = true
         },
         recapState = recapState,
         onRecapClick = {
@@ -525,6 +524,16 @@ internal fun ShowDetailsScreen(
         mediaSlug = state.show?.ids?.slug,
         mediaType = MediaType.Show,
         onDismiss = { shareSheet = false },
+    )
+
+    AwardsSheet(
+        active = awardsSheet,
+        groups = awardsState.groups,
+        mediaTitle = state.show?.title.orEmpty(),
+        onPersonClick = { slug ->
+            state.show?.let { onPersonLinkClick?.invoke(it, slug) }
+        },
+        onDismiss = { awardsSheet = false },
     )
 
     MediaSocialActivitySheet(
