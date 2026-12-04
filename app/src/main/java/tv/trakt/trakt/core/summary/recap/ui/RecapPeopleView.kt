@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.unit.dp
@@ -92,6 +93,9 @@ private fun RecapPersonCard(
                         model = person.headshotUrl,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
+                        placeholder = painterResource(R.drawable.ic_person_placeholder),
+                        error = painterResource(R.drawable.ic_person_placeholder),
+                        fallback = painterResource(R.drawable.ic_person_placeholder),
                         modifier = Modifier
                             .size(HeadshotSize)
                             .clip(CircleShape)
