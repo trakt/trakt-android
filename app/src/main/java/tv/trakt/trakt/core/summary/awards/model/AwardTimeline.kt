@@ -14,6 +14,7 @@ internal data class AwardTimeline(
     val years: ImmutableList<Year>,
     val milestones: ImmutableList<Milestone>,
     val winLabels: ImmutableList<WinLabel>,
+    val decadeMarks: ImmutableList<Float>,
 ) {
     val isScrubbable: Boolean
         get() = milestones.isEmpty()
@@ -113,6 +114,9 @@ internal data class AwardTimeline(
                 years = years.toImmutableList(),
                 milestones = milestones.toImmutableList(),
                 winLabels = winLabels.toImmutableList(),
+                decadeMarks = (Math.floorDiv(start + DECADE - 1, DECADE)..Math.floorDiv(end, DECADE))
+                    .map { toX(it * DECADE) }
+                    .toImmutableList(),
             )
         }
 

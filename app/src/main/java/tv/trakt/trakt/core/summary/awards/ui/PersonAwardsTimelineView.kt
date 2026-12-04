@@ -64,7 +64,8 @@ private const val LIST_LIMIT = 3
 private const val META_SEPARATOR = " · "
 private val DotSize = 8.dp
 private val SelectedDotSize = 12.dp
-private val TrackHeight = 24.dp
+private val TrackHeight = 12.dp
+private val DecadeMarkHeight = 8.dp
 private val LabelRowHeight = 16.dp
 private val MilestoneMaxWidth = 180.dp
 private val MinPointSpacing = 16.dp
@@ -228,7 +229,7 @@ private fun TimelineTrackContent(
     val nomineeColor = TraktTheme.colors.textSecondary
     val axisColor = TraktTheme.colors.chipContainer
     Column(
-        verticalArrangement = spacedBy(4.dp),
+        verticalArrangement = spacedBy(2.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
         timeline.milestones.firstOrNull { !it.isBelow }?.let {
@@ -269,6 +270,15 @@ private fun TimelineTrackContent(
                     end = Offset(size.width, centerY),
                     strokeWidth = 2.dp.toPx(),
                 )
+                val markHalf = DecadeMarkHeight.toPx() / 2
+                timeline.decadeMarks.forEach { x ->
+                    drawLine(
+                        color = nomineeColor.copy(alpha = 0.5F),
+                        start = Offset(toPx(x), centerY - markHalf),
+                        end = Offset(toPx(x), centerY + markHalf),
+                        strokeWidth = 1.dp.toPx(),
+                    )
+                }
                 timeline.years.firstOrNull { it.year == selectedYear }?.let {
                     drawLine(
                         color = nomineeColor,
