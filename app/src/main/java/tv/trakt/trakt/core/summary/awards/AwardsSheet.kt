@@ -4,7 +4,10 @@ package tv.trakt.trakt.core.summary.awards
 
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -49,6 +52,7 @@ internal fun AwardsSheet(
     if (active) {
         TraktBottomSheet(
             sheetState = state,
+            contentWindowInsets = { WindowInsets() },
             onDismiss = onDismiss,
         ) {
             Column(
@@ -60,7 +64,9 @@ internal fun AwardsSheet(
                         overscrollEffect = null,
                     )
                     .padding(horizontal = 24.dp)
-                    .padding(bottom = 24.dp),
+                    .padding(
+                        bottom = 24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+                    ),
             ) {
                 TraktHeader(
                     title = stringResource(R.string.header_smart_list_awards),
