@@ -1,11 +1,7 @@
 package tv.trakt.trakt.core.summary.awards.ui
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,8 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -55,7 +51,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private const val META_SEPARATOR = " · "
 private val AwardImageSize = 48.dp
 private val AwardPlaceholderIconSize = 22.dp
-private const val EXPAND_ANIMATION_MILLIS = 150
+private val ExpandButtonSize = 22.dp
 
 @Composable
 internal fun AwardsView(
@@ -71,11 +67,6 @@ internal fun AwardsView(
     ) {
         groups.forEach { group ->
             val expanded = group.id !in collapsedIds
-            val chevronRotation by animateFloatAsState(
-                targetValue = if (expanded) 180F else 0F,
-                animationSpec = tween(EXPAND_ANIMATION_MILLIS),
-            )
-
             Column {
                 Row(
                     verticalAlignment = CenterVertically,
@@ -97,23 +88,26 @@ internal fun AwardsView(
                         style = TraktTheme.typography.meta
                             .copy(fontSize = 12.sp),
                     )
-                    Icon(
-                        painter = painterResource(R.drawable.ic_chevron_down_small),
-                        contentDescription = null,
-                        tint = TraktTheme.colors.textSecondary,
+                    Box(
+                        contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .size(12.dp)
-                            .graphicsLayer { rotationZ = chevronRotation },
-                    )
+                            .size(ExpandButtonSize)
+                            .border(1.dp, TraktTheme.colors.textSecondary, CircleShape),
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_chevron_down_small),
+                            contentDescription = null,
+                            tint = TraktTheme.colors.textPrimary,
+                            modifier = Modifier
+                                .size(10.dp)
+                                .rotate(if (expanded) 180F else 0F),
+                        )
+                    }
                 }
-                AnimatedVisibility(
-                    visible = expanded,
-                    enter = expandVertically(animationSpec = tween(EXPAND_ANIMATION_MILLIS)),
-                    exit = shrinkVertically(animationSpec = tween(EXPAND_ANIMATION_MILLIS)),
-                ) {
+                if (expanded) {
                     RecapCard(
                         containerColor = TraktTheme.colors.dialogOnContainer,
-                        modifier = Modifier.padding(top = 12.dp),
+                        modifier = Modifier.padding(top = 10.dp),
                     ) {
                         Column(verticalArrangement = spacedBy(16.dp)) {
                             group.entries.forEach { entry ->
