@@ -850,7 +850,7 @@ internal fun ShowDetailsContent(
                 if (!previewMode) {
                     val showStreamings = (state.user != null) && isReleased
                     val buttonsVisible = awardsState.visible || loreState.visible || recapState.visible
-                    val sectionGap = if (buttonsVisible) 16.dp else 24.dp
+                    val sectionGap = if (buttonsVisible) 17.dp else 24.dp
 
                     if (showStreamings) {
                         item {

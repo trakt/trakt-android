@@ -1,16 +1,25 @@
 package tv.trakt.trakt.core.summary.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColor
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment.Companion.Center
 import androidx.compose.ui.Alignment.Companion.CenterVertically
@@ -21,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.toImmutableList
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
@@ -40,11 +48,16 @@ import tv.trakt.trakt.core.summary.ui.header.social.DetailsSocialChip
 import tv.trakt.trakt.core.summary.ui.header.social.SocialChipShare
 import tv.trakt.trakt.core.summary.ui.header.social.socialChipUsers
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
+import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val RowTopSpace = 20.dp
 private val RowItemsSpace = 24.dp
 
+private val RowHeight = 28.dp
+private val SkeletonReactionsWidth = 164.dp
+
 private const val ENTER_DELAY_MS = 300
+private const val SKELETON_EXIT_DELAY_MS = 150
 
 /**
  * @param recommendedByPath Relative web path of the item, e.g. `/movies/<slug>`.
@@ -100,7 +113,9 @@ internal fun DetailsSocialRow(
                 MediaReactionsView(
                     viewModel = it,
                     visible = isLoaded,
-                    modifier = Modifier.padding(top = RowTopSpace),
+                    modifier = Modifier
+                        .padding(top = RowTopSpace)
+                        .heightIn(min = RowHeight),
                 )
             }
 
@@ -118,6 +133,54 @@ internal fun DetailsSocialRow(
                 )
             }
         }
+
+        AnimatedVisibility(
+            visible = !isLoaded,
+            enter = fadeIn(tween(0)),
+            exit = fadeOut(tween(200, delayMillis = SKELETON_EXIT_DELAY_MS)),
+            modifier = Modifier.padding(top = RowTopSpace),
+        ) {
+            DetailsSocialRowSkeleton()
+        }
+    }
+}
+
+@Composable
+private fun DetailsSocialRowSkeleton(modifier: Modifier = Modifier) {
+    val shimmerColor by rememberInfiniteTransition(label = "socialRowSkeleton")
+        .animateColor(
+            initialValue = TraktTheme.colors.skeletonContainer,
+            targetValue = TraktTheme.colors.skeletonShimmer,
+            animationSpec = infiniteRepeatable(
+                animation = tween(1000),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "socialRowSkeletonShimmer",
+        )
+
+    Row(
+        horizontalArrangement = spacedBy(RowItemsSpace),
+        verticalAlignment = CenterVertically,
+        modifier = modifier,
+    ) {
+        Box(
+            Modifier
+                .size(width = SkeletonReactionsWidth, height = RowHeight)
+                .background(shimmerColor, CircleShape),
+        )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun LoadingPreview() {
+    TraktThemeLightDark {
+        DetailsSocialRow(
+            target = PreviewTarget,
+            recommendedByPath = "/movies/preview",
+            socials = null,
+            onActivityClick = {},
+        )
     }
 }
 
