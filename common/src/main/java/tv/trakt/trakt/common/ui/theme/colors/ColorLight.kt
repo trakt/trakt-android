@@ -70,7 +70,7 @@ val LightColors: TraktColors = TraktColors(
     realityAlteredContainer = Red90,
     realityAlteredContent = Red800,
     // Awards
-    awardWinner = Yellow500,
+    awardWinner = Color(0xFFEEB705),
     // Streaks
     streakTileEmpty = Shade80,
     streakTileToday = Shade920,
