@@ -90,6 +90,7 @@ internal class EpisodeRelatedViewModel(
 
     fun setMode(mode: RelatedMode) {
         if (mode == modeState.value) return
+        modeState.update { mode }
         viewModelScope.launch {
             relatedModeUseCase.setMode(mode)
             analytics.logRelatedMode(
