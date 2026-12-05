@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -210,7 +209,7 @@ private fun RealityRow(item: RealityRowItem) {
                 text = name,
                 color = TraktTheme.colors.textPrimary,
                 style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
-                maxLines = 1,
+                maxLines = 2,
             )
             caption?.let {
                 Text(
@@ -223,13 +222,20 @@ private fun RealityRow(item: RealityRowItem) {
             }
         }
 
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.width(40.dp),
-        ) {
-            if (tier == RealityTier.Unclear) {
+        if (tier == RealityTier.Unclear) {
+            Row(
+                horizontalArrangement = spacedBy(8.dp),
+                verticalAlignment = CenterVertically,
+            ) {
                 UnclearBadge()
-            } else {
+                RealityTierLabel(tier)
+            }
+        } else {
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = spacedBy(6.dp),
+            ) {
+                RealityTierLabel(tier)
                 SegmentMeter(
                     filled = tier.segments,
                     color = when {
@@ -239,16 +245,18 @@ private fun RealityRow(item: RealityRowItem) {
                 )
             }
         }
-
-        Text(
-            text = stringResource(tier.displayTextRes),
-            color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.paragraphSmaller.copy(fontWeight = W600),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.width(96.dp),
-        )
     }
+}
+
+@Composable
+private fun RealityTierLabel(tier: RealityTier) {
+    Text(
+        text = stringResource(tier.displayTextRes),
+        color = TraktTheme.colors.textPrimary,
+        style = TraktTheme.typography.paragraphSmaller.copy(fontWeight = W600),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable
