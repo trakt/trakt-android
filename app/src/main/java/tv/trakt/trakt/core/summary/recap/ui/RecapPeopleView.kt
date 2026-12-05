@@ -97,6 +97,7 @@ private fun RecapPersonCard(
                         model = person.imageUrl,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
+                        alignment = Alignment.TopCenter,
                         error = painterResource(R.drawable.ic_person_placeholder),
                         fallback = painterResource(R.drawable.ic_person_placeholder),
                         modifier = Modifier

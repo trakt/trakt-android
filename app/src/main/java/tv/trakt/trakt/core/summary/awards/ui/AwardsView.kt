@@ -217,6 +217,7 @@ private fun AwardImage(
             model = imageUrl,
             contentDescription = null,
             contentScale = ContentScale.Crop,
+            alignment = Alignment.TopCenter,
             error = painterResource(R.drawable.ic_person_placeholder),
             modifier = modifier
                 .size(AwardImageSize)
