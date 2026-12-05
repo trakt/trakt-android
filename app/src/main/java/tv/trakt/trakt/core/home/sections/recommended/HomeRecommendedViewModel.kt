@@ -52,6 +52,7 @@ import tv.trakt.trakt.helpers.collapsing.CollapsingManager
 import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
 
 internal class HomeRecommendedViewModel(
+    collapsingManager: CollapsingManager,
     private val filterManager: GlobalFilterManager,
     private val getRecommendedShowsUseCase: GetRecommendedShowsUseCase,
     private val getRecommendedMoviesUseCase: GetRecommendedMoviesUseCase,
@@ -60,7 +61,6 @@ internal class HomeRecommendedViewModel(
     private val recommendedModeUseCase: RecommendedModeUseCase,
     private val hideRecommendedShowUseCase: HideRecommendedShowUseCase,
     private val hideRecommendedMovieUseCase: HideRecommendedMovieUseCase,
-    private val collapsingManager: CollapsingManager,
     private val appLifecycleProvider: AppLifecycleProvider,
     private val analytics: Analytics,
 ) : ViewModel() {
@@ -141,15 +141,15 @@ internal class HomeRecommendedViewModel(
     }
 
     private suspend fun loadLocalData() {
-        if (recommendedModeState.value == ComingSoon) {
-            loadingState.update { Loading }
-            return
-        }
-
-        val localItems = when (filterState.value.mode) {
-            Media -> getRecommendedMediaUseCase.getLocalMedia()
-            Shows -> getRecommendedShowsUseCase.getLocalShows()
-            Movies -> getRecommendedMoviesUseCase.getLocalMovies()
+        val mode = filterState.value.mode
+        val localItems = if (recommendedModeState.value == ComingSoon) {
+            getAnticipatedRecommendationsUseCase.getLocalItems(mode)
+        } else {
+            when (mode) {
+                Media -> getRecommendedMediaUseCase.getLocalMedia()
+                Shows -> getRecommendedShowsUseCase.getLocalShows()
+                Movies -> getRecommendedMoviesUseCase.getLocalMovies()
+            }
         }
 
         if (localItems.isNotEmpty()) {

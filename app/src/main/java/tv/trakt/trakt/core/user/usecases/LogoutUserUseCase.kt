@@ -11,6 +11,7 @@ import org.openapitools.client.infrastructure.ApiClient
 import tv.trakt.trakt.common.auth.TokenProvider
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.auth.work.RevokeTokenWorker
+import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpcomingLocalSource
 import tv.trakt.trakt.common.data.local.HomeWatchlistLocalSource
@@ -74,6 +75,7 @@ internal class LogoutUserUseCase(
     private val localListsCollab: ListsCollaborationsLocalSource,
     private val localRecommendedShows: RecommendedShowsLocalSource,
     private val localRecommendedMovies: RecommendedMoviesLocalSource,
+    private val localAnticipatedRecommendations: AnticipatedRecommendationsLocalSource,
     private val localUserProgress: UserProgressLocalSource,
     private val localUserWatchlist: UserWatchlistLocalSource,
     private val localUserWatchlistMin: UserWatchlistMinimalLocalSource,
@@ -145,6 +147,7 @@ internal class LogoutUserUseCase(
 
         localRecommendedShows.clear()
         localRecommendedMovies.clear()
+        localAnticipatedRecommendations.clear()
 
         appReviewUseCase.clear()
 

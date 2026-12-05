@@ -18,6 +18,7 @@ import tv.trakt.trakt.common.core.search.data.local.people.SearchPeopleLocalSour
 import tv.trakt.trakt.common.core.search.data.local.popular.PopularSearchLocalSource
 import tv.trakt.trakt.common.data.local.AllActivityLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedMoviesLocalSource
+import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedShowsLocalSource
 import tv.trakt.trakt.common.data.local.EpisodeLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
@@ -77,6 +78,7 @@ private const val MEDIA_MODE_PREFERENCES = "media_mode_preferences"
 private const val LOCALIZED_TITLES_PREFERENCES = "localized_titles"
 private const val PORTRAIT_TOKEN_PREFERENCES = "portrait_token"
 private const val SMART_LIST_TEMPLATES_PREFERENCES = "smart_list_templates"
+private const val ANTICIPATED_RECOMMENDATIONS_PREFERENCES = "anticipated_recommendations"
 
 val localSourcesModule = module {
     singleOf(::AllActivityLocalSource)
@@ -291,6 +293,19 @@ val localSourcesModule = module {
         createCacheStore(
             context = androidApplication(),
             name = SMART_LIST_TEMPLATES_PREFERENCES,
+        )
+    }
+
+    single {
+        AnticipatedRecommendationsLocalSource(
+            dataStore = get(named(ANTICIPATED_RECOMMENDATIONS_PREFERENCES)),
+        )
+    }
+
+    single<DataStore<Preferences>>(named(ANTICIPATED_RECOMMENDATIONS_PREFERENCES)) {
+        createCacheStore(
+            context = androidApplication(),
+            name = ANTICIPATED_RECOMMENDATIONS_PREFERENCES,
         )
     }
 }

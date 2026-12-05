@@ -12,7 +12,7 @@ internal enum class RecommendedMode(
     OutNow(
         value = "out-now",
         displayRes = R.string.button_text_recommended_mode_out_now,
-        iconRes = R.drawable.ic_play,
+        iconRes = R.drawable.ic_calendar,
     ),
     ComingSoon(
         value = "coming-soon",

@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -123,6 +124,7 @@ internal class AllDiscoverViewModel(
             return
         }
         recommendedModeUseCase.observeMode()
+            .drop(1)
             .onEach { mode ->
                 val previous = recommendedModeState.value
                 recommendedModeState.update { mode }
@@ -141,6 +143,9 @@ internal class AllDiscoverViewModel(
     private fun loadInitialData() {
         dataJob = viewModelScope.launch {
             try {
+                if (destination.source == Recommended) {
+                    recommendedModeState.update { recommendedModeUseCase.observeMode().first() }
+                }
                 loadLocalData()
 
                 val initialData = fetchItems()
@@ -223,7 +228,9 @@ internal class AllDiscoverViewModel(
 
     private suspend fun fetchLocalItems(): List<DiscoverItem> {
         if (recommendedModeState.value == ComingSoon) {
-            return emptyList()
+            return getAnticipatedRecommendationsUseCase
+                .getLocalItems(filterState.value.mode)
+                .map(::toDiscoverItem)
         }
         val source = destination.source
         return when (filterState.value.mode) {
@@ -240,6 +247,7 @@ internal class AllDiscoverViewModel(
                 mode = filter.mode,
                 limit = DEFAULT_ALL_LIMIT,
                 page = page,
+                skipLocal = true,
                 filters = filter,
             ).map(::toDiscoverItem)
         }

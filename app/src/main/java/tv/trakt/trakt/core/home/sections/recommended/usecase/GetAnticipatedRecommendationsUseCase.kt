@@ -3,6 +3,7 @@ package tv.trakt.trakt.core.home.sections.recommended.usecase
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
+import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
 import tv.trakt.trakt.common.data.local.MovieLocalSource
 import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.data.remote.MediaRemoteSource
@@ -19,19 +20,28 @@ import tv.trakt.trakt.common.networking.api.v3.model.V3MediaRecommendationRespon
 import tv.trakt.trakt.common.networking.api.v3.model.V3MovieRecommendationResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3RecommendationSource
 import tv.trakt.trakt.common.networking.api.v3.model.V3ShowRecommendationResponse
+import tv.trakt.trakt.core.discover.DiscoverConfig.DEFAULT_SECTION_LIMIT
 
 internal class GetAnticipatedRecommendationsUseCase(
     private val moviesRemoteSource: MoviesRemoteSource,
     private val showsRemoteSource: ShowsRemoteSource,
     private val mediaRemoteSource: MediaRemoteSource,
+    private val localAnticipatedSource: AnticipatedRecommendationsLocalSource,
     private val localMovieSource: MovieLocalSource,
     private val localShowSource: ShowLocalSource,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
+    suspend fun getLocalItems(mode: MediaMode): ImmutableList<RecommendedItem> {
+        return localAnticipatedSource.getItems(mode)
+            .toImmutableList()
+            .also { upsertMedia(it) }
+    }
+
     suspend fun getItems(
         mode: MediaMode,
         limit: Int,
         page: Int = 1,
+        skipLocal: Boolean = false,
         filters: GlobalFilter,
     ): ImmutableList<RecommendedItem> {
         val items = when (mode) {
@@ -57,7 +67,15 @@ internal class GetAnticipatedRecommendationsUseCase(
         return items
             .localized()
             .toImmutableList()
-            .also { upsertMedia(it) }
+            .also {
+                if (!skipLocal) {
+                    localAnticipatedSource.setItems(
+                        mode = mode,
+                        items = it.take(DEFAULT_SECTION_LIMIT),
+                    )
+                }
+                upsertMedia(it)
+            }
     }
 
     private suspend fun List<RecommendedItem>.localized(): List<RecommendedItem> {
