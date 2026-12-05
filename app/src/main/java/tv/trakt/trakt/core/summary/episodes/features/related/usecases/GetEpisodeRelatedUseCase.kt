@@ -12,8 +12,14 @@ internal class GetEpisodeRelatedUseCase(
     private val remoteSource: ShowsRemoteSource,
     private val localSource: ShowLocalSource,
 ) {
-    suspend fun getRelatedShows(show: Show): ImmutableList<Show> {
-        val relatedShows = remoteSource.getRelated(show.ids.trakt)
+    suspend fun getRelatedShows(
+        show: Show,
+        personalized: Boolean,
+    ): ImmutableList<Show> {
+        val relatedShows = remoteSource.getRelated(
+            showId = show.ids.trakt,
+            personalized = personalized,
+        )
 
         val shows = relatedShows
             .take(30)

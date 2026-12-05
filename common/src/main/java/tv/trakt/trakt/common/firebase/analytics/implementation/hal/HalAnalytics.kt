@@ -47,6 +47,7 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_CHAPTER
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_TAB
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RELATED_MODE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_REPORT
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_REPORT_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SEARCH
@@ -344,6 +345,16 @@ internal class HalAnalytics(
         type: String,
     ) {
         events.track(EVENT_AWARDS, dims = mapOf(DIM_SOURCE to source, DIM_TYPE to type))
+    }
+
+    override fun logRelatedMode(
+        source: String,
+        mode: String,
+    ) {
+        events.track(
+            EVENT_RELATED_MODE,
+            dims = mapOf(DIM_SOURCE to halRoute(source), DIM_MODE to mode),
+        )
     }
 
     private fun String.isShow(): Boolean = halMediaMode(this) == "show"
