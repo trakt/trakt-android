@@ -103,6 +103,7 @@ internal class FirebaseAnalytics(
         const val SETTINGS_COVER_IMAGE = "settings_cover_image"
         const val SETTINGS_CHANGE = "settings_change"
         const val CALENDAR_PERIOD = "calendar_period"
+        const val RECOMMENDED_MODE = "recommended_mode"
         const val FILTER_CHANGE = "filter_change"
         const val LOGIN_START = "login_start"
         const val LOGIN_FAIL = "login_fail"
@@ -148,6 +149,7 @@ internal class FirebaseAnalytics(
             SETTINGS_COVER_IMAGE,
             SETTINGS_CHANGE,
             CALENDAR_PERIOD,
+            RECOMMENDED_MODE,
             FILTER_CHANGE,
             LOGIN_START,
             LOGIN_FAIL,
@@ -325,6 +327,16 @@ internal class FirebaseAnalytics(
     override fun logCalendarPeriod(action: String) {
         firebaseAnalytics.logEvent(eventName(CALENDAR_PERIOD)) {
             param(PARAMETER_ACTION, action)
+        }
+    }
+
+    override fun logRecommendedMode(
+        source: String,
+        mode: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(RECOMMENDED_MODE)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_MODE, mode)
         }
     }
 

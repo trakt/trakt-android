@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -52,6 +53,8 @@ import tv.trakt.trakt.core.discover.sections.all.AllDiscoverEvent.HideError
 import tv.trakt.trakt.core.discover.ui.AllDiscoverListView
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
+import tv.trakt.trakt.core.home.sections.recommended.ui.RecommendedModeChips
 import tv.trakt.trakt.core.home.sections.recommended.whythis.WhyThisSheet
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
@@ -118,6 +121,7 @@ internal fun AllDiscoverScreen(
         onFiltersClick = {
             filtersSheet = true
         },
+        onRecommendedModeClick = viewModel::setRecommendedMode,
         onBackClick = onNavigateBack,
     )
 
@@ -185,6 +189,7 @@ private fun AllDiscoverScreenContent(
     onItemLongClick: (DiscoverItem) -> Unit = {},
     onModeClick: (MediaMode) -> Unit = {},
     onFiltersClick: () -> Unit = {},
+    onRecommendedModeClick: (RecommendedMode) -> Unit = {},
     onBackClick: () -> Unit = {},
 ) {
     val listState = rememberLazyListState()
@@ -222,6 +227,16 @@ private fun AllDiscoverScreenContent(
                             enabled = !state.loading.isLoading,
                             onFilterClick = onModeClick,
                             onFiltersClick = onFiltersClick,
+                        )
+                    }
+
+                    state.recommendedMode?.let { mode ->
+                        RecommendedModeChips(
+                            selectedMode = mode,
+                            headerPadding = PaddingValues(0.dp),
+                            chipHeight = 32.dp,
+                            onModeClick = onRecommendedModeClick,
+                            modifier = Modifier.padding(bottom = TraktTheme.spacing.mainListVerticalSpace),
                         )
                     }
                 }
@@ -300,7 +315,9 @@ private fun TitleBar(
 private fun Preview() {
     TraktTheme {
         AllDiscoverScreenContent(
-            state = AllDiscoverState(),
+            state = AllDiscoverState(
+                recommendedMode = RecommendedMode.ComingSoon,
+            ),
         )
     }
 }

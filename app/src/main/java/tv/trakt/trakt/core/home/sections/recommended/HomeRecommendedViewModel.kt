@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -34,11 +35,17 @@ import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.MovieItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.ShowItem
+import tv.trakt.trakt.core.discover.DiscoverConfig.DEFAULT_SECTION_LIMIT
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.ComingSoon
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.OutNow
+import tv.trakt.trakt.core.home.sections.recommended.usecase.GetAnticipatedRecommendationsUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetRecommendedMoviesUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetRecommendedShowsUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedMovieUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedShowUseCase
+import tv.trakt.trakt.core.home.sections.recommended.usecase.RecommendedModeUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.media.GetRecommendedMediaUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
@@ -49,10 +56,13 @@ internal class HomeRecommendedViewModel(
     private val getRecommendedShowsUseCase: GetRecommendedShowsUseCase,
     private val getRecommendedMoviesUseCase: GetRecommendedMoviesUseCase,
     private val getRecommendedMediaUseCase: GetRecommendedMediaUseCase,
+    private val getAnticipatedRecommendationsUseCase: GetAnticipatedRecommendationsUseCase,
+    private val recommendedModeUseCase: RecommendedModeUseCase,
     private val hideRecommendedShowUseCase: HideRecommendedShowUseCase,
     private val hideRecommendedMovieUseCase: HideRecommendedMovieUseCase,
     private val collapsingManager: CollapsingManager,
     private val appLifecycleProvider: AppLifecycleProvider,
+    private val analytics: Analytics,
 ) : ViewModel() {
     private val initialState = HomeRecommendedState()
 
@@ -68,6 +78,7 @@ internal class HomeRecommendedViewModel(
             }
         },
     )
+    private val recommendedModeState = MutableStateFlow(initialState.recommendedMode)
     private val itemsState = MutableStateFlow(initialState.items)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
@@ -77,6 +88,7 @@ internal class HomeRecommendedViewModel(
     init {
         loadData()
         observeMode()
+        observeRecommendedMode()
         observeForeground()
     }
 
@@ -92,6 +104,18 @@ internal class HomeRecommendedViewModel(
                 filterState.update { value }
                 collapse.refresh()
                 loadData()
+            }
+            .launchIn(viewModelScope)
+    }
+
+    private fun observeRecommendedMode() {
+        recommendedModeUseCase.observeMode()
+            .onEach { mode ->
+                val previous = recommendedModeState.value
+                recommendedModeState.update { mode }
+                if ((previous ?: OutNow) != (mode ?: OutNow)) {
+                    loadData()
+                }
             }
             .launchIn(viewModelScope)
     }
@@ -117,6 +141,11 @@ internal class HomeRecommendedViewModel(
     }
 
     private suspend fun loadLocalData() {
+        if (recommendedModeState.value == ComingSoon) {
+            loadingState.update { Loading }
+            return
+        }
+
         val localItems = when (filterState.value.mode) {
             Media -> getRecommendedMediaUseCase.getLocalMedia()
             Shows -> getRecommendedShowsUseCase.getLocalShows()
@@ -133,6 +162,17 @@ internal class HomeRecommendedViewModel(
 
     private suspend fun loadRemoteData() {
         val filter = filterState.value
+        if (recommendedModeState.value == ComingSoon) {
+            itemsState.update {
+                getAnticipatedRecommendationsUseCase.getItems(
+                    mode = filter.mode,
+                    limit = DEFAULT_SECTION_LIMIT,
+                    filters = filter,
+                )
+            }
+            return
+        }
+
         val items = when (filter.mode) {
             Media -> getRecommendedMediaUseCase.getMedia(filters = filter)
             Shows -> getRecommendedShowsUseCase.getShows(filters = filter)
@@ -180,6 +220,16 @@ internal class HomeRecommendedViewModel(
         }
     }
 
+    fun setRecommendedMode(mode: RecommendedMode) {
+        if (mode == recommendedModeState.value) {
+            return
+        }
+        analytics.logRecommendedMode(source = "home", mode = mode.value)
+        viewModelScope.launch {
+            recommendedModeUseCase.setMode(mode)
+        }
+    }
+
     fun setCollapsed(collapsed: Boolean) {
         collapse.set(collapsed)
     }
@@ -190,6 +240,7 @@ internal class HomeRecommendedViewModel(
         collapse.state,
         loadingState,
         errorState,
+        recommendedModeState,
     ) { state ->
         HomeRecommendedState(
             items = state[0] as ImmutableList<RecommendedItem>?,
@@ -197,6 +248,7 @@ internal class HomeRecommendedViewModel(
             collapsed = state[2] as Boolean,
             loading = state[3] as LoadingState,
             error = state[4] as Exception?,
+            recommendedMode = state[5] as RecommendedMode?,
         )
     }.stateIn(
         scope = viewModelScope,

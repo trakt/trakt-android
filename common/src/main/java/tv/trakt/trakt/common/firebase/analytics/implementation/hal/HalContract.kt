@@ -54,6 +54,7 @@ internal object HalContract {
     const val EVENT_COVER_IMAGE = "user-action.cover-image"
     const val EVENT_SETTINGS = "user-action.settings"
     const val EVENT_CALENDAR_PERIOD = "calendar-action.period"
+    const val EVENT_RECOMMENDED_MODE = "recommendations.recommended-mode"
     const val EVENT_LIST_SORT = "list-action.sort"
     const val EVENT_DROP = "media-action.drop"
     const val EVENT_HIDE_RECOMMENDATION = "media-action.hide-recommendation"

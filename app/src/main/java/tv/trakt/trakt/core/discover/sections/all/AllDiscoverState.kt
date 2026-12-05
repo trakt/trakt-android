@@ -8,6 +8,7 @@ import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.discover.DiscoverItem
 import tv.trakt.trakt.common.model.discover.DiscoverSection
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
 
 @Immutable
 internal data class AllDiscoverState(
@@ -19,6 +20,7 @@ internal data class AllDiscoverState(
     val loading: LoadingState = LoadingState.Idle,
     val loadingMore: LoadingState = LoadingState.Idle,
     val error: Exception? = null,
+    val recommendedMode: RecommendedMode? = null,
 )
 
 internal sealed interface AllDiscoverEvent {

@@ -5,6 +5,7 @@ import kotlinx.collections.immutable.ImmutableList
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
 
 @Immutable
 internal data class HomeRecommendedState(
@@ -13,6 +14,7 @@ internal data class HomeRecommendedState(
     val collapsed: Boolean? = null,
     val loading: LoadingState = LoadingState.Idle,
     val error: Exception? = null,
+    val recommendedMode: RecommendedMode? = null,
 )
 
 internal sealed interface HomeRecommendedEvent {
