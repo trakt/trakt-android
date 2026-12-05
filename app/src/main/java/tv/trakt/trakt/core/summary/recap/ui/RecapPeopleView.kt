@@ -44,7 +44,7 @@ internal fun RecapPeopleView(
     onPersonClick: (SlugId) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val [personLines, openLines] = lines.partition { it.people.isNotEmpty() }
+    val (personLines, openLines) = lines.partition { it.people.isNotEmpty() }
 
     if (lines.isNotEmpty()) {
         Column(
