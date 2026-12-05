@@ -161,6 +161,7 @@ internal val profileModule = module {
             localListsCollab = get(),
             localRecommendedShows = get(),
             localRecommendedMovies = get(),
+            localAnticipatedRecommendations = get(),
             localUserWatchlist = get(),
             localUserWatchlistMin = get(),
             localUserProgress = get(),

@@ -121,6 +121,13 @@ internal class CompositeAnalytics(
         targets.forEach { it.logCalendarPeriod(action) }
     }
 
+    override fun logRecommendedMode(
+        source: String,
+        mode: String,
+    ) {
+        targets.forEach { it.logRecommendedMode(source, mode) }
+    }
+
     override fun logFilter(
         id: String,
         set: Boolean,

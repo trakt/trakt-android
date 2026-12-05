@@ -120,6 +120,13 @@ internal class DebugAnalytics(
         Timber.d("logCalendarPeriod: action=%s", action)
     }
 
+    override fun logRecommendedMode(
+        source: String,
+        mode: String,
+    ) {
+        Timber.d("logRecommendedMode: source=%s, mode=%s", source, mode)
+    }
+
     override fun logFilter(
         id: String,
         set: Boolean,

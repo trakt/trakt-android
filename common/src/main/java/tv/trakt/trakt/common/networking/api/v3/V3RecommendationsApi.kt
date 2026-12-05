@@ -54,6 +54,33 @@ class V3RecommendationsApi(
         return response.body()
     }
 
+    suspend fun getAnticipatedMovieRecommendations(
+        request: V3RecommendationsRequest,
+    ): List<V3MovieRecommendationResponse> {
+        val response = client.get("${baseUrl}movies/recommendations/anticipated") {
+            applyRecommendationsRequest(request)
+        }
+        return response.body()
+    }
+
+    suspend fun getAnticipatedShowRecommendations(
+        request: V3RecommendationsRequest,
+    ): List<V3ShowRecommendationResponse> {
+        val response = client.get("${baseUrl}shows/recommendations/anticipated") {
+            applyRecommendationsRequest(request)
+        }
+        return response.body()
+    }
+
+    suspend fun getAnticipatedMediaRecommendations(
+        request: V3RecommendationsRequest,
+    ): List<V3MediaRecommendationResponse> {
+        val response = client.get("${baseUrl}media/recommendations/anticipated") {
+            applyRecommendationsRequest(request)
+        }
+        return response.body()
+    }
+
     suspend fun getMediaMatch(
         type: MediaType,
         mediaId: TraktId,
@@ -109,6 +136,7 @@ class V3RecommendationsApi(
 
     private fun HttpRequestBuilder.applyRecommendationsRequest(request: V3RecommendationsRequest) {
         parameter("limit", request.limit)
+        request.page?.let { parameter("page", it) }
         request.extended?.let { parameter("extended", it) }
         request.watchWindow?.let { parameter("watch_window", it) }
         request.watchnow?.let { parameter("watchnow", it) }

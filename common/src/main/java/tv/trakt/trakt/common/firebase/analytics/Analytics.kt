@@ -163,6 +163,16 @@ interface Analytics {
     fun logCalendarPeriod(action: String)
 
     /**
+     * Logs switching the Recommended list between released and upcoming titles.
+     * @param source The screen name (home, all_discover_recommended).
+     * @param mode The selected mode (out-now, coming-soon).
+     */
+    fun logRecommendedMode(
+        source: String,
+        mode: String,
+    )
+
+    /**
      * Logs setting or resetting one discovery filter.
      * @param id The filter key (genres, years, runtimes, ...).
      * @param set Whether the filter now has a value.

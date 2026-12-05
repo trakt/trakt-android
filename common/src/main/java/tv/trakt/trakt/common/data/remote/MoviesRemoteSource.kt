@@ -144,6 +144,37 @@ class MoviesRemoteSource(
         )
     }
 
+    suspend fun getAnticipatedRecommended(
+        limit: Int,
+        page: Int = 1,
+        filters: GlobalFilter = GlobalFilter.Default,
+    ): List<V3MovieRecommendationResponse> {
+        return v3RecommendationsApi.getAnticipatedMovieRecommendations(
+            V3RecommendationsRequest(
+                limit = limit,
+                page = page,
+                extended = "full,streaming_ids,colors",
+                watchnow = filters.availability?.joinToString(",") { it.slug },
+                genres = filters.genresParam,
+                subgenres = filters.subgenre?.joinToString(","),
+                years = filters.years?.let { "${it.first}-${it.second}" },
+                ratings = filters.rating?.let { "${it.first}-${it.second}" },
+                runtimes = filters.runtime?.let { "${it.first}-${it.second}" },
+                certifications = filters.certificationsParam,
+                parentalNudity = filters.parentalParam(ParentalGuideCategory.Nudity),
+                parentalViolence = filters.parentalParam(ParentalGuideCategory.Violence),
+                parentalProfanity = filters.parentalParam(ParentalGuideCategory.Profanity),
+                parentalAlcohol = filters.parentalParam(ParentalGuideCategory.Alcohol),
+                parentalFrightening = filters.parentalParam(ParentalGuideCategory.Frightening),
+                countries = filters.countriesParam,
+                statuses = filters.statusesParam,
+                ignoreWatched = true,
+                ignoreWatchlisted = filters.hideWatchlist,
+                ignoreCollected = true,
+            ),
+        )
+    }
+
     suspend fun getRecommendedV2(limit: Int): List<RecommendedMovieDto> {
         val response = recommendationsApi.getRecommendationsMoviesRecommend(
             extended = "full,streaming_ids,colors",

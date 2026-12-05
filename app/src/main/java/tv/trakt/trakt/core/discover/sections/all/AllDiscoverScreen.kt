@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +18,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarDuration.Long
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,12 +52,15 @@ import tv.trakt.trakt.core.discover.sections.all.AllDiscoverEvent.HideError
 import tv.trakt.trakt.core.discover.ui.AllDiscoverListView
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
+import tv.trakt.trakt.core.home.sections.recommended.ui.RecommendedModeChips
 import tv.trakt.trakt.core.home.sections.recommended.whythis.WhyThisSheet
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.MediaModeFilters
+import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -118,6 +121,7 @@ internal fun AllDiscoverScreen(
         onFiltersClick = {
             filtersSheet = true
         },
+        onRecommendedModeClick = viewModel::setRecommendedMode,
         onBackClick = onNavigateBack,
     )
 
@@ -185,6 +189,7 @@ private fun AllDiscoverScreenContent(
     onItemLongClick: (DiscoverItem) -> Unit = {},
     onModeClick: (MediaMode) -> Unit = {},
     onFiltersClick: () -> Unit = {},
+    onRecommendedModeClick: (RecommendedMode) -> Unit = {},
     onBackClick: () -> Unit = {},
 ) {
     val listState = rememberLazyListState()
@@ -208,15 +213,40 @@ private fun AllDiscoverScreenContent(
             filtered = state.filter?.isActive == true,
             title = {
                 Column {
-                    TitleBar(
-                        mode = state.filter?.mode,
-                        type = state.type,
-                        modifier = Modifier
-                            .padding(bottom = 2.dp)
-                            .onClick { onBackClick() },
-                    )
+                    val recommendedMode = state.recommendedMode
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = CenterVertically,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        TitleBar(
+                            mode = state.filter?.mode,
+                            type = state.type,
+                            subtitle = state.filter?.mode
+                                ?.takeIf { recommendedMode != null }
+                                ?.let { stringResource(it.displayRes) },
+                            modifier = Modifier
+                                .padding(bottom = 2.dp)
+                                .onClick { onBackClick() },
+                        )
+                        if (state.filter != null && recommendedMode != null) {
+                            MediaFilterIcon(
+                                active = state.filter.isActive,
+                                enabled = !state.loading.isLoading,
+                                onClick = onFiltersClick,
+                            )
+                        }
+                    }
 
-                    if (state.filter != null) {
+                    if (state.filter != null && recommendedMode != null) {
+                        RecommendedModeChips(
+                            selectedMode = recommendedMode,
+                            headerPadding = PaddingValues(0.dp),
+                            chipHeight = 32.dp,
+                            onModeClick = onRecommendedModeClick,
+                            modifier = Modifier.padding(bottom = TraktTheme.spacing.mainListVerticalSpace),
+                        )
+                    } else if (state.filter != null) {
                         ContentFilters(
                             filters = state.filter,
                             enabled = !state.loading.isLoading,
@@ -266,6 +296,7 @@ private fun TitleBar(
     mode: MediaMode?,
     type: DiscoverSection?,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
 ) {
     Row(
         verticalAlignment = CenterVertically,
@@ -282,10 +313,9 @@ private fun TitleBar(
             contentDescription = null,
         )
         if (mode != null && type != null) {
-            Text(
-                text = stringResource(type.getTitle()),
-                color = TraktTheme.colors.textPrimary,
-                style = TraktTheme.typography.heading5,
+            TraktHeader(
+                title = stringResource(type.getTitle()),
+                subtitle = subtitle,
             )
         }
     }
@@ -300,7 +330,11 @@ private fun TitleBar(
 private fun Preview() {
     TraktTheme {
         AllDiscoverScreenContent(
-            state = AllDiscoverState(),
+            state = AllDiscoverState(
+                type = DiscoverSection.Recommended,
+                filter = GlobalFilter(mode = MediaMode.Shows),
+                recommendedMode = RecommendedMode.ComingSoon,
+            ),
         )
     }
 }

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -38,21 +40,28 @@ import tv.trakt.trakt.common.model.discover.DiscoverItem
 import tv.trakt.trakt.common.model.discover.DiscoverItem.MovieItem
 import tv.trakt.trakt.common.model.discover.DiscoverItem.ShowItem
 import tv.trakt.trakt.common.model.discover.DiscoverSection
+import tv.trakt.trakt.common.model.discover.DiscoverSection.Recommended
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.core.discover.DiscoverConfig.DEFAULT_ALL_LIMIT
 import tv.trakt.trakt.core.discover.sections.all.navigation.DiscoverDestination
 import tv.trakt.trakt.core.discover.sections.all.usecases.GetAllDiscoverMoviesUseCase
 import tv.trakt.trakt.core.discover.sections.all.usecases.GetAllDiscoverShowsUseCase
 import tv.trakt.trakt.core.discover.usecases.GetDiscoverMediaUseCase
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.ComingSoon
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.OutNow
+import tv.trakt.trakt.core.home.sections.recommended.usecase.GetAnticipatedRecommendationsUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedMovieUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedShowUseCase
+import tv.trakt.trakt.core.home.sections.recommended.usecase.RecommendedModeUseCase
 import tv.trakt.trakt.core.settings.usecases.SeasonalThemeUseCase
 
 @Suppress("UNCHECKED_CAST")
 internal class AllDiscoverViewModel(
     savedStateHandle: SavedStateHandle,
-    analytics: Analytics,
+    private val analytics: Analytics,
     private val sessionManager: SessionManager,
     private val filterManager: GlobalFilterManager,
     private val getShowsUseCase: GetAllDiscoverShowsUseCase,
@@ -60,6 +69,8 @@ internal class AllDiscoverViewModel(
     private val getDiscoverMediaUseCase: GetDiscoverMediaUseCase,
     private val hideRecommendedShowUseCase: HideRecommendedShowUseCase,
     private val hideRecommendedMovieUseCase: HideRecommendedMovieUseCase,
+    private val getAnticipatedRecommendationsUseCase: GetAnticipatedRecommendationsUseCase,
+    private val recommendedModeUseCase: RecommendedModeUseCase,
     private val collectionStateProvider: CollectionStateProvider,
     private val seasonalThemeUseCase: SeasonalThemeUseCase,
 ) : ViewModel() {
@@ -72,7 +83,9 @@ internal class AllDiscoverViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val loadingMoreState = MutableStateFlow(initialState.loadingMore)
     private val errorState = MutableStateFlow(initialState.error)
+    private val recommendedModeState = MutableStateFlow(initialState.recommendedMode)
 
+    private var dataJob: Job? = null
     private var pages = 1
     private var hasMoreData = false
 
@@ -82,6 +95,7 @@ internal class AllDiscoverViewModel(
         observeFilters()
         observeSeasonalTheme()
         observeData()
+        observeRecommendedMode()
 
         analytics.logScreenView(
             screenName = "all_discover_${destination.source.name.lowercase()}",
@@ -105,14 +119,33 @@ internal class AllDiscoverViewModel(
             .launchIn(viewModelScope)
     }
 
+    private fun observeRecommendedMode() {
+        if (destination.source != Recommended) {
+            return
+        }
+        recommendedModeUseCase.observeMode()
+            .drop(1)
+            .onEach { mode ->
+                val previous = recommendedModeState.value
+                recommendedModeState.update { mode }
+                if ((previous ?: OutNow) != (mode ?: OutNow)) {
+                    loadData()
+                }
+            }
+            .launchIn(viewModelScope)
+    }
+
     private fun observeData() {
         collectionStateProvider
             .launchIn(viewModelScope)
     }
 
     private fun loadInitialData() {
-        viewModelScope.launch {
+        dataJob = viewModelScope.launch {
             try {
+                if (destination.source == Recommended) {
+                    recommendedModeState.update { recommendedModeUseCase.observeMode().first() }
+                }
                 loadLocalData()
 
                 val initialData = fetchItems()
@@ -130,7 +163,8 @@ internal class AllDiscoverViewModel(
     }
 
     private fun loadData() {
-        viewModelScope.launch {
+        dataJob?.cancel()
+        dataJob = viewModelScope.launch {
             try {
                 loadingState.update { Loading }
 
@@ -193,6 +227,11 @@ internal class AllDiscoverViewModel(
     }
 
     private suspend fun fetchLocalItems(): List<DiscoverItem> {
+        if (recommendedModeState.value == ComingSoon) {
+            return getAnticipatedRecommendationsUseCase
+                .getLocalItems(filterState.value.mode)
+                .map(::toDiscoverItem)
+        }
         val source = destination.source
         return when (filterState.value.mode) {
             Media -> getDiscoverMediaUseCase.getLocalMedia(source)
@@ -203,6 +242,15 @@ internal class AllDiscoverViewModel(
 
     private suspend fun fetchItems(page: Int = 1): List<DiscoverItem> {
         val filter = filterState.value
+        if (recommendedModeState.value == ComingSoon) {
+            return getAnticipatedRecommendationsUseCase.getItems(
+                mode = filter.mode,
+                limit = DEFAULT_ALL_LIMIT,
+                page = page,
+                skipLocal = true,
+                filters = filter,
+            ).map(::toDiscoverItem)
+        }
         return when (filter.mode) {
             Media -> getDiscoverMediaUseCase.getMedia(
                 section = destination.source,
@@ -278,6 +326,16 @@ internal class AllDiscoverViewModel(
         }
     }
 
+    fun setRecommendedMode(mode: RecommendedMode) {
+        if (mode == recommendedModeState.value) {
+            return
+        }
+        analytics.logRecommendedMode(source = "all_discover_recommended", mode = mode.value)
+        viewModelScope.launch {
+            recommendedModeUseCase.setMode(mode)
+        }
+    }
+
     fun setFilter(filter: GlobalFilter) {
         filterState.update { filter }
         loadData()
@@ -292,6 +350,7 @@ internal class AllDiscoverViewModel(
         loadingMoreState,
         sessionManager.observeProfile(),
         errorState,
+        recommendedModeState,
     ) { state ->
         AllDiscoverState(
             type = state[0] as DiscoverSection,
@@ -302,6 +361,7 @@ internal class AllDiscoverViewModel(
             loadingMore = state[5] as LoadingState,
             user = state[6] as? User,
             error = state[7] as Exception?,
+            recommendedMode = state[8] as RecommendedMode?,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -311,4 +371,11 @@ internal class AllDiscoverViewModel(
 
     val events: Flow<AllDiscoverEvent>
         field = MutableSharedFlow<AllDiscoverEvent>(replay = 0)
+}
+
+private fun toDiscoverItem(item: RecommendedItem): DiscoverItem {
+    return when (item) {
+        is RecommendedItem.ShowItem -> DiscoverItem.ShowItem(show = item.show, sources = item.sources)
+        is RecommendedItem.MovieItem -> DiscoverItem.MovieItem(movie = item.movie, sources = item.sources)
+    }
 }

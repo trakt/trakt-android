@@ -56,6 +56,8 @@ import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.extensions.relativeDateString
+import tv.trakt.trakt.common.helpers.extensions.relativeDateTimeString
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.model.MediaMode
@@ -66,6 +68,8 @@ import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.MovieItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.ShowItem
 import tv.trakt.trakt.core.home.sections.recommended.HomeRecommendedEvent.HideError
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
+import tv.trakt.trakt.core.home.sections.recommended.ui.RecommendedModeChips
 import tv.trakt.trakt.core.home.sections.recommended.whythis.WhyThisSheet
 import tv.trakt.trakt.core.home.views.HomeEmptyView
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
@@ -116,6 +120,7 @@ internal fun HomeRecommendedView(
         headerPadding = headerPadding,
         contentPadding = contentPadding,
         onCollapse = viewModel::setCollapsed,
+        onRecommendedModeClick = viewModel::setRecommendedMode,
         onEmptyClick = onEmptyClick,
         onMoreClick = {
             if (!state.loading.isLoading) {
@@ -175,6 +180,7 @@ internal fun HomeRecommendedContent(
     onMoreClick: () -> Unit = {},
     onEmptyClick: () -> Unit = {},
     onCollapse: (collapsed: Boolean) -> Unit = {},
+    onRecommendedModeClick: (RecommendedMode) -> Unit = {},
 ) {
     var animateCollapse by rememberSaveable { mutableStateOf(false) }
 
@@ -201,6 +207,14 @@ internal fun HomeRecommendedContent(
         )
 
         if (state.collapsed != true) {
+            state.recommendedMode?.let { mode ->
+                RecommendedModeChips(
+                    selectedMode = mode,
+                    headerPadding = headerPadding,
+                    onModeClick = onRecommendedModeClick,
+                )
+            }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -368,8 +382,11 @@ private fun ContentListItem(
             val footerText = when (item) {
                 is MovieItem -> {
                     val runtime = rememberDurationFormat(item.movie.runtime?.inWholeMinutes)
-                    remember {
-                        if (runtime != "N/A") {
+                    val releaseDate = item.movie.released?.relativeDateString()
+                    remember(releaseDate) {
+                        if (!item.movie.isReleased) {
+                            releaseDate ?: "TBA"
+                        } else if (runtime != "N/A") {
                             "${item.movie.released?.year ?: item.movie.year}  •  $runtime"
                         } else {
                             "${item.movie.released?.year ?: item.movie.year}"
@@ -382,15 +399,20 @@ private fun ContentListItem(
                         R.string.tag_text_number_of_episodes,
                         item.show.airedEpisodes,
                     )
-                    remember {
-                        buildString {
-                            item.show.releasedAt?.let {
-                                append(it.toLocal().year.toString())
-                            } ?: append("TBA")
+                    val releaseDate = item.show.releasedAt?.toLocal()?.relativeDateTimeString()
+                    remember(releaseDate) {
+                        if (!item.show.isReleased) {
+                            releaseDate ?: "TBA"
+                        } else {
+                            buildString {
+                                item.show.releasedAt?.let {
+                                    append(it.toLocal().year.toString())
+                                } ?: append("TBA")
 
-                            if (item.show.airedEpisodes > 0) {
-                                append("  •  ")
-                                append(airedEpisodes)
+                                if (item.show.airedEpisodes > 0) {
+                                    append("  •  ")
+                                    append(airedEpisodes)
+                                }
                             }
                         }
                     }
@@ -440,6 +462,7 @@ private fun Preview() {
             state = HomeRecommendedState(
                 loading = Done,
                 items = EmptyImmutableList,
+                recommendedMode = RecommendedMode.ComingSoon,
             ),
             collectionState = UserCollectionState.Default,
         )

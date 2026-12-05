@@ -47,6 +47,7 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_CHAPTER
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_TAB
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECOMMENDED_MODE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RELATED_MODE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_REPORT
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_REPORT_OPEN
@@ -201,6 +202,16 @@ internal class HalAnalytics(
 
     override fun logCalendarPeriod(action: String) {
         events.track(EVENT_CALENDAR_PERIOD, dims = mapOf(DIM_ACTION to action))
+    }
+
+    override fun logRecommendedMode(
+        source: String,
+        mode: String,
+    ) {
+        events.track(
+            EVENT_RECOMMENDED_MODE,
+            dims = mapOf(DIM_SOURCE to halRoute(source), DIM_MODE to mode),
+        )
     }
 
     override fun logFilter(
