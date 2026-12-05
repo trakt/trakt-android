@@ -39,6 +39,11 @@ internal enum class FeatureFlag(
         title = R.string.preview_feature_title_awards,
         description = R.string.preview_feature_description_awards,
     ),
+    PersonalizedRelated(
+        id = "personalized-related",
+        title = R.string.preview_feature_title_personalized_related,
+        description = R.string.preview_feature_description_personalized_related,
+    ),
     ;
 
     val remoteKey: String

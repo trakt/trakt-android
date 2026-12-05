@@ -372,12 +372,14 @@ class ShowsRemoteSource(
     suspend fun getRelated(
         showId: TraktId,
         limit: Int = 30,
+        personalized: Boolean = false,
     ): List<ShowCalendarsDto> {
         val response = showsApi.getShowsRelated(
             id = showId.value.toString(),
             extended = "full,streaming_ids,colors",
             limit = limit,
             page = null,
+            personalized = personalized.takeIf { it },
         )
         return response.body()
     }

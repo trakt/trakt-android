@@ -20,7 +20,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -52,6 +54,8 @@ import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
+import tv.trakt.trakt.core.summary.related.model.RelatedMode
+import tv.trakt.trakt.core.summary.related.ui.RelatedModeChips
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
@@ -79,6 +83,7 @@ internal fun ShowRelatedView(
         onClick = onClick,
         onLongClick = { contextSheet = it },
         onCollapse = viewModel::setCollapsed,
+        onModeClick = viewModel::setMode,
     )
 
     ShowContextSheet(
@@ -97,6 +102,7 @@ private fun ShowRelatedContent(
     onClick: ((Show) -> Unit)? = null,
     onLongClick: ((Show) -> Unit)? = null,
     onCollapse: (collapsed: Boolean) -> Unit = {},
+    onModeClick: (RelatedMode) -> Unit = {},
 ) {
     var animateCollapse by rememberSaveable { mutableStateOf(false) }
 
@@ -122,6 +128,14 @@ private fun ShowRelatedContent(
         )
 
         if (state.collapsed != true) {
+            state.mode?.let { mode ->
+                RelatedModeChips(
+                    selectedMode = mode,
+                    headerPadding = headerPadding,
+                    onModeClick = onModeClick,
+                )
+            }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -165,6 +179,15 @@ private fun ContentList(
     onLongClick: ((Show) -> Unit)? = null,
 ) {
     val listState = rememberLazyListState()
+    val currentList = remember { mutableIntStateOf(listItems.hashCode()) }
+
+    LaunchedEffect(listItems) {
+        val hashCode = listItems.hashCode()
+        if (currentList.intValue != hashCode) {
+            currentList.intValue = hashCode
+            listState.animateScrollToItem(0)
+        }
+    }
 
     LazyRow(
         state = listState,

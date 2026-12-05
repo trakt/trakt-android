@@ -78,6 +78,8 @@ internal val episodeDetailsModule = module {
         EpisodeRelatedViewModel(
             show = show,
             getRelatedShowsUseCase = get(),
+            relatedModeUseCase = get(),
+            analytics = get(),
             collectionStateProvider = get(),
             collapsingManager = get(),
         )

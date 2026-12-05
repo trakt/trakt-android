@@ -20,7 +20,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -52,6 +54,8 @@ import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.summary.related.model.RelatedMode
+import tv.trakt.trakt.core.summary.related.ui.RelatedModeChips
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
@@ -77,6 +81,7 @@ internal fun MovieRelatedView(
         headerPadding = headerPadding,
         contentPadding = contentPadding,
         onCollapse = viewModel::setCollapsed,
+        onModeClick = viewModel::setMode,
         onClick = onClick,
         onLongClick = { contextSheet = it },
     )
@@ -95,6 +100,7 @@ private fun MovieRelatedContent(
     headerPadding: PaddingValues = PaddingValues(),
     contentPadding: PaddingValues = PaddingValues(),
     onCollapse: (collapsed: Boolean) -> Unit = {},
+    onModeClick: (RelatedMode) -> Unit = {},
     onClick: ((Movie) -> Unit)? = null,
     onLongClick: ((Movie) -> Unit)? = null,
 ) {
@@ -122,6 +128,14 @@ private fun MovieRelatedContent(
         )
 
         if (state.collapsed != true) {
+            state.mode?.let { mode ->
+                RelatedModeChips(
+                    selectedMode = mode,
+                    headerPadding = headerPadding,
+                    onModeClick = onModeClick,
+                )
+            }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -165,6 +179,15 @@ private fun ContentList(
     onLongClick: ((Movie) -> Unit)? = null,
 ) {
     val listState = rememberLazyListState()
+    val currentList = remember { mutableIntStateOf(listItems.hashCode()) }
+
+    LaunchedEffect(listItems) {
+        val hashCode = listItems.hashCode()
+        if (currentList.intValue != hashCode) {
+            currentList.intValue = hashCode
+            listState.animateScrollToItem(0)
+        }
+    }
 
     LazyRow(
         state = listState,
