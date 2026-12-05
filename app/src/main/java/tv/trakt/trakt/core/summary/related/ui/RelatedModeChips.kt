@@ -26,7 +26,7 @@ internal fun RelatedModeChips(
     FilterChipGroup(
         modifier = modifier,
         paddingHorizontal = headerPadding,
-        paddingVertical = PaddingValues(0.dp),
+        paddingVertical = PaddingValues(bottom = 3.dp),
     ) {
         for (mode in RelatedMode.entries) {
             FilterChip(
