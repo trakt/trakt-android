@@ -348,12 +348,14 @@ class MoviesRemoteSource(
     suspend fun getRelated(
         movieId: TraktId,
         limit: Int = 30,
+        personalized: Boolean = false,
     ): List<MovieCalendarDto> {
         val response = moviesApi.getMoviesRelated(
             id = movieId.value.toString(),
             extended = "full,streaming_ids,colors",
             limit = limit,
             page = null,
+            personalized = personalized.takeIf { it },
         )
         return response.body()
     }

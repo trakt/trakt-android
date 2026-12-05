@@ -127,6 +127,7 @@ internal class FirebaseAnalytics(
         const val RECAP_TAB = "recap_tab"
         const val RECAP_CHAPTER = "recap_chapter"
         const val AWARDS_OPEN = "awards_open"
+        const val RELATED_MODE = "related_mode"
     }
 
     init {
@@ -173,6 +174,7 @@ internal class FirebaseAnalytics(
             RECAP_TAB,
             RECAP_CHAPTER,
             AWARDS_OPEN,
+            RELATED_MODE,
         )
     }
 
@@ -508,6 +510,16 @@ internal class FirebaseAnalytics(
         firebaseAnalytics.logEvent(eventName(AWARDS_OPEN)) {
             param(PARAMETER_SOURCE, source)
             param(PARAMETER_TYPE, type)
+        }
+    }
+
+    override fun logRelatedMode(
+        source: String,
+        mode: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(RELATED_MODE)) {
+            param(PARAMETER_SOURCE, source)
+            param(PARAMETER_MODE, mode)
         }
     }
 

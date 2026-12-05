@@ -87,6 +87,8 @@ internal val movieDetailsModule = module {
         MovieRelatedViewModel(
             movie = movie,
             getRelatedMoviesUseCase = get(),
+            relatedModeUseCase = get(),
+            analytics = get(),
             collectionStateProvider = get(),
             collapsingManager = get(),
         )

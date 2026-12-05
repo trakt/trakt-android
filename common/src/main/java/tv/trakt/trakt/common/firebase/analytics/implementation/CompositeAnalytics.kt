@@ -247,6 +247,13 @@ internal class CompositeAnalytics(
         targets.forEach { it.logAwardsOpen(source, type) }
     }
 
+    override fun logRelatedMode(
+        source: String,
+        mode: String,
+    ) {
+        targets.forEach { it.logRelatedMode(source, mode) }
+    }
+
     override fun logLoreReveal(mediaType: String) {
         targets.forEach { it.logLoreReveal(mediaType) }
     }

@@ -340,6 +340,16 @@ interface Analytics {
     )
 
     /**
+     * Logs switching the related titles mode on a details screen.
+     * @param source The details screen name (movie_details, show_details, episode_details).
+     * @param mode The selected mode (personal, standard).
+     */
+    fun logRelatedMode(
+        source: String,
+        mode: String,
+    )
+
+    /**
      * Logs toggling the seasonal theme and its discover filters.
      * @param id The seasonal theme id (halloween, christmas).
      * @param enabled Whether the seasonal theme is now on.

@@ -3,8 +3,6 @@ package tv.trakt.trakt.core.summary.movies.delegates
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -70,39 +68,19 @@ internal class MovieUserRatingDelegate private constructor(
                     )
                 }
 
-                coroutineScope {
-                    val ratingsAsync = async {
-                        if (!loadRatingUseCase.isMoviesLoaded()) {
-                            loadRatingUseCase.loadMovies()
-                        }
-                    }
-
-                    val favoritesAsync = async {
-                        if (!loadFavoritesUseCase.isMoviesLoaded()) {
-                            loadFavoritesUseCase.loadMovies()
-                        }
-                    }
-
-                    ratingsAsync.await()
-                    favoritesAsync.await()
+                if (!loadRatingUseCase.isMoviesLoaded()) {
+                    loadRatingUseCase.loadMovies()
                 }
 
-                val userRatings = loadRatingUseCase.loadLocalMovies()
-                val userFavorites = loadFavoritesUseCase.loadLocalMovies()
-                    .associateBy { it.movie.ids.trakt }
-
-                val userRating = userRatings[movieId]?.copy(
-                    favorite = userFavorites[movieId] != null,
-                ) ?: UserRating(
+                val userRating = loadRatingUseCase.loadLocalMovies()[movieId] ?: UserRating(
                     mediaId = movieId,
                     mediaType = Movie,
                     rating = 0,
-                    favorite = userFavorites[movieId] != null,
                 )
 
                 userRatingState.update {
                     UserRatingsState(
-                        rating = userRating,
+                        rating = userRating.copy(favorite = isFavorite()),
                         loading = Done,
                     )
                 }
@@ -111,7 +89,37 @@ internal class MovieUserRatingDelegate private constructor(
                     Timber.recordError(error)
                 }
             }
+
+            loadFavorite()
         }
+    }
+
+    private suspend fun loadFavorite() {
+        if (loadFavoritesUseCase.isMoviesLoaded()) {
+            return
+        }
+        try {
+            loadingFavoriteState.update { Loading }
+            loadFavoritesUseCase.loadMovies()
+
+            val favorite = isFavorite()
+            userRatingState.update { state ->
+                state?.copy(
+                    rating = state.rating?.copy(favorite = favorite),
+                )
+            }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+        } finally {
+            loadingFavoriteState.update { Done }
+        }
+    }
+
+    private suspend fun isFavorite(): Boolean {
+        return loadFavoritesUseCase.loadLocalMovies()
+            .any { it.movie.ids.trakt == movieId }
     }
 
     fun refresh() {

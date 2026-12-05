@@ -5,6 +5,7 @@ import kotlinx.collections.immutable.ImmutableList
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.summary.related.model.RelatedMode
 
 @Immutable
 internal data class ShowRelatedState(
@@ -12,5 +13,6 @@ internal data class ShowRelatedState(
     val collection: UserCollectionState = UserCollectionState.Default,
     val loading: LoadingState = LoadingState.Idle,
     val error: Exception? = null,
+    val mode: RelatedMode? = null,
     val collapsed: Boolean? = null,
 )
