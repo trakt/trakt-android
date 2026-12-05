@@ -15,8 +15,14 @@ internal class GetMovieRelatedUseCase(
     private val localSource: MovieLocalSource,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
-    suspend fun getRelatedMovies(movieId: TraktId): ImmutableList<Movie> {
-        val relatedMovies = remoteSource.getRelated(movieId)
+    suspend fun getRelatedMovies(
+        movieId: TraktId,
+        personalized: Boolean,
+    ): ImmutableList<Movie> {
+        val relatedMovies = remoteSource.getRelated(
+            movieId = movieId,
+            personalized = personalized,
+        )
 
         val movies = relatedMovies
             .take(30)

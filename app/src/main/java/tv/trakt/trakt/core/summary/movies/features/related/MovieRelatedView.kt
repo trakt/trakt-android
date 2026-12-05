@@ -52,6 +52,8 @@ import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.summary.related.model.RelatedMode
+import tv.trakt.trakt.core.summary.related.ui.RelatedModeChips
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
@@ -77,6 +79,7 @@ internal fun MovieRelatedView(
         headerPadding = headerPadding,
         contentPadding = contentPadding,
         onCollapse = viewModel::setCollapsed,
+        onModeClick = viewModel::setMode,
         onClick = onClick,
         onLongClick = { contextSheet = it },
     )
@@ -95,6 +98,7 @@ private fun MovieRelatedContent(
     headerPadding: PaddingValues = PaddingValues(),
     contentPadding: PaddingValues = PaddingValues(),
     onCollapse: (collapsed: Boolean) -> Unit = {},
+    onModeClick: (RelatedMode) -> Unit = {},
     onClick: ((Movie) -> Unit)? = null,
     onLongClick: ((Movie) -> Unit)? = null,
 ) {
@@ -122,6 +126,14 @@ private fun MovieRelatedContent(
         )
 
         if (state.collapsed != true) {
+            state.mode?.let { mode ->
+                RelatedModeChips(
+                    selectedMode = mode,
+                    headerPadding = headerPadding,
+                    onModeClick = onModeClick,
+                )
+            }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
