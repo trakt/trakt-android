@@ -78,6 +78,7 @@ internal class MovieRelatedViewModel(
             }
         } catch (error: Exception) {
             error.rethrowCancellation {
+                itemsState.update { null }
                 errorState.update { error }
                 Timber.recordError(error)
             }
