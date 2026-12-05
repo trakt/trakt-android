@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.user.usecases.LoadUserProfileUseCase
+import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserFavoritesUseCase
 import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserListsUseCase
 import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserWatchlistUseCase
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
@@ -84,6 +85,7 @@ internal class MainViewModel(
     private val loadUserWatchlistUseCase: LoadUserWatchlistUseCase,
     private val loadUserListsUseCase: LoadUserListsUseCase,
     private val loadUserRatingsUseCase: LoadUserRatingsUseCase,
+    private val loadUserFavoritesUseCase: LoadUserFavoritesUseCase,
     private val dismissWelcomeUseCase: DismissWelcomeUseCase,
     private val inAppReviewUseCase: RequestAppReviewUseCase,
     private val installPromptUseCase: InstallPromptUseCase,
@@ -314,12 +316,14 @@ internal class MainViewModel(
                     val watchlistAsync = async { loadUserWatchlistUseCase.loadWatchlist() }
                     val listsAsync = async { loadUserListsUseCase.loadLists() }
                     val ratingsAsync = async { loadUserRatingsUseCase.loadAll() }
+                    val favoritesAsync = async { loadUserFavoritesUseCase.loadAll() }
 
                     awaitAll(
                         progressAsync,
                         watchlistAsync,
                         listsAsync,
                         ratingsAsync,
+                        favoritesAsync,
                     )
                 }
 

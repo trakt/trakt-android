@@ -105,6 +105,7 @@ internal val mainModule = module {
             loadUserWatchlistUseCase = get(),
             loadUserListsUseCase = get(),
             loadUserRatingsUseCase = get(),
+            loadUserFavoritesUseCase = get(),
             observeAuthCodeUseCase = get(),
             authorizeUseCase = get(),
             getUserUseCase = get(),

@@ -2,8 +2,6 @@ package tv.trakt.trakt.core.summary.shows.delegates
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -93,39 +91,19 @@ internal class ShowUserRatingDelegate private constructor(
                     )
                 }
 
-                coroutineScope {
-                    val ratingsAsync = async {
-                        if (!loadRatingUseCase.isShowsLoaded()) {
-                            loadRatingUseCase.loadShows()
-                        }
-                    }
-
-                    val favoritesAsync = async {
-                        if (!loadFavoritesUseCase.isShowsLoaded()) {
-                            loadFavoritesUseCase.loadShows()
-                        }
-                    }
-
-                    ratingsAsync.await()
-                    favoritesAsync.await()
+                if (!loadRatingUseCase.isShowsLoaded()) {
+                    loadRatingUseCase.loadShows()
                 }
 
-                val userRatings = loadRatingUseCase.loadLocalShows()
-                val userFavorite = loadFavoritesUseCase.loadLocalShows()
-                    .associateBy { it.show.ids.trakt }[showId] != null
-
-                val userRating = userRatings[showId]?.copy(
-                    favorite = userFavorite,
-                ) ?: UserRating(
+                val userRating = loadRatingUseCase.loadLocalShows()[showId] ?: UserRating(
                     mediaId = showId,
                     mediaType = Show,
                     rating = 0,
-                    favorite = userFavorite,
                 )
 
                 userRatingState.update {
                     UserRatingsState(
-                        rating = userRating,
+                        rating = userRating.copy(favorite = isFavorite()),
                         loading = Done,
                     )
                 }
@@ -134,7 +112,37 @@ internal class ShowUserRatingDelegate private constructor(
                     Timber.recordError(error)
                 }
             }
+
+            loadFavorite()
         }
+    }
+
+    private suspend fun loadFavorite() {
+        if (loadFavoritesUseCase.isShowsLoaded()) {
+            return
+        }
+        try {
+            loadingFavoriteState.update { Loading }
+            loadFavoritesUseCase.loadShows()
+
+            val favorite = isFavorite()
+            userRatingState.update { state ->
+                state?.copy(
+                    rating = state.rating?.copy(favorite = favorite),
+                )
+            }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+        } finally {
+            loadingFavoriteState.update { Done }
+        }
+    }
+
+    private suspend fun isFavorite(): Boolean {
+        return loadFavoritesUseCase.loadLocalShows()
+            .any { it.show.ids.trakt == showId }
     }
 
     fun toggleFavorite(
