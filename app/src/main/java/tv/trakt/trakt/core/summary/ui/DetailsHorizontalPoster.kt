@@ -51,8 +51,8 @@ internal fun DetailsHorizontalPoster(
     imageAlpha: Float = 1F,
     imageOffsetY: Dp = 0.dp,
     color: Color? = null,
-    shadowRadius: Dp = 24.dp,
-    shadowSpread: Dp = 2.dp,
+    shadowRadius: Dp = 16.dp,
+    shadowSpread: Dp = 0.dp,
 ) {
     var isError by remember(imageUrl) { mutableStateOf(false) }
 
@@ -75,9 +75,9 @@ internal fun DetailsHorizontalPoster(
                         shadow = Shadow(
                             radius = shadowRadius,
                             spread = shadowSpread,
-                            offset = DpOffset(0.dp, 8.dp),
-                            color = color?.copy(alpha = 0.27F)
-                                ?: Color.Black.copy(alpha = 0.4F),
+                            offset = DpOffset(0.dp, 6.dp),
+                            color = color?.copy(alpha = 0.18F)
+                                ?: Color.Black.copy(alpha = 0.25F),
                         ),
                     )
                     .graphicsLayer {
@@ -95,8 +95,8 @@ internal fun DetailsHorizontalPoster(
                         shadow = Shadow(
                             radius = shadowRadius,
                             spread = shadowSpread,
-                            offset = DpOffset(0.dp, 8.dp),
-                            color = (color ?: Color.Black).copy(alpha = 0.33F),
+                            offset = DpOffset(0.dp, 6.dp),
+                            color = (color ?: Color.Black).copy(alpha = 0.2F),
                         ),
                     )
                     .graphicsLayer {
