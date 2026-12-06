@@ -1,5 +1,7 @@
 package tv.trakt.trakt.core.summary.ui.header
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -13,19 +15,25 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.Confirm
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.SegmentTick
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -48,8 +56,11 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
+import kotlin.math.abs
 
 private val SwipeThreshold = 48.dp
+private const val SWIPE_RESISTANCE = 0.4F
+private const val SWIPE_RESISTANCE_BLOCKED = 0.1F
 
 @Composable
 internal fun EpisodeDetailsTitleBar(
@@ -221,25 +232,52 @@ private fun EpisodeSwipeBox(
     onNextClick: (() -> Unit)?,
     content: @Composable () -> Unit,
 ) {
+    val haptic = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
     val swipeThreshold = with(LocalDensity.current) { SwipeThreshold.toPx() }
     val currentPrevious by rememberUpdatedState(onPreviousClick)
     val currentNext by rememberUpdatedState(onNextClick)
+    val offset = remember { Animatable(0F) }
 
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxWidth()
+            .graphicsLayer { translationX = offset.value }
             .pointerInput(Unit) {
                 var dragAmount = 0F
                 detectHorizontalDragGestures(
                     onDragStart = { dragAmount = 0F },
                     onDragEnd = {
-                        when {
-                            dragAmount > swipeThreshold -> currentPrevious?.invoke()
-                            dragAmount < -swipeThreshold -> currentNext?.invoke()
+                        val action = when {
+                            dragAmount > swipeThreshold -> currentPrevious
+                            dragAmount < -swipeThreshold -> currentNext
+                            else -> null
+                        }
+                        action?.let {
+                            haptic.performHapticFeedback(Confirm)
+                            it()
+                        }
+                        scope.launch { offset.animateTo(0F, spring()) }
+                    },
+                    onDragCancel = {
+                        scope.launch { offset.animateTo(0F, spring()) }
+                    },
+                    onHorizontalDrag = { change, delta ->
+                        change.consume()
+                        val wasPastThreshold = abs(dragAmount) > swipeThreshold
+                        dragAmount += delta
+                        val target = when {
+                            dragAmount > 0 && currentPrevious != null -> currentPrevious
+                            dragAmount < 0 && currentNext != null -> currentNext
+                            else -> null
+                        }
+                        val resistance = if (target != null) SWIPE_RESISTANCE else SWIPE_RESISTANCE_BLOCKED
+                        scope.launch { offset.snapTo(dragAmount * resistance) }
+                        if (target != null && !wasPastThreshold && abs(dragAmount) > swipeThreshold) {
+                            haptic.performHapticFeedback(SegmentTick)
                         }
                     },
-                    onHorizontalDrag = { _, delta -> dragAmount += delta },
                 )
             },
     ) {
