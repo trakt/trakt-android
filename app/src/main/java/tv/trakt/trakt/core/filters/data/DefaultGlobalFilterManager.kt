@@ -63,16 +63,29 @@ internal class DefaultGlobalFilterManager(
     }
 
     private suspend fun refreshFavoriteGenres(liked: List<MediaGenre>) {
+        updateFavoriteGenres { favorites ->
+            favorites
+                .copy(genres = liked.toImmutableList())
+                .takeIf { liked.isNotEmpty() }
+        }
+    }
+
+    override suspend fun clearFavoriteGenres() {
+        updateFavoriteGenres { null }
+    }
+
+    private suspend fun updateFavoriteGenres(
+        transform: (GlobalFilter.FavoriteGenres) -> GlobalFilter.FavoriteGenres?,
+    ) {
         dataStore.edit { prefs ->
             val json = prefs[KEY_FILTERS] ?: return@edit
             val filter = Json.decodeFromString<GlobalFilter>(json)
             val favorites = filter.favoriteGenres ?: return@edit
-            if (favorites.genres == liked) {
+            val updated = transform(favorites)
+            if (updated == favorites) {
                 return@edit
             }
-            prefs[KEY_FILTERS] = Json.encodeToString(
-                filter.copy(favoriteGenres = favorites.copy(genres = liked.toImmutableList())),
-            )
+            prefs[KEY_FILTERS] = Json.encodeToString(filter.copy(favoriteGenres = updated))
         }
     }
 

@@ -41,6 +41,7 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.firebase.inappreview.RequestAppReviewUseCase
 import tv.trakt.trakt.core.auth.usecase.forceLoginKey
 import tv.trakt.trakt.core.checkin.data.CheckInManager
+import tv.trakt.trakt.core.filters.data.GlobalFilterManager
 import tv.trakt.trakt.core.home.sections.activity.data.local.personal.HomePersonalLocalSource
 import tv.trakt.trakt.core.notifications.data.work.ScheduleNotificationsWorker
 import tv.trakt.trakt.core.notifications.data.work.mir.ScheduleMonthReviewNotificationWorker
@@ -61,6 +62,7 @@ internal class LogoutUserUseCase(
     private val authPreferences: DataStore<Preferences>,
     private val collapsingManager: CollapsingManager,
     private val checkInManager: CheckInManager,
+    private val filterManager: GlobalFilterManager,
     private val apiClients: Array<ApiClient>,
     private val younifyRemoteSource: YounifyRemoteSource,
     private val billingRemoteSource: BillingRemoteSource,
@@ -106,6 +108,7 @@ internal class LogoutUserUseCase(
         authPreferences.edit { it[forceLoginKey] = true }
         collapsingManager.clear()
         checkInManager.stop()
+        filterManager.clearFavoriteGenres()
 
         apiClients
             .forEach { api ->

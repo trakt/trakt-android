@@ -33,7 +33,7 @@ internal fun GenreChoice.toDropdownOption(): DropdownOption<GenreChoice?> {
 internal fun genreChoiceOptions(state: GlobalFiltersState): ImmutableList<DropdownOption<GenreChoice?>> {
     return buildList<DropdownOption<GenreChoice?>> {
         add(DropdownOption(null, stringResource(R.string.option_text_all)))
-        if (state.likedGenres != null) {
+        if (!state.likedGenres.isNullOrEmpty()) {
             add(GenreChoice.Favorites.toDropdownOption())
         }
         addAll(MediaGenre.entries.map { GenreChoice.Genre(it).toDropdownOption() })

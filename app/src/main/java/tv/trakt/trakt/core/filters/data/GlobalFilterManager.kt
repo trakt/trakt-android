@@ -11,6 +11,8 @@ internal interface GlobalFilterManager {
 
     suspend fun setParentalGuideExpanded(expanded: Boolean)
 
+    suspend fun clearFavoriteGenres()
+
     fun getFilter(): GlobalFilter
 
     fun getMode(): GlobalFilterMode
