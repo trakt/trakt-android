@@ -694,7 +694,7 @@ internal fun EpisodeDetailsContent(
                                         onAllStreamingsClick = { onAllStreamingsClick?.invoke() },
                                         modifier = Modifier
                                             .alpha(ratingAlphaMask)
-                                            .padding(bottom = 24.dp),
+                                            .padding(bottom = 8.dp),
                                     )
                                 }
                             }
