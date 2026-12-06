@@ -505,10 +505,10 @@ internal class EpisodeDetailsViewModel(
             episode = episode.number,
         )
 
+        episodeCreatorState.update { null }
         episodeState.update { episode }
         episodeRatingsState.update { null }
         episodeProgressState.update { null }
-        episodeCreatorState.update { null }
         episodeTranslationState.update { null }
         episodeSocialsState.update { null }
         errorState.update { null }

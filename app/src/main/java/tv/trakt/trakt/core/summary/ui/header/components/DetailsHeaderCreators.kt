@@ -1,7 +1,6 @@
 package tv.trakt.trakt.core.summary.ui.header.components
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Column
@@ -9,7 +8,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -36,17 +36,21 @@ internal fun DetailsHeaderCreators(
     onCreatorClick: (Person) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val animatedAlpha by animateFloatAsState(
-        targetValue = if (creators == null) 0F else 1F,
-        animationSpec = if (creators == null) snap() else tween(delayMillis = 50),
-        label = "alpha",
-    )
+    val loaded = creators != null
+    val animatedAlpha = remember { Animatable(if (loaded) 1F else 0F) }
+
+    LaunchedEffect(loaded) {
+        when {
+            loaded -> animatedAlpha.animateTo(1F, tween(delayMillis = 50))
+            else -> animatedAlpha.snapTo(0F)
+        }
+    }
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = spacedBy(3.dp),
         modifier = modifier
-            .alpha(animatedAlpha)
+            .alpha(animatedAlpha.value)
             .padding(top = 2.dp),
     ) {
         Text(
