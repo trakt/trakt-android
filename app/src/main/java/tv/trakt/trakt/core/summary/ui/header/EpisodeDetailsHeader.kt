@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -143,13 +144,16 @@ internal fun EpisodeDetailsHeader(
                     onBackClick = {},
                     onShareClick = {},
                     onWatchedClick = onWatchedClick,
+                    modifier = Modifier.padding(
+                        horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
+                    ),
                 )
             }
         },
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(4.dp, Alignment.CenterHorizontally),
+                horizontalArrangement = spacedBy(10.dp, Alignment.CenterHorizontally),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 EpisodeArrow(
@@ -159,6 +163,7 @@ internal fun EpisodeDetailsHeader(
                 DetailsHeaderTitle(
                     title = stringResource(R.string.text_season_episode_number, episode.season, episode.number),
                     translation = null,
+                    fillWidth = false,
                     modifier = Modifier.weight(1F, fill = false),
                 )
                 EpisodeArrow(
