@@ -72,7 +72,10 @@ internal fun EpisodeDetailsTitleBar(
 
         TraktHeader(
             title = show.title,
-            subtitle = listOfNotNull(episode.seasonEpisodeString(), episodeTitle).joinToString(" • "),
+            subtitle = listOfNotNull(
+                stringResource(R.string.episode_footer_season_episode, episode.season, episode.number),
+                episodeTitle?.takeIf { it.isNotBlank() },
+            ).joinToString(" - "),
             modifier = Modifier
                 .weight(1F)
                 .onClick(onClick = { onShowClick(show) }),
