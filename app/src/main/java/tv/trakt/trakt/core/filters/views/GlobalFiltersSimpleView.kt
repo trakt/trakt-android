@@ -208,43 +208,25 @@ private fun GenreFilter(
     onUpdateFilter: (GlobalFilter, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val genresValue: DropdownOption<MediaGenre?> = state.filter.genre?.let {
-        val genre = it.first()
-        DropdownOption(
-            raw = genre,
-            displayString = stringResource(genre.displayStringRes),
+    val genresValue: DropdownOption<GenreChoice?> = state.filter.includedGenreChoices()
+        .firstOrNull()
+        ?.toDropdownOption()
+        ?: DropdownOption(
+            raw = null,
+            displayString = stringResource(R.string.option_text_all),
         )
-    } ?: DropdownOption(
-        raw = null,
-        displayString = stringResource(R.string.option_text_all),
-    )
-
-    val genresOptions = buildList<DropdownOption<MediaGenre?>> {
-        add(
-            DropdownOption(null, stringResource(R.string.option_text_all)),
-        )
-        addAll(
-            MediaGenre.entries
-                .map {
-                    DropdownOption(
-                        raw = it,
-                        displayString = stringResource(it.displayStringRes),
-                    )
-                },
-        )
-    }.toImmutableList()
 
     DropdownView(
         header = stringResource(R.string.header_genre),
-        active = !state.filter.genre.isNullOrEmpty(),
+        active = state.filter.includedGenreChoices().isNotEmpty(),
         value = genresValue,
-        options = genresOptions,
+        options = genreChoiceOptions(state),
         onOptionSelected = { option ->
             onUpdateFilter(
-                state.filter.copy(
-                    genre = option.raw
-                        ?.let { listOf(it) }
-                        ?.toImmutableList(),
+                state.filter.withGenreChoices(
+                    included = listOf(option.raw),
+                    excluded = state.filter.excludedGenreChoices(),
+                    likedGenres = state.likedGenres,
                 ),
                 true,
             )
@@ -754,6 +736,10 @@ private fun Preview2() {
         GlobalFiltersSimpleView(
             state = GlobalFiltersState(
                 filter = GlobalFilter.Default.copy(
+                    favoriteGenres = GlobalFilter.FavoriteGenres(
+                        genres = persistentListOf(MediaGenre.Drama),
+                        excluded = false,
+                    ),
                     genre = persistentListOf(
                         MediaGenre.Action,
                         MediaGenre.Comedy,
@@ -764,6 +750,7 @@ private fun Preview2() {
                     years = CurrentYear.years,
                     statuses = StatusGroup.Upcoming.statuses,
                 ),
+                likedGenres = persistentListOf(MediaGenre.Drama),
             ),
         )
     }

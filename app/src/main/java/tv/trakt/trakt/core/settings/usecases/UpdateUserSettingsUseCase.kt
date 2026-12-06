@@ -2,6 +2,7 @@ package tv.trakt.trakt.core.settings.usecases
 
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.data.remote.UserRemoteSource
+import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
 
@@ -53,6 +54,19 @@ internal class UpdateUserSettingsUseCase(
 
     suspend fun updateHideSpoilers(hidden: Boolean) {
         remoteSource.updateHideSpoilers(hidden)
+        remoteSource.getProfile().let {
+            sessionManager.saveProfile(it)
+        }
+    }
+
+    suspend fun updateGenres(
+        liked: List<MediaGenre>,
+        disliked: List<MediaGenre>,
+    ) {
+        remoteSource.updateGenres(
+            liked = liked,
+            disliked = disliked,
+        )
         remoteSource.getProfile().let {
             sessionManager.saveProfile(it)
         }

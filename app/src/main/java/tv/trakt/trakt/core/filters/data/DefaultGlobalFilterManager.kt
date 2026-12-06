@@ -5,14 +5,21 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.serialization.json.Json
+import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilterMode
 
@@ -24,6 +31,7 @@ internal class DefaultGlobalFilterManager(
     scope: CoroutineScope,
     private val dataStore: DataStore<Preferences>,
     private val analytics: Analytics,
+    sessionManager: SessionManager,
 ) : GlobalFilterManager {
     private val modeState = dataStore.data
         .map { prefs ->
@@ -45,6 +53,28 @@ internal class DefaultGlobalFilterManager(
 
     private val filtersShared = filtersState
         .shareIn(scope, SharingStarted.Eagerly, replay = 0)
+
+    init {
+        sessionManager.observeProfile()
+            .mapNotNull { it?.settings?.likedGenres }
+            .distinctUntilChanged()
+            .onEach(::refreshFavoriteGenres)
+            .launchIn(scope)
+    }
+
+    private suspend fun refreshFavoriteGenres(liked: List<MediaGenre>) {
+        dataStore.edit { prefs ->
+            val json = prefs[KEY_FILTERS] ?: return@edit
+            val filter = Json.decodeFromString<GlobalFilter>(json)
+            val favorites = filter.favoriteGenres ?: return@edit
+            if (favorites.genres == liked) {
+                return@edit
+            }
+            prefs[KEY_FILTERS] = Json.encodeToString(
+                filter.copy(favoriteGenres = favorites.copy(genres = liked.toImmutableList())),
+            )
+        }
+    }
 
     override suspend fun setFilter(filter: GlobalFilter) {
         val previousMode = filtersState.value.mode

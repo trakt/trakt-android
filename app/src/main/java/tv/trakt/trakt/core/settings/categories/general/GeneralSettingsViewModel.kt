@@ -18,6 +18,7 @@ import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.settings.data.observeSettingsProfile
 import tv.trakt.trakt.core.settings.usecases.UpdateUserSettingsUseCase
@@ -68,6 +69,28 @@ internal class GeneralSettingsViewModel(
     fun enableRatePrompts(enable: Boolean) {
         updateSettings {
             updateSettingsUseCase.updateRatingsPrompt(enable)
+        }
+    }
+
+    fun updateLikedGenres(genres: List<MediaGenre>) {
+        val disliked = userState.value?.settings?.dislikedGenres.orEmpty()
+        updateSettings {
+            updateSettingsUseCase.updateGenres(
+                liked = genres,
+                disliked = disliked - genres.toSet(),
+            )
+            analytics.logSettings("genres")
+        }
+    }
+
+    fun updateDislikedGenres(genres: List<MediaGenre>) {
+        val liked = userState.value?.settings?.likedGenres.orEmpty()
+        updateSettings {
+            updateSettingsUseCase.updateGenres(
+                liked = liked - genres.toSet(),
+                disliked = genres,
+            )
+            analytics.logSettings("disliked_genres")
         }
     }
 

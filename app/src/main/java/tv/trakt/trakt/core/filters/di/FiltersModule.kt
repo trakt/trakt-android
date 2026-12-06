@@ -34,6 +34,7 @@ internal val filtersModule = module {
             scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
             dataStore = get(named(FILTERS_PREFERENCES)),
             analytics = get(),
+            sessionManager = get(),
         )
     }
 
@@ -41,6 +42,7 @@ internal val filtersModule = module {
         GlobalFiltersViewModel(
             options = options,
             filterManager = get(),
+            sessionManager = get(),
             analytics = get(),
         )
     }

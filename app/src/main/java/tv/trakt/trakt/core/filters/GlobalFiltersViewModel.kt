@@ -2,13 +2,21 @@ package tv.trakt.trakt.core.filters
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilterMode
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilterMode.Advanced
@@ -16,9 +24,11 @@ import tv.trakt.trakt.common.model.globalfilter.GlobalFilterMode.Simple
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 
+@Suppress("UNCHECKED_CAST")
 internal class GlobalFiltersViewModel(
     private val options: GlobalFiltersOptions,
     private val filterManager: GlobalFilterManager,
+    private val sessionManager: SessionManager,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val initialState = GlobalFiltersState(
@@ -29,6 +39,19 @@ internal class GlobalFiltersViewModel(
     private val modeState = MutableStateFlow(initialState.mode)
     private val filterState = MutableStateFlow(initialState.filter)
     private val parentalGuideExpandedState = MutableStateFlow(initialState.parentalGuideExpanded)
+    private val likedGenresState = MutableStateFlow(initialState.likedGenres)
+
+    init {
+        observeLikedGenres()
+    }
+
+    private fun observeLikedGenres() {
+        sessionManager.observeProfile()
+            .map { it?.settings?.likedGenres?.toImmutableList() }
+            .distinctUntilChanged()
+            .onEach { liked -> likedGenresState.update { liked } }
+            .launchIn(viewModelScope)
+    }
 
     fun applyFilter(filter: GlobalFilter) {
         viewModelScope.launch {
@@ -90,11 +113,13 @@ internal class GlobalFiltersViewModel(
         filterState,
         modeState,
         parentalGuideExpandedState,
+        likedGenresState,
     ) { state ->
         GlobalFiltersState(
             filter = state[0] as GlobalFilter,
             mode = state[1] as GlobalFilterMode?,
             parentalGuideExpanded = state[2] as Boolean,
+            likedGenres = state[3] as ImmutableList<MediaGenre>?,
         )
     }.stateIn(
         scope = viewModelScope,
