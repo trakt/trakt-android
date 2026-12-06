@@ -3,6 +3,7 @@ package tv.trakt.trakt.core.summary.ui.header
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -21,10 +22,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.helpers.coil.withFallback
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toLocal
+import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.ExternalRating
 import tv.trakt.trakt.common.model.Person
@@ -36,6 +39,7 @@ import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderRatings
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderTitle
 import tv.trakt.trakt.core.summary.ui.header.components.toCreators
 import tv.trakt.trakt.core.summary.ui.header.poster.DetailsHeaderPosterHorizontal
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -245,6 +249,74 @@ private fun EpisodeArrow(
             tint = TraktTheme.colors.textPrimary,
             contentDescription = null,
             modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewTitleBar() {
+    TraktThemePreview {
+        Column(verticalArrangement = spacedBy(16.dp)) {
+            EpisodeDetailsTitleBar(
+                episode = PreviewData.episode1,
+                show = PreviewData.show1,
+                episodeTranslation = null,
+                spoilersHidden = false,
+                onShowClick = {},
+                onShareClick = {},
+                onBackClick = {},
+            )
+            EpisodeDetailsTitleBar(
+                episode = PreviewData.episode1,
+                show = PreviewData.show1,
+                episodeTranslation = null,
+                spoilersHidden = true,
+                onShowClick = {},
+                onShareClick = {},
+                onBackClick = {},
+            )
+        }
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewHeader() {
+    TraktThemePreview {
+        EpisodeDetailsHeader(
+            episode = PreviewData.episode1,
+            show = PreviewData.show1,
+            ratings = null,
+            creator = PreviewData.person1,
+            playsCount = 1,
+            spoilersHidden = false,
+            loading = false,
+            onCreatorClick = {},
+            onInfoClick = {},
+            onWatchedClick = {},
+            onPreviousClick = {},
+            onNextClick = {},
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewHeaderFirstEpisodeLoading() {
+    TraktThemePreview {
+        EpisodeDetailsHeader(
+            episode = PreviewData.episode1,
+            show = PreviewData.show1,
+            ratings = null,
+            creator = null,
+            playsCount = null,
+            spoilersHidden = true,
+            loading = true,
+            onCreatorClick = {},
+            onInfoClick = {},
+            onWatchedClick = {},
+            onNextClick = {},
         )
     }
 }
