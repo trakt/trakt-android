@@ -57,6 +57,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private val SwipeThreshold = 48.dp
 private val EpisodeArrowIconSize = 18.dp
 private val SwipeRevealDistance = EpisodeArrowIconSize + 8.dp
+private val SwipeChevronShift = 8.dp
 private const val SWIPE_RESISTANCE_BLOCKED = 0.1F
 
 @Composable
@@ -277,6 +278,20 @@ private fun EpisodeSwipeBox(
                 )
             },
     ) {
+        SwipeChevron(
+            visible = onPreviousClick != null,
+            pointsLeft = true,
+            progress = { (offset.value / revealDistance).coerceIn(0F, 1F) },
+            modifier = Modifier.align(Alignment.CenterStart),
+        )
+
+        SwipeChevron(
+            visible = onNextClick != null,
+            pointsLeft = false,
+            progress = { (-offset.value / revealDistance).coerceIn(0F, 1F) },
+            modifier = Modifier.align(Alignment.CenterEnd),
+        )
+
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
@@ -285,26 +300,13 @@ private fun EpisodeSwipeBox(
         ) {
             content()
         }
-
-        SwipeChevron(
-            visible = onPreviousClick != null,
-            progress = { (offset.value / revealDistance).coerceIn(0F, 1F) },
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .graphicsLayer { rotationZ = 180F },
-        )
-
-        SwipeChevron(
-            visible = onNextClick != null,
-            progress = { (-offset.value / revealDistance).coerceIn(0F, 1F) },
-            modifier = Modifier.align(Alignment.CenterEnd),
-        )
     }
 }
 
 @Composable
 private fun SwipeChevron(
     visible: Boolean,
+    pointsLeft: Boolean,
     progress: () -> Float,
     modifier: Modifier = Modifier,
 ) {
@@ -318,6 +320,9 @@ private fun SwipeChevron(
                 .size(EpisodeArrowIconSize)
                 .graphicsLayer {
                     val value = progress()
+                    val outward = if (pointsLeft) -1F else 1F
+                    rotationZ = if (pointsLeft) 180F else 0F
+                    translationX = outward * (1F - value) * SwipeChevronShift.toPx()
                     alpha = value
                     scaleX = 0.6F + (0.4F * value)
                     scaleY = 0.6F + (0.4F * value)
