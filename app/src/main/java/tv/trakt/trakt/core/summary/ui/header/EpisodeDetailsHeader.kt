@@ -34,6 +34,7 @@ import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderCreators
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderDate
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderMeta
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderRatings
+import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderTitle
 import tv.trakt.trakt.core.summary.ui.header.components.toCreators
 import tv.trakt.trakt.core.summary.ui.header.poster.DetailsHeaderPosterHorizontal
 import tv.trakt.trakt.resources.R
@@ -132,6 +133,10 @@ internal fun EpisodeDetailsHeader(
             }
         },
         title = {
+            DetailsHeaderTitle(
+                title = stringResource(R.string.text_season_episode_number, episode.season, episode.number),
+                translation = null,
+            )
             DetailsHeaderCreators(
                 label = stringResource(R.string.text_directed_by_short),
                 creators = creator.toCreators(),
@@ -143,13 +148,10 @@ internal fun EpisodeDetailsHeader(
                 genres = show.genres,
                 date = {
                     DetailsHeaderDate(
-                        text = when {
-                            isReleased -> (episode.releasedAt?.toLocal()?.year ?: show.year).toString()
-                            else -> episode.releasedAt?.toLocal()
-                                ?.format(mediumDateFormat())
-                                ?.capitalize()
-                                ?: show.year.toString()
-                        },
+                        text = episode.releasedAt?.toLocal()
+                            ?.format(mediumDateFormat())
+                            ?.capitalize()
+                            ?: show.year.toString(),
                         isReleased = isReleased,
                     )
                 },
