@@ -161,7 +161,7 @@ internal fun EpisodeDetailsHeader(
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(8.dp, Alignment.CenterHorizontally),
+                horizontalArrangement = spacedBy(12.dp, Alignment.CenterHorizontally),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 EpisodeArrow(
@@ -286,7 +286,7 @@ private fun EpisodeArrow(
             painter = painterResource(R.drawable.ic_chevron_right),
             tint = TraktTheme.colors.textPrimary,
             contentDescription = null,
-            modifier = Modifier.size(16.dp),
+            modifier = Modifier.size(18.dp),
         )
     }
 }
