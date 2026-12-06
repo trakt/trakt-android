@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -20,7 +22,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -37,7 +42,6 @@ import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderCreators
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderDate
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderMeta
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderRatings
-import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderTitle
 import tv.trakt.trakt.core.summary.ui.header.components.toCreators
 import tv.trakt.trakt.core.summary.ui.header.poster.DetailsHeaderPosterHorizontal
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -164,14 +168,12 @@ internal fun EpisodeDetailsHeader(
                     onClick = onPreviousClick,
                     modifier = Modifier.graphicsLayer { rotationZ = 180F },
                 )
-                DetailsHeaderTitle(
+                EpisodeNumberTitle(
                     title = stringResource(
                         R.string.text_season_episode_number,
                         episode.season,
                         episode.number,
                     ).replace("•", " • "),
-                    translation = null,
-                    fillWidth = false,
                     modifier = Modifier.weight(1F, fill = false),
                 )
                 EpisodeArrow(
@@ -243,6 +245,29 @@ private fun EpisodeSwipeBox(
     ) {
         content()
     }
+}
+
+@Composable
+private fun EpisodeNumberTitle(
+    title: String,
+    modifier: Modifier = Modifier,
+) {
+    val titleStyle = TraktTheme.typography.heading3.copy(fontSize = 22.sp)
+
+    Text(
+        text = title,
+        textAlign = TextAlign.Center,
+        color = TraktTheme.colors.textPrimary,
+        style = titleStyle,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(
+            maxFontSize = titleStyle.fontSize,
+            minFontSize = 16.sp,
+            stepSize = 2.sp,
+        ),
+        modifier = modifier,
+    )
 }
 
 @Composable

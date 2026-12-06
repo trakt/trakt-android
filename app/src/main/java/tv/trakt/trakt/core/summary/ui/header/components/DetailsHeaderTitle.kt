@@ -31,7 +31,6 @@ internal fun DetailsHeaderTitle(
     title: String,
     translation: String?,
     modifier: Modifier = Modifier,
-    fillWidth: Boolean = true,
 ) {
     val clipboard = LocalClipboard.current
     val snackbar = LocalSnackbarState.current
@@ -41,7 +40,7 @@ internal fun DetailsHeaderTitle(
     Crossfade(
         targetState = translation,
         animationSpec = tween(250),
-        modifier = if (fillWidth) modifier.fillMaxWidth() else modifier,
+        modifier = modifier.fillMaxWidth(),
     ) { shownTranslation ->
         val displayedTitle = when {
             !shownTranslation.isNullOrBlank() -> shownTranslation
@@ -62,7 +61,7 @@ internal fun DetailsHeaderTitle(
                 stepSize = 2.sp,
             ),
             modifier = Modifier
-                .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
+                .fillMaxWidth()
                 .onClick {
                     scope.launch {
                         clipboard.setClipEntry(
