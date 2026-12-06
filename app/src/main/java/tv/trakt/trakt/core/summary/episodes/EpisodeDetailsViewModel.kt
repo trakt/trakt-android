@@ -336,6 +336,7 @@ internal class EpisodeDetailsViewModel(
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
+                    episodeCreatorState.update { null }
                     Timber.recordError(error)
                 }
             }
@@ -507,7 +508,6 @@ internal class EpisodeDetailsViewModel(
         episodeState.update { episode }
         episodeRatingsState.update { null }
         episodeProgressState.update { null }
-        episodeCreatorState.update { null }
         episodeTranslationState.update { null }
         episodeSocialsState.update { null }
         errorState.update { null }
