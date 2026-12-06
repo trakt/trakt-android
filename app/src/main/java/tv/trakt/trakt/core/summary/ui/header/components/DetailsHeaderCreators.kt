@@ -1,6 +1,7 @@
 package tv.trakt.trakt.core.summary.ui.header.components
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Column
@@ -37,7 +38,7 @@ internal fun DetailsHeaderCreators(
 ) {
     val animatedAlpha by animateFloatAsState(
         targetValue = if (creators == null) 0F else 1F,
-        animationSpec = tween(delayMillis = 50),
+        animationSpec = if (creators == null) snap() else tween(delayMillis = 50),
         label = "alpha",
     )
 
@@ -54,7 +55,7 @@ internal fun DetailsHeaderCreators(
             style = TraktTheme.typography.paragraphSmaller,
         )
 
-        if (creators.isNullOrEmpty()) {
+        if (creators?.isEmpty() == true) {
             Text(
                 text = "-",
                 fontWeight = FontWeight.SemiBold,
