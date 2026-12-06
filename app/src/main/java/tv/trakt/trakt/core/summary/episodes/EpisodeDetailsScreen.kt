@@ -669,7 +669,7 @@ internal fun EpisodeDetailsContent(
                         modifier = Modifier
                             .alpha(ratingAlphaMask)
                             .fillMaxWidth()
-                            .padding(top = 24.dp, bottom = 16.dp)
+                            .padding(vertical = 24.dp)
                             .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
                     )
                 }
