@@ -526,11 +526,6 @@ internal fun EpisodeDetailsContent(
         if (state.show != null) {
             DetailsBackground(
                 imageUrl = state.show.images?.getFanartUrl(Size.Thumb),
-                color = state.show.colors?.colors?.second,
-                colorAlpha = when (TraktTheme.colors.isLight) {
-                    true -> 0.33F
-                    false -> 0.63F
-                },
                 saturation = 0F,
                 scrollState = listState,
                 modifier = Modifier.alpha(ratingAlphaMask),
