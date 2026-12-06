@@ -22,11 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.Confirm
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.SegmentTick
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -56,7 +53,6 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
-import kotlin.math.abs
 
 private val SwipeThreshold = 48.dp
 private const val SWIPE_RESISTANCE = 0.4F
@@ -232,7 +228,6 @@ private fun EpisodeSwipeBox(
     onNextClick: (() -> Unit)?,
     content: @Composable () -> Unit,
 ) {
-    val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val swipeThreshold = with(LocalDensity.current) { SwipeThreshold.toPx() }
     val currentPrevious by rememberUpdatedState(onPreviousClick)
@@ -254,10 +249,7 @@ private fun EpisodeSwipeBox(
                             dragAmount < -swipeThreshold -> currentNext
                             else -> null
                         }
-                        action?.let {
-                            haptic.performHapticFeedback(Confirm)
-                            it()
-                        }
+                        action?.invoke()
                         scope.launch { offset.animateTo(0F, spring()) }
                     },
                     onDragCancel = {
@@ -265,7 +257,6 @@ private fun EpisodeSwipeBox(
                     },
                     onHorizontalDrag = { change, delta ->
                         change.consume()
-                        val wasPastThreshold = abs(dragAmount) > swipeThreshold
                         dragAmount += delta
                         val target = when {
                             dragAmount > 0 && currentPrevious != null -> currentPrevious
@@ -274,9 +265,6 @@ private fun EpisodeSwipeBox(
                         }
                         val resistance = if (target != null) SWIPE_RESISTANCE else SWIPE_RESISTANCE_BLOCKED
                         scope.launch { offset.snapTo(dragAmount * resistance) }
-                        if (target != null && !wasPastThreshold && abs(dragAmount) > swipeThreshold) {
-                            haptic.performHapticFeedback(SegmentTick)
-                        }
                     },
                 )
             },
