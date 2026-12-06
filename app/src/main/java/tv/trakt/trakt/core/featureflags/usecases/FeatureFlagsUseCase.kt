@@ -38,7 +38,12 @@ internal class FeatureFlagsUseCase(
                     FeatureFlagPreview(
                         flag = flag,
                         audience = audience,
-                        enabled = !locked && previewEnabled(flag = flag, audience = audience, prefs = prefs),
+                        enabled = !locked && previewEnabled(
+                            flag = flag,
+                            audience = audience,
+                            user = user,
+                            prefs = prefs,
+                        ),
                         locked = locked,
                     )
                 }
@@ -83,6 +88,7 @@ internal class FeatureFlagsUseCase(
                 canPreview(audience = audience, user = user) -> previewEnabled(
                     flag = flag,
                     audience = audience,
+                    user = user,
                     prefs = prefs,
                 )
                 else -> false
@@ -134,9 +140,14 @@ internal class FeatureFlagsUseCase(
     private fun previewEnabled(
         flag: FeatureFlag,
         audience: FeatureFlagAudience,
+        user: User?,
         prefs: Preferences,
     ): Boolean {
-        return prefs[enabledKey(flag)] ?: (audience == FeatureFlagAudience.Director)
+        return prefs[enabledKey(flag)] ?: when (audience) {
+            FeatureFlagAudience.Director -> true
+            FeatureFlagAudience.Vip -> user?.isDirector == true
+            FeatureFlagAudience.Off, FeatureFlagAudience.Public -> false
+        }
     }
 
     private fun enabledKey(flag: FeatureFlag): Preferences.Key<Boolean> {
