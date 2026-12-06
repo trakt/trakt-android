@@ -188,12 +188,6 @@ private fun AwardRow(
                     color = TraktTheme.colors.textSecondary,
                     style = TraktTheme.typography.paragraphSmaller,
                 )
-            } else {
-                Text(
-                    text = entry.year.toString(),
-                    color = TraktTheme.colors.textSecondary,
-                    style = TraktTheme.typography.paragraphSmaller,
-                )
             }
             if (entry.personName != null) {
                 Text(
@@ -203,6 +197,13 @@ private fun AwardRow(
                     modifier = Modifier.onClick(enabled = entry.personSlug != null) {
                         entry.personSlug?.let(onPersonClick)
                     },
+                )
+            }
+            if (media == null) {
+                Text(
+                    text = entry.year.toString(),
+                    color = TraktTheme.colors.textSecondary,
+                    style = TraktTheme.typography.paragraphSmaller,
                 )
             }
         }
