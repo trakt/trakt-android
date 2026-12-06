@@ -81,7 +81,11 @@ internal fun EpisodeDetailsTitleBar(
                     painter = painterResource(R.drawable.ic_chevron_right),
                     tint = TraktTheme.colors.textPrimary,
                     contentDescription = null,
-                    modifier = Modifier.size(12.dp),
+                    modifier = Modifier
+                        .size(12.dp)
+                        .graphicsLayer {
+                            translationX = -2.dp.toPx()
+                        },
                 )
             },
             subtitle = listOfNotNull(
@@ -153,7 +157,7 @@ internal fun EpisodeDetailsHeader(
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(10.dp, Alignment.CenterHorizontally),
+                horizontalArrangement = spacedBy(8.dp, Alignment.CenterHorizontally),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 EpisodeArrow(
@@ -161,7 +165,11 @@ internal fun EpisodeDetailsHeader(
                     modifier = Modifier.graphicsLayer { rotationZ = 180F },
                 )
                 DetailsHeaderTitle(
-                    title = stringResource(R.string.text_season_episode_number, episode.season, episode.number),
+                    title = stringResource(
+                        R.string.text_season_episode_number,
+                        episode.season,
+                        episode.number,
+                    ).replace("•", " • "),
                     translation = null,
                     fillWidth = false,
                     modifier = Modifier.weight(1F, fill = false),
@@ -253,7 +261,7 @@ private fun EpisodeArrow(
             painter = painterResource(R.drawable.ic_chevron_right),
             tint = TraktTheme.colors.textPrimary,
             contentDescription = null,
-            modifier = Modifier.size(20.dp),
+            modifier = Modifier.size(16.dp),
         )
     }
 }
