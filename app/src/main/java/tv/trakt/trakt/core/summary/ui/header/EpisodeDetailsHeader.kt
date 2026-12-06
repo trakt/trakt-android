@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -72,6 +71,14 @@ internal fun EpisodeDetailsTitleBar(
 
         TraktHeader(
             title = show.title,
+            titleTrailing = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_chevron_right),
+                    tint = TraktTheme.colors.textPrimary,
+                    contentDescription = null,
+                    modifier = Modifier.size(12.dp),
+                )
+            },
             subtitle = listOfNotNull(
                 stringResource(R.string.episode_footer_season_episode, episode.season, episode.number),
                 episodeTitle?.takeIf { it.isNotBlank() },
@@ -112,7 +119,7 @@ internal fun EpisodeDetailsHeader(
 
     DetailsHeader(
         poster = {
-            EpisodePoster(
+            EpisodeSwipeBox(
                 onPreviousClick = onPreviousClick,
                 onNextClick = onNextClick,
             ) {
@@ -136,10 +143,24 @@ internal fun EpisodeDetailsHeader(
             }
         },
         title = {
-            DetailsHeaderTitle(
-                title = stringResource(R.string.text_season_episode_number, episode.season, episode.number),
-                translation = null,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = spacedBy(4.dp, Alignment.CenterHorizontally),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                EpisodeArrow(
+                    onClick = onPreviousClick,
+                    modifier = Modifier.graphicsLayer { rotationZ = 180F },
+                )
+                DetailsHeaderTitle(
+                    title = stringResource(R.string.text_season_episode_number, episode.season, episode.number),
+                    translation = null,
+                    modifier = Modifier.weight(1F, fill = false),
+                )
+                EpisodeArrow(
+                    onClick = onNextClick,
+                )
+            }
             DetailsHeaderCreators(
                 label = stringResource(R.string.text_directed_by_short),
                 creators = creator.toCreators(),
@@ -176,7 +197,7 @@ internal fun EpisodeDetailsHeader(
 }
 
 @Composable
-private fun EpisodePoster(
+private fun EpisodeSwipeBox(
     onPreviousClick: (() -> Unit)?,
     onNextClick: (() -> Unit)?,
     content: @Composable () -> Unit,
@@ -185,49 +206,30 @@ private fun EpisodePoster(
     val currentPrevious by rememberUpdatedState(onPreviousClick)
     val currentNext by rememberUpdatedState(onNextClick)
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(4.dp, Alignment.CenterHorizontally),
+    Box(
+        contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace / 2),
+            .pointerInput(Unit) {
+                var dragAmount = 0F
+                detectHorizontalDragGestures(
+                    onDragStart = { dragAmount = 0F },
+                    onDragEnd = {
+                        when {
+                            dragAmount > swipeThreshold -> currentPrevious?.invoke()
+                            dragAmount < -swipeThreshold -> currentNext?.invoke()
+                        }
+                    },
+                    onHorizontalDrag = { _, delta -> dragAmount += delta },
+                )
+            },
     ) {
-        EpisodeArrow(
-            iconRes = R.drawable.ic_chevron_right,
-            onClick = onPreviousClick,
-            modifier = Modifier.graphicsLayer { rotationZ = 180F },
-        )
-
-        Box(
-            modifier = Modifier
-                .weight(1F, fill = false)
-                .pointerInput(Unit) {
-                    var dragAmount = 0F
-                    detectHorizontalDragGestures(
-                        onDragStart = { dragAmount = 0F },
-                        onDragEnd = {
-                            when {
-                                dragAmount > swipeThreshold -> currentPrevious?.invoke()
-                                dragAmount < -swipeThreshold -> currentNext?.invoke()
-                            }
-                        },
-                        onHorizontalDrag = { _, delta -> dragAmount += delta },
-                    )
-                },
-        ) {
-            content()
-        }
-
-        EpisodeArrow(
-            iconRes = R.drawable.ic_chevron_right,
-            onClick = onNextClick,
-        )
+        content()
     }
 }
 
 @Composable
 private fun EpisodeArrow(
-    iconRes: Int,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
@@ -239,7 +241,7 @@ private fun EpisodeArrow(
             .onClick(enabled = onClick != null, onClick = { onClick?.invoke() }),
     ) {
         Icon(
-            painter = painterResource(iconRes),
+            painter = painterResource(R.drawable.ic_chevron_right),
             tint = TraktTheme.colors.textPrimary,
             contentDescription = null,
             modifier = Modifier.size(20.dp),

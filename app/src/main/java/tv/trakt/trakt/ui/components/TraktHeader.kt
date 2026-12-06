@@ -34,6 +34,7 @@ internal fun TraktHeader(
     titleStyle: TextStyle = TraktTheme.typography.heading5,
     titleColor: Color = TraktTheme.colors.textPrimary,
     subtitleTrailing: (@Composable () -> Unit)? = null,
+    titleTrailing: (@Composable () -> Unit)? = null,
 ) {
     Row(
         horizontalArrangement = spacedBy(6.dp),
@@ -62,7 +63,9 @@ internal fun TraktHeader(
                     style = titleStyle,
                     maxLines = 1,
                     overflow = Ellipsis,
+                    modifier = Modifier.weight(1F, fill = false),
                 )
+                titleTrailing?.invoke()
             }
             if (!subtitle.isNullOrBlank() || subtitleTrailing != null) {
                 Row(
