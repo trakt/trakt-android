@@ -37,6 +37,8 @@ data class User(
         val coverImage: String?,
         val shareCode: String?,
         val slurm: String?,
+        val likedGenres: List<MediaGenre>,
+        val dislikedGenres: List<MediaGenre>,
     )
 
     val isAnyVip: Boolean
@@ -129,6 +131,12 @@ fun Companion.fromDto(dto: UserSettingsDto): User {
             coverImage = dto.user.vipCoverImage,
             shareCode = dto.account.shareCode,
             slurm = dto.account.token,
+            likedGenres = dto.browsing?.genres?.favorites
+                .orEmpty()
+                .mapNotNull(MediaGenre::fromSlug),
+            dislikedGenres = dto.browsing?.genres?.disliked
+                .orEmpty()
+                .mapNotNull(MediaGenre::fromSlug),
         ),
         veteran = null,
     )
@@ -160,6 +168,8 @@ fun Companion.fromDto(dto: UserCommentsDto): User {
             coverImage = dto.vipCoverImage,
             shareCode = null,
             slurm = null,
+            likedGenres = emptyList(),
+            dislikedGenres = emptyList(),
         ),
         veteran = VipVeteran.fromDto(dto),
     )

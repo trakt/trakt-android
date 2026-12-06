@@ -21,6 +21,7 @@ data class GlobalFilter(
     val genre: ImmutableList<MediaGenre>? = null,
     @Serializable(with = ImmutableListSerializer::class)
     val excludedGenres: ImmutableList<MediaGenre>? = null,
+    val favoriteGenres: FavoriteGenres? = null,
     @Serializable(with = ImmutableListSerializer::class)
     val subgenre: ImmutableList<String>? = null,
     val years: Pair<Int, Int>? = null,
@@ -49,6 +50,20 @@ data class GlobalFilter(
     val hideWatched: Boolean = false,
     val hideWatchlist: Boolean = false,
 ) {
+    @Immutable
+    @Serializable
+    data class FavoriteGenres(
+        @Serializable(with = ImmutableListSerializer::class)
+        val genres: ImmutableList<MediaGenre>,
+        val excluded: Boolean,
+    )
+
+    val includedGenres: List<MediaGenre>?
+        get() = mergeGenres(genre, favoriteGenres?.takeUnless { it.excluded })
+
+    val allExcludedGenres: List<MediaGenre>?
+        get() = mergeGenres(excludedGenres, favoriteGenres?.takeIf { it.excluded })
+
     companion object {
         val Default = GlobalFilter(
             mode = MediaMode.Media,
@@ -213,7 +228,7 @@ data class GlobalFilter(
         get() = ParentalGuideCategory.entries.any { parentalRange(it) != null }
 
     val genresParam: String?
-        get() = toExclusionParam(genre, excludedGenres) { it.slug }
+        get() = toExclusionParam(includedGenres, allExcludedGenres) { it.slug }
 
     val certificationsParam: String?
         get() = toExclusionParam(certification, excludedCertifications) { it.slug }
@@ -226,12 +241,14 @@ data class GlobalFilter(
 
     private val isExclusionActive: Boolean
         get() = excludedGenres != null ||
+            favoriteGenres?.excluded == true ||
             excludedCertifications != null ||
             excludedCountries != null ||
             excludedStatuses != null
 
     val isActive: Boolean
         get() = genre != null ||
+            favoriteGenres != null ||
             subgenre != null ||
             years != null ||
             runtime != null ||
@@ -248,6 +265,7 @@ data class GlobalFilter(
 
     val isAdvancedActive: Boolean
         get() = genre != null ||
+            favoriteGenres != null ||
             subgenre != null ||
             years != null ||
             runtime != null ||
@@ -262,6 +280,15 @@ data class GlobalFilter(
 }
 
 const val EXCLUSION_PREFIX = "-"
+
+private fun mergeGenres(
+    genres: List<MediaGenre>?,
+    favorites: GlobalFilter.FavoriteGenres?,
+): List<MediaGenre>? {
+    return (genres.orEmpty() + favorites?.genres.orEmpty())
+        .distinct()
+        .takeIf { it.isNotEmpty() }
+}
 
 internal fun <T> toExclusionTokens(
     included: List<T>?,

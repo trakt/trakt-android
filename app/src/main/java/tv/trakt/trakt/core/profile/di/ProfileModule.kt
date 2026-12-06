@@ -147,6 +147,7 @@ internal val profileModule = module {
             authPreferences = get(named(AUTH_PREFERENCES)),
             collapsingManager = get(),
             checkInManager = get(),
+            filterManager = get(),
             apiClients = get(named("apiClients")),
             younifyRemoteSource = get(),
             billingRemoteSource = get(),

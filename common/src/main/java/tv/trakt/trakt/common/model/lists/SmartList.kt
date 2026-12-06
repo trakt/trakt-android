@@ -493,8 +493,8 @@ data class SmartListFilters(
             return SmartListFilters(
                 media = filter.mode,
                 source = source,
-                genres = filter.genre,
-                excludedGenres = filter.excludedGenres,
+                genres = filter.includedGenres?.toImmutableList(),
+                excludedGenres = filter.allExcludedGenres?.toImmutableList(),
                 subgenres = filter.subgenre,
                 certifications = filter.certification?.map { it.slug }?.toImmutableList(),
                 excludedCertifications = filter.excludedCertifications?.map { it.slug }?.toImmutableList(),

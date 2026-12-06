@@ -14,12 +14,15 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.Config
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.ui.theme.colors.Red400
 import tv.trakt.trakt.common.ui.theme.colors.Red500
+import tv.trakt.trakt.core.settings.features.genres.GenresSheet
 import tv.trakt.trakt.core.settings.ui.SettingsImdbLinksField
 import tv.trakt.trakt.core.settings.ui.SettingsSegmentedGroup
 import tv.trakt.trakt.core.settings.ui.SettingsSubscreen
@@ -41,6 +44,8 @@ internal fun GeneralSettingsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     var confirmLogout by remember { mutableStateOf(false) }
+    var likedGenresSheet by remember { mutableStateOf(false) }
+    var dislikedGenresSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(state.user, state.logoutLoading) {
         if (state.logoutLoading == Done && state.user == null) {
@@ -53,6 +58,8 @@ internal fun GeneralSettingsScreen(
         onEnableSpoilers = viewModel::enableSpoilers,
         onEnableMultiplePlays = viewModel::enableMultiplePlays,
         onEnableRatePrompts = viewModel::enableRatePrompts,
+        onLikedGenresClick = { likedGenresSheet = true },
+        onDislikedGenresClick = { dislikedGenresSheet = true },
         onBlockedUsersClick = onNavigateBlockedUsers,
         onSubscriptionsClick = {
             uriHandler.openUri(Config.WEB_GOOGLE_SUBSCRIPTIONS)
@@ -64,6 +71,24 @@ internal fun GeneralSettingsScreen(
             confirmLogout = true
         },
         onBackClick = onNavigateBack,
+    )
+
+    GenresSheet(
+        active = likedGenresSheet,
+        title = stringResource(R.string.header_genres_loved),
+        subtitle = stringResource(R.string.label_genres_drawer_subtitle_loved),
+        current = state.user?.settings?.likedGenres.orEmpty().toImmutableList(),
+        onApply = viewModel::updateLikedGenres,
+        onDismiss = { likedGenresSheet = false },
+    )
+
+    GenresSheet(
+        active = dislikedGenresSheet,
+        title = stringResource(R.string.header_genres_disliked),
+        subtitle = stringResource(R.string.label_genres_drawer_subtitle_disliked),
+        current = state.user?.settings?.dislikedGenres.orEmpty().toImmutableList(),
+        onApply = viewModel::updateDislikedGenres,
+        onDismiss = { dislikedGenresSheet = false },
     )
 
     ConfirmationSheet(
@@ -88,6 +113,8 @@ private fun GeneralSettingsContent(
     onEnableSpoilers: (Boolean) -> Unit = { },
     onEnableMultiplePlays: (Boolean) -> Unit = { },
     onEnableRatePrompts: (Boolean) -> Unit = { },
+    onLikedGenresClick: () -> Unit = { },
+    onDislikedGenresClick: () -> Unit = { },
     onBlockedUsersClick: () -> Unit = { },
     onSubscriptionsClick: () -> Unit = { },
     onAllSettingsClick: () -> Unit = { },
@@ -166,6 +193,28 @@ private fun GeneralSettingsContent(
             }
         }
 
+        SettingsSegmentedGroup(
+            title = stringResource(R.string.month_review_label_genres),
+        ) {
+            item {
+                SettingsTextField(
+                    text = stringResource(R.string.header_genres_loved),
+                    description = state.user?.settings?.likedGenres.genresText(),
+                    enabled = enabled,
+                    onClick = onLikedGenresClick,
+                )
+            }
+
+            item {
+                SettingsTextField(
+                    text = stringResource(R.string.header_genres_disliked),
+                    description = state.user?.settings?.dislikedGenres.genresText(),
+                    enabled = enabled,
+                    onClick = onDislikedGenresClick,
+                )
+            }
+        }
+
         SettingsSegmentedGroup {
             item {
                 SettingsTextField(
@@ -198,6 +247,14 @@ private fun GeneralSettingsContent(
             }
         }
     }
+}
+
+@Composable
+private fun List<MediaGenre>?.genresText(): String? {
+    return this
+        ?.takeIf { it.isNotEmpty() }
+        ?.map { stringResource(it.displayStringRes) }
+        ?.joinToString(", ")
 }
 
 @PreviewTraktLightDark

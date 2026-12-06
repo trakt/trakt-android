@@ -8,11 +8,13 @@ import org.openapitools.client.models.PutUsersAvatarRequestUser
 import org.openapitools.client.models.PutUsersCoverRequest
 import org.openapitools.client.models.PutUsersSaveSettingsRequest
 import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsing
+import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingGenres
 import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingSpoilers
 import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingSpoilers.Episodes
 import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingSpoilers.Movies
 import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingSpoilers.Shows
 import org.openapitools.client.models.PutUsersSaveSettingsRequestUser
+import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
@@ -176,6 +178,24 @@ class UserRemoteSource(
                         episodes = if (hidden) Episodes.HIDE else Episodes.SHOW,
                         shows = if (hidden) Shows.HIDE else Shows.SHOW,
                         movies = if (hidden) Movies.HIDE else Movies.SHOW,
+                    ),
+                ),
+            ),
+        )
+
+        cacheMarkerProvider.invalidate()
+    }
+
+    suspend fun updateGenres(
+        liked: List<MediaGenre>,
+        disliked: List<MediaGenre>,
+    ) {
+        usersApi.putUsersSaveSettings(
+            putUsersSaveSettingsRequest = PutUsersSaveSettingsRequest(
+                browsing = PutUsersSaveSettingsRequestBrowsing(
+                    genres = PutUsersSaveSettingsRequestBrowsingGenres(
+                        favorites = liked.map { it.slug },
+                        disliked = disliked.map { it.slug },
                     ),
                 ),
             ),

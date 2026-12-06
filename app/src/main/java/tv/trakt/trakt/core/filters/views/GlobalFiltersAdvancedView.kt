@@ -212,58 +212,38 @@ private fun GenreFilter(
     onUpdateFilter: (GlobalFilter, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val genresValues: List<DropdownOption<MediaGenre?>> =
-        when (val genres = state.filter.genre) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> genres.map {
-                DropdownOption(
-                    raw = it,
-                    displayString = stringResource(it.displayStringRes),
-                )
-            }
-        }
+    val includedChoices = state.filter.includedGenreChoices()
+    val excludedChoices = state.filter.excludedGenreChoices()
 
-    val genresOptions = buildList<DropdownOption<MediaGenre?>> {
-        add(DropdownOption(null, stringResource(R.string.option_text_all)))
-        addAll(
-            MediaGenre.entries
-                .map {
-                    DropdownOption(
-                        raw = it,
-                        displayString = stringResource(it.displayStringRes),
-                    )
-                },
+    val genresValues: List<DropdownOption<GenreChoice?>> = when {
+        includedChoices.isEmpty() -> listOf(
+            DropdownOption(
+                raw = null,
+                displayString = stringResource(R.string.option_text_all),
+            ),
         )
-    }.toImmutableList()
-
-    val excludedValues: List<DropdownOption<MediaGenre?>> = state.filter.excludedGenres.orEmpty().map {
-        DropdownOption(
-            raw = it,
-            displayString = stringResource(it.displayStringRes),
-        )
+        else -> includedChoices.map { it.toDropdownOption() }
     }
+
+    val excludedValues: List<DropdownOption<GenreChoice?>> = excludedChoices.map { it.toDropdownOption() }
 
     DropdownMultiView(
         header = stringResource(R.string.header_genre),
-        active = !state.filter.genre.isNullOrEmpty() || !state.filter.excludedGenres.isNullOrEmpty(),
-        values = remember(state.filter.genre) {
+        active = includedChoices.isNotEmpty() || excludedChoices.isNotEmpty(),
+        values = remember(includedChoices) {
             genresValues.toImmutableList()
         },
-        options = genresOptions,
+        options = genreChoiceOptions(state),
         exclusion = DropdownExclusion(
-            values = remember(state.filter.excludedGenres) {
+            values = remember(excludedChoices) {
                 excludedValues.toImmutableList()
             },
             onSelectionChange = { included, excluded ->
                 onUpdateFilter(
-                    state.filter.copy(
-                        genre = included.toFilterValues(),
-                        excludedGenres = excluded.toFilterValues(),
+                    state.filter.withGenreChoices(
+                        included = included.map { it.raw },
+                        excluded = excluded.map { it.raw },
+                        likedGenres = state.likedGenres,
                     ),
                     true,
                 )
@@ -914,6 +894,10 @@ private fun Preview2() {
         GlobalFiltersAdvancedView(
             state = GlobalFiltersState(
                 filter = GlobalFilter.Default.copy(
+                    favoriteGenres = GlobalFilter.FavoriteGenres(
+                        genres = persistentListOf(MediaGenre.Drama),
+                        excluded = false,
+                    ),
                     genre = persistentListOf(
                         MediaGenre.Action,
                         MediaGenre.Comedy,
@@ -928,6 +912,7 @@ private fun Preview2() {
                         MediaStatus.Continuing,
                     ),
                 ),
+                likedGenres = persistentListOf(MediaGenre.Drama),
             ),
         )
     }
