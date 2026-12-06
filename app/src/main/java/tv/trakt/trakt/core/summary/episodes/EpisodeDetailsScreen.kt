@@ -489,6 +489,7 @@ internal fun EpisodeDetailsContent(
                     true -> 0.33F
                     false -> 0.63F
                 },
+                saturation = 0F,
                 scrollState = listState,
                 modifier = Modifier.alpha(ratingAlphaMask),
             )
