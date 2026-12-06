@@ -233,12 +233,12 @@ private fun EpisodeSwipeBox(
     val currentPrevious by rememberUpdatedState(onPreviousClick)
     val currentNext by rememberUpdatedState(onNextClick)
     val offset = remember { Animatable(0F) }
+    val revealDistance = swipeThreshold * SWIPE_RESISTANCE
 
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxWidth()
-            .graphicsLayer { translationX = offset.value }
             .pointerInput(Unit) {
                 var dragAmount = 0F
                 detectHorizontalDragGestures(
@@ -269,7 +269,52 @@ private fun EpisodeSwipeBox(
                 )
             },
     ) {
-        content()
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .graphicsLayer { translationX = offset.value },
+        ) {
+            content()
+        }
+
+        SwipeChevron(
+            visible = onPreviousClick != null,
+            progress = { (offset.value / revealDistance).coerceIn(0F, 1F) },
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .graphicsLayer { rotationZ = 180F },
+        )
+
+        SwipeChevron(
+            visible = onNextClick != null,
+            progress = { (-offset.value / revealDistance).coerceIn(0F, 1F) },
+            modifier = Modifier.align(Alignment.CenterEnd),
+        )
+    }
+}
+
+@Composable
+private fun SwipeChevron(
+    visible: Boolean,
+    progress: () -> Float,
+    modifier: Modifier = Modifier,
+) {
+    if (visible) {
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            tint = TraktTheme.colors.textPrimary,
+            contentDescription = null,
+            modifier = modifier
+                .padding(horizontal = 2.dp)
+                .size(16.dp)
+                .graphicsLayer {
+                    val value = progress()
+                    alpha = value
+                    scaleX = 0.6F + (0.4F * value)
+                    scaleY = 0.6F + (0.4F * value)
+                },
+        )
     }
 }
 
