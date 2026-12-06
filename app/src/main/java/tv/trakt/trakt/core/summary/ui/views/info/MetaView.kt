@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -24,12 +25,14 @@ internal fun MetaView(
     favorites: Int?,
     loading: Boolean,
     modifier: Modifier = Modifier,
+    containerColor: Color = TraktTheme.colors.dialogOnContainer,
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier,
     ) {
         MetaViewItemView(
+            containerColor = containerColor,
             title = rememberThousandsFormat(if (released) plays else 0, 3),
             subtitle = stringResource(R.string.stat_text_plays),
             icon = {
@@ -50,6 +53,7 @@ internal fun MetaView(
         )
 
         MetaViewItemView(
+            containerColor = containerColor,
             title = rememberThousandsFormat(if (released) watchers else 0, 3),
             subtitle = stringResource(R.string.stat_text_watchers),
             icon = {
@@ -66,6 +70,7 @@ internal fun MetaView(
         )
 
         MetaViewItemView(
+            containerColor = containerColor,
             title = rememberThousandsFormat(lists, 3),
             subtitle = stringResource(R.string.stat_text_lists),
             icon = {
@@ -83,6 +88,7 @@ internal fun MetaView(
 
         favorites?.let {
             MetaViewItemView(
+                containerColor = containerColor,
                 title = rememberThousandsFormat(if (released) it else 0, 3),
                 subtitle = stringResource(R.string.stat_text_favorited),
                 icon = {

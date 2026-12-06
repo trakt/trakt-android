@@ -14,6 +14,7 @@ import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.ratings.UserRating
+import tv.trakt.trakt.common.networking.EpisodeStatsDto
 import tv.trakt.trakt.core.summary.episodes.model.EpisodeDetailsMode
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
 import tv.trakt.trakt.core.summary.ui.people.PeopleMode
@@ -29,7 +30,7 @@ internal data class EpisodeDetailsState(
     val episodeTranslation: MediaTranslation? = null,
     val episodeSocials: ImmutableList<MediaSocialActivity>? = null,
     val seasonEpisodes: ImmutableList<Episode> = EmptyImmutableList,
-    val people: PeopleState = PeopleState(),
+    val infoTab: InfoState = InfoState(),
     val mode: EpisodeDetailsMode = EpisodeDetailsMode.Info,
     val peopleMode: PeopleMode = PeopleMode.Cast,
     val loading: LoadingState = LoadingState.Idle,
@@ -58,10 +59,12 @@ internal data class EpisodeDetailsState(
     }
 
     @Immutable
-    data class PeopleState(
+    data class InfoState(
         val cast: ImmutableList<CastPerson> = EmptyImmutableList,
         val crew: ImmutableList<CrewPerson> = EmptyImmutableList,
-        val loading: Boolean = false,
+        val peopleLoading: Boolean = false,
+        val stats: EpisodeStatsDto? = null,
+        val statsLoading: Boolean = false,
     )
 
     data class UserRatingsState(

@@ -18,26 +18,30 @@ import tv.trakt.trakt.common.model.SeasonEpisode
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.summary.credits.model.CreditsSource
 import tv.trakt.trakt.core.summary.credits.usecases.GetMediaCreditsUseCase
-import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsState.PeopleState
+import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsState.InfoState
+import tv.trakt.trakt.core.summary.episodes.features.info.usecase.GetEpisodeStatsUseCase
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.GetEpisodeSeasonUseCase
 
 internal class EpisodeTabsDelegate private constructor(
     private val getSeasonEpisodesUseCase: GetEpisodeSeasonUseCase,
     private val getCreditsUseCase: GetMediaCreditsUseCase,
+    private val getStatsUseCase: GetEpisodeStatsUseCase,
     private val scope: CoroutineScope,
     private val showId: TraktId,
 ) {
-    private val peopleState = MutableStateFlow(PeopleState())
+    private val infoState = MutableStateFlow(InfoState())
     private val seasonEpisodesState = MutableStateFlow<ImmutableList<Episode>>(EmptyImmutableList)
 
     private var peopleJob: Job? = null
+    private var statsJob: Job? = null
     private var seasonEpisodesJob: Job? = null
 
-    val people: StateFlow<PeopleState> = peopleState.asStateFlow()
+    val info: StateFlow<InfoState> = infoState.asStateFlow()
     val seasonEpisodes: StateFlow<ImmutableList<Episode>> = seasonEpisodesState.asStateFlow()
 
     fun load(seasonEpisode: SeasonEpisode) {
         loadPeople(seasonEpisode)
+        loadStats(seasonEpisode)
         loadSeasonEpisodes(seasonEpisode.season)
     }
 
@@ -45,7 +49,7 @@ internal class EpisodeTabsDelegate private constructor(
         peopleJob?.cancel()
         peopleJob = scope.launch {
             try {
-                peopleState.update { PeopleState(loading = true) }
+                infoState.update { it.copy(cast = EmptyImmutableList, crew = EmptyImmutableList, peopleLoading = true) }
                 val credits = getCreditsUseCase.getCredits(
                     CreditsSource.Episode(
                         showId = showId,
@@ -53,15 +57,36 @@ internal class EpisodeTabsDelegate private constructor(
                         episode = seasonEpisode.episode,
                     ),
                 )
-                peopleState.update {
-                    PeopleState(
+                infoState.update {
+                    it.copy(
                         cast = (credits.main + credits.supporting).toImmutableList(),
                         crew = credits.crew,
+                        peopleLoading = false,
                     )
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    peopleState.update { PeopleState() }
+                    infoState.update { it.copy(peopleLoading = false) }
+                    Timber.recordError(error)
+                }
+            }
+        }
+    }
+
+    private fun loadStats(seasonEpisode: SeasonEpisode) {
+        statsJob?.cancel()
+        statsJob = scope.launch {
+            try {
+                infoState.update { it.copy(stats = null, statsLoading = true) }
+                val stats = getStatsUseCase.getStats(
+                    showId = showId,
+                    season = seasonEpisode.season,
+                    episode = seasonEpisode.episode,
+                )
+                infoState.update { it.copy(stats = stats, statsLoading = false) }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    infoState.update { it.copy(statsLoading = false) }
                     Timber.recordError(error)
                 }
             }
@@ -94,6 +119,7 @@ internal class EpisodeTabsDelegate private constructor(
     class Factory(
         private val getSeasonEpisodesUseCase: GetEpisodeSeasonUseCase,
         private val getCreditsUseCase: GetMediaCreditsUseCase,
+        private val getStatsUseCase: GetEpisodeStatsUseCase,
     ) {
         fun create(
             scope: CoroutineScope,
@@ -102,6 +128,7 @@ internal class EpisodeTabsDelegate private constructor(
             return EpisodeTabsDelegate(
                 getSeasonEpisodesUseCase = getSeasonEpisodesUseCase,
                 getCreditsUseCase = getCreditsUseCase,
+                getStatsUseCase = getStatsUseCase,
                 scope = scope,
                 showId = showId,
             )

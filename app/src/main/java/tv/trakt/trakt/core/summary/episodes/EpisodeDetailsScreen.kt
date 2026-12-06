@@ -106,6 +106,7 @@ import tv.trakt.trakt.core.summary.ui.header.EpisodeDetailsTitleBar
 import tv.trakt.trakt.core.summary.ui.people.PeopleMode
 import tv.trakt.trakt.core.summary.ui.people.PeopleSection
 import tv.trakt.trakt.core.summary.ui.reviews.ReviewsSection
+import tv.trakt.trakt.core.summary.ui.views.info.MetaView
 import tv.trakt.trakt.helpers.extensions.spoilerFreeTitle
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.SpoilerBlur
@@ -677,6 +678,23 @@ internal fun EpisodeDetailsContent(
                 if (!previewMode) {
                     when (state.mode) {
                         EpisodeDetailsMode.Info -> {
+                            item(key = "stats") {
+                                MetaView(
+                                    released = isReleased,
+                                    plays = state.infoTab.stats?.plays ?: 0,
+                                    watchers = state.infoTab.stats?.watchers ?: 0,
+                                    lists = state.infoTab.stats?.lists ?: 0,
+                                    favorites = null,
+                                    loading = state.infoTab.statsLoading,
+                                    containerColor = TraktTheme.colors.panelCardContainer,
+                                    modifier = Modifier
+                                        .alpha(ratingAlphaMask)
+                                        .fillMaxWidth()
+                                        .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
+                                        .padding(bottom = 24.dp),
+                                )
+                            }
+
                             if (isReleased && state.user != null) {
                                 item(key = "streamings_${state.episode.ids.trakt.value}") {
                                     val streamingsKey = remember(state.episode.ids.trakt) {
@@ -701,10 +719,10 @@ internal fun EpisodeDetailsContent(
 
                             PeopleSection(
                                 contentPadding = sectionPadding,
-                                cast = state.people.cast,
-                                crew = state.people.crew,
+                                cast = state.infoTab.cast,
+                                crew = state.infoTab.crew,
                                 mode = state.peopleMode,
-                                loading = state.people.loading,
+                                loading = state.infoTab.peopleLoading,
                                 spoilerHidden = false,
                                 searchState = peopleSearchState,
                                 onModeClick = { onPeopleModeClick?.invoke(it) },

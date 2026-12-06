@@ -567,7 +567,7 @@ internal class EpisodeDetailsViewModel(
         errorState,
         userState,
         tabs.seasonEpisodes,
-        tabs.people,
+        tabs.info,
         modeState,
         peopleModeState,
     ) { state ->
@@ -586,7 +586,7 @@ internal class EpisodeDetailsViewModel(
             error = state[11] as Exception?,
             user = state[12] as User?,
             seasonEpisodes = state[13] as ImmutableList<Episode>,
-            people = state[14] as EpisodeDetailsState.PeopleState,
+            infoTab = state[14] as EpisodeDetailsState.InfoState,
             mode = state[15] as EpisodeDetailsMode,
             peopleMode = state[16] as PeopleMode,
         )
