@@ -87,11 +87,14 @@ import tv.trakt.trakt.core.summary.episodes.features.comments.rememberEpisodeRev
 import tv.trakt.trakt.core.summary.episodes.features.comments.toReviewsState
 import tv.trakt.trakt.core.summary.episodes.features.context.more.EpisodeDetailsContextSheet
 import tv.trakt.trakt.core.summary.episodes.features.info.EpisodeInfoSheet
-import tv.trakt.trakt.core.summary.episodes.features.related.EpisodeRelatedView
-import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonView
+import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonSheets
+import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonState
+import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonViewModel
+import tv.trakt.trakt.core.summary.episodes.features.season.rememberEpisodeSeasonSheetState
 import tv.trakt.trakt.core.summary.episodes.features.streaming.EpisodeStreamingsView
 import tv.trakt.trakt.core.summary.episodes.model.EpisodeDetailsMode
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
+import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonEpisodesSection
 import tv.trakt.trakt.core.summary.social.MediaSocialActivitySheet
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
 import tv.trakt.trakt.core.summary.social.ui.MediaSocialView
@@ -118,7 +121,6 @@ internal fun EpisodeDetailsScreen(
     viewModel: EpisodeDetailsViewModel,
     onShowClick: ((Show) -> Unit),
     onPersonClick: ((Show, Episode, Person, PersonCreditsRole) -> Unit),
-    onAllSeasonsClick: (Show, Int?) -> Unit,
     onNavigateToHistory: (Show, Episode, Int) -> Unit,
     onNavigateToAllStreamings: (Show, Episode) -> Unit,
     onNavigateToUser: (User) -> Unit,
@@ -162,7 +164,21 @@ internal fun EpisodeDetailsScreen(
     }
     val commentsState = commentsViewModel?.state?.collectAsStateWithLifecycle()?.value
     val reviewsSheetState = rememberEpisodeReviewsSheetState()
-    val reviewsPadding = PaddingValues(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
+
+    val seasonKey = remember(state.episode?.season) {
+        "episode_season_${state.episode?.season}"
+    }
+    val seasonViewModel: EpisodeSeasonViewModel? = state.show?.let { show ->
+        state.episode?.let { episode ->
+            koinViewModel(
+                key = seasonKey,
+                parameters = { parametersOf(show, episode) },
+            )
+        }
+    }
+    val seasonState = seasonViewModel?.state?.collectAsStateWithLifecycle()?.value
+    val seasonSheetState = rememberEpisodeSeasonSheetState()
+    val tabContentPadding = PaddingValues(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
 
     EpisodeDetailsContent(
         state = state,
@@ -173,10 +189,27 @@ internal fun EpisodeDetailsScreen(
         onNextEpisodeClick = state.nextEpisode?.let { { viewModel.selectEpisode(it) } },
         onModeClick = viewModel::setMode,
         onPeopleModeClick = viewModel::setPeopleMode,
+        episodesContent = seasonViewModel?.let { vm ->
+            {
+                val season = seasonState ?: EpisodeSeasonState()
+                SeasonEpisodesSection(
+                    show = season.show,
+                    season = state.episode?.season ?: 0,
+                    episodes = season.episodes,
+                    loading = season.loading.isLoading || season.show == null,
+                    spoilersHidden = state.user?.settings?.hideSpoilers == true,
+                    contentPadding = tabContentPadding,
+                    onEpisodeClick = { viewModel.selectEpisode(it.episode) },
+                    onCheckEpisodeClick = { vm.addToWatched(it.episode) },
+                    onCheckEpisodeLongClick = { seasonSheetState.date = it },
+                    onMoreClick = { seasonSheetState.context = it },
+                )
+            }
+        },
         reviewsContent = commentsViewModel?.let { vm ->
             {
                 ReviewsSection(
-                    contentPadding = reviewsPadding,
+                    contentPadding = tabContentPadding,
                     state = (commentsState ?: MediaCommentsState()).toReviewsState(
                         mediaWatched = state.episodeProgress?.watched == true,
                     ),
@@ -248,7 +281,6 @@ internal fun EpisodeDetailsScreen(
             viewModel.removeRating()
             haptic.performHapticFeedback(Confirm)
         },
-        onAllSeasonsClick = onAllSeasonsClick,
         onAllStreamingsClick = {
             val show = state.show
             val episode = state.episode
@@ -266,6 +298,16 @@ internal fun EpisodeDetailsScreen(
             }
         },
     )
+
+    if (seasonViewModel != null && seasonState != null) {
+        EpisodeSeasonSheets(
+            viewModel = seasonViewModel,
+            state = seasonState,
+            sheetState = seasonSheetState,
+            user = state.user,
+            onListClick = onNavigateToList,
+        )
+    }
 
     if (commentsViewModel != null && commentsState != null) {
         EpisodeReviewsSheets(
@@ -432,6 +474,7 @@ internal fun EpisodeDetailsContent(
     onNextEpisodeClick: (() -> Unit)? = null,
     onModeClick: ((EpisodeDetailsMode) -> Unit)? = null,
     onPeopleModeClick: ((PeopleMode) -> Unit)? = null,
+    episodesContent: (LazyListScope.() -> Unit)? = null,
     reviewsContent: (LazyListScope.() -> Unit)? = null,
     onTrackClick: (() -> Unit)? = null,
     onShareClick: (() -> Unit)? = null,
@@ -441,7 +484,6 @@ internal fun EpisodeDetailsContent(
     onPersonClick: ((Person, PersonCreditsRole) -> Unit)? = null,
     onRatingClick: ((Int) -> Unit)? = null,
     onRatingRemoveClick: (() -> Unit)? = null,
-    onAllSeasonsClick: ((Show, Int?) -> Unit)? = null,
     onAllStreamingsClick: (() -> Unit)? = null,
     onNavigateToUser: ((User) -> Unit)? = null,
     onNavigateToList: (CustomList) -> Unit = {},
@@ -681,45 +723,7 @@ internal fun EpisodeDetailsContent(
                         }
 
                         EpisodeDetailsMode.Episodes -> {
-                            item(key = "season") {
-                                val seasonKey = remember(state.episode.season) {
-                                    "episode_season_${state.episode.season}"
-                                }
-                                EpisodeSeasonView(
-                                    viewModel = koinViewModel(
-                                        key = seasonKey,
-                                        parameters = {
-                                            parametersOf(state.show, state.episode)
-                                        },
-                                    ),
-                                    user = state.user,
-                                    headerPadding = sectionPadding,
-                                    contentPadding = sectionPadding,
-                                    onEpisodeClick = onEpisodeClick ?: {},
-                                    onAllSeasonsClick = { season ->
-                                        onAllSeasonsClick?.invoke(state.show, season)
-                                    },
-                                    onListClick = onNavigateToList,
-                                    modifier = Modifier.alpha(ratingAlphaMask),
-                                )
-                            }
-
-                            item(key = "related") {
-                                EpisodeRelatedView(
-                                    viewModel = koinViewModel(
-                                        parameters = {
-                                            parametersOf(state.show, state.episode)
-                                        },
-                                    ),
-                                    headerPadding = sectionPadding,
-                                    contentPadding = sectionPadding,
-                                    onClick = onShowClick,
-                                    onListClick = onNavigateToList,
-                                    modifier = Modifier
-                                        .alpha(ratingAlphaMask)
-                                        .padding(top = 32.dp),
-                                )
-                            }
+                            episodesContent?.invoke(this)
                         }
                     }
                 }

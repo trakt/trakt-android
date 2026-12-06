@@ -25,7 +25,6 @@ internal data class EpisodeDetailsDestination(
 internal fun NavGraphBuilder.episodeDetailsScreen(
     onShowClick: ((Show) -> Unit),
     onPersonClick: ((Show, Episode, Person, PersonCreditsRole) -> Unit),
-    onAllSeasonsClick: (Show, Int?) -> Unit,
     onNavigateToHistory: (Show, Episode, Int) -> Unit,
     onNavigateToAllStreamings: (Show, Episode) -> Unit,
     onNavigateToUser: (User) -> Unit,
@@ -37,7 +36,6 @@ internal fun NavGraphBuilder.episodeDetailsScreen(
             viewModel = koinViewModel(),
             onShowClick = onShowClick,
             onPersonClick = onPersonClick,
-            onAllSeasonsClick = onAllSeasonsClick,
             onNavigateToHistory = onNavigateToHistory,
             onNavigateToAllStreamings = onNavigateToAllStreamings,
             onNavigateToUser = onNavigateToUser,

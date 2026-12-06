@@ -200,7 +200,11 @@ internal fun AllShowSeasonsContent(
             when (state.mode) {
                 SeasonsMode.Episodes -> {
                     SeasonEpisodesSection(
-                        state = state,
+                        show = state.show,
+                        season = state.items.selectedSeason?.number ?: 0,
+                        episodes = state.items.selectedSeasonEpisodes,
+                        loading = state.loading.isLoading || state.items.isSeasonLoading,
+                        spoilersHidden = state.user?.settings?.hideSpoilers == true,
                         contentPadding = contentPadding,
                         onEpisodeClick = onEpisodeClick,
                         onCheckEpisodeClick = onCheckEpisodeClick,

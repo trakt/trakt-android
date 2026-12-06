@@ -18,7 +18,6 @@ internal data class EpisodeSeasonState(
     val loadingEpisode: LoadingState = LoadingState.Idle,
     val info: StringResource? = null,
     val error: Exception? = null,
-    val collapsed: Boolean? = null,
     val watchedUntilPrompt: Episode? = null,
     val spoilersHidden: Boolean = false,
 )

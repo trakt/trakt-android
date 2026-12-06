@@ -14,8 +14,6 @@ import tv.trakt.trakt.core.summary.episodes.features.context.more.EpisodeDetails
 import tv.trakt.trakt.core.summary.episodes.features.info.EpisodeInfoViewModel
 import tv.trakt.trakt.core.summary.episodes.features.info.usecase.GetEpisodeCrewUseCase
 import tv.trakt.trakt.core.summary.episodes.features.info.usecase.GetEpisodeStatsUseCase
-import tv.trakt.trakt.core.summary.episodes.features.related.EpisodeRelatedViewModel
-import tv.trakt.trakt.core.summary.episodes.features.related.usecases.GetEpisodeRelatedUseCase
 import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonViewModel
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.GetEpisodeSeasonUseCase
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.HasSkippedEpisodesUseCase
@@ -30,7 +28,6 @@ internal val episodeDetailsModule = module {
     factoryOf(::GetEpisodeDirectorUseCase)
     factoryOf(::GetEpisodeSeasonUseCase)
     factoryOf(::HasSkippedEpisodesUseCase)
-    factoryOf(::GetEpisodeRelatedUseCase)
     factoryOf(::GetEpisodeStatsUseCase)
     factoryOf(::GetEpisodeCrewUseCase)
     factoryOf(::GetEpisodeSocialsUseCase)
@@ -60,18 +57,6 @@ internal val episodeDetailsModule = module {
             sessionManager = get(),
             getSpoilerStateUseCase = get(),
             analytics = get(),
-            collapsingManager = get(),
-        )
-    }
-
-    viewModel { (show: Show) ->
-        EpisodeRelatedViewModel(
-            show = show,
-            getRelatedShowsUseCase = get(),
-            relatedModeUseCase = get(),
-            analytics = get(),
-            collectionStateProvider = get(),
-            collapsingManager = get(),
         )
     }
 

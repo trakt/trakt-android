@@ -418,13 +418,6 @@ internal fun NavGraphBuilder.episodesScreens(
                     creditsRole = role,
                 )
             },
-            onAllSeasonsClick = { show, season ->
-                navigateToAllShowSeasons(
-                    showId = show.ids.trakt,
-                    initialSeason = season,
-                    backgroundUrl = show.images?.getFanartUrl(),
-                )
-            },
             onNavigateToHistory = { show, episode, watched ->
                 navigateToMediaHistory(
                     mediaType = MediaHistoryType.Episode,
