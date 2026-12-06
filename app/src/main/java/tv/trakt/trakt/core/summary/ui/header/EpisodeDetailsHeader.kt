@@ -55,7 +55,8 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val SwipeThreshold = 48.dp
-private const val SWIPE_RESISTANCE = 0.4F
+private val EpisodeArrowIconSize = 18.dp
+private val SwipeRevealDistance = EpisodeArrowIconSize + 8.dp
 private const val SWIPE_RESISTANCE_BLOCKED = 0.1F
 
 @Composable
@@ -229,11 +230,12 @@ private fun EpisodeSwipeBox(
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    val swipeThreshold = with(LocalDensity.current) { SwipeThreshold.toPx() }
+    val density = LocalDensity.current
+    val swipeThreshold = with(density) { SwipeThreshold.toPx() }
+    val revealDistance = with(density) { SwipeRevealDistance.toPx() }
     val currentPrevious by rememberUpdatedState(onPreviousClick)
     val currentNext by rememberUpdatedState(onNextClick)
     val offset = remember { Animatable(0F) }
-    val revealDistance = swipeThreshold * SWIPE_RESISTANCE
 
     Box(
         contentAlignment = Alignment.Center,
@@ -263,7 +265,13 @@ private fun EpisodeSwipeBox(
                             dragAmount < 0 && currentNext != null -> currentNext
                             else -> null
                         }
-                        val resistance = if (target != null) SWIPE_RESISTANCE else SWIPE_RESISTANCE_BLOCKED
+                        val resistance = if (target !=
+                            null
+                        ) {
+                            revealDistance / swipeThreshold
+                        } else {
+                            SWIPE_RESISTANCE_BLOCKED
+                        }
                         scope.launch { offset.snapTo(dragAmount * resistance) }
                     },
                 )
@@ -306,8 +314,8 @@ private fun SwipeChevron(
             tint = TraktTheme.colors.textPrimary,
             contentDescription = null,
             modifier = modifier
-                .padding(horizontal = 2.dp)
-                .size(16.dp)
+                .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
+                .size(EpisodeArrowIconSize)
                 .graphicsLayer {
                     val value = progress()
                     alpha = value
@@ -357,7 +365,7 @@ private fun EpisodeArrow(
             painter = painterResource(R.drawable.ic_chevron_right),
             tint = TraktTheme.colors.textPrimary,
             contentDescription = null,
-            modifier = Modifier.size(18.dp),
+            modifier = Modifier.size(EpisodeArrowIconSize),
         )
     }
 }
