@@ -1,7 +1,7 @@
 @file:OptIn(ExperimentalFoundationApi::class)
 @file:Suppress("FunctionName")
 
-package tv.trakt.trakt.core.summary.shows.features.seasons.all.ui
+package tv.trakt.trakt.core.summary.ui.reviews
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +35,11 @@ import coil3.ColorImage
 import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -41,13 +47,13 @@ import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.reactions.Reaction
+import tv.trakt.trakt.common.model.reactions.ReactionsSummary
+import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
 import tv.trakt.trakt.core.comments.model.CommentsFilter
 import tv.trakt.trakt.core.comments.model.commentsLanguageDisplayName
 import tv.trakt.trakt.core.comments.ui.CommentCard
 import tv.trakt.trakt.core.comments.ui.CommentSkeletonCard
 import tv.trakt.trakt.core.comments.ui.CommentsLanguageDropdown
-import tv.trakt.trakt.core.summary.shows.features.seasons.all.AllShowSeasonsState
-import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.EmptyListCard
 import tv.trakt.trakt.ui.components.EmptyVerticalPanelHeight
@@ -56,9 +62,25 @@ import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-internal fun LazyListScope.SeasonReviewsSection(
+@Immutable
+internal data class ReviewsState(
+    val user: User? = null,
+    val comments: ImmutableList<Comment> = EmptyImmutableList,
+    val replies: ImmutableMap<Int, ImmutableList<Comment>> = persistentMapOf(),
+    val repliesLoading: ImmutableSet<Int> = persistentSetOf(),
+    val loading: Boolean = false,
+    val filter: CommentsFilter = CommentsFilter.Popular,
+    val language: String? = null,
+    val reactions: ImmutableMap<Int, ReactionsSummary> = persistentMapOf(),
+    val userReactions: ImmutableMap<Int, Reaction?> = persistentMapOf(),
+    val translations: CommentTranslations = CommentTranslations(),
+    val progressTotal: Int? = null,
+    val mediaWatched: Boolean = false,
+)
+
+internal fun LazyListScope.ReviewsSection(
     contentPadding: PaddingValues,
-    state: AllShowSeasonsState,
+    state: ReviewsState,
     onFilterClick: ((CommentsFilter) -> Unit),
     onLanguageClick: ((String?) -> Unit),
     onRepliesClick: ((Comment) -> Unit),
@@ -75,7 +97,7 @@ internal fun LazyListScope.SeasonReviewsSection(
     onUserClick: ((User) -> Unit)? = null,
 ) {
     item(
-        key = "season_reviews_header",
+        key = "reviews_header",
     ) {
         Column(
             verticalArrangement = spacedBy(12.dp),
@@ -115,8 +137,8 @@ internal fun LazyListScope.SeasonReviewsSection(
                 }
 
                 CommentsLanguageDropdown(
-                    language = state.commentsLanguage,
-                    enabled = !state.items.isSeasonCommentsLoading,
+                    language = state.language,
+                    enabled = !state.loading,
                     iconSize = 20.dp,
                     onLanguageClick = onLanguageClick,
                     modifier = Modifier.graphicsLayer {
@@ -129,7 +151,7 @@ internal fun LazyListScope.SeasonReviewsSection(
             ) {
                 for (filter in CommentsFilter.entries) {
                     FilterChip(
-                        selected = state.commentsMode == filter,
+                        selected = state.filter == filter,
                         text = stringResource(filter.displayRes),
                         leadingContent = {
                             Icon(
@@ -148,7 +170,7 @@ internal fun LazyListScope.SeasonReviewsSection(
         }
     }
 
-    if (state.items.isSeasonCommentsLoading) {
+    if (state.loading) {
         items(count = 3) {
             CommentSkeletonCard(
                 corner = 20.dp,
@@ -164,7 +186,7 @@ internal fun LazyListScope.SeasonReviewsSection(
             )
         }
     } else {
-        val comments = state.items.selectedSeasonComments
+        val comments = state.comments
         if (comments.isNotEmpty()) {
             items(
                 items = comments,
@@ -175,16 +197,16 @@ internal fun LazyListScope.SeasonReviewsSection(
                 CommentCard(
                     user = state.user,
                     comment = comment,
-                    replies = state.items.selectedSeasonReplies[comment.id] ?: EmptyImmutableList,
-                    repliesLoading = state.items.selectedSeasonRepliesLoading.contains(comment.id),
-                    reactions = state.commentReactions,
+                    replies = state.replies[comment.id] ?: EmptyImmutableList,
+                    repliesLoading = state.repliesLoading.contains(comment.id),
+                    reactions = state.reactions,
                     userReactions = state.userReactions,
                     translations = state.translations,
                     replyEnabled = state.user != null && !isUserComment,
                     repliesButtonEnabled = true,
                     repliesCountEnabled = false,
-                    progressTotal = state.items.selectedSeason?.episodeCount,
-                    mediaWatched = state.items.isSelectedSeasonWatched,
+                    progressTotal = state.progressTotal,
+                    mediaWatched = state.mediaWatched,
                     onRequestReactions = { onRequestReactions(it) },
                     onReactionClick = { reaction, target -> onReactionClick(reaction, target) },
                     onRepliesClick = { onRepliesClick(comment) },
@@ -207,8 +229,8 @@ internal fun LazyListScope.SeasonReviewsSection(
             }
         } else {
             item {
-                val languageName = remember(state.commentsLanguage) {
-                    commentsLanguageDisplayName(state.commentsLanguage)
+                val languageName = remember(state.language) {
+                    commentsLanguageDisplayName(state.language)
                 }
 
                 EmptyListCard(
@@ -240,7 +262,7 @@ internal fun LazyListScope.SeasonReviewsSection(
     backgroundColor = 0xFF131517,
 )
 @Composable
-private fun PreviewSeasonReviewsSection() {
+private fun PreviewReviewsSection() {
     TraktTheme {
         val previewHandler = AsyncImagePreviewHandler {
             ColorImage(Color.LightGray.toArgb())
@@ -260,16 +282,11 @@ private fun PreviewSeasonReviewsSection() {
                     .fillMaxSize()
                     .background(TraktTheme.colors.backgroundPrimary),
             ) {
-                SeasonReviewsSection(
+                ReviewsSection(
                     contentPadding = contentPadding,
-                    state = AllShowSeasonsState(
-                        show = PreviewData.show1,
+                    state = ReviewsState(
                         user = PreviewData.user1,
-                        commentsMode = CommentsFilter.Popular,
-                        items = ShowSeasons(
-                            selectedSeason = PreviewData.season1.copy(number = 1),
-                            selectedSeasonComments = comments,
-                        ),
+                        comments = comments,
                     ),
                     onFilterClick = {},
                     onLanguageClick = {},
@@ -288,7 +305,7 @@ private fun PreviewSeasonReviewsSection() {
     backgroundColor = 0xFF131517,
 )
 @Composable
-private fun PreviewSeasonReviewsSectionEmptyLanguage() {
+private fun PreviewReviewsSectionEmptyLanguage() {
     TraktTheme {
         val contentPadding = PaddingValues(
             horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
@@ -300,16 +317,11 @@ private fun PreviewSeasonReviewsSectionEmptyLanguage() {
                 .fillMaxSize()
                 .background(TraktTheme.colors.backgroundPrimary),
         ) {
-            SeasonReviewsSection(
+            ReviewsSection(
                 contentPadding = contentPadding,
-                state = AllShowSeasonsState(
-                    show = PreviewData.show1,
+                state = ReviewsState(
                     user = PreviewData.user1,
-                    commentsMode = CommentsFilter.Popular,
-                    commentsLanguage = "de",
-                    items = ShowSeasons(
-                        selectedSeason = PreviewData.season1.copy(number = 1),
-                    ),
+                    language = "de",
                 ),
                 onFilterClick = {},
                 onLanguageClick = {},

@@ -1,18 +1,25 @@
 package tv.trakt.trakt.core.summary.ui.header
 
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.capitalize
@@ -27,67 +34,104 @@ import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderCreators
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderDate
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderMeta
 import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderRatings
-import tv.trakt.trakt.core.summary.ui.header.components.DetailsHeaderTitle
 import tv.trakt.trakt.core.summary.ui.header.components.toCreators
 import tv.trakt.trakt.core.summary.ui.header.poster.DetailsHeaderPosterHorizontal
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
+
+private val SwipeThreshold = 48.dp
+
+@Composable
+internal fun EpisodeDetailsTitleBar(
+    episode: Episode,
+    show: Show,
+    episodeTranslation: MediaTranslation?,
+    spoilersHidden: Boolean,
+    onShowClick: (Show) -> Unit,
+    onShareClick: () -> Unit,
+    onBackClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val episodeTitle = (episodeTranslation?.title ?: episode.title).takeUnless { spoilersHidden }
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(12.dp),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_back_arrow),
+            tint = TraktTheme.colors.textPrimary,
+            contentDescription = null,
+            modifier = Modifier
+                .size(24.dp)
+                .onClick(onClick = onBackClick),
+        )
+
+        TraktHeader(
+            title = show.title,
+            subtitle = listOfNotNull(episode.seasonEpisodeString(), episodeTitle).joinToString(" • "),
+            modifier = Modifier
+                .weight(1F)
+                .onClick(onClick = { onShowClick(show) }),
+        )
+
+        Icon(
+            painter = painterResource(R.drawable.ic_share),
+            tint = TraktTheme.colors.textPrimary,
+            contentDescription = null,
+            modifier = Modifier
+                .size(22.dp)
+                .onClick(onClick = onShareClick),
+        )
+    }
+}
 
 @Composable
 internal fun EpisodeDetailsHeader(
     episode: Episode,
     show: Show,
-    episodeTranslation: MediaTranslation?,
     ratings: ExternalRating?,
     creator: Person?,
     playsCount: Int?,
     spoilersHidden: Boolean,
     loading: Boolean,
-    onShowClick: (Show) -> Unit,
     onCreatorClick: (Person) -> Unit,
-    onShareClick: () -> Unit,
     onInfoClick: () -> Unit,
     onWatchedClick: () -> Unit,
-    onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onPreviousClick: (() -> Unit)? = null,
+    onNextClick: (() -> Unit)? = null,
 ) {
     val isReleased = episode.rememberReleased()
 
     DetailsHeader(
         poster = {
-            DetailsHeaderPosterHorizontal(
-                imageUrl = when {
-                    spoilersHidden -> show.images?.getFanartUrl()
-                    else -> episode.images?.getScreenshotUrl()
-                        .withFallback(show.images?.getFanartUrl())
-                },
-                accentColor = null,
-                loading = loading,
-                creditsCount = 0,
-                playsCount = playsCount,
-                watched = (playsCount ?: 0) > 0,
-                watching = false,
-                onBackClick = onBackClick,
-                onShareClick = onShareClick,
-                onWatchedClick = onWatchedClick,
-                modifier = Modifier.padding(
-                    horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
-                ),
-            )
+            EpisodePoster(
+                onPreviousClick = onPreviousClick,
+                onNextClick = onNextClick,
+            ) {
+                DetailsHeaderPosterHorizontal(
+                    imageUrl = when {
+                        spoilersHidden -> show.images?.getFanartUrl()
+                        else -> episode.images?.getScreenshotUrl()
+                            .withFallback(show.images?.getFanartUrl())
+                    },
+                    accentColor = null,
+                    loading = loading,
+                    creditsCount = 0,
+                    playsCount = playsCount,
+                    watched = (playsCount ?: 0) > 0,
+                    watching = false,
+                    topBarVisible = false,
+                    onBackClick = {},
+                    onShareClick = {},
+                    onWatchedClick = onWatchedClick,
+                )
+            }
         },
         title = {
-            EpisodeShowLine(
-                episode = episode,
-                show = show,
-                onShowClick = onShowClick,
-            )
-            DetailsHeaderTitle(
-                title = when {
-                    spoilersHidden -> episode.seasonEpisodeString()
-                    else -> episode.title
-                },
-                translation = episodeTranslation?.title.takeUnless { spoilersHidden },
-            )
             DetailsHeaderCreators(
                 label = stringResource(R.string.text_directed_by_short),
                 creators = creator.toCreators(),
@@ -127,54 +171,73 @@ internal fun EpisodeDetailsHeader(
 }
 
 @Composable
-private fun EpisodeShowLine(
-    episode: Episode,
-    show: Show,
-    onShowClick: (Show) -> Unit,
+private fun EpisodePoster(
+    onPreviousClick: (() -> Unit)?,
+    onNextClick: (() -> Unit)?,
+    content: @Composable () -> Unit,
 ) {
+    val swipeThreshold = with(LocalDensity.current) { SwipeThreshold.toPx() }
+    val currentPrevious by rememberUpdatedState(onPreviousClick)
+    val currentNext by rememberUpdatedState(onNextClick)
+
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(4.dp),
-        modifier = Modifier.padding(
-            top = 4.dp,
-            bottom = 4.dp,
-        ),
+        horizontalArrangement = spacedBy(4.dp, Alignment.CenterHorizontally),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace / 2),
     ) {
-        ShowLineText(
-            text = show.title.uppercase(),
-            color = TraktTheme.colors.textPrimary,
-            modifier = Modifier.onClick(onClick = { onShowClick(show) }),
+        EpisodeArrow(
+            iconRes = R.drawable.ic_chevron_right,
+            onClick = onPreviousClick,
+            modifier = Modifier.graphicsLayer { rotationZ = 180F },
         )
-        ShowLineText(
-            text = "/",
-            color = TraktTheme.colors.textSecondary,
-        )
-        ShowLineText(
-            text = episode.seasonEpisode.toDisplayString(),
-            color = TraktTheme.colors.textPrimary,
+
+        Box(
+            modifier = Modifier
+                .weight(1F, fill = false)
+                .pointerInput(Unit) {
+                    var dragAmount = 0F
+                    detectHorizontalDragGestures(
+                        onDragStart = { dragAmount = 0F },
+                        onDragEnd = {
+                            when {
+                                dragAmount > swipeThreshold -> currentPrevious?.invoke()
+                                dragAmount < -swipeThreshold -> currentNext?.invoke()
+                            }
+                        },
+                        onHorizontalDrag = { _, delta -> dragAmount += delta },
+                    )
+                },
+        ) {
+            content()
+        }
+
+        EpisodeArrow(
+            iconRes = R.drawable.ic_chevron_right,
+            onClick = onNextClick,
         )
     }
 }
 
 @Composable
-private fun ShowLineText(
-    text: String,
-    color: Color,
+private fun EpisodeArrow(
+    iconRes: Int,
+    onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val style = TraktTheme.typography.heading6.copy(fontSize = 13.sp)
-
-    Text(
-        text = text,
-        color = color,
-        style = style,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        autoSize = TextAutoSize.StepBased(
-            maxFontSize = style.fontSize,
-            minFontSize = 10.sp,
-            stepSize = 1.sp,
-        ),
-        modifier = modifier,
-    )
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .size(32.dp)
+            .alpha(if (onClick != null) 1F else 0F)
+            .onClick(enabled = onClick != null, onClick = { onClick?.invoke() }),
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            tint = TraktTheme.colors.textPrimary,
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+        )
+    }
 }

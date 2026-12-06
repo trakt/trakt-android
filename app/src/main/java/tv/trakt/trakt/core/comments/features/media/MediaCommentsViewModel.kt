@@ -4,8 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toImmutableMap
+import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +26,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
+import tv.trakt.trakt.common.core.comments.usecases.GetCommentRepliesUseCase
 import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
@@ -29,6 +34,7 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
+import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.Comment
@@ -60,6 +66,7 @@ internal class MediaCommentsViewModel(
     private val getFilterUseCase: GetCommentsFilterUseCase,
     private val getLanguageUseCase: GetCommentsLanguageUseCase,
     private val getCommentsUseCase: GetCommentsUseCase,
+    private val getCommentRepliesUseCase: GetCommentRepliesUseCase,
     private val dataChanges: DataChanges,
     private val translationsStore: CommentTranslationsStore,
     private val analytics: Analytics,
@@ -75,6 +82,8 @@ internal class MediaCommentsViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val userState = MutableStateFlow(initialState.user)
     private val errorState = MutableStateFlow(initialState.error)
+    private val repliesState = MutableStateFlow(initialState.replies)
+    private val repliesLoadingState = MutableStateFlow(initialState.repliesLoading)
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
         scope = viewModelScope,
@@ -85,6 +94,8 @@ internal class MediaCommentsViewModel(
         source = media.reactionSource,
         origin = origin,
     )
+
+    private var repliesJob: Job? = null
 
     init {
         loadData()
@@ -255,6 +266,64 @@ internal class MediaCommentsViewModel(
         }
     }
 
+    fun loadReplies(commentId: Int) {
+        if (repliesJob?.isActive == true) {
+            return
+        }
+        if (repliesState.value.containsKey(commentId)) {
+            repliesState.update { (it - commentId).toImmutableMap() }
+            return
+        }
+        repliesJob = viewModelScope.launch {
+            try {
+                repliesLoadingState.update { (it + commentId).toImmutableSet() }
+                val replies = getCommentRepliesUseCase.getCommentReplies(commentId)
+                repliesState.update { (it + (commentId to replies)).toImmutableMap() }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            } finally {
+                repliesLoadingState.update { (it - commentId).toImmutableSet() }
+            }
+        }
+    }
+
+    fun addReply(reply: Comment) {
+        repliesState.update {
+            val current = it[reply.parentId] ?: EmptyImmutableList
+            (it + (reply.parentId to (current + reply).toImmutableList())).toImmutableMap()
+        }
+        updateRepliesCount(reply.parentId, 1)
+    }
+
+    fun deleteReply(
+        parentId: TraktId,
+        replyId: TraktId,
+    ) {
+        repliesState.update {
+            val current = it[parentId.value] ?: return@update it
+            (it + (parentId.value to current.filterNot { reply -> reply.id == replyId.value }.toImmutableList()))
+                .toImmutableMap()
+        }
+        updateRepliesCount(parentId.value, -1)
+    }
+
+    private fun updateRepliesCount(
+        commentId: Int,
+        delta: Int,
+    ) {
+        itemsState.update {
+            it?.map { comment ->
+                if (comment.id == commentId) {
+                    comment.copy(replies = (comment.replies + delta).coerceAtLeast(0))
+                } else {
+                    comment
+                }
+            }?.toImmutableList()
+        }
+    }
+
     fun setCollapsed(collapsed: Boolean) {
         collapse.set(collapsed)
     }
@@ -270,6 +339,8 @@ internal class MediaCommentsViewModel(
         errorState,
         collapse.state,
         translationsStore.translations,
+        repliesState,
+        repliesLoadingState,
     ) { state ->
         MediaCommentsState(
             media = media,
@@ -283,6 +354,8 @@ internal class MediaCommentsViewModel(
             error = state[7] as Exception?,
             collapsed = state[8] as Boolean,
             translations = state[9] as CommentTranslations,
+            replies = state[10] as ImmutableMap<Int, ImmutableList<Comment>>,
+            repliesLoading = state[11] as ImmutableSet<Int>,
         )
     }.stateIn(
         scope = viewModelScope,

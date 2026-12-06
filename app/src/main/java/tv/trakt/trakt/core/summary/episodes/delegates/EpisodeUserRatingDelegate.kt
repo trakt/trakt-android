@@ -27,17 +27,19 @@ internal class EpisodeUserRatingDelegate private constructor(
     private val loadRatingUseCase: LoadUserRatingsUseCase,
     private val sessionManager: SessionManager,
     private val scope: CoroutineScope,
-    private val episodeId: TraktId,
+    private val episodeId: () -> TraktId,
     private val origin: ChangeOrigin,
 ) {
     private val userRatingState = MutableStateFlow<UserRatingsState?>(null)
 
+    private var loadJob: Job? = null
     private var ratingJob: Job? = null
 
     val userRating = userRatingState.asStateFlow()
 
     fun load() {
-        scope.launch {
+        loadJob?.cancel()
+        loadJob = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
@@ -53,7 +55,7 @@ internal class EpisodeUserRatingDelegate private constructor(
                 }
 
                 val userRatings = loadRatingUseCase.loadLocalEpisodes()
-                val userRating = userRatings[episodeId]
+                val userRating = userRatings[episodeId()]
 
                 userRatingState.update {
                     UserRatingsState(
@@ -75,7 +77,7 @@ internal class EpisodeUserRatingDelegate private constructor(
                 return@launch
             }
             try {
-                val userRating = loadRatingUseCase.loadLocalEpisodes()[episodeId]
+                val userRating = loadRatingUseCase.loadLocalEpisodes()[episodeId()]
                 userRatingState.update { state ->
                     state?.copy(rating = userRating)
                 }
@@ -103,7 +105,7 @@ internal class EpisodeUserRatingDelegate private constructor(
             userRatingState.update {
                 UserRatingsState(
                     rating = UserRating(
-                        mediaId = episodeId,
+                        mediaId = episodeId(),
                         mediaType = Episode,
                         rating = newRating,
                     ),
@@ -112,7 +114,7 @@ internal class EpisodeUserRatingDelegate private constructor(
             }
 
             scheduleRatingUseCase.schedule(
-                mediaId = episodeId,
+                mediaId = episodeId(),
                 mediaType = Episode,
                 rating = newRating,
                 origin = origin,
@@ -135,7 +137,7 @@ internal class EpisodeUserRatingDelegate private constructor(
             userRatingState.update {
                 UserRatingsState(
                     rating = UserRating(
-                        mediaId = episodeId,
+                        mediaId = episodeId(),
                         mediaType = Episode,
                         rating = 0,
                         favorite = it?.rating?.favorite == true,
@@ -145,7 +147,7 @@ internal class EpisodeUserRatingDelegate private constructor(
             }
 
             scheduleRatingUseCase.schedule(
-                mediaId = episodeId,
+                mediaId = episodeId(),
                 mediaType = Episode,
                 rating = 0, // A rating of 0 indicates removal of rating
                 origin = origin,
@@ -160,7 +162,7 @@ internal class EpisodeUserRatingDelegate private constructor(
     ) {
         fun create(
             scope: CoroutineScope,
-            episodeId: TraktId,
+            episodeId: () -> TraktId,
             origin: ChangeOrigin,
         ): EpisodeUserRatingDelegate {
             return EpisodeUserRatingDelegate(

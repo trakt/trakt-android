@@ -14,12 +14,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -50,21 +47,11 @@ import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.AllShowSeasonsState
-import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsPeopleMode
-import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsPeopleMode.Cast
-import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsPeopleMode.Crew
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons
-import tv.trakt.trakt.core.summary.ui.views.CastPersonListItem
-import tv.trakt.trakt.core.summary.ui.views.CrewPersonListItem
-import tv.trakt.trakt.core.summary.ui.views.matchesQuery
+import tv.trakt.trakt.core.summary.ui.people.PeopleMode
+import tv.trakt.trakt.core.summary.ui.people.PeopleSection
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.EmptyListCard
-import tv.trakt.trakt.ui.components.EmptyVerticalPanelHeight
-import tv.trakt.trakt.ui.components.InputField
 import tv.trakt.trakt.ui.components.TraktSectionHeader
-import tv.trakt.trakt.ui.components.chips.FilterChip
-import tv.trakt.trakt.ui.components.chips.FilterChipGroup
-import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 internal fun LazyListScope.SeasonInfoSection(
@@ -72,7 +59,7 @@ internal fun LazyListScope.SeasonInfoSection(
     state: AllShowSeasonsState,
     searchState: TextFieldState,
     onPersonClick: (person: Person, role: PersonCreditsRole?) -> Unit,
-    onModeClick: ((SeasonsPeopleMode) -> Unit),
+    onModeClick: ((PeopleMode) -> Unit),
     onRatingClick: (Int) -> Unit = {},
     onRatingRemoveClick: () -> Unit = {},
     onSpoilerReveal: () -> Unit = {},
@@ -151,169 +138,18 @@ internal fun LazyListScope.SeasonInfoSection(
         }
     }
 
-    item(
-        key = "season_people",
-    ) {
-        Column(
-            verticalArrangement = spacedBy(12.dp),
-            modifier = Modifier
-                .padding(contentPadding)
-                .padding(
-                    top = 16.dp,
-                    bottom = 12.dp,
-                ),
-        ) {
-            TraktSectionHeader(
-                title = stringResource(R.string.drawer_title_people),
-                chevron = false,
-                collapsable = false,
-            )
-            FilterChipGroup(
-                paddingVertical = PaddingValues(bottom = 1.dp),
-            ) {
-                for (mode in SeasonsPeopleMode.entries) {
-                    FilterChip(
-                        selected = state.peopleMode == mode,
-                        text = stringResource(mode.displayRes),
-                        leadingContent = {
-                            Icon(
-                                painter = painterResource(mode.iconRes),
-                                contentDescription = null,
-                                tint = TraktTheme.colors.textPrimaryOnAccent,
-                                modifier = Modifier.size(19.dp),
-                            )
-                        },
-                        onClick = {
-                            onModeClick(mode)
-                        },
-                    )
-                }
-            }
-
-            val hasPeople = when (state.peopleMode) {
-                Cast -> state.items.selectedSeasonCast.isNotEmpty()
-                Crew -> state.items.selectedSeasonCrew.isNotEmpty()
-            }
-            if (hasPeople) {
-                InputField(
-                    state = searchState,
-                    border = 1.dp,
-                    icon = painterResource(R.drawable.ic_search_off),
-                    placeholder = stringResource(R.string.input_placeholder_search_credit_members),
-                    endSlot = {
-                        if (searchState.text.isNotBlank()) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_close),
-                                contentDescription = null,
-                                tint = TraktTheme.colors.textSecondary,
-                                modifier = Modifier
-                                    .size(18.dp)
-                                    .onClick {
-                                        searchState.clearText()
-                                    },
-                            )
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-    }
-
-    if (state.items.isSeasonPeopleLoading) {
-        items(count = 6) {
-            PanelMediaSkeletonCard(
-                imageWidth = TraktTheme.size.verticalSmallMediaCardSize,
-                modifier = Modifier
-                    .padding(contentPadding)
-                    .padding(bottom = 12.dp)
-                    .animateItem(
-                        fadeInSpec = null,
-                        fadeOutSpec = null,
-                    ),
-            )
-        }
-    } else {
-        @Composable
-        fun EmptyView(modifier: Modifier = Modifier) {
-            EmptyListCard(
-                modifier = modifier
-                    .height(EmptyVerticalPanelHeight)
-                    .padding(contentPadding)
-                    .padding(bottom = 12.dp),
-            )
-        }
-
-        val query = searchState.text.toString().trim()
-        when (state.peopleMode) {
-            Cast -> {
-                val cast = state.items.selectedSeasonCast.filter { it.matchesQuery(query) }
-                if (cast.isNotEmpty()) {
-                    items(
-                        items = cast,
-                        key = { it.person.ids.trakt.value },
-                    ) { item ->
-                        CastPersonListItem(
-                            person = item,
-                            spoilerHidden = spoilerHidden,
-                            onSpoilerReveal = onSpoilerReveal,
-                            onClick = { onPersonClick(it.person, PersonCreditsRole.Acting) },
-                            modifier = Modifier
-                                .padding(contentPadding)
-                                .padding(bottom = 12.dp)
-                                .animateItem(
-                                    fadeInSpec = null,
-                                    fadeOutSpec = null,
-                                ),
-                        )
-                    }
-                } else {
-                    item {
-                        EmptyView(
-                            modifier = Modifier
-                                .animateItem(
-                                    fadeInSpec = null,
-                                    fadeOutSpec = null,
-                                ),
-                        )
-                    }
-                }
-            }
-            Crew -> {
-                val crew = state.items.selectedSeasonCrew.filter { it.matchesQuery(query) }
-                if (crew.isNotEmpty()) {
-                    items(
-                        items = crew,
-                        key = { it.person.ids.trakt.value },
-                    ) { item ->
-                        CrewPersonListItem(
-                            person = item,
-                            spoilerHidden = spoilerHidden,
-                            onSpoilerReveal = onSpoilerReveal,
-                            onClick = { onPersonClick(it.person, null) },
-                            modifier = Modifier
-                                .padding(contentPadding)
-                                .padding(bottom = 12.dp)
-                                .animateItem(
-                                    fadeInSpec = null,
-                                    fadeOutSpec = null,
-                                ),
-                        )
-                    }
-                } else {
-                    item {
-                        EmptyView(
-                            modifier = Modifier
-                                .animateItem(
-                                    fadeInSpec = null,
-                                    fadeOutSpec = null,
-                                ),
-                        )
-                    }
-                }
-            }
-        }
-    }
+    PeopleSection(
+        contentPadding = contentPadding,
+        cast = state.items.selectedSeasonCast,
+        crew = state.items.selectedSeasonCrew,
+        mode = state.peopleMode,
+        loading = state.items.isSeasonPeopleLoading,
+        spoilerHidden = spoilerHidden,
+        searchState = searchState,
+        onModeClick = onModeClick,
+        onPersonClick = onPersonClick,
+        onSpoilerReveal = onSpoilerReveal,
+    )
 }
 
 @Composable
@@ -386,7 +222,7 @@ private fun PreviewSeasonInfoSection() {
                 contentPadding = contentPadding,
                 state = AllShowSeasonsState(
                     show = PreviewData.show1,
-                    peopleMode = Cast,
+                    peopleMode = PeopleMode.Cast,
                     items = ShowSeasons(
                         selectedSeason = PreviewData.season1.copy(number = 1),
                         selectedSeasonCast = cast,

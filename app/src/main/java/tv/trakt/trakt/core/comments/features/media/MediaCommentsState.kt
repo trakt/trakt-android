@@ -3,6 +3,9 @@ package tv.trakt.trakt.core.comments.features.media
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.collections.immutable.persistentSetOf
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.Episode
@@ -28,6 +31,8 @@ internal data class MediaCommentsState(
     val user: User? = null,
     val error: Exception? = null,
     val collapsed: Boolean? = null,
+    val replies: ImmutableMap<Int, ImmutableList<Comment>> = persistentMapOf(),
+    val repliesLoading: ImmutableSet<Int> = persistentSetOf(),
 ) {
     val movie: Movie?
         get() = (media as? CommentsMedia.ForMovie)?.movie

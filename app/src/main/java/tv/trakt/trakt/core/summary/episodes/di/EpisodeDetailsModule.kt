@@ -7,9 +7,8 @@ import org.koin.dsl.module
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsViewModel
+import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeTabsDelegate
 import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeUserRatingDelegate
-import tv.trakt.trakt.core.summary.episodes.features.actors.EpisodeActorsViewModel
-import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeActorsUseCase
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeDirectorUseCase
 import tv.trakt.trakt.core.summary.episodes.features.context.more.EpisodeDetailsContextViewModel
 import tv.trakt.trakt.core.summary.episodes.features.info.EpisodeInfoViewModel
@@ -28,7 +27,6 @@ import tv.trakt.trakt.core.summary.episodes.usecases.GetEpisodeRatingsUseCase
 internal val episodeDetailsModule = module {
     factoryOf(::GetEpisodeDetailsUseCase)
     factoryOf(::GetEpisodeRatingsUseCase)
-    factoryOf(::GetEpisodeActorsUseCase)
     factoryOf(::GetEpisodeDirectorUseCase)
     factoryOf(::GetEpisodeSeasonUseCase)
     factoryOf(::HasSkippedEpisodesUseCase)
@@ -38,6 +36,7 @@ internal val episodeDetailsModule = module {
     factoryOf(::GetEpisodeSocialsUseCase)
 
     factoryOf(EpisodeUserRatingDelegate::Factory)
+    factoryOf(EpisodeTabsDelegate::Factory)
     viewModelOf(::EpisodeDetailsViewModel)
 
     viewModel { (show: Show, episode: Episode) ->
@@ -46,15 +45,6 @@ internal val episodeDetailsModule = module {
             episode = episode,
             getStatsUseCase = get(),
             getCrewUseCase = get(),
-        )
-    }
-
-    viewModel { (show: Show, episode: Episode) ->
-        EpisodeActorsViewModel(
-            show = show,
-            episode = episode,
-            getActorsUseCase = get(),
-            collapsingManager = get(),
         )
     }
 

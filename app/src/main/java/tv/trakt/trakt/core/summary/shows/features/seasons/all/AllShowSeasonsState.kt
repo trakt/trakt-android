@@ -15,15 +15,15 @@ import tv.trakt.trakt.common.model.reactions.ReactionsSummary
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
 import tv.trakt.trakt.core.comments.model.CommentsFilter
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsMode
-import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsPeopleMode
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons
+import tv.trakt.trakt.core.summary.ui.people.PeopleMode
 
 @Immutable
 internal data class AllShowSeasonsState(
     val show: Show? = null,
     val user: User? = null,
     val mode: SeasonsMode = SeasonsMode.Episodes,
-    val peopleMode: SeasonsPeopleMode = SeasonsPeopleMode.Cast,
+    val peopleMode: PeopleMode = PeopleMode.Cast,
     val commentsMode: CommentsFilter = CommentsFilter.Popular,
     val commentsLanguage: String? = null,
     val commentReactions: ImmutableMap<Int, ReactionsSummary> = persistentMapOf(),

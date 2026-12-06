@@ -236,6 +236,14 @@ internal class CompositeAnalytics(
         targets.forEach { it.logRecapTab(tab) }
     }
 
+    override fun logEpisodeTab(tab: String) {
+        targets.forEach { it.logEpisodeTab(tab) }
+    }
+
+    override fun logEpisodeSwitch() {
+        targets.forEach { it.logEpisodeSwitch() }
+    }
+
     override fun logRecapChapter() {
         targets.forEach { it.logRecapChapter() }
     }

@@ -41,15 +41,16 @@ import tv.trakt.trakt.core.comments.model.CommentsFilter
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonEpisodesSection
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonInfoSection
-import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonReviewsSection
-import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonsModeButtons
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonsTitleBar
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.EpisodeItem
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonItem
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsMode
-import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsPeopleMode
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons
 import tv.trakt.trakt.core.summary.shows.features.seasons.ui.ShowSeasonsList
+import tv.trakt.trakt.core.summary.ui.DetailsTabButtons
+import tv.trakt.trakt.core.summary.ui.people.PeopleMode
+import tv.trakt.trakt.core.summary.ui.reviews.ReviewsSection
+import tv.trakt.trakt.core.summary.ui.reviews.ReviewsState
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
@@ -58,12 +59,14 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private const val SEASON_ITEM_WIDTH_DP = 92
 private const val SEASON_ITEM_SPACING_DP = 8
 
+private val SeasonsModeTabs = SeasonsMode.entries.toImmutableList()
+
 @Composable
 internal fun AllShowSeasonsContent(
     state: AllShowSeasonsState,
     modifier: Modifier = Modifier,
     onModeClick: ((SeasonsMode) -> Unit)? = null,
-    onPeopleModeClick: ((SeasonsPeopleMode) -> Unit)? = null,
+    onPeopleModeClick: ((PeopleMode) -> Unit)? = null,
     onEpisodeCountReveal: (() -> Unit)? = null,
     onCommentsFilterClick: ((CommentsFilter) -> Unit)? = null,
     onCommentsLanguageClick: ((String?) -> Unit)? = null,
@@ -182,7 +185,8 @@ internal fun AllShowSeasonsContent(
                 key = "seasons_mode_buttons",
             ) {
                 val padding = 22
-                SeasonsModeButtons(
+                DetailsTabButtons(
+                    tabs = SeasonsModeTabs,
                     mode = state.mode,
                     enabled = !state.loading.isLoading && !state.loading.isIdle,
                     onModeSelect = { onModeClick?.invoke(it) },
@@ -217,8 +221,21 @@ internal fun AllShowSeasonsContent(
                     )
                 }
                 SeasonsMode.Reviews -> {
-                    SeasonReviewsSection(
-                        state = state,
+                    ReviewsSection(
+                        state = ReviewsState(
+                            user = state.user,
+                            comments = state.items.selectedSeasonComments,
+                            replies = state.items.selectedSeasonReplies,
+                            repliesLoading = state.items.selectedSeasonRepliesLoading,
+                            loading = state.items.isSeasonCommentsLoading,
+                            filter = state.commentsMode,
+                            language = state.commentsLanguage,
+                            reactions = state.commentReactions,
+                            userReactions = state.userReactions,
+                            translations = state.translations,
+                            progressTotal = state.items.selectedSeason?.episodeCount,
+                            mediaWatched = state.items.isSelectedSeasonWatched,
+                        ),
                         contentPadding = contentPadding,
                         onFilterClick = { onCommentsFilterClick?.invoke(it) },
                         onLanguageClick = { onCommentsLanguageClick?.invoke(it) },
