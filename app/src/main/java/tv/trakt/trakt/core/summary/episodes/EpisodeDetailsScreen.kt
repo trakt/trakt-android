@@ -527,6 +527,7 @@ internal fun EpisodeDetailsContent(
             DetailsBackground(
                 imageUrl = state.show.images?.getFanartUrl(Size.Thumb),
                 saturation = 0F,
+                imageAlpha = 0.15F,
                 scrollState = listState,
                 modifier = Modifier.alpha(ratingAlphaMask),
             )

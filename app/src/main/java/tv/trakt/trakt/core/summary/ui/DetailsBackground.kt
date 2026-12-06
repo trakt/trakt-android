@@ -46,6 +46,7 @@ internal fun DetailsBackground(
     color: Color? = null,
     colorAlpha: Float = 0.63F,
     saturation: Float = 1F,
+    imageAlpha: Float = 1F,
     aspectRatio: Float = TraktTheme.size.detailsBackgroundRatio,
 ) {
     val configuration = LocalConfiguration.current
@@ -93,6 +94,7 @@ internal fun DetailsBackground(
             contentDescription = null,
             contentScale = ContentScale.FillHeight,
             colorFilter = colorFilter,
+            alpha = imageAlpha,
             modifier = Modifier
                 .fillMaxSize()
                 .drawWithContent {
@@ -152,6 +154,7 @@ private fun PreviewDesaturated() {
                 imageUrl = "https://trakt.tv/assets/placeholders/thumb/fanart-96d5731216f272365311029c1d1a9388.png",
                 scrollState = rememberLazyListState(),
                 saturation = 0F,
+                imageAlpha = 0.15F,
             )
         }
     }
