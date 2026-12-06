@@ -108,6 +108,17 @@ fun Int.rememberPercentFormat(): String {
     return NumberFormat.getPercentInstance(appLocale).format(this / 100.0)
 }
 
+@Composable
+fun Int.rememberYearsFormat(): String {
+    val appLocale = remember(LocalConfiguration.current) {
+        AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault()
+    }
+    return remember(this, appLocale) {
+        MeasureFormat.getInstance(appLocale, FormatWidth.WIDE)
+            .format(Measure(this, MeasureUnit.YEAR))
+    }
+}
+
 /**
  * Composable function that formats a duration in minutes into a human-readable string and remembers the result.
  * If the duration is null, it returns "N/A".

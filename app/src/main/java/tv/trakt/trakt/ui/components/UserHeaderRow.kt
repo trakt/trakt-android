@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package tv.trakt.trakt.ui.components
 
 import androidx.compose.foundation.background
@@ -12,9 +14,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults.rememberTooltipPositionProvider
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
@@ -26,8 +34,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.extensions.rememberYearsFormat
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.userprofile.sections.match.ui.UserMatchPill
@@ -41,6 +51,8 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 
 internal val AvatarSize = 64.dp
 
+private val TooltipShape = RoundedCornerShape(8.dp)
+
 private val VipBadgeShine = Brush.linearGradient(
     0F to Color.White.copy(alpha = 0.3F),
     0.6F to Color.Transparent,
@@ -53,6 +65,7 @@ internal fun UserHeaderRow(
     modifier: Modifier = Modifier,
     avatarBadge: (@Composable BoxScope.() -> Unit)? = null,
     onAvatarClick: (() -> Unit)? = null,
+    vipYearsTooltip: Boolean = false,
     trailing: @Composable () -> Unit = {},
 ) {
     val tier = LocalUserTierState.current.tierOf(user)
@@ -70,21 +83,29 @@ internal fun UserHeaderRow(
                 .weight(1F, false)
                 .padding(end = 16.dp),
         ) {
-            Box(
-                contentAlignment = Alignment.BottomCenter,
-                modifier = Modifier.onClick(enabled = onAvatarClick != null) {
-                    onAvatarClick?.invoke()
-                },
-            ) {
-                HeaderAvatar(user = user)
-                when {
-                    avatarBadge != null -> avatarBadge()
-                    tier != null -> UserTierTag(
-                        tier = tier,
-                        isDirector = user.isDirector,
-                        maxWidth = AvatarSize,
-                    )
-                    user.isAnyVip || user.isDirector -> VipAvatarBadge(user)
+            VipYearsTooltip(
+                user = user,
+                enabled = vipYearsTooltip && onAvatarClick == null,
+            ) { onVipClick ->
+                Box(
+                    contentAlignment = Alignment.BottomCenter,
+                    modifier = Modifier.onClick(enabled = onAvatarClick != null || onVipClick != null) {
+                        when {
+                            onAvatarClick != null -> onAvatarClick()
+                            else -> onVipClick?.invoke()
+                        }
+                    },
+                ) {
+                    HeaderAvatar(user = user)
+                    when {
+                        avatarBadge != null -> avatarBadge()
+                        tier != null -> UserTierTag(
+                            tier = tier,
+                            isDirector = user.isDirector,
+                            maxWidth = AvatarSize,
+                        )
+                        user.isAnyVip || user.isDirector -> VipAvatarBadge(user)
+                    }
                 }
             }
 
@@ -97,6 +118,56 @@ internal fun UserHeaderRow(
         }
 
         trailing()
+    }
+}
+
+@Composable
+private fun VipYearsTooltip(
+    user: User,
+    enabled: Boolean,
+    content: @Composable (onClick: (() -> Unit)?) -> Unit,
+) {
+    val years = user.vipYears?.takeIf { enabled && user.isAnyVip && it >= 0 }
+    val scope = rememberCoroutineScope()
+    val tooltipState = rememberTooltipState(isPersistent = true)
+
+    TooltipBox(
+        state = tooltipState,
+        positionProvider = rememberTooltipPositionProvider(
+            positioning = TooltipAnchorPosition.Below,
+        ),
+        tooltip = {
+            if (years != null) {
+                Text(
+                    text = listOf(
+                        stringResource(R.string.tag_text_vip),
+                        when (years) {
+                            0 -> "<${1.rememberYearsFormat()}"
+                            else -> years.rememberYearsFormat()
+                        },
+                    ).joinToString("  •  "),
+                    style = TraktTheme.typography.meta,
+                    color = TraktTheme.colors.tooltipContent,
+                    modifier = Modifier
+                        .background(TraktTheme.colors.tooltipContainer, TooltipShape)
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+            }
+        },
+        // Focusable so a tap on the avatar while shown only dismisses instead of also reopening.
+        focusable = true,
+        enableUserInput = false,
+    ) {
+        content(
+            years?.let {
+                {
+                    when {
+                        tooltipState.isVisible -> tooltipState.dismiss()
+                        else -> scope.launch { tooltipState.show() }
+                    }
+                }
+            },
+        )
     }
 }
 
@@ -186,6 +257,7 @@ private fun PreviewVip() {
             user = PreviewData.user1.copy(
                 location = "Some Location",
                 isVip = true,
+                vipYears = 3,
                 isDirector = true,
             ),
         )

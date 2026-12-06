@@ -789,6 +789,7 @@ private fun UserHeader(
                 end = TraktTheme.spacing.mainPageHorizontalSpace,
                 bottom = 12.dp,
             ),
+        vipYearsTooltip = true,
         avatarBadge = if (isBlocked) {
             { BlockedAvatarBadge() }
         } else {

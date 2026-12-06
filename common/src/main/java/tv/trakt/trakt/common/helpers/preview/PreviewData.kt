@@ -133,6 +133,7 @@ object PreviewData {
         isVip = false,
         isVipEp = false,
         isVipOg = false,
+        vipYears = null,
         isDirector = false,
         isPrivate = false,
         images = null,
