@@ -84,7 +84,7 @@ ktlint -F                               # auto-fix formatting
 ./gradlew -p lint check                 # project lint checks (detekt + architecture tests)
 ```
 
-Lint uses the standalone [ktlint](https://pinterest.github.io/ktlint/) CLI, run from the repo root (`brew install ktlint`). CI pins the version in `.github/workflows/lint.yml`.
+Lint uses the standalone [ktlint](https://ktlint.github.io/ktlint/) CLI, run from the repo root (`brew install ktlint`). CI pins the version in `.github/workflows/lint.yml`.
 
 ## Localisation 🌐
 
