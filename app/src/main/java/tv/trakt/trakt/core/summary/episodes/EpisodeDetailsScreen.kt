@@ -691,7 +691,7 @@ internal fun EpisodeDetailsContent(
                                         .alpha(ratingAlphaMask)
                                         .fillMaxWidth()
                                         .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
-                                        .padding(bottom = 24.dp),
+                                        .padding(top = 4.dp, bottom = 24.dp),
                                 )
                             }
 
@@ -712,7 +712,7 @@ internal fun EpisodeDetailsContent(
                                         onAllStreamingsClick = { onAllStreamingsClick?.invoke() },
                                         modifier = Modifier
                                             .alpha(ratingAlphaMask)
-                                            .padding(bottom = 8.dp),
+                                            .padding(bottom = 2.dp),
                                     )
                                 }
                             }
