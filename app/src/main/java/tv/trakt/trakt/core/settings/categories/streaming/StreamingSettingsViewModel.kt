@@ -37,6 +37,7 @@ internal class StreamingSettingsViewModel(
 
     private val userState = MutableStateFlow(initialState.user)
     private val sourcesState = MutableStateFlow(initialState.sources)
+    private val sourcesFailedState = MutableStateFlow(initialState.sourcesFailed)
     private val loadingState = MutableStateFlow(initialState.loading)
 
     init {
@@ -54,12 +55,14 @@ internal class StreamingSettingsViewModel(
             .launchIn(viewModelScope)
     }
 
-    private fun loadSources() {
+    fun loadSources() {
         viewModelScope.launch {
             try {
+                sourcesFailedState.update { false }
                 sourcesState.update { getSourcesUseCase.getSources() }
             } catch (error: Exception) {
                 error.rethrowCancellation {
+                    sourcesFailedState.update { true }
                     Timber.recordError(error)
                 }
             }
@@ -101,12 +104,14 @@ internal class StreamingSettingsViewModel(
     val state = combine(
         userState,
         sourcesState,
+        sourcesFailedState,
         loadingState,
     ) { state ->
         StreamingSettingsState(
             user = state[0] as User?,
             sources = state[1] as ImmutableMap<String, ImmutableList<StreamingSource>>?,
-            loading = state[2] as LoadingState,
+            sourcesFailed = state[2] as Boolean,
+            loading = state[3] as LoadingState,
         )
     }.stateIn(
         scope = viewModelScope,

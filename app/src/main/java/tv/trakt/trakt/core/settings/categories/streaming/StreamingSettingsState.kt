@@ -13,6 +13,7 @@ import tv.trakt.trakt.common.model.streamings.StreamingSource
 internal data class StreamingSettingsState(
     val user: User? = null,
     val sources: ImmutableMap<String, ImmutableList<StreamingSource>>? = null,
+    val sourcesFailed: Boolean = false,
     val loading: LoadingState = LoadingState.Idle,
 ) {
     val country: String

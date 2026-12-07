@@ -31,6 +31,7 @@ import tv.trakt.trakt.core.settings.ui.SettingsTextField
 import tv.trakt.trakt.core.settings.ui.SettingsValueField
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.buttons.TertiaryButton
 
 private const val FAVORITES_COLUMNS = 6
 
@@ -49,6 +50,7 @@ internal fun StreamingSettingsScreen(
         state = state,
         onCountryClick = { countrySheet = true },
         onFavoritesClick = { favoritesSheet = true },
+        onRetryClick = viewModel::loadSources,
         onNavigateYounify = onNavigateYounify,
         onNavigateBack = onNavigateBack,
     )
@@ -77,10 +79,12 @@ private fun StreamingSettingsContent(
     modifier: Modifier = Modifier,
     onCountryClick: () -> Unit = { },
     onFavoritesClick: () -> Unit = { },
+    onRetryClick: () -> Unit = { },
     onNavigateYounify: () -> Unit = { },
     onNavigateBack: () -> Unit = { },
 ) {
     val sourcesLoaded = state.sources != null
+    val editable = sourcesLoaded && !state.loading.isLoading
 
     SettingsSubscreen(
         title = stringResource(R.string.link_text_streaming_sync_settings),
@@ -95,16 +99,18 @@ private fun StreamingSettingsContent(
                 SettingsValueField(
                     text = stringResource(R.string.label_streaming_country),
                     value = countryLabel(state.country),
-                    enabled = sourcesLoaded,
+                    enabled = editable,
                     onClick = onCountryClick,
                 )
             }
             item {
                 FavoriteServicesField(
                     favorites = state.favoriteSources,
-                    skeletons = if (sourcesLoaded) 0 else state.favoriteSlugs.size,
-                    enabled = sourcesLoaded,
+                    skeletons = if (sourcesLoaded || state.sourcesFailed) 0 else state.favoriteSlugs.size,
+                    failed = state.sourcesFailed,
+                    enabled = editable,
                     onClick = onFavoritesClick,
+                    onRetryClick = onRetryClick,
                 )
             }
         }
@@ -125,8 +131,10 @@ private fun StreamingSettingsContent(
 private fun FavoriteServicesField(
     favorites: List<StreamingSource>,
     skeletons: Int,
+    failed: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
+    onRetryClick: () -> Unit,
 ) {
     Column(
         verticalArrangement = spacedBy(12.dp),
@@ -141,6 +149,13 @@ private fun FavoriteServicesField(
             enabled = enabled,
             onClick = onClick,
         )
+
+        if (failed) {
+            TertiaryButton(
+                text = stringResource(R.string.button_text_retry),
+                onClick = onRetryClick,
+            )
+        }
 
         val tiles: List<StreamingSource?> = favorites + List(skeletons) { null }
         for (row in tiles.chunked(FAVORITES_COLUMNS)) {
