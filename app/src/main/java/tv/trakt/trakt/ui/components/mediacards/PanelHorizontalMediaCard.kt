@@ -326,7 +326,7 @@ internal fun PanelHorizontalMediaCard(
                                 .graphicsLayer {
                                     translationX = 5.dp.toPx() * translationDirection
                                 }
-                                .size(14.dp)
+                                .size(15.dp)
                                 .onClick(onClick = onLongClick ?: {}),
                         )
                     }
