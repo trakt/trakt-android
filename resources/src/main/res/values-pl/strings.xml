@@ -1210,7 +1210,7 @@
   <string name="import_guide_field_rated_at_description">Data i czas oceny elementu. Format ISO 8601.</string>
   <string name="import_guide_field_rated_at_note">Parsowane tylko wtedy, gdy obecna jest również ocena.</string>
   <string name="import_guide_field_rating_description">Ocena elementu. Musi być wartością od 1 do 10.</string>
-  <string name="import_guide_field_type_description">Określa, do czego odnosi się ID. Opcjonalne, ale zalecane.</string>
+  <string name="import_guide_field_type_description">Określa, do czego odnosi się ID. Opcjonalne, ale wiersze bez typu są importowane jako filmy, więc seriale, sezony i odcinki go wymagają.</string>
   <string name="import_guide_field_type_note">Wartości:</string>
   <string name="import_guide_field_watched_at_description">Data i czas obejrzenia elementu. Format ISO 8601.</string>
   <string name="import_guide_field_watched_at_note">Może być „unknown” (nieznany) w celu importu z nieznaną datą obejrzenia. Pomiń, jeśli tylko dodajesz do listy do obejrzenia.</string>
