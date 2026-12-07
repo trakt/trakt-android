@@ -39,6 +39,7 @@ internal class EpisodeUserRatingDelegate private constructor(
 
     fun load() {
         loadJob?.cancel()
+        userRatingState.update { null }
         loadJob = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch

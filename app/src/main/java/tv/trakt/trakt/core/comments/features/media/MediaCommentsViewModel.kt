@@ -34,7 +34,6 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
-import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.Comment
@@ -305,7 +304,7 @@ internal class MediaCommentsViewModel(
 
     fun addReply(reply: Comment) {
         repliesState.update {
-            val current = it[reply.parentId] ?: EmptyImmutableList
+            val current = it[reply.parentId] ?: return@update it
             (it + (reply.parentId to (current + reply).toImmutableList())).toImmutableMap()
         }
         updateRepliesCount(reply.parentId, 1)
