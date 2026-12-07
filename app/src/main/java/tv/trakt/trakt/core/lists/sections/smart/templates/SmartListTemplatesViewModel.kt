@@ -51,7 +51,7 @@ internal class SmartListTemplatesViewModel(
     private val initialState = SmartListTemplatesState()
 
     private val templatesState = MutableStateFlow(initialState.templates)
-    private val listsState = MutableStateFlow<ImmutableList<SmartList>>(EmptyImmutableList)
+    private val listsState = MutableStateFlow<ImmutableList<SmartList>?>(null)
 
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
@@ -106,6 +106,7 @@ internal class SmartListTemplatesViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     templatesState.update { it ?: EmptyImmutableList }
+                    listsState.update { it ?: EmptyImmutableList }
                     Timber.recordError(error)
                 }
             }
@@ -129,7 +130,7 @@ internal class SmartListTemplatesViewModel(
         dataJob?.cancel()
         listsJob?.cancel()
         templatesState.update { null }
-        listsState.update { EmptyImmutableList }
+        listsState.update { null }
     }
 
     fun hide() {
@@ -153,13 +154,16 @@ internal class SmartListTemplatesViewModel(
         collapse.state,
     ) { state ->
         val templates = state[0] as ImmutableList<SmartListTemplate>?
+        val lists = state[1] as ImmutableList<SmartList>?
         SmartListTemplatesState(
-            templates = templates?.let {
+            templates = if (templates != null && lists != null) {
                 visibleSmartListTemplates(
-                    templates = it,
-                    lists = state[1] as ImmutableList<SmartList>,
+                    templates = templates,
+                    lists = lists,
                     mode = state[2] as MediaMode,
                 )
+            } else {
+                null
             },
             hidden = state[3] as Boolean,
             collapsed = state[4] as Boolean,
