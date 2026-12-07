@@ -79,7 +79,7 @@ internal fun StreamingCountryView(
         InputField(
             state = searchState,
             icon = painterResource(R.drawable.ic_search_off),
-            placeholder = stringResource(R.string.input_placeholder_search_countries),
+            placeholder = stringResource(R.string.button_label_search),
             containerColor = Color.Transparent,
             modifier = Modifier.fillMaxWidth(),
         )
