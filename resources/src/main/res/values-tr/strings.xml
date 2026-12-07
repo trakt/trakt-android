@@ -1175,10 +1175,10 @@
   <string name="hype_tier_cant_wait">Sabırsızlıkla bekleniyor</string>
   <string name="hype_tier_looking_good">İyi görünüyor</string>
   <string name="image_alt_comment_gif">Yoruma eklenmiş GIF</string>
-  <string name="image_alt_hype_score">Sizin için %d%% beklenti</string>
+  <string name="image_alt_hype_score">Sizin için %d% beklenti</string>
   <string name="image_alt_hype_unknown">Sizin için henüz beklenti puanı yok</string>
   <string name="image_alt_list_preview_poster">%s listesindeki bir öğenin afişi</string>
-  <string name="image_alt_match_score">Sizin için %d%% eşleşme</string>
+  <string name="image_alt_match_score">Sizin için %d% eşleşme</string>
   <string name="image_alt_match_unknown">Sizin için henüz eşleşme puanı yok</string>
   <string name="image_alt_media_poster">\"%s\" afişi</string>
   <string name="image_alt_person_headshot">%s baş fotoğrafı</string>
@@ -1210,7 +1210,7 @@
   <string name="import_guide_field_rated_at_description">Öğenin derecelendirildiği tarih ve saat. ISO 8601 formatı.</string>
   <string name="import_guide_field_rated_at_note">Yalnızca bir puanlama da mevcutsa ayrıştırılır.</string>
   <string name="import_guide_field_rating_description">Öğe için puan. 1 ila 10 arasında bir değer olmalıdır.</string>
-  <string name="import_guide_field_type_description">ID\'nin neye atıfta bulunduğunu belirtir. İsteğe bağlı ama önerilir.</string>
+  <string name="import_guide_field_type_description">Kimliğin neye karşılık geldiğini belirtir. İsteğe bağlıdır, ancak tür belirtilmeyen satırlar film olarak içe aktarılır; bu yüzden diziler, sezonlar ve bölümler için gereklidir.</string>
   <string name="import_guide_field_type_note">Değerler:</string>
   <string name="import_guide_field_watched_at_description">Öğenin izlendiği tarih ve saat. ISO 8601 formatı.</string>
   <string name="import_guide_field_watched_at_note">Bilinmeyen bir izleme tarihiyle içe aktarmak için \"bilinmiyor\" olabilir. Sadece izleme listesine ekliyorsanız atlayın.</string>
@@ -1586,7 +1586,7 @@
   <string name="match_label_soulmates">Ruh Eşleri</string>
   <string name="match_label_spin_off">Yan Ürün</string>
   <string name="match_pill_anchor">Uyum:</string>
-  <string name="match_pill_aria_label">%1$d%% eşleşme, %2$s. Eşleşme detaylarını aç.</string>
+  <string name="match_pill_aria_label">%1$d% eşleşme, %2$s. Eşleşme detaylarını aç.</string>
   <string name="match_pill_loading_aria_label">Eşleşme puanı hesaplanıyor</string>
   <string name="match_tier_good_fit">İyi seçim</string>
   <string name="match_tier_maybe">Belki</string>
@@ -1910,7 +1910,7 @@
   <string name="tag_media_sync_webhook_only">Yalnızca Webhook</string>
   <string name="tag_mixtape_different_mood">Farklı Ruh Hali</string>
   <string name="tag_mixtape_kept">Saklandı</string>
-  <string name="tag_mixtape_match">%s%% eşleşme</string>
+  <string name="tag_mixtape_match">%s% eşleşme</string>
   <string name="tag_mixtape_tap_details">Detaylar için dokun</string>
   <string name="tag_text_award_nominee">Aday</string>
   <string name="tag_text_award_pending">Aday gösterildi</string>
@@ -2218,7 +2218,7 @@
   <string name="text_history_sync_filter">Senkronizasyon Kimliği %d</string>
   <string name="text_history_sync_filter_with_source">Senkronizasyon Kimliği %1$d (%2$s)</string>
   <string name="text_hype_lists">Listelere en çok eklenen yaklaşan yapımlardan biri</string>
-  <string name="text_hype_lists_badge">İlk %s%%</string>
+  <string name="text_hype_lists_badge">İlk %s%</string>
   <string name="text_hype_lists_detail">İnsanlar listelerine eklemeye devam ediyor</string>
   <string name="text_hype_out_on">Çıkış: %s</string>
   <string name="text_hype_series_about">Genelde verdiğiniz düzeyde</string>
@@ -2312,7 +2312,7 @@
   <string name="text_match_basis_free">Puanınız ücretsizdir. Arkasındaki nedenler bir VIP özelliğidir.</string>
   <string name="text_match_basis_history">İzlediklerinize, puanladıklarınıza ve favorilerinize göre.</string>
   <string name="text_match_because_liked">Beğendiğiniz için</string>
-  <string name="text_match_better_than">Sizin için yapımların %d%%\'inden daha iyi bir eşleşme</string>
+  <string name="text_match_better_than">Sizin için yapımların %d%\'inden daha iyi bir eşleşme</string>
   <string name="text_match_not_enough_data">Bunu sizinle eşleştirmek için henüz yeterli veri yok.</string>
   <string name="text_match_rating_liked">Trakt\'ta beğenildi</string>
   <string name="text_match_rating_loved">Trakt\'ta çok sevildi</string>
@@ -3319,7 +3319,7 @@
   <string name="yir_2026_preview_runner_none">Yok (hibrit yok)</string>
   <string name="yir_2026_preview_runner_up">İkinci</string>
   <string name="yir_2026_preview_title">Kişilik önizlemesi</string>
-  <string name="yir_2026_rarity">Sadece %1$d%% %2$s.</string>
+  <string name="yir_2026_rarity">Sadece %1$d% %2$s.</string>
   <string name="yir_2026_reel_a_little_bit">Biraz %s</string>
   <string name="yir_2026_reel_and_you_are">Ve siz</string>
   <string name="yir_2026_reel_but_mostly">Ama çoğunlukla</string>

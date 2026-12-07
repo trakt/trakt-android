@@ -1175,10 +1175,10 @@
   <string name="hype_tier_cant_wait">Quines ganes</string>
   <string name="hype_tier_looking_good">Pinta bé</string>
   <string name="image_alt_comment_gif">GIF adjunt al comentari</string>
-  <string name="image_alt_hype_score">%d%% d\'expectació per a tu</string>
+  <string name="image_alt_hype_score">%d% d\'expectació per a tu</string>
   <string name="image_alt_hype_unknown">Encara no hi ha cap puntuació d\'expectació per a tu</string>
   <string name="image_alt_list_preview_poster">Pòster d\'una entrada a %s</string>
-  <string name="image_alt_match_score">%d%% de coincidència per a tu</string>
+  <string name="image_alt_match_score">%d% de coincidència per a tu</string>
   <string name="image_alt_match_unknown">Encara no hi ha cap puntuació de coincidència per a tu</string>
   <string name="image_alt_media_poster">Pòster de \"%s\"</string>
   <string name="image_alt_person_headshot">Retrat de %s</string>
@@ -1210,7 +1210,7 @@
   <string name="import_guide_field_rated_at_description">Data i hora en què l\'element va ser valorat. Format ISO 8601.</string>
   <string name="import_guide_field_rated_at_note">Només s\'analitza si també hi ha una valoració.</string>
   <string name="import_guide_field_rating_description">Valoració de l\'element. Ha de ser un valor de l\'1 al 10.</string>
-  <string name="import_guide_field_type_description">Especifica a què es refereix l\'ID. Opcional, però recomanat.</string>
+  <string name="import_guide_field_type_description">Especifica a què fa referència l\'ID. És opcional, però les files sense tipus s\'importen com a pel·lícules, per la qual cosa les sèries, temporades i episodis el necessiten.</string>
   <string name="import_guide_field_type_note">Valors:</string>
   <string name="import_guide_field_watched_at_description">Data i hora en què es va veure l\'element. Format ISO 8601.</string>
   <string name="import_guide_field_watched_at_note">Pot ser \</string>
@@ -1586,7 +1586,7 @@
   <string name="match_label_soulmates">Ànimes bessones</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Coincidència:</string>
-  <string name="match_pill_aria_label">%1$d%% de coincidència, %2$s. Obre els detalls de la coincidència.</string>
+  <string name="match_pill_aria_label">%1$d% de coincidència, %2$s. Obre els detalls de la coincidència.</string>
   <string name="match_pill_loading_aria_label">Calculant la puntuació de coincidència</string>
   <string name="match_tier_good_fit">Bona tria</string>
   <string name="match_tier_maybe">Potser</string>
@@ -1910,7 +1910,7 @@
   <string name="tag_media_sync_webhook_only">Només Webhook</string>
   <string name="tag_mixtape_different_mood">Un altre ambient</string>
   <string name="tag_mixtape_kept">Guardat</string>
-  <string name="tag_mixtape_match">%s%% de coincidència</string>
+  <string name="tag_mixtape_match">%s% de coincidència</string>
   <string name="tag_mixtape_tap_details">Toca per als detalls</string>
   <string name="tag_text_award_nominee">Nominat</string>
   <string name="tag_text_award_pending">Nominat</string>
@@ -2042,7 +2042,7 @@
   <string name="text_award_wins_other">%d premis</string>
   <string name="text_award_year_range">de %1$d a %2$d</string>
   <string name="text_beta_vip_only">Les compres no estan disponibles a la versió beta. Aconsegueix la versió de l\'App Store de Trakt per passar a VIP i després torna a la versió beta.</string>
-  <string name="text_billing_already_vip">Ara ets un Trakt VIP! Gràcies pel teu suport i gaudeix-ne.</string>
+  <string name="text_billing_already_vip">Ara ets un Trakt VIP!\nGràcies pel teu suport i gaudeix-ne.</string>
   <string name="text_billing_disclaimer">El pagament comença al final del període de prova. La subscripció es renova automàticament i es factura cada %s fins que es cancel·li. Pots cancel·lar-la en qualsevol moment a través del Centre de subscripcions de Google Play.</string>
   <string name="text_billing_month_for_free">Prova 1 mes gratis i després:</string>
   <string name="text_billing_no_payment_required">No es requereix pagament immediat.</string>
@@ -2218,7 +2218,7 @@
   <string name="text_history_sync_filter">ID de sincronització %d</string>
   <string name="text_history_sync_filter_with_source">ID de sincronització %1$d (%2$s)</string>
   <string name="text_hype_lists">Un dels propers títols més afegits a llistes</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">La gent el continua afegint a les seves llistes</string>
   <string name="text_hype_out_on">Estrena el %s</string>
   <string name="text_hype_series_about">Al voltant del que sols valorar</string>
@@ -2312,7 +2312,7 @@
   <string name="text_match_basis_free">La teva puntuació és gratuïta. Els motius que hi ha al darrere són una funció VIP.</string>
   <string name="text_match_basis_history">A partir del que has vist, valorat i afegit a preferits.</string>
   <string name="text_match_because_liked">Perquè t\'ha agradat</string>
-  <string name="text_match_better_than">Encaixa millor amb tu que el %d%% dels títols</string>
+  <string name="text_match_better_than">Encaixa millor amb tu que el %d% dels títols</string>
   <string name="text_match_not_enough_data">Encara no hi ha prou dades per saber si encaixa amb tu.</string>
   <string name="text_match_rating_liked">Agrada a Trakt</string>
   <string name="text_match_rating_loved">Encanta a Trakt</string>
@@ -3319,7 +3319,7 @@
   <string name="yir_2026_preview_runner_none">Cap (sense híbrid)</string>
   <string name="yir_2026_preview_runner_up">Subcampió</string>
   <string name="yir_2026_preview_title">Vista prèvia de la personalitat</string>
-  <string name="yir_2026_rarity">Només el %1$d%% són %2$s</string>
+  <string name="yir_2026_rarity">Només el %1$d% són %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Una mica %s</string>
   <string name="yir_2026_reel_and_you_are">I tu ets</string>
   <string name="yir_2026_reel_but_mostly">Però majoritàriament</string>
