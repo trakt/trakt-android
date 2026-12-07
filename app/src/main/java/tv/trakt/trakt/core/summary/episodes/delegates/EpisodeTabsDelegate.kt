@@ -1,7 +1,5 @@
 package tv.trakt.trakt.core.summary.episodes.delegates
 
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +19,7 @@ import tv.trakt.trakt.core.summary.credits.usecases.GetMediaCreditsUseCase
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsState.InfoState
 import tv.trakt.trakt.core.summary.episodes.features.info.usecase.GetEpisodeStatsUseCase
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.GetEpisodeSeasonUseCase
+import tv.trakt.trakt.core.summary.episodes.model.AdjacentEpisodes
 
 internal class EpisodeTabsDelegate private constructor(
     private val getSeasonEpisodesUseCase: GetEpisodeSeasonUseCase,
@@ -30,19 +29,21 @@ internal class EpisodeTabsDelegate private constructor(
     private val showId: TraktId,
 ) {
     private val infoState = MutableStateFlow(InfoState())
-    private val seasonEpisodesState = MutableStateFlow<ImmutableList<Episode>>(EmptyImmutableList)
+    private val adjacentState = MutableStateFlow(AdjacentEpisodes())
 
     private var peopleJob: Job? = null
     private var statsJob: Job? = null
-    private var seasonEpisodesJob: Job? = null
+    private var adjacentJob: Job? = null
+    private var seasonNumbers: List<Int>? = null
+    private val seasonsCache = mutableMapOf<Int, List<Episode>>()
 
     val info: StateFlow<InfoState> = infoState.asStateFlow()
-    val seasonEpisodes: StateFlow<ImmutableList<Episode>> = seasonEpisodesState.asStateFlow()
+    val adjacentEpisodes: StateFlow<AdjacentEpisodes> = adjacentState.asStateFlow()
 
     fun load(seasonEpisode: SeasonEpisode) {
         loadPeople(seasonEpisode)
         loadStats(seasonEpisode)
-        loadSeasonEpisodes(seasonEpisode.season)
+        loadAdjacentEpisodes(seasonEpisode)
     }
 
     private fun loadPeople(seasonEpisode: SeasonEpisode) {
@@ -101,20 +102,33 @@ internal class EpisodeTabsDelegate private constructor(
         }
     }
 
-    private fun loadSeasonEpisodes(season: Int) {
-        if (seasonEpisodesState.value.firstOrNull()?.season == season) {
-            return
-        }
-        seasonEpisodesJob?.cancel()
-        seasonEpisodesJob = scope.launch {
+    private fun loadAdjacentEpisodes(seasonEpisode: SeasonEpisode) {
+        adjacentJob?.cancel()
+        adjacentJob = scope.launch {
             try {
-                seasonEpisodesState.update { EmptyImmutableList }
-                val episodes = getSeasonEpisodesUseCase.getSeasonEpisodes(
-                    showId = showId,
-                    seasonNumber = season,
-                )
-                seasonEpisodesState.update {
-                    episodes.map { item -> item.episode }.toImmutableList()
+                val episodes = getSeasonEpisodes(seasonEpisode.season)
+                val index = episodes.indexOfFirst { it.number == seasonEpisode.episode }
+                if (index < 0) {
+                    adjacentState.update { AdjacentEpisodes() }
+                    return@launch
+                }
+
+                adjacentState.update {
+                    AdjacentEpisodes(
+                        previous = episodes.getOrNull(index - 1),
+                        next = episodes.getOrNull(index + 1),
+                    )
+                }
+
+                if (index == 0) {
+                    val previous = getAdjacentSeason(seasonEpisode.season, -1)
+                        ?.let { getSeasonEpisodes(it).lastOrNull() }
+                    adjacentState.update { it.copy(previous = previous) }
+                }
+                if (index == episodes.lastIndex) {
+                    val next = getAdjacentSeason(seasonEpisode.season, 1)
+                        ?.let { getSeasonEpisodes(it).firstOrNull() }
+                    adjacentState.update { it.copy(next = next) }
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -122,6 +136,27 @@ internal class EpisodeTabsDelegate private constructor(
                 }
             }
         }
+    }
+
+    private suspend fun getSeasonEpisodes(season: Int): List<Episode> {
+        return seasonsCache[season] ?: getSeasonEpisodesUseCase
+            .getSeasonEpisodes(showId = showId, seasonNumber = season)
+            .map { it.episode }
+            .also { seasonsCache[season] = it }
+    }
+
+    private suspend fun getAdjacentSeason(
+        season: Int,
+        offset: Int,
+    ): Int? {
+        val numbers = seasonNumbers ?: getSeasonEpisodesUseCase
+            .getSeasonNumbers(showId)
+            .also { seasonNumbers = it }
+        val index = numbers.indexOf(season)
+        if (index < 0) {
+            return null
+        }
+        return numbers.getOrNull(index + offset)
     }
 
     class Factory(

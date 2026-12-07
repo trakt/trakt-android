@@ -184,8 +184,8 @@ internal fun EpisodeDetailsScreen(
         modifier = modifier,
         onShowClick = onShowClick,
         onEpisodeClick = viewModel::selectEpisode,
-        onPreviousEpisodeClick = state.previousEpisode?.let { { viewModel.selectEpisode(it) } },
-        onNextEpisodeClick = state.nextEpisode?.let { { viewModel.selectEpisode(it) } },
+        onPreviousEpisodeClick = state.adjacentEpisodes.previous?.let { { viewModel.selectEpisode(it) } },
+        onNextEpisodeClick = state.adjacentEpisodes.next?.let { { viewModel.selectEpisode(it) } },
         onModeClick = viewModel::setMode,
         onPeopleModeClick = viewModel::setPeopleMode,
         episodesContent = seasonViewModel?.let { vm ->

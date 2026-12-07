@@ -15,6 +15,7 @@ import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.networking.EpisodeStatsDto
+import tv.trakt.trakt.core.summary.episodes.model.AdjacentEpisodes
 import tv.trakt.trakt.core.summary.episodes.model.EpisodeDetailsMode
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
 import tv.trakt.trakt.core.summary.ui.people.PeopleMode
@@ -29,7 +30,7 @@ internal data class EpisodeDetailsState(
     val episodeCreator: Person? = null,
     val episodeTranslation: MediaTranslation? = null,
     val episodeSocials: ImmutableList<MediaSocialActivity>? = null,
-    val seasonEpisodes: ImmutableList<Episode> = EmptyImmutableList,
+    val adjacentEpisodes: AdjacentEpisodes = AdjacentEpisodes(),
     val infoTab: InfoState = InfoState(),
     val mode: EpisodeDetailsMode = EpisodeDetailsMode.Info,
     val peopleMode: PeopleMode = PeopleMode.Cast,
@@ -39,15 +40,6 @@ internal data class EpisodeDetailsState(
     val error: Exception? = null,
     val user: User? = null,
 ) {
-    private val episodeIndex: Int
-        get() = seasonEpisodes.indexOfFirst { it.ids.trakt == episode?.ids?.trakt }
-
-    val previousEpisode: Episode?
-        get() = episodeIndex.takeIf { it > 0 }?.let { seasonEpisodes[it - 1] }
-
-    val nextEpisode: Episode?
-        get() = episodeIndex.takeIf { it >= 0 }?.let { seasonEpisodes.getOrNull(it + 1) }
-
     val spoilersHidden: Boolean
         get() = user?.settings?.hideSpoilers == true && episodeProgress?.watched != true
 

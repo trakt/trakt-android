@@ -53,8 +53,10 @@ import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeTabsDelegate
 import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeUserRatingDelegate
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeDirectorUseCase
 import tv.trakt.trakt.core.summary.episodes.features.socials.GetEpisodeSocialsUseCase
+import tv.trakt.trakt.core.summary.episodes.model.AdjacentEpisodes
 import tv.trakt.trakt.core.summary.episodes.model.EpisodeDetailsMode
 import tv.trakt.trakt.core.summary.episodes.navigation.EpisodeDetailsDestination
+import tv.trakt.trakt.core.summary.episodes.navigation.setEpisodeDetails
 import tv.trakt.trakt.core.summary.episodes.usecases.GetEpisodeDetailsUseCase
 import tv.trakt.trakt.core.summary.episodes.usecases.GetEpisodeRatingsUseCase
 import tv.trakt.trakt.core.summary.shows.usecases.GetShowDetailsUseCase
@@ -66,7 +68,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class EpisodeDetailsViewModel(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getEpisodeDetailsUseCase: GetEpisodeDetailsUseCase,
     private val getEpisodeDirectorUseCase: GetEpisodeDirectorUseCase,
@@ -500,10 +502,8 @@ internal class EpisodeDetailsViewModel(
         episodeJob = SupervisorJob(viewModelScope.coroutineContext[Job])
 
         episodeId = episode.ids.trakt
-        seasonEpisode = SeasonEpisode(
-            season = episode.season,
-            episode = episode.number,
-        )
+        seasonEpisode = SeasonEpisode(season = episode.season, episode = episode.number)
+        savedStateHandle.setEpisodeDetails(episode)
 
         episodeCreatorState.update { null }
         episodeState.update { episode }
@@ -566,7 +566,7 @@ internal class EpisodeDetailsViewModel(
         infoState,
         errorState,
         userState,
-        tabs.seasonEpisodes,
+        tabs.adjacentEpisodes,
         tabs.info,
         modeState,
         peopleModeState,
@@ -585,7 +585,7 @@ internal class EpisodeDetailsViewModel(
             info = state[10] as StringResource?,
             error = state[11] as Exception?,
             user = state[12] as User?,
-            seasonEpisodes = state[13] as ImmutableList<Episode>,
+            adjacentEpisodes = state[13] as AdjacentEpisodes,
             infoTab = state[14] as EpisodeDetailsState.InfoState,
             mode = state[15] as EpisodeDetailsMode,
             peopleMode = state[16] as PeopleMode,

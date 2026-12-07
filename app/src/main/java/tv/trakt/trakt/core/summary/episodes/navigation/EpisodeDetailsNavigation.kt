@@ -1,5 +1,6 @@
 package tv.trakt.trakt.core.summary.episodes.navigation
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -21,6 +22,12 @@ internal data class EpisodeDetailsDestination(
     val season: Int,
     val episode: Int,
 )
+
+internal fun SavedStateHandle.setEpisodeDetails(episode: Episode) {
+    this[EpisodeDetailsDestination::episodeId.name] = episode.ids.trakt.value
+    this[EpisodeDetailsDestination::season.name] = episode.season
+    this[EpisodeDetailsDestination::episode.name] = episode.number
+}
 
 internal fun NavGraphBuilder.episodeDetailsScreen(
     onShowClick: ((Show) -> Unit),
