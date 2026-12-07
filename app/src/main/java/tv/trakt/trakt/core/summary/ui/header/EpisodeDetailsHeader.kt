@@ -35,7 +35,7 @@ import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.capitalize
-import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
+import tv.trakt.trakt.common.helpers.extensions.mediumDateTimeFormat
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.helpers.preview.PreviewData
@@ -58,6 +58,7 @@ private val SwipeThreshold = 48.dp
 private val EpisodeArrowIconSize = 18.dp
 private val SwipeRevealDistance = EpisodeArrowIconSize + 8.dp
 private val SwipeChevronShift = 8.dp
+private const val SWIPE_BLOCKED_TRAVEL = 0.3F
 private const val SWIPE_RESISTANCE_BLOCKED = 0.1F
 
 @Composable
@@ -131,7 +132,6 @@ internal fun EpisodeDetailsHeader(
     spoilersHidden: Boolean,
     loading: Boolean,
     onCreatorClick: (Person) -> Unit,
-    onInfoClick: () -> Unit,
     onWatchedClick: () -> Unit,
     modifier: Modifier = Modifier,
     onPreviousClick: (() -> Unit)? = null,
@@ -201,7 +201,7 @@ internal fun EpisodeDetailsHeader(
                 date = {
                     DetailsHeaderDate(
                         text = episode.releasedAt?.toLocal()
-                            ?.format(mediumDateFormat())
+                            ?.format(mediumDateTimeFormat())
                             ?.capitalize()
                             ?: show.year.toString(),
                         isReleased = isReleased,
@@ -209,7 +209,6 @@ internal fun EpisodeDetailsHeader(
                 },
                 runtime = episode.runtime,
                 certification = show.certification,
-                onInfoClick = onInfoClick,
             )
         },
         ratings = {
@@ -266,14 +265,17 @@ private fun EpisodeSwipeBox(
                             dragAmount < 0 && currentNext != null -> currentNext
                             else -> null
                         }
-                        val resistance = if (target !=
-                            null
-                        ) {
-                            revealDistance / swipeThreshold
-                        } else {
-                            SWIPE_RESISTANCE_BLOCKED
+                        val resistance = when {
+                            target != null -> revealDistance / swipeThreshold
+                            else -> SWIPE_RESISTANCE_BLOCKED
                         }
-                        scope.launch { offset.snapTo(dragAmount * resistance) }
+                        val maxTravel = when {
+                            target != null -> revealDistance
+                            else -> revealDistance * SWIPE_BLOCKED_TRAVEL
+                        }
+                        scope.launch {
+                            offset.snapTo((dragAmount * resistance).coerceIn(-maxTravel, maxTravel))
+                        }
                     },
                 )
             },
@@ -415,7 +417,6 @@ private fun PreviewHeader() {
             spoilersHidden = false,
             loading = false,
             onCreatorClick = {},
-            onInfoClick = {},
             onWatchedClick = {},
             onPreviousClick = {},
             onNextClick = {},
@@ -436,7 +437,6 @@ private fun PreviewHeaderFirstEpisodeLoading() {
             spoilersHidden = true,
             loading = true,
             onCreatorClick = {},
-            onInfoClick = {},
             onWatchedClick = {},
             onNextClick = {},
         )

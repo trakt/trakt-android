@@ -61,6 +61,7 @@ internal data class EpisodeDetailsState(
     @Immutable
     data class InfoState(
         val cast: ImmutableList<CastPerson> = EmptyImmutableList,
+        val supporting: ImmutableList<CastPerson> = EmptyImmutableList,
         val crew: ImmutableList<CrewPerson> = EmptyImmutableList,
         val peopleLoading: Boolean = false,
         val stats: EpisodeStatsDto? = null,

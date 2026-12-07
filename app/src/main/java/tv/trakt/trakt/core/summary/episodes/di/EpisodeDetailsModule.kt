@@ -11,8 +11,6 @@ import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeTabsDelegate
 import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeUserRatingDelegate
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeDirectorUseCase
 import tv.trakt.trakt.core.summary.episodes.features.context.more.EpisodeDetailsContextViewModel
-import tv.trakt.trakt.core.summary.episodes.features.info.EpisodeInfoViewModel
-import tv.trakt.trakt.core.summary.episodes.features.info.usecase.GetEpisodeCrewUseCase
 import tv.trakt.trakt.core.summary.episodes.features.info.usecase.GetEpisodeStatsUseCase
 import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonViewModel
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.GetEpisodeSeasonUseCase
@@ -29,21 +27,11 @@ internal val episodeDetailsModule = module {
     factoryOf(::GetEpisodeSeasonUseCase)
     factoryOf(::HasSkippedEpisodesUseCase)
     factoryOf(::GetEpisodeStatsUseCase)
-    factoryOf(::GetEpisodeCrewUseCase)
     factoryOf(::GetEpisodeSocialsUseCase)
 
     factoryOf(EpisodeUserRatingDelegate::Factory)
     factoryOf(EpisodeTabsDelegate::Factory)
     viewModelOf(::EpisodeDetailsViewModel)
-
-    viewModel { (show: Show, episode: Episode) ->
-        EpisodeInfoViewModel(
-            show = show,
-            episode = episode,
-            getStatsUseCase = get(),
-            getCrewUseCase = get(),
-        )
-    }
 
     viewModel { (show: Show, episode: Episode) ->
         EpisodeSeasonViewModel(

@@ -49,7 +49,14 @@ internal class EpisodeTabsDelegate private constructor(
         peopleJob?.cancel()
         peopleJob = scope.launch {
             try {
-                infoState.update { it.copy(cast = EmptyImmutableList, crew = EmptyImmutableList, peopleLoading = true) }
+                infoState.update {
+                    it.copy(
+                        cast = EmptyImmutableList,
+                        supporting = EmptyImmutableList,
+                        crew = EmptyImmutableList,
+                        peopleLoading = true,
+                    )
+                }
                 val credits = getCreditsUseCase.getCredits(
                     CreditsSource.Episode(
                         showId = showId,
@@ -59,7 +66,8 @@ internal class EpisodeTabsDelegate private constructor(
                 )
                 infoState.update {
                     it.copy(
-                        cast = (credits.main + credits.supporting).toImmutableList(),
+                        cast = credits.main,
+                        supporting = credits.supporting,
                         crew = credits.crew,
                         peopleLoading = false,
                     )

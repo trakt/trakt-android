@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
@@ -51,6 +52,7 @@ internal fun LazyListScope.PeopleSection(
     cast: ImmutableList<CastPerson>,
     crew: ImmutableList<CrewPerson>,
     mode: PeopleMode,
+    supporting: ImmutableList<CastPerson> = EmptyImmutableList,
     loading: Boolean,
     spoilerHidden: Boolean,
     searchState: TextFieldState,
@@ -78,10 +80,18 @@ internal fun LazyListScope.PeopleSection(
             FilterChipGroup(
                 paddingVertical = PaddingValues(bottom = 1.dp),
             ) {
-                for (option in PeopleMode.entries) {
+                val options = PeopleMode.entries.filter {
+                    it != PeopleMode.Supporting || supporting.isNotEmpty()
+                }
+                for (option in options) {
                     FilterChip(
                         selected = mode == option,
-                        text = stringResource(option.displayRes),
+                        text = stringResource(
+                            when {
+                                option == PeopleMode.Cast && supporting.isNotEmpty() -> R.string.header_main_cast
+                                else -> option.displayRes
+                            },
+                        ),
                         leadingContent = {
                             Icon(
                                 painter = painterResource(option.iconRes),
@@ -99,6 +109,7 @@ internal fun LazyListScope.PeopleSection(
 
             val hasPeople = when (mode) {
                 PeopleMode.Cast -> cast.isNotEmpty()
+                PeopleMode.Supporting -> supporting.isNotEmpty()
                 PeopleMode.Crew -> crew.isNotEmpty()
             }
             if (hasPeople) {
@@ -153,8 +164,9 @@ internal fun LazyListScope.PeopleSection(
 
         val query = searchState.text.toString().trim()
         when (mode) {
-            PeopleMode.Cast -> {
-                val filteredCast = cast.filter { it.matchesQuery(query) }
+            PeopleMode.Cast, PeopleMode.Supporting -> {
+                val castList = if (mode == PeopleMode.Supporting) supporting else cast
+                val filteredCast = castList.filter { it.matchesQuery(query) }
                 if (filteredCast.isNotEmpty()) {
                     items(
                         items = filteredCast,

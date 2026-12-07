@@ -86,7 +86,6 @@ import tv.trakt.trakt.core.summary.episodes.features.comments.EpisodeReviewsShee
 import tv.trakt.trakt.core.summary.episodes.features.comments.rememberEpisodeReviewsSheetState
 import tv.trakt.trakt.core.summary.episodes.features.comments.toReviewsState
 import tv.trakt.trakt.core.summary.episodes.features.context.more.EpisodeDetailsContextSheet
-import tv.trakt.trakt.core.summary.episodes.features.info.EpisodeInfoSheet
 import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonSheets
 import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonState
 import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonViewModel
@@ -139,7 +138,6 @@ internal fun EpisodeDetailsScreen(
     var contextSheet by remember { mutableStateOf(false) }
     var confirmRemoveWatchedSheet by remember { mutableStateOf(false) }
     var dateSheet by remember { mutableStateOf(false) }
-    var detailsSheet by remember { mutableStateOf<Pair<Show, Episode>?>(null) }
     var coverImageSheet by remember { mutableStateOf(false) }
     var listsSheet by remember { mutableStateOf<ManageListsTarget?>(null) }
     var socialActivitySheet by remember { mutableStateOf<ImmutableList<MediaSocialActivity>?>(null) }
@@ -291,13 +289,6 @@ internal fun EpisodeDetailsScreen(
         },
         onNavigateToUser = onNavigateToUser,
         onBackClick = onNavigateBack,
-        onInfoClick = {
-            val show = state.show
-            val episode = state.episode
-            if (show != null && episode != null) {
-                detailsSheet = Pair(show, episode)
-            }
-        },
     )
 
     if (seasonViewModel != null && seasonState != null) {
@@ -402,19 +393,6 @@ internal fun EpisodeDetailsScreen(
         },
     )
 
-    EpisodeInfoSheet(
-        show = detailsSheet?.first,
-        episode = detailsSheet?.second,
-        onPersonClick = { person, role ->
-            val show = detailsSheet?.first
-            val episode = detailsSheet?.second
-            if (show != null && episode != null) {
-                onPersonClick(show, episode, person, role)
-            }
-        },
-        onDismiss = { detailsSheet = null },
-    )
-
     MediaSocialActivitySheet(
         activity = socialActivitySheet,
         recommendedByPath = episodePath(state.show, state.episode),
@@ -489,7 +467,6 @@ internal fun EpisodeDetailsContent(
     onNavigateToUser: ((User) -> Unit)? = null,
     onNavigateToList: (CustomList) -> Unit = {},
     onBackClick: (() -> Unit)? = null,
-    onInfoClick: (() -> Unit)? = null,
 ) {
     val previewMode = LocalInspectionMode.current
     val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
@@ -575,7 +552,6 @@ internal fun EpisodeDetailsContent(
                         spoilersHidden = state.spoilersHidden,
                         loading = state.loading.isLoading || state.loadingProgress.isLoading,
                         onCreatorClick = { onPersonClick?.invoke(it, PersonCreditsRole.Directing) },
-                        onInfoClick = onInfoClick ?: {},
                         onWatchedClick = onWatchedClick ?: {},
                         onPreviousClick = onPreviousEpisodeClick,
                         onNextClick = onNextEpisodeClick,
@@ -720,8 +696,11 @@ internal fun EpisodeDetailsContent(
                             PeopleSection(
                                 contentPadding = sectionPadding,
                                 cast = state.infoTab.cast,
+                                supporting = state.infoTab.supporting,
                                 crew = state.infoTab.crew,
-                                mode = state.peopleMode,
+                                mode = state.peopleMode.takeUnless {
+                                    it == PeopleMode.Supporting && state.infoTab.supporting.isEmpty()
+                                } ?: PeopleMode.Cast,
                                 loading = state.infoTab.peopleLoading,
                                 spoilerHidden = false,
                                 searchState = peopleSearchState,
