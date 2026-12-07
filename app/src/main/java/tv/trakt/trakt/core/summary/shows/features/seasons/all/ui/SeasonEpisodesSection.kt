@@ -20,6 +20,7 @@ import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.EpisodeItem
 import tv.trakt.trakt.core.summary.shows.features.seasons.ui.EpisodeListItem
@@ -38,6 +39,7 @@ internal fun LazyListScope.SeasonEpisodesSection(
     onCheckEpisodeClick: ((EpisodeItem) -> Unit)?,
     onCheckEpisodeLongClick: ((EpisodeItem) -> Unit)?,
     onMoreClick: ((EpisodeItem) -> Unit)?,
+    selectedEpisodeId: TraktId? = null,
 ) {
     when {
         loading -> {
@@ -123,6 +125,7 @@ internal fun LazyListScope.SeasonEpisodesSection(
                     onCheckClick = onCheckEpisodeClick,
                     onCheckLongClick = onCheckEpisodeLongClick,
                     onMoreClick = onMoreClick,
+                    highlighted = item.episode.ids.trakt == selectedEpisodeId,
                     modifier = Modifier
                         .padding(contentPadding)
                         .padding(bottom = 12.dp)
@@ -173,6 +176,7 @@ private fun PreviewSeasonEpisodesSection() {
                 onCheckEpisodeClick = null,
                 onCheckEpisodeLongClick = null,
                 onMoreClick = null,
+                selectedEpisodeId = 2.toTraktId(),
             )
         }
     }

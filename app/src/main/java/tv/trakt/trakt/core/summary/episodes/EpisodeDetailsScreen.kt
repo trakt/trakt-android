@@ -202,6 +202,7 @@ internal fun EpisodeDetailsScreen(
                     onCheckEpisodeClick = { vm.addToWatched(it.episode) },
                     onCheckEpisodeLongClick = { seasonSheetState.date = it },
                     onMoreClick = { seasonSheetState.context = it },
+                    selectedEpisodeId = state.episode?.ids?.trakt,
                 )
             }
         },

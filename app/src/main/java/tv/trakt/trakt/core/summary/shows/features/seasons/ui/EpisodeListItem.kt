@@ -38,6 +38,7 @@ internal fun EpisodeListItem(
     onCheckLongClick: ((EpisodeItem) -> Unit)?,
     onMoreClick: ((EpisodeItem) -> Unit)?,
     modifier: Modifier = Modifier,
+    highlighted: Boolean = false,
 ) {
     val isReleased = episode.episode.rememberReleased()
 
@@ -57,6 +58,7 @@ internal fun EpisodeListItem(
         containerImageUrl = null,
         more = (episode.isWatched || isReleased) && !episode.isLoading,
         watched = episode.isWatched,
+        highlighted = highlighted,
         titleSpoilerHidden = spoilersHidden && !episode.isWatched,
         footerContent = {
             Row(

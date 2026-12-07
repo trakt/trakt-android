@@ -31,16 +31,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush.Companion.verticalGradient
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
@@ -271,27 +266,6 @@ internal fun HorizontalMediaCard(
         }
     }
 }
-
-private val HighlightRingWidth = 2.dp
-private val HighlightRingGap = 2.dp
-
-private fun Modifier.highlightRing(
-    color: Color,
-    corner: Dp,
-): Modifier =
-    drawBehind {
-        val stroke = HighlightRingWidth.toPx()
-        val inset = HighlightRingGap.toPx() + stroke / 2
-        val radius = corner.toPx() + inset
-
-        drawRoundRect(
-            color = color,
-            topLeft = Offset(-inset, -inset),
-            size = Size(size.width + inset * 2, size.height + inset * 2),
-            cornerRadius = CornerRadius(radius),
-            style = Stroke(width = stroke),
-        )
-    }
 
 @Composable
 private fun CollectionChip(
