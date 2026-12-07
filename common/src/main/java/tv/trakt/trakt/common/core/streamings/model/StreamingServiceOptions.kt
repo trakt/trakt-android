@@ -59,14 +59,13 @@ data class StreamingServiceOptions(
         ): StreamingServiceOptions {
             val (purchaseServices, services) = sources.partition { it.isPurchase }
             val favoriteBrands = toFavoriteBrands(favorites, services, countryCode)
-            val hasFavorites = favoriteBrands.isNotEmpty()
 
             return StreamingServiceOptions(
                 all = (services.sortedByPopularity() + purchaseServices.sortedByPopularity()).toImmutableList(),
-                top = (if (hasFavorites) favoriteBrands else toBrands(services))
+                top = favoriteBrands.ifEmpty { toBrands(services) }
                     .take(SIMPLE_SERVICE_LIMIT)
                     .toImmutableList(),
-                hasFavorites = hasFavorites,
+                hasFavorites = favorites.isNotEmpty(),
             )
         }
     }

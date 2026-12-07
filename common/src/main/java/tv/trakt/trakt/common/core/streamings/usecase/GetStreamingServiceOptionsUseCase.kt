@@ -1,9 +1,12 @@
 package tv.trakt.trakt.common.core.streamings.usecase
 
+import timber.log.Timber
 import tv.trakt.trakt.common.Config
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.streamings.model.StreamingServiceOptions
 import tv.trakt.trakt.common.data.remote.StreamingRemoteSource
+import tv.trakt.trakt.common.helpers.extensions.recordError
+import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.streamings.StreamingSource
 import tv.trakt.trakt.common.model.streamings.fromDto
 
@@ -18,7 +21,18 @@ class GetStreamingServiceOptionsUseCase(
         return StreamingServiceOptions.build(
             countryCode = country,
             favorites = streamings?.favorites.orEmpty(),
-            sources = remoteSource.getStreamingSourcesForCountry(country).map { StreamingSource.fromDto(it) },
+            sources = loadSources(country),
         )
+    }
+
+    private suspend fun loadSources(country: String): List<StreamingSource> {
+        return try {
+            remoteSource.getStreamingSourcesForCountry(country).map { StreamingSource.fromDto(it) }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+            emptyList()
+        }
     }
 }
