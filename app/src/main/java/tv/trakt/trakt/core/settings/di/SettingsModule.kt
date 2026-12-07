@@ -42,6 +42,7 @@ import tv.trakt.trakt.core.settings.features.younify.usecases.RefreshYounifyData
 import tv.trakt.trakt.core.settings.features.younify.usecases.RefreshYounifyTokensUseCase
 import tv.trakt.trakt.core.settings.features.younify.usecases.UnlinkYounifyServiceUseCase
 import tv.trakt.trakt.core.settings.usecases.ClearSeasonalDiscoverCachesUseCase
+import tv.trakt.trakt.core.settings.usecases.GetStreamingSourcesByCountryUseCase
 import tv.trakt.trakt.core.settings.usecases.SeasonalThemeUseCase
 import tv.trakt.trakt.core.settings.usecases.ThemeModeUseCase
 import tv.trakt.trakt.core.settings.usecases.UpdateUserAvatarUseCase
@@ -66,6 +67,7 @@ internal val settingsDataModule = module {
 
 internal val settingsModule = module {
     factoryOf(::UpdateUserSettingsUseCase)
+    factoryOf(::GetStreamingSourcesByCountryUseCase)
 
     factory {
         EnableNotificationsUseCase(

@@ -13,6 +13,7 @@ import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingSpoiler
 import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingSpoilers.Episodes
 import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingSpoilers.Movies
 import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingSpoilers.Shows
+import org.openapitools.client.models.PutUsersSaveSettingsRequestBrowsingWatchnow
 import org.openapitools.client.models.PutUsersSaveSettingsRequestUser
 import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaType
@@ -197,6 +198,26 @@ class UserRemoteSource(
                         favorites = liked.map { it.slug },
                         disliked = disliked.map { it.slug },
                     ),
+                ),
+            ),
+        )
+
+        cacheMarkerProvider.invalidate()
+    }
+
+    suspend fun updateStreamingCountry(country: String) {
+        updateWatchnow(PutUsersSaveSettingsRequestBrowsingWatchnow(country = country))
+    }
+
+    suspend fun updateStreamingFavorites(favorites: List<String>) {
+        updateWatchnow(PutUsersSaveSettingsRequestBrowsingWatchnow(favorites = favorites))
+    }
+
+    private suspend fun updateWatchnow(watchnow: PutUsersSaveSettingsRequestBrowsingWatchnow) {
+        usersApi.putUsersSaveSettings(
+            putUsersSaveSettingsRequest = PutUsersSaveSettingsRequest(
+                browsing = PutUsersSaveSettingsRequestBrowsing(
+                    watchnow = watchnow,
                 ),
             ),
         )
