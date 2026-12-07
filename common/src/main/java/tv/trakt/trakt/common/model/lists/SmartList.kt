@@ -181,6 +181,8 @@ data class SmartListFilters(
     @Serializable(with = ImmutableListSerializer::class)
     val availability: ImmutableList<GlobalFilter.Availability>? = null,
     @Serializable(with = ImmutableListSerializer::class)
+    val streamingServices: ImmutableList<String>? = null,
+    @Serializable(with = ImmutableListSerializer::class)
     val years: ImmutableList<Int>? = null,
     @Serializable(with = ImmutableListSerializer::class)
     val ratings: ImmutableList<Int>? = null,
@@ -248,6 +250,9 @@ data class SmartListFilters(
     val countryTokens: List<String>
         get() = toExclusionTokens(countries, excludedCountries) { it }
 
+    val watchnowTokens: List<String>
+        get() = availability.orEmpty().map { it.slug } + streamingServices.orEmpty()
+
     fun toSummaryParts(
         resources: Resources,
         locale: Locale,
@@ -268,6 +273,7 @@ data class SmartListFilters(
             people.orEmpty().map { it.toSearchableLabel(::excluded) } +
             studios.orEmpty().map { it.toSearchableLabel(::excluded) } +
             availability.orEmpty().map { resources.getString(it.displayStringRes) } +
+            streamingServices.orEmpty().map { it.toSummaryTitleCase() } +
             awards.orEmpty().map { it.toSummaryTitleCase() }
 
         val ranges = listOfNotNull(
@@ -446,6 +452,10 @@ data class SmartListFilters(
                     .distinct()
                     .mapNotNull { GlobalFilter.Availability.fromSlug(it) }
                     .toImmutableList(),
+                streamingServices = filters.watchnow.orEmpty()
+                    .distinct()
+                    .filter { GlobalFilter.Availability.fromSlug(it) == null }
+                    .toImmutableList(),
                 years = filters.years.orEmpty().toImmutableList(),
                 ratings = filters.ratings.orEmpty().toImmutableList(),
                 runtimes = filters.runtimes.orEmpty().toImmutableList(),
@@ -502,6 +512,7 @@ data class SmartListFilters(
                 excludedCountries = filter.excludedCountries,
                 statuses = filter.statusesParam?.split(',')?.toImmutableList(),
                 availability = filter.availability,
+                streamingServices = filter.streamingServices,
                 years = filter.years?.toRange(),
                 ratings = filter.rating?.takeIf { it != 0 to 100 }?.toRange(),
                 runtimes = filter.runtime?.toRange(),

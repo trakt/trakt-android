@@ -37,6 +37,8 @@ import tv.trakt.trakt.common.model.globalfilter.GlobalFilterRuntime.Runtime120Pl
 import tv.trakt.trakt.common.model.lists.SmartListFilters
 import tv.trakt.trakt.core.filters.ColumnsSpacing
 import tv.trakt.trakt.core.filters.RowsSpacing
+import tv.trakt.trakt.core.filters.views.StreamingSelection
+import tv.trakt.trakt.core.filters.views.StreamingSimpleFilter
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownOption
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownView
 import tv.trakt.trakt.core.lists.features.smart.CreateSmartListState
@@ -192,44 +194,15 @@ private fun AvailabilityFilter(
     enabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val availabilityValue: DropdownOption<Availability?> =
-        state.filters.availability?.firstOrNull()?.let { availability ->
-            DropdownOption(
-                raw = availability,
-                displayString = stringResource(availability.displayStringRes),
-            )
-        } ?: DropdownOption(
-            raw = null,
-            displayString = stringResource(R.string.option_text_all),
-        )
-
-    val availabilityOptions = buildList<DropdownOption<Availability?>> {
-        add(
-            DropdownOption(null, stringResource(R.string.option_text_all)),
-        )
-        addAll(
-            Availability.entries
-                .map {
-                    DropdownOption(
-                        raw = it,
-                        displayString = stringResource(it.displayStringRes),
-                    )
-                },
-        )
-    }.toImmutableList()
-
-    DropdownView(
-        header = stringResource(R.string.header_streaming),
-        active = !state.filters.availability.isNullOrEmpty(),
-        value = availabilityValue,
-        options = availabilityOptions,
-        onOptionSelected = { option ->
+    StreamingSimpleFilter(
+        selection = StreamingSelection(
+            availability = state.filters.availability,
+            services = state.filters.streamingServices,
+        ),
+        options = state.streamingOptions,
+        onSelectionChange = {
             onUpdateFilter(
-                state.filters.copy(
-                    availability = option.raw
-                        ?.let { listOf(it) }
-                        ?.toImmutableList(),
-                ),
+                state.filters.copy(availability = it.availability, streamingServices = it.services),
                 true,
             )
         },

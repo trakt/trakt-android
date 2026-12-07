@@ -10,7 +10,7 @@ fun GlobalFilter.toApiParams(): Map<String, String> {
         "ratings" to rating?.let { "${it.first}-${it.second}" },
         "runtimes" to runtime?.let { "${it.first}-${it.second}" },
         "certifications" to certificationsParam,
-        "watchnow" to availability?.joinToList { it.slug },
+        "watchnow" to watchnowParam,
         "countries" to countriesParam,
         "statuses" to statusesParam,
         "ignore_watched" to hideWatched.takeIf { it }?.toString(),

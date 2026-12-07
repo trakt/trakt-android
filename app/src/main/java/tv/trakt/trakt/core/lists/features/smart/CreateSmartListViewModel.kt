@@ -10,11 +10,17 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import timber.log.Timber
+import tv.trakt.trakt.common.core.streamings.model.StreamingServiceOptions
+import tv.trakt.trakt.common.core.streamings.usecase.GetStreamingServiceOptionsUseCase
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.firebase.analytics.Analytics
@@ -45,6 +51,7 @@ internal class CreateSmartListViewModel(
     private val createSmartListUseCase: CreateSmartListUseCase,
     private val updateSmartListUseCase: UpdateSmartListUseCase,
     private val collectionStateProvider: CollectionStateProvider,
+    private val getStreamingServiceOptionsUseCase: GetStreamingServiceOptionsUseCase,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val destination = savedStateHandle.toRoute<CreateSmartListDestination>()
@@ -69,15 +76,39 @@ internal class CreateSmartListViewModel(
     private val successState = MutableStateFlow(initialState.success)
     private val awardCatalogState = MutableStateFlow(initialState.awardCatalog)
     private val languagesState = MutableStateFlow(initialState.languages)
+    private val streamingOptionsState = MutableStateFlow(initialState.streamingOptions)
 
     private var dataJob: Job? = null
     private var languagesJob: Job? = null
+    private var streamingOptionsJob: Job? = null
     private val awardCatalogJob = loadAwardCatalog()
 
     init {
         loadData()
         loadLanguages()
         observeCollection()
+        observeStreamingCountry()
+    }
+
+    private fun observeStreamingCountry() {
+        filtersState
+            .map { it.watchnowCountry }
+            .distinctUntilChanged()
+            .onEach(::loadStreamingOptions)
+            .launchIn(viewModelScope)
+    }
+
+    private fun loadStreamingOptions(countryCode: String?) {
+        streamingOptionsJob?.cancel()
+        streamingOptionsJob = viewModelScope.launch {
+            try {
+                streamingOptionsState.update { getStreamingServiceOptionsUseCase.getOptions(countryCode) }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
     }
 
     private fun loadAwardCatalog(): Job {
@@ -229,6 +260,7 @@ internal class CreateSmartListViewModel(
         collectionStateProvider.stateFlow,
         awardCatalogState,
         languagesState,
+        streamingOptionsState,
     ) { state ->
         CreateSmartListState(
             editList = editList,
@@ -243,6 +275,7 @@ internal class CreateSmartListViewModel(
             collection = state[6] as UserCollectionState,
             awardCatalog = state[7] as ImmutableList<AwardCeremony>,
             languages = state[8] as ImmutableList<SmartListLanguage>,
+            streamingOptions = state[9] as StreamingServiceOptions,
         )
     }.stateIn(
         scope = viewModelScope,

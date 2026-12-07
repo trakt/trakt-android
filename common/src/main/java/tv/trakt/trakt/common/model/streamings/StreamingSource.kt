@@ -12,6 +12,7 @@ data class StreamingSource(
     val name: String,
     val color: Color?,
     val images: Images,
+    val isPurchase: Boolean = false,
 ) {
     @Immutable
     data class Images(
@@ -31,5 +32,6 @@ fun Companion.fromDto(dto: StreamingSourceDto): StreamingSource {
             logo = dto.images.logo,
             channel = dto.images.channel,
         ),
+        isPurchase = dto.type?.value == "purchase",
     )
 }

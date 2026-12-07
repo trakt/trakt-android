@@ -28,6 +28,15 @@ class StreamingRemoteSource(
             .distinctBy { it.source }
     }
 
+    suspend fun getStreamingSourcesForCountry(countryCode: String): List<StreamingSourceDto> {
+        val response = api.getWatchnowSourcesCountry(countryCode)
+
+        return response.body()
+            .flatMap { it.values.flatten() }
+            .filter { it.source.isNotBlank() && it.linkCount > 0 }
+            .distinctBy { it.source }
+    }
+
     suspend fun getStreamingSourcesByCountry(): Map<String, List<StreamingSourceDto>> {
         val response = api.getWatchnowSourcesAll()
 

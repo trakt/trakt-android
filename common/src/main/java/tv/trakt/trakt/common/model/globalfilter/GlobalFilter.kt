@@ -29,6 +29,8 @@ data class GlobalFilter(
     @Serializable(with = ImmutableListSerializer::class)
     val availability: ImmutableList<Availability>? = null,
     @Serializable(with = ImmutableListSerializer::class)
+    val streamingServices: ImmutableList<String>? = null,
+    @Serializable(with = ImmutableListSerializer::class)
     val certification: ImmutableList<Certification>? = null,
     @Serializable(with = ImmutableListSerializer::class)
     val excludedCertifications: ImmutableList<Certification>? = null,
@@ -103,6 +105,7 @@ data class GlobalFilter(
     ) {
         MyFavorites("favorites", R.string.option_text_my_favorites),
         StreamingNow("subscriptions", R.string.option_text_streaming_now),
+        Free("free", R.string.list_title_streaming_free),
         AllDigitalReleases("any", R.string.option_text_all_digital_releases),
         ;
 
@@ -230,6 +233,11 @@ data class GlobalFilter(
     val genresParam: String?
         get() = toExclusionParam(includedGenres, allExcludedGenres) { it.slug }
 
+    val watchnowParam: String?
+        get() = (availability.orEmpty().map { it.slug } + streamingServices.orEmpty())
+            .takeIf { it.isNotEmpty() }
+            ?.joinToString(",")
+
     val certificationsParam: String?
         get() = toExclusionParam(certification, excludedCertifications) { it.slug }
 
@@ -253,6 +261,7 @@ data class GlobalFilter(
             years != null ||
             runtime != null ||
             availability != null ||
+            streamingServices != null ||
             certification != null ||
             region != null ||
             countries != null ||
@@ -270,6 +279,7 @@ data class GlobalFilter(
             years != null ||
             runtime != null ||
             availability != null ||
+            streamingServices != null ||
             certification != null ||
             region != null ||
             countries != null ||

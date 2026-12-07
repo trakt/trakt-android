@@ -3,6 +3,7 @@ package tv.trakt.trakt.core.lists.features.smart
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import tv.trakt.trakt.common.core.streamings.model.StreamingServiceOptions
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.model.lists.AwardCeremony
@@ -24,6 +25,7 @@ internal data class CreateSmartListState(
     val creating: LoadingState = LoadingState.Idle,
     val loading: LoadingState = LoadingState.Idle,
     val error: Exception? = null,
+    val streamingOptions: StreamingServiceOptions = StreamingServiceOptions(),
     val success: Boolean = false,
 ) {
     fun hasChanges(name: String): Boolean {

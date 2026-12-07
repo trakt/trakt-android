@@ -206,9 +206,10 @@ private class RecipeBuilder(
         return includeRow(
             key = "watchnow",
             labelRes = R.string.header_streaming,
-            values = filters.availability.orEmpty()
-                .map { resources.getString(it.displayStringRes) }
-                .toValues(excluded = false),
+            values = (
+                filters.availability.orEmpty().map { resources.getString(it.displayStringRes) } +
+                    filters.streamingServices.orEmpty().map { it.toSummaryTitleCase() }
+            ).toValues(excluded = false),
             details = listOfNotNull(country),
         )
     }
