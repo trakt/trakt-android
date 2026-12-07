@@ -100,6 +100,7 @@ internal fun EpisodeDetailsTitleBar(
                         .size(12.dp)
                         .graphicsLayer {
                             translationX = -2.dp.toPx()
+                            translationY = 0.5.dp.toPx()
                         },
                 )
             },
