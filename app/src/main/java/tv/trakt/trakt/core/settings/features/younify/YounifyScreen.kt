@@ -483,7 +483,7 @@ private fun TitleBar(
                 contentDescription = null,
             )
             TraktHeader(
-                title = stringResource(R.string.text_automatic_tracking),
+                title = stringResource(R.string.header_streaming_sync),
             )
         }
 

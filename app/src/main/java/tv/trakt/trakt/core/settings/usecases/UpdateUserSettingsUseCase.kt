@@ -72,6 +72,20 @@ internal class UpdateUserSettingsUseCase(
         }
     }
 
+    suspend fun updateStreamingCountry(country: String) {
+        remoteSource.updateStreamingCountry(country)
+        remoteSource.getProfile().let {
+            sessionManager.saveProfile(it)
+        }
+    }
+
+    suspend fun updateStreamingFavorites(favorites: List<String>) {
+        remoteSource.updateStreamingFavorites(favorites)
+        remoteSource.getProfile().let {
+            sessionManager.saveProfile(it)
+        }
+    }
+
     suspend fun updatePrivateAccount(enabled: Boolean) {
         remoteSource.updatePrivateAccount(enabled)
         remoteSource.getProfile().let {

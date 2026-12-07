@@ -101,8 +101,8 @@ internal fun NavGraphBuilder.settingsScreen(
     }
 
     composable<StreamingSettingsDestination> {
-        koinViewModel<StreamingSettingsViewModel>()
         StreamingSettingsScreen(
+            viewModel = koinViewModel<StreamingSettingsViewModel>(),
             onNavigateYounify = onNavigateYounify,
             onNavigateBack = onNavigateBack,
         )
