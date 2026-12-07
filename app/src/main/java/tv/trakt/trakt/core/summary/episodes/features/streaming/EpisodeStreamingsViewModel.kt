@@ -27,7 +27,7 @@ import tv.trakt.trakt.common.model.streamings.StreamingService
 
 internal class EpisodeStreamingsViewModel(
     private val show: Show,
-    private val episode: Episode,
+    episode: Episode,
     private val sessionManager: SessionManager,
     private val getStreamingsUseCase: GetStreamingsUseCase,
     private val analytics: Analytics,
@@ -38,12 +38,16 @@ internal class EpisodeStreamingsViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
 
+    private var episode = episode
+    private var loadJob: Job? = null
+
     init {
         loadData()
     }
 
     private fun loadData() {
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             try {
                 loadingState.update { Loading }
 
@@ -73,6 +77,16 @@ internal class EpisodeStreamingsViewModel(
                 loadingState.update { Done }
             }
         }
+    }
+
+    fun setEpisode(episode: Episode) {
+        if (episode.ids.trakt == this.episode.ids.trakt) {
+            return
+        }
+        this.episode = episode
+        itemsState.update { null }
+        errorState.update { null }
+        loadData()
     }
 
     fun logStreamOn(service: StreamingService) {

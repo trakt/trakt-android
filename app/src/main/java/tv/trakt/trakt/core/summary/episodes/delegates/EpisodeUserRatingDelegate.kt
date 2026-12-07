@@ -33,7 +33,7 @@ internal class EpisodeUserRatingDelegate private constructor(
     private val userRatingState = MutableStateFlow<UserRatingsState?>(null)
 
     private var loadJob: Job? = null
-    private var ratingJob: Job? = null
+    private val ratingJobs = mutableMapOf<TraktId, Job>()
 
     val userRating = userRatingState.asStateFlow()
 
@@ -91,8 +91,8 @@ internal class EpisodeUserRatingDelegate private constructor(
 
     fun addRating(newRating: Int) {
         val mediaId = episodeId()
-        ratingJob?.cancel()
-        ratingJob = scope.launch {
+        ratingJobs[mediaId]?.cancel()
+        ratingJobs[mediaId] = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
@@ -127,8 +127,8 @@ internal class EpisodeUserRatingDelegate private constructor(
 
     fun removeRating() {
         val mediaId = episodeId()
-        ratingJob?.cancel()
-        ratingJob = scope.launch {
+        ratingJobs[mediaId]?.cancel()
+        ratingJobs[mediaId] = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }

@@ -91,6 +91,7 @@ import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonState
 import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonViewModel
 import tv.trakt.trakt.core.summary.episodes.features.season.rememberEpisodeSeasonSheetState
 import tv.trakt.trakt.core.summary.episodes.features.streaming.EpisodeStreamingsView
+import tv.trakt.trakt.core.summary.episodes.features.streaming.EpisodeStreamingsViewModel
 import tv.trakt.trakt.core.summary.episodes.model.EpisodeDetailsMode
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonEpisodesSection
@@ -675,16 +676,15 @@ internal fun EpisodeDetailsContent(
 
                             if (isReleased && state.user != null) {
                                 item(key = "streamings_${state.episode.ids.trakt.value}") {
-                                    val streamingsKey = remember(state.episode.ids.trakt) {
-                                        "episode_streamings_${state.episode.ids.trakt.value}"
+                                    val streamingsViewModel: EpisodeStreamingsViewModel = koinViewModel(
+                                        key = "episode_streamings",
+                                        parameters = { parametersOf(state.show, state.episode) },
+                                    )
+                                    LaunchedEffect(streamingsViewModel, state.episode) {
+                                        streamingsViewModel.setEpisode(state.episode)
                                     }
                                     EpisodeStreamingsView(
-                                        viewModel = koinViewModel(
-                                            key = streamingsKey,
-                                            parameters = {
-                                                parametersOf(state.show, state.episode)
-                                            },
-                                        ),
+                                        viewModel = streamingsViewModel,
                                         headerPadding = sectionPadding,
                                         contentPadding = sectionPadding,
                                         onAllStreamingsClick = { onAllStreamingsClick?.invoke() },
