@@ -61,7 +61,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(FlowPreview::class)
 @Suppress("UNCHECKED_CAST")
 internal class MediaCommentsViewModel(
-    private val media: CommentsMedia,
+    media: CommentsMedia,
     private val sessionManager: SessionManager,
     private val getFilterUseCase: GetCommentsFilterUseCase,
     private val getLanguageUseCase: GetCommentsLanguageUseCase,
@@ -76,6 +76,7 @@ internal class MediaCommentsViewModel(
     private val initialState = MediaCommentsState(media = media)
     private val origin = ChangeOrigin.unique()
 
+    private val mediaState = MutableStateFlow(media)
     private val itemsState = MutableStateFlow(initialState.items)
     private val filterState = MutableStateFlow(initialState.filter)
     private val languageState = MutableStateFlow(initialState.language)
@@ -95,7 +96,7 @@ internal class MediaCommentsViewModel(
         origin = origin,
     )
 
-    private var repliesJob: Job? = null
+    private var loadJob: Job? = null
 
     init {
         loadData()
@@ -130,7 +131,8 @@ internal class MediaCommentsViewModel(
     }
 
     private fun loadData() {
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             try {
                 loadingState.update { Loading }
 
@@ -172,7 +174,7 @@ internal class MediaCommentsViewModel(
         val filter = loadFilter()
         val language = loadLanguage()
 
-        return when (media) {
+        return when (val media = mediaState.value) {
             is CommentsMedia.ForMovie -> getCommentsUseCase.getMovieComments(
                 movieId = media.movie.ids.trakt,
                 user = user,
@@ -266,15 +268,27 @@ internal class MediaCommentsViewModel(
         }
     }
 
+    fun setMedia(media: CommentsMedia) {
+        if (media == mediaState.value) {
+            return
+        }
+        mediaState.update { media }
+        itemsState.update { null }
+        repliesState.update { initialState.replies }
+        repliesLoadingState.update { initialState.repliesLoading }
+        errorState.update { null }
+        loadData()
+    }
+
     fun loadReplies(commentId: Int) {
-        if (repliesJob?.isActive == true) {
+        if (commentId in repliesLoadingState.value) {
             return
         }
         if (repliesState.value.containsKey(commentId)) {
             repliesState.update { (it - commentId).toImmutableMap() }
             return
         }
-        repliesJob = viewModelScope.launch {
+        viewModelScope.launch {
             try {
                 repliesLoadingState.update { (it + commentId).toImmutableSet() }
                 val replies = getCommentRepliesUseCase.getCommentReplies(commentId)
@@ -329,6 +343,7 @@ internal class MediaCommentsViewModel(
     }
 
     val state = combine(
+        mediaState,
         itemsState,
         filterState,
         languageState,
@@ -343,19 +358,19 @@ internal class MediaCommentsViewModel(
         repliesLoadingState,
     ) { state ->
         MediaCommentsState(
-            media = media,
-            items = state[0] as ImmutableList<Comment>?,
-            filter = state[1] as CommentsFilter,
-            language = state[2] as String?,
-            reactions = state[3] as ImmutableMap<Int, ReactionsSummary>?,
-            userReactions = state[4] as ImmutableMap<Int, Reaction?>?,
-            loading = state[5] as LoadingState,
-            user = state[6] as User?,
-            error = state[7] as Exception?,
-            collapsed = state[8] as Boolean,
-            translations = state[9] as CommentTranslations,
-            replies = state[10] as ImmutableMap<Int, ImmutableList<Comment>>,
-            repliesLoading = state[11] as ImmutableSet<Int>,
+            media = state[0] as CommentsMedia,
+            items = state[1] as ImmutableList<Comment>?,
+            filter = state[2] as CommentsFilter,
+            language = state[3] as String?,
+            reactions = state[4] as ImmutableMap<Int, ReactionsSummary>?,
+            userReactions = state[5] as ImmutableMap<Int, Reaction?>?,
+            loading = state[6] as LoadingState,
+            user = state[7] as User?,
+            error = state[8] as Exception?,
+            collapsed = state[9] as Boolean,
+            translations = state[10] as CommentTranslations,
+            replies = state[11] as ImmutableMap<Int, ImmutableList<Comment>>,
+            repliesLoading = state[12] as ImmutableSet<Int>,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -104,6 +104,7 @@ internal class EpisodeTabsDelegate private constructor(
 
     private fun loadAdjacentEpisodes(seasonEpisode: SeasonEpisode) {
         adjacentJob?.cancel()
+        adjacentState.update { AdjacentEpisodes() }
         adjacentJob = scope.launch {
             try {
                 val episodes = getSeasonEpisodes(seasonEpisode.season)

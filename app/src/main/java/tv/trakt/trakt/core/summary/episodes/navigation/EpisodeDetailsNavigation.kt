@@ -31,7 +31,7 @@ internal fun SavedStateHandle.setEpisodeDetails(episode: Episode) {
 
 internal fun NavGraphBuilder.episodeDetailsScreen(
     onShowClick: ((Show) -> Unit),
-    onPersonClick: ((Show, Episode, Person, PersonCreditsRole) -> Unit),
+    onPersonClick: ((Show, Episode, Person, PersonCreditsRole?) -> Unit),
     onNavigateToHistory: (Show, Episode, Int) -> Unit,
     onNavigateToAllStreamings: (Show, Episode) -> Unit,
     onNavigateToUser: (User) -> Unit,

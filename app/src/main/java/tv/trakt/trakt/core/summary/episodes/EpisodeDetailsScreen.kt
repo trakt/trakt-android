@@ -120,7 +120,7 @@ internal fun EpisodeDetailsScreen(
     modifier: Modifier = Modifier,
     viewModel: EpisodeDetailsViewModel,
     onShowClick: ((Show) -> Unit),
-    onPersonClick: ((Show, Episode, Person, PersonCreditsRole) -> Unit),
+    onPersonClick: ((Show, Episode, Person, PersonCreditsRole?) -> Unit),
     onNavigateToHistory: (Show, Episode, Int) -> Unit,
     onNavigateToAllStreamings: (Show, Episode) -> Unit,
     onNavigateToUser: (User) -> Unit,
@@ -150,16 +150,17 @@ internal fun EpisodeDetailsScreen(
         }
     }
 
-    val commentsKey = remember(state.episode?.ids?.trakt) {
-        "episode_comments_${state.episode?.ids?.trakt?.value}"
+    val commentsMedia = state.show?.let { show ->
+        state.episode?.let { episode -> CommentsMedia.ForEpisode(show, episode) }
     }
-    val commentsViewModel: MediaCommentsViewModel? = state.show?.let { show ->
-        state.episode?.let { episode ->
-            koinViewModel(
-                key = commentsKey,
-                parameters = { parametersOf(CommentsMedia.ForEpisode(show, episode)) },
-            )
-        }
+    val commentsViewModel: MediaCommentsViewModel? = commentsMedia?.let { media ->
+        koinViewModel(
+            key = "episode_comments",
+            parameters = { parametersOf(media) },
+        )
+    }
+    LaunchedEffect(commentsViewModel, commentsMedia) {
+        commentsMedia?.let { commentsViewModel?.setMedia(it) }
     }
     val commentsState = commentsViewModel?.state?.collectAsStateWithLifecycle()?.value
     val reviewsSheetState = rememberEpisodeReviewsSheetState()
@@ -461,7 +462,7 @@ internal fun EpisodeDetailsContent(
     onSocialActivityClick: (() -> Unit)? = null,
     onMoreClick: (() -> Unit)? = null,
     onWatchedClick: (() -> Unit)? = null,
-    onPersonClick: ((Person, PersonCreditsRole) -> Unit)? = null,
+    onPersonClick: ((Person, PersonCreditsRole?) -> Unit)? = null,
     onRatingClick: ((Int) -> Unit)? = null,
     onRatingRemoveClick: (() -> Unit)? = null,
     onAllStreamingsClick: (() -> Unit)? = null,
@@ -706,9 +707,7 @@ internal fun EpisodeDetailsContent(
                                 spoilerHidden = false,
                                 searchState = peopleSearchState,
                                 onModeClick = { onPeopleModeClick?.invoke(it) },
-                                onPersonClick = { person, role ->
-                                    onPersonClick?.invoke(person, role ?: PersonCreditsRole.Acting)
-                                },
+                                onPersonClick = { person, role -> onPersonClick?.invoke(person, role) },
                             )
                         }
 
