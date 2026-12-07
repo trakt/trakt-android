@@ -1,6 +1,7 @@
 package tv.trakt.trakt.core.summary.ui.header
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
@@ -14,6 +15,7 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -30,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.helpers.coil.withFallback
@@ -56,11 +59,17 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val SwipeThreshold = 48.dp
 private val EpisodeArrowIconSize = 18.dp
+private val EpisodeArrowTouchWidth = 72.dp
+private val EpisodeArrowTouchHeight = 32.dp
+private val EpisodeArrowIconInset = (EpisodeArrowTouchHeight - EpisodeArrowIconSize) / 2
 private val SwipeRevealDistance = EpisodeArrowIconSize + 8.dp
 private val SwipeMaxTravel = SwipeRevealDistance + 20.dp
 private val SwipeChevronShift = 8.dp
+private val SwipeHintOffset = 24.dp
 private const val SWIPE_BLOCKED_TRAVEL = 0.3F
 private const val SWIPE_RESISTANCE_BLOCKED = 0.1F
+private const val SWIPE_HINT_DELAY_MS = 500L
+private const val SWIPE_HINT_DURATION_MS = 1500
 
 @Composable
 internal fun EpisodeDetailsTitleBar(
@@ -138,6 +147,8 @@ internal fun EpisodeDetailsHeader(
     modifier: Modifier = Modifier,
     onPreviousClick: (() -> Unit)? = null,
     onNextClick: (() -> Unit)? = null,
+    swipeHint: Boolean = false,
+    onSwipeHintShown: () -> Unit = {},
 ) {
     val isReleased = episode.rememberReleased()
 
@@ -146,6 +157,8 @@ internal fun EpisodeDetailsHeader(
             EpisodeSwipeBox(
                 onPreviousClick = onPreviousClick,
                 onNextClick = onNextClick,
+                swipeHint = swipeHint,
+                onSwipeHintShown = onSwipeHintShown,
             ) {
                 DetailsHeaderPosterHorizontal(
                     imageUrl = when {
@@ -229,6 +242,8 @@ internal fun EpisodeDetailsHeader(
 private fun EpisodeSwipeBox(
     onPreviousClick: (() -> Unit)?,
     onNextClick: (() -> Unit)?,
+    swipeHint: Boolean,
+    onSwipeHintShown: () -> Unit,
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -239,6 +254,31 @@ private fun EpisodeSwipeBox(
     val currentPrevious by rememberUpdatedState(onPreviousClick)
     val currentNext by rememberUpdatedState(onNextClick)
     val offset = remember { Animatable(0F) }
+    val hasAdjacent = onPreviousClick != null || onNextClick != null
+
+    LaunchedEffect(swipeHint, hasAdjacent) {
+        if (!swipeHint || !hasAdjacent) return@LaunchedEffect
+
+        delay(SWIPE_HINT_DELAY_MS)
+        if (offset.value != 0F) return@LaunchedEffect
+
+        val hint = with(density) { SwipeHintOffset.toPx() }
+        val first = if (currentNext != null) -hint else hint
+        val bothSides = currentPrevious != null && currentNext != null
+        try {
+            offset.animateTo(
+                targetValue = 0F,
+                animationSpec = keyframes {
+                    durationMillis = SWIPE_HINT_DURATION_MS
+                    first at 220
+                    if (bothSides) -first * 0.8F at 520
+                    first * 0.3F at 780
+                },
+            )
+        } finally {
+            onSwipeHintShown()
+        }
+    }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -365,9 +405,9 @@ private fun EpisodeArrow(
     modifier: Modifier = Modifier,
 ) {
     Box(
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.CenterStart,
         modifier = modifier
-            .size(32.dp)
+            .size(width = EpisodeArrowTouchWidth, height = EpisodeArrowTouchHeight)
             .alpha(if (onClick != null) 1F else 0F)
             .onClick(enabled = onClick != null, onClick = { onClick?.invoke() }),
     ) {
@@ -375,7 +415,9 @@ private fun EpisodeArrow(
             painter = painterResource(R.drawable.ic_chevron_right),
             tint = TraktTheme.colors.textPrimary,
             contentDescription = null,
-            modifier = Modifier.size(EpisodeArrowIconSize),
+            modifier = Modifier
+                .padding(start = EpisodeArrowIconInset)
+                .size(EpisodeArrowIconSize),
         )
     }
 }

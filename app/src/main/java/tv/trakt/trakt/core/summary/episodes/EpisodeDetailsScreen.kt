@@ -93,6 +93,7 @@ import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonViewMod
 import tv.trakt.trakt.core.summary.episodes.features.season.rememberEpisodeSeasonSheetState
 import tv.trakt.trakt.core.summary.episodes.features.streaming.EpisodeStreamingsView
 import tv.trakt.trakt.core.summary.episodes.features.streaming.EpisodeStreamingsViewModel
+import tv.trakt.trakt.core.summary.episodes.features.swipehint.EpisodeSwipeHintViewModel
 import tv.trakt.trakt.core.summary.episodes.model.EpisodeDetailsMode
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonEpisodesSection
@@ -121,6 +122,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 internal fun EpisodeDetailsScreen(
     modifier: Modifier = Modifier,
     viewModel: EpisodeDetailsViewModel,
+    swipeHintViewModel: EpisodeSwipeHintViewModel = koinViewModel(),
     onShowClick: ((Show) -> Unit),
     onPersonClick: ((Show, Episode, Person, PersonCreditsRole?) -> Unit),
     onNavigateToHistory: (Show, Episode, Int) -> Unit,
@@ -135,6 +137,7 @@ internal fun EpisodeDetailsScreen(
     val localRateVisibility = LocalRatePromptVisibility.current
 
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val swipeHint by swipeHintViewModel.state.collectAsStateWithLifecycle()
 
     val scope = rememberCoroutineScope()
     var contextSheet by remember { mutableStateOf(false) }
@@ -191,6 +194,8 @@ internal fun EpisodeDetailsScreen(
         onEpisodeClick = viewModel::selectEpisode,
         onPreviousEpisodeClick = state.adjacentEpisodes.previous?.let { { viewModel.selectEpisode(it) } },
         onNextEpisodeClick = state.adjacentEpisodes.next?.let { { viewModel.selectEpisode(it) } },
+        swipeHint = swipeHint,
+        onSwipeHintShown = swipeHintViewModel::dismissHint,
         onModeClick = viewModel::setMode,
         onPeopleModeClick = viewModel::setPeopleMode,
         episodesContent = seasonViewModel?.let { vm ->
@@ -461,6 +466,8 @@ internal fun EpisodeDetailsContent(
     onEpisodeClick: ((Episode) -> Unit)? = null,
     onPreviousEpisodeClick: (() -> Unit)? = null,
     onNextEpisodeClick: (() -> Unit)? = null,
+    swipeHint: Boolean = false,
+    onSwipeHintShown: (() -> Unit)? = null,
     onModeClick: ((EpisodeDetailsMode) -> Unit)? = null,
     onPeopleModeClick: ((PeopleMode) -> Unit)? = null,
     episodesContent: (LazyListScope.() -> Unit)? = null,
@@ -564,6 +571,8 @@ internal fun EpisodeDetailsContent(
                         onWatchedClick = onWatchedClick ?: {},
                         onPreviousClick = onPreviousEpisodeClick,
                         onNextClick = onNextEpisodeClick,
+                        swipeHint = swipeHint && !state.loading.isLoading,
+                        onSwipeHintShown = onSwipeHintShown ?: {},
                         modifier = Modifier
                             .align(Center)
                             .alpha(ratingAlphaMask),

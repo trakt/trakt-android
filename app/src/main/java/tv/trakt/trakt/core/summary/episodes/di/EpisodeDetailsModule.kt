@@ -3,9 +3,11 @@ package tv.trakt.trakt.core.summary.episodes.di
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
+import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.main.di.MAIN_PREFERENCES
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsViewModel
 import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeTabsDelegate
 import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeUserRatingDelegate
@@ -17,6 +19,8 @@ import tv.trakt.trakt.core.summary.episodes.features.season.usecases.GetEpisodeS
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.HasSkippedEpisodesUseCase
 import tv.trakt.trakt.core.summary.episodes.features.socials.GetEpisodeSocialsUseCase
 import tv.trakt.trakt.core.summary.episodes.features.streaming.EpisodeStreamingsViewModel
+import tv.trakt.trakt.core.summary.episodes.features.swipehint.EpisodeSwipeHintViewModel
+import tv.trakt.trakt.core.summary.episodes.usecases.EpisodeSwipeHintUseCase
 import tv.trakt.trakt.core.summary.episodes.usecases.GetEpisodeDetailsUseCase
 import tv.trakt.trakt.core.summary.episodes.usecases.GetEpisodeRatingsUseCase
 
@@ -29,9 +33,16 @@ internal val episodeDetailsModule = module {
     factoryOf(::GetEpisodeStatsUseCase)
     factoryOf(::GetEpisodeSocialsUseCase)
 
+    factory {
+        EpisodeSwipeHintUseCase(
+            dataStore = get(named(MAIN_PREFERENCES)),
+        )
+    }
+
     factoryOf(EpisodeUserRatingDelegate::Factory)
     factoryOf(EpisodeTabsDelegate::Factory)
     viewModelOf(::EpisodeDetailsViewModel)
+    viewModelOf(::EpisodeSwipeHintViewModel)
 
     viewModel { (show: Show, episode: Episode) ->
         EpisodeSeasonViewModel(
