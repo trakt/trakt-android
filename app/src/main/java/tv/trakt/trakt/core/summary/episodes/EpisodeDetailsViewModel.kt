@@ -261,18 +261,8 @@ internal class EpisodeDetailsViewModel(
                     loadProgressUseCase.loadShowsProgress()
                 }
 
-                val progress = loadProgressUseCase.loadLocalShows()
-                    .firstOrNull {
-                        it.showId == showId
-                    }?.seasons?.firstOrNull {
-                        it.number == seasonEpisode.season
-                    }?.episodes?.firstOrNull {
-                        it.id == episodeId
-                    }
-
-                episodeProgressState.update {
-                    EpisodeDetailsState.ProgressState(plays = progress?.plays?.size)
-                }
+                val plays = loadProgressUseCase.loadLocalShows().playsOf(seasonEpisode, episodeId)
+                episodeProgressState.update { EpisodeDetailsState.ProgressState(plays = plays) }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     if (!ignoreErrors) {
@@ -360,7 +350,7 @@ internal class EpisodeDetailsViewModel(
             }
 
             try {
-                loadingProgressState.update { Loading }
+                setProgressLoading(targetId, Loading)
 
                 checkInManager.startEpisode(
                     showId = showId,
@@ -381,7 +371,7 @@ internal class EpisodeDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgressState.update { Done }
+                setProgressLoading(targetId, Done)
             }
         }
     }
@@ -399,7 +389,7 @@ internal class EpisodeDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgressState.update { Loading }
+                setProgressLoading(targetId, Loading)
 
                 val response = updateHistoryUseCase.addToHistory(
                     episodeId = targetId,
@@ -424,7 +414,7 @@ internal class EpisodeDetailsViewModel(
                     Timber.d(error, "Failed to add movie to history")
                 }
             } finally {
-                loadingProgressState.update { Done }
+                setProgressLoading(targetId, Done)
             }
         }
     }
@@ -439,7 +429,7 @@ internal class EpisodeDetailsViewModel(
                 return@launch
             }
             try {
-                loadingProgressState.update { Loading }
+                setProgressLoading(targetId, Loading)
 
                 updateHistoryUseCase.removeEpisodeFromHistory(
                     episodeId = targetId.value,
@@ -461,9 +451,16 @@ internal class EpisodeDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgressState.update { Done }
+                setProgressLoading(targetId, Done)
             }
         }
+    }
+
+    private fun setProgressLoading(
+        targetId: TraktId,
+        loading: LoadingState,
+    ) {
+        if (targetId == episodeId) loadingProgressState.update { loading }
     }
 
     private fun updatePlays(

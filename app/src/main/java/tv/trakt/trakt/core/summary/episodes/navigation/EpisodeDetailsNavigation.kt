@@ -1,9 +1,15 @@
 package tv.trakt.trakt.core.summary.episodes.navigation
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.model.Episode
@@ -13,6 +19,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsScreen
+import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsViewModel
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 
 @Serializable
@@ -38,9 +45,18 @@ internal fun NavGraphBuilder.episodeDetailsScreen(
     onNavigateBack: () -> Unit,
     onNavigateToList: (CustomList) -> Unit,
 ) {
-    composable<EpisodeDetailsDestination> {
+    composable<EpisodeDetailsDestination> { entry ->
+        val viewModel: EpisodeDetailsViewModel = koinViewModel()
+        val episode by remember(viewModel) {
+            viewModel.state.map { it.episode }.distinctUntilChanged()
+        }.collectAsStateWithLifecycle(null)
+
+        LaunchedEffect(episode?.ids?.trakt) {
+            episode?.let { entry.savedStateHandle.setEpisodeDetails(it) }
+        }
+
         EpisodeDetailsScreen(
-            viewModel = koinViewModel(),
+            viewModel = viewModel,
             onShowClick = onShowClick,
             onPersonClick = onPersonClick,
             onNavigateToHistory = onNavigateToHistory,
@@ -70,8 +86,9 @@ internal fun NavController.navigateToEpisode(
     episodeSeason: Int,
     episodeNumber: Int,
 ) {
-    val currentShowId = currentBackStackEntry?.arguments?.getInt("showId")
-    val currentEpisodeId = currentBackStackEntry?.arguments?.getInt("episodeId")
+    val entry = currentBackStackEntry
+    val currentShowId = entry?.arguments?.getInt("showId")
+    val currentEpisodeId = entry?.savedStateHandle?.get<Int>(EpisodeDetailsDestination::episodeId.name)
     if (currentShowId == showId.value && currentEpisodeId == episodeId.value) {
         // Already on the episode details screen.
         return
