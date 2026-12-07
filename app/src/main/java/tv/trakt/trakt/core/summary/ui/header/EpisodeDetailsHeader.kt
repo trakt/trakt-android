@@ -182,7 +182,7 @@ internal fun EpisodeDetailsHeader(
                         R.string.text_season_episode_number,
                         episode.season,
                         episode.number,
-                    ).replace("•", " • "),
+                    ).replace("•", " · "),
                     modifier = Modifier.weight(1F, fill = false),
                 )
                 EpisodeArrow(

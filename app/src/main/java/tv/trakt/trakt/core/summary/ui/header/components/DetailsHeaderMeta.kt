@@ -38,7 +38,7 @@ internal fun DetailsHeaderMeta(
     certification: String? = null,
     onInfoClick: (() -> Unit)? = null,
 ) {
-    val genresText = genres.take(2)
+    val genresText = genres.take(1)
         .map { stringResource(it.displayStringRes) }
         .joinToString(", ")
 
@@ -98,7 +98,7 @@ private fun MetaText(text: String) {
 @Composable
 private fun DotSeparator() {
     Text(
-        text = "  •  ",
+        text = " • ",
         color = TraktTheme.colors.textSecondary,
         style = TraktTheme.typography.paragraphSmaller,
         modifier = Modifier.padding(horizontal = 1.dp),
