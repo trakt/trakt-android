@@ -42,6 +42,8 @@ import tv.trakt.trakt.common.model.lists.SmartListFilters
 import tv.trakt.trakt.core.filters.ColumnsSpacing
 import tv.trakt.trakt.core.filters.RowsSpacing
 import tv.trakt.trakt.core.filters.views.ParentalGuideFilters
+import tv.trakt.trakt.core.filters.views.StreamingAdvancedFilter
+import tv.trakt.trakt.core.filters.views.StreamingSelection
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownExclusion
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownMultiView
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownOption
@@ -392,50 +394,15 @@ private fun AvailabilityFilter(
     enabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val availabilityValues: List<DropdownOption<Availability?>> =
-        when (val availability = state.filters.availability) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> availability.map {
-                DropdownOption(
-                    raw = it,
-                    displayString = stringResource(it.displayStringRes),
-                )
-            }
-        }
-
-    val availabilityOptions = buildList<DropdownOption<Availability?>> {
-        add(DropdownOption(null, stringResource(R.string.option_text_all)))
-        addAll(
-            Availability.entries
-                .map {
-                    DropdownOption(
-                        raw = it,
-                        displayString = stringResource(it.displayStringRes),
-                    )
-                },
-        )
-    }.toImmutableList()
-
-    DropdownMultiView(
-        header = stringResource(R.string.header_streaming),
-        active = !state.filters.availability.isNullOrEmpty(),
-        values = remember(state.filters.availability) {
-            availabilityValues.toImmutableList()
-        },
-        options = availabilityOptions,
-        onOptionsSelected = { options ->
+    StreamingAdvancedFilter(
+        selection = StreamingSelection(
+            availability = state.filters.availability,
+            services = state.filters.streamingServices,
+        ),
+        options = state.streamingOptions,
+        onSelectionChange = {
             onUpdateFilter(
-                state.filters.copy(
-                    availability = options
-                        .mapNotNull { it.raw }
-                        .takeIf { it.isNotEmpty() }
-                        ?.toImmutableList(),
-                ),
+                state.filters.copy(availability = it.availability, streamingServices = it.services),
                 true,
             )
         },

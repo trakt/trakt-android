@@ -321,7 +321,7 @@ private fun SmartListFilters.fitsSimpleView(): Boolean {
     if (unsupported.any { !it.isNullOrEmpty() }) return false
     if (genresMatchAll || hasMoreFilters || hasAwardFilters) return false
     if (genres.orEmpty().size > 1) return false
-    if (availability.orEmpty().size > 1) return false
+    if (availability.orEmpty().size + (if (streamingServices.isNullOrEmpty()) 0 else 1) > 1) return false
     if (ratings.orEmpty().size > 2) return false
 
     val certification = certifications.orEmpty()

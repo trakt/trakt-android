@@ -12,7 +12,7 @@ private val filterKeys: List<Pair<String, (GlobalFilter) -> Any?>> = listOf(
     "genres" to GlobalFilter::genresParam,
     "years" to GlobalFilter::years,
     "runtimes" to GlobalFilter::runtime,
-    "watchnow" to GlobalFilter::availability,
+    "watchnow" to GlobalFilter::watchnowParam,
     "certifications" to GlobalFilter::certificationsParam,
     "countries" to GlobalFilter::countriesParam,
     "statuses" to GlobalFilter::statusesParam,

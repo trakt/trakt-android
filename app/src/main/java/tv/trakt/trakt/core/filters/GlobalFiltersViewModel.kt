@@ -14,8 +14,13 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
+import tv.trakt.trakt.common.core.streamings.model.StreamingServiceOptions
+import tv.trakt.trakt.common.core.streamings.usecase.GetStreamingServiceOptionsUseCase
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.helpers.extensions.recordError
+import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilterMode
@@ -29,6 +34,7 @@ internal class GlobalFiltersViewModel(
     private val options: GlobalFiltersOptions,
     private val filterManager: GlobalFilterManager,
     private val sessionManager: SessionManager,
+    private val getStreamingServiceOptionsUseCase: GetStreamingServiceOptionsUseCase,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val initialState = GlobalFiltersState(
@@ -40,9 +46,23 @@ internal class GlobalFiltersViewModel(
     private val filterState = MutableStateFlow(initialState.filter)
     private val parentalGuideExpandedState = MutableStateFlow(initialState.parentalGuideExpanded)
     private val likedGenresState = MutableStateFlow(initialState.likedGenres)
+    private val streamingOptionsState = MutableStateFlow(initialState.streamingOptions)
 
     init {
         observeLikedGenres()
+        loadStreamingOptions()
+    }
+
+    private fun loadStreamingOptions() {
+        viewModelScope.launch {
+            try {
+                streamingOptionsState.update { getStreamingServiceOptionsUseCase.getOptions() }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
     }
 
     private fun observeLikedGenres() {
@@ -114,12 +134,14 @@ internal class GlobalFiltersViewModel(
         modeState,
         parentalGuideExpandedState,
         likedGenresState,
+        streamingOptionsState,
     ) { state ->
         GlobalFiltersState(
             filter = state[0] as GlobalFilter,
             mode = state[1] as GlobalFilterMode?,
             parentalGuideExpanded = state[2] as Boolean,
             likedGenres = state[3] as ImmutableList<MediaGenre>?,
+            streamingOptions = state[4] as StreamingServiceOptions,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -347,7 +347,7 @@ class ListsRemoteSource(
         val response = listsApi.getListsItemsAll(
             id = listId.value.toString(),
             extended = extended,
-            watchnow = filters?.availability?.joinToString(",") { it.slug },
+            watchnow = filters?.watchnowParam,
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
@@ -384,7 +384,7 @@ class ListsRemoteSource(
         val response = listsApi.getListsItemsMedia(
             id = listId.value.toString(),
             extended = extended,
-            watchnow = filters?.availability?.joinToString(",") { it.slug },
+            watchnow = filters?.watchnowParam,
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
@@ -421,7 +421,7 @@ class ListsRemoteSource(
         val response = listsApi.getListsItemsShow(
             id = listId.value.toString(),
             extended = extended,
-            watchnow = filters?.availability?.joinToString(",") { it.slug },
+            watchnow = filters?.watchnowParam,
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
@@ -458,7 +458,7 @@ class ListsRemoteSource(
         val response = listsApi.getListsItemsMovie(
             id = listId.value.toString(),
             extended = extended,
-            watchnow = filters?.availability?.joinToString(",") { it.slug },
+            watchnow = filters?.watchnowParam,
             genres = filters?.genresParam,
             years = filters?.years?.let { "${it.first}-${it.second}" },
             ratings = filters?.rating?.let { "${it.first}-${it.second}" },

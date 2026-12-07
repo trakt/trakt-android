@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import timber.log.Timber
+import tv.trakt.trakt.common.core.streamings.model.StreamingServiceOptions
+import tv.trakt.trakt.common.core.streamings.usecase.GetStreamingServiceOptionsUseCase
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.firebase.analytics.Analytics
@@ -45,6 +47,7 @@ internal class CreateSmartListViewModel(
     private val createSmartListUseCase: CreateSmartListUseCase,
     private val updateSmartListUseCase: UpdateSmartListUseCase,
     private val collectionStateProvider: CollectionStateProvider,
+    private val getStreamingServiceOptionsUseCase: GetStreamingServiceOptionsUseCase,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val destination = savedStateHandle.toRoute<CreateSmartListDestination>()
@@ -69,6 +72,7 @@ internal class CreateSmartListViewModel(
     private val successState = MutableStateFlow(initialState.success)
     private val awardCatalogState = MutableStateFlow(initialState.awardCatalog)
     private val languagesState = MutableStateFlow(initialState.languages)
+    private val streamingOptionsState = MutableStateFlow(initialState.streamingOptions)
 
     private var dataJob: Job? = null
     private var languagesJob: Job? = null
@@ -78,6 +82,19 @@ internal class CreateSmartListViewModel(
         loadData()
         loadLanguages()
         observeCollection()
+        loadStreamingOptions()
+    }
+
+    private fun loadStreamingOptions() {
+        viewModelScope.launch {
+            try {
+                streamingOptionsState.update { getStreamingServiceOptionsUseCase.getOptions() }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
     }
 
     private fun loadAwardCatalog(): Job {
@@ -229,6 +246,7 @@ internal class CreateSmartListViewModel(
         collectionStateProvider.stateFlow,
         awardCatalogState,
         languagesState,
+        streamingOptionsState,
     ) { state ->
         CreateSmartListState(
             editList = editList,
@@ -243,6 +261,7 @@ internal class CreateSmartListViewModel(
             collection = state[6] as UserCollectionState,
             awardCatalog = state[7] as ImmutableList<AwardCeremony>,
             languages = state[8] as ImmutableList<SmartListLanguage>,
+            streamingOptions = state[9] as StreamingServiceOptions,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -20,7 +20,7 @@ fun SmartListFilters.toApiParams(): Map<String, String> {
         "countries" to countryTokens.joinToList(),
         "statuses" to statuses?.joinToList(),
         "networks" to networks?.joinToList(),
-        "watchnow" to availability?.joinToList { it.slug },
+        "watchnow" to watchnowTokens.joinToList(),
         "watchnow_country" to watchnowCountry,
         "keywords" to keywords?.joinToList(),
         "keywords_operator" to "and".takeIf { keywordsMatchAll },

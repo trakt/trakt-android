@@ -259,50 +259,15 @@ private fun AvailabilityFilter(
     onUpdateFilter: (GlobalFilter, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val availabilityValues: List<DropdownOption<Availability?>> =
-        when (val availability = state.filter.availability) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> availability.map {
-                DropdownOption(
-                    raw = it,
-                    displayString = stringResource(it.displayStringRes),
-                )
-            }
-        }
-
-    val availabilityOptions = buildList<DropdownOption<Availability?>> {
-        add(DropdownOption(null, stringResource(R.string.option_text_all)))
-        addAll(
-            Availability.entries
-                .map {
-                    DropdownOption(
-                        raw = it,
-                        displayString = stringResource(it.displayStringRes),
-                    )
-                },
-        )
-    }.toImmutableList()
-
-    DropdownMultiView(
-        header = stringResource(R.string.header_streaming),
-        active = !state.filter.availability.isNullOrEmpty(),
-        values = remember(state.filter.availability) {
-            availabilityValues.toImmutableList()
-        },
-        options = availabilityOptions,
-        onOptionsSelected = { options ->
+    StreamingAdvancedFilter(
+        selection = StreamingSelection(
+            availability = state.filter.availability,
+            services = state.filter.streamingServices,
+        ),
+        options = state.streamingOptions,
+        onSelectionChange = {
             onUpdateFilter(
-                state.filter.copy(
-                    availability = options
-                        .mapNotNull { it.raw }
-                        .takeIf { it.isNotEmpty() }
-                        ?.toImmutableList(),
-                ),
+                state.filter.copy(availability = it.availability, streamingServices = it.services),
                 true,
             )
         },

@@ -43,6 +43,7 @@ internal val filtersModule = module {
             options = options,
             filterManager = get(),
             sessionManager = get(),
+            getStreamingServiceOptionsUseCase = get(),
             analytics = get(),
         )
     }

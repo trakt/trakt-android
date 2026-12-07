@@ -241,44 +241,15 @@ private fun AvailabilityFilter(
     onUpdateFilter: (GlobalFilter, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val availabilityValue: DropdownOption<Availability?> = state.filter.availability?.let {
-        val availability = it.first()
-        DropdownOption(
-            raw = availability,
-            displayString = stringResource(availability.displayStringRes),
-        )
-    } ?: DropdownOption(
-        raw = null,
-        displayString = stringResource(R.string.option_text_all),
-    )
-
-    val availabilityOptions = buildList<DropdownOption<Availability?>> {
-        add(
-            DropdownOption(null, stringResource(R.string.option_text_all)),
-        )
-        addAll(
-            Availability.entries
-                .map {
-                    DropdownOption(
-                        raw = it,
-                        displayString = stringResource(it.displayStringRes),
-                    )
-                },
-        )
-    }.toImmutableList()
-
-    DropdownView(
-        header = stringResource(R.string.header_streaming),
-        active = !state.filter.availability.isNullOrEmpty(),
-        value = availabilityValue,
-        options = availabilityOptions,
-        onOptionSelected = { option ->
+    StreamingSimpleFilter(
+        selection = StreamingSelection(
+            availability = state.filter.availability,
+            services = state.filter.streamingServices,
+        ),
+        options = state.streamingOptions,
+        onSelectionChange = {
             onUpdateFilter(
-                state.filter.copy(
-                    availability = option.raw
-                        ?.let { listOf(it) }
-                        ?.toImmutableList(),
-                ),
+                state.filter.copy(availability = it.availability, streamingServices = it.services),
                 true,
             )
         },

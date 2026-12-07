@@ -48,7 +48,7 @@ class ShowsSyncRemoteSource(
             intent = intent,
             sortBy = sortBy,
             sortHow = sortHow,
-            watchnow = filters?.availability?.joinToString(",") { it.slug },
+            watchnow = filters?.watchnowParam,
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
