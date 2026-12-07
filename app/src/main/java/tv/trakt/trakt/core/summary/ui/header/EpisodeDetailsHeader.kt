@@ -57,6 +57,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private val SwipeThreshold = 48.dp
 private val EpisodeArrowIconSize = 18.dp
 private val SwipeRevealDistance = EpisodeArrowIconSize + 8.dp
+private val SwipeMaxTravel = SwipeRevealDistance + 20.dp
 private val SwipeChevronShift = 8.dp
 private const val SWIPE_BLOCKED_TRAVEL = 0.3F
 private const val SWIPE_RESISTANCE_BLOCKED = 0.1F
@@ -233,6 +234,7 @@ private fun EpisodeSwipeBox(
     val density = LocalDensity.current
     val swipeThreshold = with(density) { SwipeThreshold.toPx() }
     val revealDistance = with(density) { SwipeRevealDistance.toPx() }
+    val maxSwipeTravel = with(density) { SwipeMaxTravel.toPx() }
     val currentPrevious by rememberUpdatedState(onPreviousClick)
     val currentNext by rememberUpdatedState(onNextClick)
     val offset = remember { Animatable(0F) }
@@ -270,7 +272,7 @@ private fun EpisodeSwipeBox(
                             else -> SWIPE_RESISTANCE_BLOCKED
                         }
                         val maxTravel = when {
-                            target != null -> revealDistance
+                            target != null -> maxSwipeTravel
                             else -> revealDistance * SWIPE_BLOCKED_TRAVEL
                         }
                         scope.launch {
