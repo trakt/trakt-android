@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
-package tv.trakt.trakt.core.summary.shows.features.seasons.all.ui
+package tv.trakt.trakt.core.summary.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -27,17 +27,26 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsMode
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+internal interface DetailsTab {
+    val displayRes: Int
+    val onIcon: Int
+    val offIcon: Int
+}
+
 @Composable
-internal fun SeasonsModeButtons(
-    mode: SeasonsMode,
+internal fun <T : DetailsTab> DetailsTabButtons(
+    tabs: ImmutableList<T>,
+    mode: T,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     height: Dp = 36.dp,
-    onModeSelect: (SeasonsMode) -> Unit = { _ -> },
+    onModeSelect: (T) -> Unit = { _ -> },
 ) {
     var selectedMode by remember(mode) { mutableStateOf(mode) }
 
@@ -46,7 +55,7 @@ internal fun SeasonsModeButtons(
         modifier = modifier
             .height(height),
     ) {
-        SeasonsMode.entries.forEach { option ->
+        tabs.forEachIndexed { index, option ->
             ToggleButton(
                 enabled = enabled,
                 checked = selectedMode == option,
@@ -78,10 +87,10 @@ internal fun SeasonsModeButtons(
                         color = TraktTheme.colors.chipContainer,
                     )
                 },
-                shapes = when (option) {
-                    SeasonsMode.Episodes -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                    SeasonsMode.Info -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                    SeasonsMode.Reviews -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                shapes = when (index) {
+                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                    tabs.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                 },
                 modifier = Modifier
                     .weight(1F)
@@ -115,13 +124,16 @@ private fun Preview() {
         Column(
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            SeasonsMode.entries.forEach {
-                SeasonsModeButtons(
+            val tabs = SeasonsMode.entries.toImmutableList()
+            tabs.forEach {
+                DetailsTabButtons(
+                    tabs = tabs,
                     mode = it,
                 )
             }
 
-            SeasonsModeButtons(
+            DetailsTabButtons(
+                tabs = tabs,
                 mode = SeasonsMode.Episodes,
                 enabled = false,
             )

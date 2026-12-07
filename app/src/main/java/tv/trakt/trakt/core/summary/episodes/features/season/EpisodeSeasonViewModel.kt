@@ -40,9 +40,6 @@ import tv.trakt.trakt.core.summary.episodes.features.season.usecases.GetEpisodeS
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.HasSkippedEpisodesUseCase
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.EpisodeItem
 import tv.trakt.trakt.core.sync.usecases.UpdateEpisodeHistoryUseCase
-import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
-import tv.trakt.trakt.helpers.collapsing.CollapsingManager
-import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
 import tv.trakt.trakt.resources.R
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -58,7 +55,6 @@ internal class EpisodeSeasonViewModel(
     private val sessionManager: SessionManager,
     private val getSpoilerStateUseCase: GetSpoilerStateUseCase,
     private val analytics: Analytics,
-    private val collapsingManager: CollapsingManager,
 ) : ViewModel() {
     private val initialState = EpisodeSeasonState()
     private val origin = ChangeOrigin.unique()
@@ -70,11 +66,6 @@ internal class EpisodeSeasonViewModel(
     private val loadingEpisodeState = MutableStateFlow(initialState.loadingEpisode)
     private val infoState = MutableStateFlow(initialState.info)
     private val errorState = MutableStateFlow(initialState.error)
-    private val collapse = CollapseDelegate(
-        manager = collapsingManager,
-        scope = viewModelScope,
-        key = CollapsingKey.EpisodeSeason,
-    )
     private val watchedUntilPromptState = MutableStateFlow(initialState.watchedUntilPrompt)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
 
@@ -341,10 +332,6 @@ internal class EpisodeSeasonViewModel(
         watchedUntilPromptState.update { null }
     }
 
-    fun setCollapsed(collapsed: Boolean) {
-        collapse.set(collapsed)
-    }
-
     @Suppress("UNCHECKED_CAST")
     val state = combine(
         episodeState,
@@ -354,7 +341,6 @@ internal class EpisodeSeasonViewModel(
         loadingEpisodeState,
         infoState,
         errorState,
-        collapse.state,
         watchedUntilPromptState,
         spoilersHiddenState,
     ) { state ->
@@ -366,9 +352,8 @@ internal class EpisodeSeasonViewModel(
             loadingEpisode = state[4] as LoadingState,
             info = state[5] as StringResource?,
             error = state[6] as Exception?,
-            collapsed = state[7] as Boolean,
-            watchedUntilPrompt = state[8] as Episode?,
-            spoilersHidden = state[9] as Boolean,
+            watchedUntilPrompt = state[7] as Episode?,
+            spoilersHidden = state[8] as Boolean,
         )
     }.stateIn(
         scope = viewModelScope,

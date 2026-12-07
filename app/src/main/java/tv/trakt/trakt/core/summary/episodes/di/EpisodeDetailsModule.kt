@@ -7,16 +7,11 @@ import org.koin.dsl.module
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsViewModel
+import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeTabsDelegate
 import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeUserRatingDelegate
-import tv.trakt.trakt.core.summary.episodes.features.actors.EpisodeActorsViewModel
-import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeActorsUseCase
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeDirectorUseCase
 import tv.trakt.trakt.core.summary.episodes.features.context.more.EpisodeDetailsContextViewModel
-import tv.trakt.trakt.core.summary.episodes.features.info.EpisodeInfoViewModel
-import tv.trakt.trakt.core.summary.episodes.features.info.usecase.GetEpisodeCrewUseCase
 import tv.trakt.trakt.core.summary.episodes.features.info.usecase.GetEpisodeStatsUseCase
-import tv.trakt.trakt.core.summary.episodes.features.related.EpisodeRelatedViewModel
-import tv.trakt.trakt.core.summary.episodes.features.related.usecases.GetEpisodeRelatedUseCase
 import tv.trakt.trakt.core.summary.episodes.features.season.EpisodeSeasonViewModel
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.GetEpisodeSeasonUseCase
 import tv.trakt.trakt.core.summary.episodes.features.season.usecases.HasSkippedEpisodesUseCase
@@ -28,35 +23,15 @@ import tv.trakt.trakt.core.summary.episodes.usecases.GetEpisodeRatingsUseCase
 internal val episodeDetailsModule = module {
     factoryOf(::GetEpisodeDetailsUseCase)
     factoryOf(::GetEpisodeRatingsUseCase)
-    factoryOf(::GetEpisodeActorsUseCase)
     factoryOf(::GetEpisodeDirectorUseCase)
     factoryOf(::GetEpisodeSeasonUseCase)
     factoryOf(::HasSkippedEpisodesUseCase)
-    factoryOf(::GetEpisodeRelatedUseCase)
     factoryOf(::GetEpisodeStatsUseCase)
-    factoryOf(::GetEpisodeCrewUseCase)
     factoryOf(::GetEpisodeSocialsUseCase)
 
     factoryOf(EpisodeUserRatingDelegate::Factory)
+    factoryOf(EpisodeTabsDelegate::Factory)
     viewModelOf(::EpisodeDetailsViewModel)
-
-    viewModel { (show: Show, episode: Episode) ->
-        EpisodeInfoViewModel(
-            show = show,
-            episode = episode,
-            getStatsUseCase = get(),
-            getCrewUseCase = get(),
-        )
-    }
-
-    viewModel { (show: Show, episode: Episode) ->
-        EpisodeActorsViewModel(
-            show = show,
-            episode = episode,
-            getActorsUseCase = get(),
-            collapsingManager = get(),
-        )
-    }
 
     viewModel { (show: Show, episode: Episode) ->
         EpisodeSeasonViewModel(
@@ -70,18 +45,6 @@ internal val episodeDetailsModule = module {
             sessionManager = get(),
             getSpoilerStateUseCase = get(),
             analytics = get(),
-            collapsingManager = get(),
-        )
-    }
-
-    viewModel { (show: Show) ->
-        EpisodeRelatedViewModel(
-            show = show,
-            getRelatedShowsUseCase = get(),
-            relatedModeUseCase = get(),
-            analytics = get(),
-            collectionStateProvider = get(),
-            collapsingManager = get(),
         )
     }
 
@@ -91,7 +54,6 @@ internal val episodeDetailsModule = module {
             episode = episode,
             sessionManager = get(),
             getStreamingsUseCase = get(),
-            collapsingManager = get(),
             analytics = get(),
         )
     }

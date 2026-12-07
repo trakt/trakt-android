@@ -79,6 +79,7 @@ internal fun PanelHorizontalMediaCard(
     more: Boolean = true,
     watched: Boolean = false,
     watchlist: Boolean = false,
+    highlighted: Boolean = false,
     enabled: Boolean = true,
     titleSpoilerHidden: Boolean = false,
     containerColor: Color = TraktTheme.colors.panelCardContainer,
@@ -102,6 +103,16 @@ internal fun PanelHorizontalMediaCard(
             .graphicsLayer {
                 clip = false
             }
+            .then(
+                if (highlighted) {
+                    Modifier.highlightRing(
+                        color = TraktTheme.colors.accent,
+                        corner = corner,
+                    )
+                } else {
+                    Modifier
+                },
+            )
             .shadow(
                 elevation = TraktTheme.colors.shadowDynamicDefault,
                 shape = RoundedCornerShape(16.dp),
@@ -315,7 +326,7 @@ internal fun PanelHorizontalMediaCard(
                                 .graphicsLayer {
                                     translationX = 5.dp.toPx() * translationDirection
                                 }
-                                .size(14.dp)
+                                .size(15.dp)
                                 .onClick(onClick = onLongClick ?: {}),
                         )
                     }

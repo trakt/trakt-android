@@ -30,6 +30,8 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_DISCOVER_MODE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_DRILLDOWN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_EDIT_NOTE
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_EPISODE_SWITCH
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_EPISODE_TAB
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_FILTER
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_FOLLOW
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_INSIGHTS_OPEN
@@ -345,6 +347,14 @@ internal class HalAnalytics(
 
     override fun logRecapTab(tab: String) {
         events.track(EVENT_RECAP_TAB, dims = mapOf(DIM_TAB to tab))
+    }
+
+    override fun logEpisodeTab(tab: String) {
+        events.track(EVENT_EPISODE_TAB, dims = mapOf(DIM_TAB to tab))
+    }
+
+    override fun logEpisodeSwitch() {
+        events.track(EVENT_EPISODE_SWITCH)
     }
 
     override fun logRecapChapter() {

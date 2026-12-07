@@ -67,12 +67,12 @@ import tv.trakt.trakt.core.summary.shows.features.seasons.all.usecases.GetSeason
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.usecases.GetSeasonPeopleUseCase
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonItem
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsMode
-import tv.trakt.trakt.core.summary.shows.features.seasons.model.SeasonsPeopleMode
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons.Helpers.markWatchedEpisodes
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons.Helpers.markWatchedSeasons
 import tv.trakt.trakt.core.summary.shows.features.seasons.usecases.GetShowSeasonsUseCase
 import tv.trakt.trakt.core.summary.shows.usecases.GetShowDetailsUseCase
+import tv.trakt.trakt.core.summary.ui.people.PeopleMode
 import tv.trakt.trakt.core.sync.usecases.UpdateEpisodeHistoryUseCase
 import tv.trakt.trakt.core.user.usecases.reactions.LoadUserReactionsUseCase
 import kotlin.time.Duration.Companion.milliseconds
@@ -454,7 +454,7 @@ internal class AllShowSeasonsViewModel(
         itemsState.update { it.deleteReply(parentId = parentId, replyId = replyId) }
     }
 
-    fun setPeopleMode(peopleMode: SeasonsPeopleMode) {
+    fun setPeopleMode(peopleMode: PeopleMode) {
         peopleModeState.update { peopleMode }
     }
 
@@ -516,7 +516,7 @@ internal class AllShowSeasonsViewModel(
             show = state[0] as Show?,
             user = state[1] as User?,
             mode = state[2] as SeasonsMode,
-            peopleMode = state[3] as SeasonsPeopleMode,
+            peopleMode = state[3] as PeopleMode,
             commentsMode = state[4] as CommentsFilter,
             backgroundUrl = state[5] as String?,
             items = state[6] as ShowSeasons,

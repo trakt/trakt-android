@@ -15,29 +15,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
-import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.toTraktId
-import tv.trakt.trakt.core.summary.shows.features.seasons.all.AllShowSeasonsState
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.EpisodeItem
-import tv.trakt.trakt.core.summary.shows.features.seasons.model.ShowSeasons
 import tv.trakt.trakt.core.summary.shows.features.seasons.ui.EpisodeListItem
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelHorizontalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 internal fun LazyListScope.SeasonEpisodesSection(
-    state: AllShowSeasonsState,
+    show: Show?,
+    season: Int,
+    episodes: ImmutableList<EpisodeItem>,
+    loading: Boolean,
+    spoilersHidden: Boolean,
     contentPadding: PaddingValues,
     onEpisodeClick: ((EpisodeItem) -> Unit)?,
     onCheckEpisodeClick: ((EpisodeItem) -> Unit)?,
     onCheckEpisodeLongClick: ((EpisodeItem) -> Unit)?,
     onMoreClick: ((EpisodeItem) -> Unit)?,
+    selectedEpisodeId: TraktId? = null,
 ) {
     when {
-        state.loading.isLoading || state.items.isSeasonLoading -> {
+        loading -> {
             item(
                 key = "season_progress_summary_load",
             ) {
@@ -59,8 +64,8 @@ internal fun LazyListScope.SeasonEpisodesSection(
             item(
                 key = "season_progress_summary",
             ) {
-                val airedEpisodes = remember(state.items.selectedSeasonEpisodes) {
-                    state.items.selectedSeasonEpisodes.filter { it.isWatched || it.episode.isReleased }
+                val airedEpisodes = remember(episodes) {
+                    episodes.filter { it.isWatched || it.episode.isReleased }
                 }
 
                 val watchedEpisodes = remember(airedEpisodes) {
@@ -86,7 +91,7 @@ internal fun LazyListScope.SeasonEpisodesSection(
                 }
 
                 SeasonProgressSummary(
-                    season = state.items.selectedSeason?.number ?: 0,
+                    season = season,
                     startText = stringResource(R.string.text_stats_episodes_count, watchedEpisodes),
                     endText = when {
                         leftEpisodes == 0 -> {
@@ -109,17 +114,18 @@ internal fun LazyListScope.SeasonEpisodesSection(
             }
 
             items(
-                items = state.items.selectedSeasonEpisodes,
+                items = episodes,
                 key = { it.episode.ids.trakt.value },
             ) { item ->
                 EpisodeListItem(
-                    show = requireNotNull(state.show),
+                    show = requireNotNull(show),
                     episode = item,
-                    spoilersHidden = state.user?.settings?.hideSpoilers == true,
+                    spoilersHidden = spoilersHidden,
                     onClick = onEpisodeClick,
                     onCheckClick = onCheckEpisodeClick,
                     onCheckLongClick = onCheckEpisodeLongClick,
                     onMoreClick = onMoreClick,
+                    highlighted = item.episode.ids.trakt == selectedEpisodeId,
                     modifier = Modifier
                         .padding(contentPadding)
                         .padding(bottom = 12.dp)
@@ -160,19 +166,17 @@ private fun PreviewSeasonEpisodesSection() {
                 .background(TraktTheme.colors.backgroundPrimary),
         ) {
             SeasonEpisodesSection(
-                state = AllShowSeasonsState(
-                    show = PreviewData.show1,
-                    loading = Done,
-                    items = ShowSeasons(
-                        selectedSeason = PreviewData.season1.copy(number = 1),
-                        selectedSeasonEpisodes = episodes,
-                    ),
-                ),
+                show = PreviewData.show1,
+                season = 1,
+                episodes = episodes,
+                loading = false,
+                spoilersHidden = false,
                 contentPadding = contentPadding,
                 onEpisodeClick = null,
                 onCheckEpisodeClick = null,
                 onCheckEpisodeLongClick = null,
                 onMoreClick = null,
+                selectedEpisodeId = 2.toTraktId(),
             )
         }
     }

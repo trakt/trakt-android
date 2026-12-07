@@ -16,6 +16,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush.Companion.verticalGradient
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -43,6 +45,8 @@ internal fun DetailsBackground(
     modifier: Modifier = Modifier,
     color: Color? = null,
     colorAlpha: Float = 0.63F,
+    saturation: Float = 1F,
+    imageAlpha: Float = 1F,
     aspectRatio: Float = TraktTheme.size.detailsBackgroundRatio,
 ) {
     val configuration = LocalConfiguration.current
@@ -68,6 +72,14 @@ internal fun DetailsBackground(
         )
     }
 
+    val colorFilter = remember(saturation) {
+        if (saturation < 1F) {
+            ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(saturation) })
+        } else {
+            null
+        }
+    }
+
     Box(
         modifier = modifier
             .width(screenWidth)
@@ -81,6 +93,8 @@ internal fun DetailsBackground(
                 .build(),
             contentDescription = null,
             contentScale = ContentScale.FillHeight,
+            colorFilter = colorFilter,
+            alpha = imageAlpha,
             modifier = Modifier
                 .fillMaxSize()
                 .drawWithContent {
@@ -118,6 +132,29 @@ private fun Preview() {
             DetailsBackground(
                 imageUrl = "https://trakt.tv/assets/placeholders/thumb/fanart-96d5731216f272365311029c1d1a9388.png",
                 scrollState = rememberLazyListState(),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalCoilApi::class)
+@Preview(
+    device = "id:pixel_5",
+    showBackground = true,
+    backgroundColor = 0xFF131517,
+)
+@Composable
+private fun PreviewDesaturated() {
+    TraktTheme {
+        val previewHandler = AsyncImagePreviewHandler {
+            ColorImage(Color.Blue.toArgb())
+        }
+        CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
+            DetailsBackground(
+                imageUrl = "https://trakt.tv/assets/placeholders/thumb/fanart-96d5731216f272365311029c1d1a9388.png",
+                scrollState = rememberLazyListState(),
+                saturation = 0F,
+                imageAlpha = 0.15F,
             )
         }
     }

@@ -325,6 +325,17 @@ interface Analytics {
     fun logRecapTab(tab: String)
 
     /**
+     * Logs switching tabs on the episode details.
+     * @param tab The selected tab (info, reviews, episodes).
+     */
+    fun logEpisodeTab(tab: String)
+
+    /**
+     * Logs switching to another episode in place on the episode details.
+     */
+    fun logEpisodeSwitch()
+
+    /**
      * Logs expanding an In depth chapter on the season recap.
      */
     fun logRecapChapter()

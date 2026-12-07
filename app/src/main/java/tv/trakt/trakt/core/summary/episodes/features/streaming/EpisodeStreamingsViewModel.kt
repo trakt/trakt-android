@@ -24,16 +24,12 @@ import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.streamings.StreamingService
-import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
-import tv.trakt.trakt.helpers.collapsing.CollapsingManager
-import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
 
 internal class EpisodeStreamingsViewModel(
     private val show: Show,
-    private val episode: Episode,
+    episode: Episode,
     private val sessionManager: SessionManager,
     private val getStreamingsUseCase: GetStreamingsUseCase,
-    private val collapsingManager: CollapsingManager,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val initialState = EpisodeStreamingsState()
@@ -41,18 +37,17 @@ internal class EpisodeStreamingsViewModel(
     private val itemsState = MutableStateFlow(initialState.items)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
-    private val collapse = CollapseDelegate(
-        manager = collapsingManager,
-        scope = viewModelScope,
-        key = CollapsingKey.EpisodeWhereToWatch,
-    )
+
+    private var episode = episode
+    private var loadJob: Job? = null
 
     init {
         loadData()
     }
 
     private fun loadData() {
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             try {
                 loadingState.update { Loading }
 
@@ -84,8 +79,14 @@ internal class EpisodeStreamingsViewModel(
         }
     }
 
-    fun setCollapsed(collapsed: Boolean) {
-        collapse.set(collapsed)
+    fun setEpisode(episode: Episode) {
+        if (episode.ids.trakt == this.episode.ids.trakt) {
+            return
+        }
+        this.episode = episode
+        itemsState.update { null }
+        errorState.update { null }
+        loadData()
     }
 
     fun logStreamOn(service: StreamingService) {
@@ -97,13 +98,11 @@ internal class EpisodeStreamingsViewModel(
         itemsState,
         loadingState,
         errorState,
-        collapse.state,
     ) { state ->
         EpisodeStreamingsState(
             items = state[0] as StreamingsResult?,
             loading = state[1] as LoadingState,
             error = state[2] as Exception?,
-            collapsed = state[3] as Boolean,
         )
     }.stateIn(
         scope = viewModelScope,

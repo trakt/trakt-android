@@ -72,7 +72,6 @@ internal enum class CollapsingKey(
     MovieSoundtrack("key_movie_soundtrack"),
 
     // Episode Details Screen
-    EpisodeWhereToWatch("key_episode_where_to_watch"),
     EpisodeComments("key_episode_comments"),
     EpisodeActors("key_episode_actors"),
     EpisodeSeason("key_episode_season"),

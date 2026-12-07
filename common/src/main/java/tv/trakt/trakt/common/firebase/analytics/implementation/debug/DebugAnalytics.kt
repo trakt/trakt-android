@@ -235,6 +235,14 @@ internal class DebugAnalytics(
         Timber.d("logRecapTab: tab=%s", tab)
     }
 
+    override fun logEpisodeTab(tab: String) {
+        Timber.d("logEpisodeTab: tab=%s", tab)
+    }
+
+    override fun logEpisodeSwitch() {
+        Timber.d("logEpisodeSwitch")
+    }
+
     override fun logRecapChapter() {
         Timber.d("logRecapChapter")
     }

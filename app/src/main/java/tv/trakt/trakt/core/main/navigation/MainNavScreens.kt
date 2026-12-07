@@ -410,32 +410,12 @@ internal fun NavGraphBuilder.episodesScreens(
             onShowClick = {
                 navigateToShow(it.ids.trakt)
             },
-            onEpisodeCLick = { showId, episode ->
-                navigateToEpisode(showId, episode)
-            },
-            onCommentsClick = { show, episode, filter ->
-                navigateToComments(
-                    episodeId = episode.ids.trakt,
-                    showId = show.ids.trakt,
-                    showImage = show.images?.getFanartUrl(),
-                    showTitle = show.title,
-                    seasonEpisode = episode.seasonEpisode,
-                    filter = filter,
-                )
-            },
             onPersonClick = { show, _, person, role ->
                 navigateToPerson(
                     personId = person.ids.trakt,
                     sourceMediaId = show.ids.trakt,
                     backdropUrl = show.images?.getFanartUrl(Size.Thumb),
                     creditsRole = role,
-                )
-            },
-            onAllSeasonsClick = { show, season ->
-                navigateToAllShowSeasons(
-                    showId = show.ids.trakt,
-                    initialSeason = season,
-                    backgroundUrl = show.images?.getFanartUrl(),
                 )
             },
             onNavigateToHistory = { show, episode, watched ->
@@ -453,16 +433,6 @@ internal fun NavGraphBuilder.episodesScreens(
                     episodeTitle = episode.title,
                     seasonEpisode = episode.seasonEpisode,
                     backgroundUrl = show.images?.getFanartUrl(),
-                )
-            },
-            onNavigateToAllCredits = { show, episode ->
-                navigateToAllCredits(
-                    mediaId = show.ids.trakt,
-                    mediaType = Episode,
-                    mediaTitle = episode.title,
-                    backgroundUrl = show.images?.getFanartUrl(),
-                    season = episode.season,
-                    episode = episode.number,
                 )
             },
             onNavigateToUser = {

@@ -51,6 +51,7 @@ fun DetailsHeaderPosterHorizontal(
     onShareClick: () -> Unit,
     onWatchedClick: () -> Unit,
     modifier: Modifier = Modifier,
+    topBarVisible: Boolean = true,
     extraRightColumn: @Composable () -> Unit = {},
 ) {
     val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
@@ -83,34 +84,36 @@ fun DetailsHeaderPosterHorizontal(
                 isFalse = Modifier,
             ),
     ) {
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Top,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_back_arrow),
-                tint = TraktTheme.colors.textPrimary,
-                contentDescription = null,
-                modifier = Modifier
-                    .size(24.dp)
-                    .onClick(onClick = onBackClick),
-            )
-
+        if (topBarVisible) {
             Row(
-                horizontalArrangement = spacedBy(20.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top,
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                extraRightColumn.invoke()
-
                 Icon(
-                    painter = painterResource(R.drawable.ic_share),
+                    painter = painterResource(R.drawable.ic_back_arrow),
                     tint = TraktTheme.colors.textPrimary,
                     contentDescription = null,
                     modifier = Modifier
-                        .size(22.dp)
-                        .onClick(onClick = onShareClick),
+                        .size(24.dp)
+                        .onClick(onClick = onBackClick),
                 )
+
+                Row(
+                    horizontalArrangement = spacedBy(20.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    extraRightColumn.invoke()
+
+                    Icon(
+                        painter = painterResource(R.drawable.ic_share),
+                        tint = TraktTheme.colors.textPrimary,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(22.dp)
+                            .onClick(onClick = onShareClick),
+                    )
+                }
             }
         }
 

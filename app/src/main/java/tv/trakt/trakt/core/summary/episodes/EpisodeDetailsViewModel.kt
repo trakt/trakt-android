@@ -5,7 +5,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -23,6 +26,7 @@ import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
+import tv.trakt.trakt.common.core.sync.model.ProgressItem
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
@@ -47,21 +51,26 @@ import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.checkin.data.CheckInManager
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsState.UserRatingsState
+import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeTabsDelegate
 import tv.trakt.trakt.core.summary.episodes.delegates.EpisodeUserRatingDelegate
 import tv.trakt.trakt.core.summary.episodes.features.actors.usecases.GetEpisodeDirectorUseCase
 import tv.trakt.trakt.core.summary.episodes.features.socials.GetEpisodeSocialsUseCase
+import tv.trakt.trakt.core.summary.episodes.model.AdjacentEpisodes
+import tv.trakt.trakt.core.summary.episodes.model.EpisodeDetailsMode
 import tv.trakt.trakt.core.summary.episodes.navigation.EpisodeDetailsDestination
+import tv.trakt.trakt.core.summary.episodes.navigation.setEpisodeDetails
 import tv.trakt.trakt.core.summary.episodes.usecases.GetEpisodeDetailsUseCase
 import tv.trakt.trakt.core.summary.episodes.usecases.GetEpisodeRatingsUseCase
 import tv.trakt.trakt.core.summary.shows.usecases.GetShowDetailsUseCase
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
+import tv.trakt.trakt.core.summary.ui.people.PeopleMode
 import tv.trakt.trakt.core.sync.usecases.UpdateEpisodeHistoryUseCase
 import tv.trakt.trakt.resources.R
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class EpisodeDetailsViewModel(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getEpisodeDetailsUseCase: GetEpisodeDetailsUseCase,
     private val getEpisodeDirectorUseCase: GetEpisodeDirectorUseCase,
@@ -76,15 +85,16 @@ internal class EpisodeDetailsViewModel(
     private val checkInManager: CheckInManager,
     private val analytics: Analytics,
     ratingsFactory: EpisodeUserRatingDelegate.Factory,
+    tabsFactory: EpisodeTabsDelegate.Factory,
 ) : ViewModel() {
     private val initialState = EpisodeDetailsState()
     private val origin = ChangeOrigin.unique()
     private val destination = savedStateHandle.toRoute<EpisodeDetailsDestination>()
 
     private val showId = destination.showId.toTraktId()
-    private val episodeId = destination.episodeId.toTraktId()
+    private var episodeId = destination.episodeId.toTraktId()
 
-    private val seasonEpisode = SeasonEpisode(
+    private var seasonEpisode = SeasonEpisode(
         season = destination.season,
         episode = destination.episode,
     )
@@ -96,7 +106,8 @@ internal class EpisodeDetailsViewModel(
     private val episodeCreatorState = MutableStateFlow(initialState.episodeCreator)
     private val episodeTranslationState = MutableStateFlow(initialState.episodeTranslation)
     private val episodeSocialsState = MutableStateFlow(initialState.episodeSocials)
-    private val navigateEpisodeState = MutableStateFlow(initialState.navigateEpisode)
+    private val modeState = MutableStateFlow(initialState.mode)
+    private val peopleModeState = MutableStateFlow(initialState.peopleMode)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val loadingProgressState = MutableStateFlow(initialState.loadingProgress)
     private val infoState = MutableStateFlow(initialState.info)
@@ -105,8 +116,17 @@ internal class EpisodeDetailsViewModel(
 
     private val ratings = ratingsFactory.create(
         scope = viewModelScope,
-        episodeId = episodeId,
+        episodeId = { episodeId },
         origin = origin,
+    )
+
+    private var episodeJob = SupervisorJob(viewModelScope.coroutineContext[Job])
+    private val episodeScope: CoroutineScope
+        get() = CoroutineScope(viewModelScope.coroutineContext + episodeJob)
+
+    private val tabs = tabsFactory.create(
+        scope = viewModelScope,
+        showId = showId,
     )
 
     init {
@@ -115,6 +135,7 @@ internal class EpisodeDetailsViewModel(
         loadProgressData()
         ratings.load()
         loadCreator()
+        tabs.load(seasonEpisode)
 
         observeData()
         observeCheckIn()
@@ -166,7 +187,7 @@ internal class EpisodeDetailsViewModel(
     }
 
     private fun loadData() {
-        viewModelScope.launch {
+        episodeScope.launch {
             try {
                 val showAsync = async { getShowDetailsUseCase.getLocalShow(showId) }
                 val episodeAsync = async { getEpisodeDetailsUseCase.getLocalEpisode(episodeId) }
@@ -208,7 +229,7 @@ internal class EpisodeDetailsViewModel(
     }
 
     private fun loadTranslations() {
-        viewModelScope.launch {
+        episodeScope.launch {
             try {
                 episodeTranslationState.update {
                     getLocalizedTitlesUseCase.getEpisodeTranslation(
@@ -229,7 +250,7 @@ internal class EpisodeDetailsViewModel(
         ignoreErrors: Boolean = false,
         force: Boolean = false,
     ) {
-        viewModelScope.launch {
+        episodeScope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
@@ -240,18 +261,8 @@ internal class EpisodeDetailsViewModel(
                     loadProgressUseCase.loadShowsProgress()
                 }
 
-                val progress = loadProgressUseCase.loadLocalShows()
-                    .firstOrNull {
-                        it.showId == showId
-                    }?.seasons?.firstOrNull {
-                        it.number == seasonEpisode.season
-                    }?.episodes?.firstOrNull {
-                        it.id == episodeId
-                    }
-
-                episodeProgressState.update {
-                    EpisodeDetailsState.ProgressState(plays = progress?.plays?.size)
-                }
+                val plays = loadProgressUseCase.loadLocalShows().playsOf(seasonEpisode, episodeId)
+                episodeProgressState.update { EpisodeDetailsState.ProgressState(plays = plays) }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     if (!ignoreErrors) {
@@ -269,7 +280,7 @@ internal class EpisodeDetailsViewModel(
         if (episode == null) {
             return
         }
-        viewModelScope.launch {
+        episodeScope.launch {
             try {
                 episodeSocialsState.update {
                     getEpisodeSocialsUseCase.getSocials(
@@ -291,7 +302,7 @@ internal class EpisodeDetailsViewModel(
             // Don't load ratings for unreleased episodes
             return
         }
-        viewModelScope.launch {
+        episodeScope.launch {
             try {
                 episodeRatingsState.update {
                     getRatingsUseCase.getExternalRatings(
@@ -309,7 +320,7 @@ internal class EpisodeDetailsViewModel(
     }
 
     private fun loadCreator() {
-        viewModelScope.launch {
+        episodeScope.launch {
             try {
                 episodeCreatorState.update {
                     getEpisodeDirectorUseCase.getDirector(
@@ -319,6 +330,7 @@ internal class EpisodeDetailsViewModel(
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
+                    episodeCreatorState.update { null }
                     Timber.recordError(error)
                 }
             }
@@ -330,32 +342,23 @@ internal class EpisodeDetailsViewModel(
             return
         }
 
+        val targetId = episodeId
+        val targetEpisode = seasonEpisode
         viewModelScope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
 
             try {
-                loadingProgressState.update { Loading }
+                setProgressLoading(targetId, Loading)
 
                 checkInManager.startEpisode(
                     showId = showId,
-                    seasonEpisode = seasonEpisode,
+                    seasonEpisode = targetEpisode,
                     origin = origin,
                 )
 
-                val progress = loadProgressUseCase.loadShowsProgress()
-                    .firstOrNull {
-                        it.showId == showId
-                    }?.seasons?.firstOrNull {
-                        it.number == seasonEpisode.season
-                    }?.episodes?.firstOrNull {
-                        it.id == episodeId
-                    }
-
-                episodeProgressState.update { state ->
-                    state?.copy(plays = progress?.plays?.size)
-                }
+                updatePlays(targetId, loadProgressUseCase.loadShowsProgress().playsOf(targetEpisode, targetId))
 
                 analytics.progress.logAddWatchedMedia(
                     mediaType = "episode",
@@ -368,7 +371,7 @@ internal class EpisodeDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgressState.update { Done }
+                setProgressLoading(targetId, Done)
             }
         }
     }
@@ -379,31 +382,22 @@ internal class EpisodeDetailsViewModel(
         if (isLoading()) {
             return
         }
+        val targetId = episodeId
+        val targetEpisode = seasonEpisode
         viewModelScope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
             try {
-                loadingProgressState.update { Loading }
+                setProgressLoading(targetId, Loading)
 
                 val response = updateHistoryUseCase.addToHistory(
-                    episodeId = episodeId,
+                    episodeId = targetId,
                     customDate = customDate,
                     origin = origin,
                 )
 
-                val progress = loadProgressUseCase.loadLocalShows()
-                    .firstOrNull {
-                        it.showId == showId
-                    }?.seasons?.firstOrNull {
-                        it.number == seasonEpisode.season
-                    }?.episodes?.firstOrNull {
-                        it.id == episodeId
-                    }
-
-                episodeProgressState.update { state ->
-                    state?.copy(plays = progress?.plays?.size)
-                }
+                updatePlays(targetId, loadProgressUseCase.loadLocalShows().playsOf(targetEpisode, targetId))
 
                 if (response.added.episodes != 0) {
                     infoState.update { DynamicStringResource(R.string.text_info_history_added) }
@@ -420,7 +414,7 @@ internal class EpisodeDetailsViewModel(
                     Timber.d(error, "Failed to add movie to history")
                 }
             } finally {
-                loadingProgressState.update { Done }
+                setProgressLoading(targetId, Done)
             }
         }
     }
@@ -429,21 +423,20 @@ internal class EpisodeDetailsViewModel(
         if (isLoading()) {
             return
         }
+        val targetId = episodeId
         viewModelScope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
             try {
-                loadingProgressState.update { Loading }
+                setProgressLoading(targetId, Loading)
 
                 updateHistoryUseCase.removeEpisodeFromHistory(
-                    episodeId = episodeId.value,
+                    episodeId = targetId.value,
                     origin = origin,
                 )
 
-                episodeProgressState.update { state ->
-                    state?.copy(plays = 0)
-                }
+                updatePlays(targetId, 0)
 
                 infoState.update {
                     DynamicStringResource(R.string.text_info_history_removed)
@@ -458,10 +451,35 @@ internal class EpisodeDetailsViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingProgressState.update { Done }
+                setProgressLoading(targetId, Done)
             }
         }
     }
+
+    private fun setProgressLoading(
+        targetId: TraktId,
+        loading: LoadingState,
+    ) {
+        if (targetId == episodeId) loadingProgressState.update { loading }
+    }
+
+    private fun updatePlays(
+        targetId: TraktId,
+        plays: Int?,
+    ) {
+        if (targetId == episodeId) {
+            episodeProgressState.update { it?.copy(plays = plays) }
+        }
+    }
+
+    private fun List<ProgressItem.ShowItem>.playsOf(
+        seasonEpisode: SeasonEpisode,
+        id: TraktId,
+    ): Int? =
+        firstOrNull { it.showId == showId }
+            ?.seasons?.firstOrNull { it.number == seasonEpisode.season }
+            ?.episodes?.firstOrNull { it.id == id }
+            ?.plays?.size
 
     fun addRating(newRating: Int) {
         ratings.addRating(newRating)
@@ -473,28 +491,52 @@ internal class EpisodeDetailsViewModel(
 
     // Misc
 
-    fun navigateToEpisode(episode: Episode) {
-        if (isLoading()) {
-            return
-        }
+    fun selectEpisode(episode: Episode) {
         if (episode.ids.trakt == episodeId) {
-            // Same episode, don't navigate
             return
         }
+
+        episodeJob.cancel()
+        episodeJob = SupervisorJob(viewModelScope.coroutineContext[Job])
+
+        episodeId = episode.ids.trakt
+        seasonEpisode = SeasonEpisode(season = episode.season, episode = episode.number)
+        savedStateHandle.setEpisodeDetails(episode)
+
+        episodeCreatorState.update { null }
+        episodeState.update { episode }
+        episodeRatingsState.update { null }
+        episodeProgressState.update { null }
+        episodeTranslationState.update { null }
+        episodeSocialsState.update { null }
+        errorState.update { null }
+
         viewModelScope.launch {
             episodeLocalSource.upsertEpisodes(listOf(episode))
-            navigateEpisodeState.update {
-                Pair(showId, episode)
-            }
+            loadData()
         }
+        loadProgressData()
+        ratings.load()
+        loadCreator()
+        tabs.load(seasonEpisode)
+
+        analytics.logEpisodeSwitch()
+    }
+
+    fun setMode(mode: EpisodeDetailsMode) {
+        if (modeState.value == mode) {
+            return
+        }
+        modeState.update { mode }
+        analytics.logEpisodeTab(mode.name.lowercase())
+    }
+
+    fun setPeopleMode(mode: PeopleMode) {
+        peopleModeState.update { mode }
     }
 
     fun clearInfo() {
         infoState.update { null }
-    }
-
-    fun clearNavigation() {
-        navigateEpisodeState.update { null }
     }
 
     private fun isLoading(): Boolean {
@@ -522,7 +564,10 @@ internal class EpisodeDetailsViewModel(
         infoState,
         errorState,
         userState,
-        navigateEpisodeState,
+        tabs.adjacentEpisodes,
+        tabs.info,
+        modeState,
+        peopleModeState,
     ) { state ->
         EpisodeDetailsState(
             show = state[0] as Show?,
@@ -538,7 +583,10 @@ internal class EpisodeDetailsViewModel(
             info = state[10] as StringResource?,
             error = state[11] as Exception?,
             user = state[12] as User?,
-            navigateEpisode = state[13] as Pair<TraktId, Episode>?,
+            adjacentEpisodes = state[13] as AdjacentEpisodes,
+            infoTab = state[14] as EpisodeDetailsState.InfoState,
+            mode = state[15] as EpisodeDetailsMode,
+            peopleMode = state[16] as PeopleMode,
         )
     }.stateIn(
         scope = viewModelScope,

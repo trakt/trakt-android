@@ -27,17 +27,20 @@ internal class EpisodeUserRatingDelegate private constructor(
     private val loadRatingUseCase: LoadUserRatingsUseCase,
     private val sessionManager: SessionManager,
     private val scope: CoroutineScope,
-    private val episodeId: TraktId,
+    private val episodeId: () -> TraktId,
     private val origin: ChangeOrigin,
 ) {
     private val userRatingState = MutableStateFlow<UserRatingsState?>(null)
 
-    private var ratingJob: Job? = null
+    private var loadJob: Job? = null
+    private val ratingJobs = mutableMapOf<TraktId, Job>()
 
     val userRating = userRatingState.asStateFlow()
 
     fun load() {
-        scope.launch {
+        loadJob?.cancel()
+        userRatingState.update { null }
+        loadJob = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
@@ -53,7 +56,7 @@ internal class EpisodeUserRatingDelegate private constructor(
                 }
 
                 val userRatings = loadRatingUseCase.loadLocalEpisodes()
-                val userRating = userRatings[episodeId]
+                val userRating = userRatings[episodeId()]
 
                 userRatingState.update {
                     UserRatingsState(
@@ -75,7 +78,7 @@ internal class EpisodeUserRatingDelegate private constructor(
                 return@launch
             }
             try {
-                val userRating = loadRatingUseCase.loadLocalEpisodes()[episodeId]
+                val userRating = loadRatingUseCase.loadLocalEpisodes()[episodeId()]
                 userRatingState.update { state ->
                     state?.copy(rating = userRating)
                 }
@@ -88,31 +91,34 @@ internal class EpisodeUserRatingDelegate private constructor(
     }
 
     fun addRating(newRating: Int) {
-        ratingJob?.cancel()
-        ratingJob = scope.launch {
+        val mediaId = episodeId()
+        ratingJobs[mediaId]?.cancel()
+        ratingJobs[mediaId] = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
 
-            val episodeRating = userRatingState.value?.rating?.rating
-            if (episodeRating == newRating) {
+            val isCurrent = episodeId() == mediaId
+            if (isCurrent && userRatingState.value?.rating?.rating == newRating) {
                 Timber.d("Rating is already %s, skipping update", newRating)
                 return@launch
             }
 
-            userRatingState.update {
-                UserRatingsState(
-                    rating = UserRating(
-                        mediaId = episodeId,
-                        mediaType = Episode,
-                        rating = newRating,
-                    ),
-                    loading = Done,
-                )
+            if (isCurrent) {
+                userRatingState.update {
+                    UserRatingsState(
+                        rating = UserRating(
+                            mediaId = mediaId,
+                            mediaType = Episode,
+                            rating = newRating,
+                        ),
+                        loading = Done,
+                    )
+                }
             }
 
             scheduleRatingUseCase.schedule(
-                mediaId = episodeId,
+                mediaId = mediaId,
                 mediaType = Episode,
                 rating = newRating,
                 origin = origin,
@@ -121,31 +127,35 @@ internal class EpisodeUserRatingDelegate private constructor(
     }
 
     fun removeRating() {
-        ratingJob?.cancel()
-        ratingJob = scope.launch {
+        val mediaId = episodeId()
+        ratingJobs[mediaId]?.cancel()
+        ratingJobs[mediaId] = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
 
-            if (userRatingState.value?.rating?.rating == 0) {
+            val isCurrent = episodeId() == mediaId
+            if (isCurrent && userRatingState.value?.rating?.rating == 0) {
                 Timber.d("Rating is already 0, skipping removal")
                 return@launch
             }
 
-            userRatingState.update {
-                UserRatingsState(
-                    rating = UserRating(
-                        mediaId = episodeId,
-                        mediaType = Episode,
-                        rating = 0,
-                        favorite = it?.rating?.favorite == true,
-                    ),
-                    loading = Done,
-                )
+            if (isCurrent) {
+                userRatingState.update {
+                    UserRatingsState(
+                        rating = UserRating(
+                            mediaId = mediaId,
+                            mediaType = Episode,
+                            rating = 0,
+                            favorite = it?.rating?.favorite == true,
+                        ),
+                        loading = Done,
+                    )
+                }
             }
 
             scheduleRatingUseCase.schedule(
-                mediaId = episodeId,
+                mediaId = mediaId,
                 mediaType = Episode,
                 rating = 0, // A rating of 0 indicates removal of rating
                 origin = origin,
@@ -160,7 +170,7 @@ internal class EpisodeUserRatingDelegate private constructor(
     ) {
         fun create(
             scope: CoroutineScope,
-            episodeId: TraktId,
+            episodeId: () -> TraktId,
             origin: ChangeOrigin,
         ): EpisodeUserRatingDelegate {
             return EpisodeUserRatingDelegate(

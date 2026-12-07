@@ -115,6 +115,7 @@ internal val commentsModule = module {
             getFilterUseCase = get(),
             getLanguageUseCase = get(),
             getCommentsUseCase = get(),
+            getCommentRepliesUseCase = get(),
             dataChanges = get(),
             translationsStore = get(),
             analytics = get(),
