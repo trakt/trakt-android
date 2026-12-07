@@ -47,6 +47,11 @@ data class StreamingServiceOptions(
         return all.firstOrNull { it.source == slug }?.name ?: slug
     }
 
+    fun logoSourceOf(slugs: Collection<String>): StreamingSource? {
+        val sources = slugs.mapNotNull { slug -> all.firstOrNull { it.source == slug } }
+        return sources.firstOrNull { !it.images.logo.isNullOrBlank() } ?: sources.firstOrNull()
+    }
+
     fun brandOf(slugs: Collection<String>): Brand? {
         return top.firstOrNull { it.slugs.toSet() == slugs.toSet() }
     }

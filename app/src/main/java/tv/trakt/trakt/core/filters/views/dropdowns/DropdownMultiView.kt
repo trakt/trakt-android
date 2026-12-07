@@ -57,6 +57,7 @@ internal fun <T> DropdownMultiView(
     onOptionsSelected: (List<DropdownOption<T>>) -> Unit = {},
     enabled: Boolean = true,
     exclusion: DropdownExclusion<T>? = null,
+    optionIcon: (@Composable (T) -> Unit)? = null,
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
@@ -191,6 +192,7 @@ internal fun <T> DropdownMultiView(
                                     modifier = Modifier.size(12.dp),
                                 )
                             }
+                            optionIcon?.invoke(option.raw)
                             Text(
                                 text = option.displayString,
                                 style = TraktTheme.typography.buttonTertiary,

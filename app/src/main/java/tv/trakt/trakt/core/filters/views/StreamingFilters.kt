@@ -1,11 +1,20 @@
 package tv.trakt.trakt.core.filters.views
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -17,6 +26,9 @@ import tv.trakt.trakt.core.filters.views.dropdowns.DropdownOption
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownView
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.theme.TraktTheme
+
+private val ServiceIconSize = 20.dp
 
 @Immutable
 internal data class StreamingSelection(
@@ -72,6 +84,7 @@ internal fun StreamingSimpleFilter(
         onOptionSelected = { option -> onSelectionChange(listOfNotNull(option.raw).toSelection()) },
         modifier = modifier,
         enabled = enabled,
+        optionIcon = { choice -> StreamingChoiceIcon(choice, options) },
     )
 }
 
@@ -114,7 +127,36 @@ internal fun StreamingAdvancedFilter(
         onOptionsSelected = { selected -> onSelectionChange(selected.mapNotNull { it.raw }.toSelection()) },
         modifier = modifier,
         enabled = enabled,
+        optionIcon = { choice -> StreamingChoiceIcon(choice, options) },
     )
+}
+
+@Composable
+private fun StreamingChoiceIcon(
+    choice: StreamingChoice?,
+    options: StreamingServiceOptions?,
+) {
+    if (choice is StreamingChoice.Services) {
+        val source = options?.logoSourceOf(choice.slugs)
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(ServiceIconSize)
+                .background(
+                    color = source?.color ?: TraktTheme.colors.dialogOnContainer,
+                    shape = RoundedCornerShape(4.dp),
+                )
+                .padding(2.dp),
+        ) {
+            source?.images?.logo?.takeIf { it.isNotBlank() }?.let { logo ->
+                AsyncImage(
+                    model = "https://$logo",
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
+    }
 }
 
 @Composable

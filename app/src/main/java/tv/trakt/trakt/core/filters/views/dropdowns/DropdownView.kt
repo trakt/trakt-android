@@ -44,6 +44,7 @@ internal fun <T> DropdownView(
     onOptionSelected: (DropdownOption<T>) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    optionIcon: (@Composable (T) -> Unit)? = null,
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
@@ -112,6 +113,7 @@ internal fun <T> DropdownView(
                                     modifier = Modifier.size(12.dp),
                                 )
                             }
+                            optionIcon?.invoke(option.raw)
                             Text(
                                 text = option.displayString,
                                 style = TraktTheme.typography.buttonTertiary,
