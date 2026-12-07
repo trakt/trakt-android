@@ -46627,6 +46627,45 @@
                         "type": "string",
                         "nullable": true
                       },
+                      "cleanup_reasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "years": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "source": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "rating": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "status": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "seasons": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "minutes": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        "nullable": true
+                      },
                       "type": {
                         "type": "string",
                         "enum": [
@@ -47192,6 +47231,45 @@
                       },
                       "notes": {
                         "type": "string",
+                        "nullable": true
+                      },
+                      "cleanup_reasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "years": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "source": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "rating": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "status": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "seasons": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "minutes": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
                         "nullable": true
                       },
                       "type": {
@@ -47798,6 +47876,45 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "nullable": true
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -48062,6 +48179,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -48689,6 +48845,45 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "nullable": true
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -48953,6 +49148,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -61185,6 +61419,45 @@
                         "type": "string",
                         "nullable": true
                       },
+                      "cleanup_reasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "years": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "source": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "rating": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "status": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "seasons": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "minutes": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        "nullable": true
+                      },
                       "type": {
                         "type": "string",
                         "enum": [
@@ -61729,6 +62002,45 @@
                       },
                       "notes": {
                         "type": "string",
+                        "nullable": true
+                      },
+                      "cleanup_reasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "years": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "source": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "rating": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "status": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "seasons": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "minutes": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
                         "nullable": true
                       },
                       "type": {
@@ -62314,6 +62626,45 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "nullable": true
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -62578,6 +62929,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -63165,6 +63555,45 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "nullable": true
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -63429,6 +63858,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -63730,6 +64198,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -64126,6 +64633,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -64864,6 +65410,45 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "nullable": true
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -65128,6 +65713,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -65429,6 +66053,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -65825,6 +66488,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -142950,6 +143652,45 @@
                         "type": "string",
                         "nullable": true
                       },
+                      "cleanup_reasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "years": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "source": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "rating": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "status": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "seasons": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "minutes": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
+                        "nullable": true
+                      },
                       "type": {
                         "type": "string",
                         "enum": [
@@ -143484,6 +144225,45 @@
                       },
                       "notes": {
                         "type": "string",
+                        "nullable": true
+                      },
+                      "cleanup_reasons": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string"
+                            },
+                            "years": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "source": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "rating": {
+                              "type": "number",
+                              "nullable": true
+                            },
+                            "status": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "seasons": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "minutes": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ]
+                        },
                         "nullable": true
                       },
                       "type": {
@@ -144059,6 +144839,45 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "nullable": true
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -144323,6 +145142,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -144900,6 +145758,45 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "nullable": true
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -145164,6 +146061,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -145465,6 +146401,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -145861,6 +146836,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -146589,6 +147603,45 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
+                            "nullable": true
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -146853,6 +147906,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -147154,6 +148246,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
@@ -147550,6 +148681,45 @@
                           },
                           "notes": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "cleanup_reasons": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "years": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "source": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "rating": {
+                                  "type": "number",
+                                  "nullable": true
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "seasons": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            },
                             "nullable": true
                           },
                           "type": {
