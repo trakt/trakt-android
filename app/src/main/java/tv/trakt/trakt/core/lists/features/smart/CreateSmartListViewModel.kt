@@ -10,6 +10,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -76,19 +80,29 @@ internal class CreateSmartListViewModel(
 
     private var dataJob: Job? = null
     private var languagesJob: Job? = null
+    private var streamingOptionsJob: Job? = null
     private val awardCatalogJob = loadAwardCatalog()
 
     init {
         loadData()
         loadLanguages()
         observeCollection()
-        loadStreamingOptions()
+        observeStreamingCountry()
     }
 
-    private fun loadStreamingOptions() {
-        viewModelScope.launch {
+    private fun observeStreamingCountry() {
+        filtersState
+            .map { it.watchnowCountry }
+            .distinctUntilChanged()
+            .onEach(::loadStreamingOptions)
+            .launchIn(viewModelScope)
+    }
+
+    private fun loadStreamingOptions(countryCode: String?) {
+        streamingOptionsJob?.cancel()
+        streamingOptionsJob = viewModelScope.launch {
             try {
-                streamingOptionsState.update { getStreamingServiceOptionsUseCase.getOptions() }
+                streamingOptionsState.update { getStreamingServiceOptionsUseCase.getOptions(countryCode) }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.recordError(error)

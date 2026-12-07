@@ -33,7 +33,7 @@ class StreamingRemoteSource(
 
         return response.body()
             .flatMap { it.values.flatten() }
-            .filter { it.source.isNotBlank() }
+            .filter { it.source.isNotBlank() && it.linkCount > 0 }
             .distinctBy { it.source }
     }
 

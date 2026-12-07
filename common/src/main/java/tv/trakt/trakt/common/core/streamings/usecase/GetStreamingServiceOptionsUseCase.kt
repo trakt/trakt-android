@@ -14,9 +14,9 @@ class GetStreamingServiceOptionsUseCase(
     private val remoteSource: StreamingRemoteSource,
     private val sessionManager: SessionManager,
 ) {
-    suspend fun getOptions(): StreamingServiceOptions {
+    suspend fun getOptions(countryCode: String? = null): StreamingServiceOptions {
         val streamings = sessionManager.getProfile()?.streamings
-        val country = streamings?.country ?: Config.DEFAULT_COUNTRY_CODE
+        val country = countryCode ?: streamings?.country ?: Config.DEFAULT_COUNTRY_CODE
 
         return StreamingServiceOptions.build(
             countryCode = country,
