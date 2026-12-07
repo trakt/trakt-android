@@ -26,6 +26,7 @@ import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
+import tv.trakt.trakt.common.core.sync.model.ProgressItem
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
@@ -45,6 +46,7 @@ import tv.trakt.trakt.common.model.MediaType.Episode
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.SeasonEpisode
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.checkin.data.CheckInManager
@@ -350,6 +352,8 @@ internal class EpisodeDetailsViewModel(
             return
         }
 
+        val targetId = episodeId
+        val targetEpisode = seasonEpisode
         viewModelScope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
@@ -360,22 +364,11 @@ internal class EpisodeDetailsViewModel(
 
                 checkInManager.startEpisode(
                     showId = showId,
-                    seasonEpisode = seasonEpisode,
+                    seasonEpisode = targetEpisode,
                     origin = origin,
                 )
 
-                val progress = loadProgressUseCase.loadShowsProgress()
-                    .firstOrNull {
-                        it.showId == showId
-                    }?.seasons?.firstOrNull {
-                        it.number == seasonEpisode.season
-                    }?.episodes?.firstOrNull {
-                        it.id == episodeId
-                    }
-
-                episodeProgressState.update { state ->
-                    state?.copy(plays = progress?.plays?.size)
-                }
+                updatePlays(targetId, loadProgressUseCase.loadShowsProgress().playsOf(targetEpisode, targetId))
 
                 analytics.progress.logAddWatchedMedia(
                     mediaType = "episode",
@@ -399,6 +392,8 @@ internal class EpisodeDetailsViewModel(
         if (isLoading()) {
             return
         }
+        val targetId = episodeId
+        val targetEpisode = seasonEpisode
         viewModelScope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
@@ -407,23 +402,12 @@ internal class EpisodeDetailsViewModel(
                 loadingProgressState.update { Loading }
 
                 val response = updateHistoryUseCase.addToHistory(
-                    episodeId = episodeId,
+                    episodeId = targetId,
                     customDate = customDate,
                     origin = origin,
                 )
 
-                val progress = loadProgressUseCase.loadLocalShows()
-                    .firstOrNull {
-                        it.showId == showId
-                    }?.seasons?.firstOrNull {
-                        it.number == seasonEpisode.season
-                    }?.episodes?.firstOrNull {
-                        it.id == episodeId
-                    }
-
-                episodeProgressState.update { state ->
-                    state?.copy(plays = progress?.plays?.size)
-                }
+                updatePlays(targetId, loadProgressUseCase.loadLocalShows().playsOf(targetEpisode, targetId))
 
                 if (response.added.episodes != 0) {
                     infoState.update { DynamicStringResource(R.string.text_info_history_added) }
@@ -449,6 +433,7 @@ internal class EpisodeDetailsViewModel(
         if (isLoading()) {
             return
         }
+        val targetId = episodeId
         viewModelScope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
@@ -457,13 +442,11 @@ internal class EpisodeDetailsViewModel(
                 loadingProgressState.update { Loading }
 
                 updateHistoryUseCase.removeEpisodeFromHistory(
-                    episodeId = episodeId.value,
+                    episodeId = targetId.value,
                     origin = origin,
                 )
 
-                episodeProgressState.update { state ->
-                    state?.copy(plays = 0)
-                }
+                updatePlays(targetId, 0)
 
                 infoState.update {
                     DynamicStringResource(R.string.text_info_history_removed)
@@ -482,6 +465,24 @@ internal class EpisodeDetailsViewModel(
             }
         }
     }
+
+    private fun updatePlays(
+        targetId: TraktId,
+        plays: Int?,
+    ) {
+        if (targetId == episodeId) {
+            episodeProgressState.update { it?.copy(plays = plays) }
+        }
+    }
+
+    private fun List<ProgressItem.ShowItem>.playsOf(
+        seasonEpisode: SeasonEpisode,
+        id: TraktId,
+    ): Int? =
+        firstOrNull { it.showId == showId }
+            ?.seasons?.firstOrNull { it.number == seasonEpisode.season }
+            ?.episodes?.firstOrNull { it.id == id }
+            ?.plays?.size
 
     fun addRating(newRating: Int) {
         ratings.addRating(newRating)

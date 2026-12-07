@@ -90,31 +90,34 @@ internal class EpisodeUserRatingDelegate private constructor(
     }
 
     fun addRating(newRating: Int) {
+        val mediaId = episodeId()
         ratingJob?.cancel()
         ratingJob = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
 
-            val episodeRating = userRatingState.value?.rating?.rating
-            if (episodeRating == newRating) {
+            val isCurrent = episodeId() == mediaId
+            if (isCurrent && userRatingState.value?.rating?.rating == newRating) {
                 Timber.d("Rating is already %s, skipping update", newRating)
                 return@launch
             }
 
-            userRatingState.update {
-                UserRatingsState(
-                    rating = UserRating(
-                        mediaId = episodeId(),
-                        mediaType = Episode,
-                        rating = newRating,
-                    ),
-                    loading = Done,
-                )
+            if (isCurrent) {
+                userRatingState.update {
+                    UserRatingsState(
+                        rating = UserRating(
+                            mediaId = mediaId,
+                            mediaType = Episode,
+                            rating = newRating,
+                        ),
+                        loading = Done,
+                    )
+                }
             }
 
             scheduleRatingUseCase.schedule(
-                mediaId = episodeId(),
+                mediaId = mediaId,
                 mediaType = Episode,
                 rating = newRating,
                 origin = origin,
@@ -123,31 +126,35 @@ internal class EpisodeUserRatingDelegate private constructor(
     }
 
     fun removeRating() {
+        val mediaId = episodeId()
         ratingJob?.cancel()
         ratingJob = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
 
-            if (userRatingState.value?.rating?.rating == 0) {
+            val isCurrent = episodeId() == mediaId
+            if (isCurrent && userRatingState.value?.rating?.rating == 0) {
                 Timber.d("Rating is already 0, skipping removal")
                 return@launch
             }
 
-            userRatingState.update {
-                UserRatingsState(
-                    rating = UserRating(
-                        mediaId = episodeId(),
-                        mediaType = Episode,
-                        rating = 0,
-                        favorite = it?.rating?.favorite == true,
-                    ),
-                    loading = Done,
-                )
+            if (isCurrent) {
+                userRatingState.update {
+                    UserRatingsState(
+                        rating = UserRating(
+                            mediaId = mediaId,
+                            mediaType = Episode,
+                            rating = 0,
+                            favorite = it?.rating?.favorite == true,
+                        ),
+                        loading = Done,
+                    )
+                }
             }
 
             scheduleRatingUseCase.schedule(
-                mediaId = episodeId(),
+                mediaId = mediaId,
                 mediaType = Episode,
                 rating = 0, // A rating of 0 indicates removal of rating
                 origin = origin,
