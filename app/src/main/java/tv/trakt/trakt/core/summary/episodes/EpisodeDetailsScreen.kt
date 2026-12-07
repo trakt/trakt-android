@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -180,9 +181,11 @@ internal fun EpisodeDetailsScreen(
     val seasonState = seasonViewModel?.state?.collectAsStateWithLifecycle()?.value
     val seasonSheetState = rememberEpisodeSeasonSheetState()
     val tabContentPadding = PaddingValues(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
+    val listState = rememberLazyListState()
 
     EpisodeDetailsContent(
         state = state,
+        listState = listState,
         modifier = modifier,
         onShowClick = onShowClick,
         onEpisodeClick = viewModel::selectEpisode,
@@ -200,7 +203,10 @@ internal fun EpisodeDetailsScreen(
                     loading = season.loading.isLoading || season.show == null,
                     spoilersHidden = state.user?.settings?.hideSpoilers == true,
                     contentPadding = tabContentPadding,
-                    onEpisodeClick = { viewModel.selectEpisode(it.episode) },
+                    onEpisodeClick = {
+                        viewModel.selectEpisode(it.episode)
+                        scope.launch { listState.animateScrollToItem(0) }
+                    },
                     onCheckEpisodeClick = { vm.addToWatched(it.episode) },
                     onCheckEpisodeLongClick = { seasonSheetState.date = it },
                     onMoreClick = { seasonSheetState.context = it },
@@ -450,6 +456,7 @@ internal fun EpisodeDetailsScreen(
 internal fun EpisodeDetailsContent(
     state: EpisodeDetailsState,
     modifier: Modifier = Modifier,
+    listState: LazyListState = rememberLazyListState(),
     onShowClick: ((Show) -> Unit)? = null,
     onEpisodeClick: ((Episode) -> Unit)? = null,
     onPreviousEpisodeClick: (() -> Unit)? = null,
@@ -488,7 +495,6 @@ internal fun EpisodeDetailsContent(
         horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
     )
 
-    val listState = rememberLazyListState()
     val peopleSearchState = rememberTextFieldState()
 
     var ratingAlphaMaskActive by remember { mutableStateOf(false) }
