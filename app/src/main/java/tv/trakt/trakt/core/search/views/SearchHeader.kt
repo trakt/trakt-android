@@ -38,7 +38,7 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.InputField
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-internal val searchHeaderHeight = 124.dp
+internal val searchHeaderHeight = 120.dp
 
 private val headerShape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
 
