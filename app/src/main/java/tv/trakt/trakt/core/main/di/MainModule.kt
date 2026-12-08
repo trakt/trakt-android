@@ -27,6 +27,7 @@ import tv.trakt.trakt.core.home.sections.welcome.usecases.DismissWelcomeBannerUs
 import tv.trakt.trakt.core.main.MainViewModel
 import tv.trakt.trakt.core.main.ui.locked.LockedAccountViewModel
 import tv.trakt.trakt.core.main.ui.maintenance.MaintenanceViewModel
+import tv.trakt.trakt.core.main.ui.offline.OfflineViewModel
 import tv.trakt.trakt.core.main.ui.seasonal.SeasonalSplashViewModel
 import tv.trakt.trakt.core.main.usecases.DismissWelcomeUseCase
 import tv.trakt.trakt.core.main.usecases.InstallPromptUseCase
@@ -89,6 +90,7 @@ internal val mainModule = module {
     viewModelOf(::SeasonalSplashViewModel)
     viewModelOf(::LockedAccountViewModel)
     viewModelOf(::MaintenanceViewModel)
+    viewModelOf(::OfflineViewModel)
     viewModelOf(::HeaderBarViewModel)
     viewModelOf(::BackdropImageViewModel)
     viewModelOf(::DateSelectionViewModel)

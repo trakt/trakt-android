@@ -45,6 +45,7 @@ import tv.trakt.trakt.LocalCheckInVisibility
 import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.core.main.ui.offline.OfflineBannerHeight
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -58,6 +59,7 @@ internal fun MainSnackbarHost(
     snackbarHostState: SnackbarHostState,
     checkInVisible: Boolean,
     ratePromptVisible: Boolean,
+    offlineVisible: Boolean,
 ) {
     val localBottomBarVisibility = LocalBottomBarVisibility.current
     val localCheckInVisibility = LocalCheckInVisibility.current
@@ -81,6 +83,12 @@ internal fun MainSnackbarHost(
         .plus(
             when {
                 ratePromptVisible && localRatePromptVisibility.value -> TraktTheme.size.navigationPromptHeight
+                else -> 0.dp
+            },
+        )
+        .plus(
+            when {
+                offlineVisible && localBottomBarVisibility.value -> OfflineBannerHeight + 6.dp
                 else -> 0.dp
             },
         )
