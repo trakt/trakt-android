@@ -2,6 +2,8 @@ package tv.trakt.trakt.core.summary.sentiment.views
 
 import android.icu.text.ListFormatter
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.spacedBy
@@ -67,6 +69,7 @@ import java.util.Locale
 
 private const val MAX_POSTERS = 4
 private const val STORY_DETAIL_LINES = 2
+private const val CROSSFADE_DURATION_MS = 250
 
 private val SectionGap = 24.dp
 private val ProfileGap = 16.dp
@@ -201,12 +204,17 @@ private fun MatchStories(
                 val inspection = LocalInspectionMode.current
                 var settledPosters by remember(sources) { mutableIntStateOf(0) }
                 val postersReady = inspection || settledPosters >= posterUrls.count { it != null }
+                val contentAlpha by animateFloatAsState(
+                    targetValue = if (postersReady) 1F else 0F,
+                    animationSpec = tween(CROSSFADE_DURATION_MS),
+                    label = "storyCrossfade",
+                )
 
                 Box {
                     InsightsStory(
                         title = stringResource(R.string.text_match_because_liked),
                         detail = rememberListFormat(sources.mapNotNull { it.movie?.title ?: it.show?.title }),
-                        modifier = Modifier.alpha(if (postersReady) 1F else 0F),
+                        modifier = Modifier.alpha(contentAlpha),
                     ) {
                         sources.forEachIndexed { index, source ->
                             val movie = source.movie
@@ -224,8 +232,12 @@ private fun MatchStories(
                         }
                     }
 
-                    if (!postersReady) {
-                        InsightsStorySkeleton(modifier = Modifier.matchParentSize())
+                    if (contentAlpha < 1F) {
+                        InsightsStorySkeleton(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .alpha(1F - contentAlpha),
+                        )
                     }
                 }
             }
