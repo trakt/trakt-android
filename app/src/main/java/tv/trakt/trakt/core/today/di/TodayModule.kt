@@ -66,6 +66,7 @@ internal val todayModule = module {
         TodayPosterDetailsViewModel(
             media = media,
             getTodayDetailsUseCase = get(),
+            sessionManager = get(),
         )
     }
     viewModel { (item: TodayForYouItem) ->

@@ -12,7 +12,7 @@ internal enum class RelatedMode(
     Personal(
         value = "personal",
         displayRes = R.string.button_text_related_mode_personal,
-        iconRes = R.drawable.ic_smart,
+        iconRes = R.drawable.ic_fingerprint,
     ),
     Standard(
         value = "standard",

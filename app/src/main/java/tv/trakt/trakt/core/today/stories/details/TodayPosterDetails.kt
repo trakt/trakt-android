@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -29,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.persistentListOf
@@ -40,21 +42,27 @@ import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.ExternalRating
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.MediaGenre
+import tv.trakt.trakt.common.model.MediaMatch
 import tv.trakt.trakt.common.model.Sentiments
 import tv.trakt.trakt.common.model.Sentiments.Overall
+import tv.trakt.trakt.core.summary.sentiment.views.MatchProfile
+import tv.trakt.trakt.core.summary.sentiment.views.MatchProfileSize
 import tv.trakt.trakt.core.summary.ui.DetailsRatings
+import tv.trakt.trakt.core.summary.ui.views.insights.MatchRingSize
+import tv.trakt.trakt.core.summary.ui.views.insights.matchHeadline
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val MAX_GENRES = 3
-private const val OVERVIEW_LINES = 4
-private const val HIGHLIGHT_LINES = 4
-private const val ASPECTS_LIMIT = 4
+private const val OVERVIEW_LINES = 3
+private const val HIGHLIGHT_LINES = 3
+private const val ASPECTS_LIMIT = 2
 private const val HEADER_RATIO = 2F
 
 private val AspectIconSize = 14.dp
 private val TitleChevronSize = 16.dp
 private val VerdictShape = RoundedCornerShape(50)
+private val SkeletonLineShape = RoundedCornerShape(4.dp)
 
 @Composable
 internal fun TodayPosterDetails(
@@ -91,8 +99,8 @@ private fun TodayPosterDetailsContent(
         )
 
         Column(
-            verticalArrangement = spacedBy(16.dp),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = spacedBy(12.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
         ) {
             DetailsRatings(
                 traktRatings = media.rating.ratingPercent.takeIf { it > 0 },
@@ -105,7 +113,7 @@ private fun TodayPosterDetailsContent(
             media.overview?.let {
                 Text(
                     text = it,
-                    style = TraktTheme.typography.paragraphSmaller,
+                    style = TraktTheme.typography.paragraphSmaller.copy(fontSize = 12.sp),
                     color = TraktTheme.colors.textPrimary,
                     maxLines = OVERVIEW_LINES,
                     overflow = TextOverflow.Ellipsis,
@@ -115,6 +123,15 @@ private fun TodayPosterDetailsContent(
             state.sentiment?.let {
                 TodaySentiment(
                     sentiment = it,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+
+            if (state.match != null || state.matchLoading == LoadingState.Loading) {
+                TodayMatch(
+                    media = media,
+                    match = state.match,
+                    avatarUrl = state.avatarUrl,
                     modifier = Modifier.padding(top = 4.dp),
                 )
             }
@@ -193,18 +210,82 @@ private fun TodayDetailsHeader(
 }
 
 @Composable
+private fun TodayMatch(
+    media: TodayMedia,
+    match: MediaMatch?,
+    avatarUrl: String?,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        verticalArrangement = spacedBy(8.dp),
+        modifier = modifier,
+    ) {
+        Text(
+            text = stringResource(R.string.header_match).uppercase(),
+            style = TraktTheme.typography.meta,
+            color = TraktTheme.colors.accentPalette.shade300,
+            maxLines = 1,
+        )
+
+        if (match != null) {
+            MatchProfile(
+                match = match,
+                headline = matchHeadline(
+                    match = match,
+                    ratingPercent = media.rating.ratingPercent,
+                    votes = media.rating.votes,
+                ),
+                avatarUrl = avatarUrl,
+                size = MatchProfileSize.Small,
+            )
+        } else {
+            TodayMatchSkeleton()
+        }
+    }
+}
+
+@Composable
+private fun TodayMatchSkeleton() {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(8.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(MatchRingSize.Card.ring)
+                .clip(CircleShape)
+                .background(TraktTheme.colors.skeletonContainer),
+        )
+        Column(verticalArrangement = spacedBy(6.dp)) {
+            Box(
+                modifier = Modifier
+                    .size(width = 96.dp, height = 14.dp)
+                    .clip(SkeletonLineShape)
+                    .background(TraktTheme.colors.skeletonContainer),
+            )
+            Box(
+                modifier = Modifier
+                    .size(width = 160.dp, height = 12.dp)
+                    .clip(SkeletonLineShape)
+                    .background(TraktTheme.colors.skeletonContainer),
+            )
+        }
+    }
+}
+
+@Composable
 private fun TodaySentiment(
     sentiment: Sentiments,
     modifier: Modifier = Modifier,
 ) {
     val pros = when (sentiment.overall) {
         Overall.Positive -> sentiment.pros.take(ASPECTS_LIMIT)
-        Overall.Mixed -> sentiment.pros.take(ASPECTS_LIMIT / 2)
+        Overall.Mixed -> sentiment.pros.take(ASPECTS_LIMIT)
         Overall.Negative -> emptyList()
     }
     val cons = when (sentiment.overall) {
         Overall.Positive -> emptyList()
-        Overall.Mixed -> sentiment.cons.take(ASPECTS_LIMIT / 2)
+        Overall.Mixed -> sentiment.cons.take(ASPECTS_LIMIT)
         Overall.Negative -> sentiment.cons.take(ASPECTS_LIMIT)
     }
 
@@ -229,7 +310,7 @@ private fun TodaySentiment(
         if (sentiment.highlight.isNotBlank()) {
             Text(
                 text = sentiment.highlight,
-                style = TraktTheme.typography.paragraphSmaller,
+                style = TraktTheme.typography.paragraphSmaller.copy(fontSize = 12.sp),
                 color = TraktTheme.colors.textPrimary,
                 maxLines = HIGHLIGHT_LINES,
                 overflow = TextOverflow.Ellipsis,
@@ -260,7 +341,7 @@ private fun TodaySentimentVerdict(overall: Overall) {
         horizontalArrangement = spacedBy(4.dp),
         modifier = Modifier
             .background(color.copy(alpha = 0.16F), VerdictShape)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
         Icon(
             painter = painterResource(overall.displayIconRes),
@@ -302,7 +383,7 @@ private fun TodaySentimentAspects(
             aspects.forEach {
                 Text(
                     text = it.value.replaceFirstChar(Char::titlecase),
-                    style = TraktTheme.typography.paragraphSmaller,
+                    style = TraktTheme.typography.paragraphSmaller.copy(fontSize = 12.sp),
                     color = color,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -375,6 +456,14 @@ private val previewAnime = TodayMedia.MovieMedia(
     ),
 )
 
+private val previewMatch = MediaMatch(
+    score = 82,
+    taste = persistentListOf(
+        MediaMatch.Taste(slug = "heist", label = "Heist"),
+        MediaMatch.Taste(slug = "crime", label = "Crime"),
+    ),
+)
+
 @Composable
 private fun PreviewCard(
     state: TodayPosterDetailsState,
@@ -404,6 +493,36 @@ private fun Preview() {
         state = TodayPosterDetailsState(
             ratings = previewRatings,
             sentiment = previewSentiment,
+        ),
+    )
+}
+
+@Preview(
+    showBackground = true,
+    backgroundColor = 0xFF131517,
+)
+@Composable
+private fun MatchPreview() {
+    PreviewCard(
+        state = TodayPosterDetailsState(
+            ratings = previewRatings,
+            sentiment = previewSentiment,
+            match = previewMatch,
+            matchLoading = LoadingState.Done,
+        ),
+    )
+}
+
+@Preview(
+    showBackground = true,
+    backgroundColor = 0xFF131517,
+)
+@Composable
+private fun MatchLoadingPreview() {
+    PreviewCard(
+        state = TodayPosterDetailsState(
+            ratings = previewRatings,
+            matchLoading = LoadingState.Loading,
         ),
     )
 }

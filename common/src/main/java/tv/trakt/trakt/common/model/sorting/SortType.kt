@@ -18,7 +18,7 @@ enum class SortType(
     UserRating(R.string.button_text_sort_my_rating, R.drawable.ic_star, "my_rating"),
     Released(R.string.button_text_sort_release_date, R.drawable.ic_calendar, "released"),
     Title(R.string.button_text_sort_title, R.drawable.ic_az, "title"),
-    ForYou(R.string.button_text_sort_for_you, R.drawable.ic_smart, "for_you"),
+    ForYou(R.string.button_text_sort_for_you, R.drawable.ic_fingerprint, "for_you"),
     ;
 
     override val orderable: Boolean

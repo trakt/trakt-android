@@ -418,6 +418,7 @@ private fun MainScreenContent(
                             verticalGradient(
                                 colors = listOf(
                                     Color.Transparent,
+                                    bottomColor.copy(alpha = 0.75F),
                                     bottomColor,
                                 ),
                             )

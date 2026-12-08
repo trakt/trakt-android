@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W700
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -116,7 +117,11 @@ internal fun MatchContent(
     ) {
         MatchProfile(
             match = match,
-            media = media,
+            headline = matchHeadline(
+                match = match,
+                ratingPercent = media.ratingPercent,
+                votes = media.votes,
+            ),
             avatarUrl = avatarUrl,
         )
 
@@ -144,39 +149,51 @@ internal fun MatchContent(
     }
 }
 
-@Composable
-private fun MatchProfile(
-    match: MediaMatch,
-    media: MatchMedia,
-    avatarUrl: String?,
+internal enum class MatchProfileSize(
+    val ring: MatchRingSize,
+    val heading: MatchTierHeadingSize,
+    val gap: Dp,
 ) {
-    Column(verticalArrangement = spacedBy(ProfileGap)) {
+    Small(MatchRingSize.Card, MatchTierHeadingSize.Small, 8.dp),
+    Drawer(MatchRingSize.Drawer, MatchTierHeadingSize.Drawer, ProfileGap),
+}
+
+@Composable
+internal fun MatchProfile(
+    match: MediaMatch,
+    headline: String?,
+    avatarUrl: String?,
+    modifier: Modifier = Modifier,
+    size: MatchProfileSize = MatchProfileSize.Drawer,
+) {
+    Column(
+        verticalArrangement = spacedBy(ProfileGap),
+        modifier = modifier,
+    ) {
         Row(
-            horizontalArrangement = spacedBy(ProfileGap),
+            horizontalArrangement = spacedBy(size.gap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MatchRing(
                 score = match.score,
                 kind = match.kind,
                 avatarUrl = avatarUrl,
-                size = MatchRingSize.Drawer,
+                size = size.ring,
             )
             MatchTierHeading(
                 score = match.score,
                 kind = match.kind,
-                headline = matchHeadline(
-                    match = match,
-                    ratingPercent = media.ratingPercent,
-                    votes = media.votes,
-                ),
-                size = MatchTierHeadingSize.Drawer,
+                headline = headline,
+                size = size.heading,
                 modifier = Modifier.weight(1F),
             )
         }
-        MatchTierLadder(
-            score = match.score,
-            kind = match.kind,
-        )
+        if (size == MatchProfileSize.Drawer) {
+            MatchTierLadder(
+                score = match.score,
+                kind = match.kind,
+            )
+        }
     }
 }
 

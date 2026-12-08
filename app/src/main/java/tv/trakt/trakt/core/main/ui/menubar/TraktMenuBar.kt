@@ -156,6 +156,10 @@ private fun TraktMenuBarContent(
                     NavigationTab(
                         icon = item.iconOn,
                         iconOff = item.iconOff,
+                        throttle = when {
+                            item.destination is ListsDestination -> false
+                            else -> true
+                        },
                         selected = destination.isInHierarchy(item),
                         onClick = { onItemClick(item) },
                         modifier = Modifier.weight(1f),

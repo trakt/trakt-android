@@ -5,9 +5,11 @@ import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.stripMarkdownLinks
 import tv.trakt.trakt.common.model.ExternalRating
+import tv.trakt.trakt.common.model.MediaMatch
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Sentiments
 import tv.trakt.trakt.core.summary.movies.usecases.GetMovieRatingsUseCase
+import tv.trakt.trakt.core.summary.sentiment.usecases.GetMediaMatchUseCase
 import tv.trakt.trakt.core.summary.sentiment.usecases.GetSentimentUseCase
 import tv.trakt.trakt.core.summary.shows.usecases.GetShowRatingsUseCase
 
@@ -15,6 +17,7 @@ internal class GetTodayDetailsUseCase(
     private val getMovieRatingsUseCase: GetMovieRatingsUseCase,
     private val getShowRatingsUseCase: GetShowRatingsUseCase,
     private val getSentimentUseCase: GetSentimentUseCase,
+    private val getMediaMatchUseCase: GetMediaMatchUseCase,
 ) {
     suspend fun getRatings(media: TodayMedia): ExternalRating {
         return when (media) {
@@ -35,6 +38,13 @@ internal class GetTodayDetailsUseCase(
             highlight = sentiment.highlight.stripMarkdownLinks(),
             pros = sentiment.pros.stripMarkdownLinks(),
             cons = sentiment.cons.stripMarkdownLinks(),
+        )
+    }
+
+    suspend fun getMatch(media: TodayMedia): MediaMatch? {
+        return getMediaMatchUseCase.getMatch(
+            mediaId = media.ids.trakt,
+            mediaType = media.type,
         )
     }
 

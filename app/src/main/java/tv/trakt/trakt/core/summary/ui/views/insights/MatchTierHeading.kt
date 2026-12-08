@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight.Companion.W700
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.model.MediaMatch
 import tv.trakt.trakt.common.ui.theme.colors.Orange300
@@ -24,12 +25,13 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private val HeadingTextGap = 2.dp
+private val HeadingTextGap = 1.dp
 private val LadderGap = 4.dp
 private val LadderBarHeight = 6.dp
 private val LadderBarCorner = 4.dp
 
 internal enum class MatchTierHeadingSize {
+    Small,
     Card,
     Drawer,
 }
@@ -70,6 +72,7 @@ internal fun MatchTierHeading(
                 text = stringResource(tier.labelRes(kind)),
                 color = tier.color(kind),
                 style = when (size) {
+                    MatchTierHeadingSize.Small -> TraktTheme.typography.heading6.copy(fontSize = 13.sp)
                     MatchTierHeadingSize.Card -> TraktTheme.typography.heading5
                     MatchTierHeadingSize.Drawer -> TraktTheme.typography.heading3
                 },
@@ -79,7 +82,10 @@ internal fun MatchTierHeading(
                 Text(
                     text = headline,
                     color = TraktTheme.colors.textSecondary,
-                    style = TraktTheme.typography.paragraphSmall,
+                    style = when (size) {
+                        MatchTierHeadingSize.Small -> TraktTheme.typography.paragraphSmaller.copy(fontSize = 12.sp)
+                        MatchTierHeadingSize.Card, MatchTierHeadingSize.Drawer -> TraktTheme.typography.paragraphSmall
+                    },
                 )
             }
         }
@@ -139,6 +145,12 @@ private fun Preview() {
         ) {
             MatchTierHeading(score = 82, kind = MediaMatch.Kind.Match, headline = "Heist is your thing.")
             MatchTierLadder(score = 82, kind = MediaMatch.Kind.Match)
+            MatchTierHeading(
+                score = 64,
+                kind = MediaMatch.Kind.Match,
+                headline = "Crime is your thing.",
+                size = MatchTierHeadingSize.Small,
+            )
             MatchTierHeading(
                 score = 90,
                 kind = MediaMatch.Kind.Hype,
