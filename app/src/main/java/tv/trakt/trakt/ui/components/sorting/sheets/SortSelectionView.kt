@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -85,6 +86,14 @@ private fun <T : SortOption> ActionButtons(
             },
     ) {
         for (sort in options) {
+            if (sort == SortType.ForYou && sort != options.first()) {
+                HorizontalDivider(
+                    thickness = 1.dp,
+                    color = TraktTheme.colors.dialogOnContainer,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
+            }
+
             Box {
                 val contentColor = when {
                     sort == selectedType -> TraktTheme.colors.textPrimary
