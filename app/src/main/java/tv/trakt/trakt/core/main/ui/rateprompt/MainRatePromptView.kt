@@ -11,12 +11,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.common.model.reactions.MediaReactionsTarget
 import tv.trakt.trakt.core.main.MainState
+import tv.trakt.trakt.core.main.ui.menubar.menuBarSideInset
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptState.UnratedMedia
 import tv.trakt.trakt.core.ratings.rateprompt.ui.RatePromptView
@@ -40,7 +40,7 @@ internal fun ColumnScope.MainRatePromptView(
         exit = fadeOut(tween(200)),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace - 8.dp),
+            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace + menuBarSideInset),
     ) {
         ratePromptMedia
             .firstOrNull()

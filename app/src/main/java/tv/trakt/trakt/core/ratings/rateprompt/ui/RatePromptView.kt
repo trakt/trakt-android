@@ -270,7 +270,7 @@ private fun ExpandedView(
                         UserRatingBar(
                             key = key,
                             size = 22.dp,
-                            spacing = 7.dp,
+                            spacing = 5.dp,
                             textSpacing = 42.dp,
                             rating = rating,
                             favorite = favorite,

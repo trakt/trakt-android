@@ -105,6 +105,7 @@ import tv.trakt.trakt.core.main.ui.inputhold.MainInputHoldView
 import tv.trakt.trakt.core.main.ui.locked.LockedAccountView
 import tv.trakt.trakt.core.main.ui.maintenance.MaintenanceView
 import tv.trakt.trakt.core.main.ui.menubar.TraktMenuBar
+import tv.trakt.trakt.core.main.ui.menubar.menuBarSideInset
 import tv.trakt.trakt.core.main.ui.offline.MainOfflineView
 import tv.trakt.trakt.core.main.ui.offline.OfflineState
 import tv.trakt.trakt.core.main.ui.offline.OfflineViewModel
@@ -133,8 +134,7 @@ import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
 private const val IN_APP_UPDATE_REQUEST_CODE = 4001
 private const val IN_APP_UPDATE_STALENESS_DAYS = 7
 
-private val navigationBarBottomPadding = 8.dp
-private val navigationBarGradientOverhang = 8.dp
+private val navigationBarBottomPadding = 16.dp
 
 @Composable
 internal fun MainScreen(
@@ -428,8 +428,7 @@ private fun MainScreenContent(
                             verticalArrangement = spacedBy(8.dp),
                             modifier = Modifier
                                 .fillMaxWidth(TraktTheme.size.navigationBarRatio)
-                                .background(bottomGradient)
-                                .padding(top = navigationBarGradientOverhang),
+                                .background(bottomGradient),
                         ) {
                             MainOfflineView(
                                 state = offlineState,
@@ -470,7 +469,7 @@ private fun MainScreenContent(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
-                                    .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
+                                    .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace + menuBarSideInset)
                                     .padding(bottom = navigationBarBottomPadding),
                                 currentDestination = currentDestination.value?.destination,
                                 enabled = localBottomBarVisibility.value,

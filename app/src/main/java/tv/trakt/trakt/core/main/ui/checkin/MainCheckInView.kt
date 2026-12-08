@@ -25,6 +25,7 @@ import tv.trakt.trakt.core.checkin.model.startedAt
 import tv.trakt.trakt.core.checkin.model.title
 import tv.trakt.trakt.core.checkin.ui.CheckInView
 import tv.trakt.trakt.core.main.MainState
+import tv.trakt.trakt.core.main.ui.menubar.menuBarSideInset
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -53,7 +54,7 @@ internal fun ColumnScope.MainCheckInView(
         exit = fadeOut(tween(100)),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
+            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace + menuBarSideInset),
     ) {
         CheckInView(
             title = state.checkIn?.title,
