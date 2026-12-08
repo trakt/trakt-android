@@ -29,12 +29,11 @@ private const val MAX_HEADLINE_GENRES = 2
 
 internal enum class MatchTier(
     val sweep: Float,
-    val glow: Float,
 ) {
-    NotYourUsual(sweep = 0.12F, glow = 0F),
-    Maybe(sweep = 0.45F, glow = 0F),
-    GoodFit(sweep = 0.75F, glow = 0.3F),
-    TopPick(sweep = 1F, glow = 0.45F),
+    NotYourUsual(sweep = 0.12F),
+    Maybe(sweep = 0.45F),
+    GoodFit(sweep = 0.75F),
+    TopPick(sweep = 1F),
     ;
 
     companion object {

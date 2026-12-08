@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -27,8 +28,13 @@ import tv.trakt.trakt.common.model.MediaMatch
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
+import kotlin.math.cos
+import kotlin.math.sin
 
-private const val GLOW_STROKE_SCALE = 3F
+private const val HEAD_STROKE_SCALE = 1.5F
+private const val HEAD_HALO_ALPHA = 0.45F
+private val HeadHalo = 2.dp
+private val HeadColor = Color(0xFFFCFBFE)
 
 @Immutable
 internal data class InsightsMatch(
@@ -43,7 +49,7 @@ internal enum class MatchRingSize(
     val avatarGap: Dp,
 ) {
     Card(44.dp, 4.dp, 3.dp),
-    Drawer(96.dp, 6.dp, 8.dp),
+    Drawer(96.dp, 6.dp, 4.dp),
 }
 
 @Composable
@@ -76,25 +82,32 @@ internal fun MatchRing(
 
             if (tier == null || tierColor == null) return@Canvas
 
-            if (tier.glow > 0F) {
-                drawArc(
-                    color = tierColor.copy(alpha = tier.glow / 2),
-                    startAngle = -90F,
-                    sweepAngle = 360F * tier.sweep,
-                    useCenter = false,
-                    topLeft = topLeft,
-                    size = arcSize,
-                    style = Stroke(width = stroke * GLOW_STROKE_SCALE, cap = StrokeCap.Round),
-                )
-            }
+            val sweepAngle = 360F * tier.sweep
             drawArc(
                 color = tierColor,
                 startAngle = -90F,
-                sweepAngle = 360F * tier.sweep,
+                sweepAngle = sweepAngle,
                 useCenter = false,
                 topLeft = topLeft,
                 size = arcSize,
                 style = Stroke(width = stroke, cap = StrokeCap.Round),
+            )
+
+            val headAngle = Math.toRadians((sweepAngle - 90F).toDouble())
+            val head = Offset(
+                x = center.x + radius * cos(headAngle).toFloat(),
+                y = center.y + radius * sin(headAngle).toFloat(),
+            )
+            val headRadius = stroke * HEAD_STROKE_SCALE / 2
+            drawCircle(
+                color = tierColor.copy(alpha = HEAD_HALO_ALPHA),
+                radius = headRadius + HeadHalo.toPx(),
+                center = head,
+            )
+            drawCircle(
+                color = HeadColor,
+                radius = headRadius,
+                center = head,
             )
         }
 
