@@ -92,7 +92,7 @@ private fun SortTypeMenu(
             selectedFocusRequester.requestFocus()
         }
 
-        SortType.entries.forEach { type ->
+        SortType.Standard.forEach { type ->
             TvDropdownMenuItem(
                 text = stringResource(type.displayStringRes),
                 icon = type.displayIconRes?.let { painterResource(it) },

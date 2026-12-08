@@ -3,6 +3,7 @@ package tv.trakt.trakt.app.core.profile.sections.favorites.model
 import tv.trakt.trakt.common.model.sorting.SortOrder.Asc
 import tv.trakt.trakt.common.model.sorting.SortOrder.Desc
 import tv.trakt.trakt.common.model.sorting.SortType.Added
+import tv.trakt.trakt.common.model.sorting.SortType.ForYou
 import tv.trakt.trakt.common.model.sorting.SortType.Rank
 import tv.trakt.trakt.common.model.sorting.SortType.Rating
 import tv.trakt.trakt.common.model.sorting.SortType.Released
@@ -50,6 +51,8 @@ internal fun getFavoritesSorting(sorting: Sorting): Comparator<FavoriteItem> {
             Asc -> compareBy { it.titleNormalized }
             Desc -> compareByDescending { it.titleNormalized }
         }
+
+        ForYou -> Comparator { _, _ -> 0 }
     }
 }
 
