@@ -45,7 +45,6 @@ import androidx.compose.ui.Alignment.Companion.BottomCenter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush.Companion.verticalGradient
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
@@ -69,7 +68,6 @@ import com.jakewharton.processphoenix.ProcessPhoenix
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.LocalBottomBarVisibility
-import tv.trakt.trakt.LocalCheckInVisibility
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.LocalStartAuthorization
 import tv.trakt.trakt.app.BuildConfig
@@ -374,7 +372,6 @@ private fun MainScreenContent(
 ) {
     val localSnackbar = LocalSnackbarState.current
     val localBottomBarVisibility = LocalBottomBarVisibility.current
-    val localCheckInVisibility = LocalCheckInVisibility.current
     val startAuthorization = LocalStartAuthorization.current
 
     Box(
@@ -417,23 +414,19 @@ private fun MainScreenContent(
                     ) {
                         val lightColors = TraktTheme.colors.isLight
                         val bottomColor = TraktTheme.colors.backgroundPrimary
-                        val gradientVisible = localCheckInVisibility.value || searchState.searchVisible
-                        val bottomGradient = remember(gradientVisible, lightColors) {
-                            when {
-                                gradientVisible -> verticalGradient(
-                                    colors = listOf(
-                                        Color.Transparent,
-                                        bottomColor.copy(alpha = 0.95F),
-                                        bottomColor,
-                                        bottomColor,
-                                    ),
-                                )
-                                else -> SolidColor(Color.Transparent)
-                            }
+                        val bottomGradient = remember(lightColors) {
+                            verticalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    bottomColor.copy(alpha = 0.95F),
+                                    bottomColor,
+                                    bottomColor,
+                                ),
+                            )
                         }
 
                         Column(
-                            verticalArrangement = spacedBy(12.dp),
+                            verticalArrangement = spacedBy(8.dp),
                             modifier = Modifier
                                 .fillMaxWidth(TraktTheme.size.navigationBarRatio)
                                 .background(bottomGradient)
