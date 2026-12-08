@@ -13,6 +13,7 @@ data class V3RecommendationSource(
     val movie: MovieDto? = null,
     val show: ShowDto? = null,
     val subgenres: List<Subgenre>? = null,
+    val stars: Int? = null,
 ) {
     @Immutable
     @Serializable

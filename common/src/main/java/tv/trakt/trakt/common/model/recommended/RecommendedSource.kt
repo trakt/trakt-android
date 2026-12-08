@@ -19,6 +19,7 @@ data class RecommendedSource(
     val movie: Movie? = null,
     @Serializable(ImmutableListSerializer::class)
     val subgenres: ImmutableList<Subgenre> = persistentListOf(),
+    val stars: Int? = null,
 ) {
     enum class Type {
         Favorite,
@@ -70,6 +71,7 @@ data class RecommendedSource(
                         )
                     }
                     .toImmutableList(),
+                stars = dto.stars,
             )
     }
 }

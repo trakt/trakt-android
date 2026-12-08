@@ -52,6 +52,7 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.stripMarkdownLinks
 import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
 import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.common.model.MediaMatch
 import tv.trakt.trakt.common.model.Sentiments
 import tv.trakt.trakt.common.model.Sentiments.Overall.Mixed
 import tv.trakt.trakt.common.model.Sentiments.Overall.Negative
@@ -98,7 +99,8 @@ internal fun DetailsSentiment(
         if (match != null) {
             MatchRing(
                 score = match.score,
-                badge = { MatchAvatar(avatarUrl = match.avatarUrl) },
+                kind = match.kind,
+                avatarUrl = match.avatarUrl,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(MatchCornerPadding)
@@ -208,8 +210,9 @@ internal fun DetailsMatchOnly(
     ) {
         MatchRing(
             score = match.score,
+            kind = match.kind,
+            avatarUrl = match.avatarUrl,
             size = MatchRingSize.Drawer,
-            badge = { MatchAvatar(avatarUrl = match.avatarUrl) },
         )
 
         Row(
@@ -217,15 +220,9 @@ internal fun DetailsMatchOnly(
             verticalAlignment = Alignment.Bottom,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text(
-                text = when (match.score) {
-                    null -> stringResource(R.string.text_match_not_enough_data)
-                    else -> stringResource(R.string.text_match_better_than, match.score)
-                },
-                color = TraktTheme.colors.textPrimary,
-                style = TraktTheme.typography.paragraphSmall.copy(
-                    fontWeight = W600,
-                ),
+            MatchTierHeading(
+                score = match.score,
+                kind = match.kind,
                 modifier = Modifier.weight(1F),
             )
 
@@ -681,7 +678,7 @@ private fun PreviewMatch() {
                 sentiments = null,
                 realityCheck = PreviewData.realityCheck,
                 documentaryCheck = null,
-                match = InsightsMatch(score = 82, avatarUrl = null),
+                match = InsightsMatch(score = 82, kind = MediaMatch.Kind.Match, avatarUrl = null),
             )
             DetailsSentiment(
                 vip = true,
@@ -693,7 +690,7 @@ private fun PreviewMatch() {
                 ),
                 realityCheck = null,
                 documentaryCheck = null,
-                match = InsightsMatch(score = 31, avatarUrl = null),
+                match = InsightsMatch(score = 31, kind = MediaMatch.Kind.Match, avatarUrl = null),
             )
         }
     }
@@ -708,10 +705,10 @@ private fun PreviewMatchOnly() {
             modifier = Modifier.padding(16.dp),
         ) {
             DetailsMatchOnly(
-                match = InsightsMatch(score = 74, avatarUrl = null),
+                match = InsightsMatch(score = 74, kind = MediaMatch.Kind.Hype, avatarUrl = null),
             )
             DetailsMatchOnly(
-                match = InsightsMatch(score = null, avatarUrl = null),
+                match = InsightsMatch(score = null, kind = MediaMatch.Kind.Match, avatarUrl = null),
             )
         }
     }

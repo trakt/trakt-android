@@ -36,6 +36,7 @@ internal data class MediaSentimentState(
         get() = when {
             hasMatchRing -> InsightsMatch(
                 score = matchScore,
+                kind = match?.kind ?: MediaMatch.Kind.Match,
                 avatarUrl = user?.images?.avatar?.full,
             )
             else -> null
