@@ -27,7 +27,6 @@ internal val relatedModule = module {
     factory {
         RelatedModeUseCase(
             dataStore = get(named(RELATED_PREFERENCES)),
-            featureFlagsUseCase = get(),
         )
     }
 }

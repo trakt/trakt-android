@@ -66,7 +66,7 @@ internal class MovieRelatedViewModel(
         }
     }
 
-    private suspend fun loadData(mode: RelatedMode?) {
+    private suspend fun loadData(mode: RelatedMode) {
         try {
             loadingState.update { Loading }
             errorState.update { null }

@@ -67,7 +67,7 @@ internal class ShowRelatedViewModel(
         }
     }
 
-    private suspend fun loadData(mode: RelatedMode?) {
+    private suspend fun loadData(mode: RelatedMode) {
         try {
             loadingState.update { Loading }
             errorState.update { null }
