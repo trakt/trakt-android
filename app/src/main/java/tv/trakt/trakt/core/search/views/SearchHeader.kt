@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
@@ -77,16 +78,11 @@ internal fun SearchHeader(
                     bottom = TraktTheme.spacing.mainPageHorizontalSpace,
                 ),
         ) {
-            SearchFiltersList(
-                selectedFilter = filter,
-                onFilterClick = onFilterClick,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
             InputField(
                 state = queryState,
                 placeholder = stringResource(filter.placeholderRes),
                 icon = painterResource(R.drawable.ic_search_off),
+                shape = CircleShape,
                 endSlot = {
                     if (queryState.text.isNotBlank()) {
                         Icon(
@@ -104,6 +100,12 @@ internal fun SearchHeader(
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(focusRequester),
+            )
+
+            SearchFiltersList(
+                selectedFilter = filter,
+                onFilterClick = onFilterClick,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }

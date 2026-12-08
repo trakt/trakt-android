@@ -29,6 +29,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
@@ -51,6 +52,7 @@ internal fun InputField(
     enabled: Boolean = true,
     height: Dp = 48.dp,
     border: Dp = 1.5.dp,
+    shape: Shape = RoundedCornerShape(16.dp),
     containerColor: Color = TraktTheme.colors.inputContainer.copy(alpha = 0.5F),
     borderColor: Color = TraktTheme.colors.accent,
     lineLimits: TextFieldLineLimits = SingleLine,
@@ -90,7 +92,7 @@ internal fun InputField(
                 modifier = Modifier
                     .background(
                         color = containerColor,
-                        shape = RoundedCornerShape(16.dp),
+                        shape = shape,
                     )
                     .border(
                         width = border,
@@ -98,7 +100,7 @@ internal fun InputField(
                             isFocused -> borderColor
                             else -> TraktTheme.colors.chipContainer
                         },
-                        shape = RoundedCornerShape(16.dp),
+                        shape = shape,
                     )
                     .padding(12.dp),
             ) {
