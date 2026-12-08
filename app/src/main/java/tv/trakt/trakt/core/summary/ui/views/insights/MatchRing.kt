@@ -39,7 +39,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 private const val HEAD_STROKE_SCALE = 1.2F
-private const val SWEEP_DURATION_MS = 900
+private const val SWEEP_DURATION_MS = 800
 private val HeadHalo = 2.dp
 private val HeadColor = Color(0xFFFCFBFE)
 

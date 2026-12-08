@@ -18,14 +18,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W700
 import androidx.compose.ui.text.style.TextOverflow
@@ -61,23 +66,22 @@ import java.time.LocalDate
 import java.util.Locale
 
 private const val MAX_POSTERS = 4
-private const val STORY_BACKGROUND_ALPHA = 0.05F
 
 private val SectionGap = 24.dp
 private val ProfileGap = 16.dp
 private val StoriesGap = 12.dp
-private val StoriesTitleGap = 8.dp
+private val StoriesTitleGap = 12.dp
 private val StoryContentGap = 12.dp
 private val StoryTextGap = 2.dp
 private val StoryCorner = 20.dp
-private val StoryPadding = 12.dp
+private val StoryPadding = 14.dp
 private val StoryArtHeight = 52.dp
 private val StorySkeletonHeight = 76.dp
 private val BadgeSize = 44.dp
 private val BadgeCorner = 100.dp
 private val BadgePadding = 12.dp
-private val PosterWidth = 34.dp
-private val PosterOverlap = (-10).dp
+private val PosterWidth = 36.dp
+private val PosterOverlap = (-12).dp
 private val PosterCorner = 8.dp
 private val PosterBorder = 2.dp
 
@@ -124,7 +128,7 @@ internal fun MatchContent(
                 match = match,
                 media = media,
                 sources = reasons.take(MAX_POSTERS),
-                sourcesLoading = reasonsLoading == LoadingState.Loading,
+                sourcesLoading = vip && !match.isLow && reasonsLoading != LoadingState.Done,
                 storyColor = storyColor,
                 onMovieClick = onMovieClick,
                 onShowClick = onShowClick,
@@ -191,22 +195,37 @@ private fun MatchStories(
             if (sourcesLoading) {
                 InsightsStorySkeleton()
             } else if (sources.isNotEmpty()) {
-                InsightsStory(
-                    title = stringResource(R.string.text_match_because_liked),
-                    detail = rememberListFormat(sources.mapNotNull { it.movie?.title ?: it.show?.title }),
-                ) {
-                    sources.forEach { source ->
-                        val movie = source.movie
-                        val show = source.show
-                        StoryPoster(
-                            url = movie?.images?.getPosterUrl() ?: show?.images?.getPosterUrl(),
-                            onClick = {
-                                when {
-                                    movie != null -> onMovieClick(movie.ids.trakt)
-                                    show != null -> onShowClick(show.ids.trakt)
-                                }
-                            },
-                        )
+                val posterUrls = remember(sources) {
+                    sources.map { it.movie?.images?.getPosterUrl() ?: it.show?.images?.getPosterUrl() }
+                }
+                val inspection = LocalInspectionMode.current
+                var settledPosters by remember(sources) { mutableIntStateOf(0) }
+                val postersReady = inspection || settledPosters >= posterUrls.count { it != null }
+
+                Box {
+                    InsightsStory(
+                        title = stringResource(R.string.text_match_because_liked),
+                        detail = rememberListFormat(sources.mapNotNull { it.movie?.title ?: it.show?.title }),
+                        modifier = Modifier.alpha(if (postersReady) 1F else 0F),
+                    ) {
+                        sources.forEachIndexed { index, source ->
+                            val movie = source.movie
+                            val show = source.show
+                            StoryPoster(
+                                url = posterUrls[index],
+                                onSettled = { settledPosters++ },
+                                onClick = {
+                                    when {
+                                        movie != null -> onMovieClick(movie.ids.trakt)
+                                        show != null -> onShowClick(show.ids.trakt)
+                                    }
+                                },
+                            )
+                        }
+                    }
+
+                    if (!postersReady) {
+                        InsightsStorySkeleton(modifier = Modifier.matchParentSize())
                     }
                 }
             }
@@ -330,15 +349,17 @@ private fun StoriesColumn(
 private fun InsightsStory(
     title: String,
     detail: String,
+    modifier: Modifier = Modifier,
     art: @Composable RowScope.() -> Unit,
 ) {
+    val shape = RoundedCornerShape(StoryCorner)
     Row(
         horizontalArrangement = spacedBy(StoryContentGap),
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(StoryCorner))
-            .background(storyBackground())
+            .shadow(TraktTheme.colors.shadowDynamicSmall, shape)
+            .background(storyBackground(), shape)
             .padding(StoryPadding),
     ) {
         Row(
@@ -367,9 +388,9 @@ private fun InsightsStory(
 }
 
 @Composable
-private fun InsightsStorySkeleton() {
+private fun InsightsStorySkeleton(modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(StorySkeletonHeight)
             .clip(RoundedCornerShape(StoryCorner))
@@ -404,6 +425,7 @@ private fun StoryBadge(
 private fun StoryPoster(
     url: String?,
     onClick: () -> Unit,
+    onSettled: () -> Unit = {},
 ) {
     val shape = RoundedCornerShape(PosterCorner)
     Box(
@@ -419,6 +441,8 @@ private fun StoryPoster(
             model = url,
             contentDescription = null,
             contentScale = ContentScale.Crop,
+            onSuccess = { onSettled() },
+            onError = { onSettled() },
             modifier = Modifier.matchParentSize(),
         )
     }
@@ -426,9 +450,7 @@ private fun StoryPoster(
 
 @Composable
 private fun storyBackground(): Color {
-    return TraktTheme.colors.textPrimary
-        .copy(alpha = STORY_BACKGROUND_ALPHA)
-        .compositeOver(TraktTheme.colors.backgroundPrimary)
+    return TraktTheme.colors.commentContainer
 }
 
 @Composable
