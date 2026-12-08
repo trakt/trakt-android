@@ -29,7 +29,6 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val GLOW_STROKE_SCALE = 3F
-private val AvatarGap = 2.dp
 
 @Immutable
 internal data class InsightsMatch(
@@ -41,9 +40,10 @@ internal data class InsightsMatch(
 internal enum class MatchRingSize(
     val ring: Dp,
     val stroke: Dp,
+    val avatarGap: Dp,
 ) {
-    Card(44.dp, 4.dp),
-    Drawer(96.dp, 6.dp),
+    Card(44.dp, 4.dp, 3.dp),
+    Drawer(96.dp, 6.dp, 8.dp),
 }
 
 @Composable
@@ -107,7 +107,7 @@ internal fun MatchRing(
             fallback = painterResource(R.drawable.ic_person_placeholder),
             modifier = Modifier
                 .fillMaxSize()
-                .padding(size.stroke + AvatarGap)
+                .padding(size.stroke + size.avatarGap)
                 .clip(CircleShape),
         )
     }
