@@ -1,5 +1,8 @@
 package tv.trakt.trakt.core.summary.ui.views.insights
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -11,6 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -20,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -33,6 +39,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 private const val HEAD_STROKE_SCALE = 1.2F
+private const val SWEEP_DURATION_MS = 900
 private val HeadHalo = 2.dp
 private val HeadColor = Color(0xFFFCFBFE)
 
@@ -63,6 +70,17 @@ internal fun MatchRing(
     val tier = MatchTier.of(score, kind)
     val trackColor = TraktTheme.colors.textSecondary.copy(alpha = 0.18F)
     val tierColor = tier?.color(kind)
+    val targetSweep = tier?.sweep ?: 0F
+    val animate = size == MatchRingSize.Drawer && !LocalInspectionMode.current
+    val sweep = remember { Animatable(if (animate) 0F else targetSweep) }
+
+    LaunchedEffect(targetSweep) {
+        if (animate) {
+            sweep.animateTo(targetSweep, tween(SWEEP_DURATION_MS, easing = FastOutSlowInEasing))
+        } else {
+            sweep.snapTo(targetSweep)
+        }
+    }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -82,7 +100,7 @@ internal fun MatchRing(
 
             if (tier == null || tierColor == null) return@Canvas
 
-            val sweepAngle = 360F * tier.sweep
+            val sweepAngle = 360F * sweep.value
             drawArc(
                 color = tierColor,
                 startAngle = -90F,
