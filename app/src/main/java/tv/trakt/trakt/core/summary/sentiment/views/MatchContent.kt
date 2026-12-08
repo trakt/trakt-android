@@ -22,13 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W700
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -62,6 +61,7 @@ import java.time.LocalDate
 import java.util.Locale
 
 private const val MAX_POSTERS = 4
+private const val STORY_BACKGROUND_ALPHA = 0.05F
 
 private val SectionGap = 24.dp
 private val ProfileGap = 16.dp
@@ -69,18 +69,17 @@ private val StoriesGap = 12.dp
 private val StoriesTitleGap = 8.dp
 private val StoryContentGap = 12.dp
 private val StoryTextGap = 2.dp
-private val StoryCorner = 12.dp
+private val StoryCorner = 20.dp
 private val StoryPadding = 12.dp
 private val StoryArtHeight = 52.dp
 private val StorySkeletonHeight = 76.dp
 private val BadgeSize = 44.dp
 private val BadgeCorner = 100.dp
-private val BadgePadding = 6.dp
-private val PosterWidth = 32.dp
+private val BadgePadding = 12.dp
+private val PosterWidth = 34.dp
 private val PosterOverlap = (-10).dp
-private val PosterCorner = 4.dp
+private val PosterCorner = 8.dp
 private val PosterBorder = 2.dp
-private val PosterStarsPadding = 2.dp
 
 internal data class MatchMedia(
     val ratingPercent: Int?,
@@ -201,7 +200,6 @@ private fun MatchStories(
                         val show = source.show
                         StoryPoster(
                             url = movie?.images?.getPosterUrl() ?: show?.images?.getPosterUrl(),
-                            stars = source.stars,
                             onClick = {
                                 when {
                                     movie != null -> onMovieClick(movie.ids.trakt)
@@ -263,7 +261,6 @@ private fun HypeStories(
                         series.films.takeLast(MAX_POSTERS).forEach { film ->
                             StoryPoster(
                                 url = Images.forMovie(film.id).getPosterUrl(),
-                                stars = film.stars,
                                 onClick = { onMovieClick(film.id) },
                             )
                         }
@@ -341,7 +338,7 @@ private fun InsightsStory(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(StoryCorner))
-            .background(TraktTheme.colors.textPrimary.copy(alpha = 0.05F))
+            .background(storyBackground())
             .padding(StoryPadding),
     ) {
         Row(
@@ -406,7 +403,6 @@ private fun StoryBadge(
 @Composable
 private fun StoryPoster(
     url: String?,
-    stars: Int?,
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(PosterCorner)
@@ -414,7 +410,7 @@ private fun StoryPoster(
         modifier = Modifier
             .width(PosterWidth)
             .aspectRatio(2F / 3F)
-            .border(PosterBorder, TraktTheme.colors.backgroundPrimary, shape)
+            .border(PosterBorder, storyBackground(), shape)
             .clip(shape)
             .background(TraktTheme.colors.textPrimary.copy(alpha = 0.1F))
             .onClick(onClick = onClick),
@@ -425,20 +421,14 @@ private fun StoryPoster(
             contentScale = ContentScale.Crop,
             modifier = Modifier.matchParentSize(),
         )
-        if (stars != null) {
-            Text(
-                text = stars.toString(),
-                color = Color.White,
-                style = TraktTheme.typography.meta.copy(fontSize = 10.sp, fontWeight = W700),
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.75F))))
-                    .padding(vertical = PosterStarsPadding),
-            )
-        }
     }
+}
+
+@Composable
+private fun storyBackground(): Color {
+    return TraktTheme.colors.textPrimary
+        .copy(alpha = STORY_BACKGROUND_ALPHA)
+        .compositeOver(TraktTheme.colors.backgroundPrimary)
 }
 
 @Composable
