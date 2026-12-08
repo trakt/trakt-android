@@ -66,14 +66,19 @@ internal fun PanelMediaSkeletonCard(
             .height(imageWidth / VerticalImageAspectRatio),
     ) {
         Box(
-            modifier = Modifier
-                .padding(start = 4.dp)
-                .padding(vertical = 4.dp)
-                .aspectRatio(VerticalImageAspectRatio)
-                .width(imageWidth)
-                .clip(RoundedCornerShape(corner - 2.dp))
-                .background(TraktTheme.colors.skeletonShimmer),
-        )
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.width(imageWidth),
+        ) {
+            Box(
+                modifier = Modifier
+                    .padding(start = 4.dp)
+                    .padding(vertical = 4.dp)
+                    .aspectRatio(VerticalImageAspectRatio)
+                    .width(imageWidth)
+                    .clip(RoundedCornerShape(corner - 3.dp))
+                    .background(TraktTheme.colors.skeletonShimmer),
+            )
+        }
 
         Column(
             verticalArrangement = Arrangement.SpaceBetween,
@@ -88,7 +93,7 @@ internal fun PanelMediaSkeletonCard(
             ) {
                 Text(
                     text = "",
-                    style = TraktTheme.typography.cardTitle.copy(fontSize = 14.sp),
+                    style = TraktTheme.typography.cardTitle.copy(fontSize = 16.sp),
                     modifier = Modifier
                         .fillMaxWidth(0.25f)
                         .clip(RoundedCornerShape(100))
@@ -97,7 +102,7 @@ internal fun PanelMediaSkeletonCard(
 
                 Text(
                     text = "",
-                    style = TraktTheme.typography.cardSubtitle.copy(fontSize = 14.sp),
+                    style = TraktTheme.typography.cardSubtitle.copy(fontSize = 12.sp),
                     modifier = Modifier
                         .fillMaxWidth(0.5f)
                         .clip(RoundedCornerShape(100))
