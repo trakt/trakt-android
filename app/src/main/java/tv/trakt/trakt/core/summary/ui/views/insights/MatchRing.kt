@@ -3,6 +3,7 @@ package tv.trakt.trakt.core.summary.ui.views.insights
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,8 +32,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import kotlin.math.cos
 import kotlin.math.sin
 
-private const val HEAD_STROKE_SCALE = 1.5F
-private const val HEAD_HALO_ALPHA = 0.45F
+private const val HEAD_STROKE_SCALE = 1.2F
 private val HeadHalo = 2.dp
 private val HeadColor = Color(0xFFFCFBFE)
 
@@ -48,8 +48,8 @@ internal enum class MatchRingSize(
     val stroke: Dp,
     val avatarGap: Dp,
 ) {
-    Card(44.dp, 4.dp, 3.dp),
-    Drawer(96.dp, 6.dp, 4.dp),
+    Card(44.dp, 4.dp, 4.dp),
+    Drawer(96.dp, 6.dp, 6.dp),
 }
 
 @Composable
@@ -100,7 +100,7 @@ internal fun MatchRing(
             )
             val headRadius = stroke * HEAD_STROKE_SCALE / 2
             drawCircle(
-                color = tierColor.copy(alpha = HEAD_HALO_ALPHA),
+                color = tierColor,
                 radius = headRadius + HeadHalo.toPx(),
                 center = head,
             )
@@ -130,22 +130,43 @@ internal fun MatchRing(
 @Composable
 private fun Preview() {
     TraktThemePreview {
-        Row(
-            horizontalArrangement = spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            verticalArrangement = spacedBy(16.dp),
             modifier = Modifier.padding(16.dp),
         ) {
-            MatchRing(score = 95, kind = MediaMatch.Kind.Match, avatarUrl = null)
-            MatchRing(score = 75, kind = MediaMatch.Kind.Match, avatarUrl = null)
-            MatchRing(score = 50, kind = MediaMatch.Kind.Match, avatarUrl = null)
-            MatchRing(score = 20, kind = MediaMatch.Kind.Match, avatarUrl = null)
-            MatchRing(score = null, kind = MediaMatch.Kind.Match, avatarUrl = null)
-            MatchRing(
-                score = 88,
-                kind = MediaMatch.Kind.Hype,
-                avatarUrl = null,
-                size = MatchRingSize.Drawer,
-            )
+            Row(
+                horizontalArrangement = spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                listOf(95, 75, 50, 20, null).forEach { score ->
+                    MatchRing(score = score, kind = MediaMatch.Kind.Match, avatarUrl = null)
+                }
+            }
+            Row(
+                horizontalArrangement = spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                listOf(90, 75, 50, 20, null).forEach { score ->
+                    MatchRing(score = score, kind = MediaMatch.Kind.Hype, avatarUrl = null)
+                }
+            }
+            Row(
+                horizontalArrangement = spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                MatchRing(
+                    score = 95,
+                    kind = MediaMatch.Kind.Match,
+                    avatarUrl = null,
+                    size = MatchRingSize.Drawer,
+                )
+                MatchRing(
+                    score = 50,
+                    kind = MediaMatch.Kind.Hype,
+                    avatarUrl = null,
+                    size = MatchRingSize.Drawer,
+                )
+            }
         }
     }
 }
