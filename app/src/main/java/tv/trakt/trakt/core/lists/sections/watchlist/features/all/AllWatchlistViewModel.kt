@@ -111,6 +111,7 @@ internal class AllWatchlistViewModel(
     private var page: Int = 1
     private var hasMoreData: Boolean = false
     private val requestedRecommendedBy = mutableSetOf<String>()
+    private var recommendedByGeneration: Int = 0
 
     init {
         loadInitialData()
@@ -146,6 +147,7 @@ internal class AllWatchlistViewModel(
         shareArrivalEvents.credited
             .drop(1)
             .onEach {
+                recommendedByGeneration++
                 requestedRecommendedBy.clear()
                 loadRecommendedBy(itemsState.value.orEmpty())
             }
@@ -158,8 +160,12 @@ internal class AllWatchlistViewModel(
             return
         }
 
+        val generation = recommendedByGeneration
         try {
             val loaded = getWatchlistRecommendedByUseCase.getRecommendedBy(unseen)
+            if (generation != recommendedByGeneration) {
+                return
+            }
             requestedRecommendedBy += unseen.map { it.key }
             if (loaded.isNotEmpty()) {
                 recommendedByState.update { (it + loaded).toImmutableMap() }
