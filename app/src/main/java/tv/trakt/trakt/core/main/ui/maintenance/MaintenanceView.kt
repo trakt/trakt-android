@@ -104,7 +104,7 @@ private fun MaintenanceContent(
                 ),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_hourglass),
+                painter = painterResource(R.drawable.),
                 contentDescription = null,
                 tint = TraktTheme.colors.accent,
                 modifier = Modifier.size(MarkSize),

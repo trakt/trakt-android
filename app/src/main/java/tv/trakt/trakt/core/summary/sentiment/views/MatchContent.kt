@@ -63,6 +63,25 @@ import java.util.Locale
 
 private const val MAX_POSTERS = 4
 
+private val SectionGap = 24.dp
+private val ProfileGap = 16.dp
+private val StoriesGap = 12.dp
+private val StoriesTitleGap = 8.dp
+private val StoryContentGap = 12.dp
+private val StoryTextGap = 2.dp
+private val StoryCorner = 12.dp
+private val StoryPadding = 12.dp
+private val StoryArtHeight = 52.dp
+private val StorySkeletonHeight = 76.dp
+private val BadgeSize = 44.dp
+private val BadgeCorner = 8.dp
+private val BadgePadding = 6.dp
+private val PosterWidth = 32.dp
+private val PosterOverlap = (-10).dp
+private val PosterCorner = 4.dp
+private val PosterBorder = 2.dp
+private val PosterStarsPadding = 2.dp
+
 internal data class MatchMedia(
     val ratingPercent: Int?,
     val votes: Int,
@@ -86,7 +105,7 @@ internal fun MatchContent(
         ?: TraktTheme.colors.textSecondary
 
     Column(
-        verticalArrangement = spacedBy(24.dp),
+        verticalArrangement = spacedBy(SectionGap),
         modifier = modifier.fillMaxWidth(),
     ) {
         MatchProfile(
@@ -125,9 +144,9 @@ private fun MatchProfile(
     media: MatchMedia,
     avatarUrl: String?,
 ) {
-    Column(verticalArrangement = spacedBy(16.dp)) {
+    Column(verticalArrangement = spacedBy(ProfileGap)) {
         Row(
-            horizontalArrangement = spacedBy(16.dp),
+            horizontalArrangement = spacedBy(ProfileGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MatchRing(
@@ -227,7 +246,7 @@ private fun HypeStories(
     val series = match.reasons?.series
     val listsTop = match.reasons?.listsTop
 
-    Column(verticalArrangement = spacedBy(12.dp)) {
+    Column(verticalArrangement = spacedBy(StoriesGap)) {
         if (series != null || listsTop != null || match.taste.isNotEmpty()) {
             StoriesColumn(title = stringResource(R.string.header_hype_why)) {
                 if (series != null) {
@@ -300,7 +319,7 @@ private fun StoriesColumn(
     title: String,
     content: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = spacedBy(8.dp)) {
+    Column(verticalArrangement = spacedBy(StoriesTitleGap)) {
         Text(
             text = title,
             color = TraktTheme.colors.textPrimary,
@@ -317,23 +336,23 @@ private fun InsightsStory(
     art: @Composable RowScope.() -> Unit,
 ) {
     Row(
-        horizontalArrangement = spacedBy(12.dp),
+        horizontalArrangement = spacedBy(StoryContentGap),
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(StoryCorner))
             .background(TraktTheme.colors.textPrimary.copy(alpha = 0.05F))
-            .padding(12.dp),
+            .padding(StoryPadding),
     ) {
         Row(
-            horizontalArrangement = spacedBy((-10).dp),
+            horizontalArrangement = spacedBy(PosterOverlap),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .height(52.dp)
-                .defaultMinSize(minWidth = 44.dp),
+                .height(StoryArtHeight)
+                .defaultMinSize(minWidth = BadgeSize),
             content = art,
         )
-        Column(verticalArrangement = spacedBy(2.dp)) {
+        Column(verticalArrangement = spacedBy(StoryTextGap)) {
             Text(
                 text = title,
                 color = TraktTheme.colors.textPrimary,
@@ -355,8 +374,8 @@ private fun InsightsStorySkeleton() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(76.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .height(StorySkeletonHeight)
+            .clip(RoundedCornerShape(StoryCorner))
             .background(TraktTheme.colors.skeletonContainer),
     )
 }
@@ -369,11 +388,11 @@ private fun StoryBadge(
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .height(44.dp)
-            .defaultMinSize(minWidth = 44.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .height(BadgeSize)
+            .defaultMinSize(minWidth = BadgeSize)
+            .clip(RoundedCornerShape(BadgeCorner))
             .background(color.copy(alpha = 0.16F))
-            .padding(horizontal = 6.dp),
+            .padding(horizontal = BadgePadding),
     ) {
         Text(
             text = text,
@@ -390,12 +409,12 @@ private fun StoryPoster(
     stars: Int?,
     onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(4.dp)
+    val shape = RoundedCornerShape(PosterCorner)
     Box(
         modifier = Modifier
-            .width(32.dp)
+            .width(PosterWidth)
             .aspectRatio(2F / 3F)
-            .border(2.dp, TraktTheme.colors.backgroundPrimary, shape)
+            .border(PosterBorder, TraktTheme.colors.backgroundPrimary, shape)
             .clip(shape)
             .background(TraktTheme.colors.textPrimary.copy(alpha = 0.1F))
             .onClick(onClick = onClick),
@@ -416,7 +435,7 @@ private fun StoryPoster(
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
                     .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.75F))))
-                    .padding(vertical = 2.dp),
+                    .padding(vertical = PosterStarsPadding),
             )
         }
     }

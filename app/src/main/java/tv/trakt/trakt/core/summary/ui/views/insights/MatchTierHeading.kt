@@ -24,6 +24,11 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+private val HeadingTextGap = 2.dp
+private val LadderGap = 4.dp
+private val LadderBarHeight = 6.dp
+private val LadderBarCorner = 4.dp
+
 internal enum class MatchTierHeadingSize {
     Card,
     Drawer,
@@ -40,7 +45,7 @@ internal fun MatchTierHeading(
     val tier = MatchTier.of(score, kind)
 
     Column(
-        verticalArrangement = spacedBy(2.dp),
+        verticalArrangement = spacedBy(HeadingTextGap),
         modifier = modifier,
     ) {
         if (tier == null) {
@@ -91,23 +96,23 @@ internal fun MatchTierLadder(
     val trackColor = TraktTheme.colors.textSecondary.copy(alpha = 0.18F)
 
     Row(
-        horizontalArrangement = spacedBy(4.dp),
+        horizontalArrangement = spacedBy(LadderGap),
         modifier = modifier.fillMaxWidth(),
     ) {
         MatchTier.entries.forEach { tier ->
             val isCurrent = tier == current
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = spacedBy(4.dp),
+                verticalArrangement = spacedBy(LadderGap),
                 modifier = Modifier.weight(1F),
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(6.dp)
+                        .height(LadderBarHeight)
                         .background(
                             color = if (isCurrent) tier.color(kind) else trackColor,
-                            shape = RoundedCornerShape(4.dp),
+                            shape = RoundedCornerShape(LadderBarCorner),
                         ),
                 ) {}
                 Text(
