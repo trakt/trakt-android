@@ -109,6 +109,9 @@ import tv.trakt.trakt.core.main.ui.inputhold.MainInputHoldView
 import tv.trakt.trakt.core.main.ui.locked.LockedAccountView
 import tv.trakt.trakt.core.main.ui.maintenance.MaintenanceView
 import tv.trakt.trakt.core.main.ui.menubar.TraktMenuBar
+import tv.trakt.trakt.core.main.ui.offline.MainOfflineView
+import tv.trakt.trakt.core.main.ui.offline.OfflineState
+import tv.trakt.trakt.core.main.ui.offline.OfflineViewModel
 import tv.trakt.trakt.core.main.ui.rateprompt.MainRatePromptView
 import tv.trakt.trakt.core.main.ui.seasonal.SeasonalSplashView
 import tv.trakt.trakt.core.main.ui.yir.MainYearInReviewView
@@ -141,12 +144,14 @@ private val navigationBarShape = RoundedCornerShape(topStart = 24.dp, topEnd = 2
 internal fun MainScreen(
     viewModel: MainViewModel,
     appLinkViewModel: AppLinkViewModel,
+    offlineViewModel: OfflineViewModel,
     modifier: Modifier = Modifier,
     intent: Intent? = null,
     newIntent: MutableState<Intent?>? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val appLinkState by appLinkViewModel.state.collectAsStateWithLifecycle()
+    val offlineState by offlineViewModel.state.collectAsStateWithLifecycle()
     var appLinkComment by remember { mutableStateOf<Comment?>(null) }
 
     val scope = rememberCoroutineScope()
@@ -299,6 +304,7 @@ internal fun MainScreen(
         MainScreenContent(
             modifier = modifier,
             state = state,
+            offlineState = offlineState,
             searchState = searchState,
             navController = navController,
             currentDestination = currentDestination,
@@ -360,6 +366,7 @@ internal fun MainScreen(
 private fun MainScreenContent(
     modifier: Modifier,
     state: MainState,
+    offlineState: OfflineState,
     searchState: MainSearchStateHolder,
     navController: NavHostController,
     currentDestination: State<NavBackStackEntry?>,
@@ -433,6 +440,10 @@ private fun MainScreenContent(
                                 .fillMaxWidth(TraktTheme.size.navigationBarRatio)
                                 .background(bottomGradient),
                         ) {
+                            MainOfflineView(
+                                state = offlineState,
+                            )
+
                             MainRatePromptView(
                                 state = state,
                                 onMediaClick = {
@@ -520,6 +531,7 @@ private fun MainScreenContent(
                         snackbarHostState = localSnackbar,
                         checkInVisible = state.checkIn?.isActive() == true,
                         ratePromptVisible = state.ratePrompt?.isActive() == true,
+                        offlineVisible = offlineState.offline,
                     )
 
                     MainInputHoldView(

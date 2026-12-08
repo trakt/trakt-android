@@ -55,6 +55,7 @@ import tv.trakt.trakt.common.networking.api.v3.V3UserApi
 import tv.trakt.trakt.common.networking.client.KtorClientFactory
 import tv.trakt.trakt.common.networking.helpers.AccountLockMonitor
 import tv.trakt.trakt.common.networking.helpers.CacheMarkerProvider
+import tv.trakt.trakt.common.networking.helpers.ConnectivityMonitor
 import tv.trakt.trakt.common.networking.helpers.DefaultCacheMarkerProvider
 import java.nio.file.Files
 
@@ -100,6 +101,7 @@ val networkingModule = module {
     }
 
     singleOf(::AccountLockMonitor)
+    singleOf(::ConnectivityMonitor)
 }
 
 val networkingApiModule = module {

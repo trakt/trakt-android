@@ -216,6 +216,7 @@ internal class MainActivity : AppCompatActivity() {
                     MainScreen(
                         viewModel = koinViewModel(),
                         appLinkViewModel = koinViewModel(),
+                        offlineViewModel = koinViewModel(),
                         intent = intent,
                         newIntent = newIntent,
                     )
