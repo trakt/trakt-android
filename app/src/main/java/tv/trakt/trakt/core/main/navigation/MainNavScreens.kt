@@ -2,6 +2,7 @@ package tv.trakt.trakt.core.main.navigation
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import tv.trakt.trakt.common.helpers.extensions.toLocalDay
 import tv.trakt.trakt.common.model.Images.Size
 import tv.trakt.trakt.common.model.MediaType.Episode
 import tv.trakt.trakt.common.model.MediaType.Movie
@@ -341,6 +342,8 @@ internal fun NavGraphBuilder.showsScreens(
                     insights = insights,
                     mediaTitle = show.title,
                     mediaImage = show.images?.getFanartUrl(),
+                    mediaRating = show.rating,
+                    mediaRelease = show.releasedAt?.toLocalDay(),
                     navSource = "show_summary",
                 )
             },
@@ -510,6 +513,8 @@ internal fun NavGraphBuilder.moviesScreens(
                     insights = insights,
                     mediaTitle = movie.title,
                     mediaImage = movie.images?.getFanartUrl(),
+                    mediaRating = movie.rating,
+                    mediaRelease = movie.released,
                     navSource = "movie_summary",
                 )
             },

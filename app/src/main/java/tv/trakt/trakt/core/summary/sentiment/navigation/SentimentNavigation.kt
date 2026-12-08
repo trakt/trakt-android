@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.model.MediaType
+import tv.trakt.trakt.common.model.Rating
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
@@ -15,6 +16,7 @@ import tv.trakt.trakt.core.summary.sentiment.SentimentScreen
 import tv.trakt.trakt.core.summary.sentiment.SentimentViewModel
 import tv.trakt.trakt.core.summary.sentiment.model.InsightsTab
 import tv.trakt.trakt.core.summary.sentiment.model.MediaInsights
+import java.time.LocalDate
 
 @Serializable
 internal data class SentimentDestination(
@@ -27,6 +29,9 @@ internal data class SentimentDestination(
     val tab: InsightsTab,
     val mediaTitle: String?,
     val mediaImage: String?,
+    val mediaRating: Int?,
+    val mediaVotes: Int,
+    val mediaRelease: String?,
     val navSource: String,
 )
 
@@ -56,6 +61,8 @@ internal fun NavController.navigateToSentiment(
     insights: MediaInsights,
     mediaTitle: String?,
     mediaImage: String?,
+    mediaRating: Rating?,
+    mediaRelease: LocalDate?,
     navSource: String,
 ) {
     navigate(
@@ -69,6 +76,9 @@ internal fun NavController.navigateToSentiment(
             tab = insights.tab,
             mediaTitle = mediaTitle,
             mediaImage = mediaImage,
+            mediaRating = mediaRating?.ratingPercent,
+            mediaVotes = mediaRating?.votes ?: 0,
+            mediaRelease = mediaRelease?.toString(),
             navSource = navSource,
         ),
     )

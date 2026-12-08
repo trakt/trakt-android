@@ -15,6 +15,7 @@ import tv.trakt.trakt.common.model.realitycheck.RealityCheck
 import tv.trakt.trakt.common.model.recommended.RecommendedSource
 import tv.trakt.trakt.core.summary.sentiment.model.InsightsTab
 import tv.trakt.trakt.core.summary.sentiment.model.RealityCheckSection
+import java.time.LocalDate
 
 @Immutable
 internal data class SentimentState(
@@ -30,5 +31,8 @@ internal data class SentimentState(
     val tab: InsightsTab = InsightsTab.RealityCheck,
     val collapsedSections: ImmutableSet<RealityCheckSection> = persistentSetOf(),
     val mediaTitle: String? = null,
+    val mediaRating: Int? = null,
+    val mediaVotes: Int = 0,
+    val mediaRelease: LocalDate? = null,
     val backgroundUrl: String? = null,
 )

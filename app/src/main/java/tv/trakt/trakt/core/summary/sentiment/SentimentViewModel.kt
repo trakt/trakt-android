@@ -42,6 +42,7 @@ import tv.trakt.trakt.core.summary.sentiment.usecases.GetMatchReasonsUseCase
 import tv.trakt.trakt.core.summary.sentiment.usecases.GetMockSentimentUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
+import java.time.LocalDate
 
 private const val INSIGHTS_OPEN_SOURCE = "card"
 
@@ -82,6 +83,9 @@ internal class SentimentViewModel(
         tab = destination.tab.takeIf { it in tabs } ?: tabs.firstOrNull() ?: InsightsTab.Sentiment,
         backgroundUrl = destination.mediaImage,
         mediaTitle = destination.mediaTitle,
+        mediaRating = destination.mediaRating,
+        mediaVotes = destination.mediaVotes,
+        mediaRelease = destination.mediaRelease?.let(LocalDate::parse),
     )
 
     private val userState = MutableStateFlow(initialState.user)
@@ -172,7 +176,7 @@ internal class SentimentViewModel(
 
     private fun loadMatchReasons() {
         val match = matchState.value
-        if (match == null || match.isLow) return
+        if (match == null || match.isLow || match.kind == MediaMatch.Kind.Hype) return
         if (matchReasonsLoadingState.value != LoadingState.Idle) return
 
         viewModelScope.launch {
@@ -238,6 +242,9 @@ internal class SentimentViewModel(
             collapsedSections = state[3] as ImmutableSet<RealityCheckSection>,
             backgroundUrl = initialState.backgroundUrl,
             mediaTitle = initialState.mediaTitle,
+            mediaRating = initialState.mediaRating,
+            mediaVotes = initialState.mediaVotes,
+            mediaRelease = initialState.mediaRelease,
         )
     }.stateIn(
         scope = viewModelScope,

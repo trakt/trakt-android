@@ -73,6 +73,7 @@ import tv.trakt.trakt.core.summary.sentiment.model.RealityCheckSection
 import tv.trakt.trakt.core.summary.sentiment.views.DocumentaryCheckContent
 import tv.trakt.trakt.core.summary.sentiment.views.InsightsSegments
 import tv.trakt.trakt.core.summary.sentiment.views.MatchContent
+import tv.trakt.trakt.core.summary.sentiment.views.MatchMedia
 import tv.trakt.trakt.core.summary.sentiment.views.RealityCheckContent
 import tv.trakt.trakt.core.summary.sentiment.views.markdownSections
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -217,16 +218,19 @@ private fun SentimentContent(
 
                     InsightsTab.Match -> {
                         val match = state.match
-                        val score = match?.score
-                        if (match != null && score != null) {
+                        if (match != null) {
                             item {
                                 MatchContent(
-                                    score = score,
-                                    taste = match.taste,
+                                    match = match,
+                                    media = MatchMedia(
+                                        ratingPercent = state.mediaRating,
+                                        votes = state.mediaVotes,
+                                        release = state.mediaRelease,
+                                    ),
+                                    avatarUrl = state.user?.images?.avatar?.full,
                                     reasons = state.matchReasons,
                                     reasonsLoading = state.matchReasonsLoading,
                                     vip = state.user?.isAnyVip == true,
-                                    collection = state.collection,
                                     onMovieClick = onMovieClick,
                                     onShowClick = onShowClick,
                                     upsell = {

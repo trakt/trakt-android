@@ -14,9 +14,17 @@ data class MediaMatch(
     val score: Int?,
     @Serializable(ImmutableListSerializer::class)
     val taste: ImmutableList<Taste> = persistentListOf(),
+    val kind: Kind = Kind.Match,
+    val reasons: HypeReasons? = null,
 ) {
     val isLow: Boolean
         get() = score != null && score < LOW_THRESHOLD
+
+    @Serializable
+    enum class Kind {
+        Match,
+        Hype,
+    }
 
     @Immutable
     @Serializable
@@ -24,6 +32,37 @@ data class MediaMatch(
         val slug: String,
         val label: String,
     )
+
+    @Immutable
+    @Serializable
+    data class HypeReasons(
+        val series: Series? = null,
+        val listsTop: Int? = null,
+    )
+
+    @Immutable
+    @Serializable
+    data class Series(
+        @Serializable(ImmutableListSerializer::class)
+        val films: ImmutableList<Film>,
+        val usual: Usual,
+    )
+
+    @Immutable
+    @Serializable
+    data class Film(
+        val id: TraktId,
+        val slug: String,
+        val title: String,
+        val stars: Int,
+    )
+
+    @Serializable
+    enum class Usual {
+        Above,
+        About,
+        Below,
+    }
 
     companion object {
         const val LOW_THRESHOLD = 40
@@ -34,6 +73,33 @@ data class MediaMatch(
                 taste = dto.taste.orEmpty()
                     .map { Taste(slug = it.slug, label = it.label) }
                     .toImmutableList(),
+                kind = if (dto.kind == "hype") Kind.Hype else Kind.Match,
+                reasons = dto.reasons?.let(::reasonsFromDto),
+            )
+        }
+
+        private fun reasonsFromDto(dto: MediaMatchDto.Reasons): HypeReasons {
+            val series = dto.series?.let { series ->
+                Series(
+                    films = series.films
+                        .map {
+                            Film(
+                                id = TraktId(it.ids.trakt),
+                                slug = it.ids.slug,
+                                title = it.title,
+                                stars = it.stars,
+                            )
+                        }.toImmutableList(),
+                    usual = when (series.usual) {
+                        "above" -> Usual.Above
+                        "below" -> Usual.Below
+                        else -> Usual.About
+                    },
+                )
+            }
+            return HypeReasons(
+                series = series,
+                listsTop = dto.lists?.top,
             )
         }
     }
