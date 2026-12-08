@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -85,6 +86,18 @@ private fun <T : SortOption> ActionButtons(
             },
     ) {
         for (sort in options) {
+            if (sort == SortType.ForYou && sort != options.first()) {
+                HorizontalDivider(
+                    thickness = 1.dp,
+                    color = TraktTheme.colors.separator,
+                    modifier = Modifier.padding(
+                        start = 10.dp,
+                        end = 6.dp,
+                        bottom = 5.dp,
+                    ),
+                )
+            }
+
             Box {
                 val contentColor = when {
                     sort == selectedType -> TraktTheme.colors.textPrimary
@@ -96,7 +109,9 @@ private fun <T : SortOption> ActionButtons(
                 }
                 val onClick: () -> Unit = {
                     if (sort == selectedType) {
-                        selectedOrder?.let { onOrderClick(it.toggle()) }
+                        if (sort.orderable) {
+                            selectedOrder?.let { onOrderClick(it.toggle()) }
+                        }
                     } else {
                         onSortClick(sort)
                     }
@@ -125,7 +140,7 @@ private fun <T : SortOption> ActionButtons(
                     )
                 }
 
-                if (sort == selectedType) {
+                if (sort == selectedType && sort.orderable) {
                     selectedOrder?.let {
                         Row(
                             horizontalArrangement = spacedBy(6.dp),
@@ -246,6 +261,19 @@ private fun ListsPreview() {
             typeOptions = ListsSortType.entries.toImmutableList(),
             selectedType = ListsSortType.Updated,
             selectedOrder = SortOrder.Desc,
+        )
+    }
+}
+
+@DeviceSheetPreview
+@Composable
+private fun UnorderedPreview() {
+    TraktThemeLightDark {
+        SortSelectionView(
+            typeOptions = SortType.entries.toImmutableList(),
+            selectedType = SortType.ForYou,
+            selectedOrder = SortOrder.Desc,
+            descriptionsVisible = true,
         )
     }
 }

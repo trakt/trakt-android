@@ -142,7 +142,7 @@ internal fun AllFavoritesScreen(
         active = sortSheet != null,
         selectedSorting = sortSheet,
         typeOptions = remember {
-            SortType.entries
+            SortType.Standard
                 .filter { it != Rank }
                 .toImmutableList()
         },

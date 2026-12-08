@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="button_description_sort_for_you">Best match for your taste first</string>
   <string name="button_text_ok">OK</string>
+  <string name="button_text_sort_for_you">For you</string>
   <string name="label_minutes_short">%dm</string>
   <string name="tag_text_user_tier_elite">Elite</string>
   <string name="tag_text_user_tier_legend">Legend</string>

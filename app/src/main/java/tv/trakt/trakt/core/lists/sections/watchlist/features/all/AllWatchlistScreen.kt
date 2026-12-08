@@ -72,6 +72,7 @@ import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.lists.SmartListFilters
 import tv.trakt.trakt.common.model.lists.SmartListSource
+import tv.trakt.trakt.common.model.sorting.SortType
 import tv.trakt.trakt.common.model.sorting.SortType.Added
 import tv.trakt.trakt.common.model.sorting.SortType.Released
 import tv.trakt.trakt.common.model.sorting.SortType.Title
@@ -248,6 +249,14 @@ internal fun AllWatchlistScreen(
     SortSelectionSheet(
         active = sortSheet != null,
         selectedSorting = sortSheet,
+        typeOptions = remember(state.user?.isAnyVip) {
+            if (state.user?.isAnyVip == true) {
+                (SortType.Standard + SortType.ForYou).toImmutableList()
+            } else {
+                SortType.Standard
+            }
+        },
+        descriptionsVisible = true,
         onResult = viewModel::setSorting,
         onDismiss = {
             sortSheet = null
@@ -615,6 +624,7 @@ private fun ContentFilters(
             text = stringResource(sorting.type.displayStringRes),
             order = sorting.order,
             height = 32.dp,
+            orderEnabled = sorting.type.orderable,
             onLeadingClick = onSortTypeClick,
             onTrailingClick = onSortOrderClick,
         )

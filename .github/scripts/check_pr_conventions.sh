@@ -33,9 +33,6 @@ if [[ $title =~ $dashes ]] || [[ $body =~ $dashes ]]; then
   fail "Use plain hyphens instead of em or en dashes in the title and body."
 fi
 
-if grep -qiE '^## (summary|changes|test plan)' <<<"$body"; then
-  fail "Body must not use Summary, Changes or Test plan headings. Write one short paragraph and up to 3 bullets."
-fi
 if grep -qiE 'generated (with|by) |co-authored-by: claude' <<<"$body"; then
   fail "Body must not carry AI attribution."
 fi

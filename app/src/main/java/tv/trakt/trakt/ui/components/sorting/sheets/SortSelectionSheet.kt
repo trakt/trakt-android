@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.model.sorting.SortOption
 import tv.trakt.trakt.common.model.sorting.SortOrder
 import tv.trakt.trakt.common.model.sorting.SortType
@@ -33,7 +32,8 @@ internal fun SortSelectionSheet(
     ),
     active: Boolean = false,
     selectedSorting: Sorting? = null,
-    typeOptions: ImmutableList<SortType> = SortType.entries.toImmutableList(),
+    typeOptions: ImmutableList<SortType> = SortType.Standard,
+    descriptionsVisible: Boolean = false,
     onResult: (sorting: Sorting) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -43,6 +43,7 @@ internal fun SortSelectionSheet(
         selectedType = selectedSorting?.type,
         selectedOrder = selectedSorting?.order,
         typeOptions = typeOptions,
+        descriptionsVisible = descriptionsVisible,
         onResult = { type, order ->
             onResult(Sorting(type = type, order = order))
         },

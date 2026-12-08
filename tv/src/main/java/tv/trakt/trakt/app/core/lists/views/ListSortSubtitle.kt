@@ -45,7 +45,7 @@ internal fun ListSortSubtitle(
 ) {
     val dateFormat = mediumDateFormat()
     val text = when (sorting.type) {
-        SortType.Rank, SortType.Title -> {
+        SortType.Rank, SortType.Title, SortType.ForYou -> {
             null
         }
 
@@ -123,7 +123,7 @@ private fun Preview() {
         Column(
             verticalArrangement = spacedBy(8.dp),
         ) {
-            SortType.entries.forEach { type ->
+            SortType.Standard.forEach { type ->
                 ListSortSubtitle(
                     sorting = Sorting(type = type, order = SortOrder.Desc),
                     values = values,

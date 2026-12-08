@@ -12,6 +12,9 @@ interface SortOption {
     @get:DrawableRes
     val displayIconRes: Int?
 
+    val orderable: Boolean
+        get() = true
+
     @StringRes
     fun descriptionRes(order: SortOrder): Int? = null
 }
