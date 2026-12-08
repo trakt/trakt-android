@@ -139,7 +139,7 @@ private fun TraktMenuBarContent(
         Row(
             horizontalArrangement = spacedBy(itemsSpacing),
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 .height(menuBarPillHeight),
         ) {
