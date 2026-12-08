@@ -3,7 +3,6 @@
 package tv.trakt.trakt.core.search
 
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -82,7 +81,6 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val fadeSpec = tween<Float>(200)
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun SearchScreen(
     viewModel: SearchViewModel,
@@ -278,7 +276,7 @@ private fun ContentList(
     val topPadding = WindowInsets.statusBars.asPaddingValues()
         .calculateTopPadding()
         .plus(searchHeaderHeight)
-        .plus(TraktTheme.spacing.mainPageTopSpace - TraktTheme.size.navigationHeaderHeight)
+        .plus(4.dp)
 
     val contentPadding = PaddingValues(
         start = TraktTheme.spacing.mainPageHorizontalSpace,

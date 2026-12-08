@@ -185,6 +185,7 @@ private fun TraktMenuBarContent(
                 NavigationTab(
                     icon = searchItem.iconOn,
                     iconOff = searchItem.iconOff,
+                    throttle = false,
                     selected = destination.isInHierarchy(searchItem),
                     onClick = { onItemClick(searchItem) },
                     modifier = Modifier
@@ -203,12 +204,16 @@ private fun NavigationTab(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    throttle: Boolean = true,
 ) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .fillMaxHeight()
-            .onClick(onClick = onClick),
+            .onClick(
+                onClick = onClick,
+                throttle = throttle,
+            ),
     ) {
         Icon(
             painter = painterResource(if (selected) icon else iconOff),

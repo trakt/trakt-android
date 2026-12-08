@@ -83,6 +83,7 @@ internal fun SearchHeader(
                 placeholder = stringResource(filter.placeholderRes),
                 icon = painterResource(R.drawable.ic_search_off),
                 shape = CircleShape,
+                border = 1.dp,
                 endSlot = {
                     if (queryState.text.isNotBlank()) {
                         Icon(
