@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Ukryj \"%s\" w rekomendacjach</string>
   <string name="button_label_hide_section">Ukryj %s</string>
   <string name="button_label_hide_smart_list_templates">Ukryj szablony list</string>
-  <string name="button_label_hide_their_recommendations">Ukryj ich rekomendacje</string>
   <string name="button_label_history">Historia</string>
   <string name="button_label_history_slot">Obejrzany między %1$s a %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Ustaw datę tutaj</string>

@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Masquer « %s » des recommandations</string>
   <string name="button_label_hide_section">Masquer %s</string>
   <string name="button_label_hide_smart_list_templates">Masquer les modèles de liste</string>
-  <string name="button_label_hide_their_recommendations">Masquer leurs recommandations</string>
   <string name="button_label_history">Historique</string>
   <string name="button_label_history_slot">Vu entre %1$s et %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Placer la date ici</string>

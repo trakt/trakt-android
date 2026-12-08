@@ -150,10 +150,6 @@ internal class DebugAnalytics(
         Timber.d("logStreamingService: action=%s, service=%s", action, service)
     }
 
-    override fun logMuteSharer() {
-        Timber.d("logMuteSharer")
-    }
-
     override fun logLightsaber(
         ignited: Boolean,
         mediaType: String,
@@ -509,6 +505,10 @@ internal class DebugAnalyticsLists : Analytics.Lists {
         sortHow: String,
     ) {
         Timber.d("logListSort: sortBy=%s, sortHow=%s", sortBy, sortHow)
+    }
+
+    override fun logSharedByOpen() {
+        Timber.d("logSharedByOpen")
     }
 }
 

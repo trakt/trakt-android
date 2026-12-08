@@ -207,11 +207,6 @@ interface Analytics {
     )
 
     /**
-     * Logs muting a user from the recommended by list.
-     */
-    fun logMuteSharer()
-
-    /**
      * Logs opening the report sheet.
      * @param type The reported item type (comment, movie, show, episode).
      */
@@ -631,6 +626,11 @@ interface Analytics {
             sortBy: String,
             sortHow: String,
         )
+
+        /**
+         * Logs opening the list of people who shared a watchlist item.
+         */
+        fun logSharedByOpen()
     }
 
     interface Today {

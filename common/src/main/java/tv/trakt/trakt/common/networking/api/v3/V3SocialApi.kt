@@ -13,10 +13,11 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.pagination.Pagination
 import tv.trakt.trakt.common.networking.api.v3.model.V3FollowingActivityResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3MediaSocialResponse
+import tv.trakt.trakt.common.networking.api.v3.model.V3RecommendedByItemsRequest
+import tv.trakt.trakt.common.networking.api.v3.model.V3RecommendedByItemsResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3RecommendedByResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3ShareClickRequest
 import tv.trakt.trakt.common.networking.api.v3.model.V3ShareClickResponse
-import tv.trakt.trakt.common.networking.api.v3.model.V3ShareMuteRequest
 import java.time.Instant
 
 class V3SocialApi(
@@ -119,9 +120,10 @@ class V3SocialApi(
         return response.body()
     }
 
-    suspend fun postShareMute(request: V3ShareMuteRequest) {
-        client.post("${baseV3Url}shares/mutes") {
+    suspend fun postRecommendedByItems(request: V3RecommendedByItemsRequest): V3RecommendedByItemsResponse {
+        val response = client.post("${baseV3Url}shares/recommended") {
             setBody(request)
         }
+        return response.body()
     }
 }

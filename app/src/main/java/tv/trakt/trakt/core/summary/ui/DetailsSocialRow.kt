@@ -36,13 +36,13 @@ import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaType
+import tv.trakt.trakt.common.model.RecommendedBy
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.reactions.MediaReactionsTarget
 import tv.trakt.trakt.core.reactions.media.MediaReactionsView
 import tv.trakt.trakt.core.reactions.media.MediaReactionsViewModel
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
 import tv.trakt.trakt.core.summary.social.recommendedby.RecommendedByViewModel
-import tv.trakt.trakt.core.summary.social.recommendedby.model.RecommendedBy
 import tv.trakt.trakt.core.summary.social.recommendedby.recommendedByViewModelKey
 import tv.trakt.trakt.core.summary.ui.header.social.DetailsSocialChip
 import tv.trakt.trakt.core.summary.ui.header.social.SocialChipShare

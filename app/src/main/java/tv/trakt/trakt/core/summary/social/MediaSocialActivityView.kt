@@ -33,6 +33,7 @@ import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Ids
 import tv.trakt.trakt.common.model.ImdbId
 import tv.trakt.trakt.common.model.MediaType
+import tv.trakt.trakt.common.model.RecommendedBy
 import tv.trakt.trakt.common.model.SlugId
 import tv.trakt.trakt.common.model.TmdbId
 import tv.trakt.trakt.common.model.TraktId
@@ -41,7 +42,6 @@ import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
 import tv.trakt.trakt.core.summary.social.recommendedby.RecommendedByState
 import tv.trakt.trakt.core.summary.social.recommendedby.RecommendedByViewModel
-import tv.trakt.trakt.core.summary.social.recommendedby.model.RecommendedBy
 import tv.trakt.trakt.core.summary.social.recommendedby.ui.SharedByItemCard
 import tv.trakt.trakt.core.summary.social.ui.MediaSocialItemCard
 import tv.trakt.trakt.resources.R
@@ -68,7 +68,6 @@ internal fun MediaSocialActivityView(
         recommendedByState = recommendedByState?.value ?: RecommendedByState(),
         mediaTitle = mediaTitle,
         onUserClick = onUserClick,
-        onMuteSharerClick = { recommendedByViewModel?.muteSharer(it) },
         modifier = modifier,
     )
 }
@@ -80,7 +79,6 @@ private fun MediaSocialActivityContent(
     mediaTitle: String,
     modifier: Modifier = Modifier,
     onUserClick: (user: User) -> Unit = {},
-    onMuteSharerClick: (user: User) -> Unit = {},
 ) {
     val averageRating = remember(state.activity) {
         val ratings = state.activity.orEmpty().mapNotNull { it.watched?.rated?.rating }
@@ -181,9 +179,8 @@ private fun MediaSocialActivityContent(
                 ) { user ->
                     SharedByItemCard(
                         user = user,
-                        muting = recommendedByState.muting.isLoading,
                         containerColor = TraktTheme.colors.dialogOnContainer,
-                        onMuteClick = { onMuteSharerClick(user) },
+                        onClick = { onUserClick(user) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .animateItem(),

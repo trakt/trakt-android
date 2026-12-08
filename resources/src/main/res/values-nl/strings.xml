@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Verberg \"%s\" uit aanbevelingen</string>
   <string name="button_label_hide_section">%s verbergen</string>
   <string name="button_label_hide_smart_list_templates">Verberg lijstsjablonen</string>
-  <string name="button_label_hide_their_recommendations">Verberg hun aanbevelingen</string>
   <string name="button_label_history">Geschiedenis</string>
   <string name="button_label_history_slot">Bekeken tussen %1$s en %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Datum hier instellen</string>

@@ -40,6 +40,7 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MIXTAPE_RESULT
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RATE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_REACT
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHARED_BY_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SMART_LIST_CREATE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SMART_LIST_DELETE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SMART_LIST_UPDATE
@@ -278,6 +279,8 @@ internal class HalAnalyticsLists(
     ) {
         events.track(EVENT_LIST_SORT, dims = mapOf(DIM_SORT_BY to sortBy, DIM_SORT_HOW to sortHow))
     }
+
+    override fun logSharedByOpen() = events.track(EVENT_SHARED_BY_OPEN)
 }
 
 internal class HalAnalyticsToday(

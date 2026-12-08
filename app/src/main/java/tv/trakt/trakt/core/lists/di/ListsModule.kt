@@ -74,6 +74,7 @@ import tv.trakt.trakt.core.lists.sections.watchlist.features.context.movies.Watc
 import tv.trakt.trakt.core.lists.sections.watchlist.features.context.shows.WatchlistShowContextViewModel
 import tv.trakt.trakt.core.lists.sections.watchlist.usecases.GetMoviesWatchlistUseCase
 import tv.trakt.trakt.core.lists.sections.watchlist.usecases.GetShowsWatchlistUseCase
+import tv.trakt.trakt.core.lists.sections.watchlist.usecases.GetWatchlistRecommendedByUseCase
 import tv.trakt.trakt.core.lists.sections.watchlist.usecases.GetWatchlistUseCase
 import tv.trakt.trakt.core.lists.sheets.collaborators.LeaveCollaborationViewModel
 import tv.trakt.trakt.core.lists.sheets.collaborators.ManageCollaboratorsViewModel
@@ -99,6 +100,7 @@ internal val listsModule = module {
     factoryOf(::GetWatchlistUseCase)
     factoryOf(::GetShowsWatchlistUseCase)
     factoryOf(::GetMoviesWatchlistUseCase)
+    factoryOf(::GetWatchlistRecommendedByUseCase)
     factoryOf(::GetPersonalListsUseCase)
     factoryOf(::GetLikedListsUseCase)
     factoryOf(::GetSmartListsUseCase)

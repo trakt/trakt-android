@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">「%s」を おすすめから非表示にする</string>
   <string name="button_label_hide_section">%sを非表示</string>
   <string name="button_label_hide_smart_list_templates">リストテンプレートを非表示にする</string>
-  <string name="button_label_hide_their_recommendations">相手のおすすめを非表示にする</string>
   <string name="button_label_history">歴史</string>
   <string name="button_label_history_slot">%1$sから%2$sの間に視聴</string>
   <string name="button_label_history_slot_picker_insert_here">ここに日付を設定</string>

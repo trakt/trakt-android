@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">\"%s\" elrejtése az ajánlások közül</string>
   <string name="button_label_hide_section">Elrejtés: %s</string>
   <string name="button_label_hide_smart_list_templates">Sablonok elrejtése</string>
-  <string name="button_label_hide_their_recommendations">Ajánlásaik elrejtése</string>
   <string name="button_label_history">Előzmények</string>
   <string name="button_label_history_slot">Megnézve %1$s és %2$s között</string>
   <string name="button_label_history_slot_picker_insert_here">Dátum beállítása ide</string>

@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">پنهان کردن \"%s\" از توصیه‌ها</string>
   <string name="button_label_hide_section">پنهان کردن %s</string>
   <string name="button_label_hide_smart_list_templates">پنهان کردن الگوهای لیست</string>
-  <string name="button_label_hide_their_recommendations">پنهان کردن توصیه‌های آن‌ها</string>
   <string name="button_label_history">تاریخی</string>
   <string name="button_label_history_slot">تماشا شده بین %1$s و %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">تنظیم تاریخ به اینجا</string>

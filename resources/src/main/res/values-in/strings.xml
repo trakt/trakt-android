@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Sembunyikan \"%s\" dari rekomendasi</string>
   <string name="button_label_hide_section">Sembunyikan %s</string>
   <string name="button_label_hide_smart_list_templates">Sembunyikan template daftar</string>
-  <string name="button_label_hide_their_recommendations">Sembunyikan rekomendasi mereka</string>
   <string name="button_label_history">Sejarah</string>
   <string name="button_label_history_slot">Ditonton antara %1$s dan %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Atur tanggal di sini</string>

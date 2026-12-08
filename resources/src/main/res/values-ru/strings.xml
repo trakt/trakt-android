@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Скрыть \"%s\" из рекомендаций</string>
   <string name="button_label_hide_section">Скрыть %s</string>
   <string name="button_label_hide_smart_list_templates">Скрыть шаблоны списков</string>
-  <string name="button_label_hide_their_recommendations">Скрыть их рекомендации</string>
   <string name="button_label_history">История</string>
   <string name="button_label_history_slot">Просмотрено между %1$s и %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Установить дату сюда</string>
