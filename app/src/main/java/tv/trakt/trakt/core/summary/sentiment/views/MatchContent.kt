@@ -382,7 +382,7 @@ private fun InsightsStory(
                 .defaultMinSize(minWidth = BadgeSize),
             content = art,
         )
-        Column(verticalArrangement = spacedBy(StoryTextGap)) {
+        Column(verticalArrangement = spacedBy(StoryTextGap, Alignment.CenterVertically)) {
             Text(
                 text = title,
                 color = TraktTheme.colors.textPrimary,
@@ -392,7 +392,6 @@ private fun InsightsStory(
                 text = detail,
                 color = TraktTheme.colors.textSecondary,
                 style = TraktTheme.typography.paragraphSmaller,
-                minLines = STORY_DETAIL_LINES,
                 maxLines = STORY_DETAIL_LINES,
                 overflow = TextOverflow.Ellipsis,
             )
