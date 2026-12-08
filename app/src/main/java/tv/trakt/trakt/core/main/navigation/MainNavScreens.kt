@@ -2,7 +2,6 @@ package tv.trakt.trakt.core.main.navigation
 
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import tv.trakt.trakt.common.core.search.model.SearchInput
 import tv.trakt.trakt.common.model.Images.Size
 import tv.trakt.trakt.common.model.MediaType.Episode
 import tv.trakt.trakt.common.model.MediaType.Movie
@@ -61,6 +60,7 @@ import tv.trakt.trakt.core.lists.sections.smart.details.navigation.navigateToSma
 import tv.trakt.trakt.core.lists.sections.smart.details.navigation.smartListDetailsScreen
 import tv.trakt.trakt.core.lists.sections.watchlist.features.all.navigation.allWatchlistScreen
 import tv.trakt.trakt.core.lists.sections.watchlist.features.all.navigation.navigateToWatchlist
+import tv.trakt.trakt.core.main.MainSearchStateHolder
 import tv.trakt.trakt.core.mixtape.navigation.closeMixtape
 import tv.trakt.trakt.core.mixtape.navigation.mixtapeResultsScreen
 import tv.trakt.trakt.core.mixtape.navigation.mixtapeScreen
@@ -739,14 +739,12 @@ internal fun NavGraphBuilder.listsScreens(
 
 internal fun NavGraphBuilder.searchScreens(
     controller: NavHostController,
-    searchInput: SearchInput,
+    searchState: MainSearchStateHolder,
     userId: TraktId?,
-    onSearchLoading: (Boolean) -> Unit,
 ) {
     with(controller) {
         searchScreen(
-            searchInput = searchInput,
-            onSearchLoading = onSearchLoading,
+            searchState = searchState,
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateToPerson = { navigateToPerson(it, null, null) },

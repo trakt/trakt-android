@@ -16,7 +16,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.LocalCheckInVisibility
 import tv.trakt.trakt.core.checkin.model.CheckInState
 import tv.trakt.trakt.core.checkin.model.endsAt
@@ -54,7 +53,7 @@ internal fun ColumnScope.MainCheckInView(
         exit = fadeOut(tween(100)),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace - 8.dp),
+            .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
     ) {
         CheckInView(
             title = state.checkIn?.title,

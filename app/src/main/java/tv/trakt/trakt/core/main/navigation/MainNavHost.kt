@@ -11,19 +11,18 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.LocalSnackbarState
-import tv.trakt.trakt.common.core.search.model.SearchInput
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.calendar.model.CalendarSource
 import tv.trakt.trakt.core.calendar.navigation.navigateToCalendar
 import tv.trakt.trakt.core.home.navigation.HomeDestination
+import tv.trakt.trakt.core.main.MainSearchStateHolder
 
 @Composable
 internal fun MainNavHost(
     navController: NavHostController,
     userId: TraktId?,
     userLoading: Boolean,
-    searchInput: SearchInput,
-    onSearchLoading: (Boolean) -> Unit,
+    searchState: MainSearchStateHolder,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
@@ -72,9 +71,8 @@ internal fun MainNavHost(
         peopleScreens(navController)
         searchScreens(
             controller = navController,
-            searchInput = searchInput,
+            searchState = searchState,
             userId = userId,
-            onSearchLoading = onSearchLoading,
         )
         settingsScreens(navController)
         streamingsScreens(navController)

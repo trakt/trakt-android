@@ -75,6 +75,9 @@ internal fun rememberSearchState(currentDestination: NavDestination?): MainSearc
             onRequestFocus = {
                 searchState = searchState.copy(requestFocus = true)
             },
+            onFocusHandled = {
+                searchState = searchState.copy(requestFocus = false)
+            },
         )
     }
 }
@@ -86,6 +89,7 @@ internal data class MainSearchStateHolder(
     val onSearchFilter: (SearchFilter) -> Unit = {},
     val onSearchLoading: (Boolean) -> Unit = {},
     val onRequestFocus: () -> Unit = {},
+    val onFocusHandled: () -> Unit = {},
 ) {
     val searchInput: SearchInput get() = searchState.searchInput
     val searchLoading: Boolean get() = searchState.searchLoading

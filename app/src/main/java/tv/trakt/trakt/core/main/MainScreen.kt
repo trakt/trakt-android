@@ -18,13 +18,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -40,14 +42,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.BottomCenter
-import androidx.compose.ui.Alignment.Companion.TopCenter
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Brush.Companion.verticalGradient
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
@@ -71,7 +68,6 @@ import com.jakewharton.processphoenix.ProcessPhoenix
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.LocalBottomBarVisibility
-import tv.trakt.trakt.LocalCheckInVisibility
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.LocalStartAuthorization
 import tv.trakt.trakt.app.BuildConfig
@@ -137,8 +133,8 @@ import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
 private const val IN_APP_UPDATE_REQUEST_CODE = 4001
 private const val IN_APP_UPDATE_STALENESS_DAYS = 7
 
-private val navigationBarShadowCapHeight = 48.dp
-private val navigationBarShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+private val navigationBarBottomPadding = 8.dp
+private val navigationBarGradientOverhang = 8.dp
 
 @Composable
 internal fun MainScreen(
@@ -376,7 +372,6 @@ private fun MainScreenContent(
 ) {
     val localSnackbar = LocalSnackbarState.current
     val localBottomBarVisibility = LocalBottomBarVisibility.current
-    val localCheckInVisibility = LocalCheckInVisibility.current
     val startAuthorization = LocalStartAuthorization.current
 
     Box(
@@ -408,8 +403,7 @@ private fun MainScreenContent(
                         navController = navController,
                         userId = state.user?.ids?.trakt,
                         userLoading = state.userLoading.isLoading,
-                        searchInput = searchState.searchInput,
-                        onSearchLoading = searchState.onSearchLoading,
+                        searchState = searchState,
                     )
 
                     AnimatedVisibility(
@@ -420,25 +414,22 @@ private fun MainScreenContent(
                     ) {
                         val lightColors = TraktTheme.colors.isLight
                         val bottomColor = TraktTheme.colors.backgroundPrimary
-                        val bottomGradient = remember(localCheckInVisibility.value, lightColors) {
-                            when {
-                                localCheckInVisibility.value -> verticalGradient(
-                                    colors = listOf(
-                                        Color.Transparent,
-                                        bottomColor.copy(alpha = 0.95F),
-                                        bottomColor,
-                                        bottomColor,
-                                    ),
-                                )
-                                else -> SolidColor(Color.Transparent)
-                            }
+                        val bottomGradient = remember(lightColors) {
+                            verticalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    bottomColor.copy(alpha = 0.9F),
+                                    bottomColor,
+                                ),
+                            )
                         }
 
                         Column(
-                            verticalArrangement = spacedBy(6.dp),
+                            verticalArrangement = spacedBy(8.dp),
                             modifier = Modifier
                                 .fillMaxWidth(TraktTheme.size.navigationBarRatio)
-                                .background(bottomGradient),
+                                .background(bottomGradient)
+                                .padding(top = navigationBarGradientOverhang),
                         ) {
                             MainOfflineView(
                                 state = offlineState,
@@ -475,53 +466,38 @@ private fun MainScreenContent(
                                 onDismiss = onDismissCheckIn,
                             )
 
-                            Box(
+                            TraktMenuBar(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .imePadding(),
-                            ) {
-                                NavigationBarShadow(
-                                    modifier = Modifier
-                                        .align(TopCenter)
-                                        .fillMaxWidth(),
-                                )
-
-                                NavigationBar(
-                                    containerColor = TraktTheme.colors.navigationContainer,
-                                    contentColor = TraktTheme.colors.accent,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clip(navigationBarShape),
-                                ) {
-                                    TraktMenuBar(
-                                        currentDestination = currentDestination.value?.destination,
-                                        enabled = localBottomBarVisibility.value,
-                                        user = state.user,
-                                        searchState = searchState,
-                                        onSelected = {
-                                            if (state.user != null || it.destination == HomeDestination) {
-                                                navController.navigateToMainDestination(it.destination)
-                                            } else {
-                                                startAuthorization(LoginSource.Gated)
-                                            }
-                                        },
-                                        onProfileSelected = {
-                                            if (state.user != null) {
-                                                navController.navigateToMainDestination(ProfileDestination)
-                                            } else {
-                                                startAuthorization(LoginSource.Gated)
-                                            }
-                                        },
-                                        onReselected = {
-                                            currentDestination.value?.destination?.let {
-                                                if (it.hasRoute(ListsDestination::class) && state.user != null) {
-                                                    navController.navigateToWatchlist()
-                                                }
-                                            }
-                                        },
-                                    )
-                                }
-                            }
+                                    .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+                                    .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
+                                    .padding(bottom = navigationBarBottomPadding),
+                                currentDestination = currentDestination.value?.destination,
+                                enabled = localBottomBarVisibility.value,
+                                user = state.user,
+                                searchState = searchState,
+                                onSelected = {
+                                    if (state.user != null || it.destination == HomeDestination) {
+                                        navController.navigateToMainDestination(it.destination)
+                                    } else {
+                                        startAuthorization(LoginSource.Gated)
+                                    }
+                                },
+                                onProfileSelected = {
+                                    if (state.user != null) {
+                                        navController.navigateToMainDestination(ProfileDestination)
+                                    } else {
+                                        startAuthorization(LoginSource.Gated)
+                                    }
+                                },
+                                onReselected = {
+                                    currentDestination.value?.destination?.let {
+                                        if (it.hasRoute(ListsDestination::class) && state.user != null) {
+                                            navController.navigateToWatchlist()
+                                        }
+                                    }
+                                },
+                            )
                         }
                     }
 
@@ -652,33 +628,6 @@ private fun LaunchedAppUpdate(
             else -> {}
         }
     }
-}
-
-@Composable
-private fun NavigationBarShadow(modifier: Modifier = Modifier) {
-    val shadow = if (TraktTheme.colors.isLight) {
-        Shadow(
-            radius = 4.dp,
-            color = Color.Black,
-            spread = 2.dp,
-            alpha = 0.1F,
-        )
-    } else {
-        Shadow(
-            radius = 6.dp,
-            color = Color.Black,
-            spread = 2.dp,
-            alpha = 0.2F,
-        )
-    }
-    Box(
-        modifier = modifier
-            .height(navigationBarShadowCapHeight)
-            .dropShadow(
-                shape = navigationBarShape,
-                shadow = shadow,
-            ),
-    )
 }
 
 @Composable
