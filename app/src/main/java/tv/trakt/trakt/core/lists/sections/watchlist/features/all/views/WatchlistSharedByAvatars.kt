@@ -2,6 +2,7 @@ package tv.trakt.trakt.core.lists.sections.watchlist.features.all.views
 
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -24,11 +25,11 @@ import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val MAX_VISIBLE_AVATARS = 3
-private val AvatarSize = 18.dp
-private val AvatarOffset = 12.dp
+private val AvatarSize = 19.dp
+private val AvatarOffset = 10.dp
 
 @Composable
-internal fun WatchlistSharedByAvatars(
+private fun WatchlistSharedByAvatars(
     recommendedBy: RecommendedBy,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
@@ -46,6 +47,7 @@ internal fun WatchlistSharedByAvatars(
                 UserAvatar(
                     user = user,
                     borderWidth = 1.dp,
+                    ringEnabled = false,
                     modifier = Modifier
                         .zIndex((MAX_VISIBLE_AVATARS - index).toFloat())
                         .padding(start = AvatarOffset * index)
@@ -74,18 +76,15 @@ internal fun WatchlistSharedByFooter(
     if (recommendedBy == null) {
         content()
     } else {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = spacedBy(8.dp),
+        Column(
+            verticalArrangement = spacedBy(6.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
             WatchlistSharedByAvatars(
                 recommendedBy = recommendedBy,
                 onClick = onSharedByClick,
             )
-            Box(modifier = Modifier.weight(1F)) {
-                content()
-            }
+            content()
         }
     }
 }

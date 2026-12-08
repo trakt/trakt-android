@@ -13,9 +13,6 @@ internal class GetWatchlistRecommendedByUseCase(
     private val remoteSource: V3SocialApi,
     private val sessionManager: SessionManager,
 ) {
-    /**
-     * @return People who shared each item, keyed by [WatchlistItem.key]. Items nobody shared are left out.
-     */
     suspend fun getRecommendedBy(items: List<WatchlistItem>): Map<String, RecommendedBy> {
         if (items.isEmpty() || !sessionManager.isAuthenticated()) {
             return emptyMap()

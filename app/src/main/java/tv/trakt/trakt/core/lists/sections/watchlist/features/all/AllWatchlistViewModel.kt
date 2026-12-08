@@ -32,8 +32,6 @@ import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.core.user.usecases.ratings.LoadUserRatingsUseCase
-import tv.trakt.trakt.common.data.local.MovieLocalSource
-import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.firebase.analytics.logListSort
 import tv.trakt.trakt.common.helpers.DynamicStringResource
@@ -110,6 +108,7 @@ internal class AllWatchlistViewModel(
 
     private var page: Int = 1
     private var hasMoreData: Boolean = false
+
     private val requestedRecommendedBy = mutableSetOf<String>()
     private var recommendedByGeneration: Int = 0
 
