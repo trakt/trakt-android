@@ -66,6 +66,7 @@ import java.time.LocalDate
 import java.util.Locale
 
 private const val MAX_POSTERS = 4
+private const val STORY_DETAIL_LINES = 2
 
 private val SectionGap = 24.dp
 private val ProfileGap = 16.dp
@@ -76,7 +77,6 @@ private val StoryTextGap = 2.dp
 private val StoryCorner = 20.dp
 private val StoryPadding = 14.dp
 private val StoryArtHeight = 52.dp
-private val StorySkeletonHeight = 76.dp
 private val BadgeSize = 44.dp
 private val BadgeCorner = 100.dp
 private val BadgePadding = 12.dp
@@ -380,7 +380,8 @@ private fun InsightsStory(
                 text = detail,
                 color = TraktTheme.colors.textSecondary,
                 style = TraktTheme.typography.paragraphSmaller,
-                maxLines = 2,
+                minLines = STORY_DETAIL_LINES,
+                maxLines = STORY_DETAIL_LINES,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -389,13 +390,20 @@ private fun InsightsStory(
 
 @Composable
 private fun InsightsStorySkeleton(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(StorySkeletonHeight)
-            .clip(RoundedCornerShape(StoryCorner))
-            .background(TraktTheme.colors.skeletonContainer),
-    )
+    Box(modifier = modifier) {
+        InsightsStory(
+            title = "",
+            detail = "",
+            modifier = Modifier.alpha(0F),
+            art = {},
+        )
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .clip(RoundedCornerShape(StoryCorner))
+                .background(TraktTheme.colors.skeletonContainer),
+        )
+    }
 }
 
 @Composable
