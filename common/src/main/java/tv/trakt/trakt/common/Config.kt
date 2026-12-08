@@ -4,8 +4,8 @@ object Config {
     const val DEFAULT_COUNTRY_CODE: String = "us"
     const val DEFAULT_LANGUAGE: String = "en"
 
-    const val API_BASE_URL: String = "https://apiz.trakt.tv/"
-    const val API_V3_BASE_URL: String = "https://apiz.trakt.tv/v3/"
+    const val API_BASE_URL: String = "https://api.trakt.tv/"
+    const val API_V3_BASE_URL: String = "https://api.trakt.tv/v3/"
     const val PLEX_BASE_URL: String = "https://watch.plex.tv/"
     const val KLIPY_BASE_URL: String = "https://api.klipy.com/api/v1/"
     const val MEDIA_BASE_URL: String = "https://media.trakt.tv/"
