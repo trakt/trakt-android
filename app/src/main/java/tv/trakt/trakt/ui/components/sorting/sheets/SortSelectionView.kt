@@ -96,7 +96,9 @@ private fun <T : SortOption> ActionButtons(
                 }
                 val onClick: () -> Unit = {
                     if (sort == selectedType) {
-                        selectedOrder?.let { onOrderClick(it.toggle()) }
+                        if (sort.orderable) {
+                            selectedOrder?.let { onOrderClick(it.toggle()) }
+                        }
                     } else {
                         onSortClick(sort)
                     }
@@ -125,7 +127,7 @@ private fun <T : SortOption> ActionButtons(
                     )
                 }
 
-                if (sort == selectedType) {
+                if (sort == selectedType && sort.orderable) {
                     selectedOrder?.let {
                         Row(
                             horizontalArrangement = spacedBy(6.dp),
@@ -246,6 +248,19 @@ private fun ListsPreview() {
             typeOptions = ListsSortType.entries.toImmutableList(),
             selectedType = ListsSortType.Updated,
             selectedOrder = SortOrder.Desc,
+        )
+    }
+}
+
+@DeviceSheetPreview
+@Composable
+private fun UnorderedPreview() {
+    TraktThemeLightDark {
+        SortSelectionView(
+            typeOptions = SortType.entries.toImmutableList(),
+            selectedType = SortType.ForYou,
+            selectedOrder = SortOrder.Desc,
+            descriptionsVisible = true,
         )
     }
 }

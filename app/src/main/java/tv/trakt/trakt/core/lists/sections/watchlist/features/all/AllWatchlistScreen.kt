@@ -624,6 +624,7 @@ private fun ContentFilters(
             text = stringResource(sorting.type.displayStringRes),
             order = sorting.order,
             height = 32.dp,
+            orderEnabled = sorting.type.orderable,
             onLeadingClick = onSortTypeClick,
             onTrailingClick = onSortOrderClick,
         )

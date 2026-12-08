@@ -21,6 +21,9 @@ enum class SortType(
     ForYou(R.string.button_text_sort_for_you, R.drawable.ic_smart, "for_you"),
     ;
 
+    override val orderable: Boolean
+        get() = this != ForYou
+
     override fun descriptionRes(order: SortOrder): Int? {
         return when (this) {
             ForYou -> R.string.button_description_sort_for_you

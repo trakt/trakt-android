@@ -91,7 +91,9 @@ internal fun SortingSplitButton(
                         },
                     ),
                     contentDescription = null,
-                    tint = TraktTheme.colors.textPrimary,
+                    tint = TraktTheme.colors.textPrimary.copy(
+                        alpha = if (enabled && orderEnabled) 1F else 0.35F,
+                    ),
                     modifier = Modifier
                         .size(13.dp),
                 )
