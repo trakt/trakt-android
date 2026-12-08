@@ -70,6 +70,7 @@ import tv.trakt.trakt.core.search.views.SearchGridItem
 import tv.trakt.trakt.core.search.views.SearchHeader
 import tv.trakt.trakt.core.search.views.searchHeaderHeight
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
+import tv.trakt.trakt.helpers.ScreenHeaderState
 import tv.trakt.trakt.helpers.rememberHeaderState
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
@@ -98,6 +99,7 @@ internal fun SearchScreen(
 
     val contentGridState = rememberLazyGridState()
     val searchFocusRequester = remember { FocusRequester() }
+    val headerState = rememberHeaderState(height = searchHeaderHeight)
 
     var showContextSheet by remember { mutableStateOf<Show?>(null) }
     var movieContextSheet by remember { mutableStateOf<Movie?>(null) }
@@ -142,6 +144,7 @@ internal fun SearchScreen(
 
     LaunchedEffect(searchState.searchState.requestFocus) {
         if (searchState.searchState.requestFocus) {
+            headerState.resetOffset()
             val _ = runCatching {
                 searchFocusRequester.requestFocus()
             }
@@ -152,6 +155,7 @@ internal fun SearchScreen(
     SearchScreenContent(
         state = state,
         contentGridState = contentGridState,
+        headerState = headerState,
         queryState = searchState.queryState,
         searchFocusRequester = searchFocusRequester,
         onFilterClick = searchState.onSearchFilter,
@@ -191,6 +195,7 @@ private fun SearchScreenContent(
     state: SearchState,
     contentGridState: LazyGridState,
     modifier: Modifier = Modifier,
+    headerState: ScreenHeaderState = rememberHeaderState(height = searchHeaderHeight),
     queryState: TextFieldState = rememberTextFieldState(),
     searchFocusRequester: FocusRequester = remember { FocusRequester() },
     onFilterClick: (SearchFilter) -> Unit = {},
@@ -203,8 +208,6 @@ private fun SearchScreenContent(
     onUserClick: (User) -> Unit = {},
     onGameClick: () -> Unit = {},
 ) {
-    val headerState = rememberHeaderState(height = searchHeaderHeight)
-
     val isScrolledToTop by remember {
         derivedStateOf {
             contentGridState.firstVisibleItemIndex == 0 &&
