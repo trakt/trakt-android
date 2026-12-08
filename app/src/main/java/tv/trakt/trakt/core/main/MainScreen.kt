@@ -135,7 +135,6 @@ import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
 private const val IN_APP_UPDATE_REQUEST_CODE = 4001
 private const val IN_APP_UPDATE_STALENESS_DAYS = 7
 
-private val navigationBarSidePadding = 16.dp
 private val navigationBarBottomPadding = 8.dp
 private val navigationBarGradientOverhang = 8.dp
 
@@ -434,7 +433,7 @@ private fun MainScreenContent(
                         }
 
                         Column(
-                            verticalArrangement = spacedBy(6.dp),
+                            verticalArrangement = spacedBy(12.dp),
                             modifier = Modifier
                                 .fillMaxWidth(TraktTheme.size.navigationBarRatio)
                                 .background(bottomGradient)
@@ -479,7 +478,7 @@ private fun MainScreenContent(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
-                                    .padding(horizontal = navigationBarSidePadding)
+                                    .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
                                     .padding(bottom = navigationBarBottomPadding),
                                 currentDestination = currentDestination.value?.destination,
                                 enabled = localBottomBarVisibility.value,
