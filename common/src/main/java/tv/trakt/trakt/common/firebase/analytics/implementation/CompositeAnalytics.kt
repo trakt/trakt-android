@@ -151,10 +151,6 @@ internal class CompositeAnalytics(
         targets.forEach { it.logStreamingService(action, service) }
     }
 
-    override fun logMuteSharer() {
-        targets.forEach { it.logMuteSharer() }
-    }
-
     override fun logLightsaber(
         ignited: Boolean,
         mediaType: String,
@@ -518,6 +514,10 @@ private class CompositeLists(
         sortHow: String,
     ) {
         targets.forEach { it.logListSort(sortBy, sortHow) }
+    }
+
+    override fun logSharedByOpen() {
+        targets.forEach { it.logSharedByOpen() }
     }
 }
 

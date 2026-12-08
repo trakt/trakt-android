@@ -108,7 +108,6 @@ internal class FirebaseAnalytics(
         const val LOGIN_START = "login_start"
         const val LOGIN_FAIL = "login_fail"
         const val STREAMING_SERVICE = "streaming_service"
-        const val SOCIAL_MUTE_SHARER = "social_mute_sharer"
         const val REPORT_OPEN = "report_open"
         const val SPOILER_REVEAL = "spoiler_reveal"
         const val REPORT_SEND = "report_send"
@@ -157,7 +156,6 @@ internal class FirebaseAnalytics(
             LOGIN_START,
             LOGIN_FAIL,
             STREAMING_SERVICE,
-            SOCIAL_MUTE_SHARER,
             REPORT_OPEN,
             SPOILER_REVEAL,
             REPORT_SEND,
@@ -388,13 +386,6 @@ internal class FirebaseAnalytics(
             param(PARAMETER_STATE, if (ignited) "on" else "off")
             param(PARAMETER_MEDIA_TYPE, mediaType)
         }
-    }
-
-    override fun logMuteSharer() {
-        firebaseAnalytics.logEvent(
-            eventName(SOCIAL_MUTE_SHARER),
-            null,
-        )
     }
 
     override fun logReportOpen(type: String) {
@@ -931,6 +922,7 @@ internal class FirebaseAnalyticsLists(
         const val SMART_LISTS_UPDATE = "smart_lists_update"
         const val SMART_LISTS_DELETE = "smart_lists_delete"
         const val LISTS_SORT = "lists_sort"
+        const val LISTS_SHARED_BY_OPEN = "lists_shared_by_open"
     }
 
     init {
@@ -947,6 +939,7 @@ internal class FirebaseAnalyticsLists(
             SMART_LISTS_UPDATE,
             SMART_LISTS_DELETE,
             LISTS_SORT,
+            LISTS_SHARED_BY_OPEN,
         )
     }
 
@@ -983,6 +976,8 @@ internal class FirebaseAnalyticsLists(
             param(PARAMETER_SORT_HOW, sortHow)
         }
     }
+
+    override fun logSharedByOpen() = log(LISTS_SHARED_BY_OPEN)
 
     private fun log(name: String) {
         firebase.logEvent(eventName(name), null)

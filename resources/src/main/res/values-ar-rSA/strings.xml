@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">إخفاء \"%s\" من التوصيات</string>
   <string name="button_label_hide_section">إخفاء %s</string>
   <string name="button_label_hide_smart_list_templates">إخفاء قوالب القوائم</string>
-  <string name="button_label_hide_their_recommendations">إخفاء توصياتهم</string>
   <string name="button_label_history">سجل المشاهدة</string>
   <string name="button_label_history_slot">تمت المشاهدة بين %1$s و%2$s</string>
   <string name="button_label_history_slot_picker_insert_here">تعيين التاريخ هنا</string>

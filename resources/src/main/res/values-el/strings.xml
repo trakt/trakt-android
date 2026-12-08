@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Απόκρυψη του \"%s\" από τις προτάσεις</string>
   <string name="button_label_hide_section">Απόκρυψη %s</string>
   <string name="button_label_hide_smart_list_templates">Απόκρυψη προτύπων λίστας</string>
-  <string name="button_label_hide_their_recommendations">Απόκρυψη των προτάσεών τους</string>
   <string name="button_label_history">Ιστορικά</string>
   <string name="button_label_history_slot">Παρακολουθήθηκε μεταξύ %1$s και %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Ορισμός ημερομηνίας εδώ</string>

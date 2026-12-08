@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Ascunde „%s” din recomandări</string>
   <string name="button_label_hide_section">Ascunde %s</string>
   <string name="button_label_hide_smart_list_templates">Ascunde șabloanele de liste</string>
-  <string name="button_label_hide_their_recommendations">Ascunde recomandările lor</string>
   <string name="button_label_history">Istoric</string>
   <string name="button_label_history_slot">Vizionat între %1$s și %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Setează data aici</string>

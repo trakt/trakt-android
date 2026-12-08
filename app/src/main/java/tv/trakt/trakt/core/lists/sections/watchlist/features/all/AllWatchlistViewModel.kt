@@ -3,7 +3,9 @@ package tv.trakt.trakt.core.lists.sections.watchlist.features.all
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -12,6 +14,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -28,8 +32,6 @@ import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.core.user.usecases.ratings.LoadUserRatingsUseCase
-import tv.trakt.trakt.common.data.local.MovieLocalSource
-import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.firebase.analytics.logListSort
 import tv.trakt.trakt.common.helpers.DynamicStringResource
@@ -46,16 +48,19 @@ import tv.trakt.trakt.common.model.MediaMode.Media
 import tv.trakt.trakt.common.model.MediaMode.Movies
 import tv.trakt.trakt.common.model.MediaMode.Shows
 import tv.trakt.trakt.common.model.Movie
+import tv.trakt.trakt.common.model.RecommendedBy
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.sorting.Sorting
+import tv.trakt.trakt.core.applinks.ShareArrivalEvents
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
 import tv.trakt.trakt.core.home.sections.watchlist.usecases.AddHomeHistoryUseCase
 import tv.trakt.trakt.core.lists.ListsConfig.WATCHLIST_PAGE_LIMIT
 import tv.trakt.trakt.core.lists.sections.watchlist.usecases.GetMoviesWatchlistUseCase
 import tv.trakt.trakt.core.lists.sections.watchlist.usecases.GetShowsWatchlistUseCase
+import tv.trakt.trakt.core.lists.sections.watchlist.usecases.GetWatchlistRecommendedByUseCase
 import tv.trakt.trakt.core.lists.sections.watchlist.usecases.GetWatchlistUseCase
 import tv.trakt.trakt.core.ratings.rateprompt.RatePromptManager
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
@@ -68,6 +73,8 @@ internal class AllWatchlistViewModel(
     private val getWatchlistUseCase: GetWatchlistUseCase,
     private val getShowsWatchlistUseCase: GetShowsWatchlistUseCase,
     private val getMoviesWatchlistUseCase: GetMoviesWatchlistUseCase,
+    private val getWatchlistRecommendedByUseCase: GetWatchlistRecommendedByUseCase,
+    private val shareArrivalEvents: ShareArrivalEvents,
     private val loadUserProgressUseCase: LoadUserProgressUseCase,
     private val loadUserRatingsUseCase: LoadUserRatingsUseCase,
     private val updateMovieHistoryUseCase: AddHomeHistoryUseCase,
@@ -93,6 +100,7 @@ internal class AllWatchlistViewModel(
     private val loadingMoreState = MutableStateFlow(initialState.loadingMore)
     private val infoState = MutableStateFlow(initialState.info)
     private val errorState = MutableStateFlow(initialState.error)
+    private val recommendedByState = MutableStateFlow(initialState.recommendedBy)
 
     private var dataJob: Job? = null
     private var processingJob: Job? = null
@@ -101,11 +109,15 @@ internal class AllWatchlistViewModel(
     private var page: Int = 1
     private var hasMoreData: Boolean = false
 
+    private val requestedRecommendedBy = mutableSetOf<String>()
+    private var recommendedByGeneration: Int = 0
+
     init {
         loadInitialData()
 
         observeData()
         observeCollection()
+        observeRecommendedBy()
 
         analytics.logScreenView(
             screenName = "all_watchlist",
@@ -123,6 +135,45 @@ internal class AllWatchlistViewModel(
     private fun observeCollection() {
         collectionStateProvider
             .launchIn(viewModelScope)
+    }
+
+    private fun observeRecommendedBy() {
+        itemsState
+            .filterNotNull()
+            .onEach { loadRecommendedBy(it) }
+            .launchIn(viewModelScope)
+
+        shareArrivalEvents.credited
+            .drop(1)
+            .onEach {
+                recommendedByGeneration++
+                requestedRecommendedBy.clear()
+                loadRecommendedBy(itemsState.value.orEmpty())
+            }
+            .launchIn(viewModelScope)
+    }
+
+    private suspend fun loadRecommendedBy(items: List<WatchlistItem>) {
+        val unseen = items.filterNot { it.key in requestedRecommendedBy }
+        if (unseen.isEmpty()) {
+            return
+        }
+
+        val generation = recommendedByGeneration
+        try {
+            val loaded = getWatchlistRecommendedByUseCase.getRecommendedBy(unseen)
+            if (generation != recommendedByGeneration) {
+                return
+            }
+            requestedRecommendedBy += unseen.map { it.key }
+            if (loaded.isNotEmpty()) {
+                recommendedByState.update { (it + loaded).toImmutableMap() }
+            }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.w(error, "Failed to load recommended by")
+            }
+        }
     }
 
     private fun loadInitialData() {
@@ -440,6 +491,10 @@ internal class AllWatchlistViewModel(
         navigation.toMovie(movie)
     }
 
+    fun onSharedByOpen() {
+        analytics.lists.logSharedByOpen()
+    }
+
     fun clearNavigation() {
         navigation.clear()
     }
@@ -468,6 +523,7 @@ internal class AllWatchlistViewModel(
         sessionManager.observeProfile(),
         infoState,
         errorState,
+        recommendedByState,
     ) { state ->
         AllWatchlistState(
             loading = state[0] as LoadingState,
@@ -481,6 +537,7 @@ internal class AllWatchlistViewModel(
             user = state[8] as? User,
             info = state[9] as? StringResource,
             error = state[10] as? Exception,
+            recommendedBy = state[11] as ImmutableMap<String, RecommendedBy>,
         )
     }.stateIn(
         scope = viewModelScope,

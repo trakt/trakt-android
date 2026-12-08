@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import tv.trakt.trakt.common.core.lists.model.WatchlistItem
 import tv.trakt.trakt.common.model.Images
+import tv.trakt.trakt.common.model.RecommendedBy
 import tv.trakt.trakt.common.model.sorting.SortType.Runtime
 import tv.trakt.trakt.common.model.sorting.SortType.UserRating
 import tv.trakt.trakt.common.model.sorting.Sorting
@@ -21,6 +22,8 @@ internal fun AllWatchlistShowView(
     enabled: Boolean = true,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    recommendedBy: RecommendedBy? = null,
+    onSharedByClick: () -> Unit = {},
 ) {
     val genresText = item.show.genres.take(2)
         .map { stringResource(it.displayStringRes) }
@@ -40,19 +43,24 @@ internal fun AllWatchlistShowView(
         onLongClick = onLongClick,
         onImageClick = onClick,
         footerContent = {
-            ShowMetaFooter(
-                show = item.show,
-                mediaIcon = true,
-                rating = enabled && sorting.type != UserRating && sorting.type != Runtime,
-                userRating = when {
-                    sorting.type == UserRating && enabled -> item.userRating
-                    else -> null
-                },
-                duration = when {
-                    sorting.type == Runtime && enabled -> item.show.totalRuntime
-                    else -> null
-                },
-            )
+            WatchlistSharedByFooter(
+                recommendedBy = recommendedBy,
+                onSharedByClick = onSharedByClick,
+            ) {
+                ShowMetaFooter(
+                    show = item.show,
+                    mediaIcon = true,
+                    rating = enabled && sorting.type != UserRating && sorting.type != Runtime,
+                    userRating = when {
+                        sorting.type == UserRating && enabled -> item.userRating
+                        else -> null
+                    },
+                    duration = when {
+                        sorting.type == Runtime && enabled -> item.show.totalRuntime
+                        else -> null
+                    },
+                )
+            }
         },
     )
 }

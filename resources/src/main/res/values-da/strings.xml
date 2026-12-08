@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Skjul \"%s\" fra anbefalinger</string>
   <string name="button_label_hide_section">Skjul %s</string>
   <string name="button_label_hide_smart_list_templates">Skjul liste-skabeloner</string>
-  <string name="button_label_hide_their_recommendations">Skjul deres anbefalinger</string>
   <string name="button_label_history">Historie</string>
   <string name="button_label_history_slot">Set mellem %1$s og %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Indstil datoen her</string>

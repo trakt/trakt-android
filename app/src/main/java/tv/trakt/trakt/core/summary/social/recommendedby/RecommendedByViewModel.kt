@@ -2,7 +2,6 @@ package tv.trakt.trakt.core.summary.social.recommendedby
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,11 +14,9 @@ import timber.log.Timber
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
-import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
-import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.model.RecommendedBy
 import tv.trakt.trakt.core.applinks.ShareArrivalEvents
-import tv.trakt.trakt.core.summary.social.recommendedby.model.RecommendedBy
 import tv.trakt.trakt.core.summary.social.recommendedby.usecases.RecommendedByUseCase
 
 /**
@@ -40,7 +37,6 @@ internal class RecommendedByViewModel(
 
     private val recommendedByState = MutableStateFlow(initialState.recommendedBy)
     private val loadingState = MutableStateFlow(initialState.loading)
-    private val mutingState = MutableStateFlow(initialState.muting)
 
     private var loadJob: Job? = null
 
@@ -75,40 +71,13 @@ internal class RecommendedByViewModel(
         }
     }
 
-    fun muteSharer(user: User) {
-        if (mutingState.value.isLoading) return
-
-        viewModelScope.launch {
-            try {
-                mutingState.update { Loading }
-                recommendedByUseCase.muteSharer(user.ids.trakt)
-                recommendedByState.update { current ->
-                    current?.copy(
-                        users = current.users
-                            .filterNot { it.ids.trakt == user.ids.trakt }
-                            .toImmutableList(),
-                    )
-                }
-                loadData()
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.recordError(error)
-                }
-            } finally {
-                mutingState.update { Done }
-            }
-        }
-    }
-
     val state = combine(
         recommendedByState,
         loadingState,
-        mutingState,
     ) { state ->
         RecommendedByState(
             recommendedBy = state[0] as RecommendedBy?,
             loading = state[1] as LoadingState,
-            muting = state[2] as LoadingState,
         )
     }.stateIn(
         scope = viewModelScope,

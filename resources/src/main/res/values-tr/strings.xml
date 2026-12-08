@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">\"%s\" öğesini önerilerden gizle</string>
   <string name="button_label_hide_section">%s gizle</string>
   <string name="button_label_hide_smart_list_templates">Liste şablonlarını gizle</string>
-  <string name="button_label_hide_their_recommendations">Önerilerini gizle</string>
   <string name="button_label_history">Geçmiş</string>
   <string name="button_label_history_slot">%1$s ile %2$s arasında izlendi</string>
   <string name="button_label_history_slot_picker_insert_here">Tarihi buraya ayarla</string>

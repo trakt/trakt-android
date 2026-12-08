@@ -651,6 +651,12 @@ internal fun NavGraphBuilder.listsScreens(
             onNavigateToCreateSmartList = { navigateToCreateSmartList(it) },
             onNavigateBack = { popBackStack() },
             onNavigateToList = { navigateToListDetails(it) },
+            onNavigateToUser = { user ->
+                navigateToUserProfile(
+                    user = user,
+                    currentUserId = userId,
+                )
+            },
         )
         allPersonalListScreen(
             onNavigateToShow = { navigateToShow(it) },

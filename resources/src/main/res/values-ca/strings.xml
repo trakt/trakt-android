@@ -155,7 +155,6 @@
   <string name="button_label_hide_recommendation">Amaga \"%s\" de les recomanacions</string>
   <string name="button_label_hide_section">Amaga %s</string>
   <string name="button_label_hide_smart_list_templates">Amagar plantilles de llistes</string>
-  <string name="button_label_hide_their_recommendations">Amaga les seves recomanacions</string>
   <string name="button_label_history">Història</string>
   <string name="button_label_history_slot">Vist entre %1$s i %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Establir la data aquí</string>

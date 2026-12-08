@@ -44,7 +44,6 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MOVIE_LORE_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MOVIE_LORE_REVEAL
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MOVIE_LORE_TAB
-import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_MUTE_SHARER
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_PAGE_VIEW
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_CHAPTER
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_RECAP_OPEN
@@ -247,10 +246,6 @@ internal class HalAnalytics(
             EVENT_STREAMING_SERVICE,
             dims = mapOf(DIM_ACTION to action, DIM_SERVICE to service),
         )
-    }
-
-    override fun logMuteSharer() {
-        events.track(EVENT_MUTE_SHARER)
     }
 
     override fun logLightsaber(

@@ -49,6 +49,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableMap
@@ -64,7 +65,9 @@ import tv.trakt.trakt.common.model.DateSelectionResult
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.MediaType.Movie
 import tv.trakt.trakt.common.model.MediaType.Show
+import tv.trakt.trakt.common.model.RecommendedBy
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.lists.SmartListFilters
@@ -76,6 +79,7 @@ import tv.trakt.trakt.common.model.sorting.Sorting
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
+import tv.trakt.trakt.core.lists.sections.watchlist.features.all.sharedby.WatchlistSharedBySheet
 import tv.trakt.trakt.core.lists.sections.watchlist.features.all.views.AllWatchlistMovieView
 import tv.trakt.trakt.core.lists.sections.watchlist.features.all.views.AllWatchlistShowView
 import tv.trakt.trakt.core.lists.sections.watchlist.features.context.movies.sheets.WatchlistMovieSheet
@@ -102,6 +106,7 @@ internal fun AllWatchlistScreen(
     onListClick: (CustomList) -> Unit,
     onReorderClick: () -> Unit,
     onCreateSmartListClick: (SmartListFilters) -> Unit,
+    onUserClick: (User) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val haptic = LocalHapticFeedback.current
@@ -111,6 +116,7 @@ internal fun AllWatchlistScreen(
     var dateSheet by remember { mutableStateOf<WatchlistItem?>(null) }
     var sortSheet by remember { mutableStateOf<Sorting?>(null) }
     var filtersSheet by remember { mutableStateOf(false) }
+    var sharedBySheet by remember { mutableStateOf<RecommendedBy?>(null) }
 
     LaunchedEffect(state) {
         state.navigateShow?.let {
@@ -175,8 +181,18 @@ internal fun AllWatchlistScreen(
                 ),
             )
         },
+        onSharedByClick = {
+            sharedBySheet = it
+            viewModel.onSharedByOpen()
+        },
         onReorderClick = onReorderClick,
         onBackClick = onNavigateBack,
+    )
+
+    WatchlistSharedBySheet(
+        recommendedBy = sharedBySheet,
+        onUserClick = onUserClick,
+        onDismiss = { sharedBySheet = null },
     )
 
     WatchlistMovieSheet(
@@ -272,6 +288,7 @@ internal fun AllWatchlistContent(
     onFiltersClick: () -> Unit = {},
     onSortTypeClick: () -> Unit = {},
     onSortOrderClick: () -> Unit = {},
+    onSharedByClick: (RecommendedBy) -> Unit = {},
     onReorderClick: () -> Unit = {},
     onBackClick: () -> Unit = {},
     onLoadMoreData: () -> Unit = {},
@@ -303,6 +320,7 @@ internal fun AllWatchlistContent(
             listFilter = state.filter,
             listSorting = state.sorting,
             collection = state.collection,
+            recommendedBy = state.recommendedBy,
             itemCount = state.filter
                 ?.takeUnless { it.isActive }
                 ?.let { state.collection.watchlistCount(it.mode) }
@@ -318,6 +336,7 @@ internal fun AllWatchlistContent(
             onCheckClick = onCheckClick,
             onCheckLongClick = onCheckLongClick,
             onLongClick = onLongClick,
+            onSharedByClick = onSharedByClick,
             onReorderClick = onReorderClick,
             onBackClick = onBackClick,
             onEndOfList = onLoadMoreData,
@@ -399,6 +418,7 @@ private fun ContentList(
     listFilter: GlobalFilter?,
     listSorting: Sorting,
     collection: UserCollectionState,
+    recommendedBy: ImmutableMap<String, RecommendedBy>,
     itemCount: Int?,
     loading: Boolean,
     loadingMore: Boolean,
@@ -407,6 +427,7 @@ private fun ContentList(
     onCheckClick: (WatchlistItem) -> Unit,
     onCheckLongClick: (WatchlistItem) -> Unit,
     onLongClick: (WatchlistItem) -> Unit,
+    onSharedByClick: (RecommendedBy) -> Unit,
     onModeClick: (MediaMode) -> Unit,
     onFiltersClick: () -> Unit,
     onSortTypeClick: () -> Unit,
@@ -501,8 +522,10 @@ private fun ContentList(
                         enabled = !loading,
                         watched = collection.isWatched(item.id, Show, item.airedEpisodes),
                         watching = collection.isWatching(item.id, Show, item.airedEpisodes),
+                        recommendedBy = recommendedBy[item.key],
                         onClick = { onClick(item) },
                         onLongClick = { onLongClick(item) },
+                        onSharedByClick = { recommendedBy[item.key]?.let(onSharedByClick) },
                         modifier = Modifier
                             .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
                             .animateItem(
@@ -516,8 +539,10 @@ private fun ContentList(
                         sorting = listSorting,
                         enabled = !loading,
                         watched = collection.isWatched(item.id, Movie, null),
+                        recommendedBy = recommendedBy[item.key],
                         onClick = { onClick(item) },
                         onLongClick = { onLongClick(item) },
+                        onSharedByClick = { recommendedBy[item.key]?.let(onSharedByClick) },
                         onCheckClick = { onCheckClick(item) },
                         onCheckLongClick = { onCheckLongClick(item) },
                         modifier = Modifier
