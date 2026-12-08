@@ -89,8 +89,12 @@ private fun <T : SortOption> ActionButtons(
             if (sort == SortType.ForYou && sort != options.first()) {
                 HorizontalDivider(
                     thickness = 1.dp,
-                    color = TraktTheme.colors.dialogOnContainer,
-                    modifier = Modifier.padding(start = 8.dp),
+                    color = TraktTheme.colors.separator,
+                    modifier = Modifier.padding(
+                        start = 10.dp,
+                        end = 6.dp,
+                        bottom = 5.dp,
+                    ),
                 )
             }
 
