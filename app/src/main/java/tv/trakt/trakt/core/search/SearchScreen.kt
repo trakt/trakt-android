@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -21,25 +22,33 @@ import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.fastRoundToInt
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tv.trakt.trakt.LocalCheckInVisibility
 import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.common.core.search.SearchState
 import tv.trakt.trakt.common.core.search.SearchViewModel
+import tv.trakt.trakt.common.core.search.model.SearchFilter
 import tv.trakt.trakt.common.core.search.model.SearchFilter.Lists
 import tv.trakt.trakt.common.core.search.model.SearchFilter.Media
 import tv.trakt.trakt.common.core.search.model.SearchFilter.Movies
@@ -54,11 +63,15 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
+import tv.trakt.trakt.core.main.MainSearchStateHolder
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
 import tv.trakt.trakt.core.search.features.game.showGameCard
 import tv.trakt.trakt.core.search.features.game.ui.GameSearchCard
 import tv.trakt.trakt.core.search.views.SearchGridItem
+import tv.trakt.trakt.core.search.views.SearchHeader
+import tv.trakt.trakt.core.search.views.searchHeaderHeight
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
+import tv.trakt.trakt.helpers.rememberHeaderState
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
@@ -73,8 +86,7 @@ private val fadeSpec = tween<Float>(200)
 @Composable
 internal fun SearchScreen(
     viewModel: SearchViewModel,
-    searchInput: SearchInput,
-    onSearchLoading: (Boolean) -> Unit,
+    searchState: MainSearchStateHolder,
     onShowClick: (TraktId) -> Unit,
     onMovieClick: (TraktId) -> Unit,
     onPersonClick: ((TraktId) -> Unit),
@@ -87,6 +99,7 @@ internal fun SearchScreen(
     val localRateVisibility = LocalRatePromptVisibility.current
 
     val contentGridState = rememberLazyGridState()
+    val searchFocusRequester = remember { FocusRequester() }
 
     var showContextSheet by remember { mutableStateOf<Show?>(null) }
     var movieContextSheet by remember { mutableStateOf<Movie?>(null) }
@@ -120,18 +133,30 @@ internal fun SearchScreen(
         }
     }
 
-    LaunchedEffect(searchInput) {
-        viewModel.updateSearch(searchInput)
+    LaunchedEffect(searchState.searchInput) {
+        viewModel.updateSearch(searchState.searchInput)
         contentGridState.scrollToItem(0)
     }
 
     LaunchedEffect(state.searching) {
-        onSearchLoading(state.searching)
+        searchState.onSearchLoading(state.searching)
+    }
+
+    LaunchedEffect(searchState.searchState.requestFocus) {
+        if (searchState.searchState.requestFocus) {
+            val _ = runCatching {
+                searchFocusRequester.requestFocus()
+            }
+            searchState.onFocusHandled()
+        }
     }
 
     SearchScreenContent(
         state = state,
         contentGridState = contentGridState,
+        queryState = searchState.queryState,
+        searchFocusRequester = searchFocusRequester,
+        onFilterClick = searchState.onSearchFilter,
         onShowClick = viewModel::navigateToShow,
         onShowLongClick = {
             if (!state.searching) {
@@ -168,6 +193,9 @@ private fun SearchScreenContent(
     state: SearchState,
     contentGridState: LazyGridState,
     modifier: Modifier = Modifier,
+    queryState: TextFieldState = rememberTextFieldState(),
+    searchFocusRequester: FocusRequester = remember { FocusRequester() },
+    onFilterClick: (SearchFilter) -> Unit = {},
     onShowClick: (Show) -> Unit = {},
     onShowLongClick: (Show) -> Unit = {},
     onMovieClick: (Movie) -> Unit = {},
@@ -177,10 +205,30 @@ private fun SearchScreenContent(
     onUserClick: (User) -> Unit = {},
     onGameClick: () -> Unit = {},
 ) {
+    val headerState = rememberHeaderState(height = searchHeaderHeight)
+
+    val isScrolledToTop by remember {
+        derivedStateOf {
+            contentGridState.firstVisibleItemIndex == 0 &&
+                contentGridState.firstVisibleItemScrollOffset == 0
+        }
+    }
+
+    LaunchedEffect(isScrolledToTop) {
+        if (isScrolledToTop) {
+            headerState.resetScrolled()
+        }
+    }
+
+    LaunchedEffect(state.input) {
+        headerState.resetOffset()
+    }
+
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(TraktTheme.colors.backgroundPrimary),
+            .background(TraktTheme.colors.backgroundPrimary)
+            .nestedScroll(headerState.connection),
     ) {
         ScrollableBackdropImage(
             scrollState = contentGridState,
@@ -198,6 +246,17 @@ private fun SearchScreenContent(
             onUserClick = onUserClick,
             onGameClick = onGameClick,
             error = state.error,
+        )
+
+        SearchHeader(
+            queryState = queryState,
+            filter = state.input.filter,
+            containerAlpha = if (headerState.scrolled && !isScrolledToTop) 0.98F else 0F,
+            focusRequester = searchFocusRequester,
+            onFilterClick = onFilterClick,
+            modifier = Modifier.offset {
+                IntOffset(0, headerState.connection.barOffset.fastRoundToInt())
+            },
         )
     }
 }
@@ -218,14 +277,15 @@ private fun ContentList(
 ) {
     val topPadding = WindowInsets.statusBars.asPaddingValues()
         .calculateTopPadding()
-        .plus(8.dp)
+        .plus(searchHeaderHeight)
+        .plus(TraktTheme.spacing.mainPageTopSpace - TraktTheme.size.navigationHeaderHeight)
 
     val contentPadding = PaddingValues(
         start = TraktTheme.spacing.mainPageHorizontalSpace,
         end = TraktTheme.spacing.mainPageHorizontalSpace,
         bottom = WindowInsets.navigationBars.asPaddingValues()
             .calculateBottomPadding()
-            .plus(TraktTheme.size.navigationBarHeight * 2)
+            .plus(TraktTheme.size.navigationBarHeight)
             .plus(TraktTheme.spacing.mainPageBottomSpace),
     )
 

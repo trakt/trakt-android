@@ -10,6 +10,7 @@ import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 /**
@@ -68,11 +69,11 @@ internal class ScreenHeaderState(
 }
 
 @Composable
-internal fun rememberHeaderState(): ScreenHeaderState {
+internal fun rememberHeaderState(height: Dp = TraktTheme.size.navigationHeaderHeight): ScreenHeaderState {
     val density = LocalDensity.current
     val headerHeight = WindowInsets.statusBars.asPaddingValues()
         .calculateTopPadding()
-        .plus(TraktTheme.size.navigationHeaderHeight)
+        .plus(height)
 
     return rememberSaveable(
         headerHeight,

@@ -407,8 +407,7 @@ private fun MainScreenContent(
                         navController = navController,
                         userId = state.user?.ids?.trakt,
                         userLoading = state.userLoading.isLoading,
-                        searchInput = searchState.searchInput,
-                        onSearchLoading = searchState.onSearchLoading,
+                        searchState = searchState,
                     )
 
                     AnimatedVisibility(
