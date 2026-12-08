@@ -1,5 +1,6 @@
 package tv.trakt.trakt.core.main.ui.menubar
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -13,15 +14,16 @@ import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -29,21 +31,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import tv.trakt.trakt.common.core.search.model.SearchFilter
-import tv.trakt.trakt.common.helpers.extensions.DevicePreview
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.User
@@ -56,11 +61,16 @@ import tv.trakt.trakt.core.main.model.NavigationItem
 import tv.trakt.trakt.core.profile.navigation.ProfileDestination
 import tv.trakt.trakt.core.search.navigation.SearchDestination
 import tv.trakt.trakt.core.search.views.SearchFiltersList
-import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.InputField
 import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
+
+private val menuBarPillHeight = 64.dp
+private val pillPadding = 6.dp
+private val itemsSpacing = 8.dp
+private val searchCardShape = RoundedCornerShape(24.dp)
 
 private val navigationItems = listOf(
     NavigationItem(
@@ -81,12 +91,13 @@ private val navigationItems = listOf(
         iconOn = R.drawable.ic_lists_on,
         iconOff = R.drawable.ic_lists_off,
     ),
-    NavigationItem(
-        destination = SearchDestination,
-        label = R.string.page_title_search,
-        iconOn = R.drawable.ic_search_on,
-        iconOff = R.drawable.ic_search_off,
-    ),
+)
+
+private val searchItem = NavigationItem(
+    destination = SearchDestination,
+    label = R.string.page_title_search,
+    iconOn = R.drawable.ic_search_on,
+    iconOff = R.drawable.ic_search_off,
 )
 
 @Composable
@@ -133,9 +144,24 @@ private fun TraktMenuBarContent(
         }
     }
 
+    val onItemClick: (NavigationItem) -> Unit = { item ->
+        if (enabled) {
+            if (destination?.hasRoute(item.destination::class) == true) {
+                onReselected()
+                if (stateHolder.searchVisible) {
+                    val _ = runCatching {
+                        searchFocusRequester.requestFocus()
+                    }
+                }
+            } else {
+                onSelected(item)
+            }
+        }
+    }
+
     Column(
         modifier = modifier,
-        verticalArrangement = spacedBy(0.dp),
+        verticalArrangement = spacedBy(itemsSpacing),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val items = remember(user) {
@@ -156,70 +182,88 @@ private fun TraktMenuBarContent(
 
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Row(
+                horizontalArrangement = spacedBy(itemsSpacing),
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .padding(horizontal = 12.dp),
+                    .fillMaxWidth()
+                    .height(menuBarPillHeight),
             ) {
-                items.forEachIndexed { _, item ->
-                    val isSelected = destination
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .floatingContainer(CircleShape)
+                        .padding(horizontal = pillPadding),
+                ) {
+                    items.forEach { item ->
+                        NavigationTab(
+                            icon = item.iconOn,
+                            iconOff = item.iconOff,
+                            selected = destination.isInHierarchy(item),
+                            onClick = { onItemClick(item) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+
+                    val profileSelected = destination
                         ?.hierarchy
-                        ?.any { it.hasRoute(item.destination::class) } == true
+                        ?.any { it.hasRoute(ProfileDestination::class) } == true
 
-                    NavigationBarItem(
-                        alwaysShowLabel = false,
-                        selected = isSelected,
-                        onClick = {
-                            if (!enabled) return@NavigationBarItem
-
-                            if (destination?.hasRoute(item.destination::class) == true) {
-                                onReselected()
-                                if (stateHolder.searchVisible) {
-                                    val _ = runCatching {
-                                        searchFocusRequester.requestFocus()
-                                    }
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        ProfileItem(
+                            user = user,
+                            selected = profileSelected,
+                            onClick = {
+                                if (enabled && !profileSelected) {
+                                    onProfileClick()
                                 }
-                                return@NavigationBarItem
-                            }
-
-                            onSelected(item)
-                        },
-                        icon = {
-                            Icon(
-                                painter = painterResource(
-                                    if (isSelected) item.iconOn else item.iconOff,
-                                ),
-                                contentDescription = null,
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = TraktTheme.colors.accent,
-                            unselectedIconColor = TraktTheme.colors.navigationContent,
-                            indicatorColor = Color.Transparent,
-                        ),
-                    )
+                            },
+                        )
+                    }
                 }
 
-                val profileSelected = destination
-                    ?.hierarchy
-                    ?.any { it.hasRoute(ProfileDestination::class) } == true
-
-                ProfileItem(
-                    user = user,
-                    selected = profileSelected,
-                    onClick = {
-                        if (!enabled || profileSelected) {
-                            return@ProfileItem
-                        }
-                        onProfileClick()
-                    },
-                    modifier = Modifier
-                        .graphicsLayer {
-                            translationY = -1.dp.toPx()
-                        }
-                        .weight(1f),
-                )
+                if (user != null) {
+                    NavigationTab(
+                        icon = searchItem.iconOn,
+                        iconOff = searchItem.iconOff,
+                        selected = destination.isInHierarchy(searchItem),
+                        onClick = { onItemClick(searchItem) },
+                        modifier = Modifier
+                            .size(menuBarPillHeight)
+                            .floatingContainer(CircleShape),
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun NavigationTab(
+    @DrawableRes icon: Int,
+    @DrawableRes iconOff: Int,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .fillMaxHeight()
+            .onClick(onClick = onClick),
+    ) {
+        Icon(
+            painter = painterResource(if (selected) icon else iconOff),
+            contentDescription = null,
+            tint = when {
+                selected -> TraktTheme.colors.accent
+                else -> TraktTheme.colors.navigationContent
+            },
+        )
     }
 }
 
@@ -286,8 +330,9 @@ private fun SearchContent(
         Column(
             verticalArrangement = spacedBy(16.dp, Alignment.CenterVertically),
             modifier = Modifier
-                .padding(horizontal = 24.dp)
-                .padding(top = 16.dp),
+                .fillMaxWidth()
+                .floatingContainer(searchCardShape)
+                .padding(16.dp),
         ) {
             SearchFiltersList(
                 selectedFilter = filter,
@@ -328,24 +373,64 @@ private fun SearchContent(
     }
 }
 
-@DevicePreview
 @Composable
-private fun Preview1() {
-    TraktThemeLightDark {
+private fun Modifier.floatingContainer(shape: Shape): Modifier {
+    val shadow = when {
+        TraktTheme.colors.isLight -> Shadow(
+            radius = 8.dp,
+            color = Color.Black,
+            spread = 0.dp,
+            alpha = 0.12F,
+        )
+        else -> Shadow(
+            radius = 8.dp,
+            color = Color.Black,
+            spread = 0.dp,
+            alpha = 0.32F,
+        )
+    }
+    return this
+        .dropShadow(shape = shape, shadow = shadow)
+        .background(TraktTheme.colors.navigationContainer, shape)
+        .clip(shape)
+}
+
+private fun NavDestination?.isInHierarchy(item: NavigationItem): Boolean {
+    return this
+        ?.hierarchy
+        ?.any { it.hasRoute(item.destination::class) } == true
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun Preview() {
+    TraktThemePreview {
         TraktMenuBarContent(
             destination = null,
             user = PreviewData.user1,
             stateHolder = MainSearchStateHolder(),
-            modifier = Modifier
-                .background(TraktTheme.colors.navigationContainer),
+            modifier = Modifier.padding(16.dp),
         )
     }
 }
 
-@DevicePreview
+@PreviewTraktLightDark
 @Composable
-private fun Preview2() {
-    TraktThemeLightDark {
+private fun PreviewGuest() {
+    TraktThemePreview {
+        TraktMenuBarContent(
+            destination = null,
+            user = null,
+            stateHolder = MainSearchStateHolder(),
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewSearch() {
+    TraktThemePreview {
         TraktMenuBarContent(
             destination = null,
             stateHolder = MainSearchStateHolder(
@@ -354,8 +439,20 @@ private fun Preview2() {
                 ),
             ),
             user = PreviewData.user1,
-            modifier = Modifier
-                .background(TraktTheme.colors.navigationContainer),
+            modifier = Modifier.padding(16.dp),
+        )
+    }
+}
+
+@Preview(widthDp = 360, backgroundColor = 0xFF000000, showBackground = true)
+@Composable
+private fun PreviewNarrow() {
+    TraktThemePreview {
+        TraktMenuBarContent(
+            destination = null,
+            user = PreviewData.user1,
+            stateHolder = MainSearchStateHolder(),
+            modifier = Modifier.padding(16.dp),
         )
     }
 }
