@@ -37,9 +37,9 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 import kotlin.time.Duration.Companion.milliseconds
 
-private val toastDuration = 1800.milliseconds
+private val toastDuration = 3000.milliseconds
 private val toastShape = RoundedCornerShape(100)
-private val toastInset = 8.dp
+private val toastInset = 6.dp
 private val toastRingSpace = 44.dp
 
 @Immutable
@@ -105,7 +105,7 @@ private fun StepToast(
         modifier = Modifier
             .shadow(TraktTheme.colors.shadowSmall, toastShape, clip = false)
             .background(TraktTheme.colors.navigationContainer, toastShape)
-            .border(1.dp, TraktTheme.colors.accent.copy(alpha = 0.35F), toastShape)
+            .border(1.dp, TraktTheme.colors.accent, toastShape)
             .padding(start = 16.dp, end = toastRingSpace, top = 12.dp, bottom = 12.dp),
     )
 }
