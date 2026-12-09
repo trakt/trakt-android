@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
@@ -35,6 +36,8 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.Confirm
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -261,6 +264,9 @@ internal fun HomeWatchlistContent(
         )
 
         if (state.collapsed != true) {
+            val density = LocalDensity.current
+            var loadingHeight by remember { mutableStateOf(0.dp) }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -270,6 +276,7 @@ internal fun HomeWatchlistContent(
                         ContentLoadingList(
                             visible = loading.isLoading,
                             contentPadding = contentPadding,
+                            modifier = Modifier.onSizeChanged { loadingHeight = with(density) { it.height.toDp() } },
                         )
                     }
 
@@ -297,7 +304,6 @@ internal fun HomeWatchlistContent(
 
                                 HomeEmptyView(
                                     text = stringResource(R.string.text_cta_start_watching_media),
-                                    icon = R.drawable.ic_empty_watchlist,
                                     buttonText = when (state.filter?.mode) {
                                         MediaMode.Movies -> stringResource(R.string.link_text_discover_movies)
                                         else -> stringResource(R.string.link_text_discover_shows)
@@ -308,8 +314,8 @@ internal fun HomeWatchlistContent(
                                         else -> null
                                     },
                                     onClick = onEmptyClick,
-                                    height = (226.25).dp,
                                     modifier = Modifier
+                                        .heightIn(min = loadingHeight)
                                         .padding(contentPadding)
                                         .padding(bottom = 6.dp),
                                 )

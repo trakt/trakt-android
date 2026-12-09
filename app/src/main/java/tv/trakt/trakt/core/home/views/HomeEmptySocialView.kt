@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.home.views
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
@@ -8,6 +7,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -39,9 +39,9 @@ import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.MOBILE_EMPTY_IMAG
 import tv.trakt.trakt.common.ui.theme.colors.Shade900
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
+import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-@SuppressLint("UnusedBoxWithConstraintsScope")
 @Composable
 internal fun HomeEmptySocialView(modifier: Modifier = Modifier) {
     val inspection = LocalInspectionMode.current
@@ -57,9 +57,7 @@ internal fun HomeEmptySocialView(modifier: Modifier = Modifier) {
 
     BoxWithConstraints(
         modifier = modifier
-            .clip(
-                shape = RoundedCornerShape(12.dp),
-            ),
+            .clip(shape = DefaultCardShape),
     ) {
         if (imageUrl != null) {
             AsyncImage(
@@ -70,7 +68,7 @@ internal fun HomeEmptySocialView(modifier: Modifier = Modifier) {
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .alpha(0.8F)
+                    .alpha(0.9F)
                     .matchParentSize(),
             )
         } else {
@@ -79,7 +77,7 @@ internal fun HomeEmptySocialView(modifier: Modifier = Modifier) {
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .alpha(0.8F)
+                    .alpha(0.9F)
                     .matchParentSize(),
             )
         }
@@ -87,15 +85,21 @@ internal fun HomeEmptySocialView(modifier: Modifier = Modifier) {
         Column(
             verticalArrangement = spacedBy(32.dp),
             modifier = Modifier
+                .heightIn(min = minHeight)
                 .background(
                     brush = Brush.linearGradient(
                         colors = listOf(
                             Shade900,
-                            TraktTheme.colors.accent.copy(alpha = 0.33F),
+                            TraktTheme.colors.accent.copy(alpha = 0.2F),
                         ),
                     ),
                 )
-                .padding(16.dp),
+                .padding(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = 20.dp,
+                    bottom = 16.dp,
+                ),
         ) {
             Row(
                 horizontalArrangement = spacedBy(16.dp),

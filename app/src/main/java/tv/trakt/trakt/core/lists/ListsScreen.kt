@@ -793,7 +793,6 @@ private fun ContentEmptyView(
                 else -> R.string.text_cta_personal_lists
             },
         ),
-        icon = R.drawable.ic_empty_watchlist,
         buttonText = buttonTextRes?.let { stringResource(it) } ?: "",
         buttonIcon = buttonIcon,
         backgroundImageUrl = imageUrl,

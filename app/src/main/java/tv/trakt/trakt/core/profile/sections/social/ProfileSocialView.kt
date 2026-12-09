@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
@@ -30,6 +31,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -117,6 +120,9 @@ internal fun ProfileSocialContent(
                 onFilterClick = onFilterClick,
             )
 
+            val density = LocalDensity.current
+            var loadingHeight by remember { mutableStateOf(0.dp) }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -126,6 +132,7 @@ internal fun ProfileSocialContent(
                         ContentLoadingList(
                             visible = loading.isLoading,
                             contentPadding = contentPadding,
+                            modifier = Modifier.onSizeChanged { loadingHeight = with(density) { it.height.toDp() } },
                         )
                     }
 
@@ -148,7 +155,9 @@ internal fun ProfileSocialContent(
 
                             state.items?.isEmpty() == true -> {
                                 HomeEmptySocialView(
-                                    modifier = Modifier.padding(contentPadding),
+                                    modifier = Modifier
+                                        .heightIn(min = loadingHeight)
+                                        .padding(contentPadding),
                                 )
                             }
 
@@ -220,6 +229,7 @@ private fun ContentFilters(
 
 @Composable
 private fun ContentLoadingList(
+    modifier: Modifier = Modifier,
     visible: Boolean = true,
     contentPadding: PaddingValues,
 ) {
@@ -227,7 +237,7 @@ private fun ContentLoadingList(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainRowSpace),
         contentPadding = contentPadding,
         userScrollEnabled = false,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .alpha(if (visible) 1F else 0F),
     ) {

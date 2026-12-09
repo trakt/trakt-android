@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -28,8 +29,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
@@ -205,6 +209,9 @@ internal fun HomeUpNextContent(
         )
 
         if (state.collapsed != true) {
+            val density = LocalDensity.current
+            var loadingHeight by remember { mutableStateOf(0.dp) }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -214,6 +221,7 @@ internal fun HomeUpNextContent(
                         ContentLoadingList(
                             visible = loading.isLoading,
                             contentPadding = contentPadding,
+                            modifier = Modifier.onSizeChanged { loadingHeight = with(density) { it.height.toDp() } },
                         )
                     }
 
@@ -245,14 +253,15 @@ internal fun HomeUpNextContent(
                                             else -> R.string.text_cta_up_next
                                         },
                                     ),
-                                    icon = R.drawable.ic_empty_upnext,
                                     buttonText = when (state.filter?.mode) {
                                         MediaMode.Movies -> stringResource(R.string.link_text_discover_movies)
                                         else -> stringResource(R.string.link_text_discover_shows)
                                     },
                                     backgroundImageUrl = imageUrl,
                                     backgroundImage = if (imageUrl == null) R.drawable.ic_splash_background_2 else null,
-                                    modifier = Modifier.padding(contentPadding),
+                                    modifier = Modifier
+                                        .heightIn(min = loadingHeight)
+                                        .padding(contentPadding),
                                     onClick = {
                                         when (state.filter?.mode) {
                                             MediaMode.Movies -> onMoviesClick()

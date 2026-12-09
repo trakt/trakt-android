@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -28,6 +29,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -190,6 +193,9 @@ internal fun ListWatchlistContent(
         )
 
         if (state.collapsed != true) {
+            val density = LocalDensity.current
+            var loadingHeight by remember { mutableStateOf(0.dp) }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -199,7 +205,9 @@ internal fun ListWatchlistContent(
                         ContentLoadingList(
                             visible = loading.isLoading,
                             contentPadding = contentPadding,
-                            modifier = Modifier.padding(bottom = 3.75.dp),
+                            modifier = Modifier
+                                .onSizeChanged { loadingHeight = with(density) { it.height.toDp() } }
+                                .padding(bottom = 3.75.dp),
                         )
                     }
 
@@ -234,7 +242,9 @@ internal fun ListWatchlistContent(
                                             Movies -> onMoviesClick()
                                         }
                                     },
-                                    modifier = Modifier.padding(contentPadding),
+                                    modifier = Modifier
+                                        .heightIn(min = loadingHeight)
+                                        .padding(contentPadding),
                                 )
                             }
 
@@ -380,7 +390,6 @@ private fun ContentEmptyView(
 
     HomeEmptyView(
         text = stringResource(R.string.text_cta_watchlist_unreleased),
-        icon = R.drawable.ic_empty_watchlist,
         buttonText = stringResource(buttonText),
         buttonIcon = buttonIcon,
         backgroundImageUrl = imageUrl,
