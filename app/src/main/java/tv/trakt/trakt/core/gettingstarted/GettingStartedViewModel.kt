@@ -227,11 +227,22 @@ internal class GettingStartedViewModel(
         step: GettingStartedStep,
         skip: Boolean,
     ) {
-        updateRecord { record ->
-            val now = nowUtcInstant()
+        val now = nowUtcInstant()
+        val transform: (GettingStartedRecord) -> GettingStartedRecord = { record ->
             if (skip) record.withSkipped(step, now) else record.withUnskipped(step, now)
         }
+        updateRecord(transform)
         analytics.logGettingStartedSkip(step = step.name.lowercase(), action = if (skip) "skip" else "undo")
+
+        val current = recordState.value ?: return
+        val next = transform(current)
+        val outcome = next.outcome
+        if (current.outcome == null && outcome != null) {
+            analytics.logGettingStartedEnd(
+                outcome = outcome.name.lowercase(),
+                skipped = next.skippedCount,
+            )
+        }
     }
 
     private fun updateRecord(transform: (GettingStartedRecord) -> GettingStartedRecord) {

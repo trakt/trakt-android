@@ -90,7 +90,7 @@ internal fun evaluateGettingStarted(
         },
     )
     val record = when {
-        GettingStartedStep.entries.all(progressed::isDone) -> progressed.copy(completedAt = nowMillis)
+        progressed.isResolved -> progressed.copy(completedAt = nowMillis)
         isRetired(progressed, signals, now) -> progressed.copy(retiredAt = nowMillis)
         else -> progressed
     }
@@ -108,8 +108,12 @@ internal fun GettingStartedRecord.withSkipped(
     now: Instant,
 ): GettingStartedRecord {
     if (isDone(step) || isSkipped(step)) return this
-    return withStep(step, GettingStartedStepRecord(GettingStartedStepStatus.Skipped, now.toEpochMilli()))
+    val skipped = withStep(step, GettingStartedStepRecord(GettingStartedStepStatus.Skipped, now.toEpochMilli()))
+    return if (skipped.isResolved) skipped.copy(completedAt = now.toEpochMilli()) else skipped
 }
+
+private val GettingStartedRecord.isResolved: Boolean
+    get() = GettingStartedStep.entries.all { isDone(it) || isSkipped(it) }
 
 internal fun GettingStartedRecord.withUnskipped(
     step: GettingStartedStep,
