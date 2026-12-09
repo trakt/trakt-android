@@ -7,16 +7,10 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.MapSerializer
-import kotlinx.serialization.builtins.serializer
 import tv.trakt.trakt.common.model.GettingStartedRecord
-import tv.trakt.trakt.common.model.GettingStartedStep
 import tv.trakt.trakt.common.model.TraktId
-
-private val baselineSerializer = MapSerializer(GettingStartedStep.serializer(), Int.serializer())
 
 class GettingStartedLocalSource(
     private val dataStore: DataStore<Preferences>,
@@ -39,20 +33,7 @@ class GettingStartedLocalSource(
         }
     }
 
-    suspend fun getBaseline(userId: TraktId): Map<GettingStartedStep, Int> {
-        return decode(dataStore.data.first()[baselineKey(userId)], baselineSerializer) ?: emptyMap()
-    }
-
-    suspend fun setBaseline(
-        userId: TraktId,
-        baseline: Map<GettingStartedStep, Int>,
-    ) {
-        dataStore.edit { it.put(baselineKey(userId), baseline, baselineSerializer) }
-    }
-
     private fun recordKey(userId: TraktId) = stringPreferencesKey("key_getting_started_${userId.value}")
-
-    private fun baselineKey(userId: TraktId) = stringPreferencesKey("key_getting_started_baseline_${userId.value}")
 
     private fun <T> MutablePreferences.put(
         key: Preferences.Key<String>,

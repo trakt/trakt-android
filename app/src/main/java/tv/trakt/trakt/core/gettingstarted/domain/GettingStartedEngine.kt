@@ -37,14 +37,12 @@ internal data class GettingStartedSignals(
 
 internal data class GettingStartedEvaluation(
     val record: GettingStartedRecord,
-    val baseline: Map<GettingStartedStep, Int>,
     val started: Boolean,
     val newlyDone: Map<GettingStartedStep, GettingStartedSource>,
 )
 
 internal data class GettingStartedInput(
     val record: GettingStartedRecord?,
-    val baseline: Map<GettingStartedStep, Int>,
     val signals: GettingStartedSignals,
     val byAction: Boolean,
 )
@@ -68,18 +66,17 @@ internal fun evaluateGettingStarted(
     val nowMillis = now.toEpochMilli()
     val signals = input.signals
     val started = input.record == null
-    val baseline = if (started) GettingStartedStep.entries.associateWith(signals::countOf) else input.baseline
     val current = input.record ?: GettingStartedRecord(
         startedAt = nowMillis,
         steps = mapOf(Account.id to doneStep(nowMillis, GettingStartedSource.Account)),
     )
     if (current.outcome != null) {
-        return GettingStartedEvaluation(current, baseline, started, emptyMap())
+        return GettingStartedEvaluation(current, started, emptyMap())
     }
 
-    val source = if (input.byAction) GettingStartedSource.Action else GettingStartedSource.Account
+    val source = if (input.byAction && !started) GettingStartedSource.Action else GettingStartedSource.Account
     val newlyDone = GettingStartedStep.entries
-        .filter { !current.isDone(it) && signals.countOf(it) - (baseline[it] ?: 0) >= 1 }
+        .filter { !current.isDone(it) && signals.countOf(it) >= 1 }
         .associateWith { source }
 
     val progressed = current.copy(
@@ -97,7 +94,6 @@ internal fun evaluateGettingStarted(
 
     return GettingStartedEvaluation(
         record = record,
-        baseline = baseline,
         started = started,
         newlyDone = newlyDone,
     )

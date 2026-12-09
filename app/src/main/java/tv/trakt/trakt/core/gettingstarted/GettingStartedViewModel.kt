@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -25,9 +26,11 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.BuildConfig
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
@@ -72,6 +75,7 @@ internal class GettingStartedViewModel(
     private val initialState = GettingStartedState()
 
     private val userIdState = MutableStateFlow<TraktId?>(null)
+    private val pulledUserState = MutableStateFlow<TraktId?>(null)
     private val recordState = MutableStateFlow<GettingStartedRecord?>(null)
     private val toastState = MutableStateFlow<Toast?>(null)
 
@@ -106,7 +110,7 @@ internal class GettingStartedViewModel(
                     emptyFlow()
                 } else {
                     merge(
-                        flowOf(false),
+                        pulledUserState.filter { it == user.ids.trakt }.take(1).map { false },
                         dataChanges.observe(Kind.Watchlist, Kind.History, Kind.CheckIn, Kind.Ratings, Kind.Social)
                             .debounce(500.milliseconds)
                             .map { true },
@@ -133,6 +137,7 @@ internal class GettingStartedViewModel(
     private fun syncRecord(userId: TraktId): Flow<Unit> {
         return flow {
             val remote = syncUseCase.pull(userId)
+            pulledUserState.update { userId }
             if (remote !is GettingStartedRemote.Loaded) return@flow
 
             var synced = remote.record
@@ -158,12 +163,12 @@ internal class GettingStartedViewModel(
 
             val now = nowUtcInstant()
             val joinedAt = user.joinedAt?.let { runCatching { it.toInstant() }.getOrNull() }
-            if (!isNewAccount(joinedAt, existing?.startedAt, now)) return
+            val bypassEligibility = user.isDirector || BuildConfig.DEBUG
+            if (!bypassEligibility && !isNewAccount(joinedAt, existing?.startedAt, now)) return
 
             val evaluation = evaluateGettingStarted(
                 input = GettingStartedInput(
                     record = existing,
-                    baseline = recordUseCase.getBaseline(userId),
                     signals = loadSignalsUseCase.loadSignals(),
                     byAction = byAction,
                 ),
@@ -173,7 +178,6 @@ internal class GettingStartedViewModel(
 
             val record = evaluation.record
             if (evaluation.started) {
-                recordUseCase.setBaseline(userId, evaluation.baseline)
                 analytics.logGettingStartedStart(done = record.doneCount)
             }
             evaluation.newlyDone.forEach { (step, source) ->
