@@ -107,7 +107,7 @@ internal class GettingStartedViewModel(
                 } else {
                     merge(
                         flowOf(false),
-                        dataChanges.observe(Kind.Watchlist, Kind.History, Kind.Ratings, Kind.Social)
+                        dataChanges.observe(Kind.Watchlist, Kind.History, Kind.CheckIn, Kind.Ratings, Kind.Social)
                             .debounce(500.milliseconds)
                             .map { true },
                     ).map { byAction -> user to byAction }
