@@ -105,7 +105,7 @@ internal fun MatchTierLadder(
         horizontalArrangement = spacedBy(LadderGap),
         modifier = modifier.fillMaxWidth(),
     ) {
-        MatchTier.entries.forEach { tier ->
+        MatchTier.entriesFor(kind).forEach { tier ->
             val isCurrent = tier == current
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
