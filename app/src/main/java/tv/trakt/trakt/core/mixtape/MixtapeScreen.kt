@@ -410,47 +410,57 @@ private fun LazyGridScope.pickerItems(
     onPickClick: (MixtapeItem, Rect) -> Unit,
 ) {
     when {
-        state.isFull -> fullItem(gridState)
+        state.isFull -> {
+            fullItem(gridState)
+        }
 
-        state.loading -> items(count = SKELETON_COUNT) {
-            VerticalMediaSkeletonCard(
-                chipRatio = 0.66F,
-                chipSpacing = 8.dp,
-                modifier = Modifier
-                    .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace),
+        state.loading -> {
+            items(count = SKELETON_COUNT) {
+                VerticalMediaSkeletonCard(
+                    chipRatio = 0.66F,
+                    chipSpacing = 8.dp,
+                    modifier = Modifier
+                        .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace),
+                )
+            }
+        }
+
+        state.error -> {
+            errorItem(enabled, onRetryClick)
+        }
+
+        state.picker.items.isEmpty() -> {
+            messageItem(
+                textRes = when (state.picker.kind) {
+                    MixtapePicker.Kind.Search -> R.string.text_mixtape_no_search_results
+                    MixtapePicker.Kind.Fits -> R.string.text_mixtape_no_fits
+                    MixtapePicker.Kind.Recent -> R.string.text_mixtape_empty_history
+                },
             )
         }
 
-        state.error -> errorItem(enabled, onRetryClick)
-
-        state.picker.items.isEmpty() -> messageItem(
-            textRes = when (state.picker.kind) {
-                MixtapePicker.Kind.Search -> R.string.text_mixtape_no_search_results
-                MixtapePicker.Kind.Fits -> R.string.text_mixtape_no_fits
-                MixtapePicker.Kind.Recent -> R.string.text_mixtape_empty_history
-            },
-        )
-
-        else -> items(
-            count = state.picker.items.size,
-            key = { index -> state.picker.items[index].item.key },
-        ) { index ->
-            val entry = state.picker.items[index]
-            PickerCard(
-                entry = entry,
-                enabled = enabled && !state.settling,
-                onClick = { posterBounds -> onPickClick(entry.item, posterBounds) },
-                modifier = Modifier
-                    .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace)
-                    .alpha(
-                        when {
-                            entry.item.key in departedKeys -> 0F
-                            state.settling -> SETTLING_ALPHA
-                            else -> 1F
-                        },
-                    )
-                    .animateItem(),
-            )
+        else -> {
+            items(
+                count = state.picker.items.size,
+                key = { index -> state.picker.items[index].item.key },
+            ) { index ->
+                val entry = state.picker.items[index]
+                PickerCard(
+                    entry = entry,
+                    enabled = enabled && !state.settling,
+                    onClick = { posterBounds -> onPickClick(entry.item, posterBounds) },
+                    modifier = Modifier
+                        .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace)
+                        .alpha(
+                            when {
+                                entry.item.key in departedKeys -> 0F
+                                state.settling -> SETTLING_ALPHA
+                                else -> 1F
+                            },
+                        )
+                        .animateItem(),
+                )
+            }
         }
     }
 }
@@ -632,14 +642,20 @@ private fun MixtapeItem.typeIcon(): Int {
 
 private fun MixtapePicker.Kind.headerRes(type: MediaType): Int {
     return when (this) {
-        MixtapePicker.Kind.Search -> R.string.header_mixtape_search_results
-        MixtapePicker.Kind.Fits -> R.string.header_mixtape_fits
-        MixtapePicker.Kind.Recent -> when (type) {
-            MediaType.Show -> R.string.header_mixtape_recent_shows
-            MediaType.Movie,
-            MediaType.Season,
-            MediaType.Episode,
-            -> R.string.header_mixtape_recent_movies
+        MixtapePicker.Kind.Search -> {
+            R.string.header_mixtape_search_results
+        }
+        MixtapePicker.Kind.Fits -> {
+            R.string.header_mixtape_fits
+        }
+        MixtapePicker.Kind.Recent -> {
+            when (type) {
+                MediaType.Show -> R.string.header_mixtape_recent_shows
+                MediaType.Movie,
+                MediaType.Season,
+                MediaType.Episode,
+                -> R.string.header_mixtape_recent_movies
+            }
         }
     }
 }

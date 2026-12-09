@@ -19,41 +19,57 @@ internal fun getWatchlistSorting(sort: Sorting?): Comparator<WatchlistItem> {
         return compareByDescending { it.listedAt }
     }
     return when (sort.type) {
-        Rank -> when (sort.order) {
-            Asc -> compareBy { it.rank }
-            Desc -> compareByDescending { it.rank }
+        Rank -> {
+            when (sort.order) {
+                Asc -> compareBy { it.rank }
+                Desc -> compareByDescending { it.rank }
+            }
         }
 
-        Added -> when (sort.order) {
-            Asc -> compareBy<WatchlistItem> { it.listedAt }
-            Desc -> compareByDescending { it.listedAt }
-        }.thenBy { it.rank }
-
-        Runtime -> when (sort.order) {
-            Asc -> compareBy { it.totalRuntime }
-            Desc -> compareByDescending { it.totalRuntime }
+        Added -> {
+            when (sort.order) {
+                Asc -> compareBy<WatchlistItem> { it.listedAt }
+                Desc -> compareByDescending { it.listedAt }
+            }.thenBy { it.rank }
         }
 
-        Released -> when (sort.order) {
-            Asc -> compareBy { it.released }
-            Desc -> compareByDescending { it.released }
+        Runtime -> {
+            when (sort.order) {
+                Asc -> compareBy { it.totalRuntime }
+                Desc -> compareByDescending { it.totalRuntime }
+            }
         }
 
-        Rating -> when (sort.order) {
-            Asc -> compareBy { it.rating.rating }
-            Desc -> compareByDescending { it.rating.rating }
+        Released -> {
+            when (sort.order) {
+                Asc -> compareBy { it.released }
+                Desc -> compareByDescending { it.released }
+            }
         }
 
-        UserRating -> when (sort.order) {
-            Asc -> compareBy { it.userRating?.rating }
-            Desc -> compareByDescending { it.userRating?.rating }
+        Rating -> {
+            when (sort.order) {
+                Asc -> compareBy { it.rating.rating }
+                Desc -> compareByDescending { it.rating.rating }
+            }
         }
 
-        Title -> when (sort.order) {
-            Asc -> compareBy { it.titleNormalized }
-            Desc -> compareByDescending { it.titleNormalized }
+        UserRating -> {
+            when (sort.order) {
+                Asc -> compareBy { it.userRating?.rating }
+                Desc -> compareByDescending { it.userRating?.rating }
+            }
         }
 
-        ForYou -> Comparator { _, _ -> 0 }
+        Title -> {
+            when (sort.order) {
+                Asc -> compareBy { it.titleNormalized }
+                Desc -> compareByDescending { it.titleNormalized }
+            }
+        }
+
+        ForYou -> {
+            Comparator { _, _ -> 0 }
+        }
     }
 }

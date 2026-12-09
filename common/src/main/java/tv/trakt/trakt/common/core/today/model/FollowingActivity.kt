@@ -123,20 +123,28 @@ data class FollowingActivity(
 
         private fun detailFromDto(dto: V3FollowingActivityResponse): Detail? {
             return when (dto.action) {
-                "watch" -> Detail.Watch
-                "rating" -> dto.rating?.let { Detail.Rating(it) }
-                "comment" -> dto.comment?.let {
-                    Detail.Comment(
-                        id = it.id,
-                        text = it.comment,
-                        gifUrl = it.gif?.url,
-                        isSpoiler = it.spoiler,
-                        isReview = it.review,
-                        likeCount = it.likes,
-                        replyCount = it.replies,
-                    )
+                "watch" -> {
+                    Detail.Watch
                 }
-                else -> null
+                "rating" -> {
+                    dto.rating?.let { Detail.Rating(it) }
+                }
+                "comment" -> {
+                    dto.comment?.let {
+                        Detail.Comment(
+                            id = it.id,
+                            text = it.comment,
+                            gifUrl = it.gif?.url,
+                            isSpoiler = it.spoiler,
+                            isReview = it.review,
+                            likeCount = it.likes,
+                            replyCount = it.replies,
+                        )
+                    }
+                }
+                else -> {
+                    null
+                }
             }
         }
     }

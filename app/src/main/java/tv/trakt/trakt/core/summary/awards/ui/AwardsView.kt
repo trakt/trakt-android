@@ -136,14 +136,20 @@ private fun groupMeta(group: AwardGroup): String? {
 private fun groupTally(group: AwardGroup): AnnotatedString {
     val highlight = SpanStyle(color = TraktTheme.colors.awardWinner, fontWeight = W600)
     return when {
-        group.wins > 0 -> highlightedStringResource(
-            id = R.string.text_award_tally_wins,
-            highlight = highlight,
-            group.wins,
-            group.nominations,
-        )
-        group.isPending -> AnnotatedString(stringResource(R.string.text_award_tally_pending, group.nominations))
-        else -> AnnotatedString(nominationsLabel(group.nominations))
+        group.wins > 0 -> {
+            highlightedStringResource(
+                id = R.string.text_award_tally_wins,
+                highlight = highlight,
+                group.wins,
+                group.nominations,
+            )
+        }
+        group.isPending -> {
+            AnnotatedString(stringResource(R.string.text_award_tally_pending, group.nominations))
+        }
+        else -> {
+            AnnotatedString(nominationsLabel(group.nominations))
+        }
     }
 }
 

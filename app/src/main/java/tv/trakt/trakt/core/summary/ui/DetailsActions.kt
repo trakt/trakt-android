@@ -156,13 +156,21 @@ internal fun DetailsActions(
                                 disabledContentColor = TraktTheme.colors.primaryButtonContentDisabled,
                             ),
                             border = when (watched) {
-                                true -> null
-                                else -> when (enabled && primaryEnabled) {
-                                    true -> BorderStroke(
-                                        width = 1.5.dp,
-                                        color = TraktTheme.colors.primaryButtonContainer,
-                                    )
-                                    else -> null
+                                true -> {
+                                    null
+                                }
+                                else -> {
+                                    when (enabled && primaryEnabled) {
+                                        true -> {
+                                            BorderStroke(
+                                                width = 1.5.dp,
+                                                color = TraktTheme.colors.primaryButtonContainer,
+                                            )
+                                        }
+                                        else -> {
+                                            null
+                                        }
+                                    }
                                 }
                             },
                             enabled = enabled && primaryEnabled,
@@ -172,11 +180,15 @@ internal fun DetailsActions(
                                 Icon(
                                     painter = painterResource(primaryIcon),
                                     tint = when {
-                                        enabled && primaryEnabled -> when (watched) {
-                                            true -> TraktTheme.colors.textPrimaryOnAccent
-                                            false -> TraktTheme.colors.textPrimary
+                                        enabled && primaryEnabled -> {
+                                            when (watched) {
+                                                true -> TraktTheme.colors.textPrimaryOnAccent
+                                                false -> TraktTheme.colors.textPrimary
+                                            }
                                         }
-                                        else -> Shade400
+                                        else -> {
+                                            Shade400
+                                        }
                                     },
                                     contentDescription = null,
                                     modifier = Modifier.size(23.dp),

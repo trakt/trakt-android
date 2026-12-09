@@ -259,13 +259,21 @@ private fun StreamingButton(
 
     WatchNowButton(
         text = when {
-            plex && plexStream -> when {
-                plexStreamProgress > 0F -> stringResource(R.string.button_text_player_resume)
-                else -> stringResource(R.string.button_text_player_play_now)
+            plex && plexStream -> {
+                when {
+                    plexStreamProgress > 0F -> stringResource(R.string.button_text_player_resume)
+                    else -> stringResource(R.string.button_text_player_play_now)
+                }
             }
-            loading || !directLink.isNullOrBlank() || plex -> stringResource(R.string.button_text_stream)
-            streamingState.noServices -> stringResource(R.string.button_text_no_services)
-            else -> stringResource(R.string.button_text_where_to_watch)
+            loading || !directLink.isNullOrBlank() || plex -> {
+                stringResource(R.string.button_text_stream)
+            }
+            streamingState.noServices -> {
+                stringResource(R.string.button_text_no_services)
+            }
+            else -> {
+                stringResource(R.string.button_text_where_to_watch)
+            }
         },
         secondaryText = when {
             !loading && (plex || directLink != null) && streamingState.info != null -> {

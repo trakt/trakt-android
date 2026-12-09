@@ -30,32 +30,40 @@ internal class GetAllDiscoverShowsUseCase(
         filters: GlobalFilter,
     ): ImmutableList<DiscoverItem> {
         return when (source) {
-            Trending -> getTrendingShowsUseCase.getShows(
-                page = page,
-                limit = limit,
-                skipLocal = skipLocal,
-                filters = filters,
-            )
+            Trending -> {
+                getTrendingShowsUseCase.getShows(
+                    page = page,
+                    limit = limit,
+                    skipLocal = skipLocal,
+                    filters = filters,
+                )
+            }
 
-            Anticipated -> getAnticipatedShowsUseCase.getShows(
-                page = page,
-                limit = limit,
-                skipLocal = skipLocal,
-                filters = filters,
-            )
+            Anticipated -> {
+                getAnticipatedShowsUseCase.getShows(
+                    page = page,
+                    limit = limit,
+                    skipLocal = skipLocal,
+                    filters = filters,
+                )
+            }
 
-            Popular -> getPopularShowsUseCase.getShows(
-                page = page,
-                limit = limit,
-                skipLocal = skipLocal,
-                filters = filters,
-            )
+            Popular -> {
+                getPopularShowsUseCase.getShows(
+                    page = page,
+                    limit = limit,
+                    skipLocal = skipLocal,
+                    filters = filters,
+                )
+            }
 
-            Recommended -> getRecommendedShowsUseCase.getShows(
-                limit = limit,
-                skipLocal = skipLocal,
-                filters = filters,
-            ).toDiscoverItems()
+            Recommended -> {
+                getRecommendedShowsUseCase.getShows(
+                    limit = limit,
+                    skipLocal = skipLocal,
+                    filters = filters,
+                ).toDiscoverItems()
+            }
         }
     }
 

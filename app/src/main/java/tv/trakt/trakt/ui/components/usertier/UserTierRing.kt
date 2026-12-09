@@ -56,17 +56,21 @@ internal fun Modifier.userTierRing(
         color?.let(::SolidColor) ?: tier.ringBrush(isLight)
     }
     val rotation: State<Float>? = when {
-        animated && tier != UserTier.Free -> rememberInfiniteTransition(label = "userTierRing")
-            .animateFloat(
-                initialValue = 0F,
-                targetValue = 360F,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(durationMillis = RING_TURN_MILLIS, easing = LinearEasing),
-                    repeatMode = RepeatMode.Restart,
-                ),
-                label = "userTierRingTurn",
-            )
-        else -> null
+        animated && tier != UserTier.Free -> {
+            rememberInfiniteTransition(label = "userTierRing")
+                .animateFloat(
+                    initialValue = 0F,
+                    targetValue = 360F,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(durationMillis = RING_TURN_MILLIS, easing = LinearEasing),
+                        repeatMode = RepeatMode.Restart,
+                    ),
+                    label = "userTierRingTurn",
+                )
+        }
+        else -> {
+            null
+        }
     }
 
     return drawWithContent {

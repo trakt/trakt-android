@@ -133,22 +133,28 @@ internal class DiscoverSectionViewModel(
     private suspend fun loadRemoteData() {
         val filter = filterState.value
         val items = when (filter.mode) {
-            Media -> getDiscoverMediaUseCase.getMedia(
-                section = section,
-                filters = filter,
-            )
+            Media -> {
+                getDiscoverMediaUseCase.getMedia(
+                    section = section,
+                    filters = filter,
+                )
+            }
 
-            Shows -> getShowsUseCase.getShows(
-                source = section,
-                limit = DEFAULT_SECTION_LIMIT,
-                filters = filter,
-            )
+            Shows -> {
+                getShowsUseCase.getShows(
+                    source = section,
+                    limit = DEFAULT_SECTION_LIMIT,
+                    filters = filter,
+                )
+            }
 
-            Movies -> getMoviesUseCase.getMovies(
-                source = section,
-                limit = DEFAULT_SECTION_LIMIT,
-                filters = filter,
-            )
+            Movies -> {
+                getMoviesUseCase.getMovies(
+                    source = section,
+                    limit = DEFAULT_SECTION_LIMIT,
+                    filters = filter,
+                )
+            }
         }
 
         itemsState.update { items }
@@ -181,28 +187,36 @@ internal class DiscoverSectionViewModel(
 
 private fun DiscoverSection.collapsingKey(mode: MediaMode): CollapsingKey {
     return when (this) {
-        DiscoverSection.Trending -> when (mode) {
-            Media -> CollapsingKey.DiscoverMediaTrending
-            Shows -> CollapsingKey.DiscoverShowsTrending
-            Movies -> CollapsingKey.DiscoverMoviesTrending
+        DiscoverSection.Trending -> {
+            when (mode) {
+                Media -> CollapsingKey.DiscoverMediaTrending
+                Shows -> CollapsingKey.DiscoverShowsTrending
+                Movies -> CollapsingKey.DiscoverMoviesTrending
+            }
         }
 
-        DiscoverSection.Popular -> when (mode) {
-            Media -> CollapsingKey.DiscoverMediaPopular
-            Shows -> CollapsingKey.DiscoverShowsPopular
-            Movies -> CollapsingKey.DiscoverMoviesPopular
+        DiscoverSection.Popular -> {
+            when (mode) {
+                Media -> CollapsingKey.DiscoverMediaPopular
+                Shows -> CollapsingKey.DiscoverShowsPopular
+                Movies -> CollapsingKey.DiscoverMoviesPopular
+            }
         }
 
-        DiscoverSection.Anticipated -> when (mode) {
-            Media -> CollapsingKey.DiscoverMediaAnticipated
-            Shows -> CollapsingKey.DiscoverShowsAnticipated
-            Movies -> CollapsingKey.DiscoverMoviesAnticipated
+        DiscoverSection.Anticipated -> {
+            when (mode) {
+                Media -> CollapsingKey.DiscoverMediaAnticipated
+                Shows -> CollapsingKey.DiscoverShowsAnticipated
+                Movies -> CollapsingKey.DiscoverMoviesAnticipated
+            }
         }
 
-        DiscoverSection.Recommended -> when (mode) {
-            Media -> CollapsingKey.DiscoverMediaRecommended
-            Shows -> CollapsingKey.DiscoverShowsRecommended
-            Movies -> CollapsingKey.DiscoverMoviesRecommended
+        DiscoverSection.Recommended -> {
+            when (mode) {
+                Media -> CollapsingKey.DiscoverMediaRecommended
+                Shows -> CollapsingKey.DiscoverShowsRecommended
+                Movies -> CollapsingKey.DiscoverMoviesRecommended
+            }
         }
     }
 }

@@ -245,15 +245,19 @@ private fun ShareButtons(
                     checkedContentColor = TraktTheme.colors.textPrimary,
                 ),
                 border = when {
-                    selectedVariant == variant -> BorderStroke(
-                        width = 0.dp,
-                        color = Color.Transparent,
-                    )
+                    selectedVariant == variant -> {
+                        BorderStroke(
+                            width = 0.dp,
+                            color = Color.Transparent,
+                        )
+                    }
 
-                    else -> BorderStroke(
-                        width = 1.dp,
-                        color = TraktTheme.colors.chipContainer,
-                    )
+                    else -> {
+                        BorderStroke(
+                            width = 1.dp,
+                            color = TraktTheme.colors.chipContainer,
+                        )
+                    }
                 },
                 shapes = when (variant) {
                     Default -> ButtonGroupDefaults.connectedLeadingButtonShapes()

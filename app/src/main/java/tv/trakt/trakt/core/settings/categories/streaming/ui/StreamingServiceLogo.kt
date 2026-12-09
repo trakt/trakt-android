@@ -52,45 +52,51 @@ internal fun StreamingServiceLogo(
         }
 
         when {
-            logo.isNullOrBlank() -> Text(
-                text = source.name,
-                style = TraktTheme.typography.meta,
-                color = contentColor,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            channel.isNullOrBlank() -> AsyncImage(
-                model = "https://$logo",
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-            )
-            else -> Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = spacedBy(4.dp),
-                modifier = Modifier.fillMaxSize(),
-            ) {
+            logo.isNullOrBlank() -> {
+                Text(
+                    text = source.name,
+                    style = TraktTheme.typography.meta,
+                    color = contentColor,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            channel.isNullOrBlank() -> {
                 AsyncImage(
                     model = "https://$logo",
                     contentDescription = null,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1F),
+                    modifier = Modifier.fillMaxSize(),
                 )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(0.5F)
-                        .height(1.dp)
-                        .background(contentColor.copy(alpha = 0.6F)),
-                )
-                AsyncImage(
-                    model = "https://$channel",
-                    contentDescription = null,
-                    colorFilter = ColorFilter.tint(contentColor),
-                    modifier = Modifier
-                        .fillMaxWidth(0.7F)
-                        .weight(0.5F),
-                )
+            }
+            else -> {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = spacedBy(4.dp),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    AsyncImage(
+                        model = "https://$logo",
+                        contentDescription = null,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1F),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(0.5F)
+                            .height(1.dp)
+                            .background(contentColor.copy(alpha = 0.6F)),
+                    )
+                    AsyncImage(
+                        model = "https://$channel",
+                        contentDescription = null,
+                        colorFilter = ColorFilter.tint(contentColor),
+                        modifier = Modifier
+                            .fillMaxWidth(0.7F)
+                            .weight(0.5F),
+                    )
+                }
             }
         }
     }

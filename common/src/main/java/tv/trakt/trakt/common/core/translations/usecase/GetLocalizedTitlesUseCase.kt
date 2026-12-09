@@ -301,13 +301,21 @@ class GetLocalizedTitlesUseCase(
             items = items,
             media = { item ->
                 when (val target = item.target) {
-                    is FollowingActivity.Target.MovieTarget -> MediaRefs(movie = target.movie)
-                    is FollowingActivity.Target.ShowTarget -> MediaRefs(show = target.show)
-                    is FollowingActivity.Target.SeasonTarget -> MediaRefs(show = target.show)
-                    is FollowingActivity.Target.EpisodeTarget -> MediaRefs(
-                        show = target.show,
-                        episodes = listOf(target.episode),
-                    )
+                    is FollowingActivity.Target.MovieTarget -> {
+                        MediaRefs(movie = target.movie)
+                    }
+                    is FollowingActivity.Target.ShowTarget -> {
+                        MediaRefs(show = target.show)
+                    }
+                    is FollowingActivity.Target.SeasonTarget -> {
+                        MediaRefs(show = target.show)
+                    }
+                    is FollowingActivity.Target.EpisodeTarget -> {
+                        MediaRefs(
+                            show = target.show,
+                            episodes = listOf(target.episode),
+                        )
+                    }
                 }
             },
             localize = LocalizedTitles::followingActivity,

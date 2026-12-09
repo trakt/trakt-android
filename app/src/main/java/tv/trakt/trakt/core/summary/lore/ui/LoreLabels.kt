@@ -37,25 +37,35 @@ private fun earlierChipLabels(lore: MediaLore): List<String> {
     val showCount = lore.shows.size
 
     val filmsLabel = when {
-        filmCount == 0 -> null
-        showCount == 0 -> countLabel(
-            count = filmCount,
-            one = R.string.text_movie_lore_earlier_films_one,
-            other = R.string.text_movie_lore_earlier_films_other,
-        )
-        else -> countLabel(
-            count = filmCount,
-            one = R.string.text_movie_lore_films_count_one,
-            other = R.string.text_movie_lore_films_count_other,
-        )
+        filmCount == 0 -> {
+            null
+        }
+        showCount == 0 -> {
+            countLabel(
+                count = filmCount,
+                one = R.string.text_movie_lore_earlier_films_one,
+                other = R.string.text_movie_lore_earlier_films_other,
+            )
+        }
+        else -> {
+            countLabel(
+                count = filmCount,
+                one = R.string.text_movie_lore_films_count_one,
+                other = R.string.text_movie_lore_films_count_other,
+            )
+        }
     }
     val showsLabel = when {
-        showCount == 0 -> null
-        else -> countLabel(
-            count = showCount,
-            one = R.string.text_movie_lore_shows_count_one,
-            other = R.string.text_movie_lore_shows_count_other,
-        )
+        showCount == 0 -> {
+            null
+        }
+        else -> {
+            countLabel(
+                count = showCount,
+                one = R.string.text_movie_lore_shows_count_one,
+                other = R.string.text_movie_lore_shows_count_other,
+            )
+        }
     }
     return listOfNotNull(filmsLabel, showsLabel)
 }
@@ -131,15 +141,19 @@ internal fun answerLabel(
     }
 
     return when (verdict) {
-        MediaLore.Verdict.Required -> when (unseenCount) {
-            1 -> stringResource(R.string.text_movie_lore_answer_required_one)
-            2 -> stringResource(R.string.text_movie_lore_answer_required_two)
-            else -> stringResource(R.string.text_movie_lore_answer_required_other, unseenCount)
+        MediaLore.Verdict.Required -> {
+            when (unseenCount) {
+                1 -> stringResource(R.string.text_movie_lore_answer_required_one)
+                2 -> stringResource(R.string.text_movie_lore_answer_required_two)
+                else -> stringResource(R.string.text_movie_lore_answer_required_other, unseenCount)
+            }
         }
-        MediaLore.Verdict.Helpful, MediaLore.Verdict.NotNeeded -> when (unseenCount) {
-            1 -> stringResource(R.string.text_movie_lore_answer_helpful_one)
-            2 -> stringResource(R.string.text_movie_lore_answer_helpful_two)
-            else -> stringResource(R.string.text_movie_lore_answer_helpful_other, unseenCount)
+        MediaLore.Verdict.Helpful, MediaLore.Verdict.NotNeeded -> {
+            when (unseenCount) {
+                1 -> stringResource(R.string.text_movie_lore_answer_helpful_one)
+                2 -> stringResource(R.string.text_movie_lore_answer_helpful_two)
+                else -> stringResource(R.string.text_movie_lore_answer_helpful_other, unseenCount)
+            }
         }
     }
 }
@@ -152,24 +166,30 @@ internal fun signedOutLabel(
     hasShows: Boolean,
 ): String {
     return when (mustWatchCount) {
-        0 -> stringResource(R.string.text_movie_lore_progress_signed_out_none, optionalCount)
-        1 -> stringResource(
-            if (hasShows) {
-                R.string.text_movie_lore_progress_signed_out_one_titles
-            } else {
-                R.string.text_movie_lore_progress_signed_out_one
-            },
-            optionalCount,
-        )
-        else -> stringResource(
-            if (hasShows) {
-                R.string.text_movie_lore_progress_signed_out_other_titles
-            } else {
-                R.string.text_movie_lore_progress_signed_out_other
-            },
-            mustWatchCount,
-            optionalCount,
-        )
+        0 -> {
+            stringResource(R.string.text_movie_lore_progress_signed_out_none, optionalCount)
+        }
+        1 -> {
+            stringResource(
+                if (hasShows) {
+                    R.string.text_movie_lore_progress_signed_out_one_titles
+                } else {
+                    R.string.text_movie_lore_progress_signed_out_one
+                },
+                optionalCount,
+            )
+        }
+        else -> {
+            stringResource(
+                if (hasShows) {
+                    R.string.text_movie_lore_progress_signed_out_other_titles
+                } else {
+                    R.string.text_movie_lore_progress_signed_out_other
+                },
+                mustWatchCount,
+                optionalCount,
+            )
+        }
     }
 }
 
@@ -180,16 +200,20 @@ internal fun optionalTitlesLabel(
     hasShows: Boolean,
 ): String {
     return when {
-        hasShows -> countLabel(
-            count = count,
-            one = R.string.text_movie_lore_optional_titles_one,
-            other = R.string.text_movie_lore_optional_titles_other,
-        )
-        else -> countLabel(
-            count = count,
-            one = R.string.text_movie_lore_optional_films_one,
-            other = R.string.text_movie_lore_optional_films_other,
-        )
+        hasShows -> {
+            countLabel(
+                count = count,
+                one = R.string.text_movie_lore_optional_titles_one,
+                other = R.string.text_movie_lore_optional_titles_other,
+            )
+        }
+        else -> {
+            countLabel(
+                count = count,
+                one = R.string.text_movie_lore_optional_films_one,
+                other = R.string.text_movie_lore_optional_films_other,
+            )
+        }
     }
 }
 

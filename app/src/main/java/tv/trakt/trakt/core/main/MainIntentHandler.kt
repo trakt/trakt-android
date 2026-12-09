@@ -332,24 +332,34 @@ private fun handleWidgetIntent(
     }
 
     when (target) {
-        is WidgetIntentTarget.Show -> navController.navigateToShow(
-            showId = target.showId.toTraktId(),
-        )
+        is WidgetIntentTarget.Show -> {
+            navController.navigateToShow(
+                showId = target.showId.toTraktId(),
+            )
+        }
 
-        is WidgetIntentTarget.Episode -> navController.navigateToEpisode(
-            showId = target.showId.toTraktId(),
-            episodeId = target.episodeId.toTraktId(),
-            episodeSeason = target.season,
-            episodeNumber = target.number,
-        )
+        is WidgetIntentTarget.Episode -> {
+            navController.navigateToEpisode(
+                showId = target.showId.toTraktId(),
+                episodeId = target.episodeId.toTraktId(),
+                episodeSeason = target.season,
+                episodeNumber = target.number,
+            )
+        }
 
-        is WidgetIntentTarget.Movie -> navController.navigateToMovie(
-            movieId = target.movieId.toTraktId(),
-        )
+        is WidgetIntentTarget.Movie -> {
+            navController.navigateToMovie(
+                movieId = target.movieId.toTraktId(),
+            )
+        }
 
-        is WidgetIntentTarget.Calendar -> navController.navigateToCalendar(Weekly, Personal)
+        is WidgetIntentTarget.Calendar -> {
+            navController.navigateToCalendar(Weekly, Personal)
+        }
 
-        is WidgetIntentTarget.UpNext -> navController.navigateToAllUpNext()
+        is WidgetIntentTarget.UpNext -> {
+            navController.navigateToAllUpNext()
+        }
     }
 }
 

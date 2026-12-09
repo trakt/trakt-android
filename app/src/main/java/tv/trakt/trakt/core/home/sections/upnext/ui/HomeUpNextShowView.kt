@@ -56,9 +56,13 @@ internal fun HomeUpNextShowView(
         onClick = onClick,
         onLongClick = onLongClick,
         containerImageUrl = when {
-            item.progress.nextEpisode?.isSpoilerHidden() == true -> item.show.images?.getFanartUrl()
-            else -> item.show.images?.getFanartUrl()
-                .withFallback(item.progress.nextEpisode?.images?.getScreenshotUrl())
+            item.progress.nextEpisode?.isSpoilerHidden() == true -> {
+                item.show.images?.getFanartUrl()
+            }
+            else -> {
+                item.show.images?.getFanartUrl()
+                    .withFallback(item.progress.nextEpisode?.images?.getScreenshotUrl())
+            }
         },
         cardContent = {
             Row {

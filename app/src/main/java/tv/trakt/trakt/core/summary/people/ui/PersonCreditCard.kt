@@ -47,21 +47,25 @@ internal fun PersonCreditCard(
     )
 
     when (item) {
-        is PersonCreditItem.ShowItem -> ShowCreditCard(
-            item = item,
-            badges = badges,
-            onShowClick = onShowClick,
-            onShowLongClick = onShowLongClick,
-            modifier = modifier,
-        )
+        is PersonCreditItem.ShowItem -> {
+            ShowCreditCard(
+                item = item,
+                badges = badges,
+                onShowClick = onShowClick,
+                onShowLongClick = onShowLongClick,
+                modifier = modifier,
+            )
+        }
 
-        is PersonCreditItem.MovieItem -> MovieCreditCard(
-            item = item,
-            badges = badges,
-            onMovieClick = onMovieClick,
-            onMovieLongClick = onMovieLongClick,
-            modifier = modifier,
-        )
+        is PersonCreditItem.MovieItem -> {
+            MovieCreditCard(
+                item = item,
+                badges = badges,
+                onMovieClick = onMovieClick,
+                onMovieLongClick = onMovieLongClick,
+                modifier = modifier,
+            )
+        }
     }
 }
 

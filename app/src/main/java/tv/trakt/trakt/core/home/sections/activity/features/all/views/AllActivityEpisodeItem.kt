@@ -70,9 +70,13 @@ internal fun AllActivityEpisodeItem(
         subtitle = item.episode.seasonEpisodeString(),
         contentImageUrl = item.show.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(Thumb)
-            else -> item.episode.images?.getScreenshotUrl(Thumb)
-                .withFallback(item.episode.images?.getFanartUrl(Thumb))
+            item.episode.isSpoilerHidden() -> {
+                item.show.images?.getFanartUrl(Thumb)
+            }
+            else -> {
+                item.episode.images?.getScreenshotUrl(Thumb)
+                    .withFallback(item.episode.images?.getFanartUrl(Thumb))
+            }
         },
         onClick = onClick,
         onImageClick = onShowClick,
@@ -99,11 +103,15 @@ internal fun AllActivityEpisodeItem(
                     )
                     Text(
                         text = when (dateFormat) {
-                            null -> item.activityAt.toLocal().relativePastDateString()
-                            else -> if (item.activityAt.isTraktUnknown()) {
-                                stringResource(R.string.button_text_mark_as_watched_unknown_date)
-                            } else {
-                                item.activityAt.toLocal().format(dateFormat)
+                            null -> {
+                                item.activityAt.toLocal().relativePastDateString()
+                            }
+                            else -> {
+                                if (item.activityAt.isTraktUnknown()) {
+                                    stringResource(R.string.button_text_mark_as_watched_unknown_date)
+                                } else {
+                                    item.activityAt.toLocal().format(dateFormat)
+                                }
                             }
                         },
                         color = TraktTheme.colors.textPrimary,
@@ -119,15 +127,19 @@ internal fun AllActivityEpisodeItem(
                     modifier = Modifier.padding(start = 12.dp),
                 ) {
                     when {
-                        onRateClick != null -> ActivityRateButton(
-                            rating = itemRating,
-                            onRateClick = onRateClick,
-                            modifier = Modifier.offset(x = 4.dp, y = 4.dp),
-                        )
+                        onRateClick != null -> {
+                            ActivityRateButton(
+                                rating = itemRating,
+                                onRateClick = onRateClick,
+                                modifier = Modifier.offset(x = 4.dp, y = 4.dp),
+                            )
+                        }
 
-                        rating != null -> ActivityItemRating(
-                            rating = rating,
-                        )
+                        rating != null -> {
+                            ActivityItemRating(
+                                rating = rating,
+                            )
+                        }
                     }
 
                     item.user?.let { user ->

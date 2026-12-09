@@ -80,10 +80,14 @@ internal fun AllShowSeasonsSheets(
             sheetState.confirmRemoveEpisode = it
         },
         onListsClick = when {
-            state.user == null -> null
-            else -> { item ->
-                state.show?.let { show ->
-                    sheetState.manageLists = ManageListsTarget.EpisodeTarget(show, item.episode)
+            state.user == null -> {
+                null
+            }
+            else -> {
+                { item ->
+                    state.show?.let { show ->
+                        sheetState.manageLists = ManageListsTarget.EpisodeTarget(show, item.episode)
+                    }
                 }
             }
         },

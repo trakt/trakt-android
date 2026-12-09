@@ -28,14 +28,22 @@ internal data class AllCreditsDestination(
 ) {
     fun toSource(): CreditsSource {
         return when (mediaType) {
-            MediaType.Movie -> CreditsSource.Movie(mediaId.toTraktId())
-            MediaType.Show -> CreditsSource.Show(mediaId.toTraktId())
-            MediaType.Episode -> CreditsSource.Episode(
-                showId = mediaId.toTraktId(),
-                season = requireNotNull(season) { "Episode credits require a season" },
-                episode = requireNotNull(episode) { "Episode credits require an episode" },
-            )
-            MediaType.Season -> error("Season credits are not supported")
+            MediaType.Movie -> {
+                CreditsSource.Movie(mediaId.toTraktId())
+            }
+            MediaType.Show -> {
+                CreditsSource.Show(mediaId.toTraktId())
+            }
+            MediaType.Episode -> {
+                CreditsSource.Episode(
+                    showId = mediaId.toTraktId(),
+                    season = requireNotNull(season) { "Episode credits require a season" },
+                    episode = requireNotNull(episode) { "Episode credits require an episode" },
+                )
+            }
+            MediaType.Season -> {
+                error("Season credits are not supported")
+            }
         }
     }
 }

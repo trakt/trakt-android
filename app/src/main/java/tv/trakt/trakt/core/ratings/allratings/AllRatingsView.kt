@@ -156,13 +156,17 @@ private fun AllRatingsContent(
                     label = "QualityOverTimeCard",
                 ) { seasonRatings ->
                     when {
-                        !seasonRatings.isNullOrEmpty() -> QualityOverTimeCard(
-                            seasons = seasonRatings,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                        else -> QualityOverTimeSkeletonCard(
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        !seasonRatings.isNullOrEmpty() -> {
+                            QualityOverTimeCard(
+                                seasons = seasonRatings,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                        else -> {
+                            QualityOverTimeSkeletonCard(
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }
@@ -340,32 +344,36 @@ private fun RatingTile(
         )
 
         when {
-            tile.votes != null -> Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_person_double),
-                    tint = TraktTheme.colors.textSecondary,
-                    contentDescription = null,
-                    modifier = Modifier.size(11.dp),
-                )
+            tile.votes != null -> {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_person_double),
+                        tint = TraktTheme.colors.textSecondary,
+                        contentDescription = null,
+                        modifier = Modifier.size(11.dp),
+                    )
+                    Text(
+                        text = rememberThousandsFormat(tile.votes),
+                        style = TraktTheme.typography.meta,
+                        color = TraktTheme.colors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+
+            tile.label != null -> {
                 Text(
-                    text = rememberThousandsFormat(tile.votes),
+                    text = tile.label,
                     style = TraktTheme.typography.meta,
                     color = TraktTheme.colors.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-
-            tile.label != null -> Text(
-                text = tile.label,
-                style = TraktTheme.typography.meta,
-                color = TraktTheme.colors.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
         }
     }
 }

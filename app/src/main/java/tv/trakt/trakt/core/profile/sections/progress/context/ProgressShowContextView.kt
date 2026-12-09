@@ -69,10 +69,14 @@ internal fun ProgressShowContextView(
 
     LaunchedEffect(state.loadingDrop, state.loadingWatched) {
         when {
-            state.loadingDrop == LoadingState.Done -> onDropped()
-            state.loadingWatched == LoadingState.Done -> when {
-                state.isWatched -> onRemoveWatched()
-                else -> onAddWatched()
+            state.loadingDrop == LoadingState.Done -> {
+                onDropped()
+            }
+            state.loadingWatched == LoadingState.Done -> {
+                when {
+                    state.isWatched -> onRemoveWatched()
+                    else -> onAddWatched()
+                }
             }
         }
     }

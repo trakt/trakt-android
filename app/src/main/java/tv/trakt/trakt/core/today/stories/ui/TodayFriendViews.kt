@@ -193,29 +193,45 @@ internal fun friendActionLabel(action: TodayFriendAction): String {
     val item = friendItemLabel(action)
 
     return when (val detail = action.detail) {
-        Detail.Watch -> when {
-            action.episodeCount > 1 -> stringResource(
-                R.string.text_today_watched_episodes,
-                action.episodeCount,
-            )
-            action.rating != null && item != null -> stringResource(
-                R.string.text_today_watched_rated_episode,
-                item,
-            )
-            action.rating != null -> stringResource(R.string.text_today_watched_rated)
-            item != null -> stringResource(R.string.text_today_watched_episode, item)
-            else -> stringResource(R.string.text_today_watched)
+        Detail.Watch -> {
+            when {
+                action.episodeCount > 1 -> {
+                    stringResource(
+                        R.string.text_today_watched_episodes,
+                        action.episodeCount,
+                    )
+                }
+                action.rating != null && item != null -> {
+                    stringResource(
+                        R.string.text_today_watched_rated_episode,
+                        item,
+                    )
+                }
+                action.rating != null -> {
+                    stringResource(R.string.text_today_watched_rated)
+                }
+                item != null -> {
+                    stringResource(R.string.text_today_watched_episode, item)
+                }
+                else -> {
+                    stringResource(R.string.text_today_watched)
+                }
+            }
         }
 
-        is Detail.Rating -> when (item) {
-            null -> stringResource(R.string.text_today_rated)
-            else -> stringResource(R.string.text_today_rated_item, item)
+        is Detail.Rating -> {
+            when (item) {
+                null -> stringResource(R.string.text_today_rated)
+                else -> stringResource(R.string.text_today_rated_item, item)
+            }
         }
 
-        is Detail.Comment -> when {
-            detail.isReview -> stringResource(R.string.text_today_reviewed)
-            item != null -> stringResource(R.string.text_today_commented_item, item)
-            else -> stringResource(R.string.text_today_commented)
+        is Detail.Comment -> {
+            when {
+                detail.isReview -> stringResource(R.string.text_today_reviewed)
+                item != null -> stringResource(R.string.text_today_commented_item, item)
+                else -> stringResource(R.string.text_today_commented)
+            }
         }
     }
 }
@@ -238,35 +254,51 @@ internal fun friendActionText(action: TodayFriendAction): String {
     val item = friendItemLabel(action)
 
     return when (val detail = action.detail) {
-        Detail.Watch -> when {
-            action.episodeCount > 1 -> stringResource(
-                R.string.text_today_watched_episodes_at,
-                action.episodeCount,
-                time,
-            )
-            action.rating != null && action.episode != null && item != null -> stringResource(
-                R.string.text_today_watched_rated_episode_at,
-                item,
-                time,
-            )
-            action.rating != null -> stringResource(R.string.text_today_watched_rated_at, time)
-            action.episode != null && item != null -> stringResource(
-                R.string.text_today_watched_episode_at,
-                item,
-                time,
-            )
-            else -> stringResource(R.string.text_today_watched_at, time)
+        Detail.Watch -> {
+            when {
+                action.episodeCount > 1 -> {
+                    stringResource(
+                        R.string.text_today_watched_episodes_at,
+                        action.episodeCount,
+                        time,
+                    )
+                }
+                action.rating != null && action.episode != null && item != null -> {
+                    stringResource(
+                        R.string.text_today_watched_rated_episode_at,
+                        item,
+                        time,
+                    )
+                }
+                action.rating != null -> {
+                    stringResource(R.string.text_today_watched_rated_at, time)
+                }
+                action.episode != null && item != null -> {
+                    stringResource(
+                        R.string.text_today_watched_episode_at,
+                        item,
+                        time,
+                    )
+                }
+                else -> {
+                    stringResource(R.string.text_today_watched_at, time)
+                }
+            }
         }
 
-        is Detail.Rating -> when (item) {
-            null -> stringResource(R.string.text_today_rated_at, time)
-            else -> stringResource(R.string.text_today_rated_item_at, item, time)
+        is Detail.Rating -> {
+            when (item) {
+                null -> stringResource(R.string.text_today_rated_at, time)
+                else -> stringResource(R.string.text_today_rated_item_at, item, time)
+            }
         }
 
-        is Detail.Comment -> when {
-            detail.isReview -> stringResource(R.string.text_today_reviewed_at, time)
-            item != null -> stringResource(R.string.text_today_commented_item_at, item, time)
-            else -> stringResource(R.string.text_today_commented_at, time)
+        is Detail.Comment -> {
+            when {
+                detail.isReview -> stringResource(R.string.text_today_reviewed_at, time)
+                item != null -> stringResource(R.string.text_today_commented_item_at, item, time)
+                else -> stringResource(R.string.text_today_commented_at, time)
+            }
         }
     }
 }

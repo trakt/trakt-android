@@ -30,56 +30,62 @@ internal class GetUserProfileHistoryUseCase(
         val userIdParam = userId.value.toString()
 
         val items = when (filters?.mode) {
-            null, Media -> remoteUserSource.getMediaHistory(
-                userId = userIdParam,
-                page = pagination.page,
-                limit = pagination.limit,
-                filters = filters,
-            ).asyncMap(HomeActivityItem::fromDto)
-
-            Shows -> remoteUserSource.getEpisodesHistory(
-                userId = userIdParam,
-                page = pagination.page,
-                limit = pagination.limit,
-                filters = filters,
-            ).asyncMap {
-                HomeActivityItem.EpisodeItem(
-                    id = it.id,
-                    user = null,
-                    userRating = null,
-                    activity = it.action.value,
-                    activityAt = it.watchedAt.toInstant(),
-                    episode = Episode.fromDto(
-                        checkNotNull(it.episode) {
-                            "Episode should not be null if type is EPISODE"
-                        },
-                    ),
-                    show = Show.fromDto(
-                        checkNotNull(it.show) {
-                            "Show should not be null if type is SHOW"
-                        },
-                    ),
-                )
+            null, Media -> {
+                remoteUserSource.getMediaHistory(
+                    userId = userIdParam,
+                    page = pagination.page,
+                    limit = pagination.limit,
+                    filters = filters,
+                ).asyncMap(HomeActivityItem::fromDto)
             }
 
-            Movies -> remoteUserSource.getMoviesHistory(
-                userId = userIdParam,
-                page = pagination.page,
-                limit = pagination.limit,
-                filters = filters,
-            ).asyncMap {
-                HomeActivityItem.MovieItem(
-                    id = it.id,
-                    user = null,
-                    userRating = null,
-                    activity = it.action.value,
-                    activityAt = it.watchedAt.toInstant(),
-                    movie = Movie.fromDto(
-                        checkNotNull(it.movie) {
-                            "Movie should not be null if type is MOVIE"
-                        },
-                    ),
-                )
+            Shows -> {
+                remoteUserSource.getEpisodesHistory(
+                    userId = userIdParam,
+                    page = pagination.page,
+                    limit = pagination.limit,
+                    filters = filters,
+                ).asyncMap {
+                    HomeActivityItem.EpisodeItem(
+                        id = it.id,
+                        user = null,
+                        userRating = null,
+                        activity = it.action.value,
+                        activityAt = it.watchedAt.toInstant(),
+                        episode = Episode.fromDto(
+                            checkNotNull(it.episode) {
+                                "Episode should not be null if type is EPISODE"
+                            },
+                        ),
+                        show = Show.fromDto(
+                            checkNotNull(it.show) {
+                                "Show should not be null if type is SHOW"
+                            },
+                        ),
+                    )
+                }
+            }
+
+            Movies -> {
+                remoteUserSource.getMoviesHistory(
+                    userId = userIdParam,
+                    page = pagination.page,
+                    limit = pagination.limit,
+                    filters = filters,
+                ).asyncMap {
+                    HomeActivityItem.MovieItem(
+                        id = it.id,
+                        user = null,
+                        userRating = null,
+                        activity = it.action.value,
+                        activityAt = it.watchedAt.toInstant(),
+                        movie = Movie.fromDto(
+                            checkNotNull(it.movie) {
+                                "Movie should not be null if type is MOVIE"
+                            },
+                        ),
+                    )
+                }
             }
         }
 

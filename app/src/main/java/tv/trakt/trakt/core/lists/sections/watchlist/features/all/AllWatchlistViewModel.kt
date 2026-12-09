@@ -187,31 +187,37 @@ internal class AllWatchlistViewModel(
 
                 val (showRatings, movieRatings) = loadUserRatingsUseCase.loadAllIfNeeded()
                 val items = when (filterState.value.mode) {
-                    Media -> getWatchlistUseCase.getRemoteWatchlist(
-                        page = page,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        showsRatings = showRatings,
-                        moviesRatings = movieRatings,
-                        skipLocal = true,
-                    )
-                    Shows -> getShowsWatchlistUseCase.getRemoteWatchlist(
-                        page = page,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        ratings = showRatings,
-                        skipLocal = true,
-                    )
-                    Movies -> getMoviesWatchlistUseCase.getRemoteWatchlist(
-                        page = page,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        ratings = movieRatings,
-                        skipLocal = true,
-                    )
+                    Media -> {
+                        getWatchlistUseCase.getRemoteWatchlist(
+                            page = page,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            showsRatings = showRatings,
+                            moviesRatings = movieRatings,
+                            skipLocal = true,
+                        )
+                    }
+                    Shows -> {
+                        getShowsWatchlistUseCase.getRemoteWatchlist(
+                            page = page,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            ratings = showRatings,
+                            skipLocal = true,
+                        )
+                    }
+                    Movies -> {
+                        getMoviesWatchlistUseCase.getRemoteWatchlist(
+                            page = page,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            ratings = movieRatings,
+                            skipLocal = true,
+                        )
+                    }
                 }
 
                 itemsState
@@ -245,31 +251,37 @@ internal class AllWatchlistViewModel(
 
                 val (showsRatings, moviesRatings) = loadUserRatingsUseCase.loadAllIfNeeded()
                 val items = when (filterState.value.mode) {
-                    Media -> getWatchlistUseCase.getRemoteWatchlist(
-                        page = page,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        showsRatings = showsRatings,
-                        moviesRatings = moviesRatings,
-                        skipLocal = true,
-                    )
-                    Shows -> getShowsWatchlistUseCase.getRemoteWatchlist(
-                        page = page,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        ratings = showsRatings,
-                        skipLocal = true,
-                    )
-                    Movies -> getMoviesWatchlistUseCase.getRemoteWatchlist(
-                        page = page,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        ratings = moviesRatings,
-                        skipLocal = true,
-                    )
+                    Media -> {
+                        getWatchlistUseCase.getRemoteWatchlist(
+                            page = page,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            showsRatings = showsRatings,
+                            moviesRatings = moviesRatings,
+                            skipLocal = true,
+                        )
+                    }
+                    Shows -> {
+                        getShowsWatchlistUseCase.getRemoteWatchlist(
+                            page = page,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            ratings = showsRatings,
+                            skipLocal = true,
+                        )
+                    }
+                    Movies -> {
+                        getMoviesWatchlistUseCase.getRemoteWatchlist(
+                            page = page,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            ratings = moviesRatings,
+                            skipLocal = true,
+                        )
+                    }
                 }
 
                 itemsState
@@ -310,31 +322,37 @@ internal class AllWatchlistViewModel(
 
                 val nextPage = page + 1
                 val nextItems = when (filterState.value.mode) {
-                    Media -> getWatchlistUseCase.getRemoteWatchlist(
-                        page = nextPage,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        showsRatings = showsRatings,
-                        moviesRatings = moviesRatings,
-                        skipLocal = true,
-                    )
-                    Shows -> getShowsWatchlistUseCase.getRemoteWatchlist(
-                        page = nextPage,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        ratings = showsRatings,
-                        skipLocal = true,
-                    )
-                    Movies -> getMoviesWatchlistUseCase.getRemoteWatchlist(
-                        page = nextPage,
-                        limit = WATCHLIST_PAGE_LIMIT,
-                        filters = filterState.value,
-                        sorting = sortingState.value,
-                        ratings = moviesRatings,
-                        skipLocal = true,
-                    )
+                    Media -> {
+                        getWatchlistUseCase.getRemoteWatchlist(
+                            page = nextPage,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            showsRatings = showsRatings,
+                            moviesRatings = moviesRatings,
+                            skipLocal = true,
+                        )
+                    }
+                    Shows -> {
+                        getShowsWatchlistUseCase.getRemoteWatchlist(
+                            page = nextPage,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            ratings = showsRatings,
+                            skipLocal = true,
+                        )
+                    }
+                    Movies -> {
+                        getMoviesWatchlistUseCase.getRemoteWatchlist(
+                            page = nextPage,
+                            limit = WATCHLIST_PAGE_LIMIT,
+                            filters = filterState.value,
+                            sorting = sortingState.value,
+                            ratings = moviesRatings,
+                            skipLocal = true,
+                        )
+                    }
                 }
 
                 itemsState.update { items ->

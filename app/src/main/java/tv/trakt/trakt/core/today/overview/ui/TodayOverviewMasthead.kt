@@ -83,21 +83,25 @@ internal fun TodayOverviewTitleBar(
             modifier = Modifier.weight(1F),
         )
         when {
-            summary != null -> Text(
-                text = summary,
-                style = TraktTheme.typography.meta.copy(
-                    fontWeight = W400,
-                    lineHeight = 1.2.em,
-                ),
-                color = TraktTheme.colors.textSecondary,
-                textAlign = TextAlign.End,
-                maxLines = 1,
-            )
-            isLoading -> Box(
-                modifier = Modifier
-                    .size(SummarySkeletonWidth, SummarySkeletonHeight)
-                    .background(rememberShimmerColor(), SkeletonShape),
-            )
+            summary != null -> {
+                Text(
+                    text = summary,
+                    style = TraktTheme.typography.meta.copy(
+                        fontWeight = W400,
+                        lineHeight = 1.2.em,
+                    ),
+                    color = TraktTheme.colors.textSecondary,
+                    textAlign = TextAlign.End,
+                    maxLines = 1,
+                )
+            }
+            isLoading -> {
+                Box(
+                    modifier = Modifier
+                        .size(SummarySkeletonWidth, SummarySkeletonHeight)
+                        .background(rememberShimmerColor(), SkeletonShape),
+                )
+            }
         }
     }
 }
@@ -146,28 +150,32 @@ private fun TodayDayLinks(
                 endAlwaysVisible = true,
                 endContent = {
                     when (val count = counts?.get(day)) {
-                        null -> if (counts == null) {
-                            Box(
-                                modifier = Modifier
-                                    .padding(start = 6.dp)
-                                    .size(CountSkeletonWidth, CountSkeletonHeight)
-                                    .background(
-                                        color = rememberShimmerColor(
-                                            initial = chipContentColor.copy(alpha = 0.33F),
-                                            target = chipContentColor.copy(alpha = 0.12F),
+                        null -> {
+                            if (counts == null) {
+                                Box(
+                                    modifier = Modifier
+                                        .padding(start = 6.dp)
+                                        .size(CountSkeletonWidth, CountSkeletonHeight)
+                                        .background(
+                                            color = rememberShimmerColor(
+                                                initial = chipContentColor.copy(alpha = 0.33F),
+                                                target = chipContentColor.copy(alpha = 0.12F),
+                                            ),
+                                            shape = SkeletonShape,
                                         ),
-                                        shape = SkeletonShape,
-                                    ),
+                                )
+                            }
+                        }
+                        else -> {
+                            Text(
+                                text = " • ${numberFormat.format(count)}",
+                                style = TraktTheme.typography.buttonTertiary,
+                                color = when (day) {
+                                    selected -> TraktTheme.colors.textPrimaryOnAccent
+                                    else -> TraktTheme.colors.textPrimary
+                                },
                             )
                         }
-                        else -> Text(
-                            text = " • ${numberFormat.format(count)}",
-                            style = TraktTheme.typography.buttonTertiary,
-                            color = when (day) {
-                                selected -> TraktTheme.colors.textPrimaryOnAccent
-                                else -> TraktTheme.colors.textPrimary
-                            },
-                        )
                     }
                 },
                 onClick = { onClick(day) },

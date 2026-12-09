@@ -174,27 +174,33 @@ internal class MediaCommentsViewModel(
         val language = loadLanguage()
 
         return when (val media = mediaState.value) {
-            is CommentsMedia.ForMovie -> getCommentsUseCase.getMovieComments(
-                movieId = media.movie.ids.trakt,
-                user = user,
-                filter = filter,
-                language = language,
-            )
+            is CommentsMedia.ForMovie -> {
+                getCommentsUseCase.getMovieComments(
+                    movieId = media.movie.ids.trakt,
+                    user = user,
+                    filter = filter,
+                    language = language,
+                )
+            }
 
-            is CommentsMedia.ForShow -> getCommentsUseCase.getShowComments(
-                showId = media.show.ids.trakt,
-                user = user,
-                filter = filter,
-                language = language,
-            )
+            is CommentsMedia.ForShow -> {
+                getCommentsUseCase.getShowComments(
+                    showId = media.show.ids.trakt,
+                    user = user,
+                    filter = filter,
+                    language = language,
+                )
+            }
 
-            is CommentsMedia.ForEpisode -> getCommentsUseCase.getEpisodeComments(
-                showId = media.show.ids.trakt,
-                seasonEpisode = media.episode.seasonEpisode,
-                user = user,
-                filter = filter,
-                language = language,
-            )
+            is CommentsMedia.ForEpisode -> {
+                getCommentsUseCase.getEpisodeComments(
+                    showId = media.show.ids.trakt,
+                    seasonEpisode = media.episode.seasonEpisode,
+                    user = user,
+                    filter = filter,
+                    language = language,
+                )
+            }
         }
     }
 

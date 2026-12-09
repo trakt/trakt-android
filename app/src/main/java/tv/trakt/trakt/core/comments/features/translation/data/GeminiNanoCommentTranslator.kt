@@ -147,15 +147,19 @@ internal class GeminiNanoCommentTranslator(
         }
 
         return when {
-            Feature.SYSTEM_PROMPT in model.getAvailableFeatures() -> generateContentRequest(
-                SystemInstruction(instruction),
-                TextPart(text),
-                config,
-            )
-            else -> generateContentRequest(
-                TextPart("$instruction\n\n$text"),
-                config,
-            )
+            Feature.SYSTEM_PROMPT in model.getAvailableFeatures() -> {
+                generateContentRequest(
+                    SystemInstruction(instruction),
+                    TextPart(text),
+                    config,
+                )
+            }
+            else -> {
+                generateContentRequest(
+                    TextPart("$instruction\n\n$text"),
+                    config,
+                )
+            }
         }
     }
 }

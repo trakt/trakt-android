@@ -274,34 +274,38 @@ private fun ContentList(
                 key = { it.key },
             ) { item ->
                 when (item) {
-                    is ShowItem -> AllFavoritesShowView(
-                        item = item,
-                        sorting = sorting,
-                        loading = loading,
-                        mediaIcon = filter == MediaMode.Media,
-                        watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
-                        watching = collectionState.isWatching(item.id, item.type, item.airedEpisodes),
-                        watchlist = collectionState.isWatchlist(item.id, item.type),
-                        onClick = { onShowClick(item.show) },
-                        onLongClick = {},
-                        modifier = Modifier
-                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                            .animateItem(fadeInSpec = null, fadeOutSpec = null),
-                    )
+                    is ShowItem -> {
+                        AllFavoritesShowView(
+                            item = item,
+                            sorting = sorting,
+                            loading = loading,
+                            mediaIcon = filter == MediaMode.Media,
+                            watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
+                            watching = collectionState.isWatching(item.id, item.type, item.airedEpisodes),
+                            watchlist = collectionState.isWatchlist(item.id, item.type),
+                            onClick = { onShowClick(item.show) },
+                            onLongClick = {},
+                            modifier = Modifier
+                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                .animateItem(fadeInSpec = null, fadeOutSpec = null),
+                        )
+                    }
 
-                    is MovieItem -> AllFavoritesMovieView(
-                        item = item,
-                        sorting = sorting,
-                        loading = loading,
-                        mediaIcon = filter == MediaMode.Media,
-                        watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
-                        watchlist = collectionState.isWatchlist(item.id, item.type),
-                        onClick = { onMovieClick(item.movie) },
-                        onLongClick = {},
-                        modifier = Modifier
-                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                            .animateItem(fadeInSpec = null, fadeOutSpec = null),
-                    )
+                    is MovieItem -> {
+                        AllFavoritesMovieView(
+                            item = item,
+                            sorting = sorting,
+                            loading = loading,
+                            mediaIcon = filter == MediaMode.Media,
+                            watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
+                            watchlist = collectionState.isWatchlist(item.id, item.type),
+                            onClick = { onMovieClick(item.movie) },
+                            onLongClick = {},
+                            modifier = Modifier
+                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                .animateItem(fadeInSpec = null, fadeOutSpec = null),
+                        )
+                    }
                 }
             }
         }

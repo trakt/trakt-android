@@ -73,25 +73,37 @@ internal class GetDiscoverSectionsUseCase(
 
     private suspend fun getPopular(mode: MediaMode): ImmutableList<DiscoverItem> {
         return when (mode) {
-            Media -> getMediaUseCase.getItems(DiscoverMediaSection.Popular)
-            Shows -> getPopularShowsUseCase.getPopularShows(DISCOVER_SECTION_LIMIT)
-                .map { DiscoverItem.ShowItem(show = it) }
-                .toImmutableList()
+            Media -> {
+                getMediaUseCase.getItems(DiscoverMediaSection.Popular)
+            }
+            Shows -> {
+                getPopularShowsUseCase.getPopularShows(DISCOVER_SECTION_LIMIT)
+                    .map { DiscoverItem.ShowItem(show = it) }
+                    .toImmutableList()
+            }
 
-            Movies -> getPopularMoviesUseCase.getPopularMovies(DISCOVER_SECTION_LIMIT)
-                .map { DiscoverItem.MovieItem(movie = it) }
-                .toImmutableList()
+            Movies -> {
+                getPopularMoviesUseCase.getPopularMovies(DISCOVER_SECTION_LIMIT)
+                    .map { DiscoverItem.MovieItem(movie = it) }
+                    .toImmutableList()
+            }
         }
     }
 
     private suspend fun getReleases(mode: MediaMode): ImmutableList<CalendarItem> {
         return when (mode) {
-            Media -> getMediaUseCase.getReleases(
-                limit = DISCOVER_SECTION_LIMIT,
-                range = DISCOVER_SECTION_RELEASES_RANGE,
-            )
-            Shows -> getReleasesShowsUseCase.getReleases(limit = DISCOVER_SECTION_LIMIT)
-            Movies -> getReleasesMoviesUseCase.getReleases(limit = DISCOVER_SECTION_LIMIT)
+            Media -> {
+                getMediaUseCase.getReleases(
+                    limit = DISCOVER_SECTION_LIMIT,
+                    range = DISCOVER_SECTION_RELEASES_RANGE,
+                )
+            }
+            Shows -> {
+                getReleasesShowsUseCase.getReleases(limit = DISCOVER_SECTION_LIMIT)
+            }
+            Movies -> {
+                getReleasesMoviesUseCase.getReleases(limit = DISCOVER_SECTION_LIMIT)
+            }
         }
     }
 }

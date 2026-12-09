@@ -34,12 +34,16 @@ internal data class MediaSentimentState(
 
     val insightsMatch: InsightsMatch?
         get() = when {
-            hasMatchRing -> InsightsMatch(
-                score = matchScore,
-                kind = match?.kind ?: MediaMatch.Kind.Match,
-                avatarUrl = user?.images?.avatar?.full,
-            )
-            else -> null
+            hasMatchRing -> {
+                InsightsMatch(
+                    score = matchScore,
+                    kind = match?.kind ?: MediaMatch.Kind.Match,
+                    avatarUrl = user?.images?.avatar?.full,
+                )
+            }
+            else -> {
+                null
+            }
         }
 
     val hasDrawer: Boolean

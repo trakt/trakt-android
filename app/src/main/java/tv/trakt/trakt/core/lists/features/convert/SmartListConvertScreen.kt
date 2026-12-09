@@ -245,24 +245,28 @@ private fun LazyListScope.compareItems(
     ) { item ->
         val itemModifier = Modifier.padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
         when (item) {
-            is ShowItem -> ListDetailsShowView(
-                show = item.show,
-                showUserRating = null,
-                sorting = Sorting.Default,
-                showIcon = true,
-                more = false,
-                onLongClick = {},
-                modifier = itemModifier,
-            )
-            is MovieItem -> ListDetailsMovieView(
-                movie = item.movie,
-                movieUserRating = null,
-                sorting = Sorting.Default,
-                showIcon = true,
-                more = false,
-                onLongClick = {},
-                modifier = itemModifier,
-            )
+            is ShowItem -> {
+                ListDetailsShowView(
+                    show = item.show,
+                    showUserRating = null,
+                    sorting = Sorting.Default,
+                    showIcon = true,
+                    more = false,
+                    onLongClick = {},
+                    modifier = itemModifier,
+                )
+            }
+            is MovieItem -> {
+                ListDetailsMovieView(
+                    movie = item.movie,
+                    movieUserRating = null,
+                    sorting = Sorting.Default,
+                    showIcon = true,
+                    more = false,
+                    onLongClick = {},
+                    modifier = itemModifier,
+                )
+            }
         }
     }
 }

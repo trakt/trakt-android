@@ -220,18 +220,22 @@ internal fun CreateSmartListSheetView(
                 }
 
                 when (filtersMode) {
-                    GlobalFilterMode.Simple -> CreateSmartListFiltersSimpleView(
-                        state = state,
-                        onFiltersChange = { filters, _ ->
-                            onFiltersChange(filters)
-                        },
-                    )
-                    GlobalFilterMode.Advanced -> CreateSmartListFiltersAdvancedView(
-                        state = state,
-                        onFiltersChange = { filters, _ ->
-                            onFiltersChange(filters)
-                        },
-                    )
+                    GlobalFilterMode.Simple -> {
+                        CreateSmartListFiltersSimpleView(
+                            state = state,
+                            onFiltersChange = { filters, _ ->
+                                onFiltersChange(filters)
+                            },
+                        )
+                    }
+                    GlobalFilterMode.Advanced -> {
+                        CreateSmartListFiltersAdvancedView(
+                            state = state,
+                            onFiltersChange = { filters, _ ->
+                                onFiltersChange(filters)
+                            },
+                        )
+                    }
                 }
             }
 

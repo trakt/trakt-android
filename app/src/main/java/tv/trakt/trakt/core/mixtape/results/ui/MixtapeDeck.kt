@@ -355,17 +355,21 @@ private fun DeckHeader(
                     else -> stringResource(R.string.header_mixtape_find_more, MIXTAPE_SLOT_COUNT)
                 },
                 subtitle = when {
-                    state.isFirstRound -> stringResource(
-                        R.string.text_mixtape_kept,
-                        state.keptInRound,
-                        MIXTAPE_SLOT_COUNT,
-                    )
-                    else -> stringResource(
-                        R.string.text_mixtape_round_kept,
-                        state.keptInRound,
-                        MIXTAPE_SLOT_COUNT,
-                        state.keptSoFar,
-                    )
+                    state.isFirstRound -> {
+                        stringResource(
+                            R.string.text_mixtape_kept,
+                            state.keptInRound,
+                            MIXTAPE_SLOT_COUNT,
+                        )
+                    }
+                    else -> {
+                        stringResource(
+                            R.string.text_mixtape_round_kept,
+                            state.keptInRound,
+                            MIXTAPE_SLOT_COUNT,
+                            state.keptSoFar,
+                        )
+                    }
                 },
             )
         }

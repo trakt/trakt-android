@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
@@ -35,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
@@ -105,10 +108,12 @@ internal fun HomeRecommendedView(
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
-                HideError -> snackbar.showSnackbar(
-                    message = resources.getString(R.string.error_text_unexpected_error_short),
-                    duration = Long,
-                )
+                HideError -> {
+                    snackbar.showSnackbar(
+                        message = resources.getString(R.string.error_text_unexpected_error_short),
+                        duration = Long,
+                    )
+                }
             }
         }
     }
@@ -215,6 +220,9 @@ internal fun HomeRecommendedContent(
                 )
             }
 
+            val density = LocalDensity.current
+            var loadingHeight by remember { mutableStateOf(0.dp) }
+
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -224,7 +232,9 @@ internal fun HomeRecommendedContent(
                         ContentLoadingList(
                             visible = loading.isLoading,
                             contentPadding = contentPadding,
-                            modifier = Modifier.padding(bottom = 3.75.dp),
+                            modifier = Modifier
+                                .onSizeChanged { loadingHeight = with(density) { it.height.toDp() } }
+                                .padding(bottom = 3.75.dp),
                         )
                     }
 
@@ -255,7 +265,6 @@ internal fun HomeRecommendedContent(
 
                                 HomeEmptyView(
                                     text = stringResource(R.string.text_cta_recommended),
-                                    icon = R.drawable.ic_empty_upnext,
                                     buttonText = stringResource(R.string.link_text_discover_media),
                                     backgroundImageUrl = imageUrl,
                                     backgroundImage = when (imageUrl) {
@@ -263,8 +272,8 @@ internal fun HomeRecommendedContent(
                                         else -> null
                                     },
                                     onClick = onEmptyClick,
-                                    height = (226.25).dp,
                                     modifier = Modifier
+                                        .heightIn(min = loadingHeight)
                                         .padding(contentPadding)
                                         .padding(bottom = 6.dp),
                                 )

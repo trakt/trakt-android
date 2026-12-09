@@ -32,9 +32,13 @@ internal fun ListDetailsEpisodeView(
         more = onLongClick != null,
         contentImageUrl = item.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(Thumb)
-            else -> item.episode.images?.getScreenshotUrl(Thumb)
-                .withFallback(item.show.images?.getFanartUrl(Thumb))
+            item.episode.isSpoilerHidden() -> {
+                item.show.images?.getFanartUrl(Thumb)
+            }
+            else -> {
+                item.episode.images?.getScreenshotUrl(Thumb)
+                    .withFallback(item.show.images?.getFanartUrl(Thumb))
+            }
         },
         onClick = { onClick(item) },
         onImageClick = { onClick(item) },

@@ -163,26 +163,34 @@ internal fun OnboardingScreen(
                 else -> 24.dp
             }
             when (currentPage) {
-                0 -> OnboardingPage1(
-                    Modifier
-                        .padding(horizontal = paddingHorizontal)
-                        .fillMaxHeight(),
-                )
-                1 -> OnboardingPage2(
-                    Modifier
-                        .padding(horizontal = paddingHorizontal)
-                        .fillMaxHeight(),
-                )
-                2 -> OnboardingPage3(
-                    Modifier
-                        .padding(horizontal = paddingHorizontal)
-                        .fillMaxHeight(),
-                )
-                3 -> OnboardingPage4(
-                    Modifier
-                        .padding(horizontal = paddingHorizontal)
-                        .fillMaxHeight(),
-                )
+                0 -> {
+                    OnboardingPage1(
+                        Modifier
+                            .padding(horizontal = paddingHorizontal)
+                            .fillMaxHeight(),
+                    )
+                }
+                1 -> {
+                    OnboardingPage2(
+                        Modifier
+                            .padding(horizontal = paddingHorizontal)
+                            .fillMaxHeight(),
+                    )
+                }
+                2 -> {
+                    OnboardingPage3(
+                        Modifier
+                            .padding(horizontal = paddingHorizontal)
+                            .fillMaxHeight(),
+                    )
+                }
+                3 -> {
+                    OnboardingPage4(
+                        Modifier
+                            .padding(horizontal = paddingHorizontal)
+                            .fillMaxHeight(),
+                    )
+                }
             }
         }
 

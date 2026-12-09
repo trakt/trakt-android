@@ -280,18 +280,22 @@ fun ProfileItem(
 @Composable
 private fun Modifier.floatingContainer(shape: Shape): Modifier {
     val shadow = when {
-        TraktTheme.colors.isLight -> Shadow(
-            radius = 8.dp,
-            color = Color.Black,
-            spread = 0.dp,
-            alpha = 0.12F,
-        )
-        else -> Shadow(
-            radius = 8.dp,
-            color = Color.Black,
-            spread = 0.dp,
-            alpha = 0.32F,
-        )
+        TraktTheme.colors.isLight -> {
+            Shadow(
+                radius = 8.dp,
+                color = Color.Black,
+                spread = 0.dp,
+                alpha = 0.12F,
+            )
+        }
+        else -> {
+            Shadow(
+                radius = 8.dp,
+                color = Color.Black,
+                spread = 0.dp,
+                alpha = 0.32F,
+            )
+        }
     }
     return this
         .dropShadow(shape = shape, shadow = shadow)

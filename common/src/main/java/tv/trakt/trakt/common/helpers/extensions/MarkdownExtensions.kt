@@ -131,17 +131,33 @@ private fun AnnotatedString.Builder.appendInline(
         val italic = groups["italic"]?.value ?: groups["italic2"]?.value
 
         when {
-            escaped != null -> append(escaped)
-            code != null -> withStyle(SpanStyle(fontFamily = FontFamily.Monospace)) { append(code) }
-            label != null && href != null -> appendLink(label, href, style, links)
-            url != null -> appendLink(url, url, style, links)
-            bold != null -> withStyle(SpanStyle(fontWeight = Bold)) { appendInline(bold, style, links) }
-            strike != null -> withStyle(SpanStyle(textDecoration = TextDecoration.LineThrough)) {
-                appendInline(strike, style, links)
+            escaped != null -> {
+                append(escaped)
             }
-            italic != null && !links -> appendInline(italic, style, links)
-            italic != null -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
+            code != null -> {
+                withStyle(SpanStyle(fontFamily = FontFamily.Monospace)) { append(code) }
+            }
+            label != null && href != null -> {
+                appendLink(label, href, style, links)
+            }
+            url != null -> {
+                appendLink(url, url, style, links)
+            }
+            bold != null -> {
+                withStyle(SpanStyle(fontWeight = Bold)) { appendInline(bold, style, links) }
+            }
+            strike != null -> {
+                withStyle(SpanStyle(textDecoration = TextDecoration.LineThrough)) {
+                    appendInline(strike, style, links)
+                }
+            }
+            italic != null && !links -> {
                 appendInline(italic, style, links)
+            }
+            italic != null -> {
+                withStyle(SpanStyle(fontStyle = FontStyle.Italic)) {
+                    appendInline(italic, style, links)
+                }
             }
         }
     }

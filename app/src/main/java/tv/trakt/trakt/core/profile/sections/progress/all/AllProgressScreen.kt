@@ -311,18 +311,20 @@ private fun ContentList(
             key = { it.key },
         ) { item ->
             when (item) {
-                is ProfileProgressItem.ShowItem -> AllProgressShowView(
-                    item = item,
-                    enabled = !loading,
-                    onClick = { onClick(item) },
-                    onLongClick = { onLongClick(item) },
-                    modifier = Modifier
-                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                        .animateItem(
-                            fadeInSpec = null,
-                            fadeOutSpec = null,
-                        ),
-                )
+                is ProfileProgressItem.ShowItem -> {
+                    AllProgressShowView(
+                        item = item,
+                        enabled = !loading,
+                        onClick = { onClick(item) },
+                        onLongClick = { onLongClick(item) },
+                        modifier = Modifier
+                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                            .animateItem(
+                                fadeInSpec = null,
+                                fadeOutSpec = null,
+                            ),
+                    )
+                }
             }
         }
 

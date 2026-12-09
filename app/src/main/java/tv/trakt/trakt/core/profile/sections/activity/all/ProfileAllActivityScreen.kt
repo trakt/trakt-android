@@ -347,32 +347,40 @@ private fun ContentList(
                         )
 
                     when (item) {
-                        is ShowItem -> ProfileAllActivityShowItem(
-                            item = item,
-                            onClick = { onRatingClick(item) },
-                            onRateClick = { onRateClick(item, it) },
-                            modifier = itemModifier,
-                        )
-                        is MovieItem -> ProfileAllActivityMovieItem(
-                            item = item,
-                            onClick = { onRatingClick(item) },
-                            onRateClick = { onRateClick(item, it) },
-                            modifier = itemModifier,
-                        )
-                        is EpisodeItem -> ProfileAllActivityEpisodeItem(
-                            item = item,
-                            onClick = { onRatingClick(item) },
-                            onShowClick = { onRatingShowClick(item.show) },
-                            onRateClick = { onRateClick(item, it) },
-                            modifier = itemModifier,
-                        )
-                        is SeasonItem -> ProfileAllActivitySeasonItem(
-                            item = item,
-                            onClick = { onRatingClick(item) },
-                            onShowClick = { onRatingShowClick(item.show) },
-                            onRateClick = { onRateClick(item, it) },
-                            modifier = itemModifier,
-                        )
+                        is ShowItem -> {
+                            ProfileAllActivityShowItem(
+                                item = item,
+                                onClick = { onRatingClick(item) },
+                                onRateClick = { onRateClick(item, it) },
+                                modifier = itemModifier,
+                            )
+                        }
+                        is MovieItem -> {
+                            ProfileAllActivityMovieItem(
+                                item = item,
+                                onClick = { onRatingClick(item) },
+                                onRateClick = { onRateClick(item, it) },
+                                modifier = itemModifier,
+                            )
+                        }
+                        is EpisodeItem -> {
+                            ProfileAllActivityEpisodeItem(
+                                item = item,
+                                onClick = { onRatingClick(item) },
+                                onShowClick = { onRatingShowClick(item.show) },
+                                onRateClick = { onRateClick(item, it) },
+                                modifier = itemModifier,
+                            )
+                        }
+                        is SeasonItem -> {
+                            ProfileAllActivitySeasonItem(
+                                item = item,
+                                onClick = { onRatingClick(item) },
+                                onShowClick = { onRatingShowClick(item.show) },
+                                onRateClick = { onRateClick(item, it) },
+                                modifier = itemModifier,
+                            )
+                        }
                     }
                 }
             }

@@ -96,10 +96,14 @@ private fun ListItemLimitException.formattedLimit(): String {
 @StringRes
 private fun ListItemLimitException.messageResId(): Int {
     return when (kind) {
-        ListItemLimitException.Kind.SingleList -> R.string.text_list_item_limit_reached
-        ListItemLimitException.Kind.AllLists -> when {
-            isVip -> R.string.text_lists_item_limit_reached_vip
-            else -> R.string.text_lists_item_limit_reached_free
+        ListItemLimitException.Kind.SingleList -> {
+            R.string.text_list_item_limit_reached
+        }
+        ListItemLimitException.Kind.AllLists -> {
+            when {
+                isVip -> R.string.text_lists_item_limit_reached_vip
+                else -> R.string.text_lists_item_limit_reached_free
+            }
         }
     }
 }

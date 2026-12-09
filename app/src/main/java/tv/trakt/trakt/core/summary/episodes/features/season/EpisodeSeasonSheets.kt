@@ -74,10 +74,14 @@ internal fun EpisodeSeasonSheets(
             confirmRemoveSheet = it
         },
         onListsClick = when {
-            user == null -> null
-            else -> { item ->
-                state.show?.let { show ->
-                    listsSheet = ManageListsTarget.EpisodeTarget(show, item.episode)
+            user == null -> {
+                null
+            }
+            else -> {
+                { item ->
+                    state.show?.let { show ->
+                        listsSheet = ManageListsTarget.EpisodeTarget(show, item.episode)
+                    }
                 }
             }
         },

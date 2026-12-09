@@ -68,10 +68,14 @@ internal fun FavoriteShowContextView(
 
     LaunchedEffect(state.loadingFavorite, state.loadingWatched) {
         when {
-            state.loadingFavorite == LoadingState.Done -> onRemovedFromFavorites()
-            state.loadingWatched == LoadingState.Done -> when {
-                state.isWatched -> onRemoveWatched()
-                else -> onAddWatched()
+            state.loadingFavorite == LoadingState.Done -> {
+                onRemovedFromFavorites()
+            }
+            state.loadingWatched == LoadingState.Done -> {
+                when {
+                    state.isWatched -> onRemoveWatched()
+                    else -> onAddWatched()
+                }
             }
         }
     }

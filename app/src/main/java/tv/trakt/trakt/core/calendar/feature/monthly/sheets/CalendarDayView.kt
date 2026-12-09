@@ -104,25 +104,29 @@ internal fun CalendarDayView(
                 key = { index -> items[index].key },
             ) { index ->
                 when (val item = items[index]) {
-                    is EpisodeItem -> CalendarEpisodeItemView(
-                        item = item,
-                        itemLoading = itemsLoading?.contains(item.id) == true,
-                        midReleases = true,
-                        onClick = { onEpisodeClick(item) },
-                        onShowClick = { onShowClick(item) },
-                        onCheckClick = { onCheckClick(item) },
-                        onCheckLongClick = { onCheckLongClick(item) },
-                        onLongClick = { onLongClick(item) },
-                    )
+                    is EpisodeItem -> {
+                        CalendarEpisodeItemView(
+                            item = item,
+                            itemLoading = itemsLoading?.contains(item.id) == true,
+                            midReleases = true,
+                            onClick = { onEpisodeClick(item) },
+                            onShowClick = { onShowClick(item) },
+                            onCheckClick = { onCheckClick(item) },
+                            onCheckLongClick = { onCheckLongClick(item) },
+                            onLongClick = { onLongClick(item) },
+                        )
+                    }
 
-                    is MovieItem -> CalendarMovieItemView(
-                        item = item,
-                        itemLoading = itemsLoading?.contains(item.id) == true,
-                        onClick = { onMovieClick(item) },
-                        onCheckClick = { onCheckClick(item) },
-                        onCheckLongClick = { onCheckLongClick(item) },
-                        onLongClick = { onLongClick(item) },
-                    )
+                    is MovieItem -> {
+                        CalendarMovieItemView(
+                            item = item,
+                            itemLoading = itemsLoading?.contains(item.id) == true,
+                            onClick = { onMovieClick(item) },
+                            onCheckClick = { onCheckClick(item) },
+                            onCheckLongClick = { onCheckLongClick(item) },
+                            onLongClick = { onLongClick(item) },
+                        )
+                    }
                 }
             }
         }

@@ -54,15 +54,23 @@ internal enum class MatchTier(
 @StringRes
 internal fun MatchTier.labelRes(kind: Kind): Int {
     return when (this) {
-        MatchTier.NotYourUsual -> R.string.match_tier_not_your_usual
-        MatchTier.Maybe -> R.string.match_tier_maybe
-        MatchTier.GoodFit -> when (kind) {
-            Kind.Match -> R.string.match_tier_good_fit
-            Kind.Hype -> R.string.hype_tier_looking_good
+        MatchTier.NotYourUsual -> {
+            R.string.match_tier_not_your_usual
         }
-        MatchTier.TopPick -> when (kind) {
-            Kind.Match -> R.string.match_tier_top_pick
-            Kind.Hype -> R.string.hype_tier_cant_wait
+        MatchTier.Maybe -> {
+            R.string.match_tier_maybe
+        }
+        MatchTier.GoodFit -> {
+            when (kind) {
+                Kind.Match -> R.string.match_tier_good_fit
+                Kind.Hype -> R.string.hype_tier_looking_good
+            }
+        }
+        MatchTier.TopPick -> {
+            when (kind) {
+                Kind.Match -> R.string.match_tier_top_pick
+                Kind.Hype -> R.string.hype_tier_cant_wait
+            }
         }
     }
 }
@@ -122,11 +130,17 @@ private fun tasteHeadline(labels: List<String>): String? {
         AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault()
     }
     return when (labels.size) {
-        0 -> null
-        1 -> stringResource(R.string.text_headline_genre, labels.first())
-        else -> stringResource(
-            R.string.text_headline_genres,
-            ListFormatter.getInstance(locale).format(labels),
-        )
+        0 -> {
+            null
+        }
+        1 -> {
+            stringResource(R.string.text_headline_genre, labels.first())
+        }
+        else -> {
+            stringResource(
+                R.string.text_headline_genres,
+                ListFormatter.getInstance(locale).format(labels),
+            )
+        }
     }
 }

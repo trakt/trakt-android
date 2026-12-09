@@ -446,24 +446,28 @@ private fun LazyItemScope.ContentListItem(
             ),
     ) {
         when (item) {
-            is MovieItem -> AllActivityMovieItem(
-                item = item,
-                itemRating = itemRating,
-                moreButton = true,
-                enabled = enabled,
-                dateFormat = longDateTimeFormat(),
-                onClick = {},
-                onLongClick = { showMenu = true },
-            )
-            is EpisodeItem -> AllActivityEpisodeItem(
-                item = item,
-                itemRating = itemRating,
-                moreButton = true,
-                enabled = enabled,
-                dateFormat = longDateTimeFormat(),
-                onClick = { onEpisodeClick(item) },
-                onLongClick = { showMenu = true },
-            )
+            is MovieItem -> {
+                AllActivityMovieItem(
+                    item = item,
+                    itemRating = itemRating,
+                    moreButton = true,
+                    enabled = enabled,
+                    dateFormat = longDateTimeFormat(),
+                    onClick = {},
+                    onLongClick = { showMenu = true },
+                )
+            }
+            is EpisodeItem -> {
+                AllActivityEpisodeItem(
+                    item = item,
+                    itemRating = itemRating,
+                    moreButton = true,
+                    enabled = enabled,
+                    dateFormat = longDateTimeFormat(),
+                    onClick = { onEpisodeClick(item) },
+                    onLongClick = { showMenu = true },
+                )
+            }
         }
 
         Box(modifier = Modifier.align(Alignment.TopEnd)) {

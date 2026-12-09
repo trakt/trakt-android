@@ -715,69 +715,77 @@ private fun ContentList(
                     key = { item -> item.key },
                 ) { item ->
                     when (item) {
-                        is ShowItem -> ListDetailsShowView(
-                            show = item.show,
-                            showUserRating = item.userRating,
-                            sorting = listSorting,
-                            enabled = !loading,
-                            watched = collectionState.isWatched(item.id, item.type, item.show.airedEpisodes),
-                            watching = collectionState.isWatching(item.id, item.type, item.show.airedEpisodes),
-                            watchlist = collectionState.isWatchlist(item.id, item.type),
-                            showIcon = true,
-                            onClick = { onClick(item) },
-                            onLongClick = { onLongClick(item) },
-                            modifier = Modifier
-                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                                .animateItem(
-                                    fadeInSpec = null,
-                                    fadeOutSpec = null,
-                                ),
-                        )
+                        is ShowItem -> {
+                            ListDetailsShowView(
+                                show = item.show,
+                                showUserRating = item.userRating,
+                                sorting = listSorting,
+                                enabled = !loading,
+                                watched = collectionState.isWatched(item.id, item.type, item.show.airedEpisodes),
+                                watching = collectionState.isWatching(item.id, item.type, item.show.airedEpisodes),
+                                watchlist = collectionState.isWatchlist(item.id, item.type),
+                                showIcon = true,
+                                onClick = { onClick(item) },
+                                onLongClick = { onLongClick(item) },
+                                modifier = Modifier
+                                    .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                    .animateItem(
+                                        fadeInSpec = null,
+                                        fadeOutSpec = null,
+                                    ),
+                            )
+                        }
 
-                        is MovieItem -> ListDetailsMovieView(
-                            movie = item.movie,
-                            movieUserRating = item.userRating,
-                            sorting = listSorting,
-                            enabled = !loading,
-                            watched = collectionState.isWatched(item.id, item.type, null),
-                            watchlist = collectionState.isWatchlist(item.id, item.type),
-                            showIcon = true,
-                            onClick = { onClick(item) },
-                            onLongClick = { onLongClick(item) },
-                            modifier = Modifier
-                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                                .animateItem(
-                                    fadeInSpec = null,
-                                    fadeOutSpec = null,
-                                ),
-                        )
+                        is MovieItem -> {
+                            ListDetailsMovieView(
+                                movie = item.movie,
+                                movieUserRating = item.userRating,
+                                sorting = listSorting,
+                                enabled = !loading,
+                                watched = collectionState.isWatched(item.id, item.type, null),
+                                watchlist = collectionState.isWatchlist(item.id, item.type),
+                                showIcon = true,
+                                onClick = { onClick(item) },
+                                onLongClick = { onLongClick(item) },
+                                modifier = Modifier
+                                    .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                    .animateItem(
+                                        fadeInSpec = null,
+                                        fadeOutSpec = null,
+                                    ),
+                            )
+                        }
 
-                        is SeasonItem -> ListDetailsSeasonView(
-                            item = item,
-                            sorting = listSorting,
-                            enabled = !loading,
-                            onClick = { onClick(item) },
-                            modifier = Modifier
-                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                                .animateItem(
-                                    fadeInSpec = null,
-                                    fadeOutSpec = null,
-                                ),
-                        )
+                        is SeasonItem -> {
+                            ListDetailsSeasonView(
+                                item = item,
+                                sorting = listSorting,
+                                enabled = !loading,
+                                onClick = { onClick(item) },
+                                modifier = Modifier
+                                    .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                    .animateItem(
+                                        fadeInSpec = null,
+                                        fadeOutSpec = null,
+                                    ),
+                            )
+                        }
 
-                        is EpisodeItem -> ListDetailsEpisodeView(
-                            item = item,
-                            sorting = listSorting,
-                            enabled = !loading,
-                            onClick = { onClick(item) },
-                            onLongClick = { onLongClick(item) },
-                            modifier = Modifier
-                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                                .animateItem(
-                                    fadeInSpec = null,
-                                    fadeOutSpec = null,
-                                ),
-                        )
+                        is EpisodeItem -> {
+                            ListDetailsEpisodeView(
+                                item = item,
+                                sorting = listSorting,
+                                enabled = !loading,
+                                onClick = { onClick(item) },
+                                onLongClick = { onLongClick(item) },
+                                modifier = Modifier
+                                    .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                    .animateItem(
+                                        fadeInSpec = null,
+                                        fadeOutSpec = null,
+                                    ),
+                            )
+                        }
                     }
                 }
             }

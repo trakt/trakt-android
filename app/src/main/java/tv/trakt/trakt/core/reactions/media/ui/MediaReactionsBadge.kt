@@ -82,15 +82,19 @@ internal fun MediaReactionsBadge(
                 modifier = Modifier.width(DividerSlotWidth),
             ) {
                 when {
-                    userReactions.size > 1 -> PickDots(
-                        count = userReactions.size,
-                        shownIndex = shownIndex,
-                    )
-                    else -> Box(
-                        modifier = Modifier
-                            .size(width = 1.dp, height = 14.dp)
-                            .background(TraktTheme.colors.separator),
-                    )
+                    userReactions.size > 1 -> {
+                        PickDots(
+                            count = userReactions.size,
+                            shownIndex = shownIndex,
+                        )
+                    }
+                    else -> {
+                        Box(
+                            modifier = Modifier
+                                .size(width = 1.dp, height = 14.dp)
+                                .background(TraktTheme.colors.separator),
+                        )
+                    }
                 }
             }
         }

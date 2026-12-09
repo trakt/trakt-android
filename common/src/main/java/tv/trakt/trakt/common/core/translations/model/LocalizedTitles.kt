@@ -79,11 +79,15 @@ data class LocalizedTitles(
 
     fun activityItem(item: HomeActivityItem): HomeActivityItem {
         return when (item) {
-            is HomeActivityItem.EpisodeItem -> item.copy(
-                show = show(item.show),
-                episode = episode(item.episode),
-            )
-            is HomeActivityItem.MovieItem -> item.copy(movie = movie(item.movie))
+            is HomeActivityItem.EpisodeItem -> {
+                item.copy(
+                    show = show(item.show),
+                    episode = episode(item.episode),
+                )
+            }
+            is HomeActivityItem.MovieItem -> {
+                item.copy(movie = movie(item.movie))
+            }
         }
     }
 
@@ -120,13 +124,21 @@ data class LocalizedTitles(
 
     fun followingActivity(activity: FollowingActivity): FollowingActivity {
         val target = when (val target = activity.target) {
-            is FollowingActivity.Target.MovieTarget -> target.copy(movie = movie(target.movie))
-            is FollowingActivity.Target.ShowTarget -> target.copy(show = show(target.show))
-            is FollowingActivity.Target.SeasonTarget -> target.copy(show = show(target.show))
-            is FollowingActivity.Target.EpisodeTarget -> target.copy(
-                show = show(target.show),
-                episode = episode(target.episode),
-            )
+            is FollowingActivity.Target.MovieTarget -> {
+                target.copy(movie = movie(target.movie))
+            }
+            is FollowingActivity.Target.ShowTarget -> {
+                target.copy(show = show(target.show))
+            }
+            is FollowingActivity.Target.SeasonTarget -> {
+                target.copy(show = show(target.show))
+            }
+            is FollowingActivity.Target.EpisodeTarget -> {
+                target.copy(
+                    show = show(target.show),
+                    episode = episode(target.episode),
+                )
+            }
         }
         return activity.copy(target = target)
     }

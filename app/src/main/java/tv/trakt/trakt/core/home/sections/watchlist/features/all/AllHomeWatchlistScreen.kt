@@ -346,37 +346,41 @@ private fun ContentList(
             key = { it.key },
         ) { item ->
             when (item) {
-                is ShowItem -> AllHomeWatchlistEpisodeView(
-                    item = item,
-                    enabled = !loading,
-                    onClick = { onClick(item) },
-                    onLongClick = { onLongClick(item) },
-                    onCheckClick = { onCheckClick(item) },
-                    onCheckLongClick = { onCheckLongClick(item) },
-                    modifier = Modifier
-                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                        .animateItem(
-                            fadeInSpec = null,
-                            fadeOutSpec = null,
-                        ),
-                )
+                is ShowItem -> {
+                    AllHomeWatchlistEpisodeView(
+                        item = item,
+                        enabled = !loading,
+                        onClick = { onClick(item) },
+                        onLongClick = { onLongClick(item) },
+                        onCheckClick = { onCheckClick(item) },
+                        onCheckLongClick = { onCheckLongClick(item) },
+                        modifier = Modifier
+                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                            .animateItem(
+                                fadeInSpec = null,
+                                fadeOutSpec = null,
+                            ),
+                    )
+                }
 
-                is MovieItem -> AllWatchlistMovieView(
-                    item = item,
-                    sorting = Sorting.Default,
-                    enabled = !loading,
-                    showCheck = true,
-                    onClick = { onClick(item) },
-                    onLongClick = { onLongClick(item) },
-                    onCheckClick = { onCheckClick(item) },
-                    onCheckLongClick = { onCheckLongClick(item) },
-                    modifier = Modifier
-                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                        .animateItem(
-                            fadeInSpec = null,
-                            fadeOutSpec = null,
-                        ),
-                )
+                is MovieItem -> {
+                    AllWatchlistMovieView(
+                        item = item,
+                        sorting = Sorting.Default,
+                        enabled = !loading,
+                        showCheck = true,
+                        onClick = { onClick(item) },
+                        onLongClick = { onLongClick(item) },
+                        onCheckClick = { onCheckClick(item) },
+                        onCheckLongClick = { onCheckLongClick(item) },
+                        modifier = Modifier
+                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                            .animateItem(
+                                fadeInSpec = null,
+                                fadeOutSpec = null,
+                            ),
+                    )
+                }
             }
         }
 

@@ -60,20 +60,24 @@ class SearchRemoteSource(
             return emptyList()
         }
         val response = when {
-            exact -> api.getSearchExact(
-                type = "show",
-                query = query,
-                page = 1,
-                limit = limit,
-                extended = extended,
-            )
-            else -> api.getSearchQuery(
-                type = "show",
-                query = query,
-                page = 1,
-                limit = limit,
-                extended = extended,
-            )
+            exact -> {
+                api.getSearchExact(
+                    type = "show",
+                    query = query,
+                    page = 1,
+                    limit = limit,
+                    extended = extended,
+                )
+            }
+            else -> {
+                api.getSearchQuery(
+                    type = "show",
+                    query = query,
+                    page = 1,
+                    limit = limit,
+                    extended = extended,
+                )
+            }
         }
         return response.body()
     }
@@ -89,20 +93,24 @@ class SearchRemoteSource(
         }
 
         val response = when {
-            exact -> api.getSearchExact(
-                type = "movie",
-                query = query,
-                page = 1,
-                limit = limit,
-                extended = extended,
-            )
-            else -> api.getSearchQuery(
-                type = "movie",
-                query = query,
-                page = 1,
-                limit = limit,
-                extended = extended,
-            )
+            exact -> {
+                api.getSearchExact(
+                    type = "movie",
+                    query = query,
+                    page = 1,
+                    limit = limit,
+                    extended = extended,
+                )
+            }
+            else -> {
+                api.getSearchQuery(
+                    type = "movie",
+                    query = query,
+                    page = 1,
+                    limit = limit,
+                    extended = extended,
+                )
+            }
         }
         return response.body()
     }
@@ -118,20 +126,24 @@ class SearchRemoteSource(
         }
 
         val response = when {
-            exact -> api.getSearchExact(
-                type = "show,movie",
-                query = query,
-                page = 1,
-                limit = limit,
-                extended = extended,
-            )
-            else -> api.getSearchQuery(
-                type = "show,movie",
-                query = query,
-                page = 1,
-                limit = limit,
-                extended = extended,
-            )
+            exact -> {
+                api.getSearchExact(
+                    type = "show,movie",
+                    query = query,
+                    page = 1,
+                    limit = limit,
+                    extended = extended,
+                )
+            }
+            else -> {
+                api.getSearchQuery(
+                    type = "show,movie",
+                    query = query,
+                    page = 1,
+                    limit = limit,
+                    extended = extended,
+                )
+            }
         }
 
         return response.body()

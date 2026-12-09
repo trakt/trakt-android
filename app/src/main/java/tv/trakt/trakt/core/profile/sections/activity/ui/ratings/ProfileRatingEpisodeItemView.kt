@@ -38,9 +38,13 @@ internal fun ProfileRatingEpisodeItemView(
         more = false,
         onClick = { onClick(item.episode.ids.trakt) },
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl()
-            else -> item.episode.images?.getScreenshotUrl()
-                .withFallback(item.show.images?.getFanartUrl())
+            item.episode.isSpoilerHidden() -> {
+                item.show.images?.getFanartUrl()
+            }
+            else -> {
+                item.episode.images?.getScreenshotUrl()
+                    .withFallback(item.show.images?.getFanartUrl())
+            }
         },
         cardContent = {
             InfoChip(

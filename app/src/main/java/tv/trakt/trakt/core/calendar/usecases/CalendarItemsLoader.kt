@@ -226,16 +226,20 @@ private fun CalendarItem.withWatched(
     watchedMovies: Set<TraktId>,
 ): CalendarItem {
     return when (this) {
-        is CalendarItem.EpisodeItem -> copy(
-            watched = showsProgress[show.ids.trakt]?.isEpisodeWatched(
-                seasonNumber = episode.season,
-                episodeId = episode.ids.trakt,
-            ) == true,
-        )
+        is CalendarItem.EpisodeItem -> {
+            copy(
+                watched = showsProgress[show.ids.trakt]?.isEpisodeWatched(
+                    seasonNumber = episode.season,
+                    episodeId = episode.ids.trakt,
+                ) == true,
+            )
+        }
 
-        is CalendarItem.MovieItem -> copy(
-            watched = movie.ids.trakt in watchedMovies,
-        )
+        is CalendarItem.MovieItem -> {
+            copy(
+                watched = movie.ids.trakt in watchedMovies,
+            )
+        }
     }
 }
 

@@ -60,13 +60,17 @@ internal class AuthBrowser(
         authTabIntent.intent.setPackage(browser)
 
         when (redirectUri) {
-            OAUTH_HTTPS_REDIRECT_URI -> authTabIntent.launch(
-                authTabLauncher,
-                url,
-                OAUTH_HTTPS_REDIRECT_HOST,
-                OAUTH_HTTPS_REDIRECT_PATH,
-            )
-            else -> authTabIntent.launch(authTabLauncher, url, OAUTH_REDIRECT_SCHEME)
+            OAUTH_HTTPS_REDIRECT_URI -> {
+                authTabIntent.launch(
+                    authTabLauncher,
+                    url,
+                    OAUTH_HTTPS_REDIRECT_HOST,
+                    OAUTH_HTTPS_REDIRECT_PATH,
+                )
+            }
+            else -> {
+                authTabIntent.launch(authTabLauncher, url, OAUTH_REDIRECT_SCHEME)
+            }
         }
     }
 

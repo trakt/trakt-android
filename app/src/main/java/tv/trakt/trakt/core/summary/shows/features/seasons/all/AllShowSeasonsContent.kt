@@ -156,27 +156,31 @@ internal fun AllShowSeasonsContent(
                         .fillMaxWidth(),
                 ) { loading ->
                     when (loading) {
-                        Idle, Loading -> SeasonsSkeleton(
-                            contentPadding = contentPadding,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                        Done -> ShowSeasonsList(
-                            show = state.show,
-                            seasons = state.items.seasons,
-                            selectedSeason = state.items.selectedSeason?.number,
-                            contentPadding = contentPadding,
-                            overscrollEffect = null,
-                            itemWidth = SEASON_ITEM_WIDTH_DP.dp,
-                            itemSpacing = SEASON_ITEM_SPACING_DP.dp,
-                            snapScrollEnabled = true,
-                            onSeasonClick = onSeasonClick ?: {},
-                            onSeasonLongClick = {
-                                if (!state.loadingSeason.isLoading) {
-                                    onSeasonMoreClick?.invoke()
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Idle, Loading -> {
+                            SeasonsSkeleton(
+                                contentPadding = contentPadding,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                        Done -> {
+                            ShowSeasonsList(
+                                show = state.show,
+                                seasons = state.items.seasons,
+                                selectedSeason = state.items.selectedSeason?.number,
+                                contentPadding = contentPadding,
+                                overscrollEffect = null,
+                                itemWidth = SEASON_ITEM_WIDTH_DP.dp,
+                                itemSpacing = SEASON_ITEM_SPACING_DP.dp,
+                                snapScrollEnabled = true,
+                                onSeasonClick = onSeasonClick ?: {},
+                                onSeasonLongClick = {
+                                    if (!state.loadingSeason.isLoading) {
+                                        onSeasonMoreClick?.invoke()
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }

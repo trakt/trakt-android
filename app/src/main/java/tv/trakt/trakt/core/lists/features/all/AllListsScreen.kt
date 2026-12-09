@@ -457,18 +457,22 @@ private fun AllListsScreen(
                                     modifier = cardModifier,
                                     moreContent = {
                                         when {
-                                            yours -> PersonalListDropdown(
-                                                reorderEnabled = (list.itemCount ?: 0) > 0,
-                                                onEditClick = { onListEditClick(list) },
-                                                onReorderClick = { onListReorderClick(list) },
-                                                onAddFromListsClick = { onAddFromListsClick(list) },
-                                                onCollaboratorsClick = { onCollaboratorsClick(list) },
-                                                onShareClick = { onListShareClick(list) },
-                                            )
-                                            else -> CollaborationListDropdown(
-                                                onAddFromListsClick = { onAddFromListsClick(list) },
-                                                onLeaveClick = { onLeaveCollaborationClick(list) },
-                                            )
+                                            yours -> {
+                                                PersonalListDropdown(
+                                                    reorderEnabled = (list.itemCount ?: 0) > 0,
+                                                    onEditClick = { onListEditClick(list) },
+                                                    onReorderClick = { onListReorderClick(list) },
+                                                    onAddFromListsClick = { onAddFromListsClick(list) },
+                                                    onCollaboratorsClick = { onCollaboratorsClick(list) },
+                                                    onShareClick = { onListShareClick(list) },
+                                                )
+                                            }
+                                            else -> {
+                                                CollaborationListDropdown(
+                                                    onAddFromListsClick = { onAddFromListsClick(list) },
+                                                    onLeaveClick = { onLeaveCollaborationClick(list) },
+                                                )
+                                            }
                                         }
                                     },
                                 )

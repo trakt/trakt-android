@@ -44,35 +44,43 @@ internal fun SearchGridItem(
     onListClick: (CustomList) -> Unit = {},
 ) {
     when (item) {
-        is SearchItem.Show -> ShowItem(
-            item = item.show,
-            collection = collection,
-            onClick = { onShowClick(item.show) },
-            modifier = modifier,
-        )
+        is SearchItem.Show -> {
+            ShowItem(
+                item = item.show,
+                collection = collection,
+                onClick = { onShowClick(item.show) },
+                modifier = modifier,
+            )
+        }
 
-        is SearchItem.Movie -> MovieItem(
-            item = item.movie,
-            collection = collection,
-            onClick = { onMovieClick(item.movie) },
-            modifier = modifier,
-        )
+        is SearchItem.Movie -> {
+            MovieItem(
+                item = item.movie,
+                collection = collection,
+                onClick = { onMovieClick(item.movie) },
+                modifier = modifier,
+            )
+        }
 
-        is SearchItem.Person -> PersonItem(
-            item = item,
-            onClick = { onPersonClick(item.person) },
-            modifier = modifier,
-        )
+        is SearchItem.Person -> {
+            PersonItem(
+                item = item,
+                onClick = { onPersonClick(item.person) },
+                modifier = modifier,
+            )
+        }
 
-        is SearchItem.List -> CustomListCard(
-            list = item.list,
-            likesVisible = true,
-            liked = item.liked,
-            onClick = { onListClick(item.list) },
-            modifier = modifier
-                .fillMaxWidth()
-                .height(TraktTheme.size.detailsCustomListSize),
-        )
+        is SearchItem.List -> {
+            CustomListCard(
+                list = item.list,
+                likesVisible = true,
+                liked = item.liked,
+                onClick = { onListClick(item.list) },
+                modifier = modifier
+                    .fillMaxWidth()
+                    .height(TraktTheme.size.detailsCustomListSize),
+            )
+        }
     }
 }
 

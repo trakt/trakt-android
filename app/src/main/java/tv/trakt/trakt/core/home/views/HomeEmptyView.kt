@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.home.views
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -14,8 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -48,14 +45,12 @@ import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-@SuppressLint("UnusedBoxWithConstraintsScope")
 @Composable
 internal fun HomeEmptyView(
     modifier: Modifier = Modifier,
     height: Dp? = null,
     aspect: Float? = null,
     text: String,
-    icon: Int,
     backgroundImage: Int? = null,
     backgroundImageUrl: String? = null,
     buttonText: String,
@@ -79,7 +74,7 @@ internal fun HomeEmptyView(
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .alpha(0.8F)
+                    .alpha(0.9F)
                     .matchParentSize(),
             )
         }
@@ -93,7 +88,7 @@ internal fun HomeEmptyView(
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .alpha(0.8F)
+                    .alpha(0.9F)
                     .matchParentSize(),
             )
         }
@@ -106,16 +101,21 @@ internal fun HomeEmptyView(
                     isTrue = aspect?.let { Modifier.aspectRatio(it) } ?: Modifier,
                     isFalse = Modifier,
                 )
-                .heightIn(min = height ?: Dp.Unspecified)
+                .heightIn(min = maxOf(height ?: 0.dp, minHeight))
                 .background(
                     brush = Brush.linearGradient(
                         colors = listOf(
                             Shade900,
-                            TraktTheme.colors.accent.copy(alpha = 0.3F),
+                            TraktTheme.colors.accent.copy(alpha = 0.2F),
                         ),
                     ),
                 )
-                .padding(16.dp),
+                .padding(
+                    start = 16.dp,
+                    end = 16.dp,
+                    top = 20.dp,
+                    bottom = 16.dp,
+                ),
         ) {
             Row(
                 horizontalArrangement = spacedBy(16.dp),
@@ -126,14 +126,6 @@ internal fun HomeEmptyView(
                     style = TraktTheme.typography.paragraphSmall,
                     color = TraktTheme.colors.textPrimaryOnAccent,
                     modifier = Modifier.weight(1f),
-                )
-
-                Icon(
-                    painter = painterResource(id = icon),
-                    contentDescription = null,
-                    tint = TraktTheme.colors.textPrimaryOnAccent,
-                    modifier = Modifier
-                        .size(72.dp),
                 )
             }
 
@@ -166,7 +158,6 @@ private fun Preview() {
         HomeEmptyView(
             text = "Continue watching your favorite shows & pick up where you left off." +
                 "\n\nWhich shows are you currently following?",
-            icon = R.drawable.ic_empty_upnext,
             buttonText = "Browse Shows",
             backgroundImage = R.drawable.ic_splash_background_2,
         )
@@ -185,7 +176,6 @@ private fun Preview2() {
             HomeEmptyView(
                 height = 200.dp,
                 text = "Add movies to your watchlist and start building a list of movies you want to watch.",
-                icon = R.drawable.ic_empty_watchlist,
                 buttonText = "Browse Movies",
                 backgroundImage = R.drawable.ic_splash_background,
             )

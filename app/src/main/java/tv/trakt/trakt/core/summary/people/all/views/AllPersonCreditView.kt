@@ -64,14 +64,18 @@ internal fun AllPersonCreditView(
         },
         footerContent = {
             when (item) {
-                is PersonCreditItem.ShowItem -> ShowMetaFooter(
-                    show = item.show,
-                    mediaIcon = mediaIcon,
-                )
-                is PersonCreditItem.MovieItem -> MovieMetaFooter(
-                    movie = item.movie,
-                    mediaIcon = mediaIcon,
-                )
+                is PersonCreditItem.ShowItem -> {
+                    ShowMetaFooter(
+                        show = item.show,
+                        mediaIcon = mediaIcon,
+                    )
+                }
+                is PersonCreditItem.MovieItem -> {
+                    MovieMetaFooter(
+                        movie = item.movie,
+                        mediaIcon = mediaIcon,
+                    )
+                }
             }
         },
         modifier = modifier,

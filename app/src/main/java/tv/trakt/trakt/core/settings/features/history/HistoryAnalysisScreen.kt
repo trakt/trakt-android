@@ -209,15 +209,19 @@ private fun HistoryAnalysisContent(
                 val limitModifier = Modifier.padding(top = SECTION_SPACING, bottom = 8.dp)
                 val limit = state.historyLimit
                 when {
-                    !state.historyLimitLoading.isDone -> VipUsageLimitSkeleton(
-                        title = R.string.limit_title_watch_history,
-                        modifier = limitModifier,
-                    )
-                    limit != null -> VipUsageLimitItem(
-                        limit = limit,
-                        compact = true,
-                        modifier = limitModifier,
-                    )
+                    !state.historyLimitLoading.isDone -> {
+                        VipUsageLimitSkeleton(
+                            title = R.string.limit_title_watch_history,
+                            modifier = limitModifier,
+                        )
+                    }
+                    limit != null -> {
+                        VipUsageLimitItem(
+                            limit = limit,
+                            compact = true,
+                            modifier = limitModifier,
+                        )
+                    }
                 }
             }
 

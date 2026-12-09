@@ -55,11 +55,15 @@ internal fun EpisodeProgressChip(
     }
 
     val contentColor = when (state) {
-        Watched -> when (TraktTheme.colors.isLight) {
-            true -> TraktTheme.colors.textPrimaryOnAccent
-            false -> Shade920
+        Watched -> {
+            when (TraktTheme.colors.isLight) {
+                true -> TraktTheme.colors.textPrimaryOnAccent
+                false -> Shade920
+            }
         }
-        Unwatched, Upcoming -> TraktTheme.colors.textPrimary
+        Unwatched, Upcoming -> {
+            TraktTheme.colors.textPrimary
+        }
     }
 
     Column(

@@ -143,40 +143,44 @@ internal class CalendarWidgetDataSource(
         val timeText = releasedAt?.toLocal()?.format(timeFormat)?.capitalize()
 
         return when (this) {
-            is CalendarItem.EpisodeItem -> CalendarWidgetItem(
-                key = "episode.${show.ids.trakt.value}.${episode.ids.trakt.value}",
-                title = show.title,
-                subtitle = episodesSubtitle(context),
-                image = loadImage(
-                    context = context,
-                    url = show.images?.getFanartUrl()
-                        .withFallback(episode.images?.getScreenshotUrl()),
-                ),
-                timeText = timeText,
-                tag = episode.tag(),
-                watched = watched,
-                isMovie = false,
-                imageTarget = WidgetIntentTarget.Episode(
-                    showId = show.ids.trakt.value,
-                    episodeId = episode.ids.trakt.value,
-                    season = episode.season,
-                    number = episode.number,
-                ),
-                titleTarget = WidgetIntentTarget.Show(showId = show.ids.trakt.value),
-            )
+            is CalendarItem.EpisodeItem -> {
+                CalendarWidgetItem(
+                    key = "episode.${show.ids.trakt.value}.${episode.ids.trakt.value}",
+                    title = show.title,
+                    subtitle = episodesSubtitle(context),
+                    image = loadImage(
+                        context = context,
+                        url = show.images?.getFanartUrl()
+                            .withFallback(episode.images?.getScreenshotUrl()),
+                    ),
+                    timeText = timeText,
+                    tag = episode.tag(),
+                    watched = watched,
+                    isMovie = false,
+                    imageTarget = WidgetIntentTarget.Episode(
+                        showId = show.ids.trakt.value,
+                        episodeId = episode.ids.trakt.value,
+                        season = episode.season,
+                        number = episode.number,
+                    ),
+                    titleTarget = WidgetIntentTarget.Show(showId = show.ids.trakt.value),
+                )
+            }
 
-            is CalendarItem.MovieItem -> CalendarWidgetItem(
-                key = "movie.${movie.ids.trakt.value}",
-                title = movie.title,
-                subtitle = context.getString(R.string.translated_value_type_movie),
-                image = loadImage(context = context, url = movie.images?.getFanartUrl()),
-                timeText = timeText,
-                tag = null,
-                watched = watched,
-                isMovie = true,
-                imageTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
-                titleTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
-            )
+            is CalendarItem.MovieItem -> {
+                CalendarWidgetItem(
+                    key = "movie.${movie.ids.trakt.value}",
+                    title = movie.title,
+                    subtitle = context.getString(R.string.translated_value_type_movie),
+                    image = loadImage(context = context, url = movie.images?.getFanartUrl()),
+                    timeText = timeText,
+                    tag = null,
+                    watched = watched,
+                    isMovie = true,
+                    imageTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
+                    titleTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
+                )
+            }
         }
     }
 
