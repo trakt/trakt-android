@@ -105,6 +105,7 @@ internal fun GettingStartedRecord.withSkipped(
 ): GettingStartedRecord {
     if (isDone(step) || isSkipped(step)) return this
     val skipped = withStep(step, GettingStartedStepRecord(GettingStartedStepStatus.Skipped, now.toEpochMilli()))
+        .let { if (it.trackedStep == step) it.withTracked(null, now) else it }
     return if (skipped.isResolved) skipped.copy(completedAt = now.toEpochMilli()) else skipped
 }
 

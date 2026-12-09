@@ -10,6 +10,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChangedBy
@@ -64,7 +65,7 @@ import kotlin.time.Duration.Companion.seconds
 
 private val toastDuration = 3.seconds
 private val pushDebounce = 1.seconds
-private val pullRetryDelay = 30.seconds
+private val syncRetryDelay = 30.seconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 internal class GettingStartedViewModel(
@@ -143,8 +144,7 @@ internal class GettingStartedViewModel(
             var remote = syncUseCase.pull(userId)
             pulledUserState.update { userId }
             while (remote is GettingStartedRemote.Unavailable) {
-                delay(pullRetryDelay)
-                connectivityMonitor.observeOnline().first { it }
+                awaitSyncRetry()
                 remote = syncUseCase.pull(userId)
             }
             if (remote !is GettingStartedRemote.Loaded) return@flow
@@ -153,12 +153,19 @@ internal class GettingStartedViewModel(
             recordUseCase.observeRecord(userId)
                 .filterNotNull()
                 .debounce(pushDebounce)
-                .collect { record ->
-                    if (record != synced && syncUseCase.push(record)) {
-                        synced = record
+                .collectLatest { record ->
+                    if (record == synced) return@collectLatest
+                    while (!syncUseCase.push(record)) {
+                        awaitSyncRetry()
                     }
+                    synced = record
                 }
         }
+    }
+
+    private suspend fun awaitSyncRetry() {
+        delay(syncRetryDelay)
+        connectivityMonitor.observeOnline().first { it }
     }
 
     private suspend fun refresh(
