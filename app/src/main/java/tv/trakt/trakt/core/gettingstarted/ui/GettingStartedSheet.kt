@@ -265,7 +265,7 @@ private fun StepRow(
                         maxLines = 1,
                         overflow = Ellipsis,
                     )
-                    step.hint?.let {
+                    step.hint?.takeIf { !done }?.let {
                         Text(
                             text = stringResource(if (skipped) R.string.getting_started_skipped else it),
                             style = TraktTheme.typography.paragraphSmaller,

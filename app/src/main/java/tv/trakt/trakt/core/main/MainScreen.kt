@@ -100,6 +100,7 @@ import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedSheet
 import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedTracker
 import tv.trakt.trakt.core.gettingstarted.ui.LocalGettingStartedHeader
 import tv.trakt.trakt.core.home.navigation.HomeDestination
+import tv.trakt.trakt.core.home.sections.activity.features.all.navigation.navigateToAllActivityPersonal
 import tv.trakt.trakt.core.inreview.navigation.navigateToInReview
 import tv.trakt.trakt.core.inreview.rememberInReviewUriHandler
 import tv.trakt.trakt.core.lists.navigation.ListsDestination
@@ -124,7 +125,7 @@ import tv.trakt.trakt.core.mixtape.navigation.LocalStartMixtape
 import tv.trakt.trakt.core.mixtape.navigation.MIXTAPE_SOURCE_POSTER_MENU
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtape
 import tv.trakt.trakt.core.profile.navigation.ProfileDestination
-import tv.trakt.trakt.core.profile.sections.activity.all.navigation.navigateToProfileActivity
+import tv.trakt.trakt.core.profile.sections.social.all.navigation.navigateToProfileSocial
 import tv.trakt.trakt.core.ratings.data.work.PostRatingException
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.ShowMedia
@@ -503,10 +504,10 @@ private fun MainScreenContent(
                                         onGettingStartedTrack(step)
                                         when (step) {
                                             GettingStartedStep.Rate -> {
-                                                navController.navigateToProfileActivity()
+                                                navController.navigateToAllActivityPersonal(filtersEnabled = false)
                                             }
                                             GettingStartedStep.Follow -> {
-                                                navController.navigateToMainDestination(SearchDestination)
+                                                navController.navigateToProfileSocial()
                                             }
                                             else -> {
                                                 navController.navigateToMainDestination(DiscoverDestination)
