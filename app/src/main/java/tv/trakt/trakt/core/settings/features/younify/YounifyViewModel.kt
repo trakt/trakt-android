@@ -276,21 +276,27 @@ internal class YounifyViewModel(
         }
 
         when (service.linkStatus) {
-            LinkStatus.Unlinked -> linkService(
-                service = service,
-                promptSync = true,
-                context = context,
-                registry = registry,
-            )
+            LinkStatus.Unlinked -> {
+                linkService(
+                    service = service,
+                    promptSync = true,
+                    context = context,
+                    registry = registry,
+                )
+            }
 
-            LinkStatus.Broken -> linkService(
-                service = service,
-                promptSync = false,
-                context = context,
-                registry = registry,
-            )
+            LinkStatus.Broken -> {
+                linkService(
+                    service = service,
+                    promptSync = false,
+                    context = context,
+                    registry = registry,
+                )
+            }
 
-            LinkStatus.Linked -> Unit
+            LinkStatus.Linked -> {
+                Unit
+            }
         }
     }
 

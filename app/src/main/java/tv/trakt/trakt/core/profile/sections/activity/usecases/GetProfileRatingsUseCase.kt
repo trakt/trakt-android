@@ -34,29 +34,39 @@ internal class GetProfileRatingsUseCase(
         return remoteItems
             .mapNotNull {
                 when (it.type.value.lowercase()) {
-                    "show" -> ProfileRatingItem.ShowItem(
-                        show = Show.fromDto(requireNotNull(it.show)),
-                        rating = it.rating,
-                        ratedAt = it.ratedAt.toInstant(),
-                    )
-                    "movie" -> ProfileRatingItem.MovieItem(
-                        movie = Movie.fromDto(requireNotNull(it.movie)),
-                        rating = it.rating,
-                        ratedAt = it.ratedAt.toInstant(),
-                    )
-                    "episode" -> ProfileRatingItem.EpisodeItem(
-                        show = Show.fromDto(requireNotNull(it.show)),
-                        episode = Episode.fromDto(requireNotNull(it.episode)),
-                        rating = it.rating,
-                        ratedAt = it.ratedAt.toInstant(),
-                    )
-                    "season" -> ProfileRatingItem.SeasonItem(
-                        show = Show.fromDto(requireNotNull(it.show)),
-                        season = Season.fromDto(requireNotNull(it.season)),
-                        rating = it.rating,
-                        ratedAt = it.ratedAt.toInstant(),
-                    )
-                    else -> null
+                    "show" -> {
+                        ProfileRatingItem.ShowItem(
+                            show = Show.fromDto(requireNotNull(it.show)),
+                            rating = it.rating,
+                            ratedAt = it.ratedAt.toInstant(),
+                        )
+                    }
+                    "movie" -> {
+                        ProfileRatingItem.MovieItem(
+                            movie = Movie.fromDto(requireNotNull(it.movie)),
+                            rating = it.rating,
+                            ratedAt = it.ratedAt.toInstant(),
+                        )
+                    }
+                    "episode" -> {
+                        ProfileRatingItem.EpisodeItem(
+                            show = Show.fromDto(requireNotNull(it.show)),
+                            episode = Episode.fromDto(requireNotNull(it.episode)),
+                            rating = it.rating,
+                            ratedAt = it.ratedAt.toInstant(),
+                        )
+                    }
+                    "season" -> {
+                        ProfileRatingItem.SeasonItem(
+                            show = Show.fromDto(requireNotNull(it.show)),
+                            season = Season.fromDto(requireNotNull(it.season)),
+                            rating = it.rating,
+                            ratedAt = it.ratedAt.toInstant(),
+                        )
+                    }
+                    else -> {
+                        null
+                    }
                 }
             }
             .let { getLocalizedTitlesUseCase.localizeRatingItems(it) }

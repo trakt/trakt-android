@@ -24,15 +24,23 @@ internal fun computeWatchedTimestamps(
     otherAnchor: Instant?,
 ): List<Instant?> =
     when (action) {
-        Now -> backwardFrom(episodes, nowUtcInstant())
-        ReleaseDate -> episodes.map { it.releasedAt }
-        OtherDate -> when {
-            otherAnchor == null -> List(episodes.size) { null }
-            otherBound == OtherDateBound.Start -> forwardFrom(episodes, otherAnchor)
-            otherBound == OtherDateBound.End -> backwardFrom(episodes, otherAnchor)
-            else -> List(episodes.size) { null }
+        Now -> {
+            backwardFrom(episodes, nowUtcInstant())
         }
-        Unknown -> List(episodes.size) { null }
+        ReleaseDate -> {
+            episodes.map { it.releasedAt }
+        }
+        OtherDate -> {
+            when {
+                otherAnchor == null -> List(episodes.size) { null }
+                otherBound == OtherDateBound.Start -> forwardFrom(episodes, otherAnchor)
+                otherBound == OtherDateBound.End -> backwardFrom(episodes, otherAnchor)
+                else -> List(episodes.size) { null }
+            }
+        }
+        Unknown -> {
+            List(episodes.size) { null }
+        }
     }
 
 private fun forwardFrom(

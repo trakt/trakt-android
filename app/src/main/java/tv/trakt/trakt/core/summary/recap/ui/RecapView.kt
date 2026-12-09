@@ -70,22 +70,26 @@ internal fun RecapView(
             )
 
             when (tab) {
-                RecapTab.Recap -> RecapTabContent(
-                    recap = recap,
-                    isVip = state.isVip,
-                    onChapterOpen = onChapterOpen,
-                    onPersonClick = onPersonClick,
-                    onVipClick = onVipClick,
-                    onVipSeen = onVipSeen,
-                )
-                RecapTab.Story -> RecapStoryContent(
-                    story = state.story,
-                    caughtUp = caughtUp,
-                    isVip = state.isVip,
-                    onPersonClick = onPersonClick,
-                    onVipClick = onVipClick,
-                    onVipSeen = onVipSeen,
-                )
+                RecapTab.Recap -> {
+                    RecapTabContent(
+                        recap = recap,
+                        isVip = state.isVip,
+                        onChapterOpen = onChapterOpen,
+                        onPersonClick = onPersonClick,
+                        onVipClick = onVipClick,
+                        onVipSeen = onVipSeen,
+                    )
+                }
+                RecapTab.Story -> {
+                    RecapStoryContent(
+                        story = state.story,
+                        caughtUp = caughtUp,
+                        isVip = state.isVip,
+                        onPersonClick = onPersonClick,
+                        onVipClick = onVipClick,
+                        onVipSeen = onVipSeen,
+                    )
+                }
             }
         }
     }

@@ -59,9 +59,13 @@ internal fun AllUpNextShowView(
         subtitle = item.progress.nextEpisode?.seasonEpisodeString() ?: "N/A",
         contentImageUrl = item.show.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.progress.nextEpisode?.isSpoilerHidden() == true -> item.show.images?.getFanartUrl(Images.Size.Thumb)
-            else -> item.progress.nextEpisode?.images?.getScreenshotUrl(Images.Size.Thumb)
-                .withFallback(item.show.images?.getFanartUrl(Images.Size.Thumb))
+            item.progress.nextEpisode?.isSpoilerHidden() == true -> {
+                item.show.images?.getFanartUrl(Images.Size.Thumb)
+            }
+            else -> {
+                item.progress.nextEpisode?.images?.getScreenshotUrl(Images.Size.Thumb)
+                    .withFallback(item.show.images?.getFanartUrl(Images.Size.Thumb))
+            }
         },
         onClick = onClick,
         onLongClick = onLongClick,

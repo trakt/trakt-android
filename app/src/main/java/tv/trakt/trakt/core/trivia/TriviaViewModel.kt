@@ -108,12 +108,16 @@ internal class TriviaViewModel(
                 itemsState.update {
                     val mediaId = destination.mediaId.toTraktId()
                     when (destination.mediaType) {
-                        MediaType.Movie, MediaType.Show -> getTriviaUseCase.getTrivia(
-                            mediaId = mediaId,
-                            mediaType = destination.mediaType,
-                        )
+                        MediaType.Movie, MediaType.Show -> {
+                            getTriviaUseCase.getTrivia(
+                                mediaId = mediaId,
+                                mediaType = destination.mediaType,
+                            )
+                        }
 
-                        else -> return@launch
+                        else -> {
+                            return@launch
+                        }
                     }.facts
                 }
             } catch (error: Exception) {

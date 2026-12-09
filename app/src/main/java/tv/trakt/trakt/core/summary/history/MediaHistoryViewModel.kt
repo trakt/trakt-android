@@ -270,16 +270,20 @@ internal class MediaHistoryViewModel(
                 loadingState.update { Loading }
 
                 when (item) {
-                    is HomeActivityItem.MovieItem -> updateMovieHistoryUseCase.removePlayFromHistory(
-                        playId = item.id,
-                        movieId = item.movie.ids.trakt,
-                        origin = origin,
-                    )
-                    is HomeActivityItem.EpisodeItem -> updateEpisodeHistoryUseCase.removePlayFromHistory(
-                        playId = item.id,
-                        episodeId = item.episode.ids.trakt,
-                        origin = origin,
-                    )
+                    is HomeActivityItem.MovieItem -> {
+                        updateMovieHistoryUseCase.removePlayFromHistory(
+                            playId = item.id,
+                            movieId = item.movie.ids.trakt,
+                            origin = origin,
+                        )
+                    }
+                    is HomeActivityItem.EpisodeItem -> {
+                        updateEpisodeHistoryUseCase.removePlayFromHistory(
+                            playId = item.id,
+                            episodeId = item.episode.ids.trakt,
+                            origin = origin,
+                        )
+                    }
                 }
 
                 itemsState.update { items ->
@@ -339,18 +343,24 @@ internal class MediaHistoryViewModel(
                 loadingState.update { Loading }
 
                 when (mediaType) {
-                    MediaHistoryType.Movie -> updateMovieHistoryUseCase.removeAllFromHistory(
-                        movieId = mediaId,
-                        origin = origin,
-                    )
-                    MediaHistoryType.Show -> updateShowHistoryUseCase.removeAllFromHistory(
-                        showId = mediaId,
-                        origin = origin,
-                    )
-                    MediaHistoryType.Episode -> updateEpisodeHistoryUseCase.removeEpisodeFromHistory(
-                        episodeId = mediaId.value,
-                        origin = origin,
-                    )
+                    MediaHistoryType.Movie -> {
+                        updateMovieHistoryUseCase.removeAllFromHistory(
+                            movieId = mediaId,
+                            origin = origin,
+                        )
+                    }
+                    MediaHistoryType.Show -> {
+                        updateShowHistoryUseCase.removeAllFromHistory(
+                            showId = mediaId,
+                            origin = origin,
+                        )
+                    }
+                    MediaHistoryType.Episode -> {
+                        updateEpisodeHistoryUseCase.removeEpisodeFromHistory(
+                            episodeId = mediaId.value,
+                            origin = origin,
+                        )
+                    }
                 }
 
                 itemsState.update { persistentMapOf() }

@@ -117,16 +117,20 @@ internal fun ActivityMovieItemView(
                 }
 
                 when {
-                    onRateClick != null -> ActivityRateButton(
-                        rating = itemRating,
-                        onRateClick = onRateClick,
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
+                    onRateClick != null -> {
+                        ActivityRateButton(
+                            rating = itemRating,
+                            onRateClick = onRateClick,
+                            modifier = Modifier.padding(start = 8.dp),
+                        )
+                    }
 
-                    itemRating != null -> ActivityItemRating(
-                        rating = itemRating,
-                        modifier = Modifier.padding(start = 12.dp),
-                    )
+                    itemRating != null -> {
+                        ActivityItemRating(
+                            rating = itemRating,
+                            modifier = Modifier.padding(start = 12.dp),
+                        )
+                    }
                 }
             }
         },

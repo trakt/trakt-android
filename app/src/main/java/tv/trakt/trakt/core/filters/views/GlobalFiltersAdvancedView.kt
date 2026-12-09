@@ -216,13 +216,17 @@ private fun GenreFilter(
     val excludedChoices = state.filter.excludedGenreChoices()
 
     val genresValues: List<DropdownOption<GenreChoice?>> = when {
-        includedChoices.isEmpty() -> listOf(
-            DropdownOption(
-                raw = null,
-                displayString = stringResource(R.string.option_text_all),
-            ),
-        )
-        else -> includedChoices.map { it.toDropdownOption() }
+        includedChoices.isEmpty() -> {
+            listOf(
+                DropdownOption(
+                    raw = null,
+                    displayString = stringResource(R.string.option_text_all),
+                ),
+            )
+        }
+        else -> {
+            includedChoices.map { it.toDropdownOption() }
+        }
     }
 
     val excludedValues: List<DropdownOption<GenreChoice?>> = excludedChoices.map { it.toDropdownOption() }
@@ -283,17 +287,21 @@ private fun CertificationFilter(
 ) {
     val certificationValues: List<DropdownOption<Certification?>> =
         when (val certification = state.filter.certification) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> certification.map {
-                DropdownOption(
-                    raw = it,
-                    displayString = stringResource(it.displayStringRes),
+            null -> {
+                listOf(
+                    DropdownOption(
+                        raw = null,
+                        displayString = stringResource(R.string.option_text_all),
+                    ),
                 )
+            }
+            else -> {
+                certification.map {
+                    DropdownOption(
+                        raw = it,
+                        displayString = stringResource(it.displayStringRes),
+                    )
+                }
             }
         }
 
@@ -350,17 +358,21 @@ private fun RegionFilter(
 ) {
     val regionValues: List<DropdownOption<String?>> =
         when (val countries = state.filter.countries) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> countries.map { code ->
-                DropdownOption(
-                    raw = code,
-                    displayString = countryLocale(code).displayCountry,
+            null -> {
+                listOf(
+                    DropdownOption(
+                        raw = null,
+                        displayString = stringResource(R.string.option_text_all),
+                    ),
                 )
+            }
+            else -> {
+                countries.map { code ->
+                    DropdownOption(
+                        raw = code,
+                        displayString = countryLocale(code).displayCountry,
+                    )
+                }
             }
         }
 
@@ -416,17 +428,21 @@ private fun StatusFilter(
 ) {
     val statusValues: List<DropdownOption<MediaStatus?>> =
         when (val statuses = state.filter.statuses) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> statuses.map {
-                DropdownOption(
-                    raw = it,
-                    displayString = stringResource(it.displayStringRes),
+            null -> {
+                listOf(
+                    DropdownOption(
+                        raw = null,
+                        displayString = stringResource(R.string.option_text_all),
+                    ),
                 )
+            }
+            else -> {
+                statuses.map {
+                    DropdownOption(
+                        raw = it,
+                        displayString = stringResource(it.displayStringRes),
+                    )
+                }
             }
         }
 

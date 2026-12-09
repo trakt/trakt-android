@@ -87,20 +87,30 @@ private val CalendarItem.isReleased: Boolean
 @Composable
 private fun CalendarItem.subtitle(): String {
     return when (this) {
-        is CalendarItem.MovieItem -> when (movie.runtime) {
-            null -> stringResource(R.string.translated_value_type_movie)
-            else -> rememberDurationFormat(movie.runtime?.inWholeMinutes)
+        is CalendarItem.MovieItem -> {
+            when (movie.runtime) {
+                null -> stringResource(R.string.translated_value_type_movie)
+                else -> rememberDurationFormat(movie.runtime?.inWholeMinutes)
+            }
         }
 
-        is CalendarItem.EpisodeItem -> when {
-            isFullSeason -> stringResource(R.string.text_season_number, episode.season)
-            episodes.size > 1 -> stringResource(
-                R.string.episode_footer_season_episode_range,
-                episode.season,
-                episodes.first().number,
-                episodes.last().number,
-            )
-            else -> episode.seasonEpisodeString()
+        is CalendarItem.EpisodeItem -> {
+            when {
+                isFullSeason -> {
+                    stringResource(R.string.text_season_number, episode.season)
+                }
+                episodes.size > 1 -> {
+                    stringResource(
+                        R.string.episode_footer_season_episode_range,
+                        episode.season,
+                        episodes.first().number,
+                        episodes.last().number,
+                    )
+                }
+                else -> {
+                    episode.seasonEpisodeString()
+                }
+            }
         }
     }
 }

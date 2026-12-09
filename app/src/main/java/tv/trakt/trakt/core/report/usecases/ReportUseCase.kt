@@ -15,16 +15,20 @@ internal class ReportUseCase(
         message: String,
     ) {
         when (target) {
-            is ReportTarget.Comment -> commentsSource.postReport(
-                commentId = target.id,
-                reason = reason.apiValue,
-                message = message,
-            )
-            is ReportTarget.User -> userSource.postReport(
-                userId = target.id,
-                reason = reason.apiValue,
-                message = message,
-            )
+            is ReportTarget.Comment -> {
+                commentsSource.postReport(
+                    commentId = target.id,
+                    reason = reason.apiValue,
+                    message = message,
+                )
+            }
+            is ReportTarget.User -> {
+                userSource.postReport(
+                    userId = target.id,
+                    reason = reason.apiValue,
+                    message = message,
+                )
+            }
         }
     }
 }

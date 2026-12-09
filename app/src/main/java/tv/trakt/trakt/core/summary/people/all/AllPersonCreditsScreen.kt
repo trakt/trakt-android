@@ -342,11 +342,15 @@ private fun ContentEmptyView(
 ) {
     Text(
         text = when {
-            state.section.isHistory -> stringResource(
-                R.string.list_placeholder_from_my_history,
-                state.person?.name ?: "",
-            )
-            else -> stringResource(R.string.list_placeholder_empty)
+            state.section.isHistory -> {
+                stringResource(
+                    R.string.list_placeholder_from_my_history,
+                    state.person?.name ?: "",
+                )
+            }
+            else -> {
+                stringResource(R.string.list_placeholder_empty)
+            }
         },
         color = TraktTheme.colors.textSecondary,
         style = TraktTheme.typography.heading6,

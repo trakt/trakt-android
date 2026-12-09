@@ -46,20 +46,24 @@ internal class GetAddFromListsUseCase(
         pagination: Pagination,
     ): List<AddFromListsItem> {
         val items = when (source) {
-            is AddFromListsSource.Watchlist -> watchlistRemoteSource.getWatchlist(
-                page = pagination.page,
-                limit = pagination.limit,
-                extended = null,
-                sorting = Sorting.Default,
-                filters = null,
-            )
-            is AddFromListsSource.PersonalList -> listsRemoteSource.getMediaListItems(
-                listId = source.id,
-                extended = null,
-                sorting = Sorting.Default,
-                pagination = pagination,
-                filters = null,
-            )
+            is AddFromListsSource.Watchlist -> {
+                watchlistRemoteSource.getWatchlist(
+                    page = pagination.page,
+                    limit = pagination.limit,
+                    extended = null,
+                    sorting = Sorting.Default,
+                    filters = null,
+                )
+            }
+            is AddFromListsSource.PersonalList -> {
+                listsRemoteSource.getMediaListItems(
+                    listId = source.id,
+                    extended = null,
+                    sorting = Sorting.Default,
+                    pagination = pagination,
+                    filters = null,
+                )
+            }
         }
 
         return items.mapNotNull(::toItem)

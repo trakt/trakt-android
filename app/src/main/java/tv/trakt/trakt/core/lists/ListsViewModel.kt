@@ -154,18 +154,26 @@ internal class ListsViewModel(
                 val pagination = Pagination(1, ListsConfig.LISTS_PAGE_LIMIT)
 
                 val localLists = when (filterState.value) {
-                    Smart -> getSmartListsUseCase.getLocalSmartLists(pagination)
-                        .sortedByDescending { it.updatedAt }
-                        .map(ListsItem::Smart)
-                    Personal -> getPersonalListsUseCase.getLocalLists(pagination)
-                        .map(ListsItem::Custom)
-                    Collaborations -> sortSharedLists(
-                        lists = getCollaborationsListsUseCase.getLocalLists(),
-                        ownerId = userState.value.user?.ids?.trakt,
-                    )
-                        .map(ListsItem::Custom)
-                    Liked -> getLikedListsUseCase.getLocalLists(pagination)
-                        .map(ListsItem::Custom)
+                    Smart -> {
+                        getSmartListsUseCase.getLocalSmartLists(pagination)
+                            .sortedByDescending { it.updatedAt }
+                            .map(ListsItem::Smart)
+                    }
+                    Personal -> {
+                        getPersonalListsUseCase.getLocalLists(pagination)
+                            .map(ListsItem::Custom)
+                    }
+                    Collaborations -> {
+                        sortSharedLists(
+                            lists = getCollaborationsListsUseCase.getLocalLists(),
+                            ownerId = userState.value.user?.ids?.trakt,
+                        )
+                            .map(ListsItem::Custom)
+                    }
+                    Liked -> {
+                        getLikedListsUseCase.getLocalLists(pagination)
+                            .map(ListsItem::Custom)
+                    }
                 }
                 listsState.update {
                     localLists.toImmutableList()
@@ -191,18 +199,26 @@ internal class ListsViewModel(
                 val pagination = Pagination(1, ListsConfig.LISTS_PAGE_LIMIT)
 
                 val localLists = when (filterState.value) {
-                    Smart -> getSmartListsUseCase.getLocalSmartLists(pagination)
-                        .sortedByDescending { it.updatedAt }
-                        .map(ListsItem::Smart)
-                    Personal -> getPersonalListsUseCase.getLocalLists(pagination)
-                        .map(ListsItem::Custom)
-                    Collaborations -> sortSharedLists(
-                        lists = getCollaborationsListsUseCase.getLocalLists(),
-                        ownerId = userState.value.user?.ids?.trakt,
-                    )
-                        .map(ListsItem::Custom)
-                    Liked -> getLikedListsUseCase.getLocalLists(pagination)
-                        .map(ListsItem::Custom)
+                    Smart -> {
+                        getSmartListsUseCase.getLocalSmartLists(pagination)
+                            .sortedByDescending { it.updatedAt }
+                            .map(ListsItem::Smart)
+                    }
+                    Personal -> {
+                        getPersonalListsUseCase.getLocalLists(pagination)
+                            .map(ListsItem::Custom)
+                    }
+                    Collaborations -> {
+                        sortSharedLists(
+                            lists = getCollaborationsListsUseCase.getLocalLists(),
+                            ownerId = userState.value.user?.ids?.trakt,
+                        )
+                            .map(ListsItem::Custom)
+                    }
+                    Liked -> {
+                        getLikedListsUseCase.getLocalLists(pagination)
+                            .map(ListsItem::Custom)
+                    }
                 }
 
                 if (localLists.isNotEmpty()) {
@@ -215,18 +231,26 @@ internal class ListsViewModel(
                 }
 
                 val lists = when (filterState.value) {
-                    Smart -> getSmartListsUseCase.getSmartLists(pagination)
-                        .sortedByDescending { it.updatedAt }
-                        .map(ListsItem::Smart)
-                    Personal -> getPersonalListsUseCase.getLists(pagination)
-                        .map(ListsItem::Custom)
-                    Collaborations -> sortSharedLists(
-                        lists = getCollaborationsListsUseCase.getLists(),
-                        ownerId = userState.value.user?.ids?.trakt,
-                    )
-                        .map(ListsItem::Custom)
-                    Liked -> getLikedListsUseCase.getLists(pagination)
-                        .map(ListsItem::Custom)
+                    Smart -> {
+                        getSmartListsUseCase.getSmartLists(pagination)
+                            .sortedByDescending { it.updatedAt }
+                            .map(ListsItem::Smart)
+                    }
+                    Personal -> {
+                        getPersonalListsUseCase.getLists(pagination)
+                            .map(ListsItem::Custom)
+                    }
+                    Collaborations -> {
+                        sortSharedLists(
+                            lists = getCollaborationsListsUseCase.getLists(),
+                            ownerId = userState.value.user?.ids?.trakt,
+                        )
+                            .map(ListsItem::Custom)
+                    }
+                    Liked -> {
+                        getLikedListsUseCase.getLists(pagination)
+                            .map(ListsItem::Custom)
+                    }
                 }
                 listsState.update {
                     lists.toImmutableList()

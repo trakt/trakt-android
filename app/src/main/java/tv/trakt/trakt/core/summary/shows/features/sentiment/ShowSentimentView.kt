@@ -128,37 +128,43 @@ private fun ShowSentimentContent(
                     Done -> {
                         val match = state.insightsMatch
                         when {
-                            state.hasInsights -> DetailsSentiment(
-                                vip = state.user?.isAnyVip == true,
-                                sentiments = state.sentiment,
-                                realityCheck = state.realityCheck,
-                                documentaryCheck = state.documentaryCheck,
-                                match = match,
-                                modifier = Modifier
-                                    .fillMaxWidth(maxWidth)
-                                    .padding(contentPadding)
-                                    .onClick {
-                                        onSentimentClick(state.insights())
+                            state.hasInsights -> {
+                                DetailsSentiment(
+                                    vip = state.user?.isAnyVip == true,
+                                    sentiments = state.sentiment,
+                                    realityCheck = state.realityCheck,
+                                    documentaryCheck = state.documentaryCheck,
+                                    match = match,
+                                    modifier = Modifier
+                                        .fillMaxWidth(maxWidth)
+                                        .padding(contentPadding)
+                                        .onClick {
+                                            onSentimentClick(state.insights())
+                                        },
+                                    onRealityCheckClick = {
+                                        onSentimentClick(state.insights(InsightsTab.RealityCheck))
                                     },
-                                onRealityCheckClick = {
-                                    onSentimentClick(state.insights(InsightsTab.RealityCheck))
-                                },
-                                onMatchClick = {
-                                    onSentimentClick(state.insights(InsightsTab.Match))
-                                },
-                            )
-
-                            match != null -> DetailsMatchOnly(
-                                match = match,
-                                modifier = Modifier
-                                    .fillMaxWidth(maxWidth)
-                                    .padding(contentPadding)
-                                    .onClick(enabled = state.hasDrawer) {
-                                        onSentimentClick(state.insights())
+                                    onMatchClick = {
+                                        onSentimentClick(state.insights(InsightsTab.Match))
                                     },
-                            )
+                                )
+                            }
 
-                            else -> onNotAvailable?.invoke()
+                            match != null -> {
+                                DetailsMatchOnly(
+                                    match = match,
+                                    modifier = Modifier
+                                        .fillMaxWidth(maxWidth)
+                                        .padding(contentPadding)
+                                        .onClick(enabled = state.hasDrawer) {
+                                            onSentimentClick(state.insights())
+                                        },
+                                )
+                            }
+
+                            else -> {
+                                onNotAvailable?.invoke()
+                            }
                         }
                     }
                 }

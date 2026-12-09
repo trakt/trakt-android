@@ -322,39 +322,49 @@ private fun TodayStoryFooter(
         modifier = modifier,
     ) {
         when (frame) {
-            is TodayStoryFrame.Summary -> TodaySummaryFooter(
-                story = frame.story,
-                modifier = Modifier.weight(1F),
-            )
-            is TodayStoryFrame.Friend -> TodayFriendFooter(
-                action = frame.action,
-                onUserClick = onUserClick,
-                modifier = Modifier.weight(1F),
-            )
-            is TodayStoryFrame.ForYou -> TodayForYouFooter(
-                item = frame.item,
-                modifier = Modifier.weight(1F),
-            )
+            is TodayStoryFrame.Summary -> {
+                TodaySummaryFooter(
+                    story = frame.story,
+                    modifier = Modifier.weight(1F),
+                )
+            }
+            is TodayStoryFrame.Friend -> {
+                TodayFriendFooter(
+                    action = frame.action,
+                    onUserClick = onUserClick,
+                    modifier = Modifier.weight(1F),
+                )
+            }
+            is TodayStoryFrame.ForYou -> {
+                TodayForYouFooter(
+                    item = frame.item,
+                    modifier = Modifier.weight(1F),
+                )
+            }
         }
 
         when (frame) {
-            is TodayStoryFrame.Title -> TodayWatchlistButton(
-                media = media,
-                frameType = frame.analyticsType,
-                viewModel = koinViewModel(
-                    key = "today-watchlist-${media.key}",
-                    parameters = { parametersOf(media) },
-                ),
-                onConfirmVisibleChange = onConfirmVisibleChange,
-            )
-            is TodayStoryFrame.ForYou -> TodayWatchedButton(
-                item = frame.item,
-                viewModel = koinViewModel(
-                    key = "today-watched-${frame.item.key}",
-                    parameters = { parametersOf(frame.item) },
-                ),
-                onConfirmVisibleChange = onConfirmVisibleChange,
-            )
+            is TodayStoryFrame.Title -> {
+                TodayWatchlistButton(
+                    media = media,
+                    frameType = frame.analyticsType,
+                    viewModel = koinViewModel(
+                        key = "today-watchlist-${media.key}",
+                        parameters = { parametersOf(media) },
+                    ),
+                    onConfirmVisibleChange = onConfirmVisibleChange,
+                )
+            }
+            is TodayStoryFrame.ForYou -> {
+                TodayWatchedButton(
+                    item = frame.item,
+                    viewModel = koinViewModel(
+                        key = "today-watched-${frame.item.key}",
+                        parameters = { parametersOf(frame.item) },
+                    ),
+                    onConfirmVisibleChange = onConfirmVisibleChange,
+                )
+            }
         }
     }
 }

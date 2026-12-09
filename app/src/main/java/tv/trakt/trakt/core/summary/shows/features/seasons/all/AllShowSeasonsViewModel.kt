@@ -269,12 +269,16 @@ internal class AllShowSeasonsViewModel(
                 }
 
                 val progress = when {
-                    userState.isNotNull() -> when {
-                        loadUserProgressUseCase.isShowsLoaded() -> loadUserProgressUseCase.loadLocalShows()
-                        else -> loadUserProgressUseCase.loadShowsProgress()
-                    }.firstOrNull { it.showId == showId }
+                    userState.isNotNull() -> {
+                        when {
+                            loadUserProgressUseCase.isShowsLoaded() -> loadUserProgressUseCase.loadLocalShows()
+                            else -> loadUserProgressUseCase.loadShowsProgress()
+                        }.firstOrNull { it.showId == showId }
+                    }
 
-                    else -> null
+                    else -> {
+                        null
+                    }
                 }
 
                 val episodes = getSeasonsUseCase.getSeasonEpisodes(

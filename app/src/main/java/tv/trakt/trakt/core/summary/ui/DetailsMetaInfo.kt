@@ -280,44 +280,50 @@ private fun DetailsMetaInfo(
 
     // Cells flow two per row in the same order as web, skipping empty ones.
     val cells = when (layout) {
-        DetailsLayout.Movie -> listOf(
-            releasedCell,
-            statusCell,
-            runtimeCell,
-            peopleCell,
-            writerCell,
-            countryCell,
-            languageCell,
-            originalTitleCell,
-            studioCell,
-            genreCell,
-            postCreditsCell,
-        )
-        DetailsLayout.Show -> listOf(
-            airsCell,
-            releasedCell,
-            statusCell,
-            endingCell,
-            runtimeCell,
-            totalRuntimeCell,
-            networkCell,
-            peopleCell,
-            writerCell,
-            countryCell,
-            languageCell,
-            originalTitleCell,
-            studioCell,
-            genreCell,
-        )
-        DetailsLayout.Episode -> listOf(
-            releasedCell,
-            networkCell,
-            runtimeCell,
-            episodeTypeCell,
-            peopleCell,
-            writerCell,
-            postCreditsCell,
-        )
+        DetailsLayout.Movie -> {
+            listOf(
+                releasedCell,
+                statusCell,
+                runtimeCell,
+                peopleCell,
+                writerCell,
+                countryCell,
+                languageCell,
+                originalTitleCell,
+                studioCell,
+                genreCell,
+                postCreditsCell,
+            )
+        }
+        DetailsLayout.Show -> {
+            listOf(
+                airsCell,
+                releasedCell,
+                statusCell,
+                endingCell,
+                runtimeCell,
+                totalRuntimeCell,
+                networkCell,
+                peopleCell,
+                writerCell,
+                countryCell,
+                languageCell,
+                originalTitleCell,
+                studioCell,
+                genreCell,
+            )
+        }
+        DetailsLayout.Episode -> {
+            listOf(
+                releasedCell,
+                networkCell,
+                runtimeCell,
+                episodeTypeCell,
+                peopleCell,
+                writerCell,
+                postCreditsCell,
+            )
+        }
     }
     val rows = cells
         .filter { it.loading || it.values.isNotEmpty() }

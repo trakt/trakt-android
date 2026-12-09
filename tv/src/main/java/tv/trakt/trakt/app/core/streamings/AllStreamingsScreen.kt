@@ -263,15 +263,21 @@ private fun StreamingsListSection(
                     logo = item.logo,
                     channel = item.channel,
                     price = when (type) {
-                        Purchase -> remember(item.purchasePrice) {
-                            "$currencySymbol$currencySpace${item.purchasePrice}".trim()
+                        Purchase -> {
+                            remember(item.purchasePrice) {
+                                "$currencySymbol$currencySpace${item.purchasePrice}".trim()
+                            }
                         }
 
-                        Rent -> remember(item.rentPrice) {
-                            "$currencySymbol$currencySpace${item.rentPrice}".trim()
+                        Rent -> {
+                            remember(item.rentPrice) {
+                                "$currencySymbol$currencySpace${item.rentPrice}".trim()
+                            }
                         }
 
-                        else -> null
+                        else -> {
+                            null
+                        }
                     },
                     contentColor = item.color ?: Color.Black,
                     onClick = { onItemClick(item) },

@@ -142,18 +142,24 @@ internal class ListsWatchlistViewModel(
                 }
 
                 val localItems = when (filterState.value.mode) {
-                    Media -> getWatchlistUseCase.getLocalWatchlist(
-                        limit = WATCHLIST_SECTION_LIMIT,
-                        sorting = Sorting.RecentlyAdded,
-                    )
-                    Shows -> getShowsWatchlistUseCase.getLocalWatchlist(
-                        limit = WATCHLIST_SECTION_LIMIT,
-                        sort = Sorting.RecentlyAdded,
-                    )
-                    Movies -> getMoviesWatchlistUseCase.getLocalWatchlist(
-                        limit = WATCHLIST_SECTION_LIMIT,
-                        sort = Sorting.RecentlyAdded,
-                    )
+                    Media -> {
+                        getWatchlistUseCase.getLocalWatchlist(
+                            limit = WATCHLIST_SECTION_LIMIT,
+                            sorting = Sorting.RecentlyAdded,
+                        )
+                    }
+                    Shows -> {
+                        getShowsWatchlistUseCase.getLocalWatchlist(
+                            limit = WATCHLIST_SECTION_LIMIT,
+                            sort = Sorting.RecentlyAdded,
+                        )
+                    }
+                    Movies -> {
+                        getMoviesWatchlistUseCase.getLocalWatchlist(
+                            limit = WATCHLIST_SECTION_LIMIT,
+                            sort = Sorting.RecentlyAdded,
+                        )
+                    }
                 }
 
                 if (localItems.isNotEmpty()) {
@@ -165,24 +171,30 @@ internal class ListsWatchlistViewModel(
 
                 itemsState.update {
                     when (filterState.value.mode) {
-                        Media -> getWatchlistUseCase.getRemoteWatchlist(
-                            page = 1,
-                            limit = WATCHLIST_SECTION_LIMIT,
-                            filters = filterState.value,
-                            sorting = Sorting.RecentlyAdded,
-                        )
-                        Shows -> getShowsWatchlistUseCase.getRemoteWatchlist(
-                            page = 1,
-                            limit = WATCHLIST_SECTION_LIMIT,
-                            filters = filterState.value,
-                            sorting = Sorting.RecentlyAdded,
-                        )
-                        Movies -> getMoviesWatchlistUseCase.getRemoteWatchlist(
-                            page = 1,
-                            limit = WATCHLIST_SECTION_LIMIT,
-                            filters = filterState.value,
-                            sorting = Sorting.RecentlyAdded,
-                        )
+                        Media -> {
+                            getWatchlistUseCase.getRemoteWatchlist(
+                                page = 1,
+                                limit = WATCHLIST_SECTION_LIMIT,
+                                filters = filterState.value,
+                                sorting = Sorting.RecentlyAdded,
+                            )
+                        }
+                        Shows -> {
+                            getShowsWatchlistUseCase.getRemoteWatchlist(
+                                page = 1,
+                                limit = WATCHLIST_SECTION_LIMIT,
+                                filters = filterState.value,
+                                sorting = Sorting.RecentlyAdded,
+                            )
+                        }
+                        Movies -> {
+                            getMoviesWatchlistUseCase.getRemoteWatchlist(
+                                page = 1,
+                                limit = WATCHLIST_SECTION_LIMIT,
+                                filters = filterState.value,
+                                sorting = Sorting.RecentlyAdded,
+                            )
+                        }
                     }
                 }
             } catch (error: Exception) {

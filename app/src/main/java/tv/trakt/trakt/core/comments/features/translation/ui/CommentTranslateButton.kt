@@ -123,10 +123,14 @@ internal fun CommentTranslateButton(
 private fun downloadingLabel(translation: Downloading): String {
     val progress = translation.progress
     return when (translation.type) {
-        CommentTranslationDownload.Language -> stringResource(R.string.text_comment_translation_downloading)
-        CommentTranslationDownload.AiModel -> when (progress) {
-            null -> stringResource(R.string.text_comment_translation_downloading_ai)
-            else -> stringResource(R.string.text_comment_translation_downloading_ai_progress, progress)
+        CommentTranslationDownload.Language -> {
+            stringResource(R.string.text_comment_translation_downloading)
+        }
+        CommentTranslationDownload.AiModel -> {
+            when (progress) {
+                null -> stringResource(R.string.text_comment_translation_downloading_ai)
+                else -> stringResource(R.string.text_comment_translation_downloading_ai_progress, progress)
+            }
         }
     }
 }

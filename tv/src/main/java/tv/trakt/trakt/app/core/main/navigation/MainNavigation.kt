@@ -16,21 +16,29 @@ internal fun NavController.navigateToMainDestination(
     isSignedIn: Boolean,
 ) {
     when (destination) {
-        HomeDestination -> navigateToHome()
-
-        SearchDestination -> when {
-            isSignedIn -> navigateToSearch()
-            else -> navigateToAuth()
+        HomeDestination -> {
+            navigateToHome()
         }
 
-        DiscoverDestination -> when {
-            isSignedIn -> navigateToDiscover()
-            else -> navigateToAuth()
+        SearchDestination -> {
+            when {
+                isSignedIn -> navigateToSearch()
+                else -> navigateToAuth()
+            }
         }
 
-        ListsDestination -> when {
-            isSignedIn -> navigateToLists()
-            else -> navigateToAuth()
+        DiscoverDestination -> {
+            when {
+                isSignedIn -> navigateToDiscover()
+                else -> navigateToAuth()
+            }
+        }
+
+        ListsDestination -> {
+            when {
+                isSignedIn -> navigateToLists()
+                else -> navigateToAuth()
+            }
         }
     }
 }

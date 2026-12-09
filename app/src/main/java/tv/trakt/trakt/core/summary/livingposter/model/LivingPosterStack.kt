@@ -312,11 +312,15 @@ internal fun LivingPoster.toStack(): ImmutableList<LivingPosterStackItem> {
             motion = motion?.takeIf { index in motionLayers },
         )
         val backgroundEffects = when (index) {
-            0 -> backdrop + listOfNotNull(steam) + onBackground.mapIndexed { position, effect ->
-                toEffectItem(effect, key = "background-${effect.kind.value}-$position", shift = backgroundShift)
+            0 -> {
+                backdrop + listOfNotNull(steam) + onBackground.mapIndexed { position, effect ->
+                    toEffectItem(effect, key = "background-${effect.kind.value}-$position", shift = backgroundShift)
+                }
             }
 
-            else -> emptyList()
+            else -> {
+                emptyList()
+            }
         }
 
         (if (index == behindIndex) behind else emptyList()) +

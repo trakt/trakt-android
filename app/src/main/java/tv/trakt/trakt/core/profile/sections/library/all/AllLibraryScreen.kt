@@ -242,29 +242,33 @@ private fun ContentList(
             key = { it.key },
         ) { item ->
             when (item) {
-                is EpisodeItem -> AllLibraryEpisodeView(
-                    item = item,
-                    enabled = !loading,
-                    onClick = { onClick(item) },
-                    modifier = Modifier
-                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                        .animateItem(
-                            fadeInSpec = null,
-                            fadeOutSpec = null,
-                        ),
-                )
+                is EpisodeItem -> {
+                    AllLibraryEpisodeView(
+                        item = item,
+                        enabled = !loading,
+                        onClick = { onClick(item) },
+                        modifier = Modifier
+                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                            .animateItem(
+                                fadeInSpec = null,
+                                fadeOutSpec = null,
+                            ),
+                    )
+                }
 
-                is MovieItem -> AllLibraryMovieView(
-                    item = item,
-                    enabled = !loading,
-                    onClick = { onClick(item) },
-                    modifier = Modifier
-                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                        .animateItem(
-                            fadeInSpec = null,
-                            fadeOutSpec = null,
-                        ),
-                )
+                is MovieItem -> {
+                    AllLibraryMovieView(
+                        item = item,
+                        enabled = !loading,
+                        onClick = { onClick(item) },
+                        modifier = Modifier
+                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                            .animateItem(
+                                fadeInSpec = null,
+                                fadeOutSpec = null,
+                            ),
+                    )
+                }
             }
         }
 

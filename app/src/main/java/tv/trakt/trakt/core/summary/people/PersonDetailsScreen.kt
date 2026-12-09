@@ -485,20 +485,24 @@ private fun DetailsRow(
     val age = remember(person) { person?.ageInYears(nowLocalDay()) }
 
     val trailingFact = when (val death = person?.death) {
-        null -> PersonFact(
-            label = stringResource(R.string.header_age),
-            value = age?.toString() ?: "-",
-        )
+        null -> {
+            PersonFact(
+                label = stringResource(R.string.header_age),
+                value = age?.toString() ?: "-",
+            )
+        }
 
-        else -> PersonFact(
-            label = stringResource(R.string.header_date_of_death),
-            value = death.format(dateFormat).capitalize().let {
-                when (age) {
-                    null -> it
-                    else -> "$it ($age)"
-                }
-            },
-        )
+        else -> {
+            PersonFact(
+                label = stringResource(R.string.header_date_of_death),
+                value = death.format(dateFormat).capitalize().let {
+                    when (age) {
+                        null -> it
+                        else -> "$it ($age)"
+                    }
+                },
+            )
+        }
     }
 
     val heightFact = person?.heightCm?.let { heightCm ->

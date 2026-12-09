@@ -91,25 +91,35 @@ private fun RecommendedPerson.roleLineRes(): Int {
     val one = watchedCount == 1
     val acted = Acting in watchedRoles
     return when {
-        Directing in watchedRoles && acted -> when {
-            one -> R.string.text_recommendation_person_watched_directing_acting_one
-            else -> R.string.text_recommendation_person_watched_directing_acting_other
+        Directing in watchedRoles && acted -> {
+            when {
+                one -> R.string.text_recommendation_person_watched_directing_acting_one
+                else -> R.string.text_recommendation_person_watched_directing_acting_other
+            }
         }
-        Directing in watchedRoles -> when {
-            one -> R.string.text_recommendation_person_watched_directing_one
-            else -> R.string.text_recommendation_person_watched_directing_other
+        Directing in watchedRoles -> {
+            when {
+                one -> R.string.text_recommendation_person_watched_directing_one
+                else -> R.string.text_recommendation_person_watched_directing_other
+            }
         }
-        Making in watchedRoles && acted -> when {
-            one -> R.string.text_recommendation_person_watched_making_acting_one
-            else -> R.string.text_recommendation_person_watched_making_acting_other
+        Making in watchedRoles && acted -> {
+            when {
+                one -> R.string.text_recommendation_person_watched_making_acting_one
+                else -> R.string.text_recommendation_person_watched_making_acting_other
+            }
         }
-        Making in watchedRoles -> when {
-            one -> R.string.text_recommendation_person_watched_making_one
-            else -> R.string.text_recommendation_person_watched_making_other
+        Making in watchedRoles -> {
+            when {
+                one -> R.string.text_recommendation_person_watched_making_one
+                else -> R.string.text_recommendation_person_watched_making_other
+            }
         }
-        else -> when {
-            one -> R.string.text_recommendation_person_watched_acting_one
-            else -> R.string.text_recommendation_person_watched_acting_other
+        else -> {
+            when {
+                one -> R.string.text_recommendation_person_watched_acting_one
+                else -> R.string.text_recommendation_person_watched_acting_other
+            }
         }
     }
 }

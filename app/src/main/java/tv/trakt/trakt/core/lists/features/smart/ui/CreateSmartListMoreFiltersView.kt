@@ -273,11 +273,15 @@ private fun SearchFilterField(
     val active = values.isNotEmpty()
     val labels = values.map { token ->
         when {
-            token.startsWith(EXCLUSION_PREFIX) -> stringResource(
-                R.string.option_text_excluded,
-                token.removePrefix(EXCLUSION_PREFIX).toSearchValueLabel(),
-            )
-            else -> token.toSearchValueLabel()
+            token.startsWith(EXCLUSION_PREFIX) -> {
+                stringResource(
+                    R.string.option_text_excluded,
+                    token.removePrefix(EXCLUSION_PREFIX).toSearchValueLabel(),
+                )
+            }
+            else -> {
+                token.toSearchValueLabel()
+            }
         }
     }
 
@@ -317,10 +321,14 @@ private fun LanguageFilters(
     }
     val languageValues = remember(filters.languages, languages, allOption) {
         when (val selected = filters.languages) {
-            null -> persistentListOf(allOption)
-            else -> selected.map { code ->
-                DropdownOption<String?>(code, languages.firstOrNull { it.code == code }?.name ?: code)
-            }.toImmutableList()
+            null -> {
+                persistentListOf(allOption)
+            }
+            else -> {
+                selected.map { code ->
+                    DropdownOption<String?>(code, languages.firstOrNull { it.code == code }?.name ?: code)
+                }.toImmutableList()
+            }
         }
     }
 
@@ -778,13 +786,6 @@ private fun SmartListFilters.withMoreRating(
     }
 }
 
-@Preview(
-    name = "Dark",
-    showBackground = true,
-    backgroundColor = 0xFF151418,
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    heightDp = 2000,
-)
 // @Preview(
 //    name = "Light",
 //    showBackground = true,
@@ -792,6 +793,13 @@ private fun SmartListFilters.withMoreRating(
 //    uiMode = Configuration.UI_MODE_NIGHT_NO,
 //    heightDp = 2000,
 // )
+@Preview(
+    name = "Dark",
+    showBackground = true,
+    backgroundColor = 0xFF151418,
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    heightDp = 2000,
+)
 @Composable
 private fun Preview() {
     TraktThemePreview {

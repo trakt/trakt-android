@@ -258,12 +258,18 @@ internal class CheckInService : Service() {
             val showId = serviceData.extraId?.toTraktId()
 
             hasTrivia = when (serviceData.mediaType) {
-                MediaType.Movie -> getTriviaUseCase.getTrivia(movieId, MediaType.Movie).facts.isNotEmpty()
-                MediaType.Episode if showId != null -> getTriviaUseCase.getTrivia(
-                    showId,
-                    MediaType.Show,
-                ).facts.isNotEmpty()
-                else -> false
+                MediaType.Movie -> {
+                    getTriviaUseCase.getTrivia(movieId, MediaType.Movie).facts.isNotEmpty()
+                }
+                MediaType.Episode if showId != null -> {
+                    getTriviaUseCase.getTrivia(
+                        showId,
+                        MediaType.Show,
+                    ).facts.isNotEmpty()
+                }
+                else -> {
+                    false
+                }
             }
         } catch (error: Exception) {
             // Trivia check failed, log the error but continue without trivia.

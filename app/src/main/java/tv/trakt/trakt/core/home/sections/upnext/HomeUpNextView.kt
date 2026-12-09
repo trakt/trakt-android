@@ -99,10 +99,14 @@ internal fun HomeUpNextView(
                 return@HomeUpNextContent
             }
             when (it) {
-                is UpNextShow -> it.progress.nextEpisode?.let { episode ->
-                    onEpisodeClick(it.show.ids.trakt, episode)
+                is UpNextShow -> {
+                    it.progress.nextEpisode?.let { episode ->
+                        onEpisodeClick(it.show.ids.trakt, episode)
+                    }
                 }
-                is UpNextMovie -> onMovieClick(it.movie.ids.trakt)
+                is UpNextMovie -> {
+                    onMovieClick(it.movie.ids.trakt)
+                }
             }
         },
         onLongClick = {
@@ -125,11 +129,15 @@ internal fun HomeUpNextView(
         onDismiss = { contextSheet = null },
         onAddWatched = {
             when (it) {
-                is UpNextShow -> dateSheet = it
-                is UpNextMovie -> viewModel.loadData(
-                    resetScroll = false,
-                    ignoreErrors = false,
-                )
+                is UpNextShow -> {
+                    dateSheet = it
+                }
+                is UpNextMovie -> {
+                    viewModel.loadData(
+                        resetScroll = false,
+                        ignoreErrors = false,
+                    )
+                }
             }
         },
         onDropped = {

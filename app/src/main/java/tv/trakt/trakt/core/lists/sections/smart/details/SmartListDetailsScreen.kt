@@ -377,42 +377,46 @@ private fun ContentList(
             key = { item -> item.key },
         ) { item ->
             when (item) {
-                is ShowItem -> ListDetailsShowView(
-                    show = item.show,
-                    showUserRating = null,
-                    enabled = !loading,
-                    watched = collectionState.isWatched(item.id, item.type, item.show.airedEpisodes),
-                    watching = collectionState.isWatching(item.id, item.type, item.show.airedEpisodes),
-                    watchlist = collectionState.isWatchlist(item.id, item.type),
-                    showIcon = true,
-                    sorting = Sorting.Default,
-                    onClick = { onClick(item) },
-                    onLongClick = { onLongClick(item) },
-                    modifier = Modifier
-                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                        .animateItem(
-                            fadeInSpec = null,
-                            fadeOutSpec = null,
-                        ),
-                )
+                is ShowItem -> {
+                    ListDetailsShowView(
+                        show = item.show,
+                        showUserRating = null,
+                        enabled = !loading,
+                        watched = collectionState.isWatched(item.id, item.type, item.show.airedEpisodes),
+                        watching = collectionState.isWatching(item.id, item.type, item.show.airedEpisodes),
+                        watchlist = collectionState.isWatchlist(item.id, item.type),
+                        showIcon = true,
+                        sorting = Sorting.Default,
+                        onClick = { onClick(item) },
+                        onLongClick = { onLongClick(item) },
+                        modifier = Modifier
+                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                            .animateItem(
+                                fadeInSpec = null,
+                                fadeOutSpec = null,
+                            ),
+                    )
+                }
 
-                is MovieItem -> ListDetailsMovieView(
-                    movie = item.movie,
-                    movieUserRating = null,
-                    enabled = !loading,
-                    watched = collectionState.isWatched(item.id, item.type, null),
-                    watchlist = collectionState.isWatchlist(item.id, item.type),
-                    showIcon = true,
-                    sorting = Sorting.Default,
-                    onClick = { onClick(item) },
-                    onLongClick = { onLongClick(item) },
-                    modifier = Modifier
-                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                        .animateItem(
-                            fadeInSpec = null,
-                            fadeOutSpec = null,
-                        ),
-                )
+                is MovieItem -> {
+                    ListDetailsMovieView(
+                        movie = item.movie,
+                        movieUserRating = null,
+                        enabled = !loading,
+                        watched = collectionState.isWatched(item.id, item.type, null),
+                        watchlist = collectionState.isWatchlist(item.id, item.type),
+                        showIcon = true,
+                        sorting = Sorting.Default,
+                        onClick = { onClick(item) },
+                        onLongClick = { onLongClick(item) },
+                        modifier = Modifier
+                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                            .animateItem(
+                                fadeInSpec = null,
+                                fadeOutSpec = null,
+                            ),
+                    )
+                }
             }
         }
 

@@ -252,15 +252,21 @@ internal class AllDiscoverViewModel(
             ).map(::toDiscoverItem)
         }
         return when (filter.mode) {
-            Media -> getDiscoverMediaUseCase.getMedia(
-                section = destination.source,
-                page = page,
-                limit = DEFAULT_ALL_LIMIT,
-                skipLocal = true,
-                filters = filter,
-            )
-            Shows -> fetchShows(page = page, filter = filter)
-            Movies -> fetchMovies(page = page, filter = filter)
+            Media -> {
+                getDiscoverMediaUseCase.getMedia(
+                    section = destination.source,
+                    page = page,
+                    limit = DEFAULT_ALL_LIMIT,
+                    skipLocal = true,
+                    filters = filter,
+                )
+            }
+            Shows -> {
+                fetchShows(page = page, filter = filter)
+            }
+            Movies -> {
+                fetchMovies(page = page, filter = filter)
+            }
         }
     }
 

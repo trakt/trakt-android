@@ -35,17 +35,23 @@ internal class GetMediaCreditsUseCase(
         val portraits = featureFlagsUseCase.isEnabled(FeatureFlag.CharacterPortraits)
 
         val castCrew = when (source) {
-            is CreditsSource.Movie -> moviesSource.getCastCrew(source.movieId)
-            is CreditsSource.Show -> showsSource.getCastCrew(
-                showId = source.showId,
-                guestStars = true,
-            )
-            is CreditsSource.Episode -> episodesSource.getCastCrew(
-                showId = source.showId,
-                season = source.season,
-                episode = source.episode,
-                guestStars = true,
-            )
+            is CreditsSource.Movie -> {
+                moviesSource.getCastCrew(source.movieId)
+            }
+            is CreditsSource.Show -> {
+                showsSource.getCastCrew(
+                    showId = source.showId,
+                    guestStars = true,
+                )
+            }
+            is CreditsSource.Episode -> {
+                episodesSource.getCastCrew(
+                    showId = source.showId,
+                    season = source.season,
+                    episode = source.episode,
+                    guestStars = true,
+                )
+            }
         }
 
         // Episode counts are only meaningful across a whole show.

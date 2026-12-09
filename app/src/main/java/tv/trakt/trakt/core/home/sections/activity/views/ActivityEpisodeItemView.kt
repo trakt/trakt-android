@@ -58,9 +58,13 @@ internal fun ActivityEpisodeItemView(
         onClick = onClick,
         onLongClick = onLongClick,
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl()
-            else -> item.episode.images?.getScreenshotUrl()
-                .withFallback(item.show.images?.getFanartUrl())
+            item.episode.isSpoilerHidden() -> {
+                item.show.images?.getFanartUrl()
+            }
+            else -> {
+                item.episode.images?.getScreenshotUrl()
+                    .withFallback(item.show.images?.getFanartUrl())
+            }
         },
         cardContent = {
             val isPast = remember(item.activityAt) {
@@ -139,16 +143,20 @@ internal fun ActivityEpisodeItemView(
                 }
 
                 when {
-                    onRateClick != null -> ActivityRateButton(
-                        rating = itemRating,
-                        onRateClick = onRateClick,
-                        modifier = Modifier.padding(start = 12.dp),
-                    )
+                    onRateClick != null -> {
+                        ActivityRateButton(
+                            rating = itemRating,
+                            onRateClick = onRateClick,
+                            modifier = Modifier.padding(start = 12.dp),
+                        )
+                    }
 
-                    itemRating != null -> ActivityItemRating(
-                        rating = itemRating,
-                        modifier = Modifier.padding(start = 16.dp),
-                    )
+                    itemRating != null -> {
+                        ActivityItemRating(
+                            rating = itemRating,
+                            modifier = Modifier.padding(start = 16.dp),
+                        )
+                    }
                 }
             }
         },

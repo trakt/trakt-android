@@ -31,39 +31,47 @@ internal fun SearchGridItem(
     onUserClick: (User) -> Unit = {},
 ) {
     when (item) {
-        is SearchItem.Show -> SearchShowGridItem(
-            item = item,
-            filter = filter,
-            watched = watched,
-            watching = watching,
-            watchlist = watchlist,
-            onShowClick = onShowClick,
-            onShowLongClick = onShowLongClick,
-            modifier = modifier,
-        )
+        is SearchItem.Show -> {
+            SearchShowGridItem(
+                item = item,
+                filter = filter,
+                watched = watched,
+                watching = watching,
+                watchlist = watchlist,
+                onShowClick = onShowClick,
+                onShowLongClick = onShowLongClick,
+                modifier = modifier,
+            )
+        }
 
-        is SearchItem.Movie -> SearchMovieGridItem(
-            item = item,
-            filter = filter,
-            watched = watched,
-            watching = watching,
-            watchlist = watchlist,
-            onMovieClick = onMovieClick,
-            onMovieLongClick = onMovieLongClick,
-            modifier = modifier,
-        )
+        is SearchItem.Movie -> {
+            SearchMovieGridItem(
+                item = item,
+                filter = filter,
+                watched = watched,
+                watching = watching,
+                watchlist = watchlist,
+                onMovieClick = onMovieClick,
+                onMovieLongClick = onMovieLongClick,
+                modifier = modifier,
+            )
+        }
 
-        is SearchItem.Person -> SearchPersonGridItem(
-            item = item,
-            onPersonClick = onPersonClick,
-            modifier = modifier,
-        )
+        is SearchItem.Person -> {
+            SearchPersonGridItem(
+                item = item,
+                onPersonClick = onPersonClick,
+                modifier = modifier,
+            )
+        }
 
-        is SearchItem.List -> SearchListGridItem(
-            item = item,
-            onListClick = onListClick,
-            onUserClick = onUserClick,
-            modifier = modifier,
-        )
+        is SearchItem.List -> {
+            SearchListGridItem(
+                item = item,
+                onListClick = onListClick,
+                onUserClick = onUserClick,
+                modifier = modifier,
+            )
+        }
     }
 }

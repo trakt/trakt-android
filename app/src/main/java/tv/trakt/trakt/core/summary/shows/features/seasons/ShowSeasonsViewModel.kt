@@ -104,18 +104,22 @@ internal class ShowSeasonsViewModel(
                 val authenticated = sessionManager.isAuthenticated()
 
                 val watched = when {
-                    !authenticated -> null
+                    !authenticated -> {
+                        null
+                    }
 
-                    else -> when {
-                        loadUserProgressUseCase.isShowsLoaded() -> {
-                            loadUserProgressUseCase.loadLocalShows()
-                        }
+                    else -> {
+                        when {
+                            loadUserProgressUseCase.isShowsLoaded() -> {
+                                loadUserProgressUseCase.loadLocalShows()
+                            }
 
-                        else -> {
-                            loadUserProgressUseCase.loadShowsProgress()
+                            else -> {
+                                loadUserProgressUseCase.loadShowsProgress()
+                            }
+                        }.firstOrNull {
+                            it.showId == show.ids.trakt
                         }
-                    }.firstOrNull {
-                        it.showId == show.ids.trakt
                     }
                 }
 
@@ -176,19 +180,23 @@ internal class ShowSeasonsViewModel(
                 }
 
                 val progress = when {
-                    authenticated -> when {
-                        loadUserProgressUseCase.isShowsLoaded() -> {
-                            loadUserProgressUseCase.loadLocalShows()
-                        }
+                    authenticated -> {
+                        when {
+                            loadUserProgressUseCase.isShowsLoaded() -> {
+                                loadUserProgressUseCase.loadLocalShows()
+                            }
 
-                        else -> {
-                            loadUserProgressUseCase.loadShowsProgress()
+                            else -> {
+                                loadUserProgressUseCase.loadShowsProgress()
+                            }
+                        }.firstOrNull {
+                            it.showId == show.ids.trakt
                         }
-                    }.firstOrNull {
-                        it.showId == show.ids.trakt
                     }
 
-                    else -> null
+                    else -> {
+                        null
+                    }
                 }
 
                 val episodes = getSeasonsUseCase.getSeasonEpisodes(

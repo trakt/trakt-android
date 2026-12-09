@@ -129,10 +129,16 @@ internal fun ShowEpisodesList(
                         watched = item.isWatched,
                         highlighted = isHighlighted,
                         containerImageUrl = when {
-                            !isReleased -> show?.images?.getFanartUrl()
-                            spoilersHidden && !item.isWatched -> show?.images?.getFanartUrl()
-                            else -> item.episode.images?.getScreenshotUrl()
-                                .withFallback(show?.images?.getFanartUrl())
+                            !isReleased -> {
+                                show?.images?.getFanartUrl()
+                            }
+                            spoilersHidden && !item.isWatched -> {
+                                show?.images?.getFanartUrl()
+                            }
+                            else -> {
+                                item.episode.images?.getScreenshotUrl()
+                                    .withFallback(show?.images?.getFanartUrl())
+                            }
                         },
                         onClick = { onEpisodeClick(item) },
                         onLongClick = {

@@ -139,22 +139,28 @@ private fun WidgetBody(
             )
 
             when {
-                state.error -> Text(
-                    text = context.getString(R.string.error_text_unexpected_error_short),
-                    style = WidgetTheme.textStyles.message,
-                    maxLines = 3,
-                )
+                state.error -> {
+                    Text(
+                        text = context.getString(R.string.error_text_unexpected_error_short),
+                        style = WidgetTheme.textStyles.message,
+                        maxLines = 3,
+                    )
+                }
 
-                state.days.isEmpty() -> Text(
-                    text = context.getString(R.string.about_feature_description_calendar),
-                    style = WidgetTheme.textStyles.message,
-                    maxLines = 3,
-                )
+                state.days.isEmpty() -> {
+                    Text(
+                        text = context.getString(R.string.about_feature_description_calendar),
+                        style = WidgetTheme.textStyles.message,
+                        maxLines = 3,
+                    )
+                }
 
-                else -> DaysListView(
-                    days = state.days,
-                    cardWidth = cardWidth,
-                )
+                else -> {
+                    DaysListView(
+                        days = state.days,
+                        cardWidth = cardWidth,
+                    )
+                }
             }
         }
     }

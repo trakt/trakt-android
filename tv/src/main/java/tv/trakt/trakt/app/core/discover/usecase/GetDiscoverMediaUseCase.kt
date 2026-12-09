@@ -29,23 +29,29 @@ internal class GetDiscoverMediaUseCase(
         page: Int = 1,
     ): ImmutableList<DiscoverItem> {
         val items = when (section) {
-            DiscoverMediaSection.Trending -> remoteSource.getTrending(
-                page = page,
-                limit = limit,
-                filters = GlobalFilter.Default,
-            ).mapNotNull { DiscoverItem.fromDto(it) }
+            DiscoverMediaSection.Trending -> {
+                remoteSource.getTrending(
+                    page = page,
+                    limit = limit,
+                    filters = GlobalFilter.Default,
+                ).mapNotNull { DiscoverItem.fromDto(it) }
+            }
 
-            DiscoverMediaSection.Popular -> remoteSource.getPopular(
-                page = page,
-                limit = limit,
-                filters = GlobalFilter.Default.copy(years = popularYear().let { it to it }),
-            ).mapIndexed { index, dto -> DiscoverItem.fromDto(dto = dto, rank = index + 1) }
+            DiscoverMediaSection.Popular -> {
+                remoteSource.getPopular(
+                    page = page,
+                    limit = limit,
+                    filters = GlobalFilter.Default.copy(years = popularYear().let { it to it }),
+                ).mapIndexed { index, dto -> DiscoverItem.fromDto(dto = dto, rank = index + 1) }
+            }
 
-            DiscoverMediaSection.Anticipated -> remoteSource.getAnticipated(
-                page = page,
-                limit = limit,
-                filters = GlobalFilter.Default,
-            ).mapNotNull { DiscoverItem.fromDto(it) }
+            DiscoverMediaSection.Anticipated -> {
+                remoteSource.getAnticipated(
+                    page = page,
+                    limit = limit,
+                    filters = GlobalFilter.Default,
+                ).mapNotNull { DiscoverItem.fromDto(it) }
+            }
         }
 
         return items

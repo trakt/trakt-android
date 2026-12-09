@@ -20,17 +20,23 @@ internal class GetTriviaUseCase(
     ): Trivia {
         val locale = AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.US
         val response = when (mediaType) {
-            MediaType.Movie -> v3MediaInsightsApi.getMovieTrivia(
-                movieId = mediaId,
-                locale = locale,
-            )
+            MediaType.Movie -> {
+                v3MediaInsightsApi.getMovieTrivia(
+                    movieId = mediaId,
+                    locale = locale,
+                )
+            }
 
-            MediaType.Show -> v3MediaInsightsApi.getShowTrivia(
-                showId = mediaId,
-                locale = locale,
-            )
+            MediaType.Show -> {
+                v3MediaInsightsApi.getShowTrivia(
+                    showId = mediaId,
+                    locale = locale,
+                )
+            }
 
-            MediaType.Season, MediaType.Episode -> error("Trivia is not available for $mediaType")
+            MediaType.Season, MediaType.Episode -> {
+                error("Trivia is not available for $mediaType")
+            }
         }
 
         val summary = response.summary.orEmpty()

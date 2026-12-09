@@ -53,11 +53,15 @@ internal class GetUpNextUseCase(
         val movies = getRemoteMovies(page, limit)
 
         val items = when {
-            sorting.isDefault -> when (sorting.order) {
-                SortOrder.Asc -> (shows + movies).sortedBy { it.sortKey }
-                SortOrder.Desc -> (shows + movies).sortedByDescending { it.sortKey }
+            sorting.isDefault -> {
+                when (sorting.order) {
+                    SortOrder.Asc -> (shows + movies).sortedBy { it.sortKey }
+                    SortOrder.Desc -> (shows + movies).sortedByDescending { it.sortKey }
+                }
             }
-            else -> interleaveUpNext(shows, movies, sorting)
+            else -> {
+                interleaveUpNext(shows, movies, sorting)
+            }
         }
 
         return items
@@ -164,12 +168,16 @@ internal class GetUpNextUseCase(
 
 private fun UpNextItem.localized(titles: LocalizedTitles): UpNextItem {
     return when (this) {
-        is UpNextShow -> copy(
-            show = titles.show(show),
-            progress = progress.copy(
-                nextEpisode = progress.nextEpisode?.let(titles::episode),
-            ),
-        )
-        is UpNextMovie -> copy(movie = titles.movie(movie))
+        is UpNextShow -> {
+            copy(
+                show = titles.show(show),
+                progress = progress.copy(
+                    nextEpisode = progress.nextEpisode?.let(titles::episode),
+                ),
+            )
+        }
+        is UpNextMovie -> {
+            copy(movie = titles.movie(movie))
+        }
     }
 }

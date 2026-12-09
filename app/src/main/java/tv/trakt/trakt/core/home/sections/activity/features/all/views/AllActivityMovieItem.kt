@@ -93,11 +93,15 @@ internal fun AllActivityMovieItem(
                     )
                     Text(
                         text = when (dateFormat) {
-                            null -> item.activityAt.toLocal().relativePastDateString()
-                            else -> if (item.activityAt.isTraktUnknown()) {
-                                stringResource(R.string.button_text_mark_as_watched_unknown_date)
-                            } else {
-                                item.activityAt.toLocal().format(dateFormat)
+                            null -> {
+                                item.activityAt.toLocal().relativePastDateString()
+                            }
+                            else -> {
+                                if (item.activityAt.isTraktUnknown()) {
+                                    stringResource(R.string.button_text_mark_as_watched_unknown_date)
+                                } else {
+                                    item.activityAt.toLocal().format(dateFormat)
+                                }
                             }
                         },
                         color = TraktTheme.colors.textPrimary,
@@ -113,15 +117,19 @@ internal fun AllActivityMovieItem(
                     modifier = Modifier.padding(start = 12.dp),
                 ) {
                     when {
-                        onRateClick != null -> ActivityRateButton(
-                            rating = itemRating,
-                            onRateClick = onRateClick,
-                            modifier = Modifier.offset(x = 4.dp, y = 4.dp),
-                        )
+                        onRateClick != null -> {
+                            ActivityRateButton(
+                                rating = itemRating,
+                                onRateClick = onRateClick,
+                                modifier = Modifier.offset(x = 4.dp, y = 4.dp),
+                            )
+                        }
 
-                        rating != null -> ActivityItemRating(
-                            rating = rating,
-                        )
+                        rating != null -> {
+                            ActivityItemRating(
+                                rating = rating,
+                            )
+                        }
                     }
 
                     item.user?.let { user ->

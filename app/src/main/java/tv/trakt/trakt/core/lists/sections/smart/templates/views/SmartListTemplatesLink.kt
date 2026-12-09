@@ -142,10 +142,14 @@ private fun previewTemplates(
     withPosters: Boolean,
 ): ImmutableList<SmartListTemplate> {
     val images = when {
-        withPosters -> Images(
-            posters = persistentListOf("https://trakt.tv/images/posters/000/000/001/thumb/1.jpg"),
-        )
-        else -> Images()
+        withPosters -> {
+            Images(
+                posters = persistentListOf("https://trakt.tv/images/posters/000/000/001/thumb/1.jpg"),
+            )
+        }
+        else -> {
+            Images()
+        }
     }
     return List(count) { index ->
         SmartListTemplate(

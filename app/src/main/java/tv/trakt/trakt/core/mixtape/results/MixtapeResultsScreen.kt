@@ -149,29 +149,39 @@ private fun MixtapeResultsContent(
     ) {
         val current = state.current
         when {
-            state.loading -> FilmProgressIndicator()
-            state.error != null && state.slots.isEmpty() -> ErrorResults(
-                onRetryClick = onRetryClick,
-                onChangePicksClick = onChangePicksClick,
-            )
-            state.isEmpty -> EmptyResults(onChangePicksClick = onChangePicksClick)
-            state.isDone || current == null -> MixtapeDone(
-                state = state,
-                onSavedToClick = onSavedToClick,
-                onFindMoreClick = onFindMoreClick,
-                onChangePicksClick = onChangePicksClick,
-                onStartOverClick = onStartOverClick,
-                onCloseClick = onCloseClick,
-            )
-            else -> MixtapeDeck(
-                state = state,
-                current = current,
-                onKeep = onKeep,
-                onSkip = onSkip,
-                onOpen = onOpen,
-                onSwipeHintShown = onSwipeHintShown,
-                onBackClick = onCloseClick,
-            )
+            state.loading -> {
+                FilmProgressIndicator()
+            }
+            state.error != null && state.slots.isEmpty() -> {
+                ErrorResults(
+                    onRetryClick = onRetryClick,
+                    onChangePicksClick = onChangePicksClick,
+                )
+            }
+            state.isEmpty -> {
+                EmptyResults(onChangePicksClick = onChangePicksClick)
+            }
+            state.isDone || current == null -> {
+                MixtapeDone(
+                    state = state,
+                    onSavedToClick = onSavedToClick,
+                    onFindMoreClick = onFindMoreClick,
+                    onChangePicksClick = onChangePicksClick,
+                    onStartOverClick = onStartOverClick,
+                    onCloseClick = onCloseClick,
+                )
+            }
+            else -> {
+                MixtapeDeck(
+                    state = state,
+                    current = current,
+                    onKeep = onKeep,
+                    onSkip = onSkip,
+                    onOpen = onOpen,
+                    onSwipeHintShown = onSwipeHintShown,
+                    onBackClick = onCloseClick,
+                )
+            }
         }
     }
 }

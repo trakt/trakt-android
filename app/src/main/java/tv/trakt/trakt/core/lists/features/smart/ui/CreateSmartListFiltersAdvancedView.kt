@@ -267,18 +267,22 @@ private fun StatusFilter(
 ) {
     val statusValues: List<DropdownOption<MediaStatus?>> =
         when (val statuses = state.filters.statuses) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> statuses.mapNotNull { slug ->
-                MediaStatus.fromSlug(slug)?.let {
+            null -> {
+                listOf(
                     DropdownOption(
-                        raw = it,
-                        displayString = stringResource(it.displayStringRes),
-                    )
+                        raw = null,
+                        displayString = stringResource(R.string.option_text_all),
+                    ),
+                )
+            }
+            else -> {
+                statuses.mapNotNull { slug ->
+                    MediaStatus.fromSlug(slug)?.let {
+                        DropdownOption(
+                            raw = it,
+                            displayString = stringResource(it.displayStringRes),
+                        )
+                    }
                 }
             }
         }
@@ -327,17 +331,21 @@ private fun GenreFilter(
 ) {
     val genresValues: List<DropdownOption<MediaGenre?>> =
         when (val genres = state.filters.genres) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> genres.map {
-                DropdownOption(
-                    raw = it,
-                    displayString = stringResource(it.displayStringRes),
+            null -> {
+                listOf(
+                    DropdownOption(
+                        raw = null,
+                        displayString = stringResource(R.string.option_text_all),
+                    ),
                 )
+            }
+            else -> {
+                genres.map {
+                    DropdownOption(
+                        raw = it,
+                        displayString = stringResource(it.displayStringRes),
+                    )
+                }
             }
         }
 
@@ -420,18 +428,22 @@ private fun CertificationFilter(
 ) {
     val certificationValues: List<DropdownOption<Certification?>> =
         when (val certifications = state.filters.certifications) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> certifications.mapNotNull { slug ->
-                Certification.entries.find { it.slug == slug }?.let {
+            null -> {
+                listOf(
                     DropdownOption(
-                        raw = it,
-                        displayString = stringResource(it.displayStringRes),
-                    )
+                        raw = null,
+                        displayString = stringResource(R.string.option_text_all),
+                    ),
+                )
+            }
+            else -> {
+                certifications.mapNotNull { slug ->
+                    Certification.entries.find { it.slug == slug }?.let {
+                        DropdownOption(
+                            raw = it,
+                            displayString = stringResource(it.displayStringRes),
+                        )
+                    }
                 }
             }
         }
@@ -495,17 +507,21 @@ private fun RegionFilter(
 ) {
     val regionValues: List<DropdownOption<String?>> =
         when (val countries = state.filters.countries) {
-            null -> listOf(
-                DropdownOption(
-                    raw = null,
-                    displayString = stringResource(R.string.option_text_all),
-                ),
-            )
-            else -> countries.map { code ->
-                DropdownOption(
-                    raw = code,
-                    displayString = countryLocale(code).displayCountry,
+            null -> {
+                listOf(
+                    DropdownOption(
+                        raw = null,
+                        displayString = stringResource(R.string.option_text_all),
+                    ),
                 )
+            }
+            else -> {
+                countries.map { code ->
+                    DropdownOption(
+                        raw = code,
+                        displayString = countryLocale(code).displayCountry,
+                    )
+                }
             }
         }
 

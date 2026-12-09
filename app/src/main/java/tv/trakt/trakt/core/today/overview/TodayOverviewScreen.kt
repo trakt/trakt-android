@@ -303,57 +303,63 @@ private fun TodayOverviewContent(
                 }
 
                 when (state.grouping) {
-                    TodayGrouping.Time -> overview.feedSections.forEachIndexed { index, section ->
-                        item(key = "section-${section.key}") {
-                            TodayFeedSectionHeading(
-                                section = section,
-                                today = state.now.toLocalDate(),
-                                modifier = bodyModifier.padding(
-                                    top = if (index == 0) 6.dp else 16.dp,
-                                    bottom = 4.dp,
-                                ),
-                            )
+                    TodayGrouping.Time -> {
+                        overview.feedSections.forEachIndexed { index, section ->
+                            item(key = "section-${section.key}") {
+                                TodayFeedSectionHeading(
+                                    section = section,
+                                    today = state.now.toLocalDate(),
+                                    modifier = bodyModifier.padding(
+                                        top = if (index == 0) 6.dp else 16.dp,
+                                        bottom = 4.dp,
+                                    ),
+                                )
+                            }
+                            items(
+                                items = section.entries,
+                                key = { "feed-${it.key}" },
+                            ) { entry ->
+                                TodayFeedEntry(
+                                    entry = entry,
+                                    isWatchedToo = entry.media.key in state.watchedKeys,
+                                    onMediaClick = onMediaClick,
+                                    onUserClick = onUserClick,
+                                    modifier = bodyModifier.padding(vertical = 6.dp),
+                                )
+                            }
                         }
-                        items(
-                            items = section.entries,
-                            key = { "feed-${it.key}" },
-                        ) { entry ->
-                            TodayFeedEntry(
-                                entry = entry,
-                                isWatchedToo = entry.media.key in state.watchedKeys,
-                                onMediaClick = onMediaClick,
+                    }
+
+                    TodayGrouping.Title -> {
+                        gridItems(
+                            items = overview.titles,
+                            key = { it.key },
+                            modifier = bodyModifier,
+                        ) { story, width ->
+                            TodayTitleTile(
+                                story = story,
+                                isWatchedToo = story.key in state.watchedKeys,
+                                width = width,
+                                onClick = { onTitleClick(story) },
                                 onUserClick = onUserClick,
-                                modifier = bodyModifier.padding(vertical = 6.dp),
                             )
                         }
                     }
 
-                    TodayGrouping.Title -> gridItems(
-                        items = overview.titles,
-                        key = { it.key },
-                        modifier = bodyModifier,
-                    ) { story, width ->
-                        TodayTitleTile(
-                            story = story,
-                            isWatchedToo = story.key in state.watchedKeys,
-                            width = width,
-                            onClick = { onTitleClick(story) },
-                            onUserClick = onUserClick,
-                        )
-                    }
-
-                    TodayGrouping.Person -> gridItems(
-                        items = overview.personGroups,
-                        key = { it.key },
-                        modifier = bodyModifier,
-                    ) { group, width ->
-                        TodayPersonTile(
-                            group = group,
-                            isWatchedToo = group.latest?.media?.key in state.watchedKeys,
-                            width = width,
-                            onClick = { onPersonClick(group) },
-                            onUserClick = onUserClick,
-                        )
+                    TodayGrouping.Person -> {
+                        gridItems(
+                            items = overview.personGroups,
+                            key = { it.key },
+                            modifier = bodyModifier,
+                        ) { group, width ->
+                            TodayPersonTile(
+                                group = group,
+                                isWatchedToo = group.latest?.media?.key in state.watchedKeys,
+                                width = width,
+                                onClick = { onPersonClick(group) },
+                                onUserClick = onUserClick,
+                            )
+                        }
                     }
                 }
             }
@@ -444,23 +450,27 @@ private fun LazyListScope.skeletonItems(
         )
     }
     when (grouping) {
-        TodayGrouping.Time -> items(
-            count = CARD_SKELETON_COUNT,
-            key = { "skeleton-feed-$it" },
-        ) {
-            PanelMediaSkeletonCard(
-                modifier = modifier.padding(vertical = 6.dp),
-            )
+        TodayGrouping.Time -> {
+            items(
+                count = CARD_SKELETON_COUNT,
+                key = { "skeleton-feed-$it" },
+            ) {
+                PanelMediaSkeletonCard(
+                    modifier = modifier.padding(vertical = 6.dp),
+                )
+            }
         }
-        TodayGrouping.Title, TodayGrouping.Person -> gridItems(
-            items = (0 until CARD_SKELETON_COUNT).map { it.toString() },
-            key = { "skeleton-card-$it" },
-            modifier = modifier,
-        ) { _, width ->
-            TodayTileSkeleton(
-                width = width,
-                isTitle = grouping == TodayGrouping.Title,
-            )
+        TodayGrouping.Title, TodayGrouping.Person -> {
+            gridItems(
+                items = (0 until CARD_SKELETON_COUNT).map { it.toString() },
+                key = { "skeleton-card-$it" },
+                modifier = modifier,
+            ) { _, width ->
+                TodayTileSkeleton(
+                    width = width,
+                    isTitle = grouping == TodayGrouping.Title,
+                )
+            }
         }
     }
 }

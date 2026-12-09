@@ -18,21 +18,27 @@ internal enum class SegmentPosition {
 
 internal fun SegmentPosition.shape(): Shape =
     when (this) {
-        SegmentPosition.Top -> RoundedCornerShape(
-            topStart = SegmentCornerLarge,
-            topEnd = SegmentCornerLarge,
-            bottomStart = SegmentCornerSmall,
-            bottomEnd = SegmentCornerSmall,
-        )
+        SegmentPosition.Top -> {
+            RoundedCornerShape(
+                topStart = SegmentCornerLarge,
+                topEnd = SegmentCornerLarge,
+                bottomStart = SegmentCornerSmall,
+                bottomEnd = SegmentCornerSmall,
+            )
+        }
 
-        SegmentPosition.Middle -> RoundedCornerShape(SegmentCornerSmall)
+        SegmentPosition.Middle -> {
+            RoundedCornerShape(SegmentCornerSmall)
+        }
 
-        SegmentPosition.Bottom -> RoundedCornerShape(
-            topStart = SegmentCornerSmall,
-            topEnd = SegmentCornerSmall,
-            bottomStart = SegmentCornerLarge,
-            bottomEnd = SegmentCornerLarge,
-        )
+        SegmentPosition.Bottom -> {
+            RoundedCornerShape(
+                topStart = SegmentCornerSmall,
+                topEnd = SegmentCornerSmall,
+                bottomStart = SegmentCornerLarge,
+                bottomEnd = SegmentCornerLarge,
+            )
+        }
     }
 
 internal fun leadingSegmentShape(): Shape =

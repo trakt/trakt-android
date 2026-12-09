@@ -67,13 +67,19 @@ internal fun StreamingSimpleFilter(
     val preset = selection.availability?.firstOrNull()
     val services = selection.services.orEmpty()
     val value: DropdownOption<StreamingChoice?> = when {
-        preset != null -> DropdownOption(StreamingChoice.Preset(preset), stringResource(preset.displayStringRes))
-        services.isNotEmpty() -> DropdownOption(
-            raw = StreamingChoice.Services(options?.brandOf(services)?.slugs ?: services),
-            displayString = options?.brandOf(services)?.name
-                ?: services.joinToString(", ") { options?.nameOf(it) ?: it },
-        )
-        else -> allOption
+        preset != null -> {
+            DropdownOption(StreamingChoice.Preset(preset), stringResource(preset.displayStringRes))
+        }
+        services.isNotEmpty() -> {
+            DropdownOption(
+                raw = StreamingChoice.Services(options?.brandOf(services)?.slugs ?: services),
+                displayString = options?.brandOf(services)?.name
+                    ?: services.joinToString(", ") { options?.nameOf(it) ?: it },
+            )
+        }
+        else -> {
+            allOption
+        }
     }
 
     DropdownView(

@@ -62,15 +62,21 @@ internal class UserProfileListsViewModel(
                 itemsState.update {
                     val pagination = Pagination(page = 1, limit = LISTS_SECTION_LIMIT)
                     when (filterState.value) {
-                        Personal -> getListsUseCase.getPersonalLists(
-                            userId = userId,
-                            pagination = pagination,
-                        )
-                        Collaborations -> getListsUseCase.getCollaborationLists(
-                            userId,
-                            pagination = pagination,
-                        )
-                        Liked, Smart -> EmptyImmutableList
+                        Personal -> {
+                            getListsUseCase.getPersonalLists(
+                                userId = userId,
+                                pagination = pagination,
+                            )
+                        }
+                        Collaborations -> {
+                            getListsUseCase.getCollaborationLists(
+                                userId,
+                                pagination = pagination,
+                            )
+                        }
+                        Liked, Smart -> {
+                            EmptyImmutableList
+                        }
                     }
                 }
             } catch (error: Exception) {

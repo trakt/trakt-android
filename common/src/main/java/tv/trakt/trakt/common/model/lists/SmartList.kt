@@ -591,13 +591,19 @@ internal fun formatFloatRange(
     val max = range.getOrNull(1)
 
     return when {
-        min != null && max != null -> resources.getString(
-            R.string.list_summary_range_between,
-            min.toString(),
-            max.toString(),
-        )
-        min != null -> resources.getString(R.string.list_summary_range_from, min.toString())
-        else -> null
+        min != null && max != null -> {
+            resources.getString(
+                R.string.list_summary_range_between,
+                min.toString(),
+                max.toString(),
+            )
+        }
+        min != null -> {
+            resources.getString(R.string.list_summary_range_from, min.toString())
+        }
+        else -> {
+            null
+        }
     }
 }
 
@@ -611,17 +617,21 @@ internal fun formatVotesRange(
     val max = range.getOrNull(1)
 
     return when {
-        max == null || max >= SMART_LIST_OPEN_VOTES_CEILING -> resources.getString(
-            R.string.list_summary_votes_from,
-            min.thousandsFormat(locale, significantDigits = 2),
-            source,
-        )
-        else -> resources.getString(
-            R.string.list_summary_votes_between,
-            min.thousandsFormat(locale, significantDigits = 2),
-            max.thousandsFormat(locale, significantDigits = 2),
-            source,
-        )
+        max == null || max >= SMART_LIST_OPEN_VOTES_CEILING -> {
+            resources.getString(
+                R.string.list_summary_votes_from,
+                min.thousandsFormat(locale, significantDigits = 2),
+                source,
+            )
+        }
+        else -> {
+            resources.getString(
+                R.string.list_summary_votes_between,
+                min.thousandsFormat(locale, significantDigits = 2),
+                max.thousandsFormat(locale, significantDigits = 2),
+                source,
+            )
+        }
     }
 }
 
@@ -636,18 +646,24 @@ internal fun formatPercentRange(
     val percentFormat = NumberFormat.getPercentInstance(locale)
 
     return when {
-        min != null && max != null -> resources.getString(
-            R.string.list_summary_range_labeled_between,
-            label,
-            percentFormat.format(min / 100.0),
-            percentFormat.format(max / 100.0),
-        )
-        min != null -> resources.getString(
-            R.string.list_summary_range_labeled_from,
-            label,
-            percentFormat.format(min / 100.0),
-        )
-        else -> null
+        min != null && max != null -> {
+            resources.getString(
+                R.string.list_summary_range_labeled_between,
+                label,
+                percentFormat.format(min / 100.0),
+                percentFormat.format(max / 100.0),
+            )
+        }
+        min != null -> {
+            resources.getString(
+                R.string.list_summary_range_labeled_from,
+                label,
+                percentFormat.format(min / 100.0),
+            )
+        }
+        else -> {
+            null
+        }
     }
 }
 

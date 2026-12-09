@@ -184,51 +184,67 @@ class ManageListsViewModel(
 
     private suspend fun addItem(list: CustomListMinimal) {
         when (target) {
-            is MovieTarget -> addListItemUseCase.addMovie(
-                listId = list.id,
-                ownerId = list.ownerId,
-                movie = target.movie,
-            )
-            is ShowTarget -> addListItemUseCase.addShow(
-                listId = list.id,
-                ownerId = list.ownerId,
-                show = target.show,
-            )
-            is SeasonTarget -> addListItemUseCase.addSeason(
-                listId = list.id,
-                ownerId = list.ownerId,
-                seasonId = target.id,
-            )
-            is EpisodeTarget -> addListItemUseCase.addEpisode(
-                listId = list.id,
-                ownerId = list.ownerId,
-                episodeId = target.id,
-            )
+            is MovieTarget -> {
+                addListItemUseCase.addMovie(
+                    listId = list.id,
+                    ownerId = list.ownerId,
+                    movie = target.movie,
+                )
+            }
+            is ShowTarget -> {
+                addListItemUseCase.addShow(
+                    listId = list.id,
+                    ownerId = list.ownerId,
+                    show = target.show,
+                )
+            }
+            is SeasonTarget -> {
+                addListItemUseCase.addSeason(
+                    listId = list.id,
+                    ownerId = list.ownerId,
+                    seasonId = target.id,
+                )
+            }
+            is EpisodeTarget -> {
+                addListItemUseCase.addEpisode(
+                    listId = list.id,
+                    ownerId = list.ownerId,
+                    episodeId = target.id,
+                )
+            }
         }
     }
 
     private suspend fun removeItem(list: CustomListMinimal) {
         when (target) {
-            is MovieTarget -> removeListItemUseCase.removeMovie(
-                listId = list.id,
-                ownerId = list.ownerId,
-                movieId = target.id,
-            )
-            is ShowTarget -> removeListItemUseCase.removeShow(
-                listId = list.id,
-                ownerId = list.ownerId,
-                showId = target.id,
-            )
-            is SeasonTarget -> removeListItemUseCase.removeSeason(
-                listId = list.id,
-                ownerId = list.ownerId,
-                seasonId = target.id,
-            )
-            is EpisodeTarget -> removeListItemUseCase.removeEpisode(
-                listId = list.id,
-                ownerId = list.ownerId,
-                episodeId = target.id,
-            )
+            is MovieTarget -> {
+                removeListItemUseCase.removeMovie(
+                    listId = list.id,
+                    ownerId = list.ownerId,
+                    movieId = target.id,
+                )
+            }
+            is ShowTarget -> {
+                removeListItemUseCase.removeShow(
+                    listId = list.id,
+                    ownerId = list.ownerId,
+                    showId = target.id,
+                )
+            }
+            is SeasonTarget -> {
+                removeListItemUseCase.removeSeason(
+                    listId = list.id,
+                    ownerId = list.ownerId,
+                    seasonId = target.id,
+                )
+            }
+            is EpisodeTarget -> {
+                removeListItemUseCase.removeEpisode(
+                    listId = list.id,
+                    ownerId = list.ownerId,
+                    episodeId = target.id,
+                )
+            }
         }
     }
 

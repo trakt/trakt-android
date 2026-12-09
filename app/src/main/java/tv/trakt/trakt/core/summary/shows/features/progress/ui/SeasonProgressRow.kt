@@ -84,12 +84,16 @@ internal fun SeasonProgressRow(
                 .padding(bottom = 4.dp),
         ) {
             val chevronOffset = when {
-                loading -> 1.dp
-                else -> lerp(
-                    start = ChevronSize * CHEVRON_END_INSET,
-                    stop = ChevronSize * CHEVRON_ROTATED_END_INSET,
-                    fraction = caretRotation / 90F,
-                )
+                loading -> {
+                    1.dp
+                }
+                else -> {
+                    lerp(
+                        start = ChevronSize * CHEVRON_END_INSET,
+                        stop = ChevronSize * CHEVRON_ROTATED_END_INSET,
+                        fraction = caretRotation / 90F,
+                    )
+                }
             }
 
             Row(
@@ -131,19 +135,23 @@ internal fun SeasonProgressRow(
                         .offset(x = chevronOffset),
                 ) {
                     when {
-                        loading -> FilmProgressIndicator(
-                            size = 12.dp,
-                            color = TraktTheme.colors.textSecondary,
-                        )
-                        else -> Icon(
-                            painter = painterResource(R.drawable.ic_chevron_right),
-                            tint = when {
-                                season.isComplete -> TraktTheme.colors.textPrimary
-                                else -> TraktTheme.colors.textSecondary
-                            },
-                            contentDescription = null,
-                            modifier = Modifier.rotate(caretRotation),
-                        )
+                        loading -> {
+                            FilmProgressIndicator(
+                                size = 12.dp,
+                                color = TraktTheme.colors.textSecondary,
+                            )
+                        }
+                        else -> {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_chevron_right),
+                                tint = when {
+                                    season.isComplete -> TraktTheme.colors.textPrimary
+                                    else -> TraktTheme.colors.textSecondary
+                                },
+                                contentDescription = null,
+                                modifier = Modifier.rotate(caretRotation),
+                            )
+                        }
                     }
                 }
             }

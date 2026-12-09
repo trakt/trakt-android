@@ -78,12 +78,16 @@ private fun SingleInputContent(
             state = nameInputState,
             containerColor = Color.Transparent,
             lineLimits = when {
-                multiline -> TextFieldLineLimits.MultiLine(
-                    minHeightInLines = 5,
-                    maxHeightInLines = 10,
-                )
+                multiline -> {
+                    TextFieldLineLimits.MultiLine(
+                        minHeightInLines = 5,
+                        maxHeightInLines = 10,
+                    )
+                }
 
-                else -> TextFieldLineLimits.SingleLine
+                else -> {
+                    TextFieldLineLimits.SingleLine
+                }
             },
             type = type,
             modifier = Modifier.fillMaxWidth(),

@@ -352,12 +352,16 @@ private fun ContentLoadingList(
     ) {
         items(count = 6) {
             when (filter) {
-                Ratings -> EpisodeSkeletonCard()
-                Comments -> CommentSkeletonCard(
-                    modifier = Modifier
-                        .height(TraktTheme.size.commentCardSize)
-                        .aspectRatio(HorizontalImageAspectRatio),
-                )
+                Ratings -> {
+                    EpisodeSkeletonCard()
+                }
+                Comments -> {
+                    CommentSkeletonCard(
+                        modifier = Modifier
+                            .height(TraktTheme.size.commentCardSize)
+                            .aspectRatio(HorizontalImageAspectRatio),
+                    )
+                }
             }
         }
     }

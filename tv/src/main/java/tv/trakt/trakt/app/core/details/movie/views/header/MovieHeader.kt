@@ -138,20 +138,24 @@ internal fun MovieHeader(
                     },
             ) {
                 when {
-                    movieCollection.isHistory -> PosterChip(
-                        text = when {
-                            movieCollection.historyCount > 1 -> {
-                                "${stringResource(R.string.tag_text_watched)} • ${movieCollection.historyCount}"
-                            }
-                            else -> {
-                                stringResource(R.string.tag_text_watched)
-                            }
-                        },
-                        icon = painterResource(R.drawable.ic_check_double),
-                    )
-                    else -> PosterChip(
-                        text = "${stringResource(R.string.header_post_credits)} • $creditsCount",
-                    )
+                    movieCollection.isHistory -> {
+                        PosterChip(
+                            text = when {
+                                movieCollection.historyCount > 1 -> {
+                                    "${stringResource(R.string.tag_text_watched)} • ${movieCollection.historyCount}"
+                                }
+                                else -> {
+                                    stringResource(R.string.tag_text_watched)
+                                }
+                            },
+                            icon = painterResource(R.drawable.ic_check_double),
+                        )
+                    }
+                    else -> {
+                        PosterChip(
+                            text = "${stringResource(R.string.header_post_credits)} • $creditsCount",
+                        )
+                    }
                 }
             }
         }

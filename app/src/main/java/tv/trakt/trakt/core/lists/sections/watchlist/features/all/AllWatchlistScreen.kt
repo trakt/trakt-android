@@ -233,11 +233,15 @@ internal fun AllWatchlistScreen(
         onDateSelected = { date ->
             dateSheet?.let {
                 when (it) {
-                    is ShowItem -> Unit
-                    is MovieItem -> viewModel.addMovieToHistory(
-                        movieId = it.id,
-                        customDate = date,
-                    )
+                    is ShowItem -> {
+                        Unit
+                    }
+                    is MovieItem -> {
+                        viewModel.addMovieToHistory(
+                            movieId = it.id,
+                            customDate = date,
+                        )
+                    }
                 }
             }
         },
@@ -525,42 +529,46 @@ private fun ContentList(
                 key = { it.key },
             ) { item ->
                 when (item) {
-                    is ShowItem -> AllWatchlistShowView(
-                        item = item,
-                        sorting = listSorting,
-                        enabled = !loading,
-                        watched = collection.isWatched(item.id, Show, item.airedEpisodes),
-                        watching = collection.isWatching(item.id, Show, item.airedEpisodes),
-                        recommendedBy = recommendedBy[item.key],
-                        onClick = { onClick(item) },
-                        onLongClick = { onLongClick(item) },
-                        onSharedByClick = { recommendedBy[item.key]?.let(onSharedByClick) },
-                        modifier = Modifier
-                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                            .animateItem(
-                                fadeInSpec = null,
-                                fadeOutSpec = null,
-                            ),
-                    )
+                    is ShowItem -> {
+                        AllWatchlistShowView(
+                            item = item,
+                            sorting = listSorting,
+                            enabled = !loading,
+                            watched = collection.isWatched(item.id, Show, item.airedEpisodes),
+                            watching = collection.isWatching(item.id, Show, item.airedEpisodes),
+                            recommendedBy = recommendedBy[item.key],
+                            onClick = { onClick(item) },
+                            onLongClick = { onLongClick(item) },
+                            onSharedByClick = { recommendedBy[item.key]?.let(onSharedByClick) },
+                            modifier = Modifier
+                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                .animateItem(
+                                    fadeInSpec = null,
+                                    fadeOutSpec = null,
+                                ),
+                        )
+                    }
 
-                    is MovieItem -> AllWatchlistMovieView(
-                        item = item,
-                        sorting = listSorting,
-                        enabled = !loading,
-                        watched = collection.isWatched(item.id, Movie, null),
-                        recommendedBy = recommendedBy[item.key],
-                        onClick = { onClick(item) },
-                        onLongClick = { onLongClick(item) },
-                        onSharedByClick = { recommendedBy[item.key]?.let(onSharedByClick) },
-                        onCheckClick = { onCheckClick(item) },
-                        onCheckLongClick = { onCheckLongClick(item) },
-                        modifier = Modifier
-                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                            .animateItem(
-                                fadeInSpec = null,
-                                fadeOutSpec = null,
-                            ),
-                    )
+                    is MovieItem -> {
+                        AllWatchlistMovieView(
+                            item = item,
+                            sorting = listSorting,
+                            enabled = !loading,
+                            watched = collection.isWatched(item.id, Movie, null),
+                            recommendedBy = recommendedBy[item.key],
+                            onClick = { onClick(item) },
+                            onLongClick = { onLongClick(item) },
+                            onSharedByClick = { recommendedBy[item.key]?.let(onSharedByClick) },
+                            onCheckClick = { onCheckClick(item) },
+                            onCheckLongClick = { onCheckLongClick(item) },
+                            modifier = Modifier
+                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                .animateItem(
+                                    fadeInSpec = null,
+                                    fadeOutSpec = null,
+                                ),
+                        )
+                    }
                 }
             }
         }

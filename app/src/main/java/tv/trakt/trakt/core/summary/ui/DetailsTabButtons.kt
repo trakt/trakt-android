@@ -74,18 +74,24 @@ internal fun <T : DetailsTab> DetailsTabButtons(
                     disabledContainerColor = Color.Transparent,
                 ),
                 border = when {
-                    !enabled -> BorderStroke(
-                        width = 1.dp,
-                        color = TraktTheme.colors.chipContainer,
-                    )
-                    selectedMode == option -> BorderStroke(
-                        width = 0.dp,
-                        color = Color.Transparent,
-                    )
-                    else -> BorderStroke(
-                        width = 1.dp,
-                        color = TraktTheme.colors.chipContainer,
-                    )
+                    !enabled -> {
+                        BorderStroke(
+                            width = 1.dp,
+                            color = TraktTheme.colors.chipContainer,
+                        )
+                    }
+                    selectedMode == option -> {
+                        BorderStroke(
+                            width = 0.dp,
+                            color = Color.Transparent,
+                        )
+                    }
+                    else -> {
+                        BorderStroke(
+                            width = 1.dp,
+                            color = TraktTheme.colors.chipContainer,
+                        )
+                    }
                 },
                 shapes = when (index) {
                     0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()

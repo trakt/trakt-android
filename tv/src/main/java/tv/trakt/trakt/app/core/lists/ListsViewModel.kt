@@ -113,20 +113,26 @@ internal class ListsViewModel(
                 }
 
                 val items = when (modeState.value) {
-                    MediaMode.Media -> getMediaWatchlistUseCase.getItems(
-                        limit = LISTS_SECTION_LIMIT,
-                        sorting = Sorting.RecentlyAdded,
-                    )
+                    MediaMode.Media -> {
+                        getMediaWatchlistUseCase.getItems(
+                            limit = LISTS_SECTION_LIMIT,
+                            sorting = Sorting.RecentlyAdded,
+                        )
+                    }
 
-                    MediaMode.Shows -> getShowsWatchlistUseCase.getShows(
-                        limit = LISTS_SECTION_LIMIT,
-                        sorting = Sorting.RecentlyAdded,
-                    )
+                    MediaMode.Shows -> {
+                        getShowsWatchlistUseCase.getShows(
+                            limit = LISTS_SECTION_LIMIT,
+                            sorting = Sorting.RecentlyAdded,
+                        )
+                    }
 
-                    MediaMode.Movies -> getMoviesWatchlistUseCase.getMovies(
-                        limit = LISTS_SECTION_LIMIT,
-                        sorting = Sorting.RecentlyAdded,
-                    )
+                    MediaMode.Movies -> {
+                        getMoviesWatchlistUseCase.getMovies(
+                            limit = LISTS_SECTION_LIMIT,
+                            sorting = Sorting.RecentlyAdded,
+                        )
+                    }
                 }
 
                 watchlistState.update { items }

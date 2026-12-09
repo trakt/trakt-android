@@ -40,21 +40,27 @@ internal fun DiscoverItemCard(
         onClick = onClick,
         chipContent = {
             when (section) {
-                DiscoverMediaSection.Trending -> CountChip(
-                    iconRes = R.drawable.ic_person_double,
-                    iconSize = 12.dp,
-                    iconSpacing = 5.dp,
-                    count = item.count,
-                )
+                DiscoverMediaSection.Trending -> {
+                    CountChip(
+                        iconRes = R.drawable.ic_person_double,
+                        iconSize = 12.dp,
+                        iconSpacing = 5.dp,
+                        count = item.count,
+                    )
+                }
 
-                DiscoverMediaSection.Anticipated -> CountChip(
-                    iconRes = R.drawable.ic_bookmark_off,
-                    iconSize = 16.dp,
-                    iconSpacing = 2.dp,
-                    count = item.count,
-                )
+                DiscoverMediaSection.Anticipated -> {
+                    CountChip(
+                        iconRes = R.drawable.ic_bookmark_off,
+                        iconSize = 16.dp,
+                        iconSpacing = 2.dp,
+                        count = item.count,
+                    )
+                }
 
-                DiscoverMediaSection.Popular -> PopularChip(item)
+                DiscoverMediaSection.Popular -> {
+                    PopularChip(item)
+                }
             }
         },
         modifier = modifier,

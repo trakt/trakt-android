@@ -17,41 +17,57 @@ fun getFavoriteSorting(sort: Sorting?): Comparator<FavoriteItem> {
         return compareByDescending { it.listedAt }
     }
     return when (sort.type) {
-        Rank -> when (sort.order) {
-            Asc -> compareBy { it.rank }
-            Desc -> compareByDescending { it.rank }
+        Rank -> {
+            when (sort.order) {
+                Asc -> compareBy { it.rank }
+                Desc -> compareByDescending { it.rank }
+            }
         }
 
-        Added -> when (sort.order) {
-            Asc -> compareBy { it.listedAt }
-            Desc -> compareByDescending { it.listedAt }
+        Added -> {
+            when (sort.order) {
+                Asc -> compareBy { it.listedAt }
+                Desc -> compareByDescending { it.listedAt }
+            }
         }
 
-        Runtime -> when (sort.order) {
-            Asc -> compareBy { it.runtime }
-            Desc -> compareByDescending { it.runtime }
+        Runtime -> {
+            when (sort.order) {
+                Asc -> compareBy { it.runtime }
+                Desc -> compareByDescending { it.runtime }
+            }
         }
 
-        Released -> when (sort.order) {
-            Asc -> compareBy { it.released }
-            Desc -> compareByDescending { it.released }
+        Released -> {
+            when (sort.order) {
+                Asc -> compareBy { it.released }
+                Desc -> compareByDescending { it.released }
+            }
         }
 
-        Rating -> when (sort.order) {
-            Asc -> compareBy { it.rating.rating }
-            Desc -> compareByDescending { it.rating.rating }
+        Rating -> {
+            when (sort.order) {
+                Asc -> compareBy { it.rating.rating }
+                Desc -> compareByDescending { it.rating.rating }
+            }
         }
 
-        UserRating -> when (sort.order) {
-            Asc -> compareBy { it.userRating?.rating }
-            Desc -> compareByDescending { it.userRating?.rating }
+        UserRating -> {
+            when (sort.order) {
+                Asc -> compareBy { it.userRating?.rating }
+                Desc -> compareByDescending { it.userRating?.rating }
+            }
         }
 
-        Title -> when (sort.order) {
-            Asc -> compareBy { it.titleNormalized }
-            Desc -> compareByDescending { it.titleNormalized }
+        Title -> {
+            when (sort.order) {
+                Asc -> compareBy { it.titleNormalized }
+                Desc -> compareByDescending { it.titleNormalized }
+            }
         }
 
-        ForYou -> Comparator { _, _ -> 0 }
+        ForYou -> {
+            Comparator { _, _ -> 0 }
+        }
     }
 }

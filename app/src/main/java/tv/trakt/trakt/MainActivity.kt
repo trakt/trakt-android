@@ -165,18 +165,26 @@ internal class MainActivity : AppCompatActivity() {
 
                 enableEdgeToEdge(
                     navigationBarStyle = when {
-                        darkTheme -> SystemBarStyle.dark(scrim = Color.TRANSPARENT)
-                        else -> SystemBarStyle.light(
-                            scrim = Color.TRANSPARENT,
-                            darkScrim = Color.TRANSPARENT,
-                        )
+                        darkTheme -> {
+                            SystemBarStyle.dark(scrim = Color.TRANSPARENT)
+                        }
+                        else -> {
+                            SystemBarStyle.light(
+                                scrim = Color.TRANSPARENT,
+                                darkScrim = Color.TRANSPARENT,
+                            )
+                        }
                     },
                     statusBarStyle = when {
-                        darkTheme -> SystemBarStyle.dark(scrim = Color.TRANSPARENT)
-                        else -> SystemBarStyle.light(
-                            scrim = Color.TRANSPARENT,
-                            darkScrim = Color.TRANSPARENT,
-                        )
+                        darkTheme -> {
+                            SystemBarStyle.dark(scrim = Color.TRANSPARENT)
+                        }
+                        else -> {
+                            SystemBarStyle.light(
+                                scrim = Color.TRANSPARENT,
+                                darkScrim = Color.TRANSPARENT,
+                            )
+                        }
                     },
                 )
             }

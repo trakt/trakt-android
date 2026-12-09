@@ -544,17 +544,21 @@ internal class RichTextEditText(
         val blocks = lines.map { blockTypes.getOrElse(it) { Paragraph } }
 
         val style = when (start) {
-            end -> typingStyleAt(editable, start)
-            else -> (start until end)
-                .map { editable.styleAt(it) }
-                .reduce { shared, next ->
-                    RichStyle(
-                        bold = shared.bold && next.bold,
-                        italic = shared.italic && next.italic,
-                        spoiler = shared.spoiler && next.spoiler,
-                        href = shared.href?.takeIf { it == next.href },
-                    )
-                }
+            end -> {
+                typingStyleAt(editable, start)
+            }
+            else -> {
+                (start until end)
+                    .map { editable.styleAt(it) }
+                    .reduce { shared, next ->
+                        RichStyle(
+                            bold = shared.bold && next.bold,
+                            italic = shared.italic && next.italic,
+                            spoiler = shared.spoiler && next.spoiler,
+                            href = shared.href?.takeIf { it == next.href },
+                        )
+                    }
+            }
         }
 
         return RichToolbarState(

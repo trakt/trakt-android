@@ -165,17 +165,23 @@ private fun ShowsReleasesViewAllContent(
                                 )
 
                                 val subtitle = when {
-                                    item.isFullSeason -> stringResource(
-                                        R.string.text_season_number,
-                                        item.episode.season,
-                                    )
-                                    item.episodes.size > 1 -> stringResource(
-                                        R.string.episode_footer_season_episode_range,
-                                        item.episode.season,
-                                        item.episodes.first().number,
-                                        item.episodes.last().number,
-                                    )
-                                    else -> item.episode.seasonEpisodeString()
+                                    item.isFullSeason -> {
+                                        stringResource(
+                                            R.string.text_season_number,
+                                            item.episode.season,
+                                        )
+                                    }
+                                    item.episodes.size > 1 -> {
+                                        stringResource(
+                                            R.string.episode_footer_season_episode_range,
+                                            item.episode.season,
+                                            item.episodes.first().number,
+                                            item.episodes.last().number,
+                                        )
+                                    }
+                                    else -> {
+                                        item.episode.seasonEpisodeString()
+                                    }
                                 }
 
                                 Text(
