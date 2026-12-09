@@ -120,10 +120,23 @@ private fun GettingStartedView(
             .fillMaxWidth()
             .padding(bottom = 24.dp),
     ) {
-        TraktHeader(
-            title = stringResource(R.string.button_label_onboarding),
-            subtitle = stringResource(R.string.onboarding_set_first_steps_title),
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = spacedBy(8.dp),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_trakt_icon),
+                contentDescription = null,
+                tint = TraktTheme.colors.textPrimary,
+                modifier = Modifier
+                    .padding(top = 4.dp)
+                    .size(30.dp),
+            )
+            TraktHeader(
+                title = stringResource(R.string.button_label_onboarding),
+                subtitle = stringResource(R.string.onboarding_set_first_steps_title),
+            )
+        }
 
         GettingStartedProgressHeader(
             done = state.doneCount,
