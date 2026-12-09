@@ -101,6 +101,38 @@ internal class CompositeAnalytics(
         targets.forEach { it.logFollow(action) }
     }
 
+    override fun logGettingStartedStart(done: Int) {
+        targets.forEach { it.logGettingStartedStart(done) }
+    }
+
+    override fun logGettingStartedOpen(
+        done: Int,
+        total: Int,
+    ) {
+        targets.forEach { it.logGettingStartedOpen(done, total) }
+    }
+
+    override fun logGettingStartedSkip(
+        step: String,
+        action: String,
+    ) {
+        targets.forEach { it.logGettingStartedSkip(step, action) }
+    }
+
+    override fun logGettingStartedStep(
+        step: String,
+        source: String,
+    ) {
+        targets.forEach { it.logGettingStartedStep(step, source) }
+    }
+
+    override fun logGettingStartedEnd(
+        outcome: String,
+        skipped: Int,
+    ) {
+        targets.forEach { it.logGettingStartedEnd(outcome, skipped) }
+    }
+
     override fun logBlock(blocked: Boolean) {
         targets.forEach { it.logBlock(blocked) }
     }

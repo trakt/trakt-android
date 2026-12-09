@@ -38,6 +38,8 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.discover.navigation.DiscoverDestination
+import tv.trakt.trakt.core.gettingstarted.GettingStartedState
+import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedRing
 import tv.trakt.trakt.core.home.navigation.HomeDestination
 import tv.trakt.trakt.core.lists.navigation.ListsDestination
 import tv.trakt.trakt.core.main.MainSearchStateHolder
@@ -89,8 +91,10 @@ internal fun TraktMenuBar(
     enabled: Boolean = true,
     user: User? = null,
     searchState: MainSearchStateHolder,
+    gettingStarted: GettingStartedState = GettingStartedState(),
     onSelected: (NavigationItem) -> Unit = {},
     onProfileSelected: () -> Unit = {},
+    onGettingStartedClick: () -> Unit = {},
     onReselected: () -> Unit = {},
 ) {
     TraktMenuBarContent(
@@ -101,6 +105,8 @@ internal fun TraktMenuBar(
         stateHolder = searchState,
         onSelected = onSelected,
         onProfileClick = onProfileSelected,
+        gettingStarted = gettingStarted,
+        onGettingStartedClick = onGettingStartedClick,
         onReselected = onReselected,
     )
 }
@@ -114,6 +120,8 @@ private fun TraktMenuBarContent(
     user: User? = null,
     onSelected: (NavigationItem) -> Unit = {},
     onProfileClick: () -> Unit = {},
+    gettingStarted: GettingStartedState = GettingStartedState(),
+    onGettingStartedClick: () -> Unit = {},
     onReselected: () -> Unit = {},
 ) {
     val onItemClick: (NavigationItem) -> Unit = { item ->
@@ -152,6 +160,21 @@ private fun TraktMenuBarContent(
                     .floatingContainer(CircleShape)
                     .padding(horizontal = pillPadding),
             ) {
+                if (user != null && gettingStarted.visible) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .onClick(onClick = { if (enabled) onGettingStartedClick() }),
+                    ) {
+                        GettingStartedRing(
+                            done = gettingStarted.doneCount,
+                            total = gettingStarted.total,
+                        )
+                    }
+                }
+
                 items.forEach { item ->
                     NavigationTab(
                         icon = item.iconOn,

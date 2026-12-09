@@ -100,6 +100,38 @@ internal class DebugAnalytics(
         Timber.d("logFollow: action=%s", action)
     }
 
+    override fun logGettingStartedStart(done: Int) {
+        Timber.d("logGettingStartedStart: done=%d", done)
+    }
+
+    override fun logGettingStartedOpen(
+        done: Int,
+        total: Int,
+    ) {
+        Timber.d("logGettingStartedOpen: done=%d, total=%d", done, total)
+    }
+
+    override fun logGettingStartedSkip(
+        step: String,
+        action: String,
+    ) {
+        Timber.d("logGettingStartedSkip: step=%s, action=%s", step, action)
+    }
+
+    override fun logGettingStartedStep(
+        step: String,
+        source: String,
+    ) {
+        Timber.d("logGettingStartedStep: step=%s, source=%s", step, source)
+    }
+
+    override fun logGettingStartedEnd(
+        outcome: String,
+        skipped: Int,
+    ) {
+        Timber.d("logGettingStartedEnd: outcome=%s, skipped=%d", outcome, skipped)
+    }
+
     override fun logBlock(blocked: Boolean) {
         Timber.d("logBlock: blocked=%s", blocked)
     }
