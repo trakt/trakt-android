@@ -121,13 +121,14 @@ private fun GettingStartedView(
             .padding(bottom = 24.dp),
     ) {
         TraktHeader(
-            title = stringResource(R.string.getting_started_sheet_title),
-            subtitle = stringResource(R.string.getting_started_title),
+            title = stringResource(R.string.button_label_onboarding),
+            subtitle = stringResource(R.string.onboarding_set_first_steps_title),
         )
 
         GettingStartedProgressHeader(
             done = state.doneCount,
             total = state.total,
+            skipped = state.skippedCount,
         )
 
         var expandedStep by remember(state.firstOpenStep) { mutableStateOf(state.firstOpenStep) }
@@ -138,6 +139,8 @@ private fun GettingStartedView(
                 horizontal = 16.dp,
                 vertical = 14.dp,
             ),
+            modifier = Modifier
+                .padding(top = 6.dp),
         ) {
             state.steps.forEach { item ->
                 item {
@@ -159,6 +162,7 @@ private fun GettingStartedView(
 private fun GettingStartedProgressHeader(
     done: Int,
     total: Int,
+    skipped: Int,
 ) {
     Column(verticalArrangement = spacedBy(12.dp)) {
         Row(
@@ -170,7 +174,7 @@ private fun GettingStartedProgressHeader(
                 modifier = Modifier.weight(1F),
             ) {
                 Text(
-                    text = stringResource(R.string.getting_started_subtitle),
+                    text = stringResource(R.string.onboarding_set_first_steps_subtitle),
                     style = TraktTheme.typography.paragraphSmaller,
                     color = TraktTheme.colors.textPrimary,
                 )
@@ -203,7 +207,11 @@ private fun GettingStartedProgressHeader(
                         .fillMaxHeight()
                         .clip(RoundedCornerShape(100))
                         .background(
-                            if (index < done) TraktTheme.colors.accent else TraktTheme.colors.chipContainer,
+                            when {
+                                index < done -> TraktTheme.colors.accent
+                                index < done + skipped -> TraktTheme.colors.textSecondary
+                                else -> TraktTheme.colors.chipContainer
+                            },
                         ),
                 )
             }
@@ -267,7 +275,7 @@ private fun StepRow(
                     )
                     step.hint?.takeIf { !done }?.let {
                         Text(
-                            text = stringResource(if (skipped) R.string.getting_started_skipped else it),
+                            text = stringResource(if (skipped) R.string.onboarding_status_skipped else it),
                             style = TraktTheme.typography.paragraphSmaller,
                             color = TraktTheme.colors.textSecondary,
                             maxLines = 2,
@@ -285,7 +293,7 @@ private fun StepRow(
                 }
                 if (item.status == StepStatus.Skipped) {
                     Text(
-                        text = stringResource(R.string.getting_started_button_undo),
+                        text = stringResource(R.string.button_text_onboarding_undo),
                         style = TraktTheme.typography.buttonTertiary,
                         color = TraktTheme.colors.textSecondary,
                         modifier = Modifier.onClick(onClick = onUndoSkip),
@@ -305,7 +313,7 @@ private fun StepRow(
                         height = 36.dp,
                     )
                     Text(
-                        text = stringResource(R.string.getting_started_button_skip),
+                        text = stringResource(R.string.button_text_onboarding_skip),
                         style = TraktTheme.typography.buttonTertiary,
                         color = TraktTheme.colors.textSecondary,
                         modifier = Modifier.onClick(onClick = onSkip),

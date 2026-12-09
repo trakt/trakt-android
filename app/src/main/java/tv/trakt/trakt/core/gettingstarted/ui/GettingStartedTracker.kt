@@ -62,6 +62,7 @@ internal fun ColumnScope.GettingStartedTracker(
                 step = tracked,
                 done = state.doneCount,
                 total = state.total,
+                skipped = state.skippedCount,
                 onStopTracking = onStopTracking,
             )
         }
@@ -71,8 +72,8 @@ internal fun ColumnScope.GettingStartedTracker(
 @Composable
 private fun GettingStartedToast(toast: GettingStartedState.Toast) {
     val text = when {
-        toast.isComplete -> stringResource(R.string.getting_started_toast_done)
-        else -> stringResource(R.string.getting_started_toast_step, toast.done, toast.total)
+        toast.isComplete -> stringResource(R.string.onboarding_toast_done)
+        else -> stringResource(R.string.onboarding_toast_title, toast.done, toast.total)
     }
 
     Row(
@@ -84,7 +85,7 @@ private fun GettingStartedToast(toast: GettingStartedState.Toast) {
             .background(TraktTheme.colors.navigationContainer, containerShape)
             .padding(horizontal = 13.dp, vertical = 12.dp),
     ) {
-        GettingStartedRing(done = toast.done, total = toast.total)
+        GettingStartedRing(done = toast.done, total = toast.total, skipped = toast.skipped)
         Text(
             text = text,
             style = TraktTheme.typography.cardTitle,
@@ -98,6 +99,7 @@ private fun TrackerContent(
     step: GettingStartedStep,
     done: Int,
     total: Int,
+    skipped: Int,
     onStopTracking: () -> Unit,
 ) {
     Row(
@@ -114,13 +116,13 @@ private fun TrackerContent(
                 bottom = 8.dp,
             ),
     ) {
-        GettingStartedRing(done = done, total = total)
+        GettingStartedRing(done = done, total = total, skipped = skipped)
         Column(
             verticalArrangement = spacedBy(1.dp),
             modifier = Modifier.weight(1F),
         ) {
             Text(
-                text = stringResource(R.string.getting_started_progress, done, total),
+                text = stringResource(R.string.onboarding_progress_count, done, total),
                 style = TraktTheme.typography.meta,
                 color = TraktTheme.colors.textSecondary,
             )
@@ -149,8 +151,8 @@ private fun TrackerContent(
 private fun TrackerPreview() {
     TraktThemePreview {
         Column(verticalArrangement = spacedBy(8.dp), modifier = Modifier.padding(16.dp)) {
-            TrackerContent(step = GettingStartedStep.Rate, done = 2, total = 5, onStopTracking = {})
-            GettingStartedToast(toast = GettingStartedState.Toast(done = 3, total = 5))
+            TrackerContent(step = GettingStartedStep.Rate, done = 2, total = 5, skipped = 1, onStopTracking = {})
+            GettingStartedToast(toast = GettingStartedState.Toast(done = 3, total = 5, skipped = 1))
         }
     }
 }

@@ -15,6 +15,9 @@ internal data class GettingStartedState(
     val doneCount: Int
         get() = steps.count { it.status == StepStatus.Done }
 
+    val skippedCount: Int
+        get() = steps.count { it.status == StepStatus.Skipped }
+
     val total: Int
         get() = steps.size
 
@@ -31,6 +34,7 @@ internal data class GettingStartedState(
     data class Toast(
         val done: Int,
         val total: Int,
+        val skipped: Int = 0,
     ) {
         val isComplete: Boolean
             get() = done == total

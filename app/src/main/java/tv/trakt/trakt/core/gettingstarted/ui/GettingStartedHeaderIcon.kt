@@ -10,6 +10,7 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 internal data class GettingStartedHeader(
     val done: Int,
     val total: Int,
+    val skipped: Int,
     val onClick: () -> Unit,
 )
 
@@ -23,6 +24,7 @@ internal fun GettingStartedHeaderIcon(
     GettingStartedRing(
         done = header.done,
         total = header.total,
+        skipped = header.skipped,
         modifier = modifier.onClick(onClick = header.onClick),
     )
 }

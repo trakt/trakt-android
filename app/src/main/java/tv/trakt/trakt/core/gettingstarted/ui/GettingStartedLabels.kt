@@ -13,41 +13,41 @@ import tv.trakt.trakt.resources.R
 @get:StringRes
 internal val GettingStartedStep.title: Int
     get() = when (this) {
-        Account -> R.string.getting_started_step_account_title
-        Watchlist -> R.string.getting_started_step_watchlist_title
-        Watched -> R.string.getting_started_step_watched_title
-        Rate -> R.string.getting_started_step_rate_title
-        Follow -> R.string.getting_started_step_follow_title
+        Account -> R.string.onboarding_step_account_title
+        Watchlist -> R.string.onboarding_step_watchlist_title
+        Watched -> R.string.onboarding_step_watched_title
+        Rate -> R.string.onboarding_step_rate_title
+        Follow -> R.string.onboarding_step_follow_title
     }
 
 @get:StringRes
 internal val GettingStartedStep.hint: Int?
     get() = when (this) {
         Account -> null
-        Watchlist -> R.string.getting_started_step_watchlist_hint
-        Watched -> R.string.getting_started_step_watched_hint
-        Rate -> R.string.getting_started_step_rate_hint
-        Follow -> R.string.getting_started_step_follow_hint
+        Watchlist -> R.string.onboarding_step_watchlist_hint
+        Watched -> R.string.onboarding_step_watched_hint
+        Rate -> R.string.onboarding_step_rate_hint
+        Follow -> R.string.onboarding_step_follow_hint
     }
 
 @get:StringRes
 internal val GettingStartedStep.cta: Int?
     get() = when (this) {
         Account -> null
-        Watchlist -> R.string.getting_started_step_watchlist_cta
-        Watched -> R.string.getting_started_step_watched_cta
-        Rate -> R.string.getting_started_step_rate_cta
-        Follow -> R.string.getting_started_step_follow_cta
+        Watchlist -> R.string.onboarding_step_watchlist_cta
+        Watched -> R.string.onboarding_step_watched_cta
+        Rate -> R.string.onboarding_step_rate_cta
+        Follow -> R.string.onboarding_step_follow_cta
     }
 
 @get:StringRes
 internal val GettingStartedStep.objective: Int?
     get() = when (this) {
         Account -> null
-        Watchlist -> R.string.getting_started_step_watchlist_objective
-        Watched -> R.string.getting_started_step_watched_objective
-        Rate -> R.string.getting_started_step_rate_objective
-        Follow -> R.string.getting_started_step_follow_objective
+        Watchlist -> R.string.onboarding_step_watchlist_objective
+        Watched -> R.string.onboarding_step_watched_objective
+        Rate -> R.string.onboarding_step_rate_objective
+        Follow -> R.string.onboarding_step_follow_objective
     }
 
 @get:DrawableRes

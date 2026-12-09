@@ -188,7 +188,13 @@ internal class GettingStartedViewModel(
             }
 
             if (byAction && evaluation.newlyDone.isNotEmpty() && record.outcome != GettingStartedOutcome.Retire) {
-                showToast(Toast(done = record.doneCount, total = GettingStartedStep.entries.size))
+                showToast(
+                    Toast(
+                        done = record.doneCount,
+                        total = GettingStartedStep.entries.size,
+                        skipped = record.skippedCount,
+                    ),
+                )
             }
         } catch (error: Exception) {
             error.rethrowCancellation {

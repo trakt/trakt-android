@@ -404,6 +404,7 @@ private fun MainScreenContent(
         GettingStartedHeader(
             done = gettingStartedState.doneCount,
             total = gettingStartedState.total,
+            skipped = gettingStartedState.skippedCount,
             onClick = {
                 onGettingStartedOpen()
                 gettingStartedSheetVisible = true
