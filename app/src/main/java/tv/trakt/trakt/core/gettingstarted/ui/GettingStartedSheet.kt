@@ -2,12 +2,20 @@
 
 package tv.trakt.trakt.core.gettingstarted.ui
 
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SheetState
@@ -16,11 +24,19 @@ import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
@@ -30,11 +46,26 @@ import tv.trakt.trakt.common.model.GettingStartedStep
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState.StepItem
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState.StepStatus
+import tv.trakt.trakt.core.settings.ui.SettingsSegmentedGroup
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
+import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.theme.TraktTheme
+
+private val progressBarHeight = 6.dp
+private val stepIconBox = 28.dp
+
+private fun stepIconSize(
+    @DrawableRes icon: Int,
+): Dp {
+    return when (icon) {
+        R.drawable.ic_check -> 22.dp
+        R.drawable.ic_star_trakt_on, R.drawable.ic_following -> 24.dp
+        else -> 28.dp
+    }
+}
 
 @Composable
 internal fun GettingStartedSheet(
@@ -84,43 +115,98 @@ private fun GettingStartedView(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        verticalArrangement = spacedBy(16.dp),
+        verticalArrangement = spacedBy(20.dp),
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = 24.dp),
     ) {
-        Column(verticalArrangement = spacedBy(4.dp)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(12.dp),
+        TraktHeader(
+            title = stringResource(R.string.getting_started_sheet_title),
+            subtitle = stringResource(R.string.getting_started_title),
+        )
+
+        GettingStartedProgressHeader(
+            done = state.doneCount,
+            total = state.total,
+        )
+
+        var expandedStep by remember(state.firstOpenStep) { mutableStateOf(state.firstOpenStep) }
+
+        SettingsSegmentedGroup(
+            containerColor = TraktTheme.colors.dialogOnContainer,
+            itemPadding = PaddingValues(
+                horizontal = 16.dp,
+                vertical = 14.dp,
+            ),
+        ) {
+            state.steps.forEach { item ->
+                item {
+                    StepRow(
+                        item = item,
+                        expanded = item.step == expandedStep,
+                        onExpand = { expandedStep = item.step },
+                        onClick = { onStepClick(item.step) },
+                        onSkip = { onSkip(item.step) },
+                        onUndoSkip = { onUndoSkip(item.step) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GettingStartedProgressHeader(
+    done: Int,
+    total: Int,
+) {
+    Column(verticalArrangement = spacedBy(12.dp)) {
+        Row(
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = spacedBy(32.dp),
+        ) {
+            Column(
+                verticalArrangement = spacedBy(4.dp),
+                modifier = Modifier.weight(1F),
             ) {
-                GettingStartedRing(done = state.doneCount, total = state.total)
                 Text(
-                    text = stringResource(R.string.getting_started_title),
-                    style = TraktTheme.typography.heading5,
+                    text = stringResource(R.string.getting_started_subtitle),
+                    style = TraktTheme.typography.paragraphSmaller,
+                    color = TraktTheme.colors.textPrimary,
+                )
+            }
+            Row(verticalAlignment = Alignment.Bottom) {
+                Text(
+                    text = done.toString(),
+                    style = TraktTheme.typography.heading4,
                     color = TraktTheme.colors.textPrimary,
                 )
                 Text(
-                    text = stringResource(R.string.getting_started_progress, state.doneCount, state.total),
+                    text = " / $total",
                     style = TraktTheme.typography.meta,
                     color = TraktTheme.colors.textSecondary,
+                    modifier = Modifier.padding(bottom = 3.dp),
                 )
             }
-            Text(
-                text = stringResource(R.string.getting_started_subtitle),
-                style = TraktTheme.typography.paragraphSmaller,
-                color = TraktTheme.colors.textSecondary,
-            )
         }
 
-        state.steps.forEach { item ->
-            StepRow(
-                item = item,
-                focused = item.step == state.firstOpenStep,
-                onClick = { onStepClick(item.step) },
-                onSkip = { onSkip(item.step) },
-                onUndoSkip = { onUndoSkip(item.step) },
-            )
+        Row(
+            horizontalArrangement = spacedBy(4.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(progressBarHeight),
+        ) {
+            repeat(total) { index ->
+                Box(
+                    modifier = Modifier
+                        .weight(1F)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(100))
+                        .background(
+                            if (index < done) TraktTheme.colors.accent else TraktTheme.colors.chipContainer,
+                        ),
+                )
+            }
         }
     }
 }
@@ -128,69 +214,103 @@ private fun GettingStartedView(
 @Composable
 private fun StepRow(
     item: StepItem,
-    focused: Boolean,
+    expanded: Boolean,
+    onExpand: () -> Unit,
     onClick: () -> Unit,
     onSkip: () -> Unit,
     onUndoSkip: () -> Unit,
 ) {
     val step = item.step
     val done = item.status == StepStatus.Done
-    val contentColor = if (done) TraktTheme.colors.textSecondary else TraktTheme.colors.textPrimary
+    val skipped = item.status == StepStatus.Skipped
+    val contentColor = if (done || skipped) TraktTheme.colors.textSecondary else TraktTheme.colors.textPrimary
 
-    Column(verticalArrangement = spacedBy(10.dp)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = spacedBy(12.dp),
+    val iconRes = if (done) R.drawable.ic_check else step.icon
+    val expandable = item.status == StepStatus.Todo && step.cta != null
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(14.dp),
+        modifier = Modifier.onClick(enabled = expandable && !expanded, onClick = onExpand),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.size(stepIconBox),
         ) {
             Icon(
-                painter = painterResource(if (done) R.drawable.ic_check else step.icon),
+                painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = if (done) TraktTheme.colors.accent else contentColor,
-                modifier = Modifier.size(20.dp),
+                tint = if (done) TraktTheme.colors.textSecondary else contentColor,
+                modifier = Modifier.size(stepIconSize(iconRes)),
             )
-            Column(modifier = Modifier.weight(1F)) {
-                Text(
-                    text = stringResource(step.title),
-                    style = TraktTheme.typography.cardTitle,
-                    color = contentColor,
-                )
-                Text(
-                    text = stringResource(step.hint),
-                    style = TraktTheme.typography.cardSubtitle,
-                    color = TraktTheme.colors.textSecondary,
-                )
-            }
-            if (item.status == StepStatus.Skipped) {
-                Text(
-                    text = stringResource(R.string.getting_started_button_undo),
-                    style = TraktTheme.typography.buttonTertiary,
-                    color = TraktTheme.colors.accent,
-                    modifier = Modifier.onClick(onClick = onUndoSkip),
-                )
-            }
         }
 
-        if (item.status == StepStatus.Todo && step.cta != null) {
+        Column(
+            verticalArrangement = spacedBy(10.dp),
+            modifier = Modifier.weight(1F),
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(16.dp),
+                horizontalArrangement = spacedBy(12.dp),
             ) {
-                PrimaryButton(
-                    text = stringResource(requireNotNull(step.cta)),
-                    onClick = onClick,
-                    height = 40.dp,
-                    containerColor = if (focused) {
-                        TraktTheme.colors.primaryButtonContainer
-                    } else {
-                        TraktTheme.colors.chipContainer
-                    },
-                )
-                Text(
-                    text = stringResource(R.string.getting_started_button_skip),
-                    style = TraktTheme.typography.buttonTertiary,
-                    color = TraktTheme.colors.textSecondary,
-                    modifier = Modifier.onClick(onClick = onSkip),
-                )
+                Column(
+                    verticalArrangement = spacedBy(1.dp),
+                    modifier = Modifier.weight(1F),
+                ) {
+                    Text(
+                        text = stringResource(step.title),
+                        style = TraktTheme.typography.paragraph
+                            .copy(fontWeight = FontWeight.W500),
+                        color = contentColor,
+                        maxLines = 1,
+                        overflow = Ellipsis,
+                    )
+                    step.hint?.let {
+                        Text(
+                            text = stringResource(if (skipped) R.string.getting_started_skipped else it),
+                            style = TraktTheme.typography.paragraphSmaller,
+                            color = TraktTheme.colors.textSecondary,
+                            maxLines = 2,
+                            overflow = Ellipsis,
+                        )
+                    }
+                }
+                if (expandable && !expanded) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_cheveron_down),
+                        contentDescription = null,
+                        tint = TraktTheme.colors.textSecondary,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+                if (item.status == StepStatus.Skipped) {
+                    Text(
+                        text = stringResource(R.string.getting_started_button_undo),
+                        style = TraktTheme.typography.buttonTertiary,
+                        color = TraktTheme.colors.textSecondary,
+                        modifier = Modifier.onClick(onClick = onUndoSkip),
+                    )
+                }
+            }
+
+            if (expandable && expanded) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    PrimaryButton(
+                        text = step.cta?.let { stringResource(it) }.orEmpty(),
+                        onClick = onClick,
+                        height = 36.dp,
+                    )
+                    Text(
+                        text = stringResource(R.string.getting_started_button_skip),
+                        style = TraktTheme.typography.buttonTertiary,
+                        color = TraktTheme.colors.textSecondary,
+                        modifier = Modifier.onClick(onClick = onSkip),
+                    )
+                }
             }
         }
     }

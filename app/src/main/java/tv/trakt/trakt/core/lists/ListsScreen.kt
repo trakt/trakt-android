@@ -82,6 +82,8 @@ import tv.trakt.trakt.common.model.lists.SmartListTemplate
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.auth.model.LoginSource
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
+import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeaderIcon
+import tv.trakt.trakt.core.gettingstarted.ui.LocalGettingStartedHeader
 import tv.trakt.trakt.core.home.views.HomeEmptyView
 import tv.trakt.trakt.core.lists.features.convert.nudge.SmartListNudgeView
 import tv.trakt.trakt.core.lists.helpers.shareList
@@ -671,6 +673,7 @@ private fun ListsScreenHeader(
         val userNotNull = state.user.user != null
         loadingDone to userNotNull
     }
+    val gettingStarted = LocalGettingStartedHeader.current
 
     HeaderBar(
         containerAlpha = if (headerState.scrolled && !isScrolledToTop) 0.98F else 0F,
@@ -680,6 +683,9 @@ private fun ListsScreenHeader(
         onVipSeen = onVipSeen,
         onVipClick = onVipClick,
         onFilterClick = onFiltersClick,
+        leadingActions = gettingStarted?.let { header ->
+            { GettingStartedHeaderIcon(header = header) }
+        },
         modifier = Modifier.offset {
             IntOffset(0, headerState.connection.barOffset.fastRoundToInt())
         },

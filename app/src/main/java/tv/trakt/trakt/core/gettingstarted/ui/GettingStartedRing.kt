@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private const val SEGMENT_GAP_DEGREES = 14F
+private const val SEGMENT_GAP_DEGREES = 22F
 private val ringSize = 28.dp
 private val ringStroke = 2.5.dp
 

@@ -67,6 +67,8 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
+import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeaderIcon
+import tv.trakt.trakt.core.gettingstarted.ui.LocalGettingStartedHeader
 import tv.trakt.trakt.core.profile.sections.activity.ProfileActivityView
 import tv.trakt.trakt.core.profile.sections.favorites.ProfileFavoritesView
 import tv.trakt.trakt.core.profile.sections.history.ProfileHistoryView
@@ -504,14 +506,19 @@ private fun ProfileHeaderActions(
         verticalAlignment = CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_share),
-            contentDescription = null,
-            tint = TraktTheme.colors.textPrimary,
-            modifier = Modifier
-                .size(22.dp)
-                .onClick(onClick = onShareClick),
-        )
+        val gettingStarted = LocalGettingStartedHeader.current
+        if (gettingStarted != null) {
+            GettingStartedHeaderIcon(header = gettingStarted)
+        } else {
+            Icon(
+                painter = painterResource(R.drawable.ic_share),
+                contentDescription = null,
+                tint = TraktTheme.colors.textPrimary,
+                modifier = Modifier
+                    .size(22.dp)
+                    .onClick(onClick = onShareClick),
+            )
+        }
 
         Icon(
             painter = painterResource(R.drawable.ic_settings),

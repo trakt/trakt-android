@@ -95,8 +95,10 @@ import tv.trakt.trakt.core.comments.features.translation.download.CommentTransla
 import tv.trakt.trakt.core.discover.navigation.DiscoverDestination
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState
 import tv.trakt.trakt.core.gettingstarted.GettingStartedViewModel
+import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeader
 import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedSheet
 import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedTracker
+import tv.trakt.trakt.core.gettingstarted.ui.LocalGettingStartedHeader
 import tv.trakt.trakt.core.home.navigation.HomeDestination
 import tv.trakt.trakt.core.inreview.navigation.navigateToInReview
 import tv.trakt.trakt.core.inreview.rememberInReviewUriHandler
@@ -397,191 +399,202 @@ private fun MainScreenContent(
     val startAuthorization = LocalStartAuthorization.current
     var gettingStartedSheetVisible by remember { mutableStateOf(false) }
 
-    Box(
-        modifier = modifier.fillMaxSize(),
-    ) {
-        Crossfade(
-            targetState = state.welcome,
-            animationSpec = tween(500),
-        ) { targetState ->
-            when {
-                targetState.welcome -> {
-                    WithoutSeasonalTheme {
-                        WelcomeScreen(
-                            onDismiss = onDismissWelcome,
-                        )
-                    }
-                }
+    val gettingStartedHeader = remember(state.user, gettingStartedState) {
+        GettingStartedHeader(
+            done = gettingStartedState.doneCount,
+            total = gettingStartedState.total,
+            onClick = {
+                onGettingStartedOpen()
+                gettingStartedSheetVisible = true
+            },
+        ).takeIf { state.user != null && gettingStartedState.visible }
+    }
 
-                targetState.onboarding -> {
-                    WithoutSeasonalTheme {
-                        OnboardingScreen(
-                            onLogin = startAuthorization,
-                        )
-                    }
-                }
-
-                else -> {
-                    MainNavHost(
-                        navController = navController,
-                        userId = state.user?.ids?.trakt,
-                        userLoading = state.userLoading.isLoading,
-                        searchState = searchState,
-                    )
-
-                    AnimatedVisibility(
-                        visible = localBottomBarVisibility.value,
-                        enter = fadeIn(tween(200)) + slideInVertically(initialOffsetY = { it / 2 }),
-                        exit = fadeOut(tween(200)) + slideOutVertically(targetOffsetY = { it / 2 }),
-                        modifier = Modifier.align(BottomCenter),
-                    ) {
-                        val lightColors = TraktTheme.colors.isLight
-                        val bottomColor = TraktTheme.colors.backgroundPrimary
-                        val bottomGradient = remember(lightColors) {
-                            verticalGradient(
-                                colors = listOf(
-                                    Color.Transparent,
-                                    bottomColor.copy(alpha = 0.75F),
-                                    bottomColor,
-                                ),
+    CompositionLocalProvider(LocalGettingStartedHeader provides gettingStartedHeader) {
+        Box(
+            modifier = modifier.fillMaxSize(),
+        ) {
+            Crossfade(
+                targetState = state.welcome,
+                animationSpec = tween(500),
+            ) { targetState ->
+                when {
+                    targetState.welcome -> {
+                        WithoutSeasonalTheme {
+                            WelcomeScreen(
+                                onDismiss = onDismissWelcome,
                             )
                         }
+                    }
 
-                        Column(
-                            verticalArrangement = spacedBy(8.dp),
-                            modifier = Modifier
-                                .fillMaxWidth(TraktTheme.size.navigationBarRatio)
-                                .background(bottomGradient),
+                    targetState.onboarding -> {
+                        WithoutSeasonalTheme {
+                            OnboardingScreen(
+                                onLogin = startAuthorization,
+                            )
+                        }
+                    }
+
+                    else -> {
+                        MainNavHost(
+                            navController = navController,
+                            userId = state.user?.ids?.trakt,
+                            userLoading = state.userLoading.isLoading,
+                            searchState = searchState,
+                        )
+
+                        AnimatedVisibility(
+                            visible = localBottomBarVisibility.value,
+                            enter = fadeIn(tween(200)) + slideInVertically(initialOffsetY = { it / 2 }),
+                            exit = fadeOut(tween(200)) + slideOutVertically(targetOffsetY = { it / 2 }),
+                            modifier = Modifier.align(BottomCenter),
                         ) {
-                            MainOfflineView(
-                                state = offlineState,
-                            )
-
-                            MainRatePromptView(
-                                state = state,
-                                onMediaClick = {
-                                    when (it) {
-                                        is MovieMedia -> navController.navigateToMovie(
-                                            movieId = it.movie.ids.trakt,
-                                        )
-                                        is ShowMedia -> navController.navigateToShow(
-                                            showId = it.show.ids.trakt,
-                                        )
-                                    }
-                                },
-                            )
-
-                            GettingStartedTracker(
-                                state = gettingStartedState,
-                                onStopTracking = onGettingStartedStopTracking,
-                                modifier = Modifier
-                                    .padding(
-                                        horizontal = TraktTheme.spacing.mainPageHorizontalSpace + menuBarSideInset,
+                            val lightColors = TraktTheme.colors.isLight
+                            val bottomColor = TraktTheme.colors.backgroundPrimary
+                            val bottomGradient = remember(lightColors) {
+                                verticalGradient(
+                                    colors = listOf(
+                                        Color.Transparent,
+                                        bottomColor.copy(alpha = 0.75F),
+                                        bottomColor,
                                     ),
-                            )
+                                )
+                            }
 
-                            GettingStartedSheet(
-                                state = gettingStartedState,
-                                visible = gettingStartedSheetVisible,
-                                onDismiss = { gettingStartedSheetVisible = false },
-                                onStepClick = { step ->
-                                    gettingStartedSheetVisible = false
-                                    onGettingStartedTrack(step)
-                                    when (step) {
-                                        GettingStartedStep.Rate -> {
-                                            navController.navigateToProfileActivity()
-                                        }
-                                        GettingStartedStep.Follow -> {
-                                            navController.navigateToMainDestination(SearchDestination)
-                                        }
-                                        else -> {
-                                            navController.navigateToMainDestination(DiscoverDestination)
-                                        }
-                                    }
-                                },
-                                onSkip = onGettingStartedSkip,
-                                onUndoSkip = onGettingStartedUndoSkip,
-                            )
-
-                            MainCheckInView(
-                                state = state,
-                                onMediaClick = {
-                                    when (val it = state.checkIn) {
-                                        is ActiveMovie -> navController.navigateToMovie(
-                                            movieId = it.movie.ids.trakt,
-                                        )
-                                        is ActiveEpisode -> navController.navigateToEpisode(
-                                            showId = it.show.ids.trakt,
-                                            episode = it.episode,
-                                        )
-                                        else -> Unit
-                                    }
-                                },
-                                onDismiss = onDismissCheckIn,
-                            )
-
-                            TraktMenuBar(
+                            Column(
+                                verticalArrangement = spacedBy(8.dp),
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
-                                    .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace + menuBarSideInset)
-                                    .padding(bottom = navigationBarBottomPadding),
-                                currentDestination = currentDestination.value?.destination,
-                                enabled = localBottomBarVisibility.value,
-                                user = state.user,
-                                searchState = searchState,
-                                gettingStarted = gettingStartedState,
-                                onGettingStartedClick = {
-                                    onGettingStartedOpen()
-                                    gettingStartedSheetVisible = true
-                                },
-                                onSelected = {
-                                    if (state.user != null || it.destination == HomeDestination) {
-                                        navController.navigateToMainDestination(it.destination)
-                                    } else {
-                                        startAuthorization(LoginSource.Gated)
-                                    }
-                                },
-                                onProfileSelected = {
-                                    if (state.user != null) {
-                                        navController.navigateToMainDestination(ProfileDestination)
-                                    } else {
-                                        startAuthorization(LoginSource.Gated)
-                                    }
-                                },
-                                onReselected = {
-                                    currentDestination.value?.destination?.let {
-                                        if (it.hasRoute(ListsDestination::class) && state.user != null) {
-                                            navController.navigateToWatchlist()
+                                    .fillMaxWidth(TraktTheme.size.navigationBarRatio)
+                                    .background(bottomGradient),
+                            ) {
+                                MainOfflineView(
+                                    state = offlineState,
+                                )
+
+                                MainRatePromptView(
+                                    state = state,
+                                    onMediaClick = {
+                                        when (it) {
+                                            is MovieMedia -> navController.navigateToMovie(
+                                                movieId = it.movie.ids.trakt,
+                                            )
+                                            is ShowMedia -> navController.navigateToShow(
+                                                showId = it.show.ids.trakt,
+                                            )
                                         }
-                                    }
-                                },
-                            )
+                                    },
+                                )
+
+                                GettingStartedTracker(
+                                    state = gettingStartedState,
+                                    onStopTracking = onGettingStartedStopTracking,
+                                    modifier = Modifier
+                                        .padding(
+                                            horizontal = TraktTheme.spacing.mainPageHorizontalSpace + menuBarSideInset,
+                                        ),
+                                )
+
+                                GettingStartedSheet(
+                                    state = gettingStartedState,
+                                    visible = gettingStartedSheetVisible,
+                                    onDismiss = { gettingStartedSheetVisible = false },
+                                    onStepClick = { step ->
+                                        gettingStartedSheetVisible = false
+                                        onGettingStartedTrack(step)
+                                        when (step) {
+                                            GettingStartedStep.Rate -> {
+                                                navController.navigateToProfileActivity()
+                                            }
+                                            GettingStartedStep.Follow -> {
+                                                navController.navigateToMainDestination(SearchDestination)
+                                            }
+                                            else -> {
+                                                navController.navigateToMainDestination(DiscoverDestination)
+                                            }
+                                        }
+                                    },
+                                    onSkip = onGettingStartedSkip,
+                                    onUndoSkip = onGettingStartedUndoSkip,
+                                )
+
+                                MainCheckInView(
+                                    state = state,
+                                    onMediaClick = {
+                                        when (val it = state.checkIn) {
+                                            is ActiveMovie -> navController.navigateToMovie(
+                                                movieId = it.movie.ids.trakt,
+                                            )
+                                            is ActiveEpisode -> navController.navigateToEpisode(
+                                                showId = it.show.ids.trakt,
+                                                episode = it.episode,
+                                            )
+                                            else -> Unit
+                                        }
+                                    },
+                                    onDismiss = onDismissCheckIn,
+                                )
+
+                                TraktMenuBar(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+                                        .padding(
+                                            horizontal =
+                                                TraktTheme.spacing.mainPageHorizontalSpace + menuBarSideInset,
+                                        )
+                                        .padding(bottom = navigationBarBottomPadding),
+                                    currentDestination = currentDestination.value?.destination,
+                                    enabled = localBottomBarVisibility.value,
+                                    user = state.user,
+                                    searchState = searchState,
+                                    onSelected = {
+                                        if (state.user != null || it.destination == HomeDestination) {
+                                            navController.navigateToMainDestination(it.destination)
+                                        } else {
+                                            startAuthorization(LoginSource.Gated)
+                                        }
+                                    },
+                                    onProfileSelected = {
+                                        if (state.user != null) {
+                                            navController.navigateToMainDestination(ProfileDestination)
+                                        } else {
+                                            startAuthorization(LoginSource.Gated)
+                                        }
+                                    },
+                                    onReselected = {
+                                        currentDestination.value?.destination?.let {
+                                            if (it.hasRoute(ListsDestination::class) && state.user != null) {
+                                                navController.navigateToWatchlist()
+                                            }
+                                        }
+                                    },
+                                )
+                            }
                         }
+
+                        CommentTranslationDownloadSheet()
+
+                        MainSnackbarHost(
+                            snackbarHostState = localSnackbar,
+                            checkInVisible = state.checkIn?.isActive() == true,
+                            ratePromptVisible = state.ratePrompt?.isActive() == true,
+                            offlineVisible = offlineState.offline,
+                        )
+
+                        MainInputHoldView(
+                            destination = currentDestination.value?.destination,
+                        )
                     }
-
-                    CommentTranslationDownloadSheet()
-
-                    MainSnackbarHost(
-                        snackbarHostState = localSnackbar,
-                        checkInVisible = state.checkIn?.isActive() == true,
-                        ratePromptVisible = state.ratePrompt?.isActive() == true,
-                        offlineVisible = offlineState.offline,
-                    )
-
-                    MainInputHoldView(
-                        destination = currentDestination.value?.destination,
-                    )
                 }
             }
-        }
 
-        AnimatedVisibility(
-            visible = appLinkLoading,
-            enter = fadeIn(tween(150)),
-            exit = fadeOut(tween(150)),
-        ) {
-            AppLinkLoadingMask()
+            AnimatedVisibility(
+                visible = appLinkLoading,
+                enter = fadeIn(tween(150)),
+                exit = fadeOut(tween(150)),
+            ) {
+                AppLinkLoadingMask()
+            }
         }
     }
 }

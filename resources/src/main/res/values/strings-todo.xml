@@ -15,6 +15,7 @@
   <string name="text_no_internet_connection">No internet connection</string>
   <string name="text_player_source_url">Source URL: %s</string>
   <string name="text_today_date_range">%1$s - %2$s</string>
+  <string name="getting_started_sheet_title">Getting started</string>
   <string name="getting_started_title">First steps</string>
   <string name="getting_started_subtitle">Five things that make Trakt yours. Each one ticks itself off as you use the app.</string>
   <string name="getting_started_button_open">Getting started</string>
@@ -25,7 +26,6 @@
   <string name="getting_started_toast_step">Step %1$d of %2$d complete</string>
   <string name="getting_started_toast_done">All done</string>
   <string name="getting_started_step_account_title">Account created</string>
-  <string name="getting_started_step_account_hint">Welcome to Trakt.</string>
   <string name="getting_started_step_watchlist_title">Watchlist a title</string>
   <string name="getting_started_step_watchlist_hint">Save something for later.</string>
   <string name="getting_started_step_watchlist_cta">Browse titles</string>

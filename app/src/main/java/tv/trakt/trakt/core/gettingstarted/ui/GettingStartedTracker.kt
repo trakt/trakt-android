@@ -17,7 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -29,7 +29,7 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private val containerShape = RoundedCornerShape(20.dp)
+private val containerShape = RoundedCornerShape(100)
 
 @Composable
 internal fun ColumnScope.GettingStartedTracker(
@@ -80,9 +80,9 @@ private fun GettingStartedToast(toast: GettingStartedState.Toast) {
         horizontalArrangement = spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(containerShape)
-            .background(TraktTheme.colors.navigationContainer)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .shadow(TraktTheme.colors.shadowSmall, containerShape, clip = false)
+            .background(TraktTheme.colors.navigationContainer, containerShape)
+            .padding(horizontal = 13.dp, vertical = 12.dp),
     ) {
         GettingStartedRing(done = toast.done, total = toast.total)
         Text(
@@ -105,12 +105,20 @@ private fun TrackerContent(
         horizontalArrangement = spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(containerShape)
-            .background(TraktTheme.colors.navigationContainer)
-            .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            .shadow(TraktTheme.colors.shadowSmall, containerShape, clip = false)
+            .background(TraktTheme.colors.navigationContainer, containerShape)
+            .padding(
+                start = 13.dp,
+                end = 8.dp,
+                top = 8.dp,
+                bottom = 8.dp,
+            ),
     ) {
         GettingStartedRing(done = done, total = total)
-        Column(modifier = Modifier.weight(1F)) {
+        Column(
+            verticalArrangement = spacedBy(1.dp),
+            modifier = Modifier.weight(1F),
+        ) {
             Text(
                 text = stringResource(R.string.getting_started_progress, done, total),
                 style = TraktTheme.typography.meta,
@@ -119,7 +127,7 @@ private fun TrackerContent(
             step.objective?.let {
                 Text(
                     text = stringResource(it),
-                    style = TraktTheme.typography.cardTitle,
+                    style = TraktTheme.typography.paragraphSmaller,
                     color = TraktTheme.colors.textPrimary,
                 )
             }

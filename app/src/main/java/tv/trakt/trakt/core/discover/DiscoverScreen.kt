@@ -45,6 +45,8 @@ import tv.trakt.trakt.core.discover.sections.popular.DiscoverPopularView
 import tv.trakt.trakt.core.discover.sections.releases.DiscoverReleasesView
 import tv.trakt.trakt.core.discover.sections.trending.DiscoverTrendingView
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
+import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeaderIcon
+import tv.trakt.trakt.core.gettingstarted.ui.LocalGettingStartedHeader
 import tv.trakt.trakt.helpers.ScreenHeaderState
 import tv.trakt.trakt.helpers.rememberHeaderState
 import tv.trakt.trakt.resources.R
@@ -252,6 +254,7 @@ private fun ScreenHeader(
         val userNotNull = state.user.user != null
         loadingDone to userNotNull
     }
+    val gettingStarted = LocalGettingStartedHeader.current
 
     HeaderBar(
         containerAlpha = if (headerState.scrolled && !isScrolledToTop) 0.98F else 0F,
@@ -261,14 +264,16 @@ private fun ScreenHeader(
         onVipSeen = onVipSeen,
         onVipClick = onVipClick,
         onFilterClick = onFiltersClick,
-        leadingActions = if (userState.second) {
+        leadingActions = if (userState.second && gettingStarted != null) {
+            { GettingStartedHeaderIcon(header = gettingStarted) }
+        } else if (userState.second) {
             {
                 HintIcon(
                     painter = painterResource(R.drawable.ic_mixtape),
                     attention = state.mixtapeHint,
                     size = MIXTAPE_ICON_SIZE,
                     modifier = Modifier
-                        .padding(end = 4.dp)
+                        .padding(start = 6.dp, end = 4.dp)
                         .onClick(onClick = onMixtapeClick),
                 )
             }

@@ -21,9 +21,9 @@ internal val GettingStartedStep.title: Int
     }
 
 @get:StringRes
-internal val GettingStartedStep.hint: Int
+internal val GettingStartedStep.hint: Int?
     get() = when (this) {
-        Account -> R.string.getting_started_step_account_hint
+        Account -> null
         Watchlist -> R.string.getting_started_step_watchlist_hint
         Watched -> R.string.getting_started_step_watched_hint
         Rate -> R.string.getting_started_step_rate_hint
@@ -56,6 +56,6 @@ internal val GettingStartedStep.icon: Int
         Account -> R.drawable.ic_check
         Watchlist -> R.drawable.ic_bookmark_off
         Watched -> R.drawable.ic_eye
-        Rate -> R.drawable.ic_star
-        Follow -> R.drawable.ic_person_trakt
+        Rate -> R.drawable.ic_star_trakt_on
+        Follow -> R.drawable.ic_following
     }

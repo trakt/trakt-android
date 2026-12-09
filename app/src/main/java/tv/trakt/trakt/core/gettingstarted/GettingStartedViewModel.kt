@@ -246,8 +246,9 @@ internal class GettingStartedViewModel(
         toastState,
     ) { state ->
         val record = state[0] as GettingStartedRecord?
+        val active = record != null && record.outcome == null
         GettingStartedState(
-            visible = record != null && record.outcome == null,
+            visible = active,
             steps = GettingStartedStep.entries.map { step ->
                 StepItem(
                     step = step,
@@ -259,7 +260,7 @@ internal class GettingStartedViewModel(
                     },
                 )
             }.toImmutableList(),
-            tracked = record?.trackedStep,
+            tracked = record?.trackedStep?.takeIf { active },
             toast = state[1] as Toast?,
         )
     }.stateIn(
