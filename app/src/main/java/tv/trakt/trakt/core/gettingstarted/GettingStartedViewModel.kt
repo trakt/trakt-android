@@ -44,9 +44,11 @@ import tv.trakt.trakt.common.model.GettingStartedRecord
 import tv.trakt.trakt.common.model.GettingStartedStep
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.networking.helpers.ConnectivityMonitor
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState.StepItem
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState.StepStatus
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState.Toast
+import tv.trakt.trakt.core.gettingstarted.domain.GettingStartedEvaluation
 import tv.trakt.trakt.core.gettingstarted.domain.GettingStartedInput
 import tv.trakt.trakt.core.gettingstarted.domain.GettingStartedRecordUseCase
 import tv.trakt.trakt.core.gettingstarted.domain.GettingStartedRemote
@@ -62,6 +64,7 @@ import kotlin.time.Duration.Companion.seconds
 
 private val toastDuration = 3.seconds
 private val pushDebounce = 1.seconds
+private val pullRetryDelay = 30.seconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 internal class GettingStartedViewModel(
@@ -70,6 +73,7 @@ internal class GettingStartedViewModel(
     private val recordUseCase: GettingStartedRecordUseCase,
     private val syncUseCase: SyncGettingStartedUseCase,
     private val dataChanges: DataChanges,
+    private val connectivityMonitor: ConnectivityMonitor,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val initialState = GettingStartedState()
@@ -136,8 +140,13 @@ internal class GettingStartedViewModel(
 
     private fun syncRecord(userId: TraktId): Flow<Unit> {
         return flow {
-            val remote = syncUseCase.pull(userId)
+            var remote = syncUseCase.pull(userId)
             pulledUserState.update { userId }
+            while (remote is GettingStartedRemote.Unavailable) {
+                delay(pullRetryDelay)
+                connectivityMonitor.observeOnline().first { it }
+                remote = syncUseCase.pull(userId)
+            }
             if (remote !is GettingStartedRemote.Loaded) return@flow
 
             var synced = remote.record
@@ -166,15 +175,16 @@ internal class GettingStartedViewModel(
             val bypassEligibility = user.isDirector || BuildConfig.DEBUG
             if (!bypassEligibility && !isNewAccount(joinedAt, existing?.startedAt, now)) return
 
-            val evaluation = evaluateGettingStarted(
-                input = GettingStartedInput(
-                    record = existing,
-                    signals = loadSignalsUseCase.loadSignals(),
-                    byAction = byAction,
-                ),
-                now = now,
-            )
-            recordUseCase.updateRecord(userId) { evaluation.record }
+            val signals = loadSignalsUseCase.loadSignals()
+            var applied: GettingStartedEvaluation? = null
+            recordUseCase.updateRecord(userId) { current ->
+                if (current?.outcome != null) return@updateRecord current
+                evaluateGettingStarted(
+                    input = GettingStartedInput(record = current, signals = signals, byAction = byAction),
+                    now = now,
+                ).also { applied = it }.record
+            }
+            val evaluation = applied ?: return
 
             val record = evaluation.record
             if (evaluation.started) {
