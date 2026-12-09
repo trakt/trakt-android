@@ -115,7 +115,10 @@ internal class GettingStartedViewModel(
                     emptyFlow()
                 } else {
                     merge(
-                        pulledUserState.filter { it == user.ids.trakt }.take(1).map { false },
+                        pulledUserState.filter { it == user.ids.trakt }
+                            .take(1)
+                            .flatMapLatest { connectivityMonitor.observeOnline().filter { it } }
+                            .map { false },
                         dataChanges.observe(Kind.Watchlist, Kind.History, Kind.CheckIn, Kind.Ratings, Kind.Social)
                             .debounce(500.milliseconds)
                             .map { true },
