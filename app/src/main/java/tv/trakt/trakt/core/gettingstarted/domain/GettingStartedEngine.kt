@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.gettingstarted.domain
 
-import tv.trakt.trakt.common.model.GettingStartedOutcome
 import tv.trakt.trakt.common.model.GettingStartedRecord
 import tv.trakt.trakt.common.model.GettingStartedSource
 import tv.trakt.trakt.common.model.GettingStartedStep
@@ -9,6 +8,9 @@ import tv.trakt.trakt.common.model.GettingStartedStep.Follow
 import tv.trakt.trakt.common.model.GettingStartedStep.Rate
 import tv.trakt.trakt.common.model.GettingStartedStep.Watched
 import tv.trakt.trakt.common.model.GettingStartedStep.Watchlist
+import tv.trakt.trakt.common.model.GettingStartedStepRecord
+import tv.trakt.trakt.common.model.GettingStartedStepStatus
+import tv.trakt.trakt.common.model.GettingStartedTracked
 import java.time.Duration
 import java.time.Instant
 
@@ -35,8 +37,16 @@ internal data class GettingStartedSignals(
 
 internal data class GettingStartedEvaluation(
     val record: GettingStartedRecord,
+    val baseline: Map<GettingStartedStep, Int>,
     val started: Boolean,
     val newlyDone: Map<GettingStartedStep, GettingStartedSource>,
+)
+
+internal data class GettingStartedInput(
+    val record: GettingStartedRecord?,
+    val baseline: Map<GettingStartedStep, Int>,
+    val signals: GettingStartedSignals,
+    val byAction: Boolean,
 )
 
 private val activeSteps = setOf(Watchlist, Watched, Rate)
@@ -52,64 +62,147 @@ internal fun isNewAccount(
 }
 
 internal fun evaluateGettingStarted(
-    record: GettingStartedRecord?,
-    signals: GettingStartedSignals,
-    byAction: Boolean,
+    input: GettingStartedInput,
     now: Instant,
 ): GettingStartedEvaluation {
     val nowMillis = now.toEpochMilli()
-    val started = record == null
-    val current = record ?: GettingStartedRecord(
+    val signals = input.signals
+    val started = input.record == null
+    val baseline = if (started) GettingStartedStep.entries.associateWith(signals::countOf) else input.baseline
+    val current = input.record ?: GettingStartedRecord(
         startedAt = nowMillis,
-        updatedAt = nowMillis,
-        baseline = GettingStartedStep.entries.associateWith(signals::countOf),
-        steps = mapOf(Account to GettingStartedSource.Account),
+        steps = mapOf(Account.id to doneStep(nowMillis, GettingStartedSource.Account)),
     )
     if (current.outcome != null) {
-        return GettingStartedEvaluation(current, started, emptyMap())
+        return GettingStartedEvaluation(current, baseline, started, emptyMap())
     }
 
-    val source = if (byAction) GettingStartedSource.Action else GettingStartedSource.Account
+    val source = if (input.byAction) GettingStartedSource.Action else GettingStartedSource.Account
     val newlyDone = GettingStartedStep.entries
-        .filter { it !in current.steps && landed(current, signals, it) }
+        .filter { !current.isDone(it) && signals.countOf(it) - (baseline[it] ?: 0) >= 1 }
         .associateWith { source }
 
-    val steps = current.steps + newlyDone
-    val outcome = when {
-        steps.size == GettingStartedStep.entries.size -> GettingStartedOutcome.Complete
-        isRetired(current, steps, signals, now) -> GettingStartedOutcome.Retire
-        else -> null
+    val progressed = current.copy(
+        steps = current.steps + newlyDone.map { (step, source) -> step.id to doneStep(nowMillis, source) },
+        tracked = when (current.trackedStep) {
+            in newlyDone -> GettingStartedTracked(stepId = null, at = nowMillis)
+            else -> current.tracked
+        },
+    )
+    val record = when {
+        GettingStartedStep.entries.all(progressed::isDone) -> progressed.copy(completedAt = nowMillis)
+        isRetired(progressed, signals, now) -> progressed.copy(retiredAt = nowMillis)
+        else -> progressed
     }
 
     return GettingStartedEvaluation(
-        record = current.copy(
-            steps = steps,
-            skipped = current.skipped - steps.keys,
-            updatedAt = if (newlyDone.isEmpty()) current.updatedAt else nowMillis,
-            outcome = outcome,
-        ),
+        record = record,
+        baseline = baseline,
         started = started,
         newlyDone = newlyDone,
     )
 }
 
-private fun landed(
-    record: GettingStartedRecord,
-    signals: GettingStartedSignals,
+internal fun GettingStartedRecord.withSkipped(
     step: GettingStartedStep,
-): Boolean {
-    return signals.countOf(step) - (record.baseline[step] ?: 0) >= 1
+    now: Instant,
+): GettingStartedRecord {
+    if (isDone(step) || isSkipped(step)) return this
+    return withStep(step, GettingStartedStepRecord(GettingStartedStepStatus.Skipped, now.toEpochMilli()))
 }
+
+internal fun GettingStartedRecord.withUnskipped(
+    step: GettingStartedStep,
+    now: Instant,
+): GettingStartedRecord {
+    if (!isSkipped(step)) return this
+    return withStep(step, GettingStartedStepRecord(GettingStartedStepStatus.Todo, now.toEpochMilli()))
+        .copy(completedAt = null)
+}
+
+internal fun GettingStartedRecord.withTracked(
+    step: GettingStartedStep?,
+    now: Instant,
+): GettingStartedRecord {
+    if (tracked?.stepId == step?.id) return this
+    return copy(tracked = GettingStartedTracked(stepId = step?.id, at = now.toEpochMilli()))
+}
+
+internal fun mergeGettingStarted(
+    local: GettingStartedRecord?,
+    remote: GettingStartedRecord?,
+): GettingStartedRecord? {
+    if (local == null) return remote
+    if (remote == null) return local
+
+    val steps = (local.steps.keys + remote.steps.keys).associateWith { id ->
+        mergeStep(local.steps[id], remote.steps[id])
+    }.filterValuesNotNull()
+
+    return GettingStartedRecord(
+        startedAt = minOf(local.startedAt, remote.startedAt),
+        completedAt = when {
+            steps.values.any { it.status == GettingStartedStepStatus.Todo } -> null
+            else -> earliest(local.completedAt, remote.completedAt)
+        },
+        retiredAt = earliest(local.retiredAt, remote.retiredAt),
+        tracked = newerTracked(local.tracked, remote.tracked),
+        steps = steps,
+    )
+}
+
+private fun mergeStep(
+    local: GettingStartedStepRecord?,
+    remote: GettingStartedStepRecord?,
+): GettingStartedStepRecord? {
+    if (local == null) return remote
+    if (remote == null) return local
+    val localDone = local.status == GettingStartedStepStatus.Done
+    val remoteDone = remote.status == GettingStartedStepStatus.Done
+    return when {
+        localDone && !remoteDone -> local
+        remoteDone && !localDone -> remote
+        local.at > remote.at -> local
+        else -> remote
+    }
+}
+
+private fun newerTracked(
+    local: GettingStartedTracked?,
+    remote: GettingStartedTracked?,
+): GettingStartedTracked? {
+    if (local == null) return remote
+    if (remote == null) return local
+    return if (local.at > remote.at) local else remote
+}
+
+private fun earliest(
+    local: Long?,
+    remote: Long?,
+): Long? = listOfNotNull(local, remote).minOrNull()
+
+private fun <K, V : Any> Map<K, V?>.filterValuesNotNull(): Map<K, V> {
+    return mapNotNull { (key, value) -> value?.let { key to it } }.toMap()
+}
+
+private fun GettingStartedRecord.withStep(
+    step: GettingStartedStep,
+    record: GettingStartedStepRecord,
+): GettingStartedRecord = copy(steps = steps + (step.id to record))
+
+private fun doneStep(
+    at: Long,
+    source: GettingStartedSource,
+) = GettingStartedStepRecord(status = GettingStartedStepStatus.Done, at = at, source = source)
 
 private fun isRetired(
     record: GettingStartedRecord,
-    steps: Map<GettingStartedStep, GettingStartedSource>,
     signals: GettingStartedSignals,
     now: Instant,
 ): Boolean {
     val alreadyActive = activeSteps.any {
-        signals.countOf(it) >= ACTIVE_ITEMS && steps[it] != GettingStartedSource.Action
+        signals.countOf(it) >= ACTIVE_ITEMS && record.stepOf(it)?.source != GettingStartedSource.Action
     }
-    val idle = Duration.between(Instant.ofEpochMilli(record.updatedAt), now) >= Duration.ofDays(INACTIVE_DAYS)
+    val idle = Duration.between(Instant.ofEpochMilli(record.lastActivityAt), now) >= Duration.ofDays(INACTIVE_DAYS)
     return alreadyActive || idle
 }

@@ -9,6 +9,7 @@ import tv.trakt.trakt.common.Config.WEB_AUTH_URL
 import tv.trakt.trakt.common.data.remote.AuthRemoteSource
 import tv.trakt.trakt.common.data.remote.BillingRemoteSource
 import tv.trakt.trakt.common.data.remote.CheckInRemoteSource
+import tv.trakt.trakt.common.data.remote.ClientStateRemoteSource
 import tv.trakt.trakt.common.data.remote.CommentsRemoteSource
 import tv.trakt.trakt.common.data.remote.EpisodesRemoteSource
 import tv.trakt.trakt.common.data.remote.EpisodesSyncRemoteSource
@@ -52,6 +53,7 @@ import tv.trakt.trakt.common.data.remote.YounifyRemoteSource
 
 val remoteSourcesModule = module {
     singleOf(::CheckInRemoteSource)
+    singleOf(::ClientStateRemoteSource)
     singleOf(::EpisodesRemoteSource)
     singleOf(::EpisodesSyncRemoteSource)
     singleOf(::GifsRemoteSource)

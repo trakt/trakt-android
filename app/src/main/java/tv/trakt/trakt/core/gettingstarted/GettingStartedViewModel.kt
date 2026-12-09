@@ -7,14 +7,17 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -41,20 +44,28 @@ import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState.StepItem
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState.StepStatus
 import tv.trakt.trakt.core.gettingstarted.GettingStartedState.Toast
+import tv.trakt.trakt.core.gettingstarted.domain.GettingStartedInput
 import tv.trakt.trakt.core.gettingstarted.domain.GettingStartedRecordUseCase
+import tv.trakt.trakt.core.gettingstarted.domain.GettingStartedRemote
 import tv.trakt.trakt.core.gettingstarted.domain.LoadGettingStartedSignalsUseCase
+import tv.trakt.trakt.core.gettingstarted.domain.SyncGettingStartedUseCase
 import tv.trakt.trakt.core.gettingstarted.domain.evaluateGettingStarted
 import tv.trakt.trakt.core.gettingstarted.domain.isNewAccount
+import tv.trakt.trakt.core.gettingstarted.domain.withSkipped
+import tv.trakt.trakt.core.gettingstarted.domain.withTracked
+import tv.trakt.trakt.core.gettingstarted.domain.withUnskipped
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 private val toastDuration = 3.seconds
+private val pushDebounce = 1.seconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
 internal class GettingStartedViewModel(
     private val sessionManager: SessionManager,
     private val loadSignalsUseCase: LoadGettingStartedSignalsUseCase,
     private val recordUseCase: GettingStartedRecordUseCase,
+    private val syncUseCase: SyncGettingStartedUseCase,
     private val dataChanges: DataChanges,
     private val analytics: Analytics,
 ) : ViewModel() {
@@ -62,7 +73,6 @@ internal class GettingStartedViewModel(
 
     private val userIdState = MutableStateFlow<TraktId?>(null)
     private val recordState = MutableStateFlow<GettingStartedRecord?>(null)
-    private val trackedState = MutableStateFlow<GettingStartedStep?>(null)
     private val toastState = MutableStateFlow<Toast?>(null)
 
     private var toastJob: Job? = null
@@ -70,16 +80,14 @@ internal class GettingStartedViewModel(
     init {
         observeRecord()
         observeRefreshTriggers()
+        observeSync()
     }
 
     private fun observeRecord() {
         sessionManager.observeProfile()
             .map { it?.ids?.trakt }
             .distinctUntilChangedBy { it }
-            .onEach {
-                userIdState.update { _ -> it }
-                trackedState.update { null }
-            }
+            .onEach { userId -> userIdState.update { userId } }
             .flatMapLatest { userId ->
                 when (userId) {
                     null -> flowOf(null)
@@ -109,6 +117,36 @@ internal class GettingStartedViewModel(
             .launchIn(viewModelScope)
     }
 
+    private fun observeSync() {
+        sessionManager.observeProfile()
+            .map { it?.ids?.trakt }
+            .distinctUntilChangedBy { it }
+            .flatMapLatest { userId ->
+                when (userId) {
+                    null -> emptyFlow()
+                    else -> syncRecord(userId)
+                }
+            }
+            .launchIn(viewModelScope)
+    }
+
+    private fun syncRecord(userId: TraktId): Flow<Unit> {
+        return flow {
+            val remote = syncUseCase.pull(userId)
+            if (remote !is GettingStartedRemote.Loaded) return@flow
+
+            var synced = remote.record
+            recordUseCase.observeRecord(userId)
+                .filterNotNull()
+                .debounce(pushDebounce)
+                .collect { record ->
+                    if (record != synced && syncUseCase.push(record)) {
+                        synced = record
+                    }
+                }
+        }
+    }
+
     private suspend fun refresh(
         user: User,
         byAction: Boolean,
@@ -123,29 +161,30 @@ internal class GettingStartedViewModel(
             if (!isNewAccount(joinedAt, existing?.startedAt, now)) return
 
             val evaluation = evaluateGettingStarted(
-                record = existing,
-                signals = loadSignalsUseCase.loadSignals(),
-                byAction = byAction,
+                input = GettingStartedInput(
+                    record = existing,
+                    baseline = recordUseCase.getBaseline(userId),
+                    signals = loadSignalsUseCase.loadSignals(),
+                    byAction = byAction,
+                ),
                 now = now,
             )
             recordUseCase.updateRecord(userId) { evaluation.record }
 
             val record = evaluation.record
             if (evaluation.started) {
-                analytics.logGettingStartedStart(done = record.steps.size)
+                recordUseCase.setBaseline(userId, evaluation.baseline)
+                analytics.logGettingStartedStart(done = record.doneCount)
             }
             evaluation.newlyDone.forEach { (step, source) ->
                 analytics.logGettingStartedStep(step = step.name.lowercase(), source = source.name.lowercase())
             }
             record.outcome?.let {
-                analytics.logGettingStartedEnd(outcome = it.name.lowercase(), skipped = record.skipped.size)
+                analytics.logGettingStartedEnd(outcome = it.name.lowercase(), skipped = record.skippedCount)
             }
 
-            if (evaluation.newlyDone.isNotEmpty()) {
-                trackedState.update { tracked -> tracked.takeUnless { it in evaluation.newlyDone } }
-            }
             if (byAction && evaluation.newlyDone.isNotEmpty() && record.outcome != GettingStartedOutcome.Retire) {
-                showToast(Toast(done = record.steps.size, total = GettingStartedStep.entries.size))
+                showToast(Toast(done = record.doneCount, total = GettingStartedStep.entries.size))
             }
         } catch (error: Exception) {
             error.rethrowCancellation {
@@ -169,11 +208,11 @@ internal class GettingStartedViewModel(
     }
 
     fun onTrack(step: GettingStartedStep) {
-        trackedState.update { step }
+        updateRecord { it.withTracked(step, nowUtcInstant()) }
     }
 
     fun onStopTracking() {
-        trackedState.update { null }
+        updateRecord { it.withTracked(null, nowUtcInstant()) }
     }
 
     fun onSkip(step: GettingStartedStep) {
@@ -188,18 +227,22 @@ internal class GettingStartedViewModel(
         step: GettingStartedStep,
         skip: Boolean,
     ) {
+        updateRecord { record ->
+            val now = nowUtcInstant()
+            if (skip) record.withSkipped(step, now) else record.withUnskipped(step, now)
+        }
+        analytics.logGettingStartedSkip(step = step.name.lowercase(), action = if (skip) "skip" else "undo")
+    }
+
+    private fun updateRecord(transform: (GettingStartedRecord) -> GettingStartedRecord) {
         val userId = userIdState.value ?: return
         viewModelScope.launch {
-            recordUseCase.updateRecord(userId) { record ->
-                record?.copy(skipped = if (skip) record.skipped + step else record.skipped - step)
-            }
-            analytics.logGettingStartedSkip(step = step.name.lowercase(), action = if (skip) "skip" else "undo")
+            recordUseCase.updateRecord(userId) { it?.let(transform) }
         }
     }
 
     val state = combine(
         recordState,
-        trackedState,
         toastState,
     ) { state ->
         val record = state[0] as GettingStartedRecord?
@@ -210,14 +253,14 @@ internal class GettingStartedViewModel(
                     step = step,
                     status = when {
                         record == null -> StepStatus.Todo
-                        step in record.steps -> StepStatus.Done
-                        step in record.skipped -> StepStatus.Skipped
+                        record.isDone(step) -> StepStatus.Done
+                        record.isSkipped(step) -> StepStatus.Skipped
                         else -> StepStatus.Todo
                     },
                 )
             }.toImmutableList(),
-            tracked = state[1] as GettingStartedStep?,
-            toast = state[2] as Toast?,
+            tracked = record?.trackedStep,
+            toast = state[1] as Toast?,
         )
     }.stateIn(
         scope = viewModelScope,
