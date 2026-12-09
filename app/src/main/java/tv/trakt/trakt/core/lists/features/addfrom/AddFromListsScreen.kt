@@ -702,12 +702,18 @@ private fun AddFromListsResult.toMessage(
     listName: String,
 ): String {
     return when (this) {
-        is AddFromListsResult.Added -> when (count) {
-            1 -> resources.getString(R.string.text_added_title_to_list, listName)
-            else -> resources.getString(R.string.text_added_titles_to_list, count.toString(), listName)
+        is AddFromListsResult.Added -> {
+            when (count) {
+                1 -> resources.getString(R.string.text_added_title_to_list, listName)
+                else -> resources.getString(R.string.text_added_titles_to_list, count.toString(), listName)
+            }
         }
-        is AddFromListsResult.LimitReached -> error.toUserMessage(resources)
-        is AddFromListsResult.Failed -> resources.getString(R.string.text_failed_to_add_titles, listName)
+        is AddFromListsResult.LimitReached -> {
+            error.toUserMessage(resources)
+        }
+        is AddFromListsResult.Failed -> {
+            resources.getString(R.string.text_failed_to_add_titles, listName)
+        }
     }
 }
 

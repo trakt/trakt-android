@@ -150,22 +150,28 @@ private fun WidgetBody(
             )
 
             when {
-                state.error -> Text(
-                    text = context.getString(R.string.error_text_unexpected_error_short),
-                    style = WidgetTheme.textStyles.message,
-                    maxLines = 3,
-                )
+                state.error -> {
+                    Text(
+                        text = context.getString(R.string.error_text_unexpected_error_short),
+                        style = WidgetTheme.textStyles.message,
+                        maxLines = 3,
+                    )
+                }
 
-                state.items.isEmpty() -> Text(
-                    text = context.getString(R.string.text_cta_up_next),
-                    style = WidgetTheme.textStyles.message,
-                    maxLines = 3,
-                )
+                state.items.isEmpty() -> {
+                    Text(
+                        text = context.getString(R.string.text_cta_up_next),
+                        style = WidgetTheme.textStyles.message,
+                        maxLines = 3,
+                    )
+                }
 
-                else -> ItemsGridView(
-                    items = state.items.take(itemCount),
-                    cardWidth = cardWidth,
-                )
+                else -> {
+                    ItemsGridView(
+                        items = state.items.take(itemCount),
+                        cardWidth = cardWidth,
+                    )
+                }
             }
         }
     }
@@ -235,14 +241,18 @@ private fun ItemsRowView(
             }
 
             when (item) {
-                is ContinueWatchingWidgetItem.Show -> ContinueWatchingShowView(
-                    item = item,
-                    width = cardWidth,
-                )
-                is ContinueWatchingWidgetItem.Movie -> ContinueWatchingMovieView(
-                    item = item,
-                    width = cardWidth,
-                )
+                is ContinueWatchingWidgetItem.Show -> {
+                    ContinueWatchingShowView(
+                        item = item,
+                        width = cardWidth,
+                    )
+                }
+                is ContinueWatchingWidgetItem.Movie -> {
+                    ContinueWatchingMovieView(
+                        item = item,
+                        width = cardWidth,
+                    )
+                }
             }
         }
     }

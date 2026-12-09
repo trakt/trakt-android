@@ -85,19 +85,27 @@ private fun SeasonalSplashContent(
         modifier = modifier,
     ) {
         when (season) {
-            SeasonalTheme.Halloween -> HalloweenSplash(
-                animate = animate,
-                onDismiss = onDismiss,
-            )
-            SeasonalTheme.Christmas -> ChristmasSplash(
-                animate = animate,
-                onDismiss = onDismiss,
-            )
-            SeasonalTheme.NewYear -> NewYearSplash(
-                animate = animate,
-                onDismiss = onDismiss,
-            )
-            null -> Unit
+            SeasonalTheme.Halloween -> {
+                HalloweenSplash(
+                    animate = animate,
+                    onDismiss = onDismiss,
+                )
+            }
+            SeasonalTheme.Christmas -> {
+                ChristmasSplash(
+                    animate = animate,
+                    onDismiss = onDismiss,
+                )
+            }
+            SeasonalTheme.NewYear -> {
+                NewYearSplash(
+                    animate = animate,
+                    onDismiss = onDismiss,
+                )
+            }
+            null -> {
+                Unit
+            }
         }
     }
 }

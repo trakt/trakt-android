@@ -93,12 +93,20 @@ internal sealed class CustomListItem(
 
     val images: Images?
         get() = when (this) {
-            is ShowItem -> show.images
-            is MovieItem -> movie.images
-            is EpisodeItem -> show.images
-            is SeasonItem -> season.images.takeIf {
-                !it?.poster.isNullOrEmpty()
-            } ?: show.images
+            is ShowItem -> {
+                show.images
+            }
+            is MovieItem -> {
+                movie.images
+            }
+            is EpisodeItem -> {
+                show.images
+            }
+            is SeasonItem -> {
+                season.images.takeIf {
+                    !it?.poster.isNullOrEmpty()
+                } ?: show.images
+            }
         }
 
     val rating: Rating

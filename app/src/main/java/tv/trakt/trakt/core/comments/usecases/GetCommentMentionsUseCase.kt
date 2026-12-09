@@ -16,13 +16,19 @@ internal class GetCommentMentionsUseCase(
 ) {
     suspend fun getMentions(source: MentionSource): ImmutableList<CommentMention> {
         val castCrew = when (source) {
-            is MentionSource.Movie -> moviesSource.getCastCrew(source.movieId)
-            is MentionSource.Show -> showsSource.getCastCrew(source.showId)
-            is MentionSource.Episode -> episodesSource.getCastCrew(
-                showId = source.showId,
-                season = source.season,
-                episode = source.episode,
-            )
+            is MentionSource.Movie -> {
+                moviesSource.getCastCrew(source.movieId)
+            }
+            is MentionSource.Show -> {
+                showsSource.getCastCrew(source.showId)
+            }
+            is MentionSource.Episode -> {
+                episodesSource.getCastCrew(
+                    showId = source.showId,
+                    season = source.season,
+                    episode = source.episode,
+                )
+            }
         }
 
         return (castCrew.cast ?: emptyList())

@@ -68,10 +68,14 @@ internal fun ActivityItemContextView(
 
     LaunchedEffect(state.loadingRemove, state.loadingWatchlist) {
         when {
-            state.loadingRemove == Done -> onPlayRemove()
-            state.loadingWatchlist == Done -> when {
-                state.isWatchlist -> onRemoveWatchlist()
-                else -> onAddWatchlist()
+            state.loadingRemove == Done -> {
+                onPlayRemove()
+            }
+            state.loadingWatchlist == Done -> {
+                when {
+                    state.isWatchlist -> onRemoveWatchlist()
+                    else -> onAddWatchlist()
+                }
             }
         }
     }

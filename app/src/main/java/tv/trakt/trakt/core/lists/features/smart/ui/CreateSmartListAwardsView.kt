@@ -78,10 +78,14 @@ private fun AwardsFilters(
     }
     val awardValues = remember(filters.awards, awardOptions, allOption) {
         when (val selected = filters.awards) {
-            null -> persistentListOf(allOption)
-            else -> selected.map { slug ->
-                awardOptions.firstOrNull { it.raw == slug } ?: DropdownOption<String?>(slug, slug)
-            }.toImmutableList()
+            null -> {
+                persistentListOf(allOption)
+            }
+            else -> {
+                selected.map { slug ->
+                    awardOptions.firstOrNull { it.raw == slug } ?: DropdownOption<String?>(slug, slug)
+                }.toImmutableList()
+            }
         }
     }
 

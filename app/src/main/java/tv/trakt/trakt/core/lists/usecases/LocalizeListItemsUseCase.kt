@@ -42,13 +42,21 @@ internal class LocalizeListItemsUseCase(
 
     private fun CustomListItem.localized(titles: LocalizedTitles): CustomListItem {
         return when (this) {
-            is CustomListItem.MovieItem -> copy(movie = titles.movie(movie))
-            is CustomListItem.ShowItem -> copy(show = titles.show(show))
-            is CustomListItem.SeasonItem -> copy(show = titles.show(show))
-            is CustomListItem.EpisodeItem -> copy(
-                show = titles.show(show),
-                episode = titles.episode(episode),
-            )
+            is CustomListItem.MovieItem -> {
+                copy(movie = titles.movie(movie))
+            }
+            is CustomListItem.ShowItem -> {
+                copy(show = titles.show(show))
+            }
+            is CustomListItem.SeasonItem -> {
+                copy(show = titles.show(show))
+            }
+            is CustomListItem.EpisodeItem -> {
+                copy(
+                    show = titles.show(show),
+                    episode = titles.episode(episode),
+                )
+            }
         }
     }
 }

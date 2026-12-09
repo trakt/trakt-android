@@ -17,25 +17,33 @@ class PostRatingUseCase(
         rating: Int,
     ) {
         when (mediaType) {
-            Movie -> remoteSource.postMovieRating(
-                id = mediaId,
-                rating = rating,
-            )
+            Movie -> {
+                remoteSource.postMovieRating(
+                    id = mediaId,
+                    rating = rating,
+                )
+            }
 
-            Show -> remoteSource.postShowRating(
-                id = mediaId,
-                rating = rating,
-            )
+            Show -> {
+                remoteSource.postShowRating(
+                    id = mediaId,
+                    rating = rating,
+                )
+            }
 
-            Episode -> remoteSource.postEpisodeRating(
-                id = mediaId,
-                rating = rating,
-            )
+            Episode -> {
+                remoteSource.postEpisodeRating(
+                    id = mediaId,
+                    rating = rating,
+                )
+            }
 
-            Season -> remoteSource.postSeasonRating(
-                id = mediaId,
-                rating = rating,
-            )
+            Season -> {
+                remoteSource.postSeasonRating(
+                    id = mediaId,
+                    rating = rating,
+                )
+            }
         }
     }
 }

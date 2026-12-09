@@ -42,36 +42,42 @@ internal fun SeasonalDecor(modifier: Modifier = Modifier) {
             .fillMaxSize()
             .drawWithCache {
                 val brushes = when (season) {
-                    SeasonalTheme.Halloween -> listOf(
-                        Brush.radialGradient(
-                            colors = listOf(glow, Color.Transparent),
-                            center = Offset(size.width * 0.88F, -size.height * 0.04F),
-                            radius = minOf(size.width * 0.36F, 480.dp.toPx()).coerceAtLeast(1F),
-                        ),
-                    )
-                    SeasonalTheme.Christmas -> listOf(
-                        Brush.radialGradient(
-                            colors = listOf(glow, Color.Transparent),
-                            center = Offset(size.width * 0.1F, -size.height * 0.08F),
-                            radius = (size.width * 0.6F).coerceAtLeast(1F),
-                        ),
-                        Brush.radialGradient(
-                            colors = listOf(Green400.copy(alpha = EVERGREEN_ALPHA), Color.Transparent),
-                            center = Offset(size.width * 0.92F, -size.height * 0.07F),
-                            radius = (size.width * 0.5F).coerceAtLeast(1F),
-                        ),
-                    )
-                    SeasonalTheme.NewYear -> listOf(
-                        Brush.radialGradient(
-                            colors = listOf(glow, Color.Transparent),
-                            center = Offset(size.width * 0.5F, -size.height * 0.2F),
-                            radius = (size.width * 0.8F).coerceAtLeast(1F),
-                        ),
-                        Brush.verticalGradient(
-                            0.7F to Color.Transparent,
-                            1F to NightColor.copy(alpha = NIGHT_ALPHA),
-                        ),
-                    )
+                    SeasonalTheme.Halloween -> {
+                        listOf(
+                            Brush.radialGradient(
+                                colors = listOf(glow, Color.Transparent),
+                                center = Offset(size.width * 0.88F, -size.height * 0.04F),
+                                radius = minOf(size.width * 0.36F, 480.dp.toPx()).coerceAtLeast(1F),
+                            ),
+                        )
+                    }
+                    SeasonalTheme.Christmas -> {
+                        listOf(
+                            Brush.radialGradient(
+                                colors = listOf(glow, Color.Transparent),
+                                center = Offset(size.width * 0.1F, -size.height * 0.08F),
+                                radius = (size.width * 0.6F).coerceAtLeast(1F),
+                            ),
+                            Brush.radialGradient(
+                                colors = listOf(Green400.copy(alpha = EVERGREEN_ALPHA), Color.Transparent),
+                                center = Offset(size.width * 0.92F, -size.height * 0.07F),
+                                radius = (size.width * 0.5F).coerceAtLeast(1F),
+                            ),
+                        )
+                    }
+                    SeasonalTheme.NewYear -> {
+                        listOf(
+                            Brush.radialGradient(
+                                colors = listOf(glow, Color.Transparent),
+                                center = Offset(size.width * 0.5F, -size.height * 0.2F),
+                                radius = (size.width * 0.8F).coerceAtLeast(1F),
+                            ),
+                            Brush.verticalGradient(
+                                0.7F to Color.Transparent,
+                                1F to NightColor.copy(alpha = NIGHT_ALPHA),
+                            ),
+                        )
+                    }
                 }
                 onDrawBehind {
                     brushes.forEach { drawRect(brush = it) }

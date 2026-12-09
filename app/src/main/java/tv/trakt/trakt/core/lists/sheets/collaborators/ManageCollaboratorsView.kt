@@ -99,9 +99,13 @@ private fun ManageCollaboratorsContent(
         derivedStateOf {
             val term = searchState.text.trim().toString()
             when {
-                term.isEmpty() -> state.candidates
-                else -> state.candidates.filter {
-                    "${it.user.displayName} ${it.user.username}".contains(term, ignoreCase = true)
+                term.isEmpty() -> {
+                    state.candidates
+                }
+                else -> {
+                    state.candidates.filter {
+                        "${it.user.displayName} ${it.user.username}".contains(term, ignoreCase = true)
+                    }
                 }
             }
         }

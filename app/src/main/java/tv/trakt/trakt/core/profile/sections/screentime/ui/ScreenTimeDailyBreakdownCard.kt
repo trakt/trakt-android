@@ -79,10 +79,14 @@ internal fun ScreenTimeDailyBreakdownCard(
     val today = remember { nowLocalDay() }
     val days = remember(data, today) {
         when {
-            data.isEmpty() -> (FALLBACK_DAYS - 1 downTo 0).map { offset ->
-                SimpleImmutableEntry(today.minusDays(offset.toLong()), Duration.ZERO)
+            data.isEmpty() -> {
+                (FALLBACK_DAYS - 1 downTo 0).map { offset ->
+                    SimpleImmutableEntry(today.minusDays(offset.toLong()), Duration.ZERO)
+                }
             }
-            else -> data.entries.sortedBy { it.key }
+            else -> {
+                data.entries.sortedBy { it.key }
+            }
         }
     }
     val maxMinutes = remember(days) { days.maxOfOrNull { it.value.inWholeMinutes } ?: 0L }

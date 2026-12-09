@@ -63,17 +63,23 @@ internal fun CalendarEpisodeContextView(
 
     LaunchedEffect(state.loadingWatched, state.loadingWatchlist, state.loadingDrop) {
         when {
-            state.loadingWatched == LoadingState.Done -> when {
-                !state.isWatched -> onAddWatched()
-                else -> onRemoveWatched()
+            state.loadingWatched == LoadingState.Done -> {
+                when {
+                    !state.isWatched -> onAddWatched()
+                    else -> onRemoveWatched()
+                }
             }
 
-            state.loadingWatchlist == LoadingState.Done -> when {
-                !state.isWatchlist -> onAddWatchlist()
-                else -> onRemoveWatchlist()
+            state.loadingWatchlist == LoadingState.Done -> {
+                when {
+                    !state.isWatchlist -> onAddWatchlist()
+                    else -> onRemoveWatchlist()
+                }
             }
 
-            state.loadingDrop == LoadingState.Done -> onDropped()
+            state.loadingDrop == LoadingState.Done -> {
+                onDropped()
+            }
         }
     }
 
@@ -334,19 +340,25 @@ private fun CalendarEpisodeActionButtons(
 @Composable
 private fun CalendarItem.EpisodeItem.subtitle(): String {
     return when {
-        isFullSeason -> stringResource(
-            R.string.text_season_number,
-            episode.season,
-        )
+        isFullSeason -> {
+            stringResource(
+                R.string.text_season_number,
+                episode.season,
+            )
+        }
 
-        episodes.size > 1 -> stringResource(
-            R.string.episode_footer_season_episode_range,
-            episode.season,
-            episodes.first().number,
-            episodes.last().number,
-        )
+        episodes.size > 1 -> {
+            stringResource(
+                R.string.episode_footer_season_episode_range,
+                episode.season,
+                episodes.first().number,
+                episodes.last().number,
+            )
+        }
 
-        else -> episode.seasonEpisodeString()
+        else -> {
+            episode.seasonEpisodeString()
+        }
     }
 }
 

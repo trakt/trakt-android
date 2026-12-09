@@ -166,11 +166,15 @@ class GetAllStreamingsUseCase(
                     }
 
                 when {
-                    rows.isEmpty() -> null
-                    else -> AllStreamingsSection(
-                        type = type,
-                        rows = rows.toImmutableList(),
-                    )
+                    rows.isEmpty() -> {
+                        null
+                    }
+                    else -> {
+                        AllStreamingsSection(
+                            type = type,
+                            rows = rows.toImmutableList(),
+                        )
+                    }
                 }
             }
             .toImmutableList()

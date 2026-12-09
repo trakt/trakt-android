@@ -42,26 +42,30 @@ internal fun ContinueWatchingShowView(
         modifier = modifier,
         footerAction = {
             when {
-                item.loading -> CircularProgressIndicator(
-                    color = WidgetTheme.colors.textSecondary,
-                    modifier = GlanceModifier.size(WidgetDimensions.checkIconSize),
-                )
+                item.loading -> {
+                    CircularProgressIndicator(
+                        color = WidgetTheme.colors.textSecondary,
+                        modifier = GlanceModifier.size(WidgetDimensions.checkIconSize),
+                    )
+                }
 
-                item.episodeId != null -> Image(
-                    provider = ImageProvider(R.drawable.ic_check_2),
-                    contentDescription = null,
-                    colorFilter = ColorFilter.tint(WidgetTheme.colors.textPrimary),
-                    modifier = GlanceModifier
-                        .size(WidgetDimensions.checkIconSize)
-                        .clickable(
-                            actionRunCallback<MarkWatchedAction>(
-                                parameters = actionParametersOf(
-                                    ITEM_KEY_PARAM to item.key,
-                                    EPISODE_ID_PARAM to item.episodeId,
+                item.episodeId != null -> {
+                    Image(
+                        provider = ImageProvider(R.drawable.ic_check_2),
+                        contentDescription = null,
+                        colorFilter = ColorFilter.tint(WidgetTheme.colors.textPrimary),
+                        modifier = GlanceModifier
+                            .size(WidgetDimensions.checkIconSize)
+                            .clickable(
+                                actionRunCallback<MarkWatchedAction>(
+                                    parameters = actionParametersOf(
+                                        ITEM_KEY_PARAM to item.key,
+                                        EPISODE_ID_PARAM to item.episodeId,
+                                    ),
                                 ),
                             ),
-                        ),
-                )
+                    )
+                }
             }
         },
         chipContent = {

@@ -105,10 +105,12 @@ internal fun HomeRecommendedView(
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
-                HideError -> snackbar.showSnackbar(
-                    message = resources.getString(R.string.error_text_unexpected_error_short),
-                    duration = Long,
-                )
+                HideError -> {
+                    snackbar.showSnackbar(
+                        message = resources.getString(R.string.error_text_unexpected_error_short),
+                        duration = Long,
+                    )
+                }
             }
         }
     }

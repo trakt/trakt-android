@@ -200,27 +200,33 @@ private fun LazyListScope.creditsList(
     onPersonClick: (Person, PersonCreditsRole?) -> Unit,
 ) {
     when (mode) {
-        CreditsMode.Main -> castList(
-            cast = credits.main.filter { it.matchesQuery(query) },
-            mode = mode,
-            spoilerHidden = spoilerHidden,
-            onSpoilerReveal = onSpoilerReveal,
-            onPersonClick = onPersonClick,
-        )
-        CreditsMode.Supporting -> castList(
-            cast = credits.supporting.filter { it.matchesQuery(query) },
-            mode = mode,
-            spoilerHidden = spoilerHidden,
-            onSpoilerReveal = onSpoilerReveal,
-            onPersonClick = onPersonClick,
-        )
-        CreditsMode.Crew -> crewList(
-            crew = credits.crew.filter { it.matchesQuery(query) },
-            mode = mode,
-            spoilerHidden = spoilerHidden,
-            onSpoilerReveal = onSpoilerReveal,
-            onPersonClick = onPersonClick,
-        )
+        CreditsMode.Main -> {
+            castList(
+                cast = credits.main.filter { it.matchesQuery(query) },
+                mode = mode,
+                spoilerHidden = spoilerHidden,
+                onSpoilerReveal = onSpoilerReveal,
+                onPersonClick = onPersonClick,
+            )
+        }
+        CreditsMode.Supporting -> {
+            castList(
+                cast = credits.supporting.filter { it.matchesQuery(query) },
+                mode = mode,
+                spoilerHidden = spoilerHidden,
+                onSpoilerReveal = onSpoilerReveal,
+                onPersonClick = onPersonClick,
+            )
+        }
+        CreditsMode.Crew -> {
+            crewList(
+                crew = credits.crew.filter { it.matchesQuery(query) },
+                mode = mode,
+                spoilerHidden = spoilerHidden,
+                onSpoilerReveal = onSpoilerReveal,
+                onPersonClick = onPersonClick,
+            )
+        }
     }
 }
 

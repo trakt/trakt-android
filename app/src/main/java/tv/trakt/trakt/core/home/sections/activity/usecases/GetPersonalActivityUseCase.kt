@@ -47,43 +47,49 @@ internal class GetPersonalActivityUseCase(
         skipLocal: Boolean = false,
     ): ImmutableList<HomeActivityItem> {
         val items = when (filter.mode) {
-            Media -> remoteUserSource.getMediaHistory(page, limit, filter)
-                .asyncMap(HomeActivityItem::fromDto)
-            Shows -> remoteUserSource.getEpisodesHistory(page, limit, filter)
-                .asyncMap {
-                    HomeActivityItem.EpisodeItem(
-                        id = it.id,
-                        user = null,
-                        userRating = null,
-                        activity = it.action.value,
-                        activityAt = it.watchedAt.toInstant(),
-                        episode = Episode.fromDto(
-                            checkNotNull(it.episode) {
-                                "Episode should not be null if type is EPISODE"
-                            },
-                        ),
-                        show = Show.fromDto(
-                            checkNotNull(it.show) {
-                                "Show should not be null if type is SHOW"
-                            },
-                        ),
-                    )
-                }
-            Movies -> remoteUserSource.getMoviesHistory(page, limit, filter)
-                .asyncMap {
-                    HomeActivityItem.MovieItem(
-                        id = it.id,
-                        user = null,
-                        userRating = null,
-                        activity = it.action.value,
-                        activityAt = it.watchedAt.toInstant(),
-                        movie = Movie.fromDto(
-                            checkNotNull(it.movie) {
-                                "Movie should not be null if type is MOVIE"
-                            },
-                        ),
-                    )
-                }
+            Media -> {
+                remoteUserSource.getMediaHistory(page, limit, filter)
+                    .asyncMap(HomeActivityItem::fromDto)
+            }
+            Shows -> {
+                remoteUserSource.getEpisodesHistory(page, limit, filter)
+                    .asyncMap {
+                        HomeActivityItem.EpisodeItem(
+                            id = it.id,
+                            user = null,
+                            userRating = null,
+                            activity = it.action.value,
+                            activityAt = it.watchedAt.toInstant(),
+                            episode = Episode.fromDto(
+                                checkNotNull(it.episode) {
+                                    "Episode should not be null if type is EPISODE"
+                                },
+                            ),
+                            show = Show.fromDto(
+                                checkNotNull(it.show) {
+                                    "Show should not be null if type is SHOW"
+                                },
+                            ),
+                        )
+                    }
+            }
+            Movies -> {
+                remoteUserSource.getMoviesHistory(page, limit, filter)
+                    .asyncMap {
+                        HomeActivityItem.MovieItem(
+                            id = it.id,
+                            user = null,
+                            userRating = null,
+                            activity = it.action.value,
+                            activityAt = it.watchedAt.toInstant(),
+                            movie = Movie.fromDto(
+                                checkNotNull(it.movie) {
+                                    "Movie should not be null if type is MOVIE"
+                                },
+                            ),
+                        )
+                    }
+            }
         }
 
         return getLocalizedTitlesUseCase.localizeActivityItems(items)

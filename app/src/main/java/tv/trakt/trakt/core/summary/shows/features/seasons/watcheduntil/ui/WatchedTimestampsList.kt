@@ -89,10 +89,14 @@ private fun EpisodeRow(
     val timeFormat = timeFormat()
 
     val timestampText = when {
-        unknownDate -> stringResource(R.string.button_text_mark_as_watched_unknown_date)
-        else -> timestamp?.toLocal()?.let {
-            "${it.format(dateFormat)}  •  ${it.format(timeFormat)}"
-        } ?: "-"
+        unknownDate -> {
+            stringResource(R.string.button_text_mark_as_watched_unknown_date)
+        }
+        else -> {
+            timestamp?.toLocal()?.let {
+                "${it.format(dateFormat)}  •  ${it.format(timeFormat)}"
+            } ?: "-"
+        }
     }
 
     Row(

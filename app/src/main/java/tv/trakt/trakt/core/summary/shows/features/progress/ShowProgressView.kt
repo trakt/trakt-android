@@ -178,23 +178,27 @@ private fun ShowProgressContent(
             .padding(horizontal = 24.dp)
 
         when {
-            state.isWatched -> PrimaryButton(
-                text = stringResource(R.string.button_text_remove_from_history),
-                containerColor = Red500,
-                contentColor = Color.White,
-                height = ButtonHeight,
-                onClick = onRemoveWatchedClick,
-                modifier = buttonModifier,
-            )
+            state.isWatched -> {
+                PrimaryButton(
+                    text = stringResource(R.string.button_text_remove_from_history),
+                    containerColor = Red500,
+                    contentColor = Color.White,
+                    height = ButtonHeight,
+                    onClick = onRemoveWatchedClick,
+                    modifier = buttonModifier,
+                )
+            }
 
-            else -> PrimaryButton(
-                text = stringResource(R.string.button_text_mark_as_watched),
-                icon = painterResource(R.drawable.ic_check_2),
-                enabled = state.totalEpisodes > 0,
-                height = ButtonHeight,
-                onClick = onMarkWatchedClick,
-                modifier = buttonModifier,
-            )
+            else -> {
+                PrimaryButton(
+                    text = stringResource(R.string.button_text_mark_as_watched),
+                    icon = painterResource(R.drawable.ic_check_2),
+                    enabled = state.totalEpisodes > 0,
+                    height = ButtonHeight,
+                    onClick = onMarkWatchedClick,
+                    modifier = buttonModifier,
+                )
+            }
         }
     }
 }
@@ -223,16 +227,20 @@ private fun ProgressHero(state: ShowProgressState) {
                     .alignBy(LastBaseline)
                     .then(
                         when {
-                            loading -> Modifier.drawBehind {
-                                val height = percentStyle.fontSize.toPx() * DIGIT_HEIGHT_RATIO
-                                drawRoundRect(
-                                    color = shimmerColor,
-                                    topLeft = Offset(0F, percentBaseline - height),
-                                    size = Size(size.width, height),
-                                    cornerRadius = CornerRadius(8.dp.toPx()),
-                                )
+                            loading -> {
+                                Modifier.drawBehind {
+                                    val height = percentStyle.fontSize.toPx() * DIGIT_HEIGHT_RATIO
+                                    drawRoundRect(
+                                        color = shimmerColor,
+                                        topLeft = Offset(0F, percentBaseline - height),
+                                        size = Size(size.width, height),
+                                        cornerRadius = CornerRadius(8.dp.toPx()),
+                                    )
+                                }
                             }
-                            else -> Modifier
+                            else -> {
+                                Modifier
+                            }
                         },
                     ),
             )
@@ -265,17 +273,21 @@ private fun ProgressHero(state: ShowProgressState) {
         }
 
         when {
-            loading -> Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(WatchProgressSize.Large.height)
-                    .background(shimmerColor, RoundedCornerShape(100)),
-            )
-            else -> WatchProgressLine(
-                progress = state.fraction,
-                size = WatchProgressSize.Large,
-                animate = false,
-            )
+            loading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(WatchProgressSize.Large.height)
+                        .background(shimmerColor, RoundedCornerShape(100)),
+                )
+            }
+            else -> {
+                WatchProgressLine(
+                    progress = state.fraction,
+                    size = WatchProgressSize.Large,
+                    animate = false,
+                )
+            }
         }
     }
 }

@@ -12,12 +12,16 @@ internal class GetLoreMenuMediaUseCase(
 ) {
     suspend fun getMedia(title: LoreTitle): LoreMenuMedia {
         return when (title.type) {
-            MediaType.Show -> LoreMenuMedia.Show(
-                getShowUseCase.getLocalShow(title.id) ?: getShowUseCase.getShow(title.id),
-            )
-            MediaType.Movie, MediaType.Season, MediaType.Episode -> LoreMenuMedia.Movie(
-                getMovieUseCase.getLocalMovie(title.id) ?: getMovieUseCase.getMovie(title.id),
-            )
+            MediaType.Show -> {
+                LoreMenuMedia.Show(
+                    getShowUseCase.getLocalShow(title.id) ?: getShowUseCase.getShow(title.id),
+                )
+            }
+            MediaType.Movie, MediaType.Season, MediaType.Episode -> {
+                LoreMenuMedia.Movie(
+                    getMovieUseCase.getLocalMovie(title.id) ?: getMovieUseCase.getMovie(title.id),
+                )
+            }
         }
     }
 }

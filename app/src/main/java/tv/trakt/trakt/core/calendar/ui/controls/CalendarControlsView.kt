@@ -194,13 +194,21 @@ private fun DayRowItem(
 
     val animatedColor by animateColorAsState(
         targetValue = when {
-            dayFocused && dayAvailable -> when {
-                TraktTheme.colors.isLight -> TraktTheme.colors.dialogContent.copy(
-                    alpha = 0.35F,
-                )
-                else -> TraktTheme.colors.dialogContent
+            dayFocused && dayAvailable -> {
+                when {
+                    TraktTheme.colors.isLight -> {
+                        TraktTheme.colors.dialogContent.copy(
+                            alpha = 0.35F,
+                        )
+                    }
+                    else -> {
+                        TraktTheme.colors.dialogContent
+                    }
+                }
             }
-            else -> TraktTheme.colors.dialogContainer
+            else -> {
+                TraktTheme.colors.dialogContainer
+            }
         },
         animationSpec = tween(200),
     )

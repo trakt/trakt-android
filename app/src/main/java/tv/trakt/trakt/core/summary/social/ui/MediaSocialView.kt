@@ -57,11 +57,15 @@ internal fun MediaSocialView(
     onActivityClick: () -> Unit,
 ) {
     val recommendedByViewModel: RecommendedByViewModel? = when {
-        LocalInspectionMode.current || recommendedByPath == null -> null
-        else -> koinViewModel(
-            key = recommendedByViewModelKey(recommendedByPath),
-            parameters = { parametersOf(recommendedByPath) },
-        )
+        LocalInspectionMode.current || recommendedByPath == null -> {
+            null
+        }
+        else -> {
+            koinViewModel(
+                key = recommendedByViewModelKey(recommendedByPath),
+                parameters = { parametersOf(recommendedByPath) },
+            )
+        }
     }
     val recommendedByState = recommendedByViewModel?.state?.collectAsStateWithLifecycle()
     val recommendedBy = recommendedByState?.value?.recommendedBy

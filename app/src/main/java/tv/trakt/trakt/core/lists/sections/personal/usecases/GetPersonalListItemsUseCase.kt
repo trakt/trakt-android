@@ -65,34 +65,40 @@ internal class GetPersonalListItemsUseCase(
             loadUserRatingsUseCase.loadAllIfNeeded()
 
         return when (filter.mode) {
-            Media -> getRemoteAllItems(
-                listId = listId,
-                page = page,
-                limit = limit,
-                filter = filter,
-                sorting = sorting,
-                showsRatings = showsRatings,
-                moviesRatings = moviesRatings,
-                episodesRatings = episodesRatings,
-            )
+            Media -> {
+                getRemoteAllItems(
+                    listId = listId,
+                    page = page,
+                    limit = limit,
+                    filter = filter,
+                    sorting = sorting,
+                    showsRatings = showsRatings,
+                    moviesRatings = moviesRatings,
+                    episodesRatings = episodesRatings,
+                )
+            }
 
-            Shows -> getRemoteShowItems(
-                listId = listId,
-                page = page,
-                limit = limit,
-                filter = filter,
-                sorting = sorting,
-                showsRatings = showsRatings,
-            )
+            Shows -> {
+                getRemoteShowItems(
+                    listId = listId,
+                    page = page,
+                    limit = limit,
+                    filter = filter,
+                    sorting = sorting,
+                    showsRatings = showsRatings,
+                )
+            }
 
-            Movies -> getRemoteMovieItems(
-                listId = listId,
-                page = page,
-                limit = limit,
-                filter = filter,
-                sorting = sorting,
-                moviesRatings = moviesRatings,
-            )
+            Movies -> {
+                getRemoteMovieItems(
+                    listId = listId,
+                    page = page,
+                    limit = limit,
+                    filter = filter,
+                    sorting = sorting,
+                    moviesRatings = moviesRatings,
+                )
+            }
         }
     }
 

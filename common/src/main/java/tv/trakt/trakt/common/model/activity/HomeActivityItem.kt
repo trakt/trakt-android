@@ -84,35 +84,39 @@ sealed class HomeActivityItem(
     companion object {
         fun fromDto(dto: SyncHistoryItemDto): HomeActivityItem {
             return when (dto.type) {
-                EPISODE -> EpisodeItem(
-                    id = dto.id,
-                    user = null,
-                    userRating = null,
-                    activity = dto.action.value,
-                    activityAt = dto.watchedAt.toInstant(),
-                    episode = Episode.fromDto(
-                        checkNotNull(dto.episode) {
-                            "Episode should not be null if type is EPISODE"
-                        },
-                    ),
-                    show = Show.fromDto(
-                        checkNotNull(dto.show) {
-                            "Show should not be null if type is EPISODE"
-                        },
-                    ),
-                )
-                MOVIE -> MovieItem(
-                    id = dto.id,
-                    user = null,
-                    userRating = null,
-                    activity = dto.action.value,
-                    activityAt = dto.watchedAt.toInstant(),
-                    movie = Movie.fromDto(
-                        checkNotNull(dto.movie) {
-                            "Movie should not be null if type is MOVIE"
-                        },
-                    ),
-                )
+                EPISODE -> {
+                    EpisodeItem(
+                        id = dto.id,
+                        user = null,
+                        userRating = null,
+                        activity = dto.action.value,
+                        activityAt = dto.watchedAt.toInstant(),
+                        episode = Episode.fromDto(
+                            checkNotNull(dto.episode) {
+                                "Episode should not be null if type is EPISODE"
+                            },
+                        ),
+                        show = Show.fromDto(
+                            checkNotNull(dto.show) {
+                                "Show should not be null if type is EPISODE"
+                            },
+                        ),
+                    )
+                }
+                MOVIE -> {
+                    MovieItem(
+                        id = dto.id,
+                        user = null,
+                        userRating = null,
+                        activity = dto.action.value,
+                        activityAt = dto.watchedAt.toInstant(),
+                        movie = Movie.fromDto(
+                            checkNotNull(dto.movie) {
+                                "Movie should not be null if type is MOVIE"
+                            },
+                        ),
+                    )
+                }
             }
         }
     }

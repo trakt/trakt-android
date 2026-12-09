@@ -79,11 +79,15 @@ internal fun DetailsSocialRow(
     val reactionsState = reactionsViewModel?.state?.collectAsStateWithLifecycle()
 
     val recommendedByViewModel: RecommendedByViewModel? = when {
-        isInspection -> null
-        else -> koinViewModel(
-            key = recommendedByViewModelKey(recommendedByPath),
-            parameters = { parametersOf(recommendedByPath) },
-        )
+        isInspection -> {
+            null
+        }
+        else -> {
+            koinViewModel(
+                key = recommendedByViewModelKey(recommendedByPath),
+                parameters = { parametersOf(recommendedByPath) },
+            )
+        }
     }
     val recommendedByState = recommendedByViewModel?.state?.collectAsStateWithLifecycle()
     val recommendedBy = recommendedByState?.value?.recommendedBy ?: previewRecommendedBy

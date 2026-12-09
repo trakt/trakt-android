@@ -167,12 +167,18 @@ internal fun TodayOverviewHero(
                     ) {
                         Text(
                             text = when {
-                                story.users.size > 1 -> stringResource(
-                                    R.string.text_today_friends_watched,
-                                    story.users.size,
-                                )
-                                latest != null -> friendActionText(latest)
-                                else -> ""
+                                story.users.size > 1 -> {
+                                    stringResource(
+                                        R.string.text_today_friends_watched,
+                                        story.users.size,
+                                    )
+                                }
+                                latest != null -> {
+                                    friendActionText(latest)
+                                }
+                                else -> {
+                                    ""
+                                }
                             },
                             style = TraktTheme.typography.cardSubtitle,
                             color = TraktTheme.colors.textPrimary,

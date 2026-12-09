@@ -81,12 +81,18 @@ internal fun TodayTitleTile(
             TodayTileFooter(
                 title = story.media.title,
                 subtitle = when {
-                    story.users.size > 1 -> stringResource(
-                        R.string.text_today_friends_other,
-                        story.users.size,
-                    )
-                    latest != null -> friendActionText(latest)
-                    else -> ""
+                    story.users.size > 1 -> {
+                        stringResource(
+                            R.string.text_today_friends_other,
+                            story.users.size,
+                        )
+                    }
+                    latest != null -> {
+                        friendActionText(latest)
+                    }
+                    else -> {
+                        ""
+                    }
                 },
                 rating10 = story.averageRating,
                 isAverageRating = story.isAverageRating,

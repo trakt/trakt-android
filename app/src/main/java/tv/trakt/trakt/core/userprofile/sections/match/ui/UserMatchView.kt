@@ -51,11 +51,15 @@ internal fun UserMatchView(
     val stageItems = strip
         .mapNotNull { entry ->
             when (entry.type) {
-                MatchStripEntry.Type.Movie -> stageItem(entry, sharedMovies, Movie::ids) {
-                    SharedMedia(it.title, it.images?.getPosterUrl(), { onMovieClick(it) })
+                MatchStripEntry.Type.Movie -> {
+                    stageItem(entry, sharedMovies, Movie::ids) {
+                        SharedMedia(it.title, it.images?.getPosterUrl(), { onMovieClick(it) })
+                    }
                 }
-                MatchStripEntry.Type.Show -> stageItem(entry, sharedShows, Show::ids) {
-                    SharedMedia(it.title, it.images?.getPosterUrl(), { onShowClick(it) })
+                MatchStripEntry.Type.Show -> {
+                    stageItem(entry, sharedShows, Show::ids) {
+                        SharedMedia(it.title, it.images?.getPosterUrl(), { onShowClick(it) })
+                    }
                 }
             }
         }

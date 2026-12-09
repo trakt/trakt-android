@@ -72,14 +72,18 @@ internal fun MediaModeButtons(
                         checkedContentColor = TraktTheme.colors.textPrimaryOnAccent,
                     ),
                     border = when {
-                        selectedMode == option -> BorderStroke(
-                            width = 1.dp,
-                            color = Color.Transparent,
-                        )
-                        else -> BorderStroke(
-                            width = 1.dp,
-                            color = TraktTheme.colors.chipContainer,
-                        )
+                        selectedMode == option -> {
+                            BorderStroke(
+                                width = 1.dp,
+                                color = Color.Transparent,
+                            )
+                        }
+                        else -> {
+                            BorderStroke(
+                                width = 1.dp,
+                                color = TraktTheme.colors.chipContainer,
+                            )
+                        }
                     },
                     shapes = when (option) {
                         MediaMode.Media -> ButtonGroupDefaults.connectedLeadingButtonShapes()

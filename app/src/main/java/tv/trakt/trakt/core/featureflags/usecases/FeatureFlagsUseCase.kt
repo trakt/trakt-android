@@ -84,14 +84,20 @@ internal class FeatureFlagsUseCase(
         ) { user, prefs ->
             val audience = audience(flag)
             when {
-                audience == FeatureFlagAudience.Public -> true
-                canPreview(audience = audience, user = user) -> previewEnabled(
-                    flag = flag,
-                    audience = audience,
-                    user = user,
-                    prefs = prefs,
-                )
-                else -> false
+                audience == FeatureFlagAudience.Public -> {
+                    true
+                }
+                canPreview(audience = audience, user = user) -> {
+                    previewEnabled(
+                        flag = flag,
+                        audience = audience,
+                        user = user,
+                        prefs = prefs,
+                    )
+                }
+                else -> {
+                    false
+                }
             }
         }.distinctUntilChanged()
     }

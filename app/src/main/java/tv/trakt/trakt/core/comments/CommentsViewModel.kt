@@ -237,35 +237,43 @@ internal class CommentsViewModel(
         val filter = loadFilter()
         val language = loadLanguage()
         return when (destination.mediaType) {
-            MediaType.Movie -> getCommentsUseCase.getMovieComments(
-                movieId = destination.mediaId.toTraktId(),
-                user = userState.value,
-                filter = filter,
-                language = language,
-                limit = 250,
-            )
+            MediaType.Movie -> {
+                getCommentsUseCase.getMovieComments(
+                    movieId = destination.mediaId.toTraktId(),
+                    user = userState.value,
+                    filter = filter,
+                    language = language,
+                    limit = 250,
+                )
+            }
 
-            MediaType.Show -> getCommentsUseCase.getShowComments(
-                showId = destination.mediaId.toTraktId(),
-                user = userState.value,
-                filter = filter,
-                language = language,
-                limit = 250,
-            )
+            MediaType.Show -> {
+                getCommentsUseCase.getShowComments(
+                    showId = destination.mediaId.toTraktId(),
+                    user = userState.value,
+                    filter = filter,
+                    language = language,
+                    limit = 250,
+                )
+            }
 
-            MediaType.Episode -> getCommentsUseCase.getEpisodeComments(
-                showId = requireNotNull(destination.mediaShowId).toTraktId(),
-                seasonEpisode = SeasonEpisode(
-                    season = destination.mediaSeason ?: -1,
-                    episode = destination.mediaEpisode ?: -1,
-                ),
-                user = userState.value,
-                filter = filter,
-                language = language,
-                limit = 250,
-            )
+            MediaType.Episode -> {
+                getCommentsUseCase.getEpisodeComments(
+                    showId = requireNotNull(destination.mediaShowId).toTraktId(),
+                    seasonEpisode = SeasonEpisode(
+                        season = destination.mediaSeason ?: -1,
+                        episode = destination.mediaEpisode ?: -1,
+                    ),
+                    user = userState.value,
+                    filter = filter,
+                    language = language,
+                    limit = 250,
+                )
+            }
 
-            else -> throw IllegalArgumentException("Unsupported media type: ${destination.mediaType}")
+            else -> {
+                throw IllegalArgumentException("Unsupported media type: ${destination.mediaType}")
+            }
         }
     }
 
@@ -474,16 +482,24 @@ internal class CommentsViewModel(
 
 private fun CommentsDestination.toMentionSource(): MentionSource? {
     return when (mediaType) {
-        MediaType.Movie -> MentionSource.Movie(mediaId.toTraktId())
-        MediaType.Show -> MentionSource.Show(mediaId.toTraktId())
-        MediaType.Episode -> mediaShowId?.let {
-            MentionSource.Episode(
-                showId = it.toTraktId(),
-                season = mediaSeason ?: return null,
-                episode = mediaEpisode ?: return null,
-            )
+        MediaType.Movie -> {
+            MentionSource.Movie(mediaId.toTraktId())
+        }
+        MediaType.Show -> {
+            MentionSource.Show(mediaId.toTraktId())
+        }
+        MediaType.Episode -> {
+            mediaShowId?.let {
+                MentionSource.Episode(
+                    showId = it.toTraktId(),
+                    season = mediaSeason ?: return null,
+                    episode = mediaEpisode ?: return null,
+                )
+            }
         }
 
-        else -> null
+        else -> {
+            null
+        }
     }
 }

@@ -326,43 +326,47 @@ private fun CreateSmartListContent(
                 key = SmartListItem::key,
             ) {
                 when (it) {
-                    is ShowItem -> ListDetailsShowView(
-                        show = it.show,
-                        showUserRating = null,
-                        sorting = Sorting.Default,
-                        showIcon = true,
-                        more = false,
-                        enabled = !state.loading.isLoading,
-                        watched = state.collection.isWatched(it.id, it.type, it.show.airedEpisodes),
-                        watching = state.collection.isWatching(it.id, it.type, it.show.airedEpisodes),
-                        watchlist = state.collection.isWatchlist(it.id, it.type),
-                        onClick = {},
-                        onLongClick = {},
-                        modifier = Modifier
-                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                            .animateItem(
-                                fadeInSpec = null,
-                                fadeOutSpec = null,
-                            ),
-                    )
-                    is MovieItem -> ListDetailsMovieView(
-                        movie = it.movie,
-                        movieUserRating = null,
-                        sorting = Sorting.Default,
-                        showIcon = true,
-                        more = false,
-                        enabled = !state.loading.isLoading,
-                        watched = state.collection.isWatched(it.id, it.type, null),
-                        watchlist = state.collection.isWatchlist(it.id, it.type),
-                        onClick = {},
-                        onLongClick = {},
-                        modifier = Modifier
-                            .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                            .animateItem(
-                                fadeInSpec = null,
-                                fadeOutSpec = null,
-                            ),
-                    )
+                    is ShowItem -> {
+                        ListDetailsShowView(
+                            show = it.show,
+                            showUserRating = null,
+                            sorting = Sorting.Default,
+                            showIcon = true,
+                            more = false,
+                            enabled = !state.loading.isLoading,
+                            watched = state.collection.isWatched(it.id, it.type, it.show.airedEpisodes),
+                            watching = state.collection.isWatching(it.id, it.type, it.show.airedEpisodes),
+                            watchlist = state.collection.isWatchlist(it.id, it.type),
+                            onClick = {},
+                            onLongClick = {},
+                            modifier = Modifier
+                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                .animateItem(
+                                    fadeInSpec = null,
+                                    fadeOutSpec = null,
+                                ),
+                        )
+                    }
+                    is MovieItem -> {
+                        ListDetailsMovieView(
+                            movie = it.movie,
+                            movieUserRating = null,
+                            sorting = Sorting.Default,
+                            showIcon = true,
+                            more = false,
+                            enabled = !state.loading.isLoading,
+                            watched = state.collection.isWatched(it.id, it.type, null),
+                            watchlist = state.collection.isWatchlist(it.id, it.type),
+                            onClick = {},
+                            onLongClick = {},
+                            modifier = Modifier
+                                .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                                .animateItem(
+                                    fadeInSpec = null,
+                                    fadeOutSpec = null,
+                                ),
+                        )
+                    }
                 }
             }
 
@@ -409,25 +413,31 @@ private fun TitleBar(
 
         TraktHeader(
             title = when (state.filters.media) {
-                Shows -> when (state.filters.source) {
-                    Trending -> stringResource(R.string.list_title_trending_shows)
-                    Popular -> stringResource(R.string.list_title_popular_shows)
-                    Anticipated -> stringResource(R.string.list_title_anticipated_shows)
-                    Watchlist -> stringResource(R.string.list_title_watchlist_shows)
-                    Library -> stringResource(R.string.list_title_library)
-                    Discover -> stringResource(R.string.list_title_all_titles)
-                    else -> stringResource(R.string.page_title_smart_lists)
+                Shows -> {
+                    when (state.filters.source) {
+                        Trending -> stringResource(R.string.list_title_trending_shows)
+                        Popular -> stringResource(R.string.list_title_popular_shows)
+                        Anticipated -> stringResource(R.string.list_title_anticipated_shows)
+                        Watchlist -> stringResource(R.string.list_title_watchlist_shows)
+                        Library -> stringResource(R.string.list_title_library)
+                        Discover -> stringResource(R.string.list_title_all_titles)
+                        else -> stringResource(R.string.page_title_smart_lists)
+                    }
                 }
-                Movies -> when (state.filters.source) {
-                    Trending -> stringResource(R.string.list_title_trending_movies)
-                    Popular -> stringResource(R.string.list_title_popular_movies)
-                    Anticipated -> stringResource(R.string.list_title_anticipated_movies)
-                    Watchlist -> stringResource(R.string.list_title_watchlist_movies)
-                    Library -> stringResource(R.string.list_title_library)
-                    Discover -> stringResource(R.string.list_title_all_titles)
-                    else -> stringResource(R.string.page_title_smart_lists)
+                Movies -> {
+                    when (state.filters.source) {
+                        Trending -> stringResource(R.string.list_title_trending_movies)
+                        Popular -> stringResource(R.string.list_title_popular_movies)
+                        Anticipated -> stringResource(R.string.list_title_anticipated_movies)
+                        Watchlist -> stringResource(R.string.list_title_watchlist_movies)
+                        Library -> stringResource(R.string.list_title_library)
+                        Discover -> stringResource(R.string.list_title_all_titles)
+                        else -> stringResource(R.string.page_title_smart_lists)
+                    }
                 }
-                Media -> stringResource(state.filters.source.displayRes)
+                Media -> {
+                    stringResource(state.filters.source.displayRes)
+                }
             },
             subtitle = stringResource(R.string.tag_text_smart_list_preview),
         )

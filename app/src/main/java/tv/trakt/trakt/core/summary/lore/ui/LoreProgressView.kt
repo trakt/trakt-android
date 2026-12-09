@@ -81,12 +81,16 @@ internal fun LoreProgressView(
         ) {
             Text(
                 text = when {
-                    mustWatchTotal > 0 -> stringResource(
-                        R.string.text_movie_lore_progress_must_watch,
-                        seenCount,
-                        mustWatchTotal,
-                    )
-                    else -> stringResource(R.string.text_movie_lore_progress_no_must_watch)
+                    mustWatchTotal > 0 -> {
+                        stringResource(
+                            R.string.text_movie_lore_progress_must_watch,
+                            seenCount,
+                            mustWatchTotal,
+                        )
+                    }
+                    else -> {
+                        stringResource(R.string.text_movie_lore_progress_no_must_watch)
+                    }
                 },
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -96,14 +100,20 @@ internal fun LoreProgressView(
             )
 
             when {
-                loading -> Unit
-                isCaughtUp -> LoreBadge(
-                    text = stringResource(R.string.text_movie_lore_caught_up),
-                    iconRes = R.drawable.ic_check,
-                )
-                mustWatchTotal > 0 -> LoreBadge(
-                    text = stringResource(R.string.text_movie_lore_progress_to_go, toGoCount),
-                )
+                loading -> {
+                    Unit
+                }
+                isCaughtUp -> {
+                    LoreBadge(
+                        text = stringResource(R.string.text_movie_lore_caught_up),
+                        iconRes = R.drawable.ic_check,
+                    )
+                }
+                mustWatchTotal > 0 -> {
+                    LoreBadge(
+                        text = stringResource(R.string.text_movie_lore_progress_to_go, toGoCount),
+                    )
+                }
             }
         }
 

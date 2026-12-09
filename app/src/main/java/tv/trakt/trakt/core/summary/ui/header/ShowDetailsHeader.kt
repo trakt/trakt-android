@@ -88,9 +88,13 @@ internal fun ShowDetailsHeader(
                 date = {
                     DetailsHeaderDate(
                         text = when {
-                            isReleased -> (show.releasedAt?.toLocal()?.year ?: show.year).toString()
-                            else -> show.releasedAt?.toLocal()?.format(mediumDateFormat())?.capitalize()
-                                ?: show.year.toString()
+                            isReleased -> {
+                                (show.releasedAt?.toLocal()?.year ?: show.year).toString()
+                            }
+                            else -> {
+                                show.releasedAt?.toLocal()?.format(mediumDateFormat())?.capitalize()
+                                    ?: show.year.toString()
+                            }
                         },
                         isReleased = isReleased,
                     )

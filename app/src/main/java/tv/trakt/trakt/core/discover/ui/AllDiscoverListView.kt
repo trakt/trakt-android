@@ -151,38 +151,42 @@ private fun LazyListScope.listItems(
         key = { it.key },
     ) { item ->
         when (item) {
-            is ShowItem -> ShowListItem(
-                item = item,
-                enabled = !loading,
-                watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
-                watching = collectionState.isWatching(item.id, item.type, item.airedEpisodes),
-                watchlist = collectionState.isWatchlist(item.id, item.type),
-                mediaIcon = mediaIcon,
-                onClick = onClick?.let { { it(item) } },
-                onLongClick = onLongClick?.let { { it(item) } },
-                modifier = Modifier
-                    .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                    .animateItem(
-                        fadeInSpec = null,
-                        fadeOutSpec = null,
-                    ),
-            )
+            is ShowItem -> {
+                ShowListItem(
+                    item = item,
+                    enabled = !loading,
+                    watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
+                    watching = collectionState.isWatching(item.id, item.type, item.airedEpisodes),
+                    watchlist = collectionState.isWatchlist(item.id, item.type),
+                    mediaIcon = mediaIcon,
+                    onClick = onClick?.let { { it(item) } },
+                    onLongClick = onLongClick?.let { { it(item) } },
+                    modifier = Modifier
+                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                        .animateItem(
+                            fadeInSpec = null,
+                            fadeOutSpec = null,
+                        ),
+                )
+            }
 
-            is MovieItem -> MovieListItem(
-                item = item,
-                enabled = !loading,
-                watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
-                watchlist = collectionState.isWatchlist(item.id, item.type),
-                mediaIcon = mediaIcon,
-                onClick = onClick?.let { { it(item) } },
-                onLongClick = onLongClick?.let { { it(item) } },
-                modifier = Modifier
-                    .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
-                    .animateItem(
-                        fadeInSpec = null,
-                        fadeOutSpec = null,
-                    ),
-            )
+            is MovieItem -> {
+                MovieListItem(
+                    item = item,
+                    enabled = !loading,
+                    watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
+                    watchlist = collectionState.isWatchlist(item.id, item.type),
+                    mediaIcon = mediaIcon,
+                    onClick = onClick?.let { { it(item) } },
+                    onLongClick = onLongClick?.let { { it(item) } },
+                    modifier = Modifier
+                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                        .animateItem(
+                            fadeInSpec = null,
+                            fadeOutSpec = null,
+                        ),
+                )
+            }
         }
     }
 }

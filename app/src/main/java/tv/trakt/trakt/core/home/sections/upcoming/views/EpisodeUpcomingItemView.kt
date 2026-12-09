@@ -44,9 +44,13 @@ internal fun EpisodeUpcomingItemView(
         onLongClick = onLongClick,
         onClick = onClick,
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl()
-            else -> item.show.images?.getFanartUrl()
-                .withFallback(item.episode.images?.getScreenshotUrl())
+            item.episode.isSpoilerHidden() -> {
+                item.show.images?.getFanartUrl()
+            }
+            else -> {
+                item.show.images?.getFanartUrl()
+                    .withFallback(item.episode.images?.getScreenshotUrl())
+            }
         },
         cardContent = {
             Row(
@@ -84,17 +88,23 @@ internal fun EpisodeUpcomingItemView(
                 )
 
                 val subtitle = when {
-                    item.isFullSeason -> stringResource(
-                        R.string.text_season_number,
-                        item.episode.season,
-                    )
-                    item.episodes.size > 1 -> stringResource(
-                        R.string.episode_footer_season_episode_range,
-                        item.episode.season,
-                        item.episodes.first().number,
-                        item.episodes.last().number,
-                    )
-                    else -> item.episode.seasonEpisodeString()
+                    item.isFullSeason -> {
+                        stringResource(
+                            R.string.text_season_number,
+                            item.episode.season,
+                        )
+                    }
+                    item.episodes.size > 1 -> {
+                        stringResource(
+                            R.string.episode_footer_season_episode_range,
+                            item.episode.season,
+                            item.episodes.first().number,
+                            item.episodes.last().number,
+                        )
+                    }
+                    else -> {
+                        item.episode.seasonEpisodeString()
+                    }
                 }
 
                 Text(

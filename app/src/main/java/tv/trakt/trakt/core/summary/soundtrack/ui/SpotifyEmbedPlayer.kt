@@ -119,12 +119,16 @@ private class ExternalLinksWebViewClient : WebViewClient() {
     ) {
         try {
             val intent = when (uri.scheme) {
-                "intent" -> Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME).apply {
-                    addCategory(Intent.CATEGORY_BROWSABLE)
-                    component = null
-                    selector = null
+                "intent" -> {
+                    Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME).apply {
+                        addCategory(Intent.CATEGORY_BROWSABLE)
+                        component = null
+                        selector = null
+                    }
                 }
-                else -> Intent(Intent.ACTION_VIEW, uri)
+                else -> {
+                    Intent(Intent.ACTION_VIEW, uri)
+                }
             }
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (error: ActivityNotFoundException) {

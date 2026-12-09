@@ -17,42 +17,58 @@ import kotlin.time.Duration
 
 internal fun getFavoritesSorting(sorting: Sorting): Comparator<FavoriteItem> {
     return when (sorting.type) {
-        Rank -> when (sorting.order) {
-            Asc -> compareBy { it.rank }
-            Desc -> compareByDescending { it.rank }
+        Rank -> {
+            when (sorting.order) {
+                Asc -> compareBy { it.rank }
+                Desc -> compareByDescending { it.rank }
+            }
         }
 
-        Added -> when (sorting.order) {
-            Asc -> compareBy { it.listedAt }
-            Desc -> compareByDescending { it.listedAt }
+        Added -> {
+            when (sorting.order) {
+                Asc -> compareBy { it.listedAt }
+                Desc -> compareByDescending { it.listedAt }
+            }
         }
 
-        Runtime -> when (sorting.order) {
-            Asc -> compareBy { it.totalRuntime }
-            Desc -> compareByDescending { it.totalRuntime }
+        Runtime -> {
+            when (sorting.order) {
+                Asc -> compareBy { it.totalRuntime }
+                Desc -> compareByDescending { it.totalRuntime }
+            }
         }
 
-        Released -> when (sorting.order) {
-            Asc -> compareBy { it.released }
-            Desc -> compareByDescending { it.released }
+        Released -> {
+            when (sorting.order) {
+                Asc -> compareBy { it.released }
+                Desc -> compareByDescending { it.released }
+            }
         }
 
-        Rating -> when (sorting.order) {
-            Asc -> compareBy { it.rating }
-            Desc -> compareByDescending { it.rating }
+        Rating -> {
+            when (sorting.order) {
+                Asc -> compareBy { it.rating }
+                Desc -> compareByDescending { it.rating }
+            }
         }
 
-        UserRating -> when (sorting.order) {
-            Asc -> compareBy { it.userRating }
-            Desc -> compareByDescending { it.userRating }
+        UserRating -> {
+            when (sorting.order) {
+                Asc -> compareBy { it.userRating }
+                Desc -> compareByDescending { it.userRating }
+            }
         }
 
-        Title -> when (sorting.order) {
-            Asc -> compareBy { it.titleNormalized }
-            Desc -> compareByDescending { it.titleNormalized }
+        Title -> {
+            when (sorting.order) {
+                Asc -> compareBy { it.titleNormalized }
+                Desc -> compareByDescending { it.titleNormalized }
+            }
         }
 
-        ForYou -> Comparator { _, _ -> 0 }
+        ForYou -> {
+            Comparator { _, _ -> 0 }
+        }
     }
 }
 

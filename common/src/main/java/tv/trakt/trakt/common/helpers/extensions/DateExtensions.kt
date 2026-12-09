@@ -205,10 +205,12 @@ fun String.toZonedDateTime(): ZonedDateTime {
     // Current Nitro endpoints pattern is "2025-06-23 03:24:23.000000"
     val nitroFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS").withZone(UTC)
     return when {
-        else -> runCatching {
-            ZonedDateTime.parse(this)
-        }.getOrElse {
-            ZonedDateTime.parse(this, nitroFormatter).withFixedOffsetZone()
+        else -> {
+            runCatching {
+                ZonedDateTime.parse(this)
+            }.getOrElse {
+                ZonedDateTime.parse(this, nitroFormatter).withFixedOffsetZone()
+            }
         }
     }
 }
@@ -243,45 +245,61 @@ fun LocalDate.relativeDateString(): String {
         val daysBetween = ChronoUnit.DAYS.between(today, this)
 
         when {
-            daysBetween == 0L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.THIS,
-                RelativeDateTimeFormatter.AbsoluteUnit.DAY,
-            )
+            daysBetween == 0L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.THIS,
+                    RelativeDateTimeFormatter.AbsoluteUnit.DAY,
+                )
+            }
 
-            daysBetween == 1L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.AbsoluteUnit.DAY,
-            )
+            daysBetween == 1L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.AbsoluteUnit.DAY,
+                )
+            }
 
-            daysBetween <= 6L -> formatter.format(
-                daysBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.RelativeUnit.DAYS,
-            )
+            daysBetween <= 6L -> {
+                formatter.format(
+                    daysBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.RelativeUnit.DAYS,
+                )
+            }
 
-            weeksBetween == 1L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.AbsoluteUnit.WEEK,
-            )
+            weeksBetween == 1L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.AbsoluteUnit.WEEK,
+                )
+            }
 
-            weeksBetween <= 4L -> formatter.format(
-                weeksBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.RelativeUnit.WEEKS,
-            )
+            weeksBetween <= 4L -> {
+                formatter.format(
+                    weeksBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.RelativeUnit.WEEKS,
+                )
+            }
 
-            monthsBetween == 1L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.AbsoluteUnit.MONTH,
-            )
+            monthsBetween == 1L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.AbsoluteUnit.MONTH,
+                )
+            }
 
-            monthsBetween <= 6L -> formatter.format(
-                monthsBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.RelativeUnit.MONTHS,
-            )
+            monthsBetween <= 6L -> {
+                formatter.format(
+                    monthsBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.RelativeUnit.MONTHS,
+                )
+            }
 
-            else -> this.year.toString()
+            else -> {
+                this.year.toString()
+            }
         }.capitalize()
     }
 }
@@ -313,67 +331,91 @@ fun ZonedDateTime.relativeDateTimeString(): String {
         )
 
         when {
-            minutesBetween < 0 && daysBetween == 0L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.THIS,
-                RelativeDateTimeFormatter.AbsoluteUnit.DAY,
-            )
+            minutesBetween < 0 && daysBetween == 0L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.THIS,
+                    RelativeDateTimeFormatter.AbsoluteUnit.DAY,
+                )
+            }
 
-            minutesBetween <= 1 -> formatter.format(
-                RelativeDateTimeFormatter.Direction.PLAIN,
-                RelativeDateTimeFormatter.AbsoluteUnit.NOW,
-            )
+            minutesBetween <= 1 -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.PLAIN,
+                    RelativeDateTimeFormatter.AbsoluteUnit.NOW,
+                )
+            }
 
-            minutesBetween <= 59 -> formatter.format(
-                minutesBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.RelativeUnit.MINUTES,
-            )
+            minutesBetween <= 59 -> {
+                formatter.format(
+                    minutesBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.RelativeUnit.MINUTES,
+                )
+            }
 
-            hoursBetween <= 11 -> formatter.format(
-                hoursBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.RelativeUnit.HOURS,
-            )
+            hoursBetween <= 11 -> {
+                formatter.format(
+                    hoursBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.RelativeUnit.HOURS,
+                )
+            }
 
-            daysBetween == 0L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.THIS,
-                RelativeDateTimeFormatter.AbsoluteUnit.DAY,
-            )
+            daysBetween == 0L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.THIS,
+                    RelativeDateTimeFormatter.AbsoluteUnit.DAY,
+                )
+            }
 
-            daysBetween == 1L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.AbsoluteUnit.DAY,
-            )
+            daysBetween == 1L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.AbsoluteUnit.DAY,
+                )
+            }
 
-            daysBetween <= 6L -> formatter.format(
-                daysBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.RelativeUnit.DAYS,
-            )
+            daysBetween <= 6L -> {
+                formatter.format(
+                    daysBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.RelativeUnit.DAYS,
+                )
+            }
 
-            weeksBetween == 1L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.AbsoluteUnit.WEEK,
-            )
+            weeksBetween == 1L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.AbsoluteUnit.WEEK,
+                )
+            }
 
-            weeksBetween <= 4L -> formatter.format(
-                weeksBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.RelativeUnit.WEEKS,
-            )
+            weeksBetween <= 4L -> {
+                formatter.format(
+                    weeksBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.RelativeUnit.WEEKS,
+                )
+            }
 
-            monthsBetween == 1L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.AbsoluteUnit.MONTH,
-            )
+            monthsBetween == 1L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.AbsoluteUnit.MONTH,
+                )
+            }
 
-            monthsBetween <= 6 -> formatter.format(
-                monthsBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.NEXT,
-                RelativeDateTimeFormatter.RelativeUnit.MONTHS,
-            )
+            monthsBetween <= 6 -> {
+                formatter.format(
+                    monthsBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.NEXT,
+                    RelativeDateTimeFormatter.RelativeUnit.MONTHS,
+                )
+            }
 
-            else -> this.year.toString()
+            else -> {
+                this.year.toString()
+            }
         }.capitalize()
     }
 }
@@ -405,23 +447,31 @@ fun ZonedDateTime.relativePastDateString(): String {
         )
 
         when {
-            daysBetween == 0L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.THIS,
-                RelativeDateTimeFormatter.AbsoluteUnit.DAY,
-            )
+            daysBetween == 0L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.THIS,
+                    RelativeDateTimeFormatter.AbsoluteUnit.DAY,
+                )
+            }
 
-            daysBetween == 1L -> formatter.format(
-                RelativeDateTimeFormatter.Direction.LAST,
-                RelativeDateTimeFormatter.AbsoluteUnit.DAY,
-            )
+            daysBetween == 1L -> {
+                formatter.format(
+                    RelativeDateTimeFormatter.Direction.LAST,
+                    RelativeDateTimeFormatter.AbsoluteUnit.DAY,
+                )
+            }
 
-            daysBetween <= 3L -> formatter.format(
-                daysBetween.toDouble(),
-                RelativeDateTimeFormatter.Direction.LAST,
-                RelativeDateTimeFormatter.RelativeUnit.DAYS,
-            )
+            daysBetween <= 3L -> {
+                formatter.format(
+                    daysBetween.toDouble(),
+                    RelativeDateTimeFormatter.Direction.LAST,
+                    RelativeDateTimeFormatter.RelativeUnit.DAYS,
+                )
+            }
 
-            else -> this.format(defaultFormat)
+            else -> {
+                this.format(defaultFormat)
+            }
         }.capitalize()
     }
 }

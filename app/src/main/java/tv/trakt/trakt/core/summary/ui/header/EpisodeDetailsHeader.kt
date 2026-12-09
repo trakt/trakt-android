@@ -162,9 +162,13 @@ internal fun EpisodeDetailsHeader(
             ) {
                 DetailsHeaderPosterHorizontal(
                     imageUrl = when {
-                        spoilersHidden -> show.images?.getFanartUrl()
-                        else -> episode.images?.getScreenshotUrl()
-                            .withFallback(show.images?.getFanartUrl())
+                        spoilersHidden -> {
+                            show.images?.getFanartUrl()
+                        }
+                        else -> {
+                            episode.images?.getScreenshotUrl()
+                                .withFallback(show.images?.getFanartUrl())
+                        }
                     },
                     accentColor = null,
                     loading = loading,

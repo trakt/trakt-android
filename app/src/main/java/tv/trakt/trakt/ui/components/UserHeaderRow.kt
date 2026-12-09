@@ -98,13 +98,19 @@ internal fun UserHeaderRow(
                 ) {
                     HeaderAvatar(user = user)
                     when {
-                        avatarBadge != null -> avatarBadge()
-                        tier != null -> UserTierTag(
-                            tier = tier,
-                            isDirector = user.isDirector,
-                            maxWidth = AvatarSize,
-                        )
-                        user.isAnyVip || user.isDirector -> VipAvatarBadge(user)
+                        avatarBadge != null -> {
+                            avatarBadge()
+                        }
+                        tier != null -> {
+                            UserTierTag(
+                                tier = tier,
+                                isDirector = user.isDirector,
+                                maxWidth = AvatarSize,
+                            )
+                        }
+                        user.isAnyVip || user.isDirector -> {
+                            VipAvatarBadge(user)
+                        }
                     }
                 }
             }

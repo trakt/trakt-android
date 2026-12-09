@@ -424,13 +424,21 @@ private fun ListCheckbox(checked: Boolean) {
 @Composable
 private fun ManageListsTarget.title(): String {
     return when (this) {
-        is MovieTarget -> movie.title
-        is ShowTarget -> show.title
-        is SeasonTarget -> when (season.number) {
-            0 -> stringResource(R.string.text_season_specials)
-            else -> stringResource(R.string.text_season_number, season.number)
+        is MovieTarget -> {
+            movie.title
         }
-        is EpisodeTarget -> "${show.title} - ${episode.title}"
+        is ShowTarget -> {
+            show.title
+        }
+        is SeasonTarget -> {
+            when (season.number) {
+                0 -> stringResource(R.string.text_season_specials)
+                else -> stringResource(R.string.text_season_number, season.number)
+            }
+        }
+        is EpisodeTarget -> {
+            "${show.title} - ${episode.title}"
+        }
     }
 }
 

@@ -65,10 +65,14 @@ internal fun ListItemContextView(
 
     LaunchedEffect(state.loadingWatched, state.loadingList) {
         when {
-            state.loadingList == LoadingState.Done -> onRemoveList()
-            state.loadingWatched == LoadingState.Done -> when {
-                state.isWatched -> onRemoveWatched()
-                else -> onAddWatched()
+            state.loadingList == LoadingState.Done -> {
+                onRemoveList()
+            }
+            state.loadingWatched == LoadingState.Done -> {
+                when {
+                    state.isWatched -> onRemoveWatched()
+                    else -> onAddWatched()
+                }
             }
         }
     }
@@ -270,12 +274,18 @@ private fun ActionButtons(
 @Composable
 private fun CustomListItem.subtitle(): String {
     return when (this) {
-        is EpisodeItem -> when {
-            episode.isSpoilerHidden() -> episode.seasonEpisodeString()
-            else -> "${episode.seasonEpisodeString()} ${episode.title}"
+        is EpisodeItem -> {
+            when {
+                episode.isSpoilerHidden() -> episode.seasonEpisodeString()
+                else -> "${episode.seasonEpisodeString()} ${episode.title}"
+            }
         }
-        is SeasonItem -> stringResource(R.string.text_season_number, season.number)
-        is MovieItem, is ShowItem -> title
+        is SeasonItem -> {
+            stringResource(R.string.text_season_number, season.number)
+        }
+        is MovieItem, is ShowItem -> {
+            title
+        }
     }
 }
 

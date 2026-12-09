@@ -521,18 +521,22 @@ private fun ListsScreenContent(
                                     modifier = cardModifier,
                                     moreContent = {
                                         when {
-                                            yours -> PersonalListDropdown(
-                                                reorderEnabled = (list.itemCount ?: 0) > 0,
-                                                onEditClick = { onEditListClick(list) },
-                                                onReorderClick = { onReorderListClick(list) },
-                                                onAddFromListsClick = { onAddFromListsClick(list) },
-                                                onCollaboratorsClick = { onCollaboratorsClick(list) },
-                                                onShareClick = { onShareListClick(list) },
-                                            )
-                                            else -> CollaborationListDropdown(
-                                                onAddFromListsClick = { onAddFromListsClick(list) },
-                                                onLeaveClick = { onLeaveCollaborationClick(list) },
-                                            )
+                                            yours -> {
+                                                PersonalListDropdown(
+                                                    reorderEnabled = (list.itemCount ?: 0) > 0,
+                                                    onEditClick = { onEditListClick(list) },
+                                                    onReorderClick = { onReorderListClick(list) },
+                                                    onAddFromListsClick = { onAddFromListsClick(list) },
+                                                    onCollaboratorsClick = { onCollaboratorsClick(list) },
+                                                    onShareClick = { onShareListClick(list) },
+                                                )
+                                            }
+                                            else -> {
+                                                CollaborationListDropdown(
+                                                    onAddFromListsClick = { onAddFromListsClick(list) },
+                                                    onLeaveClick = { onLeaveCollaborationClick(list) },
+                                                )
+                                            }
                                         }
                                     },
                                 )
@@ -599,11 +603,15 @@ private fun ListsScreenContent(
                             authenticated = state.user.user != null,
                             filter = state.filter,
                             onActionClick = when (state.user.user) {
-                                null -> onProfileClick
-                                else -> when (state.filter) {
-                                    Smart -> onCreateSmartListClick
-                                    Personal -> onCreateListClick
-                                    Liked, Collaborations -> onSearchListClick
+                                null -> {
+                                    onProfileClick
+                                }
+                                else -> {
+                                    when (state.filter) {
+                                        Smart -> onCreateSmartListClick
+                                        Personal -> onCreateListClick
+                                        Liked, Collaborations -> onSearchListClick
+                                    }
                                 }
                             },
                             modifier = Modifier

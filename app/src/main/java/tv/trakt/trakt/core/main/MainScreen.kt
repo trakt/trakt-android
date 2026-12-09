@@ -244,20 +244,28 @@ internal fun MainScreen(
     LaunchedEffect(state.error) {
         val error = state.error ?: return@LaunchedEffect
         when {
-            error is AuthorizationException -> localSnackbar.showSnackbar(
-                message = localRes.getString(R.string.error_text_unexpected_error_short),
-            )
-            error is PostRatingException -> localSnackbar.showSnackbar(
-                message = localRes.getString(R.string.error_text_rating_not_saved),
-                duration = SnackbarDuration.Long,
-            )
-            error is ListItemLimitException -> localSnackbar.showSnackbar(
-                message = error.toUserMessage(localRes),
-                duration = SnackbarDuration.Long,
-            )
-            error.getHttpCode() == HTTP_ERROR_TRAKT_VIP_LIMIT -> navController.navigateToBilling(
-                source = VipUpsellSource.VipLimit,
-            )
+            error is AuthorizationException -> {
+                localSnackbar.showSnackbar(
+                    message = localRes.getString(R.string.error_text_unexpected_error_short),
+                )
+            }
+            error is PostRatingException -> {
+                localSnackbar.showSnackbar(
+                    message = localRes.getString(R.string.error_text_rating_not_saved),
+                    duration = SnackbarDuration.Long,
+                )
+            }
+            error is ListItemLimitException -> {
+                localSnackbar.showSnackbar(
+                    message = error.toUserMessage(localRes),
+                    duration = SnackbarDuration.Long,
+                )
+            }
+            error.getHttpCode() == HTTP_ERROR_TRAKT_VIP_LIMIT -> {
+                navController.navigateToBilling(
+                    source = VipUpsellSource.VipLimit,
+                )
+            }
         }
         viewModel.clearError()
     }
@@ -438,12 +446,16 @@ private fun MainScreenContent(
                                 state = state,
                                 onMediaClick = {
                                     when (it) {
-                                        is MovieMedia -> navController.navigateToMovie(
-                                            movieId = it.movie.ids.trakt,
-                                        )
-                                        is ShowMedia -> navController.navigateToShow(
-                                            showId = it.show.ids.trakt,
-                                        )
+                                        is MovieMedia -> {
+                                            navController.navigateToMovie(
+                                                movieId = it.movie.ids.trakt,
+                                            )
+                                        }
+                                        is ShowMedia -> {
+                                            navController.navigateToShow(
+                                                showId = it.show.ids.trakt,
+                                            )
+                                        }
                                     }
                                 },
                             )
@@ -452,14 +464,20 @@ private fun MainScreenContent(
                                 state = state,
                                 onMediaClick = {
                                     when (val it = state.checkIn) {
-                                        is ActiveMovie -> navController.navigateToMovie(
-                                            movieId = it.movie.ids.trakt,
-                                        )
-                                        is ActiveEpisode -> navController.navigateToEpisode(
-                                            showId = it.show.ids.trakt,
-                                            episode = it.episode,
-                                        )
-                                        else -> Unit
+                                        is ActiveMovie -> {
+                                            navController.navigateToMovie(
+                                                movieId = it.movie.ids.trakt,
+                                            )
+                                        }
+                                        is ActiveEpisode -> {
+                                            navController.navigateToEpisode(
+                                                showId = it.show.ids.trakt,
+                                                episode = it.episode,
+                                            )
+                                        }
+                                        else -> {
+                                            Unit
+                                        }
                                     }
                                 },
                                 onDismiss = onDismissCheckIn,

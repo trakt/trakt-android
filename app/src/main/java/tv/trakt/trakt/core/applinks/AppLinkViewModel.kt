@@ -72,33 +72,47 @@ internal class AppLinkViewModel(
 
                 // Links carry slugs or IMDb IDs, while details destinations expect Trakt IDs.
                 val event = when (link) {
-                    is AppLink.Show -> coroutineScope {
-                        val comment = async { getLinkedComment(link.commentId) }
-                        AppLinkEvent.OpenShow(
-                            showId = getShowDetailsUseCase.getShow(link.slug).ids.trakt,
-                            comment = comment.await(),
+                    is AppLink.Show -> {
+                        coroutineScope {
+                            val comment = async { getLinkedComment(link.commentId) }
+                            AppLinkEvent.OpenShow(
+                                showId = getShowDetailsUseCase.getShow(link.slug).ids.trakt,
+                                comment = comment.await(),
+                            )
+                        }
+                    }
+                    is AppLink.Movie -> {
+                        coroutineScope {
+                            val comment = async { getLinkedComment(link.commentId) }
+                            AppLinkEvent.OpenMovie(
+                                movieId = getMovieDetailsUseCase.getMovie(link.slug).ids.trakt,
+                                comment = comment.await(),
+                            )
+                        }
+                    }
+                    is AppLink.Person -> {
+                        AppLinkEvent.OpenPerson(
+                            personId = getPersonUseCase.getPersonDetails(link.slug).ids.trakt,
                         )
                     }
-                    is AppLink.Movie -> coroutineScope {
-                        val comment = async { getLinkedComment(link.commentId) }
-                        AppLinkEvent.OpenMovie(
-                            movieId = getMovieDetailsUseCase.getMovie(link.slug).ids.trakt,
-                            comment = comment.await(),
+                    is AppLink.Comment -> {
+                        AppLinkEvent.OpenComment(
+                            comment = getLinkedCommentUseCase.getComment(link.id),
                         )
                     }
-                    is AppLink.Person -> AppLinkEvent.OpenPerson(
-                        personId = getPersonUseCase.getPersonDetails(link.slug).ids.trakt,
-                    )
-                    is AppLink.Comment -> AppLinkEvent.OpenComment(
-                        comment = getLinkedCommentUseCase.getComment(link.id),
-                    )
-                    is AppLink.Imdb -> resolveImdbLinkUseCase.resolve(link.imdbId)
-                    is AppLink.User -> AppLinkEvent.OpenUser(
-                        user = getUserProfileUseCase.getUserProfileDetails(link.id),
-                    )
-                    is AppLink.UserList -> AppLinkEvent.OpenList(
-                        list = getLinkedListUseCase.getList(link.id),
-                    )
+                    is AppLink.Imdb -> {
+                        resolveImdbLinkUseCase.resolve(link.imdbId)
+                    }
+                    is AppLink.User -> {
+                        AppLinkEvent.OpenUser(
+                            user = getUserProfileUseCase.getUserProfileDetails(link.id),
+                        )
+                    }
+                    is AppLink.UserList -> {
+                        AppLinkEvent.OpenList(
+                            list = getLinkedListUseCase.getList(link.id),
+                        )
+                    }
                 }
                 loadingState.update { Done }
                 events.emit(event)

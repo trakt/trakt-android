@@ -22,15 +22,23 @@ internal enum class UpNextSortType(
 
     override fun descriptionRes(order: SortOrder): Int {
         return when (this) {
-            Default -> R.string.button_description_sort_default
-            Smart -> R.string.button_description_sort_smart
-            Released -> when (order) {
-                Asc -> R.string.button_description_sort_release_date_asc
-                Desc -> R.string.button_description_sort_release_date_desc
+            Default -> {
+                R.string.button_description_sort_default
             }
-            Remaining -> when (order) {
-                Asc -> R.string.button_description_sort_remaining_asc
-                Desc -> R.string.button_description_sort_remaining_desc
+            Smart -> {
+                R.string.button_description_sort_smart
+            }
+            Released -> {
+                when (order) {
+                    Asc -> R.string.button_description_sort_release_date_asc
+                    Desc -> R.string.button_description_sort_release_date_desc
+                }
+            }
+            Remaining -> {
+                when (order) {
+                    Asc -> R.string.button_description_sort_remaining_asc
+                    Desc -> R.string.button_description_sort_remaining_desc
+                }
             }
         }
     }

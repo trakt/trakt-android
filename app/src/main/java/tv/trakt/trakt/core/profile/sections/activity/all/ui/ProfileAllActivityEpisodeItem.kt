@@ -44,9 +44,13 @@ internal fun ProfileAllActivityEpisodeItem(
         subtitle = item.episode.seasonEpisodeString(),
         contentImageUrl = item.show.images?.getPosterUrl(),
         containerImageUrl = when {
-            item.episode.isSpoilerHidden() -> item.show.images?.getFanartUrl(Thumb)
-            else -> item.episode.images?.getScreenshotUrl(Thumb)
-                .withFallback(item.episode.images?.getFanartUrl(Thumb))
+            item.episode.isSpoilerHidden() -> {
+                item.show.images?.getFanartUrl(Thumb)
+            }
+            else -> {
+                item.episode.images?.getScreenshotUrl(Thumb)
+                    .withFallback(item.episode.images?.getFanartUrl(Thumb))
+            }
         },
         onClick = onClick,
         onImageClick = onShowClick,

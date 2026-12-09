@@ -251,11 +251,15 @@ internal class ProfileAllActivityViewModel(
 
     private suspend fun fetchLocalData(filter: ProfileActivityFilter) {
         when (filter) {
-            Ratings -> ratingItemsState.update {
-                getRatingsUseCase.getLocalRatings(ACTIVITY_PAGE_LIMIT)
+            Ratings -> {
+                ratingItemsState.update {
+                    getRatingsUseCase.getLocalRatings(ACTIVITY_PAGE_LIMIT)
+                }
             }
-            Comments -> commentItemsState.update {
-                getCommentsUseCase.getLocalComments(ACTIVITY_PAGE_LIMIT)
+            Comments -> {
+                commentItemsState.update {
+                    getCommentsUseCase.getLocalComments(ACTIVITY_PAGE_LIMIT)
+                }
             }
         }
     }

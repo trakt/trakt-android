@@ -66,9 +66,13 @@ internal class GetProgressWatchingUseCase(
         return items
             .sortedWith(
                 when (sorting.order) {
-                    SortOrder.Asc -> compareBy({ it.remainingEpisodes }, { it.show.title })
-                    SortOrder.Desc -> compareByDescending<ProfileProgressItem.ShowItem> { it.remainingEpisodes }
-                        .thenBy { it.show.title }
+                    SortOrder.Asc -> {
+                        compareBy({ it.remainingEpisodes }, { it.show.title })
+                    }
+                    SortOrder.Desc -> {
+                        compareByDescending<ProfileProgressItem.ShowItem> { it.remainingEpisodes }
+                            .thenBy { it.show.title }
+                    }
                 },
             )
             .also {

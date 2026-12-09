@@ -158,24 +158,30 @@ internal fun RatingDelightOverlay(
 
             val windowOrigin = anchorOnScreen - overlayOnScreen + origin
             when (delight) {
-                RatingDelight.RottenTomato -> drawRottenTomato(
-                    ms = ms,
-                    origin = windowOrigin,
-                    direction = direction,
-                    leaf = leaf,
-                    splat = splat,
-                    drops = drops,
-                )
-                RatingDelight.Popcorn -> drawPopcorn(
-                    ms = ms,
-                    origin = windowOrigin,
-                    direction = direction,
-                    kernels = kernels,
-                )
-                RatingDelight.FavoriteGlow -> drawFavoriteGlow(
-                    ms = ms,
-                    origin = windowOrigin,
-                )
+                RatingDelight.RottenTomato -> {
+                    drawRottenTomato(
+                        ms = ms,
+                        origin = windowOrigin,
+                        direction = direction,
+                        leaf = leaf,
+                        splat = splat,
+                        drops = drops,
+                    )
+                }
+                RatingDelight.Popcorn -> {
+                    drawPopcorn(
+                        ms = ms,
+                        origin = windowOrigin,
+                        direction = direction,
+                        kernels = kernels,
+                    )
+                }
+                RatingDelight.FavoriteGlow -> {
+                    drawFavoriteGlow(
+                        ms = ms,
+                        origin = windowOrigin,
+                    )
+                }
             }
         }
     }

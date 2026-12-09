@@ -98,18 +98,22 @@ internal fun ActivityRateButton(
 
     Box(modifier = modifier) {
         when {
-            rating != null -> ActivityItemRating(
-                rating = rating,
-                starSize = starSize,
-                modifier = buttonModifier,
-            )
+            rating != null -> {
+                ActivityItemRating(
+                    rating = rating,
+                    starSize = starSize,
+                    modifier = buttonModifier,
+                )
+            }
 
-            else -> Icon(
-                painter = painterResource(R.drawable.ic_star_trakt_off),
-                contentDescription = null,
-                tint = TraktTheme.colors.textPrimary,
-                modifier = buttonModifier.size(starSize),
-            )
+            else -> {
+                Icon(
+                    painter = painterResource(R.drawable.ic_star_trakt_off),
+                    contentDescription = null,
+                    tint = TraktTheme.colors.textPrimary,
+                    modifier = buttonModifier.size(starSize),
+                )
+            }
         }
 
         if (popupVisible) {

@@ -34,20 +34,28 @@ internal class GetProfileCommentsUseCase(
         return remoteItems
             .mapNotNull {
                 when (it.type.value.lowercase()) {
-                    "show" -> ProfileCommentItem.ShowItem(
-                        show = Show.fromDto(requireNotNull(it.show)),
-                        comment = Comment.fromDto(it.comment),
-                    )
-                    "movie" -> ProfileCommentItem.MovieItem(
-                        movie = Movie.fromDto(requireNotNull(it.movie)),
-                        comment = Comment.fromDto(it.comment),
-                    )
-                    "episode" -> ProfileCommentItem.EpisodeItem(
-                        show = Show.fromDto(requireNotNull(it.show)),
-                        episode = Episode.fromDto(requireNotNull(it.episode)),
-                        comment = Comment.fromDto(it.comment),
-                    )
-                    else -> null
+                    "show" -> {
+                        ProfileCommentItem.ShowItem(
+                            show = Show.fromDto(requireNotNull(it.show)),
+                            comment = Comment.fromDto(it.comment),
+                        )
+                    }
+                    "movie" -> {
+                        ProfileCommentItem.MovieItem(
+                            movie = Movie.fromDto(requireNotNull(it.movie)),
+                            comment = Comment.fromDto(it.comment),
+                        )
+                    }
+                    "episode" -> {
+                        ProfileCommentItem.EpisodeItem(
+                            show = Show.fromDto(requireNotNull(it.show)),
+                            episode = Episode.fromDto(requireNotNull(it.episode)),
+                            comment = Comment.fromDto(it.comment),
+                        )
+                    }
+                    else -> {
+                        null
+                    }
                 }
             }
             .let { getLocalizedTitlesUseCase.localizeCommentItems(it) }

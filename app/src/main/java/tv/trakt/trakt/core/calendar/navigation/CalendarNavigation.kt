@@ -83,12 +83,16 @@ internal fun NavController.switchCalendarView(
     source: CalendarSource,
 ) {
     when (view) {
-        CalendarView.Weekly -> navigate(route = CalendarDestination(source)) {
-            popUpTo<CalendarMonthlyDestination> { inclusive = true }
+        CalendarView.Weekly -> {
+            navigate(route = CalendarDestination(source)) {
+                popUpTo<CalendarMonthlyDestination> { inclusive = true }
+            }
         }
 
-        CalendarView.Monthly -> navigate(route = CalendarMonthlyDestination(source)) {
-            popUpTo<CalendarDestination> { inclusive = true }
+        CalendarView.Monthly -> {
+            navigate(route = CalendarMonthlyDestination(source)) {
+                popUpTo<CalendarDestination> { inclusive = true }
+            }
         }
     }
 }

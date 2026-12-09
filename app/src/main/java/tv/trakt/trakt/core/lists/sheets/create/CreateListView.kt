@@ -197,14 +197,18 @@ private fun PrivacyButtons(
                     },
                 ),
                 border = when {
-                    selected == variant -> BorderStroke(
-                        width = 0.dp,
-                        color = Color.Transparent,
-                    )
-                    else -> BorderStroke(
-                        width = 1.5.dp,
-                        color = TraktTheme.colors.chipContainer,
-                    )
+                    selected == variant -> {
+                        BorderStroke(
+                            width = 0.dp,
+                            color = Color.Transparent,
+                        )
+                    }
+                    else -> {
+                        BorderStroke(
+                            width = 1.5.dp,
+                            color = TraktTheme.colors.chipContainer,
+                        )
+                    }
                 },
                 shapes = when (variant) {
                     Public -> ButtonGroupDefaults.connectedLeadingButtonShapes()

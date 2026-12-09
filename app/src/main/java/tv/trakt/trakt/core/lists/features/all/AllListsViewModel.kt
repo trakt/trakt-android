@@ -145,19 +145,29 @@ internal class AllListsViewModel(
                 if (!reload) {
                     val pagination = Pagination(page, ListsConfig.LISTS_ALL_PAGE_LIMIT)
                     val localLists = when (filterState.value) {
-                        Smart -> getSmartListsUseCase.getLocalSmartLists()
-                            .sortedByDescending { it.updatedAt }
-                            .map(ListsItem::Smart)
-                        Personal -> getPersonalListsUseCase.getLocalLists(pagination, sortingState.value)
-                            .map(ListsItem::Custom)
-                        Collaborations -> sortSharedLists(
-                            lists = getCollaborationsListsUseCase.getLocalLists(),
-                            ownerId = sessionManager.getProfile()?.ids?.trakt,
-                        )
-                            .map(ListsItem::Custom)
-                        Liked -> getLikedListsUseCase.getLocalLists(pagination)
-                            .map(ListsItem::Custom)
-                        else -> EmptyImmutableList
+                        Smart -> {
+                            getSmartListsUseCase.getLocalSmartLists()
+                                .sortedByDescending { it.updatedAt }
+                                .map(ListsItem::Smart)
+                        }
+                        Personal -> {
+                            getPersonalListsUseCase.getLocalLists(pagination, sortingState.value)
+                                .map(ListsItem::Custom)
+                        }
+                        Collaborations -> {
+                            sortSharedLists(
+                                lists = getCollaborationsListsUseCase.getLocalLists(),
+                                ownerId = sessionManager.getProfile()?.ids?.trakt,
+                            )
+                                .map(ListsItem::Custom)
+                        }
+                        Liked -> {
+                            getLikedListsUseCase.getLocalLists(pagination)
+                                .map(ListsItem::Custom)
+                        }
+                        else -> {
+                            EmptyImmutableList
+                        }
                     }.also { items ->
                         itemsState.update {
                             items.toImmutableList()
@@ -187,23 +197,33 @@ internal class AllListsViewModel(
                 itemsState.update {
                     val pagination = Pagination(page, ListsConfig.LISTS_ALL_PAGE_LIMIT)
                     when (filterState.value) {
-                        Smart -> getSmartListsUseCase.getSmartLists()
-                            .sortedByDescending { it.updatedAt }
-                            .map(ListsItem::Smart)
-                        Personal -> getPersonalListsUseCase.getLists(
-                            pagination = pagination,
-                            sorting = sortingState.value,
-                            notify = reload,
-                        )
-                            .map(ListsItem::Custom)
-                        Collaborations -> sortSharedLists(
-                            lists = getCollaborationsListsUseCase.getLists(),
-                            ownerId = sessionManager.getProfile()?.ids?.trakt,
-                        )
-                            .map(ListsItem::Custom)
-                        Liked -> getLikedListsUseCase.getLists(pagination)
-                            .map(ListsItem::Custom)
-                        else -> EmptyImmutableList
+                        Smart -> {
+                            getSmartListsUseCase.getSmartLists()
+                                .sortedByDescending { it.updatedAt }
+                                .map(ListsItem::Smart)
+                        }
+                        Personal -> {
+                            getPersonalListsUseCase.getLists(
+                                pagination = pagination,
+                                sorting = sortingState.value,
+                                notify = reload,
+                            )
+                                .map(ListsItem::Custom)
+                        }
+                        Collaborations -> {
+                            sortSharedLists(
+                                lists = getCollaborationsListsUseCase.getLists(),
+                                ownerId = sessionManager.getProfile()?.ids?.trakt,
+                            )
+                                .map(ListsItem::Custom)
+                        }
+                        Liked -> {
+                            getLikedListsUseCase.getLists(pagination)
+                                .map(ListsItem::Custom)
+                        }
+                        else -> {
+                            EmptyImmutableList
+                        }
                     }.toImmutableList()
                 }
 
@@ -240,14 +260,20 @@ internal class AllListsViewModel(
                 val pagination = Pagination(page, ListsConfig.LISTS_ALL_PAGE_LIMIT)
 
                 val newItems = when (filterState.value) {
-                    Personal -> getPersonalListsUseCase.getLists(
-                        pagination = pagination,
-                        sorting = sortingState.value,
-                    )
-                        .map(ListsItem::Custom)
-                    Liked -> getLikedListsUseCase.getLists(pagination)
-                        .map(ListsItem::Custom)
-                    Collaborations, Smart, null -> EmptyImmutableList
+                    Personal -> {
+                        getPersonalListsUseCase.getLists(
+                            pagination = pagination,
+                            sorting = sortingState.value,
+                        )
+                            .map(ListsItem::Custom)
+                    }
+                    Liked -> {
+                        getLikedListsUseCase.getLists(pagination)
+                            .map(ListsItem::Custom)
+                    }
+                    Collaborations, Smart, null -> {
+                        EmptyImmutableList
+                    }
                 }
 
                 if (newItems.isNotEmpty()) {

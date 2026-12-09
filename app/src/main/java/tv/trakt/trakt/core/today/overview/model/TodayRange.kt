@@ -28,13 +28,19 @@ internal data class TodayRange(
             now: ZonedDateTime,
         ): TodayRange {
             return when (day) {
-                TodayDayKind.Today -> rolling(now)
-                TodayDayKind.Yesterday -> fullDay(now.toLocalDate().minusDays(1), now.zone)
-                TodayDayKind.Week -> TodayRange(
-                    start = now.toLocalDate().minusDays(WEEK_LENGTH - 1).atStartOfDay(now.zone).toInstant(),
-                    end = now.toInstant(),
-                    isRolling = false,
-                )
+                TodayDayKind.Today -> {
+                    rolling(now)
+                }
+                TodayDayKind.Yesterday -> {
+                    fullDay(now.toLocalDate().minusDays(1), now.zone)
+                }
+                TodayDayKind.Week -> {
+                    TodayRange(
+                        start = now.toLocalDate().minusDays(WEEK_LENGTH - 1).atStartOfDay(now.zone).toInstant(),
+                        end = now.toInstant(),
+                        isRolling = false,
+                    )
+                }
             }
         }
 

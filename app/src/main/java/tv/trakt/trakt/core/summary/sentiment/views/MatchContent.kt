@@ -126,21 +126,25 @@ internal fun MatchContent(
         )
 
         when (match.kind) {
-            MediaMatch.Kind.Hype -> HypeStories(
-                match = match,
-                release = media.release,
-                storyColor = storyColor,
-                onMovieClick = onMovieClick,
-            )
-            MediaMatch.Kind.Match -> MatchStories(
-                match = match,
-                media = media,
-                sources = reasons.take(MAX_POSTERS),
-                sourcesLoading = vip && !match.isLow && reasonsLoading != LoadingState.Done,
-                storyColor = storyColor,
-                onMovieClick = onMovieClick,
-                onShowClick = onShowClick,
-            )
+            MediaMatch.Kind.Hype -> {
+                HypeStories(
+                    match = match,
+                    release = media.release,
+                    storyColor = storyColor,
+                    onMovieClick = onMovieClick,
+                )
+            }
+            MediaMatch.Kind.Match -> {
+                MatchStories(
+                    match = match,
+                    media = media,
+                    sources = reasons.take(MAX_POSTERS),
+                    sourcesLoading = vip && !match.isLow && reasonsLoading != LoadingState.Done,
+                    storyColor = storyColor,
+                    onMovieClick = onMovieClick,
+                    onShowClick = onShowClick,
+                )
+            }
         }
 
         if (!vip) {

@@ -83,17 +83,21 @@ internal fun HistoryCreditsView(
                     }
 
                 when (item) {
-                    is PersonHistoryItem.ShowItem -> ShowItemCard(
-                        show = item.show,
-                        onClick = { onShowClick(item.show) },
-                        modifier = cardModifier,
-                    )
+                    is PersonHistoryItem.ShowItem -> {
+                        ShowItemCard(
+                            show = item.show,
+                            onClick = { onShowClick(item.show) },
+                            modifier = cardModifier,
+                        )
+                    }
 
-                    is PersonHistoryItem.MovieItem -> MovieItemCard(
-                        movie = item.movie,
-                        onClick = { onMovieClick(item.movie) },
-                        modifier = cardModifier,
-                    )
+                    is PersonHistoryItem.MovieItem -> {
+                        MovieItemCard(
+                            movie = item.movie,
+                            onClick = { onMovieClick(item.movie) },
+                            modifier = cardModifier,
+                        )
+                    }
                 }
             }
 

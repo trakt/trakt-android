@@ -323,11 +323,15 @@ private fun MovieCommentsContent(
 
                                 EmptyListCard(
                                     text = when (languageName) {
-                                        null -> stringResource(R.string.list_placeholder_comments)
-                                        else -> stringResource(
-                                            R.string.list_placeholder_comments_language,
-                                            languageName,
-                                        )
+                                        null -> {
+                                            stringResource(R.string.list_placeholder_comments)
+                                        }
+                                        else -> {
+                                            stringResource(
+                                                R.string.list_placeholder_comments_language,
+                                                languageName,
+                                            )
+                                        }
                                     },
                                     modifier = Modifier
                                         .fillMaxWidth()

@@ -91,43 +91,47 @@ internal class ContinueWatchingWidgetDataSource(
 
     private suspend fun UpNextItem.toWidgetItem(context: Context): ContinueWatchingWidgetItem {
         return when (this) {
-            is UpNextShow -> ContinueWatchingWidgetItem.Show(
-                key = key,
-                title = show.title,
-                image = loadImage(
-                    context = context,
-                    url = show.images?.getFanartUrl()
-                        .withFallback(progress.nextEpisode?.images?.getScreenshotUrl()),
-                ),
-                progress = progress.remainingPercent,
-                imageTarget = progress.nextEpisode.episodeTarget(showId = show.ids.trakt),
-                titleTarget = WidgetIntentTarget.Show(showId = show.ids.trakt.value),
-                episodeId = progress.nextEpisode?.ids?.trakt?.value,
-                episodeText = progress.nextEpisode?.seasonEpisodeText(context) ?: "N/A",
-                runtimeText = (
-                    progress.nextEpisode?.runtime?.inWholeMinutes
-                        ?: show.runtime?.inWholeMinutes
-                ).durationText(),
-                remainingEpisodesText = context.getString(
-                    R.string.tag_text_remaining_episodes,
-                    progress.remainingEpisodes,
-                ),
-            )
+            is UpNextShow -> {
+                ContinueWatchingWidgetItem.Show(
+                    key = key,
+                    title = show.title,
+                    image = loadImage(
+                        context = context,
+                        url = show.images?.getFanartUrl()
+                            .withFallback(progress.nextEpisode?.images?.getScreenshotUrl()),
+                    ),
+                    progress = progress.remainingPercent,
+                    imageTarget = progress.nextEpisode.episodeTarget(showId = show.ids.trakt),
+                    titleTarget = WidgetIntentTarget.Show(showId = show.ids.trakt.value),
+                    episodeId = progress.nextEpisode?.ids?.trakt?.value,
+                    episodeText = progress.nextEpisode?.seasonEpisodeText(context) ?: "N/A",
+                    runtimeText = (
+                        progress.nextEpisode?.runtime?.inWholeMinutes
+                            ?: show.runtime?.inWholeMinutes
+                    ).durationText(),
+                    remainingEpisodesText = context.getString(
+                        R.string.tag_text_remaining_episodes,
+                        progress.remainingEpisodes,
+                    ),
+                )
+            }
 
-            is UpNextMovie -> ContinueWatchingWidgetItem.Movie(
-                key = key,
-                title = movie.title,
-                image = loadImage(context = context, url = movie.images?.getFanartUrl()),
-                // Mirrors `HomeUpNextMovieView`: never a full bar, so the chip keeps its shape.
-                progress = (progress.progress / 100F).coerceIn(0F, MAX_MOVIE_PROGRESS),
-                imageTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
-                titleTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
-                runtimeText = movie.runtime?.inWholeMinutes.durationText(),
-                remainingTimeText = context.getString(
-                    R.string.tag_text_remaining_duration,
-                    remainingMinutes()?.durationText() ?: "N/A",
-                ),
-            )
+            is UpNextMovie -> {
+                ContinueWatchingWidgetItem.Movie(
+                    key = key,
+                    title = movie.title,
+                    image = loadImage(context = context, url = movie.images?.getFanartUrl()),
+                    // Mirrors `HomeUpNextMovieView`: never a full bar, so the chip keeps its shape.
+                    progress = (progress.progress / 100F).coerceIn(0F, MAX_MOVIE_PROGRESS),
+                    imageTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
+                    titleTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
+                    runtimeText = movie.runtime?.inWholeMinutes.durationText(),
+                    remainingTimeText = context.getString(
+                        R.string.tag_text_remaining_duration,
+                        remainingMinutes()?.durationText() ?: "N/A",
+                    ),
+                )
+            }
         }
     }
 

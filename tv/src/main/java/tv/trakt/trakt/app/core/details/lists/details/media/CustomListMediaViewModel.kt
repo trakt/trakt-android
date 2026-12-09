@@ -78,21 +78,27 @@ internal class CustomListMediaViewModel(
 
                 itemsState.update {
                     when (destinationType) {
-                        MediaType.Show -> getListItemsUseCase.getShowListItems(
-                            listId = destination.listId.toTraktId(),
-                            sorting = sortingState.value,
-                            page = dataPage,
-                        )
-                        MediaType.Movie -> getListItemsUseCase.getMovieListItems(
-                            listId = destination.listId.toTraktId(),
-                            sorting = sortingState.value,
-                            page = dataPage,
-                        )
-                        else -> getListItemsUseCase.getListItems(
-                            listId = destination.listId.toTraktId(),
-                            sorting = sortingState.value,
-                            page = dataPage,
-                        )
+                        MediaType.Show -> {
+                            getListItemsUseCase.getShowListItems(
+                                listId = destination.listId.toTraktId(),
+                                sorting = sortingState.value,
+                                page = dataPage,
+                            )
+                        }
+                        MediaType.Movie -> {
+                            getListItemsUseCase.getMovieListItems(
+                                listId = destination.listId.toTraktId(),
+                                sorting = sortingState.value,
+                                page = dataPage,
+                            )
+                        }
+                        else -> {
+                            getListItemsUseCase.getListItems(
+                                listId = destination.listId.toTraktId(),
+                                sorting = sortingState.value,
+                                page = dataPage,
+                            )
+                        }
                     }
                 }
                 itemsSortingState.update { sortingState.value }
@@ -141,21 +147,27 @@ internal class CustomListMediaViewModel(
                 loadingPageState.update { true }
 
                 val items = when (destinationType) {
-                    MediaType.Show -> getListItemsUseCase.getShowListItems(
-                        listId = destination.listId.toTraktId(),
-                        sorting = sortingState.value,
-                        page = dataPage,
-                    )
-                    MediaType.Movie -> getListItemsUseCase.getMovieListItems(
-                        listId = destination.listId.toTraktId(),
-                        sorting = sortingState.value,
-                        page = dataPage,
-                    )
-                    else -> getListItemsUseCase.getListItems(
-                        listId = destination.listId.toTraktId(),
-                        sorting = sortingState.value,
-                        page = dataPage,
-                    )
+                    MediaType.Show -> {
+                        getListItemsUseCase.getShowListItems(
+                            listId = destination.listId.toTraktId(),
+                            sorting = sortingState.value,
+                            page = dataPage,
+                        )
+                    }
+                    MediaType.Movie -> {
+                        getListItemsUseCase.getMovieListItems(
+                            listId = destination.listId.toTraktId(),
+                            sorting = sortingState.value,
+                            page = dataPage,
+                        )
+                    }
+                    else -> {
+                        getListItemsUseCase.getListItems(
+                            listId = destination.listId.toTraktId(),
+                            sorting = sortingState.value,
+                            page = dataPage,
+                        )
+                    }
                 }
 
                 itemsState.update { current ->

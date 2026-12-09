@@ -263,11 +263,15 @@ private fun SearchScreenContent(
                 item(key = "header") {
                     Text(
                         text = when {
-                            isSearching -> stringResource(state.input.filter.displayRes)
-                            else -> when (state.input.filter) {
-                                Media, Shows, Movies -> stringResource(R.string.list_title_most_popular_searches)
-                                People -> stringResource(R.string.list_title_birthdays_this_month)
-                                Lists -> stringResource(R.string.list_title_popular_lists)
+                            isSearching -> {
+                                stringResource(state.input.filter.displayRes)
+                            }
+                            else -> {
+                                when (state.input.filter) {
+                                    Media, Shows, Movies -> stringResource(R.string.list_title_most_popular_searches)
+                                    People -> stringResource(R.string.list_title_birthdays_this_month)
+                                    Lists -> stringResource(R.string.list_title_popular_lists)
+                                }
                             }
                         },
                         color = TraktTheme.colors.textPrimary,
@@ -278,41 +282,49 @@ private fun SearchScreenContent(
 
                 val error = state.error
                 when {
-                    error != null -> errorItem(error, rowPadding)
-                    items.isEmpty() && loading -> skeletonRows(columns, isLists, rowPadding)
-                    isSearching && state.searchResult?.items?.isEmpty() == true -> emptyItem(
-                        query = state.input.query,
-                        rowPadding = rowPadding,
-                    )
-                    else -> items(
-                        items = rows,
-                        key = { rowItems -> rowItems.first().key },
-                    ) { rowItems ->
-                        GridRow(
-                            rowItems = rowItems,
-                            columns = columns,
-                            modifier = Modifier.padding(rowPadding),
-                        ) { item ->
-                            val focusRequester = remember(item.key) {
-                                itemFocusRequesters.getOrPut(item.key) { FocusRequester() }
-                            }
+                    error != null -> {
+                        errorItem(error, rowPadding)
+                    }
+                    items.isEmpty() && loading -> {
+                        skeletonRows(columns, isLists, rowPadding)
+                    }
+                    isSearching && state.searchResult?.items?.isEmpty() == true -> {
+                        emptyItem(
+                            query = state.input.query,
+                            rowPadding = rowPadding,
+                        )
+                    }
+                    else -> {
+                        items(
+                            items = rows,
+                            key = { rowItems -> rowItems.first().key },
+                        ) { rowItems ->
+                            GridRow(
+                                rowItems = rowItems,
+                                columns = columns,
+                                modifier = Modifier.padding(rowPadding),
+                            ) { item ->
+                                val focusRequester = remember(item.key) {
+                                    itemFocusRequesters.getOrPut(item.key) { FocusRequester() }
+                                }
 
-                            SearchGridItem(
-                                item = item,
-                                collection = state.collection,
-                                onShowClick = onShowClick,
-                                onMovieClick = onMovieClick,
-                                onPersonClick = onPersonClick,
-                                onListClick = onListClick,
-                                modifier = Modifier
-                                    .focusRequester(focusRequester)
-                                    .onFocusChanged {
-                                        if (it.isFocused) {
-                                            focusedItemKey = item.key
-                                            focusedImageUrl = item.images?.getFanartUrl(Size.Full)
-                                        }
-                                    },
-                            )
+                                SearchGridItem(
+                                    item = item,
+                                    collection = state.collection,
+                                    onShowClick = onShowClick,
+                                    onMovieClick = onMovieClick,
+                                    onPersonClick = onPersonClick,
+                                    onListClick = onListClick,
+                                    modifier = Modifier
+                                        .focusRequester(focusRequester)
+                                        .onFocusChanged {
+                                            if (it.isFocused) {
+                                                focusedItemKey = item.key
+                                                focusedImageUrl = item.images?.getFanartUrl(Size.Full)
+                                            }
+                                        },
+                                )
+                            }
                         }
                     }
                 }
@@ -389,12 +401,16 @@ private fun LazyListScope.skeletonRows(
             modifier = Modifier.padding(rowPadding),
         ) {
             when {
-                isLists -> CustomListSkeletonCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(TraktTheme.size.detailsCustomListSize),
-                )
-                else -> VerticalMediaSkeletonCard()
+                isLists -> {
+                    CustomListSkeletonCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(TraktTheme.size.detailsCustomListSize),
+                    )
+                }
+                else -> {
+                    VerticalMediaSkeletonCard()
+                }
             }
         }
     }

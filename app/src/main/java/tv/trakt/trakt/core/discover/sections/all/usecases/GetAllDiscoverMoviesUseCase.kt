@@ -30,32 +30,40 @@ internal class GetAllDiscoverMoviesUseCase(
         filters: GlobalFilter,
     ): ImmutableList<DiscoverItem> {
         return when (source) {
-            Trending -> getTrendingMoviesUseCase.getMovies(
-                page = page,
-                limit = limit,
-                skipLocal = skipLocal,
-                filters = filters,
-            )
+            Trending -> {
+                getTrendingMoviesUseCase.getMovies(
+                    page = page,
+                    limit = limit,
+                    skipLocal = skipLocal,
+                    filters = filters,
+                )
+            }
 
-            Anticipated -> getAnticipatedMoviesUseCase.getMovies(
-                page = page,
-                limit = limit,
-                skipLocal = skipLocal,
-                filters = filters,
-            )
+            Anticipated -> {
+                getAnticipatedMoviesUseCase.getMovies(
+                    page = page,
+                    limit = limit,
+                    skipLocal = skipLocal,
+                    filters = filters,
+                )
+            }
 
-            Popular -> getPopularMoviesUseCase.getMovies(
-                page = page,
-                limit = limit,
-                skipLocal = skipLocal,
-                filters = filters,
-            )
+            Popular -> {
+                getPopularMoviesUseCase.getMovies(
+                    page = page,
+                    limit = limit,
+                    skipLocal = skipLocal,
+                    filters = filters,
+                )
+            }
 
-            Recommended -> getRecommendedMoviesUseCase.getMovies(
-                limit = limit,
-                skipLocal = skipLocal,
-                filters = filters,
-            ).toDiscoverItems()
+            Recommended -> {
+                getRecommendedMoviesUseCase.getMovies(
+                    limit = limit,
+                    skipLocal = skipLocal,
+                    filters = filters,
+                ).toDiscoverItems()
+            }
         }
     }
 

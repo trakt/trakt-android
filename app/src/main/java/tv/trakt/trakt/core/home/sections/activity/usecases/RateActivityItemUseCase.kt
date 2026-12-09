@@ -40,14 +40,18 @@ internal class RateActivityItemUseCase(
         )
 
         return when (rating) {
-            null -> current - item.key
-            else -> current + (
-                item.key to UserRating(
-                    mediaId = mediaId,
-                    mediaType = mediaType,
-                    rating = rating,
+            null -> {
+                current - item.key
+            }
+            else -> {
+                current + (
+                    item.key to UserRating(
+                        mediaId = mediaId,
+                        mediaType = mediaType,
+                        rating = rating,
+                    )
                 )
-            )
+            }
         }.toImmutableMap()
     }
 }
