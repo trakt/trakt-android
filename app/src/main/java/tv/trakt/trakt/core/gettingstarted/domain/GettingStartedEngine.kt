@@ -147,7 +147,10 @@ internal fun mergeGettingStarted(
             else -> earliest(local.completedAt, remote.completedAt)
         },
         retiredAt = earliest(local.retiredAt, remote.retiredAt),
-        tracked = newerTracked(local.tracked, remote.tracked),
+        tracked = newerTracked(local.tracked, remote.tracked)?.let { tracked ->
+            val status = tracked.stepId?.let { steps[it]?.status }
+            if (status == null || status == GettingStartedStepStatus.Todo) tracked else tracked.copy(stepId = null)
+        },
         steps = steps,
     )
 }
