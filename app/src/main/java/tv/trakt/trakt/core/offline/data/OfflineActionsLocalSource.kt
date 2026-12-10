@@ -10,6 +10,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import timber.log.Timber
 import tv.trakt.trakt.core.offline.model.OfflineAction
+import tv.trakt.trakt.core.offline.model.OfflineActionType
 import tv.trakt.trakt.core.offline.model.QueuedOfflineAction
 import java.util.UUID
 
@@ -89,6 +90,12 @@ internal class OfflineActionsLocalSource(
     }
 
     private fun OfflineAction.replacedBy(other: OfflineAction): Boolean {
-        return type.domain == other.type.domain && mediaKey == other.mediaKey
+        if (type.domain != other.type.domain || mediaKey != other.mediaKey) {
+            return false
+        }
+        val isAnotherPlay = type == OfflineActionType.HistoryAdd &&
+            other.type == OfflineActionType.HistoryAdd &&
+            this != other
+        return !isAnotherPlay
     }
 }

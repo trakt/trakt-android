@@ -10,7 +10,8 @@ import tv.trakt.trakt.common.model.TraktId
 /**
  * A tracking action taken without a connection, stored until it can be replayed.
  * [mediaKey] identifies the target within the action's domain: a newer action replaces a queued
- * one with the same domain and key.
+ * one with the same domain and key. Two history additions that differ, such as plays on different
+ * dates, are both kept.
  */
 @Serializable
 internal sealed interface OfflineAction {

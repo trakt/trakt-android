@@ -91,7 +91,15 @@ internal class OfflineSyncNotifier(
     private suspend fun canPostNotifications(): Boolean {
         val hasPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(appContext, POST_NOTIFICATIONS) == PERMISSION_GRANTED
-        return hasPermission && enableNotificationsUseCase.isNotificationsEnabled()
+        return hasPermission && isChannelEnabled() && enableNotificationsUseCase.isNotificationsEnabled()
+    }
+
+    private fun isChannelEnabled(): Boolean {
+        val manager = NotificationManagerCompat.from(appContext)
+        val channel = manager.getNotificationChannel(TraktNotificationChannel.OfflineSync.id)
+        return manager.areNotificationsEnabled() &&
+            channel != null &&
+            channel.importance != NotificationManagerCompat.IMPORTANCE_NONE
     }
 
     private fun createLaunchIntent(): PendingIntent? {
