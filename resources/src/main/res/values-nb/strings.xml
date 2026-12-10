@@ -1224,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Kan ikke vente</string>
   <string name="hype_tier_looking_good">Ser lovende ut</string>
   <string name="image_alt_comment_gif">GIF vedlagt kommentaren</string>
-  <string name="image_alt_hype_score">%d %% hype for deg</string>
+  <string name="image_alt_hype_score">%d % hype for deg</string>
   <string name="image_alt_hype_unknown">Ingen hypescore for deg ennå</string>
   <string name="image_alt_list_preview_poster">Plakat for et element i %s</string>
-  <string name="image_alt_match_score">%d %% match for deg</string>
+  <string name="image_alt_match_score">%d % match for deg</string>
   <string name="image_alt_match_unknown">Ingen matchscore for deg ennå</string>
   <string name="image_alt_media_poster">\"%s\" plakat</string>
   <string name="image_alt_person_headshot">Portrett av %s</string>
@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Bruksvilkår</string>
   <string name="link_text_view_profile">Vis profil</string>
   <string name="link_text_vip_list_upsell">Få VIP for å legge til flere lister.</string>
+  <string name="link_text_web_app">Nettapp</string>
   <string name="list_placeholder_comments">Ingen anmeldelser ennå.</string>
   <string name="list_placeholder_comments_language">Ingen %s-anmeldelser ennå.</string>
   <string name="list_placeholder_dropped_shows">Du har ikke droppet noen serier.</string>
@@ -1641,7 +1642,7 @@
   <string name="match_label_soulmates">Sjelevenner</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Treff:</string>
-  <string name="match_pill_aria_label">%1$d%% match, %2$s. Åpne matchdetaljer.</string>
+  <string name="match_pill_aria_label">%1$d% match, %2$s. Åpne matchdetaljer.</string>
   <string name="match_pill_loading_aria_label">Beregner treffscore</string>
   <string name="match_tier_good_fit">God match</string>
   <string name="match_tier_maybe">Kanskje</string>
@@ -1996,7 +1997,7 @@
   <string name="tag_media_sync_webhook_only">Kun webhook</string>
   <string name="tag_mixtape_different_mood">Annen stemning</string>
   <string name="tag_mixtape_kept">Beholdt</string>
-  <string name="tag_mixtape_match">%s%% match</string>
+  <string name="tag_mixtape_match">%s% match</string>
   <string name="tag_mixtape_tap_details">Trykk for detaljer</string>
   <string name="tag_text_award_nominee">Nominert</string>
   <string name="tag_text_award_pending">Nominert</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Fellesskap</string>
   <string name="text_footer_category_legal">Juridisk</string>
   <string name="text_footer_category_platform">Plattform</string>
+  <string name="text_footer_get_the_apps">Hent appene</string>
   <string name="text_free">Gratis</string>
   <string name="text_game_best">Beste %s</string>
   <string name="text_game_hint_swipe">Sveip opp for høyere, ned for lavere</string>
@@ -2344,7 +2346,7 @@
   <string name="text_hoard_to_go_years_months">%1$d år %2$d mnd.</string>
   <string name="text_hoard_to_go_years_other">%d år</string>
   <string name="text_hype_lists">En av de mest oppførte kommende titlene</string>
-  <string name="text_hype_lists_badge">Topp %s%%</string>
+  <string name="text_hype_lists_badge">Topp %s%</string>
   <string name="text_hype_lists_detail">Folk fortsetter å legge den til på listene sine</string>
   <string name="text_hype_out_on">Ute %s</string>
   <string name="text_hype_series_about">Omtrent som vanlig</string>
@@ -3467,7 +3469,7 @@
   <string name="yir_2026_preview_runner_none">Ingen (ingen hybrid)</string>
   <string name="yir_2026_preview_runner_up">Andreplass</string>
   <string name="yir_2026_preview_title">Forhåndsvisning av persona</string>
-  <string name="yir_2026_rarity">Bare %1$d%% er %2$s</string>
+  <string name="yir_2026_rarity">Bare %1$d% er %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Litt %s</string>
   <string name="yir_2026_reel_and_you_are">Og du er</string>
   <string name="yir_2026_reel_but_mostly">Men mest</string>

@@ -1224,10 +1224,10 @@
   <string name="hype_tier_cant_wait">待ちきれない</string>
   <string name="hype_tier_looking_good">期待大</string>
   <string name="image_alt_comment_gif">コメントに添付されたGIF</string>
-  <string name="image_alt_hype_score">あなたへの期待度: %d%%</string>
+  <string name="image_alt_hype_score">あなたへの期待度: %d%</string>
   <string name="image_alt_hype_unknown">期待度スコアはまだありません</string>
   <string name="image_alt_list_preview_poster">%sのリスト内のエントリのポスター</string>
-  <string name="image_alt_match_score">あなたへのマッチ度: %d%%</string>
+  <string name="image_alt_match_score">あなたへのマッチ度: %d%</string>
   <string name="image_alt_match_unknown">マッチスコアはまだありません</string>
   <string name="image_alt_media_poster">「%s」のポスター</string>
   <string name="image_alt_person_headshot">%sの顔写真</string>
@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">利用規約</string>
   <string name="link_text_view_profile">プロフィールを見る</string>
   <string name="link_text_vip_list_upsell">VIPにアップグレードしてリストをさらに追加</string>
+  <string name="link_text_web_app">Webアプリ</string>
   <string name="list_placeholder_comments">まだレビューはありません。</string>
   <string name="list_placeholder_comments_language">%sのレビューはまだありません。</string>
   <string name="list_placeholder_dropped_shows">ドロップした番組はありません。</string>
@@ -1641,7 +1642,7 @@
   <string name="match_label_soulmates">ソウルメイト</string>
   <string name="match_label_spin_off">スピンオフ</string>
   <string name="match_pill_anchor">マッチ:</string>
-  <string name="match_pill_aria_label">%1$d%%一致、%2$s。一致の詳細を開く。</string>
+  <string name="match_pill_aria_label">%1$d%一致、%2$s。一致の詳細を開く。</string>
   <string name="match_pill_loading_aria_label">マッチスコアを計算中</string>
   <string name="match_tier_good_fit">好みに合いそう</string>
   <string name="match_tier_maybe">好みに合うかも</string>
@@ -1996,7 +1997,7 @@
   <string name="tag_media_sync_webhook_only">ウェブフックのみ</string>
   <string name="tag_mixtape_different_mood">別の雰囲気</string>
   <string name="tag_mixtape_kept">キープ済み</string>
-  <string name="tag_mixtape_match">%s%%一致</string>
+  <string name="tag_mixtape_match">%s%一致</string>
   <string name="tag_mixtape_tap_details">タップで詳細</string>
   <string name="tag_text_award_nominee">ノミネート</string>
   <string name="tag_text_award_pending">ノミネート中</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">コミュニティ</string>
   <string name="text_footer_category_legal">法務</string>
   <string name="text_footer_category_platform">プラットフォーム</string>
+  <string name="text_footer_get_the_apps">アプリを入手</string>
   <string name="text_free">無料</string>
   <string name="text_game_best">ベスト %s</string>
   <string name="text_game_hint_swipe">上にスワイプで上、下にスワイプで下</string>
@@ -2344,7 +2346,7 @@
   <string name="text_hoard_to_go_years_months">%1$d年%2$dヶ月</string>
   <string name="text_hoard_to_go_years_other">%d年</string>
   <string name="text_hype_lists">最も多くリストに追加されている新作</string>
-  <string name="text_hype_lists_badge">上位%s%%</string>
+  <string name="text_hype_lists_badge">上位%s%</string>
   <string name="text_hype_lists_detail">多くのユーザーがリストに追加しています</string>
   <string name="text_hype_out_on">%s リリース</string>
   <string name="text_hype_series_about">普段どおりの評価</string>
@@ -3467,7 +3469,7 @@
   <string name="yir_2026_preview_runner_none">なし（ハイブリッドなし）</string>
   <string name="yir_2026_preview_runner_up">次点</string>
   <string name="yir_2026_preview_title">ペルソナプレビュー</string>
-  <string name="yir_2026_rarity">%1$d%%だけが%2$sです</string>
+  <string name="yir_2026_rarity">%1$d%だけが%2$sです</string>
   <string name="yir_2026_reel_a_little_bit">少し%s</string>
   <string name="yir_2026_reel_and_you_are">そしてあなたは</string>
   <string name="yir_2026_reel_but_mostly">しかし、ほとんどは</string>

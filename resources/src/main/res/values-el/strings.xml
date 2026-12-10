@@ -1224,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Ανυπομονώ</string>
   <string name="hype_tier_looking_good">Φαίνεται καλό</string>
   <string name="image_alt_comment_gif">GIF συνημμένο στο σχόλιο</string>
-  <string name="image_alt_hype_score">%d%% hype για εσάς</string>
+  <string name="image_alt_hype_score">%d% hype για εσάς</string>
   <string name="image_alt_hype_unknown">Δεν υπάρχει ακόμη βαθμολογία hype για εσάς</string>
   <string name="image_alt_list_preview_poster">Αφίσα για μια καταχώριση στο %s</string>
-  <string name="image_alt_match_score">%d%% αντιστοιχία για εσάς</string>
+  <string name="image_alt_match_score">%d% αντιστοιχία για εσάς</string>
   <string name="image_alt_match_unknown">Δεν υπάρχει ακόμη βαθμολογία αντιστοίχισης για εσάς</string>
   <string name="image_alt_media_poster">Αφίσα του \"%s\"</string>
   <string name="image_alt_person_headshot">Φωτογραφία προσώπου του %s</string>
@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Όροι Χρήσης</string>
   <string name="link_text_view_profile">Προβολή προφίλ</string>
   <string name="link_text_vip_list_upsell">Αποκτήστε VIP για να προσθέσετε περισσότερες λίστες.</string>
+  <string name="link_text_web_app">Web app</string>
   <string name="list_placeholder_comments">Δεν υπάρχουν ακόμη κριτικές.</string>
   <string name="list_placeholder_comments_language">Δεν υπάρχουν ακόμα κριτικές σε %s.</string>
   <string name="list_placeholder_dropped_shows">Δεν έχετε διακόψει καμία σειρά.</string>
@@ -1641,7 +1642,7 @@
   <string name="match_label_soulmates">Ψυχές Συγγενείς</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Ταίριασμα:</string>
-  <string name="match_pill_aria_label">%1$d%% αντιστοιχία, %2$s. Άνοιγμα λεπτομερειών αντιστοιχίας.</string>
+  <string name="match_pill_aria_label">%1$d% αντιστοιχία, %2$s. Άνοιγμα λεπτομερειών αντιστοιχίας.</string>
   <string name="match_pill_loading_aria_label">Υπολογίζεται η βαθμολογία αντιστοίχισης</string>
   <string name="match_tier_good_fit">Καλό ταίριασμα</string>
   <string name="match_tier_maybe">Ίσως</string>
@@ -1996,7 +1997,7 @@
   <string name="tag_media_sync_webhook_only">Μόνο Webhook</string>
   <string name="tag_mixtape_different_mood">Διαφορετική διάθεση</string>
   <string name="tag_mixtape_kept">Διατηρήθηκε</string>
-  <string name="tag_mixtape_match">%s%% αντιστοιχία</string>
+  <string name="tag_mixtape_match">%s% αντιστοιχία</string>
   <string name="tag_mixtape_tap_details">Πατήστε για λεπτομέρειες</string>
   <string name="tag_text_award_nominee">Υποψηφιότητα</string>
   <string name="tag_text_award_pending">Υποψήφιο</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Κοινότητα</string>
   <string name="text_footer_category_legal">Νομικά</string>
   <string name="text_footer_category_platform">Πλατφόρμα</string>
+  <string name="text_footer_get_the_apps">Αποκτήστε τις εφαρμογές</string>
   <string name="text_free">Δωρεάν</string>
   <string name="text_game_best">Καλύτερο %s</string>
   <string name="text_game_hint_swipe">Σύρετε προς τα πάνω για υψηλότερο, προς τα κάτω για χαμηλότερο</string>
@@ -2344,7 +2346,7 @@
   <string name="text_hoard_to_go_years_months">%1$d έτ. %2$d μήν.</string>
   <string name="text_hoard_to_go_years_other">%d έτη</string>
   <string name="text_hype_lists">Από τους επερχόμενους τίτλους στις περισσότερες λίστες</string>
-  <string name="text_hype_lists_badge">Κορυφαίο %s%%</string>
+  <string name="text_hype_lists_badge">Κορυφαίο %s%</string>
   <string name="text_hype_lists_detail">Ο κόσμος συνεχίζει να το προσθέτει στις λίστες του</string>
   <string name="text_hype_out_on">Κυκλοφορεί %s</string>
   <string name="text_hype_series_about">Περίπου στα συνηθισμένα σας</string>
@@ -3467,7 +3469,7 @@
   <string name="yir_2026_preview_runner_none">Κανένα (όχι υβρίδιο)</string>
   <string name="yir_2026_preview_runner_up">Επιλαχών</string>
   <string name="yir_2026_preview_title">Προεπισκόπηση προφίλ</string>
-  <string name="yir_2026_rarity">Μόνο το %1$d%% είναι %2$s</string>
+  <string name="yir_2026_rarity">Μόνο το %1$d% είναι %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Λίγο %s</string>
   <string name="yir_2026_reel_and_you_are">Και είστε</string>
   <string name="yir_2026_reel_but_mostly">Αλλά κυρίως</string>

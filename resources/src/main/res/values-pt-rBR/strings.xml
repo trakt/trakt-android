@@ -1224,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Mal posso esperar</string>
   <string name="hype_tier_looking_good">Parece promissor</string>
   <string name="image_alt_comment_gif">GIF anexado ao comentário</string>
-  <string name="image_alt_hype_score">%d%% de hype para você</string>
+  <string name="image_alt_hype_score">%d% de hype para você</string>
   <string name="image_alt_hype_unknown">Sem pontuação de hype para você ainda</string>
   <string name="image_alt_list_preview_poster">Pôster para uma entrada em %s</string>
-  <string name="image_alt_match_score">%d%% de compatibilidade com você</string>
+  <string name="image_alt_match_score">%d% de compatibilidade com você</string>
   <string name="image_alt_match_unknown">Sem pontuação de compatibilidade para você ainda</string>
   <string name="image_alt_media_poster">Pôster de \"%s\"</string>
   <string name="image_alt_person_headshot">Foto de rosto de %s</string>
@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Termos de Uso</string>
   <string name="link_text_view_profile">Ver perfil</string>
   <string name="link_text_vip_list_upsell">Seja VIP para adicionar mais listas.</string>
+  <string name="link_text_web_app">Web app</string>
   <string name="list_placeholder_comments">Nenhuma avaliação ainda.</string>
   <string name="list_placeholder_comments_language">Nenhum comentário em %s ainda.</string>
   <string name="list_placeholder_dropped_shows">Você não abandonou nenhuma série.</string>
@@ -1641,7 +1642,7 @@
   <string name="match_label_soulmates">Almas Gêmeas</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Compatibilidade:</string>
-  <string name="match_pill_aria_label">%1$d%% de compatibilidade, %2$s. Abrir detalhes da compatibilidade.</string>
+  <string name="match_pill_aria_label">%1$d% de compatibilidade, %2$s. Abrir detalhes da compatibilidade.</string>
   <string name="match_pill_loading_aria_label">Calculando pontuação de compatibilidade</string>
   <string name="match_tier_good_fit">Boa combinação</string>
   <string name="match_tier_maybe">Talvez</string>
@@ -1996,7 +1997,7 @@
   <string name="tag_media_sync_webhook_only">Somente Webhook</string>
   <string name="tag_mixtape_different_mood">Vibe diferente</string>
   <string name="tag_mixtape_kept">Mantido</string>
-  <string name="tag_mixtape_match">%s%% de correspondência</string>
+  <string name="tag_mixtape_match">%s% de correspondência</string>
   <string name="tag_mixtape_tap_details">Toque para detalhes</string>
   <string name="tag_text_award_nominee">Indicado</string>
   <string name="tag_text_award_pending">Indicado</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Comunidade</string>
   <string name="text_footer_category_legal">Legal</string>
   <string name="text_footer_category_platform">Plataforma</string>
+  <string name="text_footer_get_the_apps">Baixe os apps</string>
   <string name="text_free">Gratuito</string>
   <string name="text_game_best">Recorde: %s</string>
   <string name="text_game_hint_swipe">Deslize para cima para mais alto, para baixo para mais baixo</string>
@@ -2344,7 +2346,7 @@
   <string name="text_hoard_to_go_years_months">%1$d a %2$d m</string>
   <string name="text_hoard_to_go_years_other">%d anos</string>
   <string name="text_hype_lists">Um dos lançamentos mais adicionados a listas</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">As pessoas continuam adicionando às suas listas</string>
   <string name="text_hype_out_on">Estreia em %s</string>
   <string name="text_hype_series_about">Dentro do seu padrão</string>
@@ -3467,7 +3469,7 @@
   <string name="yir_2026_preview_runner_none">Nenhum (sem híbrido)</string>
   <string name="yir_2026_preview_runner_up">Segundo lugar</string>
   <string name="yir_2026_preview_title">Prévia da persona</string>
-  <string name="yir_2026_rarity">Apenas %1$d%% são %2$s</string>
+  <string name="yir_2026_rarity">Apenas %1$d% são %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Um pouco %s</string>
   <string name="yir_2026_reel_and_you_are">E você é</string>
   <string name="yir_2026_reel_but_mostly">Mas principalmente</string>

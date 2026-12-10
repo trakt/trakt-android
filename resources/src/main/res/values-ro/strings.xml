@@ -1224,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Abia aștept</string>
   <string name="hype_tier_looking_good">Arată bine</string>
   <string name="image_alt_comment_gif">GIF atașat comentariului</string>
-  <string name="image_alt_hype_score">%d%% hype pentru tine</string>
+  <string name="image_alt_hype_score">%d% hype pentru tine</string>
   <string name="image_alt_hype_unknown">Niciun scor de hype pentru tine încă</string>
   <string name="image_alt_list_preview_poster">Afiș pentru o intrare în %s</string>
-  <string name="image_alt_match_score">%d%% potrivire pentru tine</string>
+  <string name="image_alt_match_score">%d% potrivire pentru tine</string>
   <string name="image_alt_match_unknown">Niciun scor de potrivire pentru tine încă</string>
   <string name="image_alt_media_poster">Afișul \"%s\"</string>
   <string name="image_alt_person_headshot">Fotografie tip portret cu %s</string>
@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Termeni de utilizare</string>
   <string name="link_text_view_profile">Vezi profilul</string>
   <string name="link_text_vip_list_upsell">Ia VIP pentru mai multe liste.</string>
+  <string name="link_text_web_app">Web app</string>
   <string name="list_placeholder_comments">Încă nu sunt recenzii.</string>
   <string name="list_placeholder_comments_language">Nu există încă recenzii în %s.</string>
   <string name="list_placeholder_dropped_shows">Nu ai renunțat la niciun serial.</string>
@@ -1641,7 +1642,7 @@
   <string name="match_label_soulmates">Suflete pereche</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Potrivire:</string>
-  <string name="match_pill_aria_label">%1$d%% potrivire, %2$s. Deschide detaliile potrivirii.</string>
+  <string name="match_pill_aria_label">%1$d% potrivire, %2$s. Deschide detaliile potrivirii.</string>
   <string name="match_pill_loading_aria_label">Se calculează scorul de potrivire</string>
   <string name="match_tier_good_fit">Potrivire bună</string>
   <string name="match_tier_maybe">Poate</string>
@@ -1996,7 +1997,7 @@
   <string name="tag_media_sync_webhook_only">Doar webhook</string>
   <string name="tag_mixtape_different_mood">Atmosferă diferită</string>
   <string name="tag_mixtape_kept">Păstrat</string>
-  <string name="tag_mixtape_match">%s%% potrivire</string>
+  <string name="tag_mixtape_match">%s% potrivire</string>
   <string name="tag_mixtape_tap_details">Atinge pentru detalii</string>
   <string name="tag_text_award_nominee">Nominalizare</string>
   <string name="tag_text_award_pending">Nominalizat</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Comunitate</string>
   <string name="text_footer_category_legal">Legal</string>
   <string name="text_footer_category_platform">Platformă</string>
+  <string name="text_footer_get_the_apps">Obține aplicațiile</string>
   <string name="text_free">Gratuit</string>
   <string name="text_game_best">Record %s</string>
   <string name="text_game_hint_swipe">Glisează în sus pentru mai sus, în jos pentru mai jos</string>
@@ -2344,7 +2346,7 @@
   <string name="text_hoard_to_go_years_months">%1$d ani %2$d luni</string>
   <string name="text_hoard_to_go_years_other">%d ani</string>
   <string name="text_hype_lists">Unul dintre cele mai adăugate titluri viitoare în liste</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">Oamenii continuă să-l adauge în listele lor</string>
   <string name="text_hype_out_on">Lansare pe %s</string>
   <string name="text_hype_series_about">Aproape de evaluarea ta obișnuită</string>
@@ -3467,7 +3469,7 @@
   <string name="yir_2026_preview_runner_none">Niciunul (fără hibrid)</string>
   <string name="yir_2026_preview_runner_up">Locul doi</string>
   <string name="yir_2026_preview_title">Previzualizare persona</string>
-  <string name="yir_2026_rarity">Doar %1$d%% sunt %2$s</string>
+  <string name="yir_2026_rarity">Doar %1$d% sunt %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Puțin %s</string>
   <string name="yir_2026_reel_and_you_are">Și tu ești</string>
   <string name="yir_2026_reel_but_mostly">Dar în mare parte</string>

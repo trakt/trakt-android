@@ -1224,10 +1224,10 @@
   <string name="hype_tier_cant_wait">بفارغ الصبر</string>
   <string name="hype_tier_looking_good">يبدو واعداً</string>
   <string name="image_alt_comment_gif">صورة GIF مرفقة بالتعليق</string>
-  <string name="image_alt_hype_score">ترقب بنسبة %d%% لك</string>
+  <string name="image_alt_hype_score">ترقب بنسبة %d% لك</string>
   <string name="image_alt_hype_unknown">لا توجد درجة ترقب لك بعد</string>
   <string name="image_alt_list_preview_poster">ملصق لإدخال في %s</string>
-  <string name="image_alt_match_score">يناسبك بنسبة %d%%</string>
+  <string name="image_alt_match_score">يناسبك بنسبة %d%</string>
   <string name="image_alt_match_unknown">لا توجد درجة ملاءمة لك بعد</string>
   <string name="image_alt_media_poster">\"%s\" ملصق</string>
   <string name="image_alt_person_headshot">صورة %s</string>
@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">شروط الاستخدام</string>
   <string name="link_text_view_profile">عرض الملف الشخصي</string>
   <string name="link_text_vip_list_upsell">احصل على VIP لإضافة المزيد من القوائم.</string>
+  <string name="link_text_web_app">تطبيق الويب</string>
   <string name="list_placeholder_comments">لا توجد تعليقات حتى الآن.</string>
   <string name="list_placeholder_comments_language">لا توجد تعليقات باللغة %s حتى الآن.</string>
   <string name="list_placeholder_dropped_shows">أنت لم تسقط أي عروض.</string>
@@ -1641,7 +1642,7 @@
   <string name="match_label_soulmates">رفقاء الروح</string>
   <string name="match_label_spin_off">عرضية</string>
   <string name="match_pill_anchor">تطابق:</string>
-  <string name="match_pill_aria_label">%1$d%% تطابق، %2$s. فتح تفاصيل التطابق.</string>
+  <string name="match_pill_aria_label">%1$d% تطابق، %2$s. فتح تفاصيل التطابق.</string>
   <string name="match_pill_loading_aria_label">جارٍ حساب نتيجة التطابق</string>
   <string name="match_tier_good_fit">مناسب لك</string>
   <string name="match_tier_maybe">ربما</string>
@@ -1996,7 +1997,7 @@
   <string name="tag_media_sync_webhook_only">ويب هوك فقط</string>
   <string name="tag_mixtape_different_mood">مزاج مختلف</string>
   <string name="tag_mixtape_kept">محفوظ</string>
-  <string name="tag_mixtape_match">مطابقة بنسبة %s%%</string>
+  <string name="tag_mixtape_match">مطابقة بنسبة %s%</string>
   <string name="tag_mixtape_tap_details">انقر للتفاصيل</string>
   <string name="tag_text_award_nominee">مرشح</string>
   <string name="tag_text_award_pending">قيد الترشيح</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">المجتمع</string>
   <string name="text_footer_category_legal">قانوني</string>
   <string name="text_footer_category_platform">منصة</string>
+  <string name="text_footer_get_the_apps">احصل على التطبيقات</string>
   <string name="text_free">مجاني</string>
   <string name="text_game_best">الأفضل %s</string>
   <string name="text_game_hint_swipe">اسحب لأعلى للأعلى، ولأسفل للأقل</string>
@@ -2344,7 +2346,7 @@
   <string name="text_hoard_to_go_years_months">%1$d سنة و%2$d شهر</string>
   <string name="text_hoard_to_go_years_other">%d سنة</string>
   <string name="text_hype_lists">من أكثر الأعمال القادمة إضافةً للقوائم</string>
-  <string name="text_hype_lists_badge">أعلى %s%%</string>
+  <string name="text_hype_lists_badge">أعلى %s%</string>
   <string name="text_hype_lists_detail">يواصل المستخدمون إضافته إلى قوائمهم</string>
   <string name="text_hype_out_on">يصدر في %s</string>
   <string name="text_hype_series_about">في حدود تقييمك المعتاد</string>
@@ -3467,7 +3469,7 @@
   <string name="yir_2026_preview_runner_none">لا شيء (لا يوجد هجين)</string>
   <string name="yir_2026_preview_runner_up">الوصيف</string>
   <string name="yir_2026_preview_title">معاينة الشخصية</string>
-  <string name="yir_2026_rarity">فقط %1$d%% هم %2$s</string>
+  <string name="yir_2026_rarity">فقط %1$d% هم %2$s</string>
   <string name="yir_2026_reel_a_little_bit">قليلاً %s</string>
   <string name="yir_2026_reel_and_you_are">وأنت كذلك</string>
   <string name="yir_2026_reel_but_mostly">ولكن غالبًا</string>
