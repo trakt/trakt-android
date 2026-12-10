@@ -273,9 +273,9 @@ internal class MainActivity : AppCompatActivity() {
         openAuthorization()
     }
 
-    private fun openAuthorization(allowHttpsRedirect: Boolean = true) {
+    private fun openAuthorization(allowAuthTab: Boolean = true) {
         lifecycleScope.launch {
-            val redirectUri = authRedirectUri(allowHttpsRedirect)
+            val redirectUri = authRedirectUri()
             val forceLogin = authPreferences.data.first()[forceLoginKey] == true
             val codeVerifier = Pkce.generateCodeVerifier()
             authPreferences.edit { it[codeVerifierKey] = codeVerifier }
@@ -286,13 +286,14 @@ internal class MainActivity : AppCompatActivity() {
                     forceLogin = forceLogin,
                 ).toUri(),
                 redirectUri = redirectUri,
+                allowAuthTab = allowAuthTab,
             )
         }
     }
 
-    private fun authRedirectUri(allowHttpsRedirect: Boolean): String {
+    private fun authRedirectUri(): String {
         return when {
-            allowHttpsRedirect && Firebase.remoteConfig.getBoolean(MOBILE_HTTPS_AUTH_CALLBACK_ENABLED) -> {
+            Firebase.remoteConfig.getBoolean(MOBILE_HTTPS_AUTH_CALLBACK_ENABLED) -> {
                 OAUTH_HTTPS_REDIRECT_URI
             }
             else -> {
@@ -312,7 +313,7 @@ internal class MainActivity : AppCompatActivity() {
             AuthTabIntent.RESULT_VERIFICATION_TIMED_OUT,
             -> {
                 Timber.w("Auth Tab could not verify the https redirect (%d), retrying", result.resultCode)
-                openAuthorization(allowHttpsRedirect = false)
+                openAuthorization(allowAuthTab = false)
             }
             else -> {
                 Timber.d("Auth Tab closed without a redirect (%d)", result.resultCode)
