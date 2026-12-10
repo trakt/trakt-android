@@ -29,18 +29,18 @@ internal class OfflineActionsLocalSource(
                 action = action,
             )
             val actions = preferences.readActions()
-                .filterNot { it.action.replacedBy(action) }
+                .filterNot { it.action.replacedInQueueBy(action) }
                 .plus(queued)
             preferences[KEY_ACTIONS] = json.encodeToString(actions)
         }
     }
 
     suspend fun removeReplacedBy(action: OfflineAction) {
-        if (dataStore.data.first().readActions().none { it.action.replacedBy(action) }) {
+        if (dataStore.data.first().readActions().none { it.action.outdatedBy(action) }) {
             return
         }
         dataStore.edit { preferences ->
-            val actions = preferences.readActions().filterNot { it.action.replacedBy(action) }
+            val actions = preferences.readActions().filterNot { it.action.outdatedBy(action) }
             preferences[KEY_ACTIONS] = json.encodeToString(actions)
         }
     }
@@ -89,13 +89,26 @@ internal class OfflineActionsLocalSource(
         }
     }
 
-    private fun OfflineAction.replacedBy(other: OfflineAction): Boolean {
-        if (type.domain != other.type.domain || mediaKey != other.mediaKey) {
+    private fun OfflineAction.hasSameTargetAs(other: OfflineAction): Boolean {
+        return type.domain == other.type.domain && mediaKey == other.mediaKey
+    }
+
+    // A play is additive: queued after a removal or another play, it must not cancel them.
+    private fun OfflineAction.replacedInQueueBy(incoming: OfflineAction): Boolean {
+        if (!hasSameTargetAs(incoming)) {
+            return false
+        }
+        return incoming.type != OfflineActionType.HistoryAdd || this == incoming
+    }
+
+    // A removal replayed after a play that was already sent would delete that play.
+    private fun OfflineAction.outdatedBy(sent: OfflineAction): Boolean {
+        if (!hasSameTargetAs(sent)) {
             return false
         }
         val isAnotherPlay = type == OfflineActionType.HistoryAdd &&
-            other.type == OfflineActionType.HistoryAdd &&
-            this != other
+            sent.type == OfflineActionType.HistoryAdd &&
+            this != sent
         return !isAnotherPlay
     }
 }
