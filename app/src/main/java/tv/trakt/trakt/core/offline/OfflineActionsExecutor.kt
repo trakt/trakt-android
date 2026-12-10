@@ -26,8 +26,9 @@ internal class OfflineActionsExecutor(
         action: OfflineAction,
         request: suspend () -> T,
     ): T {
-        if (currentCoroutineContext()[OfflineReplay] != null) {
-            return request()
+        val replay = currentCoroutineContext()[OfflineReplay]
+        if (replay != null) {
+            return request().also { replay.markApplied() }
         }
 
         if (!appContext.isOnline()) {
@@ -35,13 +36,23 @@ internal class OfflineActionsExecutor(
             throw OfflineQueuedException()
         }
 
-        return try {
+        val result = try {
             request()
         } catch (error: IOException) {
             Timber.d(error, "Request failed without a response, queueing")
             enqueue(action)
             throw OfflineQueuedException()
         }
+        supersede(action)
+        return result
+    }
+
+    /**
+     * Drops queued actions that [action], already sent, makes stale. Without it a later replay
+     * would overwrite the newer change.
+     */
+    suspend fun supersede(action: OfflineAction) {
+        localSource.removeReplacedBy(action)
     }
 
     suspend fun enqueue(action: OfflineAction) {

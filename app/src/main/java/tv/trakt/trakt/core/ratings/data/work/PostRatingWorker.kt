@@ -138,6 +138,14 @@ internal class PostRatingWorker(
             return failPosting(error)
         }
 
+        offlineActions.supersede(
+            OfflineAction.PostRating(
+                mediaType = mediaType,
+                mediaId = mediaId.toTraktId(),
+                rating = ratingValue,
+            ),
+        )
+
         if (ratingValue > 0 && origin != ChangeOrigin.RatePrompt) {
             ratePromptManager.onMediaRated(
                 mediaId = mediaId.toTraktId(),

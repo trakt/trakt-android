@@ -253,8 +253,11 @@ on reconnect (`app/.../core/offline/`).
 - A queued write throws `OfflineQueuedException`. The caller leaves its state untouched and does
   not render it as an error (`toActionErrorMessage` returns null for it). The "saved offline"
   snackbar is shown once, app-wide, through `GlobalErrorsManager`.
-- `OfflineSyncWorker` replays in order. A network error keeps the queue, a server rejection drops
-  the action and `OfflineSyncNotifier` reports it.
+- `OfflineSyncWorker` replays in order. A network error keeps the queue, and so does HTTP 429 or
+  5xx for a few runs. Any other server rejection drops the action and `OfflineSyncNotifier`
+  reports it.
+- A replayed action counts as done once its write succeeds, even when a later refresh fails.
+- A write sent online drops the queued action it replaces (same kind and title).
 - Check-in is never queued.
 
 ## Adaptive layouts

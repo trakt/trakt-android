@@ -9,13 +9,17 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.core.offline.OfflineReplay
 import tv.trakt.trakt.core.offline.OfflineSyncNotifier
 import tv.trakt.trakt.core.offline.data.OfflineActionsLocalSource
 import tv.trakt.trakt.core.offline.model.OfflineSyncResult
@@ -26,6 +30,7 @@ import java.util.concurrent.TimeUnit.SECONDS
 
 private const val WORK_NAME = "offline_sync_work"
 private const val BACKOFF_DELAY_SECONDS = 30L
+private const val MAX_SERVER_ERROR_RETRIES = 5
 
 private const val OUTCOME_DONE = "done"
 private const val OUTCOME_FAILED = "failed"
@@ -80,7 +85,7 @@ internal class OfflineSyncWorker(
                     ReplayOutcome.Rejected -> {
                         failed++
                     }
-                    ReplayOutcome.NoConnection -> {
+                    ReplayOutcome.Interrupted -> {
                         report(synced, failed)
                         return@withContext Result.retry()
                     }
@@ -92,24 +97,57 @@ internal class OfflineSyncWorker(
     }
 
     private suspend fun replay(queued: QueuedOfflineAction): ReplayOutcome {
-        val type = queued.action.type.value
+        val replay = OfflineReplay()
         try {
-            replayActionUseCase.replay(queued.action)
-        } catch (error: IOException) {
-            Timber.d(error, "Connection lost, offline actions stay queued")
-            return ReplayOutcome.NoConnection
+            replayActionUseCase.replay(queued.action, replay)
         } catch (error: Exception) {
+            if (!replay.isApplied) {
+                error.rethrowCancellation()
+                return onReplayFailed(queued, error)
+            }
+            // The write reached the server and only a later refresh failed. Another run would repeat it.
+            complete(queued, OUTCOME_DONE)
             error.rethrowCancellation()
-            // The server rejected the action, so replaying it again cannot succeed.
-            Timber.recordError(error)
-            localSource.remove(queued.id)
-            analytics.logOfflineReplayed(type = type, outcome = OUTCOME_FAILED)
-            return ReplayOutcome.Rejected
+            Timber.d(error, "Offline action applied, refresh failed")
+            return ReplayOutcome.Done
         }
 
-        localSource.remove(queued.id)
-        analytics.logOfflineReplayed(type = type, outcome = OUTCOME_DONE)
+        complete(queued, OUTCOME_DONE)
         return ReplayOutcome.Done
+    }
+
+    private suspend fun onReplayFailed(
+        queued: QueuedOfflineAction,
+        error: Exception,
+    ): ReplayOutcome {
+        if (error is IOException) {
+            Timber.d(error, "Connection lost, offline actions stay queued")
+            return ReplayOutcome.Interrupted
+        }
+        if (error.isTransientServerError() && runAttemptCount < MAX_SERVER_ERROR_RETRIES) {
+            Timber.d(error, "Server unavailable, offline actions stay queued")
+            return ReplayOutcome.Interrupted
+        }
+        // The server rejected the action, so replaying it again cannot succeed.
+        Timber.recordError(error)
+        complete(queued, OUTCOME_FAILED)
+        return ReplayOutcome.Rejected
+    }
+
+    private suspend fun complete(
+        queued: QueuedOfflineAction,
+        outcome: String,
+    ) {
+        // A stop request must not leave an already sent action in the queue.
+        withContext(NonCancellable) {
+            localSource.remove(queued.id)
+        }
+        analytics.logOfflineReplayed(type = queued.action.type.value, outcome = outcome)
+    }
+
+    private fun Exception.isTransientServerError(): Boolean {
+        val code = getHttpCode() ?: return false
+        return code == HttpStatusCode.TooManyRequests.value || code >= HttpStatusCode.InternalServerError.value
     }
 
     private suspend fun report(
@@ -125,6 +163,6 @@ internal class OfflineSyncWorker(
     private enum class ReplayOutcome {
         Done,
         Rejected,
-        NoConnection,
+        Interrupted,
     }
 }

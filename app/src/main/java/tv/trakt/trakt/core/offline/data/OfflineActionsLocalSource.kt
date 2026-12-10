@@ -34,6 +34,16 @@ internal class OfflineActionsLocalSource(
         }
     }
 
+    suspend fun removeReplacedBy(action: OfflineAction) {
+        if (dataStore.data.first().readActions().none { it.action.replacedBy(action) }) {
+            return
+        }
+        dataStore.edit { preferences ->
+            val actions = preferences.readActions().filterNot { it.action.replacedBy(action) }
+            preferences[KEY_ACTIONS] = json.encodeToString(actions)
+        }
+    }
+
     suspend fun first(): QueuedOfflineAction? {
         return dataStore.data.first().readActions().firstOrNull()
     }

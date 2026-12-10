@@ -36,8 +36,11 @@ internal class ReplayOfflineActionUseCase(
     private val loadUserRatingsUseCase: LoadUserRatingsUseCase,
     private val dataChanges: DataChanges,
 ) {
-    suspend fun replay(action: OfflineAction) {
-        withContext(OfflineReplay) {
+    suspend fun replay(
+        action: OfflineAction,
+        replay: OfflineReplay,
+    ) {
+        withContext(replay) {
             when (action) {
                 is OfflineAction.Watchlist -> replayWatchlist(action)
                 is OfflineAction.Favorites -> replayFavorites(action)
