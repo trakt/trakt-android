@@ -140,6 +140,7 @@ object PreviewData {
         streamings = null,
         settings = null,
         veteran = null,
+        joinedAt = null,
         about = "About John Doe: John is a movie enthusiast and avid TV show watcher. " +
             "He enjoys exploring different genres and sharing his reviews with the community.",
     )

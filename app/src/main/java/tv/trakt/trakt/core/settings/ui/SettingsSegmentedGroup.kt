@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -30,6 +31,7 @@ internal class SettingsSegmentScope {
 internal fun SettingsSegmentedGroup(
     modifier: Modifier = Modifier,
     title: String? = null,
+    containerColor: Color = TraktTheme.colors.panelCardContainer,
     itemPadding: PaddingValues = PaddingValues(
         horizontal = 16.dp,
         vertical = 13.dp,
@@ -64,7 +66,7 @@ internal fun SettingsSegmentedGroup(
                             shape = segmentShape(index = index, count = items.size),
                             clip = true,
                         )
-                        .background(TraktTheme.colors.panelCardContainer)
+                        .background(containerColor)
                         .padding(itemPadding),
                 ) {
                     item()

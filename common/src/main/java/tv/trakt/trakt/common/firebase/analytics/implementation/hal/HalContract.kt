@@ -50,6 +50,11 @@ internal object HalContract {
     const val EVENT_THEME = "action.theme"
     const val EVENT_FILTER = "action.filter"
     const val EVENT_FOLLOW = "follow-action.follow"
+    const val EVENT_GETTING_STARTED_START = "getting-started.start"
+    const val EVENT_GETTING_STARTED_OPEN = "getting-started.open"
+    const val EVENT_GETTING_STARTED_SKIP = "getting-started.skip"
+    const val EVENT_GETTING_STARTED_STEP = "getting-started.step"
+    const val EVENT_GETTING_STARTED_END = "getting-started.end"
     const val EVENT_BLOCK = "user-action.block"
     const val EVENT_COVER_IMAGE = "user-action.cover-image"
     const val EVENT_SETTINGS = "user-action.settings"
@@ -101,6 +106,8 @@ internal object HalContract {
 
     const val DIM_ROUTE = "route"
     const val DIM_SOURCE = "source"
+    const val DIM_SET = "set"
+    const val DIM_STEP = "step"
     const val DIM_MODE = "mode"
     const val DIM_FEATURE = "feature"
     const val DIM_TYPE = "type"
@@ -133,6 +140,9 @@ internal object HalContract {
     const val METRIC_GROUPS = "groups"
     const val METRIC_PICKS = "picks"
     const val METRIC_FITS = "fits"
+    const val METRIC_DONE = "done"
+    const val METRIC_TOTAL = "total"
+    const val METRIC_SKIPPED = "skipped"
 }
 
 internal fun halMediaMode(mode: String): String? {

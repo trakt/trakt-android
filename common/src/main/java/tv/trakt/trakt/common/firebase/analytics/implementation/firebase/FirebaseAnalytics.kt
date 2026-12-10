@@ -53,6 +53,10 @@ private const val PARAMETER_POSITION = "position"
 private const val PARAMETER_MATCHED_ON = "matched_on"
 private const val PARAMETER_PICKS = "picks"
 private const val PARAMETER_FITS = "fits"
+private const val PARAMETER_DONE = "done"
+private const val PARAMETER_TOTAL = "total"
+private const val PARAMETER_STEP = "step"
+private const val PARAMETER_SKIPPED = "skipped"
 
 private fun eventName(name: String) = "$EVENT_NAME_PREFIX$name"
 
@@ -99,6 +103,11 @@ internal class FirebaseAnalytics(
         const val SHARE = "share"
         const val SOCIAL_FOLLOW = "social_follow"
         const val SOCIAL_BLOCK = "social_block"
+        const val GETTING_STARTED_START = "getting_started_start"
+        const val GETTING_STARTED_OPEN = "getting_started_open"
+        const val GETTING_STARTED_SKIP = "getting_started_skip"
+        const val GETTING_STARTED_STEP = "getting_started_step"
+        const val GETTING_STARTED_END = "getting_started_end"
         const val SETTINGS_THEME = "settings_theme"
         const val SETTINGS_COVER_IMAGE = "settings_cover_image"
         const val SETTINGS_CHANGE = "settings_change"
@@ -147,6 +156,11 @@ internal class FirebaseAnalytics(
             SHARE,
             SOCIAL_FOLLOW,
             SOCIAL_BLOCK,
+            GETTING_STARTED_START,
+            GETTING_STARTED_OPEN,
+            GETTING_STARTED_SKIP,
+            GETTING_STARTED_STEP,
+            GETTING_STARTED_END,
             SETTINGS_THEME,
             SETTINGS_COVER_IMAGE,
             SETTINGS_CHANGE,
@@ -301,6 +315,52 @@ internal class FirebaseAnalytics(
     override fun logFollow(action: String) {
         firebaseAnalytics.logEvent(eventName(SOCIAL_FOLLOW)) {
             param(PARAMETER_ACTION, action)
+        }
+    }
+
+    override fun logGettingStartedStart(done: Int) {
+        firebaseAnalytics.logEvent(eventName(GETTING_STARTED_START)) {
+            param(PARAMETER_DONE, done.toLong())
+        }
+    }
+
+    override fun logGettingStartedOpen(
+        done: Int,
+        total: Int,
+    ) {
+        firebaseAnalytics.logEvent(eventName(GETTING_STARTED_OPEN)) {
+            param(PARAMETER_DONE, done.toLong())
+            param(PARAMETER_TOTAL, total.toLong())
+        }
+    }
+
+    override fun logGettingStartedSkip(
+        step: String,
+        action: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(GETTING_STARTED_SKIP)) {
+            param(PARAMETER_STEP, step)
+            param(PARAMETER_ACTION, action)
+        }
+    }
+
+    override fun logGettingStartedStep(
+        step: String,
+        source: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(GETTING_STARTED_STEP)) {
+            param(PARAMETER_STEP, step)
+            param(PARAMETER_SOURCE, source)
+        }
+    }
+
+    override fun logGettingStartedEnd(
+        outcome: String,
+        skipped: Int,
+    ) {
+        firebaseAnalytics.logEvent(eventName(GETTING_STARTED_END)) {
+            param(PARAMETER_OUTCOME, outcome)
+            param(PARAMETER_SKIPPED, skipped.toLong())
         }
     }
 

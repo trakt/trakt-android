@@ -12,9 +12,11 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.D
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_REASON
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_ROUTE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_SERVICE
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_SET
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_SETTINGS
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_SOURCE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_STATE
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_STEP
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_TAB
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_TARGET
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_THEME
@@ -34,6 +36,11 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_EPISODE_TAB
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_FILTER
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_FOLLOW
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_END
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_OPEN
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_SKIP
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_START
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_STEP
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_INSIGHTS_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_INSIGHTS_TAB
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_LINK
@@ -67,9 +74,13 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_VIP_GATE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_VIP_UPGRADE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_VIP_UPSELL
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.METRIC_DONE
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.METRIC_SKIPPED
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.METRIC_TOTAL
 
 private const val MEDIA_MODE_TOGGLE_SOURCE = "media-mode-toggle"
 private const val USER_PROPERTY_VIP = "vip"
+private const val GETTING_STARTED_SET = "first-steps"
 
 internal class HalAnalytics(
     private val events: HalEvents,
@@ -183,6 +194,56 @@ internal class HalAnalytics(
 
     override fun logFollow(action: String) {
         events.track(EVENT_FOLLOW, dims = mapOf(DIM_ACTION to action))
+    }
+
+    override fun logGettingStartedStart(done: Int) {
+        events.track(
+            EVENT_GETTING_STARTED_START,
+            dims = mapOf(DIM_SET to GETTING_STARTED_SET),
+            metrics = mapOf(METRIC_DONE to done.toLong()),
+        )
+    }
+
+    override fun logGettingStartedOpen(
+        done: Int,
+        total: Int,
+    ) {
+        events.track(
+            EVENT_GETTING_STARTED_OPEN,
+            dims = mapOf(DIM_SET to GETTING_STARTED_SET),
+            metrics = mapOf(METRIC_DONE to done.toLong(), METRIC_TOTAL to total.toLong()),
+        )
+    }
+
+    override fun logGettingStartedSkip(
+        step: String,
+        action: String,
+    ) {
+        events.track(
+            EVENT_GETTING_STARTED_SKIP,
+            dims = mapOf(DIM_SET to GETTING_STARTED_SET, DIM_STEP to step, DIM_ACTION to action),
+        )
+    }
+
+    override fun logGettingStartedStep(
+        step: String,
+        source: String,
+    ) {
+        events.track(
+            EVENT_GETTING_STARTED_STEP,
+            dims = mapOf(DIM_SET to GETTING_STARTED_SET, DIM_STEP to step, DIM_SOURCE to source),
+        )
+    }
+
+    override fun logGettingStartedEnd(
+        outcome: String,
+        skipped: Int,
+    ) {
+        events.track(
+            EVENT_GETTING_STARTED_END,
+            dims = mapOf(DIM_SET to GETTING_STARTED_SET, DIM_OUTCOME to outcome),
+            metrics = mapOf(METRIC_SKIPPED to skipped.toLong()),
+        )
     }
 
     override fun logBlock(blocked: Boolean) {

@@ -5,13 +5,17 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
+import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.encodeURLPathPart
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 import org.openapitools.client.infrastructure.ApiClient
 import tv.trakt.trakt.common.model.pagination.Pagination
+import tv.trakt.trakt.common.networking.api.v3.model.V3ClientStateRequest
 import tv.trakt.trakt.common.networking.api.v3.model.V3LeaderboardEntryResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3LeaderboardResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3NudgeResponse
@@ -104,5 +108,19 @@ class V3UserApi(
             parameter("limit", "all")
         }
         return response.body()
+    }
+
+    suspend fun getClientState(): JsonObject {
+        val response = client.get("${baseV3Url}users/me/client-state")
+        return response.body()
+    }
+
+    suspend fun patchClientState(
+        key: String,
+        value: JsonElement,
+    ) {
+        client.patch("${baseV3Url}users/me/client-state/${key.encodeURLPathPart()}") {
+            setBody(V3ClientStateRequest(value = value))
+        }
     }
 }

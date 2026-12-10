@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,11 +30,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentListOf
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.LocalStartAuthorization
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.ui.theme.colors.HalloweenDarkColors
 import tv.trakt.trakt.core.auth.model.LoginSource
+import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeader
+import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeaderIcon
 import tv.trakt.trakt.core.today.pill.TodayPillContent
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.MediaModeButtons
@@ -308,6 +313,126 @@ private fun PreviewToday() {
                     onClick = {},
                 )
             },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewAllActions() {
+    TraktThemePreview {
+        HeaderBar(
+            modifier = Modifier.width(400.dp),
+            filter = GlobalFilter.Default.copy(
+                hideWatched = true,
+            ),
+            showVip = true,
+            showFilters = true,
+            showWhatsNew = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewLoginLoading() {
+    TraktThemePreview {
+        HeaderBar(
+            modifier = Modifier.width(400.dp),
+            filter = GlobalFilter.Default,
+            showLogin = true,
+            userLoading = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewShowsMode() {
+    TraktThemePreview {
+        HeaderBar(
+            modifier = Modifier.width(400.dp),
+            filter = GlobalFilter.Default.copy(
+                mode = MediaMode.Shows,
+            ),
+            showFilters = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewMoviesMode() {
+    TraktThemePreview {
+        HeaderBar(
+            modifier = Modifier.width(400.dp),
+            filter = GlobalFilter.Default.copy(
+                mode = MediaMode.Movies,
+            ),
+            showFilters = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewGettingStarted() {
+    TraktThemePreview {
+        HeaderBar(
+            modifier = Modifier.width(400.dp),
+            filter = GlobalFilter.Default,
+            showFilters = true,
+            showWhatsNew = true,
+            todayContent = {
+                GettingStartedHeaderIcon(
+                    header = GettingStartedHeader(
+                        done = 2,
+                        total = 5,
+                        skipped = 1,
+                        onClick = {},
+                    ),
+                )
+            },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewTransparent() {
+    TraktThemePreview {
+        HeaderBar(
+            modifier = Modifier.width(400.dp),
+            filter = GlobalFilter.Default,
+            containerAlpha = 0F,
+            showVip = true,
+            showFilters = true,
+        )
+    }
+}
+
+@Preview(widthDp = 400)
+@Composable
+private fun PreviewChristmas() {
+    TraktTheme(colors = SeasonalTheme.Christmas.darkColors) {
+        HeaderBar(
+            filter = GlobalFilter.Default,
+            showFilters = true,
+            season = SeasonalTheme.Christmas,
+            seasonEnabled = true,
+        )
+    }
+}
+
+@Preview(widthDp = 400)
+@Composable
+private fun PreviewNewYear() {
+    TraktTheme(colors = SeasonalTheme.NewYear.darkColors) {
+        HeaderBar(
+            filter = GlobalFilter.Default,
+            showFilters = true,
+            season = SeasonalTheme.NewYear,
+            seasonEnabled = true,
         )
     }
 }

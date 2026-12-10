@@ -27,6 +27,7 @@ data class User(
     val streamings: Streamings?,
     val settings: Settings?,
     val veteran: VipVeteran?,
+    val joinedAt: String?,
 ) {
     @Immutable
     @Serializable
@@ -139,6 +140,7 @@ fun Companion.fromDto(dto: UserSettingsDto): User {
                 .mapNotNull(MediaGenre::fromSlug),
         ),
         veteran = null,
+        joinedAt = dto.user.joinedAt,
     )
 }
 
@@ -172,6 +174,7 @@ fun Companion.fromDto(dto: UserCommentsDto): User {
             dislikedGenres = emptyList(),
         ),
         veteran = VipVeteran.fromDto(dto),
+        joinedAt = null,
     )
 }
 
@@ -197,5 +200,6 @@ fun Companion.fromDto(dto: ListCollaboratorDto): User {
         streamings = null,
         settings = null,
         veteran = null,
+        joinedAt = null,
     )
 }

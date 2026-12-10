@@ -134,6 +134,47 @@ interface Analytics {
     fun logFollow(action: String)
 
     /**
+     * Logs the getting started walkthrough being started for an account.
+     * @param done Steps already complete when the set started.
+     */
+    fun logGettingStartedStart(done: Int)
+
+    /**
+     * Logs opening the getting started steps drawer.
+     */
+    fun logGettingStartedOpen(
+        done: Int,
+        total: Int,
+    )
+
+    /**
+     * Logs skipping or restoring a getting started step.
+     * @param action The skip action (skip, undo).
+     */
+    fun logGettingStartedSkip(
+        step: String,
+        action: String,
+    )
+
+    /**
+     * Logs a getting started step completing.
+     * @param source What confirmed it (action, account).
+     */
+    fun logGettingStartedStep(
+        step: String,
+        source: String,
+    )
+
+    /**
+     * Logs the getting started walkthrough ending.
+     * @param outcome How it ended (complete, retire).
+     */
+    fun logGettingStartedEnd(
+        outcome: String,
+        skipped: Int,
+    )
+
+    /**
      * Logs blocking or unblocking a user.
      */
     fun logBlock(blocked: Boolean)

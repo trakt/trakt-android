@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -41,7 +42,8 @@ internal fun AttentionIcon(
     modifier: Modifier = Modifier,
     size: Dp = 24.dp,
 ) {
-    var entranceDone by rememberSaveable { mutableStateOf(false) }
+    val inspectionMode = LocalInspectionMode.current
+    var entranceDone by rememberSaveable { mutableStateOf(inspectionMode) }
     val scale = remember { Animatable(if (entranceDone) 1F else 0F) }
     val rotation = remember { Animatable(0F) }
     val dotScale = remember { Animatable(if (entranceDone) 1F else 0F) }

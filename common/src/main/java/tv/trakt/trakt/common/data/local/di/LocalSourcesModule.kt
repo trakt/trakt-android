@@ -21,6 +21,7 @@ import tv.trakt.trakt.common.data.local.AnticipatedMoviesLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedShowsLocalSource
 import tv.trakt.trakt.common.data.local.EpisodeLocalSource
+import tv.trakt.trakt.common.data.local.GettingStartedLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpcomingLocalSource
 import tv.trakt.trakt.common.data.local.HomeWatchlistLocalSource
@@ -73,6 +74,7 @@ private const val MOVIES_PREFERENCES = "movies_preferences"
 private const val SHOWS_PREFERENCES = "shows_preferences"
 private const val POSTER_LANGUAGES_PREFERENCES = "poster_languages"
 private const val SEARCH_PREFERENCES = "search_preferences"
+private const val GETTING_STARTED_PREFERENCES = "getting_started_preferences"
 private const val PUSH_PREFERENCES = "push_preferences"
 private const val MEDIA_MODE_PREFERENCES = "media_mode_preferences"
 private const val LOCALIZED_TITLES_PREFERENCES = "localized_titles"
@@ -215,6 +217,19 @@ val localSourcesModule = module {
         createStore(
             context = androidApplication(),
             name = TODAY_PREFERENCES,
+        )
+    }
+
+    single {
+        GettingStartedLocalSource(
+            dataStore = get(named(GETTING_STARTED_PREFERENCES)),
+        )
+    }
+
+    single<DataStore<Preferences>>(named(GETTING_STARTED_PREFERENCES)) {
+        createStore(
+            context = androidApplication(),
+            name = GETTING_STARTED_PREFERENCES,
         )
     }
 

@@ -48,6 +48,8 @@ import tv.trakt.trakt.core.auth.model.LoginSource
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.calendar.model.CalendarView
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
+import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeaderIcon
+import tv.trakt.trakt.core.gettingstarted.ui.LocalGettingStartedHeader
 import tv.trakt.trakt.core.home.sections.activity.features.history.HomeHistoryView
 import tv.trakt.trakt.core.home.sections.monthreview.HomeMonthReviewView
 import tv.trakt.trakt.core.home.sections.nudge.HomeNudgeView
@@ -456,6 +458,7 @@ private fun HomeScreenHeader(
         val userLoggedIn = state.user.user != null
         userLoaded to userLoggedIn
     }
+    val gettingStarted = LocalGettingStartedHeader.current
 
     HeaderBar(
         containerAlpha = if (headerState.scrolled && !isScrolledToTop) 0.98F else 0F,
@@ -466,10 +469,14 @@ private fun HomeScreenHeader(
         userLoading = userLoading,
         todayContent = {
             if (userLoggedIn) {
-                TodayPill(
-                    onClick = onTodayClick,
-                    onViewAllClick = onTodayViewAllClick,
-                )
+                if (gettingStarted != null) {
+                    GettingStartedHeaderIcon(header = gettingStarted)
+                } else {
+                    TodayPill(
+                        onClick = onTodayClick,
+                        onViewAllClick = onTodayViewAllClick,
+                    )
+                }
             }
         },
         onVipSeen = onVipSeen,
