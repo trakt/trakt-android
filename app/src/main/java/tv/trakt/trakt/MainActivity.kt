@@ -32,6 +32,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.Firebase
+import com.google.firebase.crashlytics.CustomKeysAndValues
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
@@ -313,6 +314,13 @@ internal class MainActivity : AppCompatActivity() {
             AuthTabIntent.RESULT_VERIFICATION_TIMED_OUT,
             -> {
                 Timber.w("Auth Tab could not verify the https redirect (%d), retrying", result.resultCode)
+                Timber.recordError(
+                    error = IllegalStateException("Auth Tab could not verify the https redirect"),
+                    keysValues = CustomKeysAndValues.Builder()
+                        .putInt("auth_tab_result", result.resultCode)
+                        .putString("auth_tab_browser", authBrowser.browserPackage.orEmpty())
+                        .build(),
+                )
                 openAuthorization(allowAuthTab = false)
             }
             else -> {

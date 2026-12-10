@@ -29,7 +29,7 @@ internal class AuthBrowser(
         onAuthTabResult,
     )
 
-    private val browserPackage: String?
+    val browserPackage: String?
         get() = CustomTabsClient.getPackageName(activity, null)
 
     fun open(
