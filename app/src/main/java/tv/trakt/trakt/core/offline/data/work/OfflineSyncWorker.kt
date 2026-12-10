@@ -76,23 +76,28 @@ internal class OfflineSyncWorker(
         return withContext(Dispatchers.IO) {
             var synced = 0
             var failed = 0
-            while (true) {
-                val queued = localSource.first() ?: break
-                when (replay(queued)) {
-                    ReplayOutcome.Done -> {
-                        synced++
-                    }
-                    ReplayOutcome.Rejected -> {
-                        failed++
-                    }
-                    ReplayOutcome.Interrupted -> {
-                        report(synced, failed)
-                        return@withContext Result.retry()
+            try {
+                while (true) {
+                    val queued = localSource.first() ?: break
+                    when (replay(queued)) {
+                        ReplayOutcome.Done -> {
+                            synced++
+                        }
+                        ReplayOutcome.Rejected -> {
+                            failed++
+                        }
+                        ReplayOutcome.Interrupted -> {
+                            return@withContext Result.retry()
+                        }
                     }
                 }
+                Result.success()
+            } finally {
+                // A stopped worker has already dropped the rejected actions, so it still reports them.
+                withContext(NonCancellable) {
+                    report(synced, failed)
+                }
             }
-            report(synced, failed)
-            Result.success()
         }
     }
 
