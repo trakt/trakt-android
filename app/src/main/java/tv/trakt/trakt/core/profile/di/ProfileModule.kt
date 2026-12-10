@@ -67,7 +67,6 @@ import tv.trakt.trakt.core.profile.sections.social.ProfileSocialViewModel
 import tv.trakt.trakt.core.profile.sections.social.all.AllProfileSocialViewModel
 import tv.trakt.trakt.core.profile.sections.social.usecases.GetSocialFilterUseCase
 import tv.trakt.trakt.core.profile.sections.thismonth.usecases.GetProfileStatsUseCase
-import tv.trakt.trakt.core.profile.sections.yir.usecases.ProfileYearInReviewBannerUseCase
 import tv.trakt.trakt.core.user.usecases.LogoutUserUseCase
 import tv.trakt.trakt.core.user.usecases.reactions.LoadUserReactionsUseCase
 import tv.trakt.trakt.core.user.usecases.social.LoadUserSocialRequestsUseCase
@@ -114,12 +113,6 @@ internal val profileModule = module {
     factoryOf(::LoadUserReactionsUseCase)
     factoryOf(::LoadUserRatingsUseCase)
     factoryOf(::GetLeaderboardUseCase)
-
-    factory {
-        ProfileYearInReviewBannerUseCase(
-            dataStore = get(named(PROFILE_PREFERENCES)),
-        )
-    }
 
     factory {
         GetProgressFilterUseCase(

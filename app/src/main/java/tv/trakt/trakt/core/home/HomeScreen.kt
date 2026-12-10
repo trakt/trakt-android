@@ -61,12 +61,14 @@ import tv.trakt.trakt.core.home.sections.upcoming.HomeUpcomingView
 import tv.trakt.trakt.core.home.sections.upnext.HomeUpNextView
 import tv.trakt.trakt.core.home.sections.watchlist.HomeWatchlistView
 import tv.trakt.trakt.core.home.sections.welcome.banner.HomeWelcomeView
+import tv.trakt.trakt.core.home.sections.yir.usecases.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.core.today.pill.TodayPill
 import tv.trakt.trakt.helpers.ScreenHeaderState
 import tv.trakt.trakt.helpers.rememberHeaderState
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.headerbar.HeaderBar
 import tv.trakt.trakt.ui.components.whatsnew.WhatsNewSheet
+import tv.trakt.trakt.ui.components.yir.YearInReviewCompactBanner
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
@@ -147,6 +149,8 @@ internal fun HomeScreen(
             }
         },
         onDismissWelcomeClick = viewModel::dismissWelcomeBanner,
+        onYearInReviewClick = viewModel::openYearInReview,
+        onDismissYearInReviewClick = viewModel::dismissYearInReview,
         onMonthReviewClick = viewModel::openMonthReview,
         onDismissMonthReviewClick = viewModel::dismissMonthReview,
         onDismissNudgeClick = nudgeViewModel::dismissNudge,
@@ -201,6 +205,8 @@ private fun HomeScreenContent(
     onWhatsNewClick: () -> Unit = {},
     onTodayClick: (groupKey: String) -> Unit = {},
     onDismissWelcomeClick: () -> Unit = {},
+    onYearInReviewClick: () -> Unit = {},
+    onDismissYearInReviewClick: () -> Unit = {},
     onMonthReviewClick: (target: String) -> Unit = {},
     onDismissMonthReviewClick: () -> Unit = {},
     onDismissNudgeClick: () -> Unit = {},
@@ -262,6 +268,24 @@ private fun HomeScreenContent(
             verticalArrangement = spacedBy(TraktTheme.spacing.mainSectionVerticalSpace),
             contentPadding = listPadding,
         ) {
+            val yearInReviewUrl = state.yearInReviewUrl
+            if (yearInReviewUrl != null) {
+                item(key = "year_in_review") {
+                    YearInReviewCompactBanner(
+                        year = YEAR_IN_REVIEW_YEAR,
+                        onClick = {
+                            uriHandler.openUri(yearInReviewUrl)
+                            onYearInReviewClick()
+                        },
+                        onCloseClick = onDismissYearInReviewClick,
+                        modifier = Modifier
+                            .padding(sectionPadding)
+                            .fillMaxWidth()
+                            .animateItem(),
+                    )
+                }
+            }
+
             if (state.welcomeBanner) {
                 item {
                     Box(

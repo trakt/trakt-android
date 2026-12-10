@@ -20,6 +20,7 @@ class FirebaseConfig {
 
         const val YIR_2026_BANNER_ENABLED = "yir_2026_banner_enabled"
         const val YIR_2026_URL = "yir_2026_url"
+        const val YIR_2026_COMPACT_BANNER_ENABLED = "yir_2026_compact_banner_enabled"
 
         const val BACKGROUND_IMAGE_URL = "background_image_url"
         const val PLEX_PLAY_ENABLED = "plex_play_enabled"

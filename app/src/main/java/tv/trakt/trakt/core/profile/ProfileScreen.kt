@@ -57,7 +57,6 @@ import timber.log.Timber
 import tv.trakt.trakt.common.Config.WEB_V3_BASE_URL
 import tv.trakt.trakt.common.Config.webYearReviewUrl
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
-import tv.trakt.trakt.common.helpers.extensions.ifOrElse
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
 import tv.trakt.trakt.common.helpers.extensions.toShareUrl
@@ -77,8 +76,6 @@ import tv.trakt.trakt.core.profile.sections.screentime.ProfileScreenTimeView
 import tv.trakt.trakt.core.profile.sections.social.ProfileSocialView
 import tv.trakt.trakt.core.profile.sections.thismonth.ProfileStatsCard
 import tv.trakt.trakt.core.profile.sections.thismonth.all.AllTimeStatsSheet
-import tv.trakt.trakt.core.profile.sections.yir.model.ProfileYearInReview
-import tv.trakt.trakt.core.profile.sections.yir.usecases.PROFILE_YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.helpers.ScreenHeaderState
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.helpers.rememberHeaderState
@@ -86,8 +83,6 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.UserHeaderRow
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.headerbar.HeaderBar
-import tv.trakt.trakt.ui.components.vip.onUpsellSeen
-import tv.trakt.trakt.ui.components.yir.YearInReviewCompactBanner
 import tv.trakt.trakt.ui.extensions.isAtLeastLarge
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -137,19 +132,6 @@ internal fun ProfileScreen(
             viewModel.logAllTimeStatsOpen()
             allTimeStatsSheet = true
         },
-        onYearInReviewClick = {
-            when (val banner = state.yearInReview) {
-                is ProfileYearInReview.Review -> {
-                    viewModel.logYearInReviewOpen()
-                    uriHandler.openUri(banner.url)
-                }
-                ProfileYearInReview.Upsell -> {
-                    onNavigateToVip(VipUpsellSource.YearInReview2026)
-                }
-                null -> {}
-            }
-        },
-        onYearInReviewDismiss = viewModel::dismissYearInReview,
         onShareClick = {
             viewModel.logShare()
             shareProfile(
@@ -197,8 +179,6 @@ private fun ProfileScreen(
     onVipClick: (VipUpsellSource) -> Unit = {},
     onVipSeen: (VipUpsellSource) -> Unit = {},
     onAllTimeStatsClick: () -> Unit = {},
-    onYearInReviewClick: () -> Unit = {},
-    onYearInReviewDismiss: () -> Unit = {},
     onShareClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
 ) {
@@ -317,29 +297,6 @@ private fun ProfileScreen(
                                 overflow = Ellipsis,
                             )
                         }
-                    }
-                }
-
-                if (state.yearInReview != null) {
-                    item(key = "year_in_review") {
-                        val upsell = state.yearInReview == ProfileYearInReview.Upsell
-                        YearInReviewCompactBanner(
-                            year = PROFILE_YEAR_IN_REVIEW_YEAR,
-                            upsell = upsell,
-                            onClick = onYearInReviewClick,
-                            onCloseClick = onYearInReviewDismiss,
-                            modifier = Modifier
-                                .animateItem()
-                                .ifOrElse(
-                                    condition = upsell,
-                                    isTrue = Modifier.onUpsellSeen {
-                                        onVipSeen(VipUpsellSource.YearInReview2026)
-                                    },
-                                )
-                                .fillMaxWidth(cardWidthFraction)
-                                .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
-                                .padding(bottom = TraktTheme.spacing.mainSectionVerticalSpace - 10.dp),
-                        )
                     }
                 }
 
@@ -558,7 +515,6 @@ private fun Preview() {
             state = ProfileState(
                 user = PreviewData.user1,
                 hasLeaderboard = true,
-                yearInReview = ProfileYearInReview.Upsell,
             ),
         )
     }

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -32,7 +31,6 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.vip.VipChip
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -46,7 +44,6 @@ private val TaglineColor = Color.White.copy(alpha = 0.7F)
 @Composable
 internal fun YearInReviewCompactBanner(
     year: Int,
-    upsell: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
     onCloseClick: () -> Unit = {},
@@ -104,19 +101,9 @@ internal fun YearInReviewCompactBanner(
                     fontSize = 12.sp,
                 ),
                 color = TaglineColor,
-                maxLines = if (upsell) 1 else 2,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-
-            if (upsell) {
-                VipChip(
-                    text = stringResource(R.string.badge_text_get_vip),
-                    onClick = onClick,
-                    modifier = Modifier
-                        .widthIn(min = 92.dp)
-                        .padding(top = 6.dp),
-                )
-            }
         }
 
         Icon(
@@ -138,20 +125,11 @@ internal fun YearInReviewCompactBanner(
 @Composable
 private fun Preview() {
     TraktThemePreview {
-        Column(
-            verticalArrangement = spacedBy(16.dp),
-            modifier = Modifier.padding(16.dp),
-        ) {
-            YearInReviewCompactBanner(
-                year = 2026,
-                upsell = false,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            YearInReviewCompactBanner(
-                year = 2026,
-                upsell = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
+        YearInReviewCompactBanner(
+            year = 2026,
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth(),
+        )
     }
 }

@@ -7,7 +7,6 @@ import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.profile.sections.thismonth.model.ProfileStats
-import tv.trakt.trakt.core.profile.sections.yir.model.ProfileYearInReview
 
 @Immutable
 internal data class ProfileState(
@@ -22,5 +21,4 @@ internal data class ProfileState(
     val hasLeaderboard: Boolean = false,
     val leaderboardUsers: ImmutableList<User> = persistentListOf(),
     val followingCount: Int? = null,
-    val yearInReview: ProfileYearInReview? = null,
 )
