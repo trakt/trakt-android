@@ -563,10 +563,36 @@ private fun PreviewHype() {
 
 @PreviewTraktLightDark
 @Composable
-private fun PreviewLow() {
+private fun PreviewNotYourUsual() {
     TraktThemePreview {
         MatchContent(
-            match = MediaMatch(score = 18),
+            match = MediaMatch(
+                score = 18,
+                taste = persistentListOf(
+                    MediaMatch.Taste(slug = "heist", label = "Heist"),
+                    MediaMatch.Taste(slug = "crime", label = "Crime"),
+                ),
+            ),
+            media = MatchMedia(ratingPercent = 62, votes = 300, release = null),
+            avatarUrl = null,
+            reasons = persistentListOf(),
+            reasonsLoading = LoadingState.Idle,
+            vip = false,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewNotForYou() {
+    TraktThemePreview {
+        MatchContent(
+            match = MediaMatch(
+                score = 5,
+                taste = persistentListOf(
+                    MediaMatch.Taste(slug = "heist", label = "Heist"),
+                ),
+            ),
             media = MatchMedia(ratingPercent = 62, votes = 300, release = null),
             avatarUrl = null,
             reasons = persistentListOf(),

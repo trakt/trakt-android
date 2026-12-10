@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W700
+import androidx.compose.ui.text.style.TextAlign.Companion.Center
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -105,7 +106,7 @@ internal fun MatchTierLadder(
         horizontalArrangement = spacedBy(LadderGap),
         modifier = modifier.fillMaxWidth(),
     ) {
-        MatchTier.entries.forEach { tier ->
+        MatchTier.entriesFor(kind).forEach { tier ->
             val isCurrent = tier == current
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -127,7 +128,8 @@ internal fun MatchTierLadder(
                     style = TraktTheme.typography.meta.copy(
                         fontWeight = if (isCurrent) W700 else null,
                     ),
-                    maxLines = 1,
+                    textAlign = Center,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -158,6 +160,14 @@ private fun Preview() {
                 size = MatchTierHeadingSize.Drawer,
             )
             MatchTierLadder(score = 90, kind = MediaMatch.Kind.Hype)
+            MatchTierHeading(
+                score = 18,
+                kind = MediaMatch.Kind.Match,
+                headline = "Heist is a stretch for you.",
+            )
+            MatchTierLadder(score = 18, kind = MediaMatch.Kind.Match)
+            MatchTierHeading(score = 5, kind = MediaMatch.Kind.Match)
+            MatchTierLadder(score = 5, kind = MediaMatch.Kind.Match)
             MatchTierHeading(score = null, kind = MediaMatch.Kind.Match)
         }
     }
