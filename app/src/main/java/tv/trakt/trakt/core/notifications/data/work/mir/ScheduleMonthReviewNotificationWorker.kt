@@ -46,10 +46,9 @@ internal class ScheduleMonthReviewNotificationWorker(
                 return Result.failure()
             }
 
-            val user = sessionManager.getProfile()
-            val userSlug = user?.ids?.slug?.value
-            if (user?.isAnyVip != true || userSlug.isNullOrBlank()) {
-                Timber.d("User is not VIP, skipping month in review notification.")
+            val userSlug = sessionManager.getProfile()?.ids?.slug?.value
+            if (userSlug.isNullOrBlank()) {
+                Timber.d("No signed-in user, skipping month in review notification.")
                 return Result.failure()
             }
 

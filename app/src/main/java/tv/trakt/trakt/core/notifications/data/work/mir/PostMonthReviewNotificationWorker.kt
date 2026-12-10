@@ -23,7 +23,6 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import kotlinx.serialization.json.Json
 import timber.log.Timber
-import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.data.remote.UserRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.recordError
@@ -56,7 +55,6 @@ internal const val INTENT_NOTIFICATION_MONTH_REVIEW_EXTRAS = "NOTIFICATION_INTEN
 internal class PostMonthReviewNotificationWorker(
     appContext: Context,
     workerParams: WorkerParameters,
-    private val sessionManager: SessionManager,
     private val enableNotificationsUseCase: EnableNotificationsUseCase,
     private val userRemoteSource: UserRemoteSource,
 ) : CoroutineWorker(appContext, workerParams) {
@@ -125,11 +123,6 @@ internal class PostMonthReviewNotificationWorker(
 
         if (!enableNotificationsUseCase.isNotificationsEnabled()) {
             Timber.d("Notifications are disabled, skipping month in review notification.")
-            return Result.failure()
-        }
-
-        if (sessionManager.getProfile()?.isAnyVip != true) {
-            Timber.d("User is not VIP, skipping month in review notification.")
             return Result.failure()
         }
 
