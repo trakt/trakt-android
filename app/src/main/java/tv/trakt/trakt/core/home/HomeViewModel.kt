@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.common.Config.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.auth.session.helpers.distinctUntilSessionChanged
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
@@ -45,17 +46,21 @@ import tv.trakt.trakt.core.home.HomeState.UserState
 import tv.trakt.trakt.core.home.sections.monthreview.usecases.MonthReviewBannerUseCase
 import tv.trakt.trakt.core.home.sections.welcome.usecases.DismissWelcomeBannerUseCase
 import tv.trakt.trakt.core.home.sections.welcome.usecases.GetUserUsageUseCase
+import tv.trakt.trakt.core.home.sections.yir.usecases.YearInReviewCompactBannerUseCase
 import tv.trakt.trakt.core.main.usecases.LoadWhatsNewUseCase
 import java.time.YearMonth
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val MONTH_REVIEW_BANNER_ID = "month-in-review"
 private const val MONTH_REVIEW_LINK_SOURCE = "mir-banner"
+private const val YEAR_IN_REVIEW_BANNER_ID = "year-in-review"
+private const val YEAR_IN_REVIEW_LINK_SOURCE = "yir-banner"
 
 @Suppress("UNCHECKED_CAST")
 internal class HomeViewModel(
     private val dismissWelcomeUseCase: DismissWelcomeBannerUseCase,
     private val monthReviewBannerUseCase: MonthReviewBannerUseCase,
+    private val yearInReviewBannerUseCase: YearInReviewCompactBannerUseCase,
     private val getUserUsageUseCase: GetUserUsageUseCase,
     private val loadWhatsNewUseCase: LoadWhatsNewUseCase,
     private val filterManager: GlobalFilterManager,
@@ -72,6 +77,7 @@ internal class HomeViewModel(
     private val modeState = MutableStateFlow(initialMode)
     private val userState = MutableStateFlow(initialState.user)
     private val welcomeBannerState = MutableStateFlow(initialState.welcomeBanner)
+    private val yearInReviewState = MutableStateFlow(initialState.yearInReviewUrl)
     private val monthReviewState = MutableStateFlow(initialState.monthReview)
     private val monthReviewPostersState = MutableStateFlow(initialState.monthReviewPosters)
     private val whatsNewState = MutableStateFlow(initialState.whatsNew)
@@ -102,6 +108,7 @@ internal class HomeViewModel(
             .distinctUntilSessionChanged()
             .onEach { user ->
                 loadData()
+                loadYearInReview(user)
                 loadMonthReview(user)
             }
             .launchIn(viewModelScope)
@@ -157,6 +164,44 @@ internal class HomeViewModel(
         viewModelScope.launch {
             welcomeBannerState.update { false }
             dismissWelcomeUseCase.dismissWelcomeBanner()
+        }
+    }
+
+    private fun loadYearInReview(user: User?) {
+        viewModelScope.launch {
+            try {
+                yearInReviewState.update {
+                    user?.let { yearInReviewBannerUseCase.loadBannerUrl() }
+                }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
+    }
+
+    fun openYearInReview() {
+        analytics.logLink(
+            source = YEAR_IN_REVIEW_LINK_SOURCE,
+            target = "/users/me/year/$YEAR_IN_REVIEW_YEAR",
+        )
+    }
+
+    fun dismissYearInReview() {
+        viewModelScope.launch {
+            try {
+                yearInReviewState.update { null }
+                yearInReviewBannerUseCase.dismissBanner()
+                analytics.logBannerDismiss(
+                    id = YEAR_IN_REVIEW_BANNER_ID,
+                    value = YEAR_IN_REVIEW_YEAR.toString(),
+                )
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
         }
     }
 
@@ -249,6 +294,7 @@ internal class HomeViewModel(
         calendarViewState,
         monthReviewState,
         monthReviewPostersState,
+        yearInReviewState,
     ) { state ->
         HomeState(
             mode = state[0] as MediaMode,
@@ -259,6 +305,7 @@ internal class HomeViewModel(
             calendarView = state[5] as CalendarView,
             monthReview = state[6] as YearMonth?,
             monthReviewPosters = state[7] as ImmutableList<String>,
+            yearInReviewUrl = state[8] as String?,
         )
     }.stateIn(
         scope = viewModelScope,

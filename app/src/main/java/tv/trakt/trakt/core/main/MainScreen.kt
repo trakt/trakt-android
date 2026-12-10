@@ -236,6 +236,7 @@ internal fun MainScreen(
             navController = navController,
             currentDestination = currentDestination.value,
             searchState = searchState,
+            userLoaded = state.user != null,
             onAppLink = appLinkViewModel::openAppLink,
             onMonthReviewOpen = viewModel::openMonthReviewNotification,
         )

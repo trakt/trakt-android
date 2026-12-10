@@ -33,6 +33,8 @@ object Config {
     const val WEB_SUPPORT_MAIL: String = "support@trakt.tv"
     const val WEB_GOOGLE_SUBSCRIPTIONS: String = "https://play.google.com/store/account/subscriptions"
 
+    const val YEAR_IN_REVIEW_YEAR: Int = 2026
+
     fun apiUserAgent(): String =
         "Trakt Android/${BuildConfig.VERSION_NAME} (tv.trakt.trakt; build:${BuildConfig.VERSION_CODE}; android:${android.os.Build.VERSION.SDK_INT})"
 

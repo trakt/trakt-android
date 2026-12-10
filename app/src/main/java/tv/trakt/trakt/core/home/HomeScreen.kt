@@ -28,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
@@ -67,6 +66,7 @@ import tv.trakt.trakt.helpers.rememberHeaderState
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.headerbar.HeaderBar
 import tv.trakt.trakt.ui.components.whatsnew.WhatsNewSheet
+import tv.trakt.trakt.ui.components.yir.YearInReviewCompactBanner
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
@@ -147,6 +147,8 @@ internal fun HomeScreen(
             }
         },
         onDismissWelcomeClick = viewModel::dismissWelcomeBanner,
+        onYearInReviewClick = viewModel::openYearInReview,
+        onDismissYearInReviewClick = viewModel::dismissYearInReview,
         onMonthReviewClick = viewModel::openMonthReview,
         onDismissMonthReviewClick = viewModel::dismissMonthReview,
         onDismissNudgeClick = nudgeViewModel::dismissNudge,
@@ -201,6 +203,8 @@ private fun HomeScreenContent(
     onWhatsNewClick: () -> Unit = {},
     onTodayClick: (groupKey: String) -> Unit = {},
     onDismissWelcomeClick: () -> Unit = {},
+    onYearInReviewClick: () -> Unit = {},
+    onDismissYearInReviewClick: () -> Unit = {},
     onMonthReviewClick: (target: String) -> Unit = {},
     onDismissMonthReviewClick: () -> Unit = {},
     onDismissNudgeClick: () -> Unit = {},
@@ -208,7 +212,6 @@ private fun HomeScreenContent(
     onNudgeSeen: () -> Unit = {},
 ) {
     val uriHandler = LocalUriHandler.current
-    val context = LocalContext.current
     val headerState = rememberHeaderState()
     val lazyListState = rememberLazyListState()
 
@@ -262,6 +265,23 @@ private fun HomeScreenContent(
             verticalArrangement = spacedBy(TraktTheme.spacing.mainSectionVerticalSpace),
             contentPadding = listPadding,
         ) {
+            val yearInReviewUrl = state.yearInReviewUrl
+            if (yearInReviewUrl != null) {
+                item(key = "year_in_review") {
+                    YearInReviewCompactBanner(
+                        onClick = {
+                            uriHandler.openUri(yearInReviewUrl)
+                            onYearInReviewClick()
+                        },
+                        onCloseClick = onDismissYearInReviewClick,
+                        modifier = Modifier
+                            .padding(sectionPadding)
+                            .fillMaxWidth()
+                            .animateItem(),
+                    )
+                }
+            }
+
             if (state.welcomeBanner) {
                 item {
                     Box(

@@ -16,6 +16,7 @@ internal data class HomeState(
     val mode: MediaMode? = null,
     val user: UserState = UserState(),
     val welcomeBanner: Boolean = false,
+    val yearInReviewUrl: String? = null,
     val monthReview: YearMonth? = null,
     val monthReviewPosters: ImmutableList<String> = persistentListOf(),
     val collection: UserCollectionState = UserCollectionState.Default,

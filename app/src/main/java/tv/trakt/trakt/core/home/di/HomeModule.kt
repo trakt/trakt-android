@@ -55,6 +55,7 @@ import tv.trakt.trakt.core.home.sections.watchlist.usecases.AddHomeHistoryUseCas
 import tv.trakt.trakt.core.home.sections.watchlist.usecases.GetHomeMoviesWatchlistUseCase
 import tv.trakt.trakt.core.home.sections.watchlist.usecases.GetHomeShowsWatchlistUseCase
 import tv.trakt.trakt.core.home.sections.welcome.usecases.GetUserUsageUseCase
+import tv.trakt.trakt.core.home.sections.yir.usecases.YearInReviewCompactBannerUseCase
 
 internal const val HOME_PREFERENCES = "home_preferences_mobile"
 
@@ -96,6 +97,12 @@ internal val homeModule = module {
     }
 
     factoryOf(::GetVipNudgeUseCase)
+
+    factory {
+        YearInReviewCompactBannerUseCase(
+            dataStore = get(named(HOME_PREFERENCES)),
+        )
+    }
 
     factory {
         MonthReviewBannerUseCase(

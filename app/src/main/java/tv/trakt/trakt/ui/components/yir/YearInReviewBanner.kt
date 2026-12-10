@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
+import tv.trakt.trakt.common.Config.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
@@ -29,7 +30,6 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
 internal fun YearInReviewBanner(
-    year: Int,
     modifier: Modifier = Modifier,
     onCheckClick: () -> Unit = {},
     onCloseClick: () -> Unit = {},
@@ -98,7 +98,7 @@ internal fun YearInReviewBanner(
                 verticalArrangement = spacedBy(8.dp),
             ) {
                 Text(
-                    text = stringResource(R.string.header_year_in_review_banner, year),
+                    text = stringResource(R.string.header_year_in_review_banner, YEAR_IN_REVIEW_YEAR),
                     style = TraktTheme.typography.heading2,
                     color = TraktTheme.colors.textPrimary,
                     textAlign = TextAlign.Center,
@@ -126,6 +126,6 @@ internal fun YearInReviewBanner(
 @Composable
 private fun Preview() {
     TraktTheme {
-        YearInReviewBanner(year = 2026)
+        YearInReviewBanner()
     }
 }
