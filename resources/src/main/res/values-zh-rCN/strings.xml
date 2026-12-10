@@ -648,9 +648,10 @@
   <string name="button_text_settings">设置</string>
   <string name="button_text_share">分享</string>
   <string name="button_text_share_auth_logs">分享认证日志</string>
-  <string name="button_text_share_email">电子邮件</string>
   <string name="button_text_share_friend_profile">个人资料</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">分享至…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">最短</string>
   <string name="button_text_show_me">查看</string>
   <string name="button_text_shows">剧集</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">正在计算匹配度</string>
   <string name="match_tier_good_fit">契合喜好</string>
   <string name="match_tier_maybe">或许喜欢</string>
+  <string name="match_tier_not_for_you">不适合你</string>
   <string name="match_tier_not_your_usual">非你常看</string>
   <string name="match_tier_top_pick">首选推荐</string>
   <string name="mir_banner_in_review">月度回顾</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s 是你的心头好。</string>
   <string name="text_headline_genres">%s 是你的心头好。</string>
+  <string name="text_headline_genres_stretch">你喜欢%s，但这部可能有点勉强。</string>
   <string name="text_headline_lists">被加入列表最多的待推出作品之一。</string>
   <string name="text_headline_rating">Trakt 用户评分达 %s。</string>
   <string name="text_headline_series_rated">你给 %1$s 打了 %2$s/10 分。</string>

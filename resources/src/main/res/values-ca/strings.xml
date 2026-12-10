@@ -648,9 +648,10 @@
   <string name="button_text_settings">Configuració</string>
   <string name="button_text_share">Comparteix</string>
   <string name="button_text_share_auth_logs">Comparteix els registres d\'autenticació</string>
-  <string name="button_text_share_email">Correu electrònic</string>
   <string name="button_text_share_friend_profile">Perfil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Comparteix mitjançant…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Més curt</string>
   <string name="button_text_show_me">Mostra-me\'ls</string>
   <string name="button_text_shows">Sèries</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Calculant la puntuació de coincidència</string>
   <string name="match_tier_good_fit">Bona tria</string>
   <string name="match_tier_maybe">Potser</string>
+  <string name="match_tier_not_for_you">No és per a tu</string>
   <string name="match_tier_not_your_usual">Fora del teu estil</string>
   <string name="match_tier_top_pick">Tria destacada</string>
   <string name="mir_banner_in_review">En resum</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s és el teu estil.</string>
   <string name="text_headline_genres">%s són el teu estil.</string>
+  <string name="text_headline_genres_stretch">T\'agrada %s, però aquest és forçar-ho una mica.</string>
   <string name="text_headline_lists">Un dels propers títols més afegits a llistes.</string>
   <string name="text_headline_rating">Els usuaris de Trakt el puntuen amb un %s.</string>
   <string name="text_headline_series_rated">Has puntuat %1$s amb un %2$s/10.</string>

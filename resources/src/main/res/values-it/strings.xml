@@ -648,9 +648,10 @@
   <string name="button_text_settings">Impostazioni</string>
   <string name="button_text_share">Condividi</string>
   <string name="button_text_share_auth_logs">Condividi Log di Autenticazione</string>
-  <string name="button_text_share_email">Email</string>
   <string name="button_text_share_friend_profile">Profilo</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Condividi tramite…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Più breve</string>
   <string name="button_text_show_me">Mostrami</string>
   <string name="button_text_shows">Serie TV</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Calcolo del punteggio di corrispondenza</string>
   <string name="match_tier_good_fit">Adatto a te</string>
   <string name="match_tier_maybe">Forse</string>
+  <string name="match_tier_not_for_you">Non fa per te</string>
   <string name="match_tier_not_your_usual">Diverso dal solito</string>
   <string name="match_tier_top_pick">Prima scelta</string>
   <string name="mir_banner_in_review">In rassegna</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s fa per te.</string>
   <string name="text_headline_genres">%s fanno per te.</string>
+  <string name="text_headline_genres_stretch">Ti piace %s, ma questo è un azzardo.</string>
   <string name="text_headline_lists">Uno dei titoli in uscita più aggiunti alle liste.</string>
   <string name="text_headline_rating">Gli utenti di Trakt lo valutano al %s.</string>
   <string name="text_headline_series_rated">Hai valutato %1$s %2$s/10.</string>

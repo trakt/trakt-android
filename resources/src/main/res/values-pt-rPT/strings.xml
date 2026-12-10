@@ -648,9 +648,10 @@
   <string name="button_text_settings">Definições</string>
   <string name="button_text_share">Partilhar</string>
   <string name="button_text_share_auth_logs">Partilhar registos de autenticação</string>
-  <string name="button_text_share_email">E-mail</string>
   <string name="button_text_share_friend_profile">Perfil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Partilhar através de…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Mais curto</string>
   <string name="button_text_show_me">Mostra-me</string>
   <string name="button_text_shows">Séries</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">A calcular a compatibilidade</string>
   <string name="match_tier_good_fit">Boa escolha</string>
   <string name="match_tier_maybe">Talvez</string>
+  <string name="match_tier_not_for_you">Não é para ti</string>
   <string name="match_tier_not_your_usual">Fora do habitual</string>
   <string name="match_tier_top_pick">Melhor escolha</string>
   <string name="mir_banner_in_review">Em resumo</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s é mesmo a tua praia.</string>
   <string name="text_headline_genres">%s são mesmo a tua praia.</string>
+  <string name="text_headline_genres_stretch">Gostas de %s, mas este foge um pouco aos teus gostos.</string>
   <string name="text_headline_lists">Um dos títulos mais aguardados e adicionados às listas.</string>
   <string name="text_headline_rating">Os utilizadores do Trakt atribuem-lhe %s.</string>
   <string name="text_headline_series_rated">Deste %1$s/10 a %2$s.</string>

@@ -648,9 +648,10 @@
   <string name="button_text_settings">Instellingen</string>
   <string name="button_text_share">Delen</string>
   <string name="button_text_share_auth_logs">Authenticatielogs delen</string>
-  <string name="button_text_share_email">E-mail</string>
   <string name="button_text_share_friend_profile">Profiel</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Delen via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Kortste</string>
   <string name="button_text_show_me">Toon mij</string>
   <string name="button_text_shows">Series</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Matchscore berekenen</string>
   <string name="match_tier_good_fit">Goede match</string>
   <string name="match_tier_maybe">Misschien</string>
+  <string name="match_tier_not_for_you">Niet voor jou</string>
   <string name="match_tier_not_your_usual">Anders dan gewoonlijk</string>
   <string name="match_tier_top_pick">Topkeuze</string>
   <string name="mir_banner_in_review">In overzicht</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s is jouw ding.</string>
   <string name="text_headline_genres">%s zijn jouw ding.</string>
+  <string name="text_headline_genres_stretch">Je houdt van %s, maar dit is wel een gok.</string>
   <string name="text_headline_lists">Een van de meest aan lijsten toegevoegde aankomende titels.</string>
   <string name="text_headline_rating">Trakt-gebruikers beoordelen het met %s.</string>
   <string name="text_headline_series_rated">Je beoordeelde %1$s met %2$s/10.</string>

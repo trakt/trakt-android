@@ -648,9 +648,10 @@
   <string name="button_text_settings">Inställningar</string>
   <string name="button_text_share">Dela</string>
   <string name="button_text_share_auth_logs">Dela autentiseringsloggar</string>
-  <string name="button_text_share_email">E-post</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Dela via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Kortast</string>
   <string name="button_text_show_me">Visa mig</string>
   <string name="button_text_shows">Serier</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Beräknar kompatibilitetspoäng</string>
   <string name="match_tier_good_fit">Bra match</string>
   <string name="match_tier_maybe">Kanske</string>
+  <string name="match_tier_not_for_you">Inte för dig</string>
   <string name="match_tier_not_your_usual">Ovanligt för dig</string>
   <string name="match_tier_top_pick">Toppval</string>
   <string name="mir_banner_in_review">I översikt</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s är din grej.</string>
   <string name="text_headline_genres">%s är din grej.</string>
+  <string name="text_headline_genres_stretch">Du gillar %s, men den här är lite långsökt.</string>
   <string name="text_headline_lists">En av de mest listade kommande titlarna.</string>
   <string name="text_headline_rating">Trakt-användare ger den %s.</string>
   <string name="text_headline_series_rated">Du gav %1$s %2$s/10.</string>

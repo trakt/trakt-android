@@ -648,9 +648,10 @@
   <string name="button_text_settings">Settings</string>
   <string name="button_text_share">Share</string>
   <string name="button_text_share_auth_logs">Share Authentication Logs</string>
-  <string name="button_text_share_email">Email</string>
   <string name="button_text_share_friend_profile">Profile</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Share via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Shortest</string>
   <string name="button_text_show_me">Show me</string>
   <string name="button_text_shows">Shows</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Computing match score</string>
   <string name="match_tier_good_fit">Good fit</string>
   <string name="match_tier_maybe">Maybe</string>
+  <string name="match_tier_not_for_you">Not for you</string>
   <string name="match_tier_not_your_usual">Not your usual</string>
   <string name="match_tier_top_pick">Top pick</string>
   <string name="mir_banner_in_review">In Review</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s is your thing.</string>
   <string name="text_headline_genres">%s are your thing.</string>
+  <string name="text_headline_genres_stretch">You like %s, but this one\'s a stretch.</string>
   <string name="text_headline_lists">One of the most listed upcoming titles.</string>
   <string name="text_headline_rating">Trakt users rate it %s.</string>
   <string name="text_headline_series_rated">You rated %1$s %2$s/10.</string>

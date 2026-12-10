@@ -648,9 +648,10 @@
   <string name="button_text_settings">الإعدادات</string>
   <string name="button_text_share">شارك</string>
   <string name="button_text_share_auth_logs">مشاركة سجلات المصادقة</string>
-  <string name="button_text_share_email">البريد الإلكتروني</string>
   <string name="button_text_share_friend_profile">الملف الشخصي</string>
+  <string name="button_text_share_telegram">تيليجرام</string>
   <string name="button_text_share_via">مشاركة عبر…</string>
+  <string name="button_text_share_whatsapp">واتساب</string>
   <string name="button_text_shortest">الأقصر</string>
   <string name="button_text_show_me">أرني</string>
   <string name="button_text_shows">مسلسلات</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">جارٍ حساب نتيجة التطابق</string>
   <string name="match_tier_good_fit">مناسب لك</string>
   <string name="match_tier_maybe">ربما</string>
+  <string name="match_tier_not_for_you">لا يناسبك</string>
   <string name="match_tier_not_your_usual">غير معتاد لك</string>
   <string name="match_tier_top_pick">أفضل اختيار</string>
   <string name="mir_banner_in_review">ملخص</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">ضد</string>
   <string name="text_headline_genre">%s يناسب ذوقك.</string>
   <string name="text_headline_genres">%s تناسب ذوقك.</string>
+  <string name="text_headline_genres_stretch">تحب %s، لكن هذا العمل قد يكون بعيداً عن ذوقك.</string>
   <string name="text_headline_lists">من أكثر الأعمال القادمة إضافةً للقوائم.</string>
   <string name="text_headline_rating">يقيّمه مستخدمو Trakt بنسبة %s.</string>
   <string name="text_headline_series_rated">قيّمت %1$s بـ %2$s/10.</string>

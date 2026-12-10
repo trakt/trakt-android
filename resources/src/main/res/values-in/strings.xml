@@ -648,9 +648,10 @@
   <string name="button_text_settings">Pengaturan</string>
   <string name="button_text_share">Bagikan</string>
   <string name="button_text_share_auth_logs">Bagikan Log Autentikasi</string>
-  <string name="button_text_share_email">Email</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Bagikan via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Tersingkat</string>
   <string name="button_text_show_me">Tampilkan</string>
   <string name="button_text_shows">Acara</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Menghitung skor kecocokan</string>
   <string name="match_tier_good_fit">Cocok</string>
   <string name="match_tier_maybe">Mungkin</string>
+  <string name="match_tier_not_for_you">Bukan untuk Anda</string>
   <string name="match_tier_not_your_usual">Di luar kebiasaan</string>
   <string name="match_tier_top_pick">Pilihan utama</string>
   <string name="mir_banner_in_review">Dalam Kilas Balik</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s adalah selera Anda.</string>
   <string name="text_headline_genres">%s adalah selera Anda.</string>
+  <string name="text_headline_genres_stretch">Anda menyukai %s, tetapi yang satu ini mungkin kurang cocok.</string>
   <string name="text_headline_lists">Salah satu judul mendatang yang paling banyak masuk daftar.</string>
   <string name="text_headline_rating">Pengguna Trakt memberinya rating %s.</string>
   <string name="text_headline_series_rated">Anda memberi rating %1$s %2$s/10.</string>

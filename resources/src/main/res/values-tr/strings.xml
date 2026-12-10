@@ -648,9 +648,10 @@
   <string name="button_text_settings">Ayarlar</string>
   <string name="button_text_share">Paylaş</string>
   <string name="button_text_share_auth_logs">Kimlik Doğrulama Günlüklerini Paylaş</string>
-  <string name="button_text_share_email">E-posta</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Şununla paylaş…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">En kısa</string>
   <string name="button_text_show_me">Göster</string>
   <string name="button_text_shows">Diziler</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Eşleşme puanı hesaplanıyor</string>
   <string name="match_tier_good_fit">İyi seçim</string>
   <string name="match_tier_maybe">Belki</string>
+  <string name="match_tier_not_for_you">Size göre değil</string>
   <string name="match_tier_not_your_usual">Tarzınız değil</string>
   <string name="match_tier_top_pick">En iyi seçim</string>
   <string name="mir_banner_in_review">Genel Bakış</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s tam sana göre.</string>
   <string name="text_headline_genres">%s tam sana göre.</string>
+  <string name="text_headline_genres_stretch">%s seversiniz ama bu biraz zorlama.</string>
   <string name="text_headline_lists">Listelere en çok eklenen yaklaşan yapımlardan biri.</string>
   <string name="text_headline_rating">Trakt kullanıcıları %s puan verdi.</string>
   <string name="text_headline_series_rated">%1$s için %2$s/10 puan verdin.</string>

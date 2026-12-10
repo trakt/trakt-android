@@ -648,9 +648,10 @@
   <string name="button_text_settings">設定</string>
   <string name="button_text_share">共有</string>
   <string name="button_text_share_auth_logs">認証ログを共有</string>
-  <string name="button_text_share_email">メールアドレス</string>
   <string name="button_text_share_friend_profile">プロフィール</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">他の方法で共有…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">短い順</string>
   <string name="button_text_show_me">表示</string>
   <string name="button_text_shows">番組</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">マッチスコアを計算中</string>
   <string name="match_tier_good_fit">好みに合いそう</string>
   <string name="match_tier_maybe">好みに合うかも</string>
+  <string name="match_tier_not_for_you">あなた向きではない</string>
   <string name="match_tier_not_your_usual">いつもと違う作品</string>
   <string name="match_tier_top_pick">イチオシ</string>
   <string name="mir_banner_in_review">レビュー</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%sはお好みのジャンルです。</string>
   <string name="text_headline_genres">%sはお好みのジャンルです。</string>
+  <string name="text_headline_genres_stretch">%sはお好きかもしれませんが、この作品は好みに合わないかもしれません。</string>
   <string name="text_headline_lists">最も多くリストに追加されている新作。</string>
   <string name="text_headline_rating">Traktユーザーの評価は%sです。</string>
   <string name="text_headline_series_rated">%1$sを%2$s/10と評価しました。</string>

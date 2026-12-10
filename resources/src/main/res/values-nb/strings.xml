@@ -648,9 +648,10 @@
   <string name="button_text_settings">Innstillinger</string>
   <string name="button_text_share">Del</string>
   <string name="button_text_share_auth_logs">Del autentiseringslogger</string>
-  <string name="button_text_share_email">E-post</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Del via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Kortest</string>
   <string name="button_text_show_me">Vis meg</string>
   <string name="button_text_shows">Serier</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Beregner treffscore</string>
   <string name="match_tier_good_fit">God match</string>
   <string name="match_tier_maybe">Kanskje</string>
+  <string name="match_tier_not_for_you">Ikke for deg</string>
   <string name="match_tier_not_your_usual">Uvanlig for deg</string>
   <string name="match_tier_top_pick">Toppvalg</string>
   <string name="mir_banner_in_review">I retrospekt</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s er din greie.</string>
   <string name="text_headline_genres">%s er din greie.</string>
+  <string name="text_headline_genres_stretch">Du liker %s, men denne er å strekke det litt.</string>
   <string name="text_headline_lists">En av de mest oppførte kommende titlene.</string>
   <string name="text_headline_rating">Trakt-brukere gir den %s.</string>
   <string name="text_headline_series_rated">Du vurderte %1$s til %2$s/10.</string>

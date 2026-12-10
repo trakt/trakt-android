@@ -648,9 +648,10 @@
   <string name="button_text_settings">Configurações</string>
   <string name="button_text_share">Compartilhar</string>
   <string name="button_text_share_auth_logs">Compartilhar Logs de Autenticação</string>
-  <string name="button_text_share_email">E-mail</string>
   <string name="button_text_share_friend_profile">Perfil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Compartilhar via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Mais curto</string>
   <string name="button_text_show_me">Mostrar</string>
   <string name="button_text_shows">Séries</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Calculando pontuação de compatibilidade</string>
   <string name="match_tier_good_fit">Boa combinação</string>
   <string name="match_tier_maybe">Talvez</string>
+  <string name="match_tier_not_for_you">Não é para você</string>
   <string name="match_tier_not_your_usual">Fora do seu padrão</string>
   <string name="match_tier_top_pick">Melhor escolha</string>
   <string name="mir_banner_in_review">Retrospectiva</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s faz o seu estilo.</string>
   <string name="text_headline_genres">%s fazem o seu estilo.</string>
+  <string name="text_headline_genres_stretch">Você gosta de %s, mas este já é forçar a barra.</string>
   <string name="text_headline_lists">Um dos lançamentos mais adicionados a listas.</string>
   <string name="text_headline_rating">Usuários do Trakt avaliam em %s.</string>
   <string name="text_headline_series_rated">Você avaliou %1$s com %2$s/10.</string>

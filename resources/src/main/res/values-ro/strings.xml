@@ -648,9 +648,10 @@
   <string name="button_text_settings">Setări</string>
   <string name="button_text_share">Partajează</string>
   <string name="button_text_share_auth_logs">Partajează Jurnalele de Autentificare</string>
-  <string name="button_text_share_email">E-mail</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Partajează prin…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Cel mai scurt</string>
   <string name="button_text_show_me">Arată-mi</string>
   <string name="button_text_shows">Seriale</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Se calculează scorul de potrivire</string>
   <string name="match_tier_good_fit">Potrivire bună</string>
   <string name="match_tier_maybe">Poate</string>
+  <string name="match_tier_not_for_you">Nu e pentru tine</string>
   <string name="match_tier_not_your_usual">Nu e stilul tău obișnuit</string>
   <string name="match_tier_top_pick">Alegere de top</string>
   <string name="mir_banner_in_review">În retrospectivă</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s este pe gustul tău.</string>
   <string name="text_headline_genres">%s sunt pe gustul tău.</string>
+  <string name="text_headline_genres_stretch">Îți place %s, dar acesta e cam forțat.</string>
   <string name="text_headline_lists">Unul dintre cele mai adăugate titluri viitoare în liste.</string>
   <string name="text_headline_rating">Utilizatorii Trakt îl evaluează la %s.</string>
   <string name="text_headline_series_rated">Ai evaluat %1$s cu %2$s/10.</string>

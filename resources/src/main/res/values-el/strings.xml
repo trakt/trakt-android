@@ -648,9 +648,10 @@
   <string name="button_text_settings">Ρυθμίσεις</string>
   <string name="button_text_share">Μοιραστείτε</string>
   <string name="button_text_share_auth_logs">Κοινή χρήση αρχείων καταγραφής ελέγχου ταυτότητας</string>
-  <string name="button_text_share_email">Email</string>
   <string name="button_text_share_friend_profile">Προφίλ</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Κοινοποίηση μέσω…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Συντομότερα</string>
   <string name="button_text_show_me">Δείξτε μου</string>
   <string name="button_text_shows">Σειρές</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Υπολογίζεται η βαθμολογία αντιστοίχισης</string>
   <string name="match_tier_good_fit">Καλό ταίριασμα</string>
   <string name="match_tier_maybe">Ίσως</string>
+  <string name="match_tier_not_for_you">Όχι για εσάς</string>
   <string name="match_tier_not_your_usual">Όχι στα συνηθισμένα σας</string>
   <string name="match_tier_top_pick">Κορυφαία επιλογή</string>
   <string name="mir_banner_in_review">Ανασκόπηση</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">ΕΝΑΝΤΙΟΝ</string>
   <string name="text_headline_genre">%s είναι του γούστου σας.</string>
   <string name="text_headline_genres">%s είναι του γούστου σας.</string>
+  <string name="text_headline_genres_stretch">Σας αρέσει %s, αλλά αυτό είναι μάλλον τραβηγμένο.</string>
   <string name="text_headline_lists">Από τους επερχόμενους τίτλους στις περισσότερες λίστες.</string>
   <string name="text_headline_rating">Οι χρήστες του Trakt το βαθμολογούν με %s.</string>
   <string name="text_headline_series_rated">Βαθμολογήσατε το %1$s με %2$s/10.</string>

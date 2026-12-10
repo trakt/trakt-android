@@ -648,9 +648,10 @@
   <string name="button_text_settings">Настройки</string>
   <string name="button_text_share">Поделиться</string>
   <string name="button_text_share_auth_logs">Поделиться логами аутентификации</string>
-  <string name="button_text_share_email">Электронная почта</string>
   <string name="button_text_share_friend_profile">Профиль</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Поделиться через…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Короткие</string>
   <string name="button_text_show_me">Показать</string>
   <string name="button_text_shows">Сериалы</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Вычисляется оценка соответствия</string>
   <string name="match_tier_good_fit">Хороший выбор</string>
   <string name="match_tier_maybe">Возможно</string>
+  <string name="match_tier_not_for_you">Не для вас</string>
   <string name="match_tier_not_your_usual">Не в вашем вкусе</string>
   <string name="match_tier_top_pick">Лучший выбор</string>
   <string name="mir_banner_in_review">В обзоре</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">ВС</string>
   <string name="text_headline_genre">%s — это ваше.</string>
   <string name="text_headline_genres">%s — это ваше.</string>
+  <string name="text_headline_genres_stretch">Вам нравится %s, но это вряд ли вам подойдёт.</string>
   <string name="text_headline_lists">Один из самых добавляемых в списки будущих релизов.</string>
   <string name="text_headline_rating">Пользователи Trakt оценивают его на %s.</string>
   <string name="text_headline_series_rated">Вы оценили %1$s на %2$s/10.</string>

@@ -648,9 +648,10 @@
   <string name="button_text_settings">Einstellungen</string>
   <string name="button_text_share">Teilen</string>
   <string name="button_text_share_auth_logs">Authentifizierungs-Logs teilen</string>
-  <string name="button_text_share_email">E-Mail</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Teilen über…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Kürzeste</string>
   <string name="button_text_show_me">Anzeigen</string>
   <string name="button_text_shows">Serien</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Übereinstimmungswert wird berechnet</string>
   <string name="match_tier_good_fit">Passt gut</string>
   <string name="match_tier_maybe">Vielleicht</string>
+  <string name="match_tier_not_for_you">Nichts für dich</string>
   <string name="match_tier_not_your_usual">Ungewöhnlich für dich</string>
   <string name="match_tier_top_pick">Top-Tipp</string>
   <string name="mir_banner_in_review">Im Rückblick</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s ist dein Ding.</string>
   <string name="text_headline_genres">%s sind dein Ding.</string>
+  <string name="text_headline_genres_stretch">Du magst %s, aber das hier passt eher nicht.</string>
   <string name="text_headline_lists">Einer der meistgelisteten kommenden Titel.</string>
   <string name="text_headline_rating">Trakt-Nutzer bewerten es mit %s.</string>
   <string name="text_headline_series_rated">Du hast %1$s mit %2$s/10 bewertet.</string>

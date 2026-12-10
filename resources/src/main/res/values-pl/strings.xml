@@ -648,9 +648,10 @@
   <string name="button_text_settings">Ustawienia</string>
   <string name="button_text_share">Udostępnij</string>
   <string name="button_text_share_auth_logs">Udostępnij logi</string>
-  <string name="button_text_share_email">E-mail</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Udostępnij przez…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Najkrótsze</string>
   <string name="button_text_show_me">Pokaż</string>
   <string name="button_text_shows">Seriale</string>
@@ -1644,6 +1645,7 @@
   <string name="match_pill_loading_aria_label">Obliczanie wyniku dopasowania</string>
   <string name="match_tier_good_fit">Dobry wybór</string>
   <string name="match_tier_maybe">Może Ci się spodobać</string>
+  <string name="match_tier_not_for_you">Nie dla Ciebie</string>
   <string name="match_tier_not_your_usual">Poza Twoim stylem</string>
   <string name="match_tier_top_pick">Świetny wybór</string>
   <string name="mir_banner_in_review">Podsumowanie</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s to Twoje klimaty.</string>
   <string name="text_headline_genres">%s to Twoje klimaty.</string>
+  <string name="text_headline_genres_stretch">Lubisz %s, ale ten tytuł raczej Ci nie podejdzie.</string>
   <string name="text_headline_lists">Jeden z najczęściej dodawanych na listy nadchodzących tytułów.</string>
   <string name="text_headline_rating">Użytkownicy Trakt oceniają ten tytuł na %s.</string>
   <string name="text_headline_series_rated">Twoja ocena dla %1$s to %2$s/10.</string>
