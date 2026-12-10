@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.SEASONAL_THEME
@@ -32,6 +33,12 @@ internal class SeasonalThemeUseCase(
         )
     }
 
+    fun observeSeason(): Flow<SeasonalTheme?> {
+        return dataStore.data
+            .map { currentSeason() }
+            .distinctUntilChanged()
+    }
+
     fun observeActive(): Flow<SeasonalTheme?> {
         return dataStore.data.map { prefs ->
             val season = currentSeason() ?: return@map null
@@ -43,9 +50,8 @@ internal class SeasonalThemeUseCase(
     fun observePendingSplash(): Flow<SeasonalTheme?> {
         return dataStore.data.map { prefs ->
             val season = currentSeason() ?: return@map null
-            val enabled = prefs[enabledKey(season)] ?: true
             val shown = prefs[splashShownKey(season)] ?: false
-            season.takeIf { enabled && !shown }
+            season.takeIf { !shown }
         }
     }
 

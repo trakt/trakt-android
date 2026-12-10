@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.ui.theme.colors.Green400
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
@@ -34,7 +35,7 @@ private val NightColor = Color(0xFF132B5A)
 
 @Composable
 internal fun SeasonalDecor(modifier: Modifier = Modifier) {
-    val season = LocalSeasonalTheme.current ?: return
+    val season = LocalSeasonalTheme.current?.takeIf { LocalSeasonalFiltersEnabled.current } ?: return
     val glow = TraktTheme.colors.accentPalette.shade400.copy(alpha = GLOW_ALPHA)
 
     Box(

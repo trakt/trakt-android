@@ -71,6 +71,7 @@ import tv.trakt.trakt.core.main.MainScreen
 import tv.trakt.trakt.core.settings.data.ThemeModeCache
 import tv.trakt.trakt.core.settings.usecases.SeasonalThemeUseCase
 import tv.trakt.trakt.core.settings.usecases.ThemeModeUseCase
+import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.ThemeMode
@@ -147,7 +148,9 @@ internal class MainActivity : AppCompatActivity() {
                     initialValue = themeModeCache.read() ?: ThemeMode.Default,
                 )
 
-            val seasonalTheme by seasonalThemeUseCase.observeActive()
+            val seasonalTheme by seasonalThemeUseCase.observeSeason()
+                .collectAsStateWithLifecycle(initialValue = null)
+            val activeSeason by seasonalThemeUseCase.observeActive()
                 .collectAsStateWithLifecycle(initialValue = null)
 
             val darkTheme = when (themeMode) {
@@ -219,6 +222,7 @@ internal class MainActivity : AppCompatActivity() {
                     LocalSnackbarState provides snackbarState,
                     LocalStartAuthorization provides startAuthorization,
                     LocalSeasonalTheme provides seasonalTheme,
+                    LocalSeasonalFiltersEnabled provides (activeSeason != null),
                     LocalSpoilerState provides spoilerState,
                     LocalSpoilerReveal provides revealSpoiler,
                 ) {

@@ -28,7 +28,7 @@ internal fun SeasonalTheme?.toListParams(request: SeasonalListRequest): Seasonal
         SeasonalTheme.Halloween, SeasonalTheme.Christmas -> {
             SeasonalListParams(
                 theme = remoteValue,
-                filters = request.filters,
+                filters = GlobalFilter(mode = request.filters.mode),
             )
         }
     }
@@ -43,10 +43,14 @@ private fun newYearFilters(request: SeasonalListRequest): GlobalFilter {
 
     return when (request.section) {
         DiscoverSection.Anticipated -> {
-            request.filters.copy(years = upcomingYear to upcomingYear)
+            GlobalFilter(
+                mode = request.filters.mode,
+                years = upcomingYear to upcomingYear,
+            )
         }
         else -> {
-            request.filters.copy(
+            GlobalFilter(
+                mode = request.filters.mode,
                 years = (upcomingYear - 1) to (upcomingYear - 1),
                 rating = BestOfRatings,
             )

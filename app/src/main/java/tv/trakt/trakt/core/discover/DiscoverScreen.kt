@@ -53,6 +53,8 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.HintIcon
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.headerbar.HeaderBar
+import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
+import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val MIXTAPE_ICON_SIZE = 24.dp
@@ -255,12 +257,14 @@ private fun ScreenHeader(
         loadingDone to userNotNull
     }
     val gettingStarted = LocalGettingStartedHeader.current
+    val seasonalFiltersOn = LocalSeasonalTheme.current != null && LocalSeasonalFiltersEnabled.current
 
     HeaderBar(
         containerAlpha = if (headerState.scrolled && !isScrolledToTop) 0.98F else 0F,
         showLogin = userState.first && !userState.second,
         showVip = userState.second && state.user.user?.isVip == false,
-        showFilters = true,
+        showFilters = !seasonalFiltersOn,
+        showSeason = true,
         onVipSeen = onVipSeen,
         onVipClick = onVipClick,
         onFilterClick = onFiltersClick,

@@ -47,7 +47,7 @@ import tv.trakt.trakt.ui.components.seasonal.SeasonalThemeIcon
 import tv.trakt.trakt.ui.components.vip.VipChip
 import tv.trakt.trakt.ui.components.vip.onUpsellSeen
 import tv.trakt.trakt.ui.components.whatsnew.WhatsNewIcon
-import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
+import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
 
@@ -57,6 +57,7 @@ internal fun HeaderBar(
     containerColor: Color = TraktTheme.colors.navigationHeaderContainer,
     containerAlpha: Float = 0.98F,
     showFilters: Boolean = false,
+    showSeason: Boolean = false,
     showLogin: Boolean = false,
     showVip: Boolean = false,
     showWhatsNew: Boolean = false,
@@ -89,7 +90,7 @@ internal fun HeaderBar(
 
     val viewModel: HeaderBarViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val seasonEnabled = LocalSeasonalTheme.current != null
+    val seasonEnabled = LocalSeasonalFiltersEnabled.current
 
     HeaderBar(
         modifier = modifier,
@@ -100,7 +101,7 @@ internal fun HeaderBar(
         showVip = showVip,
         showFilters = showFilters,
         showWhatsNew = showWhatsNew,
-        season = state.season,
+        season = state.season.takeIf { showSeason },
         seasonEnabled = seasonEnabled,
         userLoading = userLoading,
         todayContent = todayContent,
@@ -206,7 +207,7 @@ private fun HeaderBar(
 
                 leadingActions?.invoke()
 
-                if (season != null && showFilters) {
+                if (season != null) {
                     SeasonalThemeIcon(
                         season = season,
                         enabled = seasonEnabled,
