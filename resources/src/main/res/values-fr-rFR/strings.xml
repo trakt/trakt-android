@@ -648,9 +648,10 @@
   <string name="button_text_settings">Paramètres</string>
   <string name="button_text_share">Partager</string>
   <string name="button_text_share_auth_logs">Partager les journaux d\'authentification</string>
-  <string name="button_text_share_email">E-mail</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Partager via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Plus court</string>
   <string name="button_text_show_me">Afficher</string>
   <string name="button_text_shows">Séries</string>
@@ -1223,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Hâte de voir</string>
   <string name="hype_tier_looking_good">Prometteur</string>
   <string name="image_alt_comment_gif">GIF joint au commentaire</string>
-  <string name="image_alt_hype_score">%d %% d\'attente pour vous</string>
+  <string name="image_alt_hype_score">%d % d\'attente pour vous</string>
   <string name="image_alt_hype_unknown">Pas encore de score d\'attente pour vous</string>
   <string name="image_alt_list_preview_poster">Affiche pour une entrée dans %s</string>
-  <string name="image_alt_match_score">%d %% de correspondance pour vous</string>
+  <string name="image_alt_match_score">%d % de correspondance pour vous</string>
   <string name="image_alt_match_unknown">Pas encore de score de correspondance pour vous</string>
   <string name="image_alt_media_poster">Affiche de \"%s\"</string>
   <string name="image_alt_person_headshot">Photo de %s</string>
@@ -1640,10 +1641,11 @@
   <string name="match_label_soulmates">Âmes sœurs</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Correspondance:</string>
-  <string name="match_pill_aria_label">%1$d%% de correspondance, %2$s. Ouvrir les détails de la correspondance.</string>
+  <string name="match_pill_aria_label">%1$d% de correspondance, %2$s. Ouvrir les détails de la correspondance.</string>
   <string name="match_pill_loading_aria_label">Calcul du score de compatibilité</string>
   <string name="match_tier_good_fit">Bon choix</string>
   <string name="match_tier_maybe">Peut-être</string>
+  <string name="match_tier_not_for_you">Pas pour vous</string>
   <string name="match_tier_not_your_usual">Pas votre genre</string>
   <string name="match_tier_top_pick">Choix idéal</string>
   <string name="mir_banner_in_review">En Bilan</string>
@@ -1994,7 +1996,7 @@
   <string name="tag_media_sync_webhook_only">Webhook uniquement</string>
   <string name="tag_mixtape_different_mood">Ambiance différente</string>
   <string name="tag_mixtape_kept">Conservé</string>
-  <string name="tag_mixtape_match">Correspondance à %s%%</string>
+  <string name="tag_mixtape_match">Correspondance à %s%</string>
   <string name="tag_mixtape_tap_details">Appuyez pour les détails</string>
   <string name="tag_text_award_nominee">Nommé</string>
   <string name="tag_text_award_pending">En lice</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s, c\'est votre truc.</string>
   <string name="text_headline_genres">%s, c\'est votre truc.</string>
+  <string name="text_headline_genres_stretch">Vous aimez %s, mais celui-ci a peu de chances de vous plaire.</string>
   <string name="text_headline_lists">L\'un des titres à venir les plus ajoutés aux listes.</string>
   <string name="text_headline_rating">Les utilisateurs de Trakt lui attribuent %s.</string>
   <string name="text_headline_series_rated">Vous avez noté %1$s %2$s/10.</string>
@@ -2341,7 +2344,7 @@
   <string name="text_hoard_to_go_years_months">%1$d ans %2$d mois</string>
   <string name="text_hoard_to_go_years_other">%d ans</string>
   <string name="text_hype_lists">L\'un des titres à venir les plus ajoutés aux listes</string>
-  <string name="text_hype_lists_badge">Top %s %%</string>
+  <string name="text_hype_lists_badge">Top %s %</string>
   <string name="text_hype_lists_detail">Les utilisateurs continuent de l\'ajouter à leurs listes</string>
   <string name="text_hype_out_on">Sortie le %s</string>
   <string name="text_hype_series_about">Dans votre moyenne habituelle</string>
@@ -3464,7 +3467,7 @@
   <string name="yir_2026_preview_runner_none">Aucun (pas d\'hybride)</string>
   <string name="yir_2026_preview_runner_up">Second</string>
   <string name="yir_2026_preview_title">Aperçu de la persona</string>
-  <string name="yir_2026_rarity">Seuls %1$d%% sont %2$s</string>
+  <string name="yir_2026_rarity">Seuls %1$d% sont %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Un peu %s</string>
   <string name="yir_2026_reel_and_you_are">Et vous êtes</string>
   <string name="yir_2026_reel_but_mostly">Mais surtout</string>

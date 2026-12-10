@@ -648,9 +648,10 @@
   <string name="button_text_settings">Settings</string>
   <string name="button_text_share">Share</string>
   <string name="button_text_share_auth_logs">Share Authentication Logs</string>
-  <string name="button_text_share_email">Email</string>
   <string name="button_text_share_friend_profile">Profile</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Share via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Shortest</string>
   <string name="button_text_show_me">Show me</string>
   <string name="button_text_shows">Shows</string>
@@ -1223,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Can\'t wait</string>
   <string name="hype_tier_looking_good">Looking good</string>
   <string name="image_alt_comment_gif">GIF attached to the comment</string>
-  <string name="image_alt_hype_score">%d%% hype for you</string>
+  <string name="image_alt_hype_score">%d% hype for you</string>
   <string name="image_alt_hype_unknown">No hype score for you yet</string>
   <string name="image_alt_list_preview_poster">Poster for an entry in %s</string>
-  <string name="image_alt_match_score">%d%% match for you</string>
+  <string name="image_alt_match_score">%d% match for you</string>
   <string name="image_alt_match_unknown">No match score for you yet</string>
   <string name="image_alt_media_poster">\"%s\" poster</string>
   <string name="image_alt_person_headshot">Headshot of %s</string>
@@ -1640,10 +1641,11 @@
   <string name="match_label_soulmates">Soulmates</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Match:</string>
-  <string name="match_pill_aria_label">%1$d%% match, %2$s. Open match details.</string>
+  <string name="match_pill_aria_label">%1$d% match, %2$s. Open match details.</string>
   <string name="match_pill_loading_aria_label">Computing match score</string>
   <string name="match_tier_good_fit">Good fit</string>
   <string name="match_tier_maybe">Maybe</string>
+  <string name="match_tier_not_for_you">Not for you</string>
   <string name="match_tier_not_your_usual">Not your usual</string>
   <string name="match_tier_top_pick">Top pick</string>
   <string name="mir_banner_in_review">In Review</string>
@@ -1994,7 +1996,7 @@
   <string name="tag_media_sync_webhook_only">Webhook only</string>
   <string name="tag_mixtape_different_mood">Different mood</string>
   <string name="tag_mixtape_kept">Kept</string>
-  <string name="tag_mixtape_match">%s%% match</string>
+  <string name="tag_mixtape_match">%s% match</string>
   <string name="tag_mixtape_tap_details">Tap for details</string>
   <string name="tag_text_award_nominee">Nominee</string>
   <string name="tag_text_award_pending">Nominated</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s is your thing.</string>
   <string name="text_headline_genres">%s are your thing.</string>
+  <string name="text_headline_genres_stretch">You like %s, but this one\'s a stretch.</string>
   <string name="text_headline_lists">One of the most listed upcoming titles.</string>
   <string name="text_headline_rating">Trakt users rate it %s.</string>
   <string name="text_headline_series_rated">You rated %1$s %2$s/10.</string>
@@ -2341,7 +2344,7 @@
   <string name="text_hoard_to_go_years_months">%1$d yr %2$d mo</string>
   <string name="text_hoard_to_go_years_other">%d years</string>
   <string name="text_hype_lists">One of the most listed upcoming titles</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">People keep adding it to their lists</string>
   <string name="text_hype_out_on">Out %s</string>
   <string name="text_hype_series_about">About your usual</string>
@@ -3464,7 +3467,7 @@
   <string name="yir_2026_preview_runner_none">None (no hybrid)</string>
   <string name="yir_2026_preview_runner_up">Runner-up</string>
   <string name="yir_2026_preview_title">Persona preview</string>
-  <string name="yir_2026_rarity">Only %1$d%% are %2$s</string>
+  <string name="yir_2026_rarity">Only %1$d% are %2$s</string>
   <string name="yir_2026_reel_a_little_bit">A little bit %s</string>
   <string name="yir_2026_reel_and_you_are">And you are</string>
   <string name="yir_2026_reel_but_mostly">But mostly</string>

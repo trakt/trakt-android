@@ -648,9 +648,10 @@
   <string name="button_text_settings">تنظیمات</string>
   <string name="button_text_share">به اشتراک بگذارید</string>
   <string name="button_text_share_auth_logs">اشتراک‌گذاری گزارش‌های احراز هویت</string>
-  <string name="button_text_share_email">ایمیل</string>
   <string name="button_text_share_friend_profile">پروفایل</string>
+  <string name="button_text_share_telegram">تلگرام</string>
   <string name="button_text_share_via">اشتراک‌گذاری از طریق…</string>
+  <string name="button_text_share_whatsapp">واتساپ</string>
   <string name="button_text_shortest">کوتاه‌ترین</string>
   <string name="button_text_show_me">نمایش بده</string>
   <string name="button_text_shows">برنامه‌ها</string>
@@ -1223,10 +1224,10 @@
   <string name="hype_tier_cant_wait">بی‌صبرانه منتظر</string>
   <string name="hype_tier_looking_good">امیدوارکننده</string>
   <string name="image_alt_comment_gif">گیف پیوست‌شده به نظر</string>
-  <string name="image_alt_hype_score">%d%% هایپ برای شما</string>
+  <string name="image_alt_hype_score">%d% هایپ برای شما</string>
   <string name="image_alt_hype_unknown">هنوز امتیاز هایپی برای شما وجود ندارد</string>
   <string name="image_alt_list_preview_poster">پوستر برای یک ورودی در %s</string>
-  <string name="image_alt_match_score">%d%% تطابق با شما</string>
+  <string name="image_alt_match_score">%d% تطابق با شما</string>
   <string name="image_alt_match_unknown">هنوز امتیاز تطابقی برای شما وجود ندارد</string>
   <string name="image_alt_media_poster">پوستر \"%s\"</string>
   <string name="image_alt_person_headshot">عکس سر %s</string>
@@ -1640,10 +1641,11 @@
   <string name="match_label_soulmates">هم‌روح‌ها</string>
   <string name="match_label_spin_off">اسپین‌آف</string>
   <string name="match_pill_anchor">همخوانی:</string>
-  <string name="match_pill_aria_label">%1$d%% تطابق، %2$s. جزئیات تطابق را باز کنید.</string>
+  <string name="match_pill_aria_label">%1$d% تطابق، %2$s. جزئیات تطابق را باز کنید.</string>
   <string name="match_pill_loading_aria_label">در حال محاسبه امتیاز تطابق</string>
   <string name="match_tier_good_fit">همخوانی خوب</string>
   <string name="match_tier_maybe">شاید</string>
+  <string name="match_tier_not_for_you">مناسب شما نیست</string>
   <string name="match_tier_not_your_usual">متفاوت با معمول</string>
   <string name="match_tier_top_pick">بهترین انتخاب</string>
   <string name="mir_banner_in_review">مرور</string>
@@ -1994,7 +1996,7 @@
   <string name="tag_media_sync_webhook_only">فقط وب‌هوک</string>
   <string name="tag_mixtape_different_mood">حس و حال متفاوت</string>
   <string name="tag_mixtape_kept">نگه داشته شده</string>
-  <string name="tag_mixtape_match">%s%% تطابق</string>
+  <string name="tag_mixtape_match">%s% تطابق</string>
   <string name="tag_mixtape_tap_details">برای جزئیات ضربه بزنید</string>
   <string name="tag_text_award_nominee">نامزد</string>
   <string name="tag_text_award_pending">نامزدشده</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">مقابل</string>
   <string name="text_headline_genre">%s باب سلیقه شماست.</string>
   <string name="text_headline_genres">%s باب سلیقه شما هستند.</string>
+  <string name="text_headline_genres_stretch">شما به %s علاقه دارید، اما بعید است این یکی به سلیقه‌تان بخورد.</string>
   <string name="text_headline_lists">یکی از پرتکرارترین عناوین آینده در لیست‌ها.</string>
   <string name="text_headline_rating">کاربران Trakt به آن امتیاز %s داده‌اند.</string>
   <string name="text_headline_series_rated">شما به %1$s امتیاز %2$s/10 دادید.</string>
@@ -3464,7 +3467,7 @@
   <string name="yir_2026_preview_runner_none">هیچ‌کدام (بدون ترکیب)</string>
   <string name="yir_2026_preview_runner_up">رتبه‌دوم</string>
   <string name="yir_2026_preview_title">پیش‌نمایش پرسونا</string>
-  <string name="yir_2026_rarity">فقط %1$d%% %2$s هستند</string>
+  <string name="yir_2026_rarity">فقط %1$d% %2$s هستند</string>
   <string name="yir_2026_reel_a_little_bit">کمی %s</string>
   <string name="yir_2026_reel_and_you_are">و شما هستید</string>
   <string name="yir_2026_reel_but_mostly">اما بیشتر</string>

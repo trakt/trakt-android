@@ -648,9 +648,10 @@
   <string name="button_text_settings">Beállítások</string>
   <string name="button_text_share">Megosztás</string>
   <string name="button_text_share_auth_logs">Hitelesítési naplók megosztása</string>
-  <string name="button_text_share_email">E-mail</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Megosztás ezzel…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Legrövidebb</string>
   <string name="button_text_show_me">Mutasd</string>
   <string name="button_text_shows">Sorozatok</string>
@@ -1223,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Alig várom</string>
   <string name="hype_tier_looking_good">Ígéretes</string>
   <string name="image_alt_comment_gif">A hozzászóláshoz csatolt GIF</string>
-  <string name="image_alt_hype_score">%d%% hype számodra</string>
+  <string name="image_alt_hype_score">%d% hype számodra</string>
   <string name="image_alt_hype_unknown">Még nincs hype-pontszámod</string>
   <string name="image_alt_list_preview_poster">Poszter egy bejegyzéshez: „%s”</string>
-  <string name="image_alt_match_score">%d%% egyezés neked</string>
+  <string name="image_alt_match_score">%d% egyezés neked</string>
   <string name="image_alt_match_unknown">Még nincs egyezési pontszámod</string>
   <string name="image_alt_media_poster">„%s” posztere</string>
   <string name="image_alt_person_headshot">%s portréja</string>
@@ -1640,10 +1641,11 @@
   <string name="match_label_soulmates">Lelkitársak</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Egyezés:</string>
-  <string name="match_pill_aria_label">%1$d%% egyezés, %2$s. Egyezési részletek megnyitása.</string>
+  <string name="match_pill_aria_label">%1$d% egyezés, %2$s. Egyezési részletek megnyitása.</string>
   <string name="match_pill_loading_aria_label">Egyezési pontszám számítása</string>
   <string name="match_tier_good_fit">Jó választás</string>
   <string name="match_tier_maybe">Talán</string>
+  <string name="match_tier_not_for_you">Nem neked való</string>
   <string name="match_tier_not_your_usual">Nem a megszokott</string>
   <string name="match_tier_top_pick">Legjobb választás</string>
   <string name="mir_banner_in_review">Áttekintés</string>
@@ -1994,7 +1996,7 @@
   <string name="tag_media_sync_webhook_only">Csak Webhook</string>
   <string name="tag_mixtape_different_mood">Más hangulat</string>
   <string name="tag_mixtape_kept">Megtartva</string>
-  <string name="tag_mixtape_match">%s%% egyezés</string>
+  <string name="tag_mixtape_match">%s% egyezés</string>
   <string name="tag_mixtape_tap_details">Koppints a részletekért</string>
   <string name="tag_text_award_nominee">Jelölt</string>
   <string name="tag_text_award_pending">Jelölve</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">A(z) %s a te világod.</string>
   <string name="text_headline_genres">A(z) %s a te világod.</string>
+  <string name="text_headline_genres_stretch">Szereted a(z) %s műfajt, de ez már határeset.</string>
   <string name="text_headline_lists">Az egyik legtöbb listára felvett várható cím.</string>
   <string name="text_headline_rating">A Trakt-felhasználók értékelése: %s.</string>
   <string name="text_headline_series_rated">%1$s: %2$s/10-re értékelted.</string>
@@ -2341,7 +2344,7 @@
   <string name="text_hoard_to_go_years_months">%1$d év %2$d hó</string>
   <string name="text_hoard_to_go_years_other">%d év</string>
   <string name="text_hype_lists">Az egyik legtöbb listára felvett várható cím</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">A felhasználók folyamatosan hozzáadják a listáikhoz</string>
   <string name="text_hype_out_on">Megjelenés: %s</string>
   <string name="text_hype_series_about">Körülbelül a megszokott</string>
@@ -3464,7 +3467,7 @@
   <string name="yir_2026_preview_runner_none">Nincs (nem hibrid)</string>
   <string name="yir_2026_preview_runner_up">Második helyezett</string>
   <string name="yir_2026_preview_title">Személyiség előnézet</string>
-  <string name="yir_2026_rarity">Csak %1$d%% %2$s</string>
+  <string name="yir_2026_rarity">Csak %1$d% %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Kicsit %s</string>
   <string name="yir_2026_reel_and_you_are">És te vagy</string>
   <string name="yir_2026_reel_but_mostly">De leginkább</string>

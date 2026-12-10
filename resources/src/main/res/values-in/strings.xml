@@ -648,9 +648,10 @@
   <string name="button_text_settings">Pengaturan</string>
   <string name="button_text_share">Bagikan</string>
   <string name="button_text_share_auth_logs">Bagikan Log Autentikasi</string>
-  <string name="button_text_share_email">Email</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Bagikan via…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Tersingkat</string>
   <string name="button_text_show_me">Tampilkan</string>
   <string name="button_text_shows">Acara</string>
@@ -1223,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Tak sabar</string>
   <string name="hype_tier_looking_good">Tampak menarik</string>
   <string name="image_alt_comment_gif">GIF terlampir pada komentar</string>
-  <string name="image_alt_hype_score">%d%% antusiasme untuk Anda</string>
+  <string name="image_alt_hype_score">%d% antusiasme untuk Anda</string>
   <string name="image_alt_hype_unknown">Belum ada skor antusiasme untuk Anda</string>
   <string name="image_alt_list_preview_poster">Poster untuk entri di %s</string>
-  <string name="image_alt_match_score">%d%% cocok untuk Anda</string>
+  <string name="image_alt_match_score">%d% cocok untuk Anda</string>
   <string name="image_alt_match_unknown">Belum ada skor kecocokan untuk Anda</string>
   <string name="image_alt_media_poster">Poster \"%s\"</string>
   <string name="image_alt_person_headshot">Foto kepala %s</string>
@@ -1640,10 +1641,11 @@
   <string name="match_label_soulmates">Satu Frekuensi</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Cocok:</string>
-  <string name="match_pill_aria_label">Kecocokan %1$d%%, %2$s. Buka detail kecocokan.</string>
+  <string name="match_pill_aria_label">Kecocokan %1$d%, %2$s. Buka detail kecocokan.</string>
   <string name="match_pill_loading_aria_label">Menghitung skor kecocokan</string>
   <string name="match_tier_good_fit">Cocok</string>
   <string name="match_tier_maybe">Mungkin</string>
+  <string name="match_tier_not_for_you">Bukan untuk Anda</string>
   <string name="match_tier_not_your_usual">Di luar kebiasaan</string>
   <string name="match_tier_top_pick">Pilihan utama</string>
   <string name="mir_banner_in_review">Dalam Kilas Balik</string>
@@ -1994,7 +1996,7 @@
   <string name="tag_media_sync_webhook_only">Webhook saja</string>
   <string name="tag_mixtape_different_mood">Nuansa berbeda</string>
   <string name="tag_mixtape_kept">Disimpan</string>
-  <string name="tag_mixtape_match">%s%% cocok</string>
+  <string name="tag_mixtape_match">%s% cocok</string>
   <string name="tag_mixtape_tap_details">Ketuk untuk detail</string>
   <string name="tag_text_award_nominee">Nomine</string>
   <string name="tag_text_award_pending">Dinominasikan</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s adalah selera Anda.</string>
   <string name="text_headline_genres">%s adalah selera Anda.</string>
+  <string name="text_headline_genres_stretch">Anda menyukai %s, tetapi yang satu ini mungkin kurang cocok.</string>
   <string name="text_headline_lists">Salah satu judul mendatang yang paling banyak masuk daftar.</string>
   <string name="text_headline_rating">Pengguna Trakt memberinya rating %s.</string>
   <string name="text_headline_series_rated">Anda memberi rating %1$s %2$s/10.</string>
@@ -2341,7 +2344,7 @@
   <string name="text_hoard_to_go_years_months">%1$d thn %2$d bln</string>
   <string name="text_hoard_to_go_years_other">%d tahun</string>
   <string name="text_hype_lists">Salah satu judul mendatang yang paling banyak masuk daftar</string>
-  <string name="text_hype_lists_badge">%s%% Teratas</string>
+  <string name="text_hype_lists_badge">%s% Teratas</string>
   <string name="text_hype_lists_detail">Orang-orang terus menambahkannya ke daftar mereka</string>
   <string name="text_hype_out_on">Rilis %s</string>
   <string name="text_hype_series_about">Sekitar nilai biasa Anda</string>
@@ -3464,7 +3467,7 @@
   <string name="yir_2026_preview_runner_none">Tidak ada (tanpa hibrida)</string>
   <string name="yir_2026_preview_runner_up">Runner-up</string>
   <string name="yir_2026_preview_title">Pratinjau Persona</string>
-  <string name="yir_2026_rarity">Hanya %1$d%% adalah %2$s</string>
+  <string name="yir_2026_rarity">Hanya %1$d% adalah %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Sedikit %s</string>
   <string name="yir_2026_reel_and_you_are">Dan Anda adalah</string>
   <string name="yir_2026_reel_but_mostly">Tapi sebagian besar</string>

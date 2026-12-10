@@ -648,9 +648,10 @@
   <string name="button_text_settings">Ayarlar</string>
   <string name="button_text_share">Paylaş</string>
   <string name="button_text_share_auth_logs">Kimlik Doğrulama Günlüklerini Paylaş</string>
-  <string name="button_text_share_email">E-posta</string>
   <string name="button_text_share_friend_profile">Profil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Şununla paylaş…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">En kısa</string>
   <string name="button_text_show_me">Göster</string>
   <string name="button_text_shows">Diziler</string>
@@ -1223,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Sabırsızlıkla bekleniyor</string>
   <string name="hype_tier_looking_good">İyi görünüyor</string>
   <string name="image_alt_comment_gif">Yoruma eklenmiş GIF</string>
-  <string name="image_alt_hype_score">Sizin için %d%% beklenti</string>
+  <string name="image_alt_hype_score">Sizin için %d% beklenti</string>
   <string name="image_alt_hype_unknown">Sizin için henüz beklenti puanı yok</string>
   <string name="image_alt_list_preview_poster">%s listesindeki bir öğenin afişi</string>
-  <string name="image_alt_match_score">Sizin için %d%% eşleşme</string>
+  <string name="image_alt_match_score">Sizin için %d% eşleşme</string>
   <string name="image_alt_match_unknown">Sizin için henüz eşleşme puanı yok</string>
   <string name="image_alt_media_poster">\"%s\" afişi</string>
   <string name="image_alt_person_headshot">%s baş fotoğrafı</string>
@@ -1640,10 +1641,11 @@
   <string name="match_label_soulmates">Ruh Eşleri</string>
   <string name="match_label_spin_off">Yan Ürün</string>
   <string name="match_pill_anchor">Uyum:</string>
-  <string name="match_pill_aria_label">%1$d%% eşleşme, %2$s. Eşleşme detaylarını aç.</string>
+  <string name="match_pill_aria_label">%1$d% eşleşme, %2$s. Eşleşme detaylarını aç.</string>
   <string name="match_pill_loading_aria_label">Eşleşme puanı hesaplanıyor</string>
   <string name="match_tier_good_fit">İyi seçim</string>
   <string name="match_tier_maybe">Belki</string>
+  <string name="match_tier_not_for_you">Size göre değil</string>
   <string name="match_tier_not_your_usual">Tarzınız değil</string>
   <string name="match_tier_top_pick">En iyi seçim</string>
   <string name="mir_banner_in_review">Genel Bakış</string>
@@ -1994,7 +1996,7 @@
   <string name="tag_media_sync_webhook_only">Yalnızca Webhook</string>
   <string name="tag_mixtape_different_mood">Farklı Ruh Hali</string>
   <string name="tag_mixtape_kept">Saklandı</string>
-  <string name="tag_mixtape_match">%s%% eşleşme</string>
+  <string name="tag_mixtape_match">%s% eşleşme</string>
   <string name="tag_mixtape_tap_details">Detaylar için dokun</string>
   <string name="tag_text_award_nominee">Aday</string>
   <string name="tag_text_award_pending">Aday gösterildi</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s tam sana göre.</string>
   <string name="text_headline_genres">%s tam sana göre.</string>
+  <string name="text_headline_genres_stretch">%s seversiniz ama bu biraz zorlama.</string>
   <string name="text_headline_lists">Listelere en çok eklenen yaklaşan yapımlardan biri.</string>
   <string name="text_headline_rating">Trakt kullanıcıları %s puan verdi.</string>
   <string name="text_headline_series_rated">%1$s için %2$s/10 puan verdin.</string>
@@ -2341,7 +2344,7 @@
   <string name="text_hoard_to_go_years_months">%1$d yıl %2$d ay</string>
   <string name="text_hoard_to_go_years_other">%d yıl</string>
   <string name="text_hype_lists">Listelere en çok eklenen yaklaşan yapımlardan biri</string>
-  <string name="text_hype_lists_badge">İlk %s%%</string>
+  <string name="text_hype_lists_badge">İlk %s%</string>
   <string name="text_hype_lists_detail">İnsanlar listelerine eklemeye devam ediyor</string>
   <string name="text_hype_out_on">Çıkış: %s</string>
   <string name="text_hype_series_about">Genelde verdiğiniz düzeyde</string>
@@ -3464,7 +3467,7 @@
   <string name="yir_2026_preview_runner_none">Yok (hibrit yok)</string>
   <string name="yir_2026_preview_runner_up">İkinci</string>
   <string name="yir_2026_preview_title">Kişilik önizlemesi</string>
-  <string name="yir_2026_rarity">Sadece %1$d%% %2$s.</string>
+  <string name="yir_2026_rarity">Sadece %1$d% %2$s.</string>
   <string name="yir_2026_reel_a_little_bit">Biraz %s</string>
   <string name="yir_2026_reel_and_you_are">Ve siz</string>
   <string name="yir_2026_reel_but_mostly">Ama çoğunlukla</string>

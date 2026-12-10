@@ -648,9 +648,10 @@
   <string name="button_text_settings">Configuració</string>
   <string name="button_text_share">Comparteix</string>
   <string name="button_text_share_auth_logs">Comparteix els registres d\'autenticació</string>
-  <string name="button_text_share_email">Correu electrònic</string>
   <string name="button_text_share_friend_profile">Perfil</string>
+  <string name="button_text_share_telegram">Telegram</string>
   <string name="button_text_share_via">Comparteix mitjançant…</string>
+  <string name="button_text_share_whatsapp">WhatsApp</string>
   <string name="button_text_shortest">Més curt</string>
   <string name="button_text_show_me">Mostra-me\'ls</string>
   <string name="button_text_shows">Sèries</string>
@@ -1223,10 +1224,10 @@
   <string name="hype_tier_cant_wait">Quines ganes</string>
   <string name="hype_tier_looking_good">Pinta bé</string>
   <string name="image_alt_comment_gif">GIF adjunt al comentari</string>
-  <string name="image_alt_hype_score">%d%% d\'expectació per a tu</string>
+  <string name="image_alt_hype_score">%d% d\'expectació per a tu</string>
   <string name="image_alt_hype_unknown">Encara no hi ha cap puntuació d\'expectació per a tu</string>
   <string name="image_alt_list_preview_poster">Pòster d\'una entrada a %s</string>
-  <string name="image_alt_match_score">%d%% de coincidència per a tu</string>
+  <string name="image_alt_match_score">%d% de coincidència per a tu</string>
   <string name="image_alt_match_unknown">Encara no hi ha cap puntuació de coincidència per a tu</string>
   <string name="image_alt_media_poster">Pòster de \"%s\"</string>
   <string name="image_alt_person_headshot">Retrat de %s</string>
@@ -1640,10 +1641,11 @@
   <string name="match_label_soulmates">Ànimes bessones</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Coincidència:</string>
-  <string name="match_pill_aria_label">%1$d%% de coincidència, %2$s. Obre els detalls de la coincidència.</string>
+  <string name="match_pill_aria_label">%1$d% de coincidència, %2$s. Obre els detalls de la coincidència.</string>
   <string name="match_pill_loading_aria_label">Calculant la puntuació de coincidència</string>
   <string name="match_tier_good_fit">Bona tria</string>
   <string name="match_tier_maybe">Potser</string>
+  <string name="match_tier_not_for_you">No és per a tu</string>
   <string name="match_tier_not_your_usual">Fora del teu estil</string>
   <string name="match_tier_top_pick">Tria destacada</string>
   <string name="mir_banner_in_review">En resum</string>
@@ -1994,7 +1996,7 @@
   <string name="tag_media_sync_webhook_only">Només Webhook</string>
   <string name="tag_mixtape_different_mood">Un altre ambient</string>
   <string name="tag_mixtape_kept">Guardat</string>
-  <string name="tag_mixtape_match">%s%% de coincidència</string>
+  <string name="tag_mixtape_match">%s% de coincidència</string>
   <string name="tag_mixtape_tap_details">Toca per als detalls</string>
   <string name="tag_text_award_nominee">Nominat</string>
   <string name="tag_text_award_pending">Nominat</string>
@@ -2313,6 +2315,7 @@
   <string name="text_game_versus">VS</string>
   <string name="text_headline_genre">%s és el teu estil.</string>
   <string name="text_headline_genres">%s són el teu estil.</string>
+  <string name="text_headline_genres_stretch">T\'agrada %s, però aquest és forçar-ho una mica.</string>
   <string name="text_headline_lists">Un dels propers títols més afegits a llistes.</string>
   <string name="text_headline_rating">Els usuaris de Trakt el puntuen amb un %s.</string>
   <string name="text_headline_series_rated">Has puntuat %1$s amb un %2$s/10.</string>
@@ -2341,7 +2344,7 @@
   <string name="text_hoard_to_go_years_months">%1$d a. %2$d m.</string>
   <string name="text_hoard_to_go_years_other">%d anys</string>
   <string name="text_hype_lists">Un dels propers títols més afegits a llistes</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">La gent el continua afegint a les seves llistes</string>
   <string name="text_hype_out_on">Estrena el %s</string>
   <string name="text_hype_series_about">Al voltant del que sols valorar</string>
@@ -3464,7 +3467,7 @@
   <string name="yir_2026_preview_runner_none">Cap (sense híbrid)</string>
   <string name="yir_2026_preview_runner_up">Subcampió</string>
   <string name="yir_2026_preview_title">Vista prèvia de la personalitat</string>
-  <string name="yir_2026_rarity">Només el %1$d%% són %2$s</string>
+  <string name="yir_2026_rarity">Només el %1$d% són %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Una mica %s</string>
   <string name="yir_2026_reel_and_you_are">I tu ets</string>
   <string name="yir_2026_reel_but_mostly">Però majoritàriament</string>
