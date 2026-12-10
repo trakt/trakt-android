@@ -38,6 +38,7 @@ import tv.trakt.trakt.core.mixtape.usecases.GetMixtapeListsUseCase
 import tv.trakt.trakt.core.mixtape.usecases.GetMixtapeUseCase
 import tv.trakt.trakt.core.mixtape.usecases.MixtapeSwipeHintUseCase
 import tv.trakt.trakt.core.mixtape.usecases.SaveMixtapeUseCase
+import tv.trakt.trakt.core.offline.model.OfflineQueuedException
 
 private const val RESULT_OPEN = "open"
 private const val RESULT_SKIP = "skip"
@@ -184,6 +185,10 @@ internal class MixtapeResultsViewModel(
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.recordError(error)
+                }
+                if (error is OfflineQueuedException) {
+                    logResult(RESULT_WATCHLIST, position)
+                    return@launch
                 }
                 failedState.update { (it + slot.item.id).toImmutableSet() }
                 eventsFlow.emit(MixtapeResultsEvent.KeepFailed(slot.item.title))
