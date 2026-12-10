@@ -219,7 +219,12 @@ private fun HeaderBar(
                         season = season,
                         enabled = seasonEnabled,
                         onClick = onSeasonClick,
-                        modifier = Modifier.padding(start = 4.dp),
+                        modifier = Modifier.padding(
+                            when (season) {
+                                SeasonalTheme.NewYear -> 0.dp
+                                else -> 4.dp
+                            },
+                        ),
                     )
                 }
 
