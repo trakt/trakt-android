@@ -187,6 +187,7 @@ internal fun MainScreen(
         viewModel.loadCheckIn()
         viewModel.loadNotifications()
         viewModel.loadYearInReview()
+        offlineViewModel.restoreSyncFailures()
     }
 
     LaunchedUpdateEffect(state.user) {

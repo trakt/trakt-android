@@ -34,7 +34,6 @@ internal class OfflineViewModel(
 
     init {
         observeConnectivity()
-        restoreSyncFailures()
     }
 
     private fun observeConnectivity() {
@@ -44,7 +43,7 @@ internal class OfflineViewModel(
             .launchIn(viewModelScope)
     }
 
-    private fun restoreSyncFailures() {
+    fun restoreSyncFailures() {
         viewModelScope.launch {
             syncNotifier.restoreUnreportedFailures()
         }

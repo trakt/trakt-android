@@ -62,9 +62,13 @@ internal class OfflineActionsLocalSource(
     }
 
     suspend fun takeUnreportedFailures(): Int {
-        val count = dataStore.data.first()[KEY_UNREPORTED_FAILURES] ?: 0
-        if (count > 0) {
-            dataStore.edit { it.remove(KEY_UNREPORTED_FAILURES) }
+        if ((dataStore.data.first()[KEY_UNREPORTED_FAILURES] ?: 0) == 0) {
+            return 0
+        }
+        var count = 0
+        dataStore.edit { preferences ->
+            count = preferences[KEY_UNREPORTED_FAILURES] ?: 0
+            preferences.remove(KEY_UNREPORTED_FAILURES)
         }
         return count
     }

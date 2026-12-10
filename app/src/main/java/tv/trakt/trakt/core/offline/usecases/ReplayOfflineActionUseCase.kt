@@ -1,5 +1,6 @@
 package tv.trakt.trakt.core.offline.usecases
 
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import tv.trakt.trakt.common.core.favorites.usecases.UpdateMovieFavoritesUseCase
 import tv.trakt.trakt.common.core.favorites.usecases.UpdateShowFavoritesUseCase
@@ -82,6 +83,7 @@ internal class ReplayOfflineActionUseCase(
                 mediaType = action.mediaType,
             )
         }
+        currentCoroutineContext()[OfflineReplay]?.markApplied()
 
         when (action.mediaType) {
             MediaType.Show -> loadUserRatingsUseCase.loadShows()
