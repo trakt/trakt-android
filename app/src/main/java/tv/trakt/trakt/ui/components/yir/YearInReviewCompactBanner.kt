@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import tv.trakt.trakt.common.Config.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
@@ -43,7 +44,6 @@ private val TaglineColor = Color.White.copy(alpha = 0.7F)
 
 @Composable
 internal fun YearInReviewCompactBanner(
-    year: Int,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
     onCloseClick: () -> Unit = {},
@@ -88,7 +88,7 @@ internal fun YearInReviewCompactBanner(
                 .padding(start = 20.dp),
         ) {
             Text(
-                text = stringResource(R.string.header_year_in_review_banner, year),
+                text = stringResource(R.string.header_year_in_review_banner, YEAR_IN_REVIEW_YEAR),
                 style = TraktTheme.typography.heading5,
                 color = Color.White,
                 maxLines = 2,
@@ -126,7 +126,6 @@ internal fun YearInReviewCompactBanner(
 private fun Preview() {
     TraktThemePreview {
         YearInReviewCompactBanner(
-            year = 2026,
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth(),

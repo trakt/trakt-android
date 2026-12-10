@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.common.Config.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.auth.session.helpers.distinctUntilSessionChanged
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
@@ -45,7 +46,6 @@ import tv.trakt.trakt.core.home.HomeState.UserState
 import tv.trakt.trakt.core.home.sections.monthreview.usecases.MonthReviewBannerUseCase
 import tv.trakt.trakt.core.home.sections.welcome.usecases.DismissWelcomeBannerUseCase
 import tv.trakt.trakt.core.home.sections.welcome.usecases.GetUserUsageUseCase
-import tv.trakt.trakt.core.home.sections.yir.usecases.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.core.home.sections.yir.usecases.YearInReviewCompactBannerUseCase
 import tv.trakt.trakt.core.main.usecases.LoadWhatsNewUseCase
 import java.time.YearMonth

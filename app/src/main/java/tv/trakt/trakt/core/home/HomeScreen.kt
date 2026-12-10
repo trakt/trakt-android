@@ -28,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
@@ -61,7 +60,6 @@ import tv.trakt.trakt.core.home.sections.upcoming.HomeUpcomingView
 import tv.trakt.trakt.core.home.sections.upnext.HomeUpNextView
 import tv.trakt.trakt.core.home.sections.watchlist.HomeWatchlistView
 import tv.trakt.trakt.core.home.sections.welcome.banner.HomeWelcomeView
-import tv.trakt.trakt.core.home.sections.yir.usecases.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.core.today.pill.TodayPill
 import tv.trakt.trakt.helpers.ScreenHeaderState
 import tv.trakt.trakt.helpers.rememberHeaderState
@@ -214,7 +212,6 @@ private fun HomeScreenContent(
     onNudgeSeen: () -> Unit = {},
 ) {
     val uriHandler = LocalUriHandler.current
-    val context = LocalContext.current
     val headerState = rememberHeaderState()
     val lazyListState = rememberLazyListState()
 
@@ -272,7 +269,6 @@ private fun HomeScreenContent(
             if (yearInReviewUrl != null) {
                 item(key = "year_in_review") {
                     YearInReviewCompactBanner(
-                        year = YEAR_IN_REVIEW_YEAR,
                         onClick = {
                             uriHandler.openUri(yearInReviewUrl)
                             onYearInReviewClick()

@@ -7,13 +7,12 @@ import androidx.datastore.preferences.core.edit
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.coroutines.flow.first
+import tv.trakt.trakt.common.Config.YEAR_IN_REVIEW_YEAR
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.YIR_2026_COMPACT_BANNER_ENABLED
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.YIR_2026_URL
 
-internal const val YEAR_IN_REVIEW_YEAR = 2026
-
-private val KEY_YIR_2026_HOME_BANNER_DISMISSED =
-    booleanPreferencesKey("key_yir_2026_home_banner_dismissed")
+private val KEY_YIR_HOME_BANNER_DISMISSED =
+    booleanPreferencesKey("key_yir_${YEAR_IN_REVIEW_YEAR}_home_banner_dismissed")
 
 internal class YearInReviewCompactBannerUseCase(
     private val dataStore: DataStore<Preferences>,
@@ -30,7 +29,7 @@ internal class YearInReviewCompactBannerUseCase(
             return null
         }
 
-        val dismissed = dataStore.data.first()[KEY_YIR_2026_HOME_BANNER_DISMISSED] ?: false
+        val dismissed = dataStore.data.first()[KEY_YIR_HOME_BANNER_DISMISSED] ?: false
         if (dismissed) {
             return null
         }
@@ -40,7 +39,7 @@ internal class YearInReviewCompactBannerUseCase(
 
     suspend fun dismissBanner() {
         dataStore.edit { prefs ->
-            prefs[KEY_YIR_2026_HOME_BANNER_DISMISSED] = true
+            prefs[KEY_YIR_HOME_BANNER_DISMISSED] = true
         }
     }
 }

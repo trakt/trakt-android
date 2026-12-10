@@ -26,8 +26,6 @@ import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.ui.components.yir.YearInReviewBanner
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private const val YEAR_IN_REVIEW_YEAR = 2026
-
 private val ScrimColor = Color.Black.copy(alpha = 0.9F)
 private val BannerShape = RoundedCornerShape(20.dp)
 
@@ -60,7 +58,6 @@ internal fun MainYearInReviewView(
                 .padding(12.dp),
         ) {
             YearInReviewBanner(
-                year = YEAR_IN_REVIEW_YEAR,
                 onCheckClick = {
                     url?.let(uriHandler::openUri)
                     onDismiss()
