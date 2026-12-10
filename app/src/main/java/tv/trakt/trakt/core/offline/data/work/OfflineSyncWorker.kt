@@ -129,8 +129,9 @@ internal class OfflineSyncWorker(
             Timber.d(error, "Connection lost, offline actions stay queued")
             return ReplayOutcome.Interrupted
         }
-        if (error.isTransientServerError() && runAttemptCount < MAX_SERVER_ERROR_RETRIES) {
+        if (error.isTransientServerError() && queued.serverErrors < MAX_SERVER_ERROR_RETRIES) {
             Timber.d(error, "Server unavailable, offline actions stay queued")
+            localSource.addServerError(queued.id)
             return ReplayOutcome.Interrupted
         }
         // The server rejected the action, so replaying it again cannot succeed.

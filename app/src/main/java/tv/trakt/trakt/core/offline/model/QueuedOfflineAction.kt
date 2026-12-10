@@ -6,4 +6,5 @@ import kotlinx.serialization.Serializable
 internal data class QueuedOfflineAction(
     val id: String,
     val action: OfflineAction,
+    val serverErrors: Int = 0,
 )

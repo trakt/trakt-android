@@ -56,6 +56,15 @@ internal class OfflineActionsLocalSource(
         }
     }
 
+    suspend fun addServerError(id: String) {
+        dataStore.edit { preferences ->
+            val actions = preferences.readActions().map { queued ->
+                if (queued.id == id) queued.copy(serverErrors = queued.serverErrors + 1) else queued
+            }
+            preferences[KEY_ACTIONS] = json.encodeToString(actions)
+        }
+    }
+
     suspend fun addUnreportedFailures(count: Int) {
         dataStore.edit { preferences ->
             preferences[KEY_UNREPORTED_FAILURES] = (preferences[KEY_UNREPORTED_FAILURES] ?: 0) + count
