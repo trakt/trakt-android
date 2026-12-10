@@ -53,6 +53,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
 
 private const val DISABLED_FILTERS_ALPHA = 0.4F
+private const val MAX_HEADER_ACTIONS = 3
 
 @Composable
 internal fun HeaderBar(
@@ -147,6 +148,14 @@ private fun HeaderBar(
     onSeasonClick: () -> Unit = {},
 ) {
     val startAuthorization = LocalStartAuthorization.current
+    val actionCount = listOf(
+        todayContent != null,
+        leadingActions != null,
+        season != null,
+        showWhatsNew,
+        showFilters,
+        actions != null,
+    ).count { it }
 
     val contentHeight = 36.dp
     val headerBarHeight = WindowInsets.statusBars.asPaddingValues()
@@ -203,7 +212,7 @@ private fun HeaderBar(
                         enabled = !userLoading,
                         onClick = { startAuthorization(LoginSource.HeaderBar) },
                     )
-                } else if (showVip) {
+                } else if (showVip && actionCount < MAX_HEADER_ACTIONS) {
                     VipChip(
                         modifier = onVipSeen?.let { Modifier.onUpsellSeen(it) } ?: Modifier,
                         onClick = onVipClick,
