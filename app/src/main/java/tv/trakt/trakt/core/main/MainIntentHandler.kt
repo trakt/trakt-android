@@ -69,11 +69,13 @@ internal fun LaunchedIntentHandler(
     navController: NavController,
     currentDestination: NavBackStackEntry?,
     searchState: MainSearchStateHolder,
+    userLoaded: Boolean,
     onAppLink: (AppLink) -> Unit,
     onMonthReviewOpen: (YearMonth) -> Unit,
 ) {
     val uriHandler = LocalUriHandler.current
     var pendingSearchQuery by remember { mutableStateOf<String?>(null) }
+    var pendingMonthReview by remember { mutableStateOf<MonthReviewIntentExtras?>(null) }
 
     LaunchedEffect(intent, newIntent) {
         val currentIntent = newIntent ?: intent
@@ -103,14 +105,7 @@ internal fun LaunchedIntentHandler(
             intent = currentIntent,
             navController = navController,
             onMonthReview = { review ->
-                uriHandler.openUri(
-                    webMonthReviewUrl(
-                        user = review.userSlug,
-                        month = review.month,
-                        year = review.year,
-                    ),
-                )
-                onMonthReviewOpen(YearMonth.of(review.year, review.month))
+                pendingMonthReview = review
             },
         )
 
@@ -118,6 +113,22 @@ internal fun LaunchedIntentHandler(
             intent = currentIntent,
             navController = navController,
         )
+    }
+
+    // The in-review link needs the user's slurm, which is not loaded yet on a cold start.
+    LaunchedEffect(pendingMonthReview, userLoaded) {
+        val review = pendingMonthReview ?: return@LaunchedEffect
+        if (!userLoaded) return@LaunchedEffect
+
+        pendingMonthReview = null
+        uriHandler.openUri(
+            webMonthReviewUrl(
+                user = review.userSlug,
+                month = review.month,
+                year = review.year,
+            ),
+        )
+        onMonthReviewOpen(YearMonth.of(review.year, review.month))
     }
 
     LaunchedEffect(currentDestination, pendingSearchQuery) {
