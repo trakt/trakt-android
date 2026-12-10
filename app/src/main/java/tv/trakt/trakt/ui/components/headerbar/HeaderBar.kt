@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -51,12 +52,15 @@ import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
 
+private const val DISABLED_FILTERS_ALPHA = 0.4F
+
 @Composable
 internal fun HeaderBar(
     modifier: Modifier = Modifier,
     containerColor: Color = TraktTheme.colors.navigationHeaderContainer,
     containerAlpha: Float = 0.98F,
     showFilters: Boolean = false,
+    filtersEnabled: Boolean = true,
     showSeason: Boolean = false,
     showLogin: Boolean = false,
     showVip: Boolean = false,
@@ -79,6 +83,7 @@ internal fun HeaderBar(
             showLogin = showLogin,
             showVip = showVip,
             showFilters = showFilters,
+            filtersEnabled = filtersEnabled,
             showWhatsNew = showWhatsNew,
             userLoading = userLoading,
             todayContent = todayContent,
@@ -100,6 +105,7 @@ internal fun HeaderBar(
         showLogin = showLogin,
         showVip = showVip,
         showFilters = showFilters,
+        filtersEnabled = filtersEnabled,
         showWhatsNew = showWhatsNew,
         season = state.season.takeIf { showSeason },
         seasonEnabled = seasonEnabled,
@@ -125,6 +131,7 @@ private fun HeaderBar(
     showLogin: Boolean = false,
     showVip: Boolean = false,
     showFilters: Boolean = false,
+    filtersEnabled: Boolean = true,
     showWhatsNew: Boolean = false,
     season: SeasonalTheme? = null,
     seasonEnabled: Boolean = false,
@@ -225,7 +232,9 @@ private fun HeaderBar(
                 if (showFilters) {
                     MediaFilterIcon(
                         active = filter.isActive,
+                        enabled = filtersEnabled,
                         onClick = onFilterClick,
+                        modifier = Modifier.alpha(if (filtersEnabled) 1F else DISABLED_FILTERS_ALPHA),
                     )
                 }
 
