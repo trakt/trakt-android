@@ -12,7 +12,12 @@ import kotlinx.coroutines.flow.map
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.SEASONAL_THEME
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
+import tv.trakt.trakt.common.model.discover.DiscoverSection
+import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.ui.theme.model.SeasonalListParams
+import tv.trakt.trakt.ui.theme.model.SeasonalListRequest
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
+import tv.trakt.trakt.ui.theme.model.toListParams
 
 internal class SeasonalThemeUseCase(
     private val dataStore: DataStore<Preferences>,
@@ -53,6 +58,19 @@ internal class SeasonalThemeUseCase(
 
     suspend fun activeSeason(): SeasonalTheme? {
         return observeActive().first()
+    }
+
+    suspend fun listParams(
+        section: DiscoverSection,
+        filters: GlobalFilter,
+    ): SeasonalListParams {
+        return activeSeason().toListParams(
+            SeasonalListRequest(
+                section = section,
+                filters = filters,
+                today = nowLocalDay(),
+            ),
+        )
     }
 
     suspend fun setEnabled(

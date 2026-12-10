@@ -9,6 +9,7 @@ import tv.trakt.trakt.common.data.remote.ShowsRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.asyncMap
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.discover.DiscoverItem
+import tv.trakt.trakt.common.model.discover.DiscoverSection
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.core.discover.DiscoverConfig.DEFAULT_SECTION_LIMIT
@@ -38,11 +39,13 @@ internal class GetTrendingShowsUseCase(
         skipLocal: Boolean = false,
         filters: GlobalFilter,
     ): ImmutableList<DiscoverItem.ShowItem> {
+        val seasonal = seasonalThemeUseCase.listParams(section = DiscoverSection.Trending, filters = filters)
+
         return remoteSource.getTrending(
             page = page,
             limit = limit,
-            theme = seasonalThemeUseCase.activeSeason()?.remoteValue,
-            filters = filters,
+            theme = seasonal.theme,
+            filters = seasonal.filters,
         )
             .asyncMap {
                 DiscoverItem.ShowItem(

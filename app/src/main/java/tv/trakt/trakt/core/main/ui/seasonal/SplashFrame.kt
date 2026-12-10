@@ -9,20 +9,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
+private val CloseBackdropColor = Color.Black.copy(alpha = 0.55F)
+
 @Composable
 internal fun SplashFrame(
     scrimColor: Color,
-    glowColor: Color,
+    glowColor: Color?,
     animate: Boolean,
     onDismiss: () -> Unit,
-    closeButtonModifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
@@ -32,7 +35,7 @@ internal fun SplashFrame(
             .background(scrimColor)
             .background(
                 Brush.radialGradient(
-                    0F to glowColor.copy(alpha = 0.45F),
+                    0F to (glowColor ?: Color.Transparent).copy(alpha = 0.45F),
                     0.6F to Color.Transparent,
                 ),
             )
@@ -51,7 +54,9 @@ internal fun SplashFrame(
                 .align(Alignment.BottomCenter)
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(bottom = 48.dp)
-                .then(closeButtonModifier),
+                .shadow(elevation = 8.dp, shape = CircleShape)
+                .background(CloseBackdropColor, CircleShape)
+                .padding(6.dp),
         )
     }
 }

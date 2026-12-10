@@ -1,6 +1,7 @@
 package tv.trakt.trakt.core.main.ui.seasonal.newyear
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,74 +12,92 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
-import tv.trakt.trakt.common.ui.theme.colors.Amber700
-import tv.trakt.trakt.core.main.ui.seasonal.Gold300
+import tv.trakt.trakt.common.ui.theme.colors.Blue900
+import tv.trakt.trakt.common.ui.theme.colors.Shade100
+import tv.trakt.trakt.core.main.ui.seasonal.Gold50
 import tv.trakt.trakt.core.main.ui.seasonal.SplashFrame
 import tv.trakt.trakt.core.main.ui.seasonal.SplashGarland
 import tv.trakt.trakt.core.main.ui.seasonal.SplashGreeting
-import tv.trakt.trakt.core.main.ui.seasonal.SplashGround
-import tv.trakt.trakt.core.main.ui.seasonal.SplashGroundSize
+import tv.trakt.trakt.core.main.ui.seasonal.SplashGreetingStyle
+import tv.trakt.trakt.core.main.ui.seasonal.rememberSplashClock
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
+import tv.trakt.trakt.ui.theme.model.upcomingYear
 
-private val ScrimColor = Color(0xFF050406).copy(alpha = 0.95F)
-private val SkylineSize = SplashGroundSize(aspectRatio = 1280F / 260F, maxHeight = 260.dp)
+private val GreetingStyle = SplashGreetingStyle(
+    textColor = Shade100.copy(alpha = 0.85F),
+    signoffLetterSpacing = 0.28.em,
+)
 
 @Composable
 internal fun NewYearSplash(
     animate: Boolean,
     onDismiss: () -> Unit,
 ) {
-    val year = remember { SeasonalTheme.NewYear.seasonYear(nowLocalDay()) + 1 }
+    val year = remember { SeasonalTheme.NewYear.upcomingYear(nowLocalDay()) }
+    val clock = rememberSplashClock(animate)
 
     SplashFrame(
-        scrimColor = ScrimColor,
-        glowColor = Amber700,
+        scrimColor = Blue900,
+        glowColor = null,
         animate = animate,
         onDismiss = onDismiss,
     ) {
-        if (animate) {
-            NewYearParticles(modifier = Modifier.fillMaxSize())
-        }
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val titleSize = remember(maxWidth, maxHeight) { NewYearTitleSize.of(width = maxWidth, height = maxHeight) }
+            val medallionSize = medallionSize(maxHeight)
 
-        SplashGround(
-            image = R.drawable.img_new_year_skyline,
-            size = SkylineSize,
-            animate = animate,
-            modifier = Modifier.align(Alignment.BottomCenter),
-        )
+            NewYearSky(clock = clock)
 
-        SplashGarland(
-            image = R.drawable.img_new_year_bunting,
-            height = 72.dp,
-            animate = animate,
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .windowInsetsPadding(WindowInsets.statusBars),
-        )
+            if (animate) {
+                NewYearParticles(modifier = Modifier.fillMaxSize())
+            }
 
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(32.dp),
-            modifier = Modifier
-                .padding(horizontal = 24.dp)
-                .padding(top = 72.dp, bottom = 120.dp),
-        ) {
-            NewYearHero(animate = animate)
-            SplashGreeting(
+            SplashGarland(
+                image = R.drawable.img_new_year_bunting,
+                height = 72.dp,
                 animate = animate,
-                text = stringResource(R.string.text_seasonal_greeting_new_year),
-                signoffColor = Gold300,
-            ) { intro ->
-                NewYearTitle(
-                    year = year,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .windowInsetsPadding(WindowInsets.statusBars),
+            )
+
+            NewYearSkyline(
+                height = skylineHeight(maxHeight),
+                clock = clock,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(minOf(32.dp, maxHeight * 0.035F)),
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(horizontal = 24.dp)
+                    .padding(bottom = minOf(120.dp, maxHeight * 0.16F)),
+            ) {
+                NewYearMedallion(
+                    size = medallionSize,
                     animate = animate,
-                    intro = intro,
+                    clock = clock,
                 )
+                SplashGreeting(
+                    animate = animate,
+                    text = stringResource(R.string.text_seasonal_greeting_new_year),
+                    signoffColor = Gold50,
+                    style = GreetingStyle,
+                ) { intro ->
+                    NewYearTitle(
+                        year = year,
+                        size = titleSize,
+                        clock = clock,
+                        intro = intro,
+                    )
+                }
             }
         }
     }

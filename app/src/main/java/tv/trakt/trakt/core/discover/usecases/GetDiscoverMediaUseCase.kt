@@ -49,20 +49,25 @@ internal class GetDiscoverMediaUseCase(
         if (section == Recommended) {
             return getRecommendedMedia(page = page, limit = limit, skipLocal = skipLocal, filters = filters)
         }
-        val theme = seasonalThemeUseCase.activeSeason()?.remoteValue
+        val seasonal = seasonalThemeUseCase.listParams(section = section, filters = filters)
         val items = when (section) {
             Trending -> {
-                remoteSource.getTrending(page = page, limit = limit, filters = filters, theme = theme)
+                remoteSource.getTrending(page = page, limit = limit, filters = seasonal.filters, theme = seasonal.theme)
                     .mapNotNull { DiscoverItem.fromDto(it) }
             }
 
             Popular -> {
-                remoteSource.getPopular(page = page, limit = limit, filters = filters, theme = theme)
+                remoteSource.getPopular(page = page, limit = limit, filters = seasonal.filters, theme = seasonal.theme)
                     .mapIndexed { index, dto -> DiscoverItem.fromDto(dto = dto, rank = index + 1) }
             }
 
             Anticipated -> {
-                remoteSource.getAnticipated(page = page, limit = limit, filters = filters, theme = theme)
+                remoteSource.getAnticipated(
+                    page = page,
+                    limit = limit,
+                    filters = seasonal.filters,
+                    theme = seasonal.theme,
+                )
                     .mapNotNull { DiscoverItem.fromDto(it) }
             }
 

@@ -9,6 +9,7 @@ import tv.trakt.trakt.common.data.remote.MoviesRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.asyncMap
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.discover.DiscoverItem
+import tv.trakt.trakt.common.model.discover.DiscoverSection
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.core.discover.DiscoverConfig
@@ -37,11 +38,13 @@ internal class GetPopularMoviesUseCase(
         skipLocal: Boolean = false,
         filters: GlobalFilter,
     ): ImmutableList<DiscoverItem.MovieItem> {
+        val seasonal = seasonalThemeUseCase.listParams(section = DiscoverSection.Popular, filters = filters)
+
         return remoteSource.getPopular(
             page = page,
             limit = limit,
-            theme = seasonalThemeUseCase.activeSeason()?.remoteValue,
-            filters = filters,
+            theme = seasonal.theme,
+            filters = seasonal.filters,
         )
             .mapIndexed { index, movieDto ->
                 DiscoverItem.MovieItem(

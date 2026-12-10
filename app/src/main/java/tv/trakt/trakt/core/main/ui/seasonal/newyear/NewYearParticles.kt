@@ -24,10 +24,9 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.random.Random
 
-private const val SPARK_COUNT = 36
-private const val BURST_LIFE = 90F
-private const val GRAVITY = 0.035F
-private const val DRAG = 0.975F
+private const val MIDNIGHT_FRAMES = 150F
+private const val LAUNCH_SPREAD_FRAMES = 150F
+private const val RELAUNCH_SPREAD_FRAMES = 102F
 
 private val ConfettiColors = listOf(Amber200, Amber300, Amber400, Shade10)
 private val FireworkColors = listOf(Amber200, Amber300, Gold200, Shade10)
@@ -46,22 +45,15 @@ private class Confetti(
     val color: Color,
 )
 
-private class Spark(
-    var x: Float,
-    var y: Float,
-    var vx: Float,
-    var vy: Float,
-)
-
 private class Firework(
     val x: Float,
     var y: Float,
     val targetY: Float,
     var speed: Float,
     var delay: Float,
-    var sparks: List<Spark>,
-    var life: Float,
+    val power: Float,
     val color: Color,
+    var burst: FireworkBurst? = null,
 )
 
 private object ConfettiPainter : SplashParticlePainter<Confetti> {
@@ -114,18 +106,21 @@ private object ConfettiPainter : SplashParticlePainter<Confetti> {
 }
 
 private object FireworkPainter : SplashParticlePainter<Firework> {
-    override val areaPerParticle = 160_000F
-    override val maxCount = 6
+    override val areaPerParticle = 180_000F
+    override val maxCount = 5
 
     override fun DrawScope.create(initial: Boolean): Firework {
+        val delay = when {
+            initial -> MIDNIGHT_FRAMES + Random.nextFloat() * LAUNCH_SPREAD_FRAMES
+            else -> Random.nextFloat() * RELAUNCH_SPREAD_FRAMES
+        }
         return Firework(
             x = size.width * (Random.nextFloat() * 0.8F + 0.1F),
             y = size.height,
-            targetY = size.height * (Random.nextFloat() * 0.35F + 0.1F),
-            speed = (Random.nextFloat() * 2 + 6) * density,
-            delay = Random.nextFloat() * if (initial) 160 else 90,
-            sparks = emptyList(),
-            life = BURST_LIFE,
+            targetY = size.height * (Random.nextFloat() * 0.32F + 0.08F),
+            speed = (Random.nextFloat() * 2 + 6.5F) * density,
+            delay = delay,
+            power = if (Random.nextFloat() < 0.3F) 3 + Random.nextFloat() * 0.6F else 1.8F + Random.nextFloat(),
             color = FireworkColors.random(),
         )
     }
@@ -140,81 +135,34 @@ private object FireworkPainter : SplashParticlePainter<Firework> {
                 return true
             }
 
-            if (sparks.isEmpty() && y > targetY) {
-                y -= speed * step
-                speed = (speed * 0.985F.pow(step)).coerceAtLeast(2.4F * density)
-                if (y <= targetY) {
-                    sparks = burst(x = x, y = y, density = density)
-                }
-                return true
-            }
+            burst?.let { return it.step(step) }
 
-            val drag = DRAG.pow(step)
-            sparks.forEach { spark ->
-                spark.vx *= drag
-                spark.vy = spark.vy * drag + GRAVITY * density * step
-                spark.x += spark.vx * step
-                spark.y += spark.vy * step
+            y -= speed * step
+            speed = (speed * 0.985F.pow(step)).coerceAtLeast(2.4F * density)
+            if (y <= targetY) {
+                burst = FireworkBurst(center = Offset(x, y), power = power, color = color, density = density)
             }
-            life -= step
-            return life > 0
+            return true
         }
     }
 
     override fun DrawScope.draw(particle: Firework) {
         if (particle.delay > 0) return
 
-        if (particle.sparks.isEmpty()) {
-            drawLine(
-                color = particle.color,
-                start = Offset(particle.x, particle.y),
-                end = Offset(particle.x, particle.y + particle.speed * 4),
-                strokeWidth = 2 * density,
-                cap = StrokeCap.Round,
-                alpha = 0.9F,
-                blendMode = BlendMode.Plus,
-            )
+        val burst = particle.burst
+        if (burst != null) {
+            with(burst) { draw() }
             return
         }
 
-        val fade = (particle.life / BURST_LIFE).coerceIn(0F, 1F)
-        particle.sparks.forEach { spark ->
-            drawLine(
-                color = particle.color,
-                start = Offset(spark.x, spark.y),
-                end = Offset(spark.x - spark.vx * 3, spark.y - spark.vy * 3),
-                strokeWidth = 1.6F * density,
-                cap = StrokeCap.Round,
-                alpha = fade,
-                blendMode = BlendMode.Plus,
-            )
-        }
-
-        if (fade > 0.85F) {
-            drawCircle(
-                color = particle.color,
-                radius = 18 * density,
-                center = Offset(particle.x, particle.y),
-                alpha = (fade - 0.85F) / 0.15F,
-                blendMode = BlendMode.Plus,
-            )
-        }
-    }
-}
-
-private fun burst(
-    x: Float,
-    y: Float,
-    density: Float,
-): List<Spark> {
-    return List(SPARK_COUNT) { index ->
-        val angle = index.toFloat() / SPARK_COUNT * 2 * PI.toFloat()
-        val power = (Random.nextFloat() * 1.2F + 2) * density
-        Spark(
-            x = x,
-            y = y,
-            vx = cos(angle) * power,
-            vy = sin(angle) * power,
+        drawLine(
+            color = particle.color,
+            start = Offset(particle.x, particle.y),
+            end = Offset(particle.x, particle.y + particle.speed * 7),
+            strokeWidth = 1.4F * density,
+            cap = StrokeCap.Round,
+            alpha = 0.6F,
+            blendMode = BlendMode.Plus,
         )
     }
 }
