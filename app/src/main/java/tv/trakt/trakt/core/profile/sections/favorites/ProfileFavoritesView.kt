@@ -8,10 +8,10 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -29,8 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -64,6 +62,8 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
+
+private val ChipRowGap = 3.75.dp
 
 @Composable
 internal fun ProfileFavoritesView(
@@ -161,9 +161,6 @@ internal fun ProfileFavoritesContent(
         )
 
         if (state.collapsed != true) {
-            val density = LocalDensity.current
-            var loadingHeight by remember { mutableStateOf(0.dp) }
-
             Crossfade(
                 targetState = state.loading,
                 animationSpec = tween(200),
@@ -173,9 +170,6 @@ internal fun ProfileFavoritesContent(
                         ContentLoadingList(
                             visible = loading.isLoading,
                             contentPadding = contentPadding,
-                            modifier = Modifier
-                                .onSizeChanged { loadingHeight = with(density) { it.height.toDp() } }
-                                .padding(bottom = 3.75.dp),
                         )
                     }
 
@@ -199,9 +193,7 @@ internal fun ProfileFavoritesContent(
                             state.items?.isEmpty() == true -> {
                                 ContentEmptyView(
                                     onShowsClick = onShowsClick,
-                                    modifier = Modifier
-                                        .heightIn(min = loadingHeight)
-                                        .padding(contentPadding),
+                                    modifier = Modifier.padding(contentPadding),
                                 )
                             }
 
@@ -241,6 +233,7 @@ private fun ContentLoadingList(
         items(count = 12) {
             Column(
                 verticalArrangement = spacedBy(6.dp),
+                modifier = Modifier.padding(bottom = ChipRowGap),
             ) {
                 FavoritesYearLabel(year = null)
                 VerticalMediaSkeletonCard(chipRatio = 0.66F)
@@ -336,14 +329,29 @@ private fun ContentEmptyView(
         }
     }
 
-    HomeEmptyView(
-        text = stringResource(R.string.text_cta_favorites),
-        buttonText = stringResource(R.string.link_text_discover_shows),
-        backgroundImageUrl = imageUrls.getOrNull(0),
-        backgroundImage = if (imageUrls.getOrNull(0) == null) R.drawable.ic_splash_background else null,
-        onClick = onShowsClick,
-        modifier = modifier,
-    )
+    Column(
+        verticalArrangement = spacedBy(6.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(bottom = ChipRowGap),
+    ) {
+        FavoritesYearLabel(year = null)
+        Box(modifier = Modifier.fillMaxWidth()) {
+            VerticalMediaSkeletonCard(
+                chipRatio = 0.66F,
+                shimmer = false,
+                modifier = Modifier.alpha(0F),
+            )
+            HomeEmptyView(
+                text = stringResource(R.string.text_cta_favorites),
+                buttonText = stringResource(R.string.link_text_discover_shows),
+                backgroundImageUrl = imageUrls.getOrNull(0),
+                backgroundImage = if (imageUrls.getOrNull(0) == null) R.drawable.ic_splash_background else null,
+                onClick = onShowsClick,
+                modifier = Modifier.matchParentSize(),
+            )
+        }
+    }
 }
 
 // Previews
