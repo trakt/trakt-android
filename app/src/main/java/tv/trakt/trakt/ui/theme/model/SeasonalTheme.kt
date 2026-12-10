@@ -41,7 +41,7 @@ internal enum class SeasonalTheme(
     ),
     NewYear(
         remoteValue = "new-year",
-        icon = R.drawable.ic_sparkles,
+        icon = R.drawable.ic_new_year,
         streakFlameMedium = R.drawable.ic_flame_2_new_year,
         streakFlameLarge = R.drawable.ic_flame_3_new_year,
         darkColors = NewYearDarkColors,
