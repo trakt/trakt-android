@@ -29,6 +29,7 @@ import tv.trakt.trakt.common.model.calendar.CalendarItem
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.calendar.ui.context.CalendarEpisodeContextView
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
+import tv.trakt.trakt.core.offline.toActionErrorMessage
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -109,8 +110,8 @@ internal fun CalendarEpisodeContextSheet(
                     onDataChange()
                     dismissWithMessage(localRes.getString(R.string.text_info_show_dropped))
                 },
-                onError = {
-                    dismissWithMessage(localRes.getString(R.string.error_text_unexpected_error_short))
+                onError = { error ->
+                    dismissWithMessage(error.toActionErrorMessage(localRes))
                 },
                 modifier = Modifier
                     .padding(bottom = 24.dp)

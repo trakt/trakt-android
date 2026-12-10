@@ -48,7 +48,7 @@ internal fun UpNextItemContextView(
     modifier: Modifier = Modifier,
     onAddWatched: (UpNextItem) -> Unit,
     onDropped: (UpNextItem) -> Unit,
-    onError: () -> Unit,
+    onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -62,9 +62,7 @@ internal fun UpNextItemContextView(
     }
 
     LaunchedEffect(state.error) {
-        if (state.error != null) {
-            onError()
-        }
+        state.error?.let { onError(it) }
     }
 
     UpNextItemContextViewContent(

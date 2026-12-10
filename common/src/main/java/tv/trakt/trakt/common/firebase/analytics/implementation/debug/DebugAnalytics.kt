@@ -193,6 +193,17 @@ internal class DebugAnalytics(
         Timber.d("logReportOpen: type=%s", type)
     }
 
+    override fun logOfflineQueued(type: String) {
+        Timber.d("logOfflineQueued: type=%s", type)
+    }
+
+    override fun logOfflineReplayed(
+        type: String,
+        outcome: String,
+    ) {
+        Timber.d("logOfflineReplayed: type=%s, outcome=%s", type, outcome)
+    }
+
     override fun logSpoilerReveal(type: String) {
         Timber.d("logSpoilerReveal: type=%s", type)
     }

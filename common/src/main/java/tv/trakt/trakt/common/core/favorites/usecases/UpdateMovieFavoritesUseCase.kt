@@ -12,12 +12,12 @@ import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.TraktId
 
-class UpdateMovieFavoritesUseCase(
+open class UpdateMovieFavoritesUseCase(
     private val remoteSource: MoviesSyncRemoteSource,
     private val userFavoritesLocalSource: UserFavoritesLocalSource,
     private val dataChanges: DataChanges,
 ) {
-    suspend fun addToFavorites(
+    open suspend fun addToFavorites(
         movie: Movie,
         origin: ChangeOrigin? = null,
     ) {
@@ -41,7 +41,7 @@ class UpdateMovieFavoritesUseCase(
         dataChanges.notify(Kind.Favorites, origin = origin)
     }
 
-    suspend fun removeFromFavorites(
+    open suspend fun removeFromFavorites(
         movieId: TraktId,
         origin: ChangeOrigin? = null,
     ) {

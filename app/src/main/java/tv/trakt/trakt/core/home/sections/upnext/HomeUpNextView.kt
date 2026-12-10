@@ -55,6 +55,7 @@ import tv.trakt.trakt.core.home.sections.upnext.features.context.sheets.UpNextIt
 import tv.trakt.trakt.core.home.sections.upnext.ui.HomeUpNextMovieView
 import tv.trakt.trakt.core.home.sections.upnext.ui.HomeUpNextShowView
 import tv.trakt.trakt.core.home.views.HomeEmptyView
+import tv.trakt.trakt.core.offline.model.OfflineQueuedException
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.dateselection.DateSelectionSheet
@@ -235,7 +236,7 @@ internal fun HomeUpNextContent(
 
                     Done -> {
                         when {
-                            state.error != null -> {
+                            state.error != null && state.error !is OfflineQueuedException -> {
                                 Text(
                                     text =
                                         "${

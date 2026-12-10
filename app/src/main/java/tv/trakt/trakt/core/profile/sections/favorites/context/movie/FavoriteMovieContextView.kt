@@ -53,7 +53,7 @@ internal fun FavoriteMovieContextView(
     onRemovedFromFavorites: () -> Unit,
     onAddWatched: () -> Unit,
     onRemoveWatched: () -> Unit,
-    onError: () -> Unit,
+    onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -76,9 +76,7 @@ internal fun FavoriteMovieContextView(
     }
 
     LaunchedEffect(state.error) {
-        if (state.error != null) {
-            onError()
-        }
+        state.error?.let { onError(it) }
     }
 
     FavoriteMovieContextViewContent(

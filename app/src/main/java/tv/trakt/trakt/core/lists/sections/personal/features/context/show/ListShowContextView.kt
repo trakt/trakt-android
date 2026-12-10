@@ -63,7 +63,7 @@ internal fun ListShowContextView(
     onRemoveWatched: (Show) -> Unit,
     onRemoveWatchlist: (Show) -> Unit,
     onRemoveList: (Show) -> Unit,
-    onError: () -> Unit,
+    onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -100,9 +100,7 @@ internal fun ListShowContextView(
     }
 
     LaunchedEffect(state.error) {
-        if (state.error != null) {
-            onError()
-        }
+        state.error?.let { onError(it) }
     }
 
     ListShowContextViewContent(

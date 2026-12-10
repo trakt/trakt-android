@@ -60,7 +60,7 @@ internal fun MovieContextView(
     onListsClick: () -> Unit,
     onMixtapeClick: (() -> Unit)? = null,
     onCheckIn: () -> Unit,
-    onError: () -> Unit,
+    onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -96,9 +96,7 @@ internal fun MovieContextView(
     }
 
     LaunchedEffect(state.error) {
-        if (state.error != null) {
-            onError()
-        }
+        state.error?.let { onError(it) }
     }
 
     MovieContextViewContent(

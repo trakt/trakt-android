@@ -27,6 +27,8 @@ import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.toTraktId
+import tv.trakt.trakt.core.offline.OfflineActionsExecutor
+import tv.trakt.trakt.core.offline.model.OfflineAction
 import tv.trakt.trakt.core.ratings.rateprompt.RatePromptManager
 import java.io.IOException
 import java.util.concurrent.TimeUnit.SECONDS
@@ -44,6 +46,7 @@ internal class PostRatingWorker(
     val loadUserRatingUseCase: LoadUserRatingsUseCase,
     val dataChanges: DataChanges,
     val ratePromptManager: RatePromptManager,
+    val offlineActions: OfflineActionsExecutor,
     val errorsManager: GlobalErrorsManager,
     val analytics: Analytics,
 ) : CoroutineWorker(appContext, workerParams) {
@@ -105,8 +108,8 @@ internal class PostRatingWorker(
         }
 
         if (!applicationContext.isOnline()) {
-            Timber.d("No connection, cannot post rating")
-            return failPosting(IOException("No network connection"))
+            Timber.d("No connection, queueing rating")
+            return queuePosting(mediaId.toTraktId(), mediaType, ratingValue)
         }
 
         try {
@@ -120,6 +123,10 @@ internal class PostRatingWorker(
         } catch (error: Exception) {
             if (error is CancellationException) {
                 return Result.failure()
+            }
+            if (error is IOException) {
+                Timber.d(error, "Request failed without a response, queueing rating")
+                return queuePosting(mediaId.toTraktId(), mediaType, ratingValue)
             }
             Timber.recordError(error)
 
@@ -165,6 +172,23 @@ internal class PostRatingWorker(
         // The local ratings were never updated, so a refresh reverts optimistic UI updates.
         dataChanges.notify(Kind.Ratings)
         errorsManager.tryEmit(PostRatingException(error))
+        return Result.failure()
+    }
+
+    private suspend fun queuePosting(
+        mediaId: TraktId,
+        mediaType: MediaType,
+        rating: Int,
+    ): Result {
+        offlineActions.enqueue(
+            OfflineAction.PostRating(
+                mediaType = mediaType,
+                mediaId = mediaId,
+                rating = rating,
+            ),
+        )
+        // The local ratings were never updated, so a refresh reverts optimistic UI updates.
+        dataChanges.notify(Kind.Ratings)
         return Result.failure()
     }
 

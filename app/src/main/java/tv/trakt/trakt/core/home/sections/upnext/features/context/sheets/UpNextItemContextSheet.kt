@@ -29,6 +29,7 @@ import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.NoteType
 import tv.trakt.trakt.core.home.sections.upnext.features.context.UpNextItemContextView
 import tv.trakt.trakt.core.notes.ui.AddNoteSheet
+import tv.trakt.trakt.core.offline.toActionErrorMessage
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -97,7 +98,7 @@ internal fun UpNextItemContextSheet(
                         }
                     }
                 },
-                onError = {
+                onError = { error ->
                     sheetScope.run {
                         launch { state.hide() }
                             .invokeOnCompletion {
@@ -105,11 +106,10 @@ internal fun UpNextItemContextSheet(
                                     onDismiss()
                                 }
                             }
+                        val message = error.toActionErrorMessage(localRes) ?: return@run
                         launch {
                             val job = sheetScope.launch {
-                                localSnack.showSnackbar(
-                                    localRes.getString(R.string.error_text_unexpected_error_short),
-                                )
+                                localSnack.showSnackbar(message)
                             }
                             delay(ShortSnackDuration)
                             job.cancel()

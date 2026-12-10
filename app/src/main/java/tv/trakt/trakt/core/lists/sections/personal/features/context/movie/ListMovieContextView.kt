@@ -59,7 +59,7 @@ internal fun ListMovieContextView(
     onRemoveWatchlist: (Movie) -> Unit,
     onRemoveList: (Movie) -> Unit,
     onCheckIn: () -> Unit,
-    onError: () -> Unit,
+    onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -97,9 +97,7 @@ internal fun ListMovieContextView(
     }
 
     LaunchedEffect(state.error) {
-        if (state.error != null) {
-            onError()
-        }
+        state.error?.let { onError(it) }
     }
 
     ListMovieContextViewContent(

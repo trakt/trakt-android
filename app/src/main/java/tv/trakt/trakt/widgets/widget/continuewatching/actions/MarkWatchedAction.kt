@@ -2,6 +2,7 @@ package tv.trakt.trakt.widgets.widget.continuewatching.actions
 
 import android.content.Context
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.glance.GlanceId
 import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
@@ -12,6 +13,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import timber.log.Timber
 import tv.trakt.trakt.common.model.toTraktId
+import tv.trakt.trakt.core.offline.model.OfflineQueuedException
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.widgets.widget.continuewatching.ContinueWatchingWidget
 import tv.trakt.trakt.widgets.widget.continuewatching.data.ContinueWatchingWidgetDataSource
@@ -45,9 +47,11 @@ internal class MarkWatchedAction :
             addToHistoryUseCase.addToHistory(episodeId = episodeId.toTraktId())
         } catch (error: CancellationException) {
             throw error
+        } catch (error: OfflineQueuedException) {
+            showMessage(context, R.string.text_offline_queued_message)
         } catch (error: Exception) {
             Timber.w(error, "Failed to mark episode %d as watched from the widget", episodeId)
-            showError(context)
+            showMessage(context, R.string.error_text_unexpected_error_short)
         } finally {
             dataSource.setPendingItem(null)
             widget.update(context, glanceId)
@@ -55,12 +59,15 @@ internal class MarkWatchedAction :
     }
 
     // The widget has no snackbar host, so a failure surfaces the same way a launcher error would.
-    private suspend fun showError(context: Context) {
+    private suspend fun showMessage(
+        context: Context,
+        @StringRes messageRes: Int,
+    ) {
         withContext(Dispatchers.Main) {
             Toast
                 .makeText(
                     context,
-                    R.string.error_text_unexpected_error_short,
+                    messageRes,
                     Toast.LENGTH_SHORT,
                 )
                 .show()

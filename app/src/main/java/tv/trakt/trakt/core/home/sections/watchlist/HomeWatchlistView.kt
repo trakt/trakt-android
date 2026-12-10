@@ -70,6 +70,7 @@ import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.core.home.views.HomeEmptyView
 import tv.trakt.trakt.core.lists.sections.watchlist.features.context.movies.sheets.WatchlistMovieSheet
 import tv.trakt.trakt.core.lists.sections.watchlist.features.context.shows.sheets.WatchlistShowSheet
+import tv.trakt.trakt.core.offline.model.OfflineQueuedException
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.dateselection.DateSelectionSheet
@@ -282,7 +283,7 @@ internal fun HomeWatchlistContent(
 
                     Done -> {
                         when {
-                            state.error != null -> {
+                            state.error != null && state.error !is OfflineQueuedException -> {
                                 Text(
                                     text =
                                         "${

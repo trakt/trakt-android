@@ -102,6 +102,7 @@ internal val ratingsModule = module {
             loadUserRatingUseCase = get(),
             dataChanges = get(),
             ratePromptManager = get(),
+            offlineActions = get(),
             errorsManager = get(),
             analytics = get(),
         )

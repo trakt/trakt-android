@@ -26,6 +26,7 @@ import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.lists.sections.watchlist.features.context.movies.WatchlistMovieContextView
+import tv.trakt.trakt.core.offline.toActionErrorMessage
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -122,7 +123,7 @@ internal fun WatchlistMovieSheet(
                             }
                         }
                 },
-                onError = {
+                onError = { error ->
                     sheetScope.run {
                         launch { state.hide() }
                             .invokeOnCompletion {
@@ -130,11 +131,10 @@ internal fun WatchlistMovieSheet(
                                     onDismiss()
                                 }
                             }
+                        val message = error.toActionErrorMessage(localRes) ?: return@run
                         launch {
                             val job = sheetScope.launch {
-                                localSnack.showSnackbar(
-                                    localRes.getString(R.string.error_text_unexpected_error_short),
-                                )
+                                localSnack.showSnackbar(message)
                             }
                             delay(ShortSnackDuration)
                             job.cancel()

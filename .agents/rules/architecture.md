@@ -243,6 +243,20 @@ Rules:
 - Provide `ForegroundInfo` only when user actively waiting (manual pull-to-refresh chained through WorkManager).
 - Sync entry points (which Workers to enqueue when) live in `common/.../sync/` or `app/.../sync/`. Composables / ViewModels don't enqueue work directly — call `SyncTrigger` collaborator.
 
+## Offline tracking actions (phone)
+
+History, watchlist, favorites and rating writes made without a connection are saved and replayed
+on reconnect (`app/.../core/offline/`).
+
+- A new tracking write wraps its remote call in `OfflineActionsExecutor.execute(action) { ... }`,
+  adds an `OfflineAction` variant and its branch in `ReplayOfflineActionUseCase`.
+- A queued write throws `OfflineQueuedException`. The caller leaves its state untouched and does
+  not render it as an error (`toActionErrorMessage` returns null for it). The "saved offline"
+  snackbar is shown once, app-wide, through `GlobalErrorsManager`.
+- `OfflineSyncWorker` replays in order. A network error keeps the queue, a server rejection drops
+  the action and `OfflineSyncNotifier` reports it.
+- Check-in is never queued.
+
 ## Adaptive layouts
 
 Phone + tablet + Android TV — three form factors share most code. Lean on Material 3 Adaptive (`androidx.compose.material3.adaptive`) and `WindowSizeClass`:
