@@ -32,6 +32,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.Firebase
+import com.google.firebase.crashlytics.CustomKeysAndValues
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
@@ -273,9 +274,9 @@ internal class MainActivity : AppCompatActivity() {
         openAuthorization()
     }
 
-    private fun openAuthorization(allowHttpsRedirect: Boolean = true) {
+    private fun openAuthorization(allowAuthTab: Boolean = true) {
         lifecycleScope.launch {
-            val redirectUri = authRedirectUri(allowHttpsRedirect)
+            val redirectUri = authRedirectUri()
             val forceLogin = authPreferences.data.first()[forceLoginKey] == true
             val codeVerifier = Pkce.generateCodeVerifier()
             authPreferences.edit { it[codeVerifierKey] = codeVerifier }
@@ -286,13 +287,14 @@ internal class MainActivity : AppCompatActivity() {
                     forceLogin = forceLogin,
                 ).toUri(),
                 redirectUri = redirectUri,
+                allowAuthTab = allowAuthTab,
             )
         }
     }
 
-    private fun authRedirectUri(allowHttpsRedirect: Boolean): String {
+    private fun authRedirectUri(): String {
         return when {
-            allowHttpsRedirect && Firebase.remoteConfig.getBoolean(MOBILE_HTTPS_AUTH_CALLBACK_ENABLED) -> {
+            Firebase.remoteConfig.getBoolean(MOBILE_HTTPS_AUTH_CALLBACK_ENABLED) -> {
                 OAUTH_HTTPS_REDIRECT_URI
             }
             else -> {
@@ -312,7 +314,14 @@ internal class MainActivity : AppCompatActivity() {
             AuthTabIntent.RESULT_VERIFICATION_TIMED_OUT,
             -> {
                 Timber.w("Auth Tab could not verify the https redirect (%d), retrying", result.resultCode)
-                openAuthorization(allowHttpsRedirect = false)
+                Timber.recordError(
+                    error = IllegalStateException("Auth Tab could not verify the https redirect"),
+                    keysValues = CustomKeysAndValues.Builder()
+                        .putInt("auth_tab_result", result.resultCode)
+                        .putString("auth_tab_browser", authBrowser.browserPackage.orEmpty())
+                        .build(),
+                )
+                openAuthorization(allowAuthTab = false)
             }
             else -> {
                 Timber.d("Auth Tab closed without a redirect (%d)", result.resultCode)

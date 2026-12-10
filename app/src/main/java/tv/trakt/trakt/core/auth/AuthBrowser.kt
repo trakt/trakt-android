@@ -29,22 +29,24 @@ internal class AuthBrowser(
         onAuthTabResult,
     )
 
-    private val browserPackage: String?
+    val browserPackage: String?
         get() = CustomTabsClient.getPackageName(activity, null)
 
     fun open(
         url: Uri,
         redirectUri: String,
+        allowAuthTab: Boolean = true,
     ) {
         val browser = browserPackage
+        val useAuthTab = allowAuthTab && browser != null && CustomTabsClient.isAuthTabSupported(activity, browser)
         when {
             browser == null -> openBrowser(url)
-            CustomTabsClient.isAuthTabSupported(activity, browser) -> openAuthTab(browser, url, redirectUri)
+            useAuthTab -> openAuthTab(browser, url, redirectUri)
             else -> openCustomTab(browser, url)
         }.also {
             val option = when {
                 browser == null -> "Browser"
-                CustomTabsClient.isAuthTabSupported(activity, browser) -> "Auth Tab"
+                useAuthTab -> "Auth Tab"
                 else -> "Custom Tab"
             }
             Timber.d("AuthBrowser: Opening %s for URL: %s", option, url)
