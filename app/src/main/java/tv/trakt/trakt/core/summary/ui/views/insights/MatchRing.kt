@@ -156,7 +156,7 @@ private fun Preview() {
                 horizontalArrangement = spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                listOf(95, 75, 50, 20, null).forEach { score ->
+                listOf(95, 75, 50, 20, 5, null).forEach { score ->
                     MatchRing(score = score, kind = MediaMatch.Kind.Match, avatarUrl = null)
                 }
             }
