@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Условия за ползване</string>
   <string name="link_text_view_profile">Виж профила</string>
   <string name="link_text_vip_list_upsell">Вземи VIP, за да добавиш повече списъци.</string>
+  <string name="link_text_web_app">Web app</string>
   <string name="list_placeholder_comments">Все още няма рецензии.</string>
   <string name="list_placeholder_comments_language">Все още няма %s ревюта.</string>
   <string name="list_placeholder_dropped_shows">Нямате изоставени сериали.</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Общност</string>
   <string name="text_footer_category_legal">Правни</string>
   <string name="text_footer_category_platform">Платформа</string>
+  <string name="text_footer_get_the_apps">Вземете приложенията</string>
   <string name="text_free">Безплатно</string>
   <string name="text_game_best">Най-добро %s</string>
   <string name="text_game_hint_swipe">Плъзнете нагоре за по-високо, надолу за по-ниско</string>

@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Condiciones de uso</string>
   <string name="link_text_view_profile">Ver perfil</string>
   <string name="link_text_vip_list_upsell">Hazte VIP para añadir más listas.</string>
+  <string name="link_text_web_app">App web</string>
   <string name="list_placeholder_comments">Aún no hay reseñas.</string>
   <string name="list_placeholder_comments_language">Aún no hay reseñas en %s.</string>
   <string name="list_placeholder_dropped_shows">No has abandonado ninguna serie.</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Comunidad</string>
   <string name="text_footer_category_legal">Legal</string>
   <string name="text_footer_category_platform">Plataforma</string>
+  <string name="text_footer_get_the_apps">Obtén las apps</string>
   <string name="text_free">Gratis</string>
   <string name="text_game_best">Mejor %s</string>
   <string name="text_game_hint_swipe">Desliza hacia arriba para más alto, hacia abajo para más bajo</string>

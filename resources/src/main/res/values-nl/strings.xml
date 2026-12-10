@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Gebruiksvoorwaarden</string>
   <string name="link_text_view_profile">Bekijk profiel</string>
   <string name="link_text_vip_list_upsell">Word VIP om meer lijsten toe te voegen.</string>
+  <string name="link_text_web_app">Web app</string>
   <string name="list_placeholder_comments">Nog geen recensies.</string>
   <string name="list_placeholder_comments_language">Nog geen %s recensies.</string>
   <string name="list_placeholder_dropped_shows">Je hebt geen series laten vallen.</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Community</string>
   <string name="text_footer_category_legal">Juridisch</string>
   <string name="text_footer_category_platform">Platform</string>
+  <string name="text_footer_get_the_apps">Download de apps</string>
   <string name="text_free">Gratis</string>
   <string name="text_game_best">Beste %s</string>
   <string name="text_game_hint_swipe">Veeg omhoog voor hoger, omlaag voor lager</string>

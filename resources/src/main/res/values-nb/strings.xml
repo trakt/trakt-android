@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Bruksvilkår</string>
   <string name="link_text_view_profile">Vis profil</string>
   <string name="link_text_vip_list_upsell">Få VIP for å legge til flere lister.</string>
+  <string name="link_text_web_app">Nettapp</string>
   <string name="list_placeholder_comments">Ingen anmeldelser ennå.</string>
   <string name="list_placeholder_comments_language">Ingen %s-anmeldelser ennå.</string>
   <string name="list_placeholder_dropped_shows">Du har ikke droppet noen serier.</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Fellesskap</string>
   <string name="text_footer_category_legal">Juridisk</string>
   <string name="text_footer_category_platform">Plattform</string>
+  <string name="text_footer_get_the_apps">Hent appene</string>
   <string name="text_free">Gratis</string>
   <string name="text_game_best">Beste %s</string>
   <string name="text_game_hint_swipe">Sveip opp for høyere, ned for lavere</string>

@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Användarvillkor</string>
   <string name="link_text_view_profile">Visa profil</string>
   <string name="link_text_vip_list_upsell">Skaffa VIP för fler listor.</string>
+  <string name="link_text_web_app">Webbapp</string>
   <string name="list_placeholder_comments">Inga recensioner ännu.</string>
   <string name="list_placeholder_comments_language">Inga %s-recensioner än.</string>
   <string name="list_placeholder_dropped_shows">Du har inte avbrutit några serier.</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Community</string>
   <string name="text_footer_category_legal">Juridiskt</string>
   <string name="text_footer_category_platform">Plattform</string>
+  <string name="text_footer_get_the_apps">Hämta apparna</string>
   <string name="text_free">Gratis</string>
   <string name="text_game_best">Bäst: %s</string>
   <string name="text_game_hint_swipe">Svep uppåt för högre, nedåt för lägre</string>

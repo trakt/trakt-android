@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Condicions d\'ús</string>
   <string name="link_text_view_profile">Mostra el perfil</string>
   <string name="link_text_vip_list_upsell">Obtén VIP per afegir més llistes.</string>
+  <string name="link_text_web_app">Web app</string>
   <string name="list_placeholder_comments">Encara no hi ha ressenyes.</string>
   <string name="list_placeholder_comments_language">Encara no hi ha ressenyes en %s.</string>
   <string name="list_placeholder_dropped_shows">No has abandonat cap sèrie.</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Comunitat</string>
   <string name="text_footer_category_legal">Legal</string>
   <string name="text_footer_category_platform">Plataforma</string>
+  <string name="text_footer_get_the_apps">Aconsegueix les apps</string>
   <string name="text_free">Gratis</string>
   <string name="text_game_best">Millor %s</string>
   <string name="text_game_hint_swipe">Fes lliscar cap amunt per a més alt, cap avall per a més baix</string>

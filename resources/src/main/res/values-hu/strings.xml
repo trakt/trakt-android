@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Felhasználási feltételek</string>
   <string name="link_text_view_profile">Profil megtekintése</string>
   <string name="link_text_vip_list_upsell">Válts VIP-re további listák hozzáadásához.</string>
+  <string name="link_text_web_app">Web app</string>
   <string name="list_placeholder_comments">Még nincsenek értékelések.</string>
   <string name="list_placeholder_comments_language">Még nincsenek %s nyelvű értékelések.</string>
   <string name="list_placeholder_dropped_shows">Még nem dobtál el egyetlen sorozatot sem.</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Közösség</string>
   <string name="text_footer_category_legal">Jogi</string>
   <string name="text_footer_category_platform">Platform</string>
+  <string name="text_footer_get_the_apps">Szerezd be az appokat</string>
   <string name="text_free">Ingyenes</string>
   <string name="text_game_best">Legjobb: %s</string>
   <string name="text_game_hint_swipe">Húzza felfelé a magasabbért, lefelé az alacsonyabbért</string>

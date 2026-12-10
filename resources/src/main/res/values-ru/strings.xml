@@ -1528,6 +1528,7 @@
   <string name="link_text_terms_of_use">Условия использования</string>
   <string name="link_text_view_profile">Просмотреть профиль</string>
   <string name="link_text_vip_list_upsell">Получите VIP, чтобы добавить больше списков.</string>
+  <string name="link_text_web_app">Web app</string>
   <string name="list_placeholder_comments">Пока нет отзывов.</string>
   <string name="list_placeholder_comments_language">Отзывов на %s пока нет.</string>
   <string name="list_placeholder_dropped_shows">Вы не отказались ни от одного шоу.</string>
@@ -2301,6 +2302,7 @@
   <string name="text_footer_category_community">Сообщество</string>
   <string name="text_footer_category_legal">Право</string>
   <string name="text_footer_category_platform">Платформа</string>
+  <string name="text_footer_get_the_apps">Скачать приложения</string>
   <string name="text_free">Бесплатно</string>
   <string name="text_game_best">Лучший: %s</string>
   <string name="text_game_hint_swipe">Свайп вверх — выше, вниз — ниже</string>
