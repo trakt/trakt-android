@@ -299,7 +299,7 @@ internal fun MainScreen(
             message = result.toMessage(localRes),
             duration = SnackbarDuration.Long,
         )
-        offlineViewModel.consumeSyncResult()
+        offlineViewModel.consumeSyncResult(result)
     }
 
     LaunchedAppReview(

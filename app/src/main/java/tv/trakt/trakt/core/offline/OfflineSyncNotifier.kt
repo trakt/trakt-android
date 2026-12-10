@@ -39,7 +39,7 @@ internal class OfflineSyncNotifier(
 
     suspend fun report(result: OfflineSyncResult) {
         if (isAppInForeground()) {
-            resultState.update { result }
+            addPending(result)
             return
         }
         if (result.failed == 0) {
@@ -53,12 +53,22 @@ internal class OfflineSyncNotifier(
     suspend fun restoreUnreportedFailures() {
         val failed = localSource.takeUnreportedFailures()
         if (failed > 0) {
-            resultState.update { OfflineSyncResult(synced = 0, failed = failed) }
+            addPending(OfflineSyncResult(synced = 0, failed = failed))
         }
     }
 
-    fun consumeResult() {
-        resultState.update { null }
+    /** Clears [shown] unless a newer report was added to it in the meantime. */
+    fun consumeResult(shown: OfflineSyncResult) {
+        resultState.compareAndSet(shown, null)
+    }
+
+    private fun addPending(result: OfflineSyncResult) {
+        resultState.update { pending ->
+            OfflineSyncResult(
+                synced = (pending?.synced ?: 0) + result.synced,
+                failed = (pending?.failed ?: 0) + result.failed,
+            )
+        }
     }
 
     private fun isAppInForeground(): Boolean {

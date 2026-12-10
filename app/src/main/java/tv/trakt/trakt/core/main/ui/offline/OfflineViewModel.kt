@@ -49,8 +49,8 @@ internal class OfflineViewModel(
         }
     }
 
-    fun consumeSyncResult() {
-        syncNotifier.consumeResult()
+    fun consumeSyncResult(shown: OfflineSyncResult) {
+        syncNotifier.consumeResult(shown)
     }
 
     val state = combine(
