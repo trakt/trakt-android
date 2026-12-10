@@ -53,7 +53,7 @@ internal fun SplashFrame(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(bottom = 48.dp)
+                .padding(bottom = 24.dp)
                 .shadow(elevation = 8.dp, shape = CircleShape)
                 .background(CloseBackdropColor, CircleShape)
                 .padding(6.dp),
