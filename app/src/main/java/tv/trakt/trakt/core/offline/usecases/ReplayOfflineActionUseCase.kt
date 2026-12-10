@@ -91,58 +91,84 @@ internal class ReplayOfflineActionUseCase(
 
     private suspend fun replayMediaHistory(action: OfflineAction.MediaHistory) {
         when (action) {
-            is OfflineAction.AddMovieToHistory -> updateMovieHistoryUseCase.addToWatched(
-                movieId = action.movieId,
-                customDate = action.watchedAt.toDateSelection(),
-            )
-            is OfflineAction.RemoveMovieFromHistory -> updateMovieHistoryUseCase.removeAllFromHistory(action.movieId)
-            is OfflineAction.RemoveMoviePlay -> updateMovieHistoryUseCase.removePlayFromHistory(
-                playId = action.playId,
-                movieId = action.movieId,
-            )
-            is OfflineAction.AddShowToHistory -> updateShowHistoryUseCase.addToWatched(
-                showId = action.showId,
-                customDate = action.watchedAt.toDateSelection(),
-                watchAgain = action.watchAgain,
-            )
-            is OfflineAction.RemoveShowFromHistory -> updateShowHistoryUseCase.removeAllFromHistory(action.showId)
+            is OfflineAction.AddMovieToHistory -> {
+                updateMovieHistoryUseCase.addToWatched(
+                    movieId = action.movieId,
+                    customDate = action.watchedAt.toDateSelection(),
+                )
+            }
+            is OfflineAction.RemoveMovieFromHistory -> {
+                updateMovieHistoryUseCase.removeAllFromHistory(action.movieId)
+            }
+            is OfflineAction.RemoveMoviePlay -> {
+                updateMovieHistoryUseCase.removePlayFromHistory(
+                    playId = action.playId,
+                    movieId = action.movieId,
+                )
+            }
+            is OfflineAction.AddShowToHistory -> {
+                updateShowHistoryUseCase.addToWatched(
+                    showId = action.showId,
+                    customDate = action.watchedAt.toDateSelection(),
+                    watchAgain = action.watchAgain,
+                )
+            }
+            is OfflineAction.RemoveShowFromHistory -> {
+                updateShowHistoryUseCase.removeAllFromHistory(action.showId)
+            }
         }
     }
 
     private suspend fun replayEpisodeHistory(action: OfflineAction.EpisodeHistory) {
         when (action) {
-            is OfflineAction.AddEpisodeToHistory -> updateEpisodeHistoryUseCase.addToHistory(
-                episodeId = action.episodeId,
-                customDate = action.watchedAt.toDateSelection(),
-            )
-            is OfflineAction.AddShowEpisodeToHistory -> updateEpisodeHistoryUseCase.addToHistory(
-                showId = action.showId,
-                seasonEpisode = SeasonEpisode(
-                    season = action.season,
-                    episode = action.episode,
-                ),
-                customDate = action.watchedAt.toDateSelection(),
-            )
-            is OfflineAction.AddEpisodesToHistory -> updateEpisodeHistoryUseCase.addToHistory(
-                episodeIds = action.episodeIds,
-                customDate = action.watchedAt.toDateSelection(),
-            )
-            is OfflineAction.AddDatedEpisodesToHistory -> updateEpisodeHistoryUseCase.addToHistory(
-                episodes = action.episodes,
-            )
-            is OfflineAction.RemoveEpisodeFromHistory -> updateEpisodeHistoryUseCase.removeEpisodeFromHistory(
-                episodeId = action.episodeId.value,
-            )
-            is OfflineAction.RemoveEpisodesFromHistory -> updateEpisodeHistoryUseCase.removeEpisodesFromHistory(
-                episodeIds = action.episodeIds,
-            )
-            is OfflineAction.RemoveSeasonFromHistory -> updateEpisodeHistoryUseCase.removeSeasonFromHistory(
-                seasonId = action.seasonId.value,
-            )
-            is OfflineAction.RemoveEpisodePlay -> updateEpisodeHistoryUseCase.removePlayFromHistory(
-                playId = action.playId,
-                episodeId = action.episodeId,
-            )
+            is OfflineAction.AddEpisodeToHistory -> {
+                updateEpisodeHistoryUseCase.addToHistory(
+                    episodeId = action.episodeId,
+                    customDate = action.watchedAt.toDateSelection(),
+                )
+            }
+            is OfflineAction.AddShowEpisodeToHistory -> {
+                updateEpisodeHistoryUseCase.addToHistory(
+                    showId = action.showId,
+                    seasonEpisode = SeasonEpisode(
+                        season = action.season,
+                        episode = action.episode,
+                    ),
+                    customDate = action.watchedAt.toDateSelection(),
+                )
+            }
+            is OfflineAction.AddEpisodesToHistory -> {
+                updateEpisodeHistoryUseCase.addToHistory(
+                    episodeIds = action.episodeIds,
+                    customDate = action.watchedAt.toDateSelection(),
+                )
+            }
+            is OfflineAction.AddDatedEpisodesToHistory -> {
+                updateEpisodeHistoryUseCase.addToHistory(
+                    episodes = action.episodes,
+                )
+            }
+            is OfflineAction.RemoveEpisodeFromHistory -> {
+                updateEpisodeHistoryUseCase.removeEpisodeFromHistory(
+                    episodeId = action.episodeId.value,
+                )
+            }
+            is OfflineAction.RemoveEpisodesFromHistory -> {
+                updateEpisodeHistoryUseCase.removeEpisodesFromHistory(
+                    episodeIds = action.episodeIds,
+                )
+            }
+            is OfflineAction.RemoveSeasonFromHistory -> {
+                updateEpisodeHistoryUseCase.removeSeasonFromHistory(
+                    seasonId = action.seasonId.value,
+                )
+            }
+            is OfflineAction.RemoveEpisodePlay -> {
+                updateEpisodeHistoryUseCase.removePlayFromHistory(
+                    playId = action.playId,
+                    episodeId = action.episodeId,
+                )
+            }
         }
     }
 
