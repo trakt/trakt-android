@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">بستن داستان‌ها</string>
   <string name="button_label_collapse_list">جمع کردن لیست %s</string>
   <string name="button_label_collapse_navbar">جمع کردن</string>
+  <string name="button_label_collapse_rating_sources">پنهان کردن هر منبع امتیازدهی</string>
   <string name="button_label_comment_replies">پاسخ‌های بازخورد</string>
   <string name="button_label_comment_reply">پاسخ به %s</string>
   <string name="button_label_comment_show_original_hint">نمایش نظر اصلی</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">گسترش لیست %s</string>
   <string name="button_label_expand_media_overview">نمای کلی \"%s\" را گسترش دهید</string>
   <string name="button_label_expand_navbar">گسترش</string>
+  <string name="button_label_expand_rating_sources">نمایش هر منبع امتیازدهی</string>
   <string name="button_label_filter_settings">تنظیمات %s</string>
   <string name="button_label_filter_settings_modified">تنظیمات %s، تغییر کرده است</string>
   <string name="button_label_filters">فیلترها</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">امتیازات</string>
   <string name="header_ratings_official">امتیازات رسمی</string>
   <string name="header_ratings_quality_over_time">کیفیت در طول زمان</string>
+  <string name="header_ratings_rotten_tomatoes_audience">مخاطبان راتن تومیتوز</string>
   <string name="header_ratings_trakt">امتیاز Trakt</string>
   <string name="header_reality_check">سنجش واقعیت</string>
   <string name="header_reality_claims">روی پرده در برابر آنچه رخ داد</string>
@@ -1224,10 +1227,10 @@
   <string name="hype_tier_cant_wait">بی‌صبرانه منتظر</string>
   <string name="hype_tier_looking_good">امیدوارکننده</string>
   <string name="image_alt_comment_gif">گیف پیوست‌شده به نظر</string>
-  <string name="image_alt_hype_score">%d%% هایپ برای شما</string>
+  <string name="image_alt_hype_score">%d% هایپ برای شما</string>
   <string name="image_alt_hype_unknown">هنوز امتیاز هایپی برای شما وجود ندارد</string>
   <string name="image_alt_list_preview_poster">پوستر برای یک ورودی در %s</string>
-  <string name="image_alt_match_score">%d%% تطابق با شما</string>
+  <string name="image_alt_match_score">%d% تطابق با شما</string>
   <string name="image_alt_match_unknown">هنوز امتیاز تطابقی برای شما وجود ندارد</string>
   <string name="image_alt_media_poster">پوستر \"%s\"</string>
   <string name="image_alt_person_headshot">عکس سر %s</string>
@@ -1642,7 +1645,7 @@
   <string name="match_label_soulmates">هم‌روح‌ها</string>
   <string name="match_label_spin_off">اسپین‌آف</string>
   <string name="match_pill_anchor">همخوانی:</string>
-  <string name="match_pill_aria_label">%1$d%% تطابق، %2$s. جزئیات تطابق را باز کنید.</string>
+  <string name="match_pill_aria_label">%1$d% تطابق، %2$s. جزئیات تطابق را باز کنید.</string>
   <string name="match_pill_loading_aria_label">در حال محاسبه امتیاز تطابق</string>
   <string name="match_tier_good_fit">همخوانی خوب</string>
   <string name="match_tier_maybe">شاید</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">تغییر فیلترهای کریسمس</string>
   <string name="switch_label_toggle_halloween_filters">تغییر فیلترهای هالووین</string>
   <string name="switch_label_toggle_list_privacy">تغییر وضعیت لیست به خصوصی</string>
+  <string name="switch_label_toggle_new_year_filters">تغییر فیلترهای سال نو</string>
   <string name="tab_text_advanced_filters">پیشرفته</string>
   <string name="tab_text_jellyfin_password">رمز عبور</string>
   <string name="tab_text_jellyfin_quick_connect">اتصال سریع</string>
@@ -1997,7 +2001,7 @@
   <string name="tag_media_sync_webhook_only">فقط وب‌هوک</string>
   <string name="tag_mixtape_different_mood">حس و حال متفاوت</string>
   <string name="tag_mixtape_kept">نگه داشته شده</string>
-  <string name="tag_mixtape_match">%s%% تطابق</string>
+  <string name="tag_mixtape_match">%s% تطابق</string>
   <string name="tag_mixtape_tap_details">برای جزئیات ضربه بزنید</string>
   <string name="tag_text_award_nominee">نامزد</string>
   <string name="tag_text_award_pending">نامزدشده</string>
@@ -3469,7 +3473,7 @@
   <string name="yir_2026_preview_runner_none">هیچ‌کدام (بدون ترکیب)</string>
   <string name="yir_2026_preview_runner_up">رتبه‌دوم</string>
   <string name="yir_2026_preview_title">پیش‌نمایش پرسونا</string>
-  <string name="yir_2026_rarity">فقط %1$d%% %2$s هستند</string>
+  <string name="yir_2026_rarity">فقط %1$d% %2$s هستند</string>
   <string name="yir_2026_reel_a_little_bit">کمی %s</string>
   <string name="yir_2026_reel_and_you_are">و شما هستید</string>
   <string name="yir_2026_reel_but_mostly">اما بیشتر</string>

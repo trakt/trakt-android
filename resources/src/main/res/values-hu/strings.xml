@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Történetek bezárása</string>
   <string name="button_label_collapse_list">A(z) %s lista összecsukása</string>
   <string name="button_label_collapse_navbar">Összecsukás</string>
+  <string name="button_label_collapse_rating_sources">Minden értékelési forrás elrejtése</string>
   <string name="button_label_comment_replies">Válaszok az értékelésre</string>
   <string name="button_label_comment_reply">Válasz %s felhasználónak</string>
   <string name="button_label_comment_show_original_hint">Eredeti hozzászólás megjelenítése</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">A(z) %s lista kibontása</string>
   <string name="button_label_expand_media_overview">„%s” ismertetőjőnek kibontása</string>
   <string name="button_label_expand_navbar">Kibontás</string>
+  <string name="button_label_expand_rating_sources">Minden értékelési forrás megjelenítése</string>
   <string name="button_label_filter_settings">%s beállítások</string>
   <string name="button_label_filter_settings_modified">%s beállítások, módosítva</string>
   <string name="button_label_filters">Szűrők</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Értékelések</string>
   <string name="header_ratings_official">Hivatalos értékelések</string>
   <string name="header_ratings_quality_over_time">Minőség az idő múlásával</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes közönség</string>
   <string name="header_ratings_trakt">Trakt értékelés</string>
   <string name="header_reality_check">Valóságellenőrzés</string>
   <string name="header_reality_claims">A képernyőn vs. a valóságban</string>
@@ -1224,10 +1227,10 @@
   <string name="hype_tier_cant_wait">Alig várom</string>
   <string name="hype_tier_looking_good">Ígéretes</string>
   <string name="image_alt_comment_gif">A hozzászóláshoz csatolt GIF</string>
-  <string name="image_alt_hype_score">%d%% hype számodra</string>
+  <string name="image_alt_hype_score">%d% hype számodra</string>
   <string name="image_alt_hype_unknown">Még nincs hype-pontszámod</string>
   <string name="image_alt_list_preview_poster">Poszter egy bejegyzéshez: „%s”</string>
-  <string name="image_alt_match_score">%d%% egyezés neked</string>
+  <string name="image_alt_match_score">%d% egyezés neked</string>
   <string name="image_alt_match_unknown">Még nincs egyezési pontszámod</string>
   <string name="image_alt_media_poster">„%s” posztere</string>
   <string name="image_alt_person_headshot">%s portréja</string>
@@ -1642,7 +1645,7 @@
   <string name="match_label_soulmates">Lelkitársak</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Egyezés:</string>
-  <string name="match_pill_aria_label">%1$d%% egyezés, %2$s. Egyezési részletek megnyitása.</string>
+  <string name="match_pill_aria_label">%1$d% egyezés, %2$s. Egyezési részletek megnyitása.</string>
   <string name="match_pill_loading_aria_label">Egyezési pontszám számítása</string>
   <string name="match_tier_good_fit">Jó választás</string>
   <string name="match_tier_maybe">Talán</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Karácsonyi szűrők be/ki kapcsolása</string>
   <string name="switch_label_toggle_halloween_filters">Halloween szűrők be/ki kapcsolása</string>
   <string name="switch_label_toggle_list_privacy">Lista adatvédelmének váltása</string>
+  <string name="switch_label_toggle_new_year_filters">Újévi szűrők be/ki kapcsolása</string>
   <string name="tab_text_advanced_filters">Haladó</string>
   <string name="tab_text_jellyfin_password">Jelszó</string>
   <string name="tab_text_jellyfin_quick_connect">Gyors csatlakozás</string>
@@ -1997,7 +2001,7 @@
   <string name="tag_media_sync_webhook_only">Csak Webhook</string>
   <string name="tag_mixtape_different_mood">Más hangulat</string>
   <string name="tag_mixtape_kept">Megtartva</string>
-  <string name="tag_mixtape_match">%s%% egyezés</string>
+  <string name="tag_mixtape_match">%s% egyezés</string>
   <string name="tag_mixtape_tap_details">Koppints a részletekért</string>
   <string name="tag_text_award_nominee">Jelölt</string>
   <string name="tag_text_award_pending">Jelölve</string>
@@ -2346,7 +2350,7 @@
   <string name="text_hoard_to_go_years_months">%1$d év %2$d hó</string>
   <string name="text_hoard_to_go_years_other">%d év</string>
   <string name="text_hype_lists">Az egyik legtöbb listára felvett várható cím</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">A felhasználók folyamatosan hozzáadják a listáikhoz</string>
   <string name="text_hype_out_on">Megjelenés: %s</string>
   <string name="text_hype_series_about">Körülbelül a megszokott</string>
@@ -3469,7 +3473,7 @@
   <string name="yir_2026_preview_runner_none">Nincs (nem hibrid)</string>
   <string name="yir_2026_preview_runner_up">Második helyezett</string>
   <string name="yir_2026_preview_title">Személyiség előnézet</string>
-  <string name="yir_2026_rarity">Csak %1$d%% %2$s</string>
+  <string name="yir_2026_rarity">Csak %1$d% %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Kicsit %s</string>
   <string name="yir_2026_reel_and_you_are">És te vagy</string>
   <string name="yir_2026_reel_but_mostly">De leginkább</string>

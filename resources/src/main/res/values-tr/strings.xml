@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Hikayeleri kapat</string>
   <string name="button_label_collapse_list">%s listesini daralt</string>
   <string name="button_label_collapse_navbar">Daralt</string>
+  <string name="button_label_collapse_rating_sources">Her puanlama kaynağını gizle</string>
   <string name="button_label_comment_replies">Yorum Yanıtları</string>
   <string name="button_label_comment_reply">%s kullanıcısına yanıtla</string>
   <string name="button_label_comment_show_original_hint">Orijinal yorumu göster</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">%s listesini genişlet</string>
   <string name="button_label_expand_media_overview">\"%s\" genel bakışını genişlet</string>
   <string name="button_label_expand_navbar">Genişlet</string>
+  <string name="button_label_expand_rating_sources">Her puanlama kaynağını göster</string>
   <string name="button_label_filter_settings">%s ayarları</string>
   <string name="button_label_filter_settings_modified">%s ayarları, değiştirildi</string>
   <string name="button_label_filters">Filtreler</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Derecelendirmeler</string>
   <string name="header_ratings_official">Resmi Derecelendirmeler</string>
   <string name="header_ratings_quality_over_time">Zamanla Kalite</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes Seyirci</string>
   <string name="header_ratings_trakt">Trakt Derecelendirmesi</string>
   <string name="header_reality_check">Gerçeklik Kontrolü</string>
   <string name="header_reality_claims">Ekranda görünenler ve gerçekte yaşananlar</string>
@@ -1224,10 +1227,10 @@
   <string name="hype_tier_cant_wait">Sabırsızlıkla bekleniyor</string>
   <string name="hype_tier_looking_good">İyi görünüyor</string>
   <string name="image_alt_comment_gif">Yoruma eklenmiş GIF</string>
-  <string name="image_alt_hype_score">Sizin için %d%% beklenti</string>
+  <string name="image_alt_hype_score">Sizin için %d% beklenti</string>
   <string name="image_alt_hype_unknown">Sizin için henüz beklenti puanı yok</string>
   <string name="image_alt_list_preview_poster">%s listesindeki bir öğenin afişi</string>
-  <string name="image_alt_match_score">Sizin için %d%% eşleşme</string>
+  <string name="image_alt_match_score">Sizin için %d% eşleşme</string>
   <string name="image_alt_match_unknown">Sizin için henüz eşleşme puanı yok</string>
   <string name="image_alt_media_poster">\"%s\" afişi</string>
   <string name="image_alt_person_headshot">%s baş fotoğrafı</string>
@@ -1642,7 +1645,7 @@
   <string name="match_label_soulmates">Ruh Eşleri</string>
   <string name="match_label_spin_off">Yan Ürün</string>
   <string name="match_pill_anchor">Uyum:</string>
-  <string name="match_pill_aria_label">%1$d%% eşleşme, %2$s. Eşleşme detaylarını aç.</string>
+  <string name="match_pill_aria_label">%1$d% eşleşme, %2$s. Eşleşme detaylarını aç.</string>
   <string name="match_pill_loading_aria_label">Eşleşme puanı hesaplanıyor</string>
   <string name="match_tier_good_fit">İyi seçim</string>
   <string name="match_tier_maybe">Belki</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Yılbaşı filtrelerini aç/kapat</string>
   <string name="switch_label_toggle_halloween_filters">Cadılar Bayramı filtrelerini aç/kapat</string>
   <string name="switch_label_toggle_list_privacy">Liste gizliliğini aç/kapat</string>
+  <string name="switch_label_toggle_new_year_filters">Yılbaşı filtrelerini aç/kapat</string>
   <string name="tab_text_advanced_filters">Gelişmiş</string>
   <string name="tab_text_jellyfin_password">Parola</string>
   <string name="tab_text_jellyfin_quick_connect">Hızlı Bağlantı</string>
@@ -1997,7 +2001,7 @@
   <string name="tag_media_sync_webhook_only">Yalnızca Webhook</string>
   <string name="tag_mixtape_different_mood">Farklı Ruh Hali</string>
   <string name="tag_mixtape_kept">Saklandı</string>
-  <string name="tag_mixtape_match">%s%% eşleşme</string>
+  <string name="tag_mixtape_match">%s% eşleşme</string>
   <string name="tag_mixtape_tap_details">Detaylar için dokun</string>
   <string name="tag_text_award_nominee">Aday</string>
   <string name="tag_text_award_pending">Aday gösterildi</string>
@@ -2346,7 +2350,7 @@
   <string name="text_hoard_to_go_years_months">%1$d yıl %2$d ay</string>
   <string name="text_hoard_to_go_years_other">%d yıl</string>
   <string name="text_hype_lists">Listelere en çok eklenen yaklaşan yapımlardan biri</string>
-  <string name="text_hype_lists_badge">İlk %s%%</string>
+  <string name="text_hype_lists_badge">İlk %s%</string>
   <string name="text_hype_lists_detail">İnsanlar listelerine eklemeye devam ediyor</string>
   <string name="text_hype_out_on">Çıkış: %s</string>
   <string name="text_hype_series_about">Genelde verdiğiniz düzeyde</string>
@@ -3469,7 +3473,7 @@
   <string name="yir_2026_preview_runner_none">Yok (hibrit yok)</string>
   <string name="yir_2026_preview_runner_up">İkinci</string>
   <string name="yir_2026_preview_title">Kişilik önizlemesi</string>
-  <string name="yir_2026_rarity">Sadece %1$d%% %2$s.</string>
+  <string name="yir_2026_rarity">Sadece %1$d% %2$s.</string>
   <string name="yir_2026_reel_a_little_bit">Biraz %s</string>
   <string name="yir_2026_reel_and_you_are">Ve siz</string>
   <string name="yir_2026_reel_but_mostly">Ama çoğunlukla</string>

@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">ストーリーを閉じる</string>
   <string name="button_label_collapse_list">「%s」リストを折りたたむ</string>
   <string name="button_label_collapse_navbar">折りたたむ</string>
+  <string name="button_label_collapse_rating_sources">各評価元を非表示</string>
   <string name="button_label_comment_replies">レビュー返信</string>
   <string name="button_label_comment_reply">%sに返信</string>
   <string name="button_label_comment_show_original_hint">元のコメントを表示</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">「%s」リストを展開</string>
   <string name="button_label_expand_media_overview">「%s」の概要を展開</string>
   <string name="button_label_expand_navbar">展開する</string>
+  <string name="button_label_expand_rating_sources">各評価元を表示</string>
   <string name="button_label_filter_settings">%s の設定</string>
   <string name="button_label_filter_settings_modified">%s の設定、変更済み</string>
   <string name="button_label_filters">フィルター</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">評価</string>
   <string name="header_ratings_official">公式レーティング</string>
   <string name="header_ratings_quality_over_time">品質の推移</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes オーディエンス</string>
   <string name="header_ratings_trakt">Traktレーティング</string>
   <string name="header_reality_check">リアリティチェック</string>
   <string name="header_reality_claims">劇中の描写と実際の出来事</string>
@@ -1224,10 +1227,10 @@
   <string name="hype_tier_cant_wait">待ちきれない</string>
   <string name="hype_tier_looking_good">期待大</string>
   <string name="image_alt_comment_gif">コメントに添付されたGIF</string>
-  <string name="image_alt_hype_score">あなたへの期待度: %d%%</string>
+  <string name="image_alt_hype_score">あなたへの期待度: %d%</string>
   <string name="image_alt_hype_unknown">期待度スコアはまだありません</string>
   <string name="image_alt_list_preview_poster">%sのリスト内のエントリのポスター</string>
-  <string name="image_alt_match_score">あなたへのマッチ度: %d%%</string>
+  <string name="image_alt_match_score">あなたへのマッチ度: %d%</string>
   <string name="image_alt_match_unknown">マッチスコアはまだありません</string>
   <string name="image_alt_media_poster">「%s」のポスター</string>
   <string name="image_alt_person_headshot">%sの顔写真</string>
@@ -1642,7 +1645,7 @@
   <string name="match_label_soulmates">ソウルメイト</string>
   <string name="match_label_spin_off">スピンオフ</string>
   <string name="match_pill_anchor">マッチ:</string>
-  <string name="match_pill_aria_label">%1$d%%一致、%2$s。一致の詳細を開く。</string>
+  <string name="match_pill_aria_label">%1$d%一致、%2$s。一致の詳細を開く。</string>
   <string name="match_pill_loading_aria_label">マッチスコアを計算中</string>
   <string name="match_tier_good_fit">好みに合いそう</string>
   <string name="match_tier_maybe">好みに合うかも</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">クリスマスフィルターの切り替え</string>
   <string name="switch_label_toggle_halloween_filters">ハロウィンフィルターの切り替え</string>
   <string name="switch_label_toggle_list_privacy">リストのプライバシーを切り替える</string>
+  <string name="switch_label_toggle_new_year_filters">新年フィルターの切り替え</string>
   <string name="tab_text_advanced_filters">高度な設定</string>
   <string name="tab_text_jellyfin_password">パスワード</string>
   <string name="tab_text_jellyfin_quick_connect">クイックコネクト</string>
@@ -1997,7 +2001,7 @@
   <string name="tag_media_sync_webhook_only">ウェブフックのみ</string>
   <string name="tag_mixtape_different_mood">別の雰囲気</string>
   <string name="tag_mixtape_kept">キープ済み</string>
-  <string name="tag_mixtape_match">%s%%一致</string>
+  <string name="tag_mixtape_match">%s%一致</string>
   <string name="tag_mixtape_tap_details">タップで詳細</string>
   <string name="tag_text_award_nominee">ノミネート</string>
   <string name="tag_text_award_pending">ノミネート中</string>
@@ -2346,7 +2350,7 @@
   <string name="text_hoard_to_go_years_months">%1$d年%2$dヶ月</string>
   <string name="text_hoard_to_go_years_other">%d年</string>
   <string name="text_hype_lists">最も多くリストに追加されている新作</string>
-  <string name="text_hype_lists_badge">上位%s%%</string>
+  <string name="text_hype_lists_badge">上位%s%</string>
   <string name="text_hype_lists_detail">多くのユーザーがリストに追加しています</string>
   <string name="text_hype_out_on">%s リリース</string>
   <string name="text_hype_series_about">普段どおりの評価</string>
@@ -3469,7 +3473,7 @@
   <string name="yir_2026_preview_runner_none">なし（ハイブリッドなし）</string>
   <string name="yir_2026_preview_runner_up">次点</string>
   <string name="yir_2026_preview_title">ペルソナプレビュー</string>
-  <string name="yir_2026_rarity">%1$d%%だけが%2$sです</string>
+  <string name="yir_2026_rarity">%1$d%だけが%2$sです</string>
   <string name="yir_2026_reel_a_little_bit">少し%s</string>
   <string name="yir_2026_reel_and_you_are">そしてあなたは</string>
   <string name="yir_2026_reel_but_mostly">しかし、ほとんどは</string>
