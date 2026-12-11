@@ -46,6 +46,7 @@ fun ShowMetaFooter(
     secondary: Boolean = false,
     loading: Boolean = false,
     rating: Boolean = true,
+    episodes: Int = show.airedEpisodes,
     userRating: UserRating? = null,
     duration: Duration? = null,
     check: Boolean = false,
@@ -56,13 +57,13 @@ fun ShowMetaFooter(
     onCheckClick: (() -> Unit)? = null,
     onCheckLongClick: (() -> Unit)? = null,
 ) {
-    val epsString = stringResource(R.string.tag_text_number_of_episodes, show.airedEpisodes)
+    val epsString = stringResource(R.string.tag_text_number_of_episodes, episodes)
     val metaString = remember {
         buildString {
             show.releasedAt?.let {
                 append(it.toLocal().year)
             }
-            if (show.airedEpisodes > 0) {
+            if (episodes > 0) {
                 if (isNotEmpty()) append(SEPARATOR)
                 append(epsString)
             }

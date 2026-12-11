@@ -67,6 +67,7 @@ internal fun AllPersonCreditView(
                 is PersonCreditItem.ShowItem -> {
                     ShowMetaFooter(
                         show = item.show,
+                        episodes = item.episodesCount,
                         mediaIcon = mediaIcon,
                     )
                 }
