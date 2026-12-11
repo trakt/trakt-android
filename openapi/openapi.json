@@ -731,30 +731,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -1596,30 +1572,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -2443,30 +2395,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -3304,30 +3232,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -4158,30 +4062,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -4673,30 +4553,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -5202,30 +5058,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -5717,30 +5549,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -6799,30 +6607,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -7874,30 +7658,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -8688,30 +8448,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -9495,30 +9231,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -11549,9 +11261,6 @@
                         "hide_episode_type_tags": {
                           "type": "boolean"
                         },
-                        "hide_unsaved_filters_prompt": {
-                          "type": "boolean"
-                        },
                         "spoilers": {
                           "type": "object",
                           "properties": {
@@ -11981,7 +11690,6 @@
                         "release_date_ignore_runtime",
                         "display_early_ratings",
                         "hide_episode_type_tags",
-                        "hide_unsaved_filters_prompt",
                         "spoilers",
                         "calendar",
                         "progress",
@@ -16111,30 +15819,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -41597,30 +41281,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -42581,30 +42241,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -43105,30 +42741,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -43817,30 +43429,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -46860,30 +46448,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -47483,30 +47047,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -48148,30 +47688,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -49141,30 +48657,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -61753,30 +61245,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -62355,30 +61823,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -62999,30 +62443,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -63952,30 +63372,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -65831,30 +65227,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -82168,113 +81540,6 @@
         "operationId": "deleteUsersRequestsDeny"
       }
     },
-    "/users/saved_filters/{section}": {
-      "get": {
-        "description": "#### 🔥 VIP Only 🔒 OAuth Required 📄 Pagination\nGet all saved filters a user has created. The `path` and `query` can be used to construct an API path to retrieve the saved data. Think of this like a dynamically updated list.",
-        "summary": "Get saved filters",
-        "tags": [
-          "users",
-          "filters"
-        ],
-        "parameters": [
-          {
-            "name": "section",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "movies",
-                "shows",
-                "calendars",
-                "search"
-              ]
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "description": "The page number to retrieve",
-            "schema": {
-              "type": "integer",
-              "nullable": true
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "description": "The number of items per page. Defaults and maximums vary by endpoint. When pagination parameters are omitted, a low default limit is applied (often 10). When a limit is provided, it is capped at the endpoint maximum (often 250); higher values are clamped rather than rejected.",
-            "schema": {
-              "type": "integer",
-              "nullable": true
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "200",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "rank": {
-                        "type": "integer"
-                      },
-                      "id": {
-                        "type": "integer"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "path": {
-                        "type": "string"
-                      },
-                      "query": {
-                        "type": "string"
-                      },
-                      "updated_at": {
-                        "type": "string"
-                      },
-                      "section": {
-                        "type": "string",
-                        "enum": [
-                          "movies",
-                          "shows",
-                          "calendars",
-                          "search"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "rank",
-                      "id",
-                      "name",
-                      "path",
-                      "query",
-                      "updated_at",
-                      "section"
-                    ]
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "traktAPI": [],
-            "traktOAuth": []
-          },
-          {
-            "traktAPI": []
-          }
-        ],
-        "operationId": "getUsersFiltersSaved"
-      }
-    },
     "/sync/last_activities": {
       "get": {
         "description": "#### 🔒 OAuth Required\nReturns the latest activity timestamps for the authenticated user. Cache these dates locally and compare them before syncing to avoid fetching data that has not changed.",
@@ -86370,30 +85635,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -105638,30 +104879,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -106444,30 +105661,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -107239,30 +106432,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -108021,30 +107190,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -109399,30 +108544,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -114304,30 +113425,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -116903,30 +116000,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -117414,30 +116487,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -129936,30 +128985,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -130497,30 +129522,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -131075,30 +130076,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -131627,30 +130604,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -132198,30 +131151,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -133174,30 +132103,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -133720,30 +132625,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -142236,30 +141117,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -142763,30 +141620,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -143274,30 +142107,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -143808,30 +142617,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -144310,30 +143095,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -144850,30 +143611,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -145449,30 +144186,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -146083,30 +144796,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -147026,30 +145715,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -148895,30 +147560,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -151800,30 +150441,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "runtimes",
             "in": "query",
             "schema": {
@@ -153571,30 +152188,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
