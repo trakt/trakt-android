@@ -18,6 +18,7 @@ internal val LocalTraktTypography = staticCompositionLocalOf { TraktTypography()
 internal val LocalTraktSpacing = staticCompositionLocalOf { TraktSpacing() }
 internal val LocalTraktSize = staticCompositionLocalOf { TraktSize() }
 internal val LocalSeasonalTheme = staticCompositionLocalOf<SeasonalTheme?> { null }
+internal val LocalSeasonalFiltersEnabled = staticCompositionLocalOf { true }
 
 internal object TraktTheme {
     val colors: TraktColors

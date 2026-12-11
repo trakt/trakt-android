@@ -7,12 +7,18 @@ import androidx.datastore.preferences.core.edit
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.SEASONAL_THEME
 import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
+import tv.trakt.trakt.common.model.discover.DiscoverSection
+import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.ui.theme.model.SeasonalListParams
+import tv.trakt.trakt.ui.theme.model.SeasonalListRequest
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
+import tv.trakt.trakt.ui.theme.model.toListParams
 
 internal class SeasonalThemeUseCase(
     private val dataStore: DataStore<Preferences>,
@@ -27,6 +33,12 @@ internal class SeasonalThemeUseCase(
         )
     }
 
+    fun observeSeason(): Flow<SeasonalTheme?> {
+        return dataStore.data
+            .map { currentSeason() }
+            .distinctUntilChanged()
+    }
+
     fun observeActive(): Flow<SeasonalTheme?> {
         return dataStore.data.map { prefs ->
             val season = currentSeason() ?: return@map null
@@ -38,9 +50,8 @@ internal class SeasonalThemeUseCase(
     fun observePendingSplash(): Flow<SeasonalTheme?> {
         return dataStore.data.map { prefs ->
             val season = currentSeason() ?: return@map null
-            val enabled = prefs[enabledKey(season)] ?: true
             val shown = prefs[splashShownKey(season)] ?: false
-            season.takeIf { enabled && !shown }
+            season.takeIf { !shown }
         }
     }
 
@@ -53,6 +64,19 @@ internal class SeasonalThemeUseCase(
 
     suspend fun activeSeason(): SeasonalTheme? {
         return observeActive().first()
+    }
+
+    suspend fun listParams(
+        section: DiscoverSection,
+        filters: GlobalFilter,
+    ): SeasonalListParams {
+        return activeSeason().toListParams(
+            SeasonalListRequest(
+                section = section,
+                filters = filters,
+                today = nowLocalDay(),
+            ),
+        )
     }
 
     suspend fun setEnabled(

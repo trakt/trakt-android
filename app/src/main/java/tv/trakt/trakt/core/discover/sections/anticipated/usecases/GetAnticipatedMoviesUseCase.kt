@@ -9,6 +9,7 @@ import tv.trakt.trakt.common.data.remote.MoviesRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.asyncMap
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.discover.DiscoverItem
+import tv.trakt.trakt.common.model.discover.DiscoverSection
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.core.discover.DiscoverConfig.DEFAULT_SECTION_LIMIT
@@ -38,11 +39,13 @@ internal class GetAnticipatedMoviesUseCase(
         skipLocal: Boolean = false,
         filters: GlobalFilter,
     ): ImmutableList<DiscoverItem.MovieItem> {
+        val seasonal = seasonalThemeUseCase.listParams(section = DiscoverSection.Anticipated, filters = filters)
+
         return remoteSource.getAnticipated(
             page = page,
             limit = limit,
-            theme = seasonalThemeUseCase.activeSeason()?.remoteValue,
-            filters = filters,
+            theme = seasonal.theme,
+            filters = seasonal.filters,
         )
             .asyncMap {
                 DiscoverItem.MovieItem(

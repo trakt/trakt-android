@@ -10,6 +10,7 @@ import tv.trakt.trakt.common.helpers.extensions.asyncMap
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.discover.DiscoverItem
+import tv.trakt.trakt.common.model.discover.DiscoverSection
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.core.discover.DiscoverConfig.DEFAULT_SECTION_LIMIT
@@ -40,12 +41,14 @@ internal class GetAnticipatedShowsUseCase(
         skipLocal: Boolean = false,
         filters: GlobalFilter,
     ): ImmutableList<DiscoverItem.ShowItem> {
+        val seasonal = seasonalThemeUseCase.listParams(section = DiscoverSection.Anticipated, filters = filters)
+
         return remoteSource.getAnticipated(
             page = page,
             limit = limit,
-            theme = seasonalThemeUseCase.activeSeason()?.remoteValue,
+            theme = seasonal.theme,
             endDate = nowUtcInstant().plus(365, DAYS).truncatedTo(DAYS),
-            filters = filters,
+            filters = seasonal.filters,
         )
             .asyncMap {
                 DiscoverItem.ShowItem(

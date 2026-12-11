@@ -9,153 +9,208 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LongState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
-import tv.trakt.trakt.common.ui.theme.colors.Orange400
-import tv.trakt.trakt.common.ui.theme.colors.Orange700
-import tv.trakt.trakt.common.ui.theme.colors.Orange900
-import tv.trakt.trakt.common.ui.theme.colors.Yellow500
-import tv.trakt.trakt.core.main.ui.seasonal.Gold100
-import tv.trakt.trakt.core.main.ui.seasonal.Gold200
-import tv.trakt.trakt.core.main.ui.seasonal.Gold300
-import tv.trakt.trakt.core.main.ui.seasonal.Gold400
-import tv.trakt.trakt.core.main.ui.seasonal.Gold50
-import tv.trakt.trakt.core.main.ui.seasonal.SplashEaseOutBack
-import tv.trakt.trakt.core.main.ui.seasonal.rememberSplashIntro
+import tv.trakt.trakt.common.ui.theme.colors.Blue100
+import tv.trakt.trakt.common.ui.theme.colors.Blue200
+import tv.trakt.trakt.common.ui.theme.colors.Blue50
+import tv.trakt.trakt.common.ui.theme.colors.Shade10
+import tv.trakt.trakt.common.ui.theme.colors.Shade200
+import tv.trakt.trakt.common.ui.theme.colors.Shade300
+import tv.trakt.trakt.common.ui.theme.colors.Shade400
+import tv.trakt.trakt.core.main.ui.seasonal.SplashEaseInOut
+import tv.trakt.trakt.core.main.ui.seasonal.SplashEaseOutQuint
+import tv.trakt.trakt.core.main.ui.seasonal.oneShot
+import tv.trakt.trakt.core.main.ui.seasonal.rememberSplashClock
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+private val YearFont = FontFamily(Font(R.font.playfair_display_regular, FontWeight.Normal))
 private val YearBrush = Brush.verticalGradient(
-    0F to Gold50,
-    0.46F to Gold300,
-    0.5F to Orange700,
-    0.72F to Gold200,
-    1F to Yellow500,
+    0F to Shade10,
+    0.45F to Blue50,
+    1F to Shade200,
 )
-private val TitleBrush = Brush.linearGradient(listOf(Gold300, Gold50, Orange400, Gold100, Yellow500))
+private val TitleBrush = Brush.linearGradient(
+    0F to Shade300,
+    0.3F to Shade10,
+    0.45F to Blue100,
+    0.6F to Shade10,
+    1F to Shade400,
+)
+private val RuleWidth = 200.dp
 
-private val RuleWidth = 240.dp
-private val RuleHeight = 12.dp
-private val RuleStroke = 2.dp
-private val DiamondSize = 10.dp
+/** Font sizes that follow the splash size. */
+internal data class NewYearTitleSize(
+    val year: Dp,
+    val title: Dp,
+) {
+    companion object {
+        fun of(
+            width: Dp,
+            height: Dp,
+        ): NewYearTitleSize {
+            return NewYearTitleSize(
+                year = minOf(width * 0.24F, height * 0.15F).coerceIn(64.dp, 144.dp),
+                title = minOf(width * 0.08F, height * 0.07F).coerceIn(24.dp, 48.dp),
+            )
+        }
+    }
+}
 
 @Composable
 internal fun NewYearTitle(
     year: Int,
-    animate: Boolean,
+    size: NewYearTitleSize,
+    clock: LongState,
     intro: () -> Float,
 ) {
-    val yearIntro = rememberSplashIntro(
-        animate = animate,
-        delayMillis = 700,
-        durationMillis = 900,
-        easing = SplashEaseOutBack,
-    )
-    val ruleIntro = rememberSplashIntro(animate = animate, delayMillis = 1_000, durationMillis = 600)
-    val shadowOffset = with(LocalDensity.current) { 2.dp.toPx() }
-
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(TraktTheme.spacing.mainRowHeaderSpace),
     ) {
-        Text(
-            text = year.toString(),
-            style = TraktTheme.typography.heading1.copy(
-                fontSize = 88.sp,
-                lineHeight = 88.sp,
-                fontWeight = FontWeight.W900,
-                letterSpacing = 0.02.em,
-                brush = YearBrush,
-                shadow = Shadow(color = Orange900, offset = Offset(0F, shadowOffset)),
-            ),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.graphicsLayer {
-                val progress = yearIntro.value
-                val scale = lerp(2.4F, 1F, progress)
-                alpha = progress.coerceIn(0F, 1F)
-                scaleX = scale
-                scaleY = scale
-            },
-        )
+        YearText(year = year, fontSize = size.year, clock = clock)
 
         Canvas(
             modifier = Modifier
                 .width(RuleWidth)
-                .height(RuleHeight)
+                .height(1.dp)
                 .graphicsLayer {
-                    alpha = ruleIntro.value
-                    translationY = (1F - ruleIntro.value) * 12.dp.toPx()
+                    val progress = oneShot(
+                        clock.longValue,
+                        delay = 1_000,
+                        duration = 1_000,
+                        easing = SplashEaseOutQuint,
+                    )
+                    alpha = progress
+                    scaleX = progress
                 },
         ) {
-            val stroke = RuleStroke.toPx()
-            val centerY = size.height / 2
-            val lineBrush = Brush.horizontalGradient(
-                0F to Color.Transparent,
-                0.15F to Gold400,
-                0.85F to Gold400,
-                1F to Color.Transparent,
+            drawRect(
+                Brush.horizontalGradient(
+                    0F to Color.Transparent,
+                    0.5F to Shade10.copy(alpha = 0.55F),
+                    1F to Color.Transparent,
+                ),
             )
-            drawLine(
-                brush = lineBrush,
-                start = Offset(0F, centerY),
-                end = Offset(size.width * 0.44F, centerY),
-                strokeWidth = stroke,
-            )
-            drawLine(
-                brush = lineBrush,
-                start = Offset(size.width * 0.56F, centerY),
-                end = Offset(size.width, centerY),
-                strokeWidth = stroke,
-            )
-            val diamond = DiamondSize.toPx()
-            rotate(degrees = 45F) {
-                drawRect(
-                    color = Gold400,
-                    topLeft = Offset(center.x - diamond / 2, center.y - diamond / 2),
-                    size = Size(diamond, diamond),
-                    style = Stroke(width = stroke),
-                )
-            }
         }
 
-        Text(
-            text = stringResource(R.string.header_seasonal_greeting_new_year).uppercase(),
-            style = TraktTheme.typography.heading1.copy(
-                fontSize = 30.sp,
-                lineHeight = 34.sp,
+        TitleText(fontSize = size.title, intro = intro)
+    }
+}
+
+@Composable
+private fun YearText(
+    year: Int,
+    fontSize: Dp,
+    clock: LongState,
+) {
+    val density = LocalDensity.current
+    val style = remember(fontSize, density) {
+        with(density) {
+            TextStyle(
+                fontFamily = YearFont,
+                fontSize = fontSize.toSp(),
+                lineHeight = 0.95.em,
+                letterSpacing = 0.04.em,
+                brush = YearBrush,
+                shadow = Shadow(color = Blue200.copy(alpha = 0.25F), blurRadius = 32.dp.toPx()),
+            )
+        }
+    }
+
+    Text(
+        text = year.toString(),
+        style = style,
+        textAlign = TextAlign.Center,
+        modifier = Modifier
+            .graphicsLayer {
+                val progress = oneShot(
+                    clock.longValue,
+                    delay = 600,
+                    duration = 1_400,
+                    easing = SplashEaseOutQuint,
+                )
+                val scale = lerp(1.06F, 1F, progress)
+                alpha = progress
+                scaleX = scale
+                scaleY = scale
+                translationY = (1F - progress) * 8.dp.toPx()
+                compositingStrategy = CompositingStrategy.Offscreen
+            }
+            .drawWithContent {
+                drawContent()
+                val sheen = oneShot(clock.longValue, delay = 3_400, duration = 1_600, easing = SplashEaseInOut)
+                if (sheen <= 0F || sheen >= 1F) return@drawWithContent
+
+                val band = size.width * 3F
+                val left = lerp(-band, size.width, sheen)
+                drawRect(
+                    brush = Brush.horizontalGradient(
+                        0.35F to Color.Transparent,
+                        0.5F to Shade10.copy(alpha = 0.9F),
+                        0.65F to Color.Transparent,
+                        startX = left,
+                        endX = left + band,
+                    ),
+                    blendMode = BlendMode.SrcAtop,
+                )
+            },
+    )
+}
+
+@Composable
+private fun TitleText(
+    fontSize: Dp,
+    intro: () -> Float,
+) {
+    val density = LocalDensity.current
+    val style = remember(fontSize, density) {
+        with(density) {
+            TextStyle(
+                fontSize = fontSize.toSp(),
+                lineHeight = 1.05.em,
                 fontWeight = FontWeight.W700,
                 letterSpacing = 0.08.em,
                 brush = TitleBrush,
-            ),
-            textAlign = TextAlign.Center,
-            modifier = Modifier
-                .padding(top = 4.dp)
-                .graphicsLayer {
-                    val progress = intro()
-                    val scale = lerp(0.8F, 1F, progress)
-                    alpha = progress
-                    scaleX = scale
-                    scaleY = scale
-                },
-        )
+                shadow = Shadow(color = Blue200.copy(alpha = 0.3F), blurRadius = 24.dp.toPx()),
+            )
+        }
     }
+
+    Text(
+        text = stringResource(R.string.header_seasonal_greeting_new_year).uppercase(),
+        style = TraktTheme.typography.heading1.merge(style),
+        textAlign = TextAlign.Center,
+        modifier = Modifier.graphicsLayer {
+            val progress = intro()
+            val scale = lerp(0.8F, 1F, progress)
+            alpha = progress
+            scaleX = scale
+            scaleY = scale
+        },
+    )
 }
 
 @Preview
@@ -169,7 +224,8 @@ private fun Preview() {
         ) {
             NewYearTitle(
                 year = 2027,
-                animate = false,
+                size = NewYearTitleSize(year = 112.dp, title = 32.dp),
+                clock = rememberSplashClock(animate = false),
                 intro = { 1F },
             )
         }

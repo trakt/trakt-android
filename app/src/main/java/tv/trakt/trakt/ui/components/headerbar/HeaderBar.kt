@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -47,9 +48,12 @@ import tv.trakt.trakt.ui.components.seasonal.SeasonalThemeIcon
 import tv.trakt.trakt.ui.components.vip.VipChip
 import tv.trakt.trakt.ui.components.vip.onUpsellSeen
 import tv.trakt.trakt.ui.components.whatsnew.WhatsNewIcon
-import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
+import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
+
+private const val DISABLED_FILTERS_ALPHA = 0.4F
+private const val MAX_HEADER_ACTIONS = 3
 
 @Composable
 internal fun HeaderBar(
@@ -57,6 +61,8 @@ internal fun HeaderBar(
     containerColor: Color = TraktTheme.colors.navigationHeaderContainer,
     containerAlpha: Float = 0.98F,
     showFilters: Boolean = false,
+    filtersEnabled: Boolean = true,
+    showSeason: Boolean = false,
     showLogin: Boolean = false,
     showVip: Boolean = false,
     showWhatsNew: Boolean = false,
@@ -78,6 +84,7 @@ internal fun HeaderBar(
             showLogin = showLogin,
             showVip = showVip,
             showFilters = showFilters,
+            filtersEnabled = filtersEnabled,
             showWhatsNew = showWhatsNew,
             userLoading = userLoading,
             todayContent = todayContent,
@@ -89,7 +96,7 @@ internal fun HeaderBar(
 
     val viewModel: HeaderBarViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val seasonEnabled = LocalSeasonalTheme.current != null
+    val seasonEnabled = LocalSeasonalFiltersEnabled.current
 
     HeaderBar(
         modifier = modifier,
@@ -99,8 +106,9 @@ internal fun HeaderBar(
         showLogin = showLogin,
         showVip = showVip,
         showFilters = showFilters,
+        filtersEnabled = filtersEnabled,
         showWhatsNew = showWhatsNew,
-        season = state.season,
+        season = state.season.takeIf { showSeason },
         seasonEnabled = seasonEnabled,
         userLoading = userLoading,
         todayContent = todayContent,
@@ -124,6 +132,7 @@ private fun HeaderBar(
     showLogin: Boolean = false,
     showVip: Boolean = false,
     showFilters: Boolean = false,
+    filtersEnabled: Boolean = true,
     showWhatsNew: Boolean = false,
     season: SeasonalTheme? = null,
     seasonEnabled: Boolean = false,
@@ -139,6 +148,14 @@ private fun HeaderBar(
     onSeasonClick: () -> Unit = {},
 ) {
     val startAuthorization = LocalStartAuthorization.current
+    val actionCount = listOf(
+        todayContent != null,
+        leadingActions != null,
+        season != null,
+        showWhatsNew,
+        showFilters,
+        actions != null,
+    ).count { it }
 
     val contentHeight = 36.dp
     val headerBarHeight = WindowInsets.statusBars.asPaddingValues()
@@ -195,7 +212,7 @@ private fun HeaderBar(
                         enabled = !userLoading,
                         onClick = { startAuthorization(LoginSource.HeaderBar) },
                     )
-                } else if (showVip) {
+                } else if (showVip && actionCount < MAX_HEADER_ACTIONS) {
                     VipChip(
                         modifier = onVipSeen?.let { Modifier.onUpsellSeen(it) } ?: Modifier,
                         onClick = onVipClick,
@@ -206,12 +223,17 @@ private fun HeaderBar(
 
                 leadingActions?.invoke()
 
-                if (season != null && showFilters) {
+                if (season != null) {
                     SeasonalThemeIcon(
                         season = season,
                         enabled = seasonEnabled,
                         onClick = onSeasonClick,
-                        modifier = Modifier.padding(start = 4.dp),
+                        modifier = Modifier.padding(
+                            when (season) {
+                                SeasonalTheme.NewYear -> 0.dp
+                                else -> 4.dp
+                            },
+                        ),
                     )
                 }
 
@@ -224,7 +246,9 @@ private fun HeaderBar(
                 if (showFilters) {
                     MediaFilterIcon(
                         active = filter.isActive,
+                        enabled = filtersEnabled,
                         onClick = onFilterClick,
+                        modifier = Modifier.alpha(if (filtersEnabled) 1F else DISABLED_FILTERS_ALPHA),
                     )
                 }
 

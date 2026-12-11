@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.ui.theme.colors.Shade10
 import tv.trakt.trakt.common.ui.theme.colors.Shade900
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
@@ -52,7 +53,7 @@ internal fun SeasonalActionBarDecor(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    val season = LocalSeasonalTheme.current
+    val season = LocalSeasonalTheme.current?.takeIf { LocalSeasonalFiltersEnabled.current }
 
     Box(modifier = modifier) {
         if (season == SeasonalTheme.Halloween) {
