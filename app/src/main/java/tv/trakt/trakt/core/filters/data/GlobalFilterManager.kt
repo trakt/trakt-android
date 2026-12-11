@@ -11,6 +11,8 @@ internal interface GlobalFilterManager {
 
     suspend fun setParentalGuideExpanded(expanded: Boolean)
 
+    suspend fun setRatingsExpanded(expanded: Boolean)
+
     suspend fun clearFavoriteGenres()
 
     fun getFilter(): GlobalFilter
@@ -18,6 +20,8 @@ internal interface GlobalFilterManager {
     fun getMode(): GlobalFilterMode
 
     fun isParentalGuideExpanded(): Boolean
+
+    fun isRatingsExpanded(): Boolean
 
     fun observeFilter(): Flow<GlobalFilter>
 }

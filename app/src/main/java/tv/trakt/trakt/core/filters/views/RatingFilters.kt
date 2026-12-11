@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,11 +48,12 @@ internal fun RatingFilters(
     rangeOf: (RatingSource) -> Pair<Int, Int>?,
     onRangeChange: (RatingSource, Pair<Int, Int>?) -> Unit,
     onLinkedRangeChange: (Pair<Int, Int>?) -> Unit,
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
     val isLinked = RatingSource.entries.map(rangeOf).distinct().size == 1
-    var expanded by rememberSaveable { mutableStateOf(!isLinked) }
 
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180F else 0F,
@@ -69,7 +69,7 @@ internal fun RatingFilters(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
-                .onClick { expanded = !expanded },
+                .onClick { onExpandedChange(!expanded) },
         ) {
             Text(
                 text = stringResource(R.string.header_ratings),
@@ -112,7 +112,7 @@ internal fun RatingFilters(
             else -> {
                 RatingSourceChips(
                     rangeOf = rangeOf,
-                    onClick = { expanded = true },
+                    onClick = { onExpandedChange(true) },
                 )
             }
         }
@@ -392,6 +392,8 @@ private fun LinkedPreview() {
             rangeOf = { 60 to 100 },
             onRangeChange = { _, _ -> },
             onLinkedRangeChange = {},
+            expanded = false,
+            onExpandedChange = {},
         )
     }
 }
@@ -409,6 +411,8 @@ private fun SplitPreview() {
                 .withRatingRange(RatingSource.RottenTomatoes, 80 to 100)::ratingRange,
             onRangeChange = { _, _ -> },
             onLinkedRangeChange = {},
+            expanded = true,
+            onExpandedChange = {},
         )
     }
 }

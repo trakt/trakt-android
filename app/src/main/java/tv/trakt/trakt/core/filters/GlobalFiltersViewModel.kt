@@ -41,10 +41,12 @@ internal class GlobalFiltersViewModel(
         mode = filterManager.getMode(),
         filter = options.initial ?: filterManager.getFilter(),
         parentalGuideExpanded = filterManager.isParentalGuideExpanded(),
+        ratingsExpanded = filterManager.isRatingsExpanded(),
     )
     private val modeState = MutableStateFlow(initialState.mode)
     private val filterState = MutableStateFlow(initialState.filter)
     private val parentalGuideExpandedState = MutableStateFlow(initialState.parentalGuideExpanded)
+    private val ratingsExpandedState = MutableStateFlow(initialState.ratingsExpanded)
     private val likedGenresState = MutableStateFlow(initialState.likedGenres)
     private val streamingOptionsState = MutableStateFlow(initialState.streamingOptions)
 
@@ -129,12 +131,20 @@ internal class GlobalFiltersViewModel(
         }
     }
 
+    fun setRatingsExpanded(expanded: Boolean) {
+        ratingsExpandedState.update { expanded }
+        viewModelScope.launch {
+            filterManager.setRatingsExpanded(expanded)
+        }
+    }
+
     val state = combine(
         filterState,
         modeState,
         parentalGuideExpandedState,
         likedGenresState,
         streamingOptionsState,
+        ratingsExpandedState,
     ) { state ->
         GlobalFiltersState(
             filter = state[0] as GlobalFilter,
@@ -142,6 +152,7 @@ internal class GlobalFiltersViewModel(
             parentalGuideExpanded = state[2] as Boolean,
             likedGenres = state[3] as ImmutableList<MediaGenre>?,
             streamingOptions = state[4] as StreamingServiceOptions,
+            ratingsExpanded = state[5] as Boolean,
         )
     }.stateIn(
         scope = viewModelScope,

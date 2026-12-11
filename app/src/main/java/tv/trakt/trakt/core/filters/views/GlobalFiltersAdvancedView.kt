@@ -63,6 +63,7 @@ internal fun GlobalFiltersAdvancedView(
     onResetFilter: () -> Unit = { },
     onToggleMode: (GlobalFilterMode) -> Unit = { },
     onParentalGuideExpandedChange: (Boolean) -> Unit = { },
+    onRatingsExpandedChange: (Boolean) -> Unit = { },
 ) {
     Column(
         verticalArrangement = spacedBy(16.dp),
@@ -186,6 +187,8 @@ internal fun GlobalFiltersAdvancedView(
                     onUpdateFilter(state.filter.withRatingRange(source, range), true)
                 },
                 onLinkedRangeChange = { onUpdateFilter(state.filter.withLinkedRatingRange(it), true) },
+                expanded = state.ratingsExpanded,
+                onExpandedChange = onRatingsExpandedChange,
                 modifier = Modifier.padding(top = 10.dp),
             )
 

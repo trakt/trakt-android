@@ -165,12 +165,18 @@ internal fun CreateSmartListFiltersAdvancedView(
                 enabled = enabled,
             )
 
+            var ratingsExpanded by rememberSaveable {
+                mutableStateOf(RatingSource.entries.map(state.filters::ratingRange).distinct().size > 1)
+            }
+
             RatingFilters(
                 rangeOf = state.filters::ratingRange,
                 onRangeChange = { source, range ->
                     onFiltersChange(state.filters.withRatingRange(source, range), true)
                 },
                 onLinkedRangeChange = { onFiltersChange(state.filters.withLinkedRatingRange(it), true) },
+                expanded = ratingsExpanded,
+                onExpandedChange = { ratingsExpanded = it },
                 enabled = enabled,
                 modifier = Modifier.padding(top = 10.dp),
             )
