@@ -29,8 +29,8 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit.SECONDS
 
 private const val WORK_NAME = "offline_sync_work"
-private const val BACKOFF_DELAY_SECONDS = 30L
-private const val MAX_SERVER_ERROR_RETRIES = 5
+private const val BACKOFF_DELAY_SECONDS = 5L
+private const val MAX_SERVER_ERROR_RETRIES = 3
 
 private const val OUTCOME_DONE = "done"
 private const val OUTCOME_FAILED = "failed"
