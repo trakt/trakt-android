@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -203,7 +202,10 @@ private fun RatingSourceFilter(
 
             Text(
                 text = rangeText(source, rangeValue.value.toRange()),
-                color = TraktTheme.colors.textPrimary,
+                color = when {
+                    rangeValue.value.toRange() == RATING_MIN to RATING_MAX -> TraktTheme.colors.textSecondary
+                    else -> TraktTheme.colors.textPrimary
+                },
                 style = TraktTheme.typography.buttonTertiary,
                 maxLines = 1,
             )
