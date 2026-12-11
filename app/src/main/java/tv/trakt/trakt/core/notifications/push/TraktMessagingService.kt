@@ -13,8 +13,15 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import org.koin.android.ext.android.inject
 import timber.log.Timber
+import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.ui.theme.colors.Purple500
+import tv.trakt.trakt.core.notifications.TraktNotificationChannel
 import tv.trakt.trakt.core.notifications.data.work.MAIN_ACTIVITY_PATH
 import tv.trakt.trakt.core.notifications.push.data.work.SyncPushTokenWorker
 import tv.trakt.trakt.core.notifications.push.model.PUSH_EXTRA_PAYLOAD
@@ -26,6 +33,11 @@ import tv.trakt.trakt.resources.R
 private const val PUSH_NOTIFICATION_ID = 0
 
 internal class TraktMessagingService : FirebaseMessagingService() {
+    private val sessionManager: SessionManager by inject()
+
+    // Not cancelled in onDestroy: FCM stops the service as soon as onMessageReceived returns.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     // The backend targets FCM registration tokens; installation IDs need a server change first.
     @Suppress("OVERRIDE_DEPRECATION")
     override fun onNewToken(token: String) {
@@ -48,6 +60,24 @@ internal class TraktMessagingService : FirebaseMessagingService() {
             return
         }
 
+        scope.launch {
+            if (!sessionManager.isAuthenticated()) {
+                Timber.w("Push received while logged out, skipping")
+                return@launch
+            }
+            showNotification(
+                message = message,
+                content = content,
+                channel = channel,
+            )
+        }
+    }
+
+    private fun showNotification(
+        message: RemoteMessage,
+        content: RemoteMessage.Notification,
+        channel: TraktNotificationChannel,
+    ) {
         val tag = content.tag ?: message.messageId
         val notification = Notification
             .Builder(applicationContext, channel.id)
