@@ -175,13 +175,6 @@ internal fun CreateSmartListFiltersAdvancedView(
                 modifier = Modifier.padding(top = 10.dp),
             )
 
-            SwitchesFilter(
-                state = state,
-                onUpdateFilter = onFiltersChange,
-                enabled = enabled,
-                modifier = Modifier.padding(top = 13.dp),
-            )
-
             var parentalGuideExpanded by rememberSaveable {
                 mutableStateOf(state.filters.hasParentalFilters)
             }
@@ -237,6 +230,13 @@ internal fun CreateSmartListFiltersAdvancedView(
                 onFiltersChange = { onFiltersChange(it, true) },
                 enabled = enabled,
                 modifier = Modifier.padding(top = 8.dp),
+            )
+
+            SwitchesFilter(
+                state = state,
+                onUpdateFilter = onFiltersChange,
+                enabled = enabled,
+                modifier = Modifier.padding(top = 13.dp),
             )
         }
     }
