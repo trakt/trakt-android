@@ -106,6 +106,7 @@ internal class LogoutUserUseCase(
     suspend fun logoutUser() {
         val accessToken = tokenProvider.getToken()?.accessToken
 
+        localPushToken.clearUploadedToken()
         sessionManager.clear()
         authPreferences.edit { it[forceLoginKey] = true }
         collapsingManager.clear()
@@ -148,7 +149,6 @@ internal class LogoutUserUseCase(
         localProfileComments.clear()
         localSoundtrack.clear()
         localSmartListTemplates.clear()
-        localPushToken.clearUploadedToken()
         localOfflineActions.clear()
 
         localRecommendedShows.clear()

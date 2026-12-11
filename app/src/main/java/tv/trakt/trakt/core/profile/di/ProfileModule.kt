@@ -67,6 +67,7 @@ import tv.trakt.trakt.core.profile.sections.social.ProfileSocialViewModel
 import tv.trakt.trakt.core.profile.sections.social.all.AllProfileSocialViewModel
 import tv.trakt.trakt.core.profile.sections.social.usecases.GetSocialFilterUseCase
 import tv.trakt.trakt.core.profile.sections.thismonth.usecases.GetProfileStatsUseCase
+import tv.trakt.trakt.core.user.usecases.LogoutExpiredSessionUseCase
 import tv.trakt.trakt.core.user.usecases.LogoutUserUseCase
 import tv.trakt.trakt.core.user.usecases.reactions.LoadUserReactionsUseCase
 import tv.trakt.trakt.core.user.usecases.social.LoadUserSocialRequestsUseCase
@@ -181,6 +182,8 @@ internal val profileModule = module {
             analytics = get(),
         )
     }
+
+    factoryOf(::LogoutExpiredSessionUseCase)
 
     viewModelOf(::ProfileViewModel)
     viewModelOf(::ProfileHistoryViewModel)
