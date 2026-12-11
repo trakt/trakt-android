@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Lukk historier</string>
   <string name="button_label_collapse_list">Skjul %s-liste</string>
   <string name="button_label_collapse_navbar">Skjul</string>
+  <string name="button_label_collapse_rating_sources">Skjul hver vurderingskilde</string>
   <string name="button_label_comment_replies">Svar på anmeldelse</string>
   <string name="button_label_comment_reply">Svar til %s</string>
   <string name="button_label_comment_show_original_hint">Vis original kommentar</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Utvid %s-liste</string>
   <string name="button_label_expand_media_overview">Utvid \"%s\" oversikt</string>
   <string name="button_label_expand_navbar">Vis</string>
+  <string name="button_label_expand_rating_sources">Vis hver vurderingskilde</string>
   <string name="button_label_filter_settings">%s-innstillinger</string>
   <string name="button_label_filter_settings_modified">%s-innstillinger, endret</string>
   <string name="button_label_filters">Filtre</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Vurderinger</string>
   <string name="header_ratings_official">Offisielle vurderinger</string>
   <string name="header_ratings_quality_over_time">Kvalitet over tid</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes-publikum</string>
   <string name="header_ratings_trakt">Trakt-vurdering</string>
   <string name="header_reality_check">Virkelighetssjekk</string>
   <string name="header_reality_claims">På skjermen vs. hva som skjedde</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Veksle julefiltre</string>
   <string name="switch_label_toggle_halloween_filters">Veksle halloween-filtre</string>
   <string name="switch_label_toggle_list_privacy">Veksle listens personvern</string>
+  <string name="switch_label_toggle_new_year_filters">Veksle nyttårsfiltre</string>
   <string name="tab_text_advanced_filters">Avansert</string>
   <string name="tab_text_jellyfin_password">Passord</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>

@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Закрыть истории</string>
   <string name="button_label_collapse_list">Свернуть список %s</string>
   <string name="button_label_collapse_navbar">Свернуть</string>
+  <string name="button_label_collapse_rating_sources">Скрыть каждый источник рейтинга</string>
   <string name="button_label_comment_replies">Ответы на отзыв</string>
   <string name="button_label_comment_reply">Ответить %s</string>
   <string name="button_label_comment_show_original_hint">Показать исходный комментарий</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Развернуть список %s</string>
   <string name="button_label_expand_media_overview">Развернуть обзор \"%s\"</string>
   <string name="button_label_expand_navbar">Развернуть</string>
+  <string name="button_label_expand_rating_sources">Показать каждый источник рейтинга</string>
   <string name="button_label_filter_settings">Настройки %s</string>
   <string name="button_label_filter_settings_modified">Настройки %s, изменены</string>
   <string name="button_label_filters">Фильтры</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Рейтинги</string>
   <string name="header_ratings_official">Официальные рейтинги</string>
   <string name="header_ratings_quality_over_time">Качество со временем</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Зрители Rotten Tomatoes</string>
   <string name="header_ratings_trakt">Рейтинг Trakt</string>
   <string name="header_reality_check">Проверка достоверности</string>
   <string name="header_reality_claims">На экране и в реальности</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Включить/выключить рождественские фильтры</string>
   <string name="switch_label_toggle_halloween_filters">Включить/выключить хэллоуинские фильтры</string>
   <string name="switch_label_toggle_list_privacy">Переключить приватность списка</string>
+  <string name="switch_label_toggle_new_year_filters">Включить/выключить новогодние фильтры</string>
   <string name="tab_text_advanced_filters">Дополнительно</string>
   <string name="tab_text_jellyfin_password">Пароль</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>

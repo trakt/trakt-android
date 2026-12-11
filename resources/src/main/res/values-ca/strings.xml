@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Tanca les històries</string>
   <string name="button_label_collapse_list">Redueix la llista %s</string>
   <string name="button_label_collapse_navbar">Redueix</string>
+  <string name="button_label_collapse_rating_sources">Amaga cada font de valoració</string>
   <string name="button_label_comment_replies">Respostes a la ressenya</string>
   <string name="button_label_comment_reply">Respon a %s</string>
   <string name="button_label_comment_show_original_hint">Mostra el comentari original</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Expandeix la llista %s</string>
   <string name="button_label_expand_media_overview">Expandeix la sinopsi de \"%s\"</string>
   <string name="button_label_expand_navbar">Expandeix</string>
+  <string name="button_label_expand_rating_sources">Mostra cada font de valoració</string>
   <string name="button_label_filter_settings">Configuració de %s</string>
   <string name="button_label_filter_settings_modified">Configuració de %s, canviada</string>
   <string name="button_label_filters">Filtres</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Valoracions</string>
   <string name="header_ratings_official">Valoracions oficials</string>
   <string name="header_ratings_quality_over_time">Qualitat al llarg del temps</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Audiència de Rotten Tomatoes</string>
   <string name="header_ratings_trakt">Valoració de Trakt</string>
   <string name="header_reality_check">Comprovació de la realitat</string>
   <string name="header_reality_claims">A la pantalla vs. el que va passar</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Activa/desactiva els filtres de Nadal</string>
   <string name="switch_label_toggle_halloween_filters">Activa/desactiva els filtres de Halloween</string>
   <string name="switch_label_toggle_list_privacy">Activa/desactiva la privadesa de la llista</string>
+  <string name="switch_label_toggle_new_year_filters">Activa/desactiva els filtres d\'Any Nou</string>
   <string name="tab_text_advanced_filters">Avançat</string>
   <string name="tab_text_jellyfin_password">Contrasenya</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>

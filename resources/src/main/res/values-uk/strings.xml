@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Закрити історії</string>
   <string name="button_label_collapse_list">Згорнути список %s</string>
   <string name="button_label_collapse_navbar">Згорнути</string>
+  <string name="button_label_collapse_rating_sources">Приховати кожне джерело рейтингу</string>
   <string name="button_label_comment_replies">Відповіді до відгуку</string>
   <string name="button_label_comment_reply">Відповісти %s</string>
   <string name="button_label_comment_show_original_hint">Показати оригінальний коментар</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Розгорнути список %s</string>
   <string name="button_label_expand_media_overview">Розгорнути огляд \"%s\"</string>
   <string name="button_label_expand_navbar">Розгорнути</string>
+  <string name="button_label_expand_rating_sources">Показати кожне джерело рейтингу</string>
   <string name="button_label_filter_settings">Налаштування %s</string>
   <string name="button_label_filter_settings_modified">Налаштування %s, змінено</string>
   <string name="button_label_filters">Фільтри</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Рейтинги</string>
   <string name="header_ratings_official">Офіційні рейтинги</string>
   <string name="header_ratings_quality_over_time">Якість з часом</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Аудиторія Rotten Tomatoes</string>
   <string name="header_ratings_trakt">Рейтинг Trakt</string>
   <string name="header_reality_check">Перевірка фактів</string>
   <string name="header_reality_claims">На екрані проти реальності</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Перемкнути різдвяні фільтри</string>
   <string name="switch_label_toggle_halloween_filters">Перемкнути фільтри Гелловіну</string>
   <string name="switch_label_toggle_list_privacy">Перемкнути приватність списку</string>
+  <string name="switch_label_toggle_new_year_filters">Перемкнути новорічні фільтри</string>
   <string name="tab_text_advanced_filters">Додатково</string>
   <string name="tab_text_jellyfin_password">Пароль</string>
   <string name="tab_text_jellyfin_quick_connect">Швидке підключення</string>

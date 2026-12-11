@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">بستن داستان‌ها</string>
   <string name="button_label_collapse_list">جمع کردن لیست %s</string>
   <string name="button_label_collapse_navbar">جمع کردن</string>
+  <string name="button_label_collapse_rating_sources">پنهان کردن هر منبع امتیازدهی</string>
   <string name="button_label_comment_replies">پاسخ‌های بازخورد</string>
   <string name="button_label_comment_reply">پاسخ به %s</string>
   <string name="button_label_comment_show_original_hint">نمایش نظر اصلی</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">گسترش لیست %s</string>
   <string name="button_label_expand_media_overview">نمای کلی \"%s\" را گسترش دهید</string>
   <string name="button_label_expand_navbar">گسترش</string>
+  <string name="button_label_expand_rating_sources">نمایش هر منبع امتیازدهی</string>
   <string name="button_label_filter_settings">تنظیمات %s</string>
   <string name="button_label_filter_settings_modified">تنظیمات %s، تغییر کرده است</string>
   <string name="button_label_filters">فیلترها</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">امتیازات</string>
   <string name="header_ratings_official">امتیازات رسمی</string>
   <string name="header_ratings_quality_over_time">کیفیت در طول زمان</string>
+  <string name="header_ratings_rotten_tomatoes_audience">مخاطبان راتن تومیتوز</string>
   <string name="header_ratings_trakt">امتیاز Trakt</string>
   <string name="header_reality_check">سنجش واقعیت</string>
   <string name="header_reality_claims">روی پرده در برابر آنچه رخ داد</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">تغییر فیلترهای کریسمس</string>
   <string name="switch_label_toggle_halloween_filters">تغییر فیلترهای هالووین</string>
   <string name="switch_label_toggle_list_privacy">تغییر وضعیت لیست به خصوصی</string>
+  <string name="switch_label_toggle_new_year_filters">تغییر فیلترهای سال نو</string>
   <string name="tab_text_advanced_filters">پیشرفته</string>
   <string name="tab_text_jellyfin_password">رمز عبور</string>
   <string name="tab_text_jellyfin_quick_connect">اتصال سریع</string>

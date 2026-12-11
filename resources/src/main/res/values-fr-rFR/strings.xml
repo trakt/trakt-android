@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Fermer les histoires</string>
   <string name="button_label_collapse_list">Réduire la liste %s</string>
   <string name="button_label_collapse_navbar">Réduire</string>
+  <string name="button_label_collapse_rating_sources">Masquer chaque source de note</string>
   <string name="button_label_comment_replies">Réponses aux avis</string>
   <string name="button_label_comment_reply">Répondre à %s</string>
   <string name="button_label_comment_show_original_hint">Afficher le commentaire original</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Développer la liste %s</string>
   <string name="button_label_expand_media_overview">Développer l\'aperçu de \"%s\"</string>
   <string name="button_label_expand_navbar">Développer</string>
+  <string name="button_label_expand_rating_sources">Afficher chaque source de note</string>
   <string name="button_label_filter_settings">Paramètres %s</string>
   <string name="button_label_filter_settings_modified">Paramètres %s, modifiés</string>
   <string name="button_label_filters">Filtres</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Notes</string>
   <string name="header_ratings_official">Notes officielles</string>
   <string name="header_ratings_quality_over_time">Qualité au fil du temps</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Public Rotten Tomatoes</string>
   <string name="header_ratings_trakt">Note Trakt</string>
   <string name="header_reality_check">Reality Check</string>
   <string name="header_reality_claims">À l\'écran vs ce qui s\'est passé</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Activer/désactiver les filtres de Noël</string>
   <string name="switch_label_toggle_halloween_filters">Activer/désactiver les filtres d\'Halloween</string>
   <string name="switch_label_toggle_list_privacy">Activer/désactiver la confidentialité de la liste</string>
+  <string name="switch_label_toggle_new_year_filters">Activer/désactiver les filtres du Nouvel An</string>
   <string name="tab_text_advanced_filters">Avancé</string>
   <string name="tab_text_jellyfin_password">Mot de passe</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>

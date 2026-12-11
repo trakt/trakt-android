@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">关闭故事</string>
   <string name="button_label_collapse_list">收起%s列表</string>
   <string name="button_label_collapse_navbar">折叠</string>
+  <string name="button_label_collapse_rating_sources">隐藏各个评分来源</string>
   <string name="button_label_comment_replies">评论回复</string>
   <string name="button_label_comment_reply">回复 %s</string>
   <string name="button_label_comment_show_original_hint">显示原始评论</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">展开%s列表</string>
   <string name="button_label_expand_media_overview">展开“%s”概述</string>
   <string name="button_label_expand_navbar">展开</string>
+  <string name="button_label_expand_rating_sources">显示各个评分来源</string>
   <string name="button_label_filter_settings">%s 设置</string>
   <string name="button_label_filter_settings_modified">%s 设置，已更改</string>
   <string name="button_label_filters">筛选器</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">评分</string>
   <string name="header_ratings_official">官方评分</string>
   <string name="header_ratings_quality_over_time">随时间变化的质量</string>
+  <string name="header_ratings_rotten_tomatoes_audience">烂番茄观众评分</string>
   <string name="header_ratings_trakt">Trakt 评分</string>
   <string name="header_reality_check">真实度核验</string>
   <string name="header_reality_claims">银幕呈现与真实经过对比</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">切换圣诞节筛选器</string>
   <string name="switch_label_toggle_halloween_filters">切换万圣节筛选器</string>
   <string name="switch_label_toggle_list_privacy">切换列表隐私</string>
+  <string name="switch_label_toggle_new_year_filters">切换新年筛选器</string>
   <string name="tab_text_advanced_filters">高级</string>
   <string name="tab_text_jellyfin_password">密码</string>
   <string name="tab_text_jellyfin_quick_connect">快速连接</string>

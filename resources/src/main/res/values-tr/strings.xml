@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Hikayeleri kapat</string>
   <string name="button_label_collapse_list">%s listesini daralt</string>
   <string name="button_label_collapse_navbar">Daralt</string>
+  <string name="button_label_collapse_rating_sources">Her puanlama kaynağını gizle</string>
   <string name="button_label_comment_replies">Yorum Yanıtları</string>
   <string name="button_label_comment_reply">%s kullanıcısına yanıtla</string>
   <string name="button_label_comment_show_original_hint">Orijinal yorumu göster</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">%s listesini genişlet</string>
   <string name="button_label_expand_media_overview">\"%s\" genel bakışını genişlet</string>
   <string name="button_label_expand_navbar">Genişlet</string>
+  <string name="button_label_expand_rating_sources">Her puanlama kaynağını göster</string>
   <string name="button_label_filter_settings">%s ayarları</string>
   <string name="button_label_filter_settings_modified">%s ayarları, değiştirildi</string>
   <string name="button_label_filters">Filtreler</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Derecelendirmeler</string>
   <string name="header_ratings_official">Resmi Derecelendirmeler</string>
   <string name="header_ratings_quality_over_time">Zamanla Kalite</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes Seyirci</string>
   <string name="header_ratings_trakt">Trakt Derecelendirmesi</string>
   <string name="header_reality_check">Gerçeklik Kontrolü</string>
   <string name="header_reality_claims">Ekranda görünenler ve gerçekte yaşananlar</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Yılbaşı filtrelerini aç/kapat</string>
   <string name="switch_label_toggle_halloween_filters">Cadılar Bayramı filtrelerini aç/kapat</string>
   <string name="switch_label_toggle_list_privacy">Liste gizliliğini aç/kapat</string>
+  <string name="switch_label_toggle_new_year_filters">Yılbaşı filtrelerini aç/kapat</string>
   <string name="tab_text_advanced_filters">Gelişmiş</string>
   <string name="tab_text_jellyfin_password">Parola</string>
   <string name="tab_text_jellyfin_quick_connect">Hızlı Bağlantı</string>

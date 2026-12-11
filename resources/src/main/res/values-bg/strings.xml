@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Затвори историите</string>
   <string name="button_label_collapse_list">Свий списъка с %s</string>
   <string name="button_label_collapse_navbar">Свиване</string>
+  <string name="button_label_collapse_rating_sources">Скриване на всеки източник на рейтинг</string>
   <string name="button_label_comment_replies">Отговори на рецензия</string>
   <string name="button_label_comment_reply">Отговори на %s</string>
   <string name="button_label_comment_show_original_hint">Покажи оригиналния коментар</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Разгъни списъка с %s</string>
   <string name="button_label_expand_media_overview">Разшири преглед на \"%s\"</string>
   <string name="button_label_expand_navbar">Разширяване</string>
+  <string name="button_label_expand_rating_sources">Показване на всеки източник на рейтинг</string>
   <string name="button_label_filter_settings">Настройки за %s</string>
   <string name="button_label_filter_settings_modified">Настройки за %s, променени</string>
   <string name="button_label_filters">Филтри</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Оценки</string>
   <string name="header_ratings_official">Официални рейтинги</string>
   <string name="header_ratings_quality_over_time">Качество във времето</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes публика</string>
   <string name="header_ratings_trakt">Trakt рейтинг</string>
   <string name="header_reality_check">Проверка на реалността</string>
   <string name="header_reality_claims">На екрана срещу случилото се</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Включване/изключване на филтри за Коледа</string>
   <string name="switch_label_toggle_halloween_filters">Включване/изключване на филтри за Хелоуин</string>
   <string name="switch_label_toggle_list_privacy">Промяна на видимостта на списъка</string>
+  <string name="switch_label_toggle_new_year_filters">Включване/изключване на филтри за Нова година</string>
   <string name="tab_text_advanced_filters">Разширени</string>
   <string name="tab_text_jellyfin_password">Парола</string>
   <string name="tab_text_jellyfin_quick_connect">Бързо свързване</string>

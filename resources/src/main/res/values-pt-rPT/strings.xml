@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Fechar histórias</string>
   <string name="button_label_collapse_list">Recolher a lista %s</string>
   <string name="button_label_collapse_navbar">Recolher</string>
+  <string name="button_label_collapse_rating_sources">Ocultar cada fonte de classificação</string>
   <string name="button_label_comment_replies">Respostas à crítica</string>
   <string name="button_label_comment_reply">Responder a %s</string>
   <string name="button_label_comment_show_original_hint">Mostrar comentário original</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Expandir a lista %s</string>
   <string name="button_label_expand_media_overview">Expandir a descrição de «%s»</string>
   <string name="button_label_expand_navbar">Expandir</string>
+  <string name="button_label_expand_rating_sources">Mostrar cada fonte de classificação</string>
   <string name="button_label_filter_settings">Definições de %s</string>
   <string name="button_label_filter_settings_modified">Definições de %s, alteradas</string>
   <string name="button_label_filters">Filtros</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Classificações</string>
   <string name="header_ratings_official">Classificações oficiais</string>
   <string name="header_ratings_quality_over_time">Evolução das classificações</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Público do Rotten Tomatoes</string>
   <string name="header_ratings_trakt">Classificação Trakt</string>
   <string name="header_reality_check">Reality Check</string>
   <string name="header_reality_claims">No ecrã vs. na realidade</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Ativar/desativar filtros de Natal</string>
   <string name="switch_label_toggle_halloween_filters">Ativar/desativar filtros de Halloween</string>
   <string name="switch_label_toggle_list_privacy">Alterar privacidade da lista</string>
+  <string name="switch_label_toggle_new_year_filters">Ativar/desativar filtros de Ano Novo</string>
   <string name="tab_text_advanced_filters">Avançados</string>
   <string name="tab_text_jellyfin_password">Palavra-passe</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>
@@ -2302,7 +2306,7 @@
   <string name="text_footer_category_community">Comunidade</string>
   <string name="text_footer_category_legal">Legal</string>
   <string name="text_footer_category_platform">Plataforma</string>
-  <string name="text_footer_get_the_apps">Baixe os apps</string>
+  <string name="text_footer_get_the_apps">Descarrega as apps</string>
   <string name="text_free">Grátis</string>
   <string name="text_game_best">Recorde: %s</string>
   <string name="text_game_hint_swipe">Desliza para cima para mais alta e para baixo para mais baixa</string>

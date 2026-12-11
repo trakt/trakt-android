@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Zamknij historie</string>
   <string name="button_label_collapse_list">Zwiń listę %s</string>
   <string name="button_label_collapse_navbar">Zwiń</string>
+  <string name="button_label_collapse_rating_sources">Ukryj poszczególne źródła ocen</string>
   <string name="button_label_comment_replies">Odpowiedzi na recenzje</string>
   <string name="button_label_comment_reply">Odpowiedz %s</string>
   <string name="button_label_comment_show_original_hint">Pokaż oryginalny komentarz</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Rozwiń listę %s</string>
   <string name="button_label_expand_media_overview">Rozwiń opis \"%s\"</string>
   <string name="button_label_expand_navbar">Rozwiń</string>
+  <string name="button_label_expand_rating_sources">Pokaż poszczególne źródła ocen</string>
   <string name="button_label_filter_settings">Ustawienia %s</string>
   <string name="button_label_filter_settings_modified">Ustawienia %s, zmienione</string>
   <string name="button_label_filters">Filtry</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Oceny</string>
   <string name="header_ratings_official">Oficjalne oceny</string>
   <string name="header_ratings_quality_over_time">Jakość w czasie</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes – widownia</string>
   <string name="header_ratings_trakt">Ocena Trakt</string>
   <string name="header_reality_check">Reality Check</string>
   <string name="header_reality_claims">Na ekranie a rzeczywistość</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Przełącz filtry świąteczne</string>
   <string name="switch_label_toggle_halloween_filters">Przełącz filtry halloween</string>
   <string name="switch_label_toggle_list_privacy">Przełącz prywatność listy</string>
+  <string name="switch_label_toggle_new_year_filters">Przełącz filtry noworoczne</string>
   <string name="tab_text_advanced_filters">Zaawansowane</string>
   <string name="tab_text_jellyfin_password">Hasło</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>

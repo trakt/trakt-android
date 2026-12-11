@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Sluit verhalen</string>
   <string name="button_label_collapse_list">Lijst %s inklappen</string>
   <string name="button_label_collapse_navbar">Invouwen</string>
+  <string name="button_label_collapse_rating_sources">Verberg elke beoordelingsbron</string>
   <string name="button_label_comment_replies">Recensie reacties</string>
   <string name="button_label_comment_reply">Reageer op %s</string>
   <string name="button_label_comment_show_original_hint">Oorspronkelijke reactie weergeven</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Lijst %s uitvouwen</string>
   <string name="button_label_expand_media_overview">Vouw overzicht van \"%s\" uit</string>
   <string name="button_label_expand_navbar">Uitvouwen</string>
+  <string name="button_label_expand_rating_sources">Toon elke beoordelingsbron</string>
   <string name="button_label_filter_settings">%s instellingen</string>
   <string name="button_label_filter_settings_modified">%s instellingen, gewijzigd</string>
   <string name="button_label_filters">Filters</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Beoordelingen</string>
   <string name="header_ratings_official">Officiële beoordelingen</string>
   <string name="header_ratings_quality_over_time">Kwaliteit over tijd</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes-publiek</string>
   <string name="header_ratings_trakt">Trakt-beoordeling</string>
   <string name="header_reality_check">Reality Check</string>
   <string name="header_reality_claims">Op het scherm vs. wat er gebeurde</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Schakel kerstfilters in/uit</string>
   <string name="switch_label_toggle_halloween_filters">Schakel Halloween-filters in/uit</string>
   <string name="switch_label_toggle_list_privacy">Schakel lijstprivacy in/uit</string>
+  <string name="switch_label_toggle_new_year_filters">Schakel nieuwjaarsfilters in/uit</string>
   <string name="tab_text_advanced_filters">Geavanceerd</string>
   <string name="tab_text_jellyfin_password">Wachtwoord</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>

@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Close stories</string>
   <string name="button_label_collapse_list">Collapse %s list</string>
   <string name="button_label_collapse_navbar">Collapse</string>
+  <string name="button_label_collapse_rating_sources">Hide each rating source</string>
   <string name="button_label_comment_replies">Review Replies</string>
   <string name="button_label_comment_reply">Reply to %s</string>
   <string name="button_label_comment_show_original_hint">Show original comment</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Expand %s list</string>
   <string name="button_label_expand_media_overview">Expand \"%s\" overview</string>
   <string name="button_label_expand_navbar">Expand</string>
+  <string name="button_label_expand_rating_sources">Show each rating source</string>
   <string name="button_label_filter_settings">%s settings</string>
   <string name="button_label_filter_settings_modified">%s settings, changed</string>
   <string name="button_label_filters">Filters</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Ratings</string>
   <string name="header_ratings_official">Official Ratings</string>
   <string name="header_ratings_quality_over_time">Quality Over Time</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes Audience</string>
   <string name="header_ratings_trakt">Trakt Rating</string>
   <string name="header_reality_check">Reality Check</string>
   <string name="header_reality_claims">On screen vs what happened</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Toggle Christmas filters</string>
   <string name="switch_label_toggle_halloween_filters">Toggle Halloween filters</string>
   <string name="switch_label_toggle_list_privacy">Toggle list privacy</string>
+  <string name="switch_label_toggle_new_year_filters">Toggle New Year filters</string>
   <string name="tab_text_advanced_filters">Advanced</string>
   <string name="tab_text_jellyfin_password">Password</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>

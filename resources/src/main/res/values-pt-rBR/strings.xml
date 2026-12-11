@@ -112,6 +112,7 @@
   <string name="button_label_close_stories">Fechar histórias</string>
   <string name="button_label_collapse_list">Recolher lista %s</string>
   <string name="button_label_collapse_navbar">Recolher</string>
+  <string name="button_label_collapse_rating_sources">Ocultar cada fonte de avaliação</string>
   <string name="button_label_comment_replies">Respostas da Avaliação</string>
   <string name="button_label_comment_reply">Responder a %s</string>
   <string name="button_label_comment_show_original_hint">Mostrar comentário original</string>
@@ -148,6 +149,7 @@
   <string name="button_label_expand_list">Expandir lista %s</string>
   <string name="button_label_expand_media_overview">Expandir visão geral de \"%s\"</string>
   <string name="button_label_expand_navbar">Expandir</string>
+  <string name="button_label_expand_rating_sources">Mostrar cada fonte de avaliação</string>
   <string name="button_label_filter_settings">Configurações de %s</string>
   <string name="button_label_filter_settings_modified">Configurações de %s, alteradas</string>
   <string name="button_label_filters">Filtros</string>
@@ -1119,6 +1121,7 @@
   <string name="header_ratings">Avaliações</string>
   <string name="header_ratings_official">Classificações Oficiais</string>
   <string name="header_ratings_quality_over_time">Qualidade ao Longo do Tempo</string>
+  <string name="header_ratings_rotten_tomatoes_audience">Público do Rotten Tomatoes</string>
   <string name="header_ratings_trakt">Classificação Trakt</string>
   <string name="header_reality_check">Checagem de realidade</string>
   <string name="header_reality_claims">Na tela vs. o que aconteceu</string>
@@ -1964,6 +1967,7 @@
   <string name="switch_label_toggle_christmas_filters">Alternar filtros de Natal</string>
   <string name="switch_label_toggle_halloween_filters">Alternar filtros de Halloween</string>
   <string name="switch_label_toggle_list_privacy">Alternar privacidade da lista</string>
+  <string name="switch_label_toggle_new_year_filters">Alternar filtros de Ano Novo</string>
   <string name="tab_text_advanced_filters">Avançado</string>
   <string name="tab_text_jellyfin_password">Senha</string>
   <string name="tab_text_jellyfin_quick_connect">Quick Connect</string>
