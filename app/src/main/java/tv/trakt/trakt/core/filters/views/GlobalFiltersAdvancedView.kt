@@ -63,6 +63,7 @@ internal fun GlobalFiltersAdvancedView(
     onResetFilter: () -> Unit = { },
     onToggleMode: (GlobalFilterMode) -> Unit = { },
     onParentalGuideExpandedChange: (Boolean) -> Unit = { },
+    onRatingsExpandedChange: (Boolean) -> Unit = { },
 ) {
     Column(
         verticalArrangement = spacedBy(16.dp),
@@ -180,9 +181,15 @@ internal fun GlobalFiltersAdvancedView(
                 onUpdateFilter = onUpdateFilter,
             )
 
-            RatingFilter(
-                state = state,
-                onUpdateFilter = onUpdateFilter,
+            RatingFilters(
+                rangeOf = state.filter::ratingRange,
+                onRangeChange = { source, range ->
+                    onUpdateFilter(state.filter.withRatingRange(source, range), true)
+                },
+                onLinkedRangeChange = { onUpdateFilter(state.filter.withLinkedRatingRange(it), true) },
+                expanded = state.ratingsExpanded,
+                onExpandedChange = onRatingsExpandedChange,
+                modifier = Modifier.padding(top = 10.dp),
             )
 
             ParentalGuideFilters(
@@ -672,100 +679,6 @@ private fun RuntimeFilter(
                 for (i in 100..400 step 100) {
                     Text(
                         text = stringResource(R.string.label_minutes_short, i),
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.meta,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun RatingFilter(
-    state: GlobalFiltersState,
-    onUpdateFilter: (GlobalFilter, Boolean) -> Unit,
-) {
-    Column(
-        verticalArrangement = spacedBy(8.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 10.dp),
-    ) {
-        val rangeRatingValue = remember(state.filter.rating) {
-            mutableStateOf(
-                state.filter.rating?.let {
-                    it.first.toFloat()..it.second.toFloat()
-                } ?: (0f..100f),
-            )
-        }
-
-        Text(
-            text = stringResource(
-                R.string.advanced_filter_label_ratings,
-                rangeRatingValue.value.start.toInt(),
-                rangeRatingValue.value.endInclusive.toInt(),
-            ),
-            color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.buttonTertiary,
-            maxLines = 1,
-            overflow = Ellipsis,
-        )
-
-        TraktRangeSlider(
-            value = rangeRatingValue.value,
-            valueRange = 0f..100f,
-            steps = 99, // Step every 1%
-            onValueChange = { range ->
-                rangeRatingValue.value = range
-            },
-            onValueChangeFinished = {
-                val value = rangeRatingValue.value
-                onUpdateFilter(
-                    state.filter.copy(
-                        rating = value.start.toInt() to value.endInclusive.toInt(),
-                    ),
-                    true,
-                )
-            },
-            colors = SliderDefaults.colors(
-                activeTrackColor = TraktTheme.colors.accent,
-                inactiveTrackColor = Color.White,
-                thumbColor = TraktTheme.colors.accent,
-                activeTickColor = Color.Transparent,
-                inactiveTickColor = Color.Transparent,
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(25.dp),
-        )
-
-        Box(
-            contentAlignment = Alignment.Center,
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                for (i in 0..100 step 100) {
-                    Text(
-                        text = "$i%",
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.meta,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 46.dp),
-            ) {
-                for (i in 20..80 step 20) {
-                    Text(
-                        text = "$i%",
                         color = TraktTheme.colors.textSecondary,
                         style = TraktTheme.typography.meta,
                         textAlign = TextAlign.Center,

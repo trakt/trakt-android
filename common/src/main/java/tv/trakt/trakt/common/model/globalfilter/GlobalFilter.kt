@@ -44,6 +44,10 @@ data class GlobalFilter(
     @Serializable(with = ImmutableListSerializer::class)
     val excludedStatuses: ImmutableList<MediaStatus>? = null,
     val rating: Pair<Int, Int>? = null,
+    // Tenths of an IMDb point, so every rating source shares the 0-100 slider scale.
+    val imdbRating: Pair<Int, Int>? = null,
+    val rtMeter: Pair<Int, Int>? = null,
+    val rtUserMeter: Pair<Int, Int>? = null,
     val parentalNudity: Pair<Int, Int>? = null,
     val parentalViolence: Pair<Int, Int>? = null,
     val parentalProfanity: Pair<Int, Int>? = null,
@@ -227,6 +231,49 @@ data class GlobalFilter(
         }
     }
 
+    fun ratingRange(source: RatingSource): Pair<Int, Int>? {
+        val range = when (source) {
+            RatingSource.Trakt -> rating
+            RatingSource.Imdb -> imdbRating
+            RatingSource.RottenTomatoes -> rtMeter
+            RatingSource.RottenTomatoesAudience -> rtUserMeter
+        }
+        return range?.takeUnless { it == FULL_RATING_RANGE }
+    }
+
+    fun ratingParam(source: RatingSource): String? {
+        val range = ratingRange(source) ?: return null
+        return when (source) {
+            RatingSource.Imdb -> "${range.first / 10f}-${range.second / 10f}"
+            RatingSource.Trakt,
+            RatingSource.RottenTomatoes,
+            RatingSource.RottenTomatoesAudience,
+            -> "${range.first}-${range.second}"
+        }
+    }
+
+    fun withRatingRange(
+        source: RatingSource,
+        range: Pair<Int, Int>?,
+    ): GlobalFilter {
+        val value = range?.takeUnless { it == FULL_RATING_RANGE }
+        return when (source) {
+            RatingSource.Trakt -> copy(rating = value)
+            RatingSource.Imdb -> copy(imdbRating = value)
+            RatingSource.RottenTomatoes -> copy(rtMeter = value)
+            RatingSource.RottenTomatoesAudience -> copy(rtUserMeter = value)
+        }
+    }
+
+    fun withLinkedRatingRange(range: Pair<Int, Int>?): GlobalFilter {
+        return RatingSource.entries.fold(this) { filter, source ->
+            filter.withRatingRange(source, range)
+        }
+    }
+
+    private val isRatingActive: Boolean
+        get() = RatingSource.entries.any { ratingRange(it) != null }
+
     private val isParentalActive: Boolean
         get() = ParentalGuideCategory.entries.any { parentalRange(it) != null }
 
@@ -267,7 +314,7 @@ data class GlobalFilter(
             countries != null ||
             statuses != null ||
             isExclusionActive ||
-            (rating != null && rating != 0 to 100) ||
+            isRatingActive ||
             isParentalActive ||
             hideWatched ||
             hideWatchlist
@@ -285,11 +332,13 @@ data class GlobalFilter(
             countries != null ||
             statuses != null ||
             isExclusionActive ||
-            (rating != null && rating != 0 to 100) ||
+            isRatingActive ||
             isParentalActive
 }
 
 const val EXCLUSION_PREFIX = "-"
+
+private val FULL_RATING_RANGE = 0 to 100
 
 private fun mergeGenres(
     genres: List<MediaGenre>?,

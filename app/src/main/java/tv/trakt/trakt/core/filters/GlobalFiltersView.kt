@@ -94,6 +94,7 @@ internal fun GlobalFiltersView(
                     GlobalFiltersAdvancedView(
                         state = state,
                         onParentalGuideExpandedChange = viewModel::setParentalGuideExpanded,
+                        onRatingsExpandedChange = viewModel::setRatingsExpanded,
                         onToggleMode = { mode ->
                             if (state.filter.isAdvancedActive) {
                                 confirmationSheet = true

@@ -26,6 +26,7 @@ import tv.trakt.trakt.common.model.globalfilter.GlobalFilterMode
 private val KEY_FILTERS = stringPreferencesKey("key_global_filters_2")
 private val KEY_FILTERS_MODE = stringPreferencesKey("key_global_filters_mode_2")
 private val KEY_PARENTAL_GUIDE_EXPANDED = booleanPreferencesKey("key_parental_guide_expanded")
+private val KEY_RATINGS_EXPANDED = booleanPreferencesKey("key_ratings_expanded")
 
 internal class DefaultGlobalFilterManager(
     scope: CoroutineScope,
@@ -43,6 +44,10 @@ internal class DefaultGlobalFilterManager(
     private val parentalGuideExpandedState = dataStore.data
         .map { prefs -> prefs[KEY_PARENTAL_GUIDE_EXPANDED] ?: true }
         .stateIn(scope, SharingStarted.Eagerly, true)
+
+    private val ratingsExpandedState = dataStore.data
+        .map { prefs -> prefs[KEY_RATINGS_EXPANDED] ?: false }
+        .stateIn(scope, SharingStarted.Eagerly, false)
 
     private val filtersState = dataStore.data
         .map { prefs ->
@@ -106,7 +111,13 @@ internal class DefaultGlobalFilterManager(
         dataStore.edit { it[KEY_PARENTAL_GUIDE_EXPANDED] = expanded }
     }
 
+    override suspend fun setRatingsExpanded(expanded: Boolean) {
+        dataStore.edit { it[KEY_RATINGS_EXPANDED] = expanded }
+    }
+
     override fun isParentalGuideExpanded(): Boolean = parentalGuideExpandedState.value
+
+    override fun isRatingsExpanded(): Boolean = ratingsExpandedState.value
 
     override fun getFilter(): GlobalFilter = filtersState.value
 

@@ -12,6 +12,7 @@ internal data class GlobalFiltersState(
     val mode: GlobalFilterMode? = null,
     val filter: GlobalFilter = GlobalFilter.Default,
     val parentalGuideExpanded: Boolean = true,
+    val ratingsExpanded: Boolean = false,
     val likedGenres: ImmutableList<MediaGenre>? = null,
     val streamingOptions: StreamingServiceOptions = StreamingServiceOptions(),
 )
