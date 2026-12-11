@@ -176,20 +176,30 @@ private fun RatingSourceFilter(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Image(
-                painter = painterResource(source.iconRes),
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
-
-            Text(
-                text = stringResource(source.labelRes),
-                color = TraktTheme.colors.textPrimary,
-                style = TraktTheme.typography.buttonTertiary,
-                maxLines = 1,
-                overflow = Ellipsis,
+            Row(
+                horizontalArrangement = spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f),
-            )
+            ) {
+                Image(
+                    painter = painterResource(source.iconRes),
+                    contentDescription = null,
+                    modifier = Modifier.size(
+                        when {
+                            source == RatingSource.Imdb -> 20.dp
+                            else -> 14.dp
+                        },
+                    ),
+                )
+
+                Text(
+                    text = stringResource(source.labelRes),
+                    color = TraktTheme.colors.textPrimary,
+                    style = TraktTheme.typography.buttonTertiary,
+                    maxLines = 1,
+                    overflow = Ellipsis,
+                )
+            }
 
             Text(
                 text = rangeText(source, rangeValue.value.toRange()),
