@@ -186,8 +186,8 @@ private fun RatingSourceFilter(
 
             Text(
                 text = rangeText(source, rangeValue.value.toRange()),
-                color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.meta,
+                color = TraktTheme.colors.textPrimary,
+                style = TraktTheme.typography.buttonTertiary,
                 maxLines = 1,
             )
         }
