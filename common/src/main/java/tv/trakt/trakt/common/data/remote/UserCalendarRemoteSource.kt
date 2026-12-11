@@ -3,6 +3,7 @@ package tv.trakt.trakt.common.data.remote
 import org.openapitools.client.apis.CalendarsApi
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.common.model.globalfilter.RatingSource
 import tv.trakt.trakt.common.model.lists.ParentalGuideCategory
 import tv.trakt.trakt.common.networking.CalendarMediaDto
 import tv.trakt.trakt.common.networking.CalendarMovieDto
@@ -27,7 +28,10 @@ class UserCalendarRemoteSource(
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
-            ratings = filters?.rating?.let { "${it.first}-${it.second}" },
+            ratings = filters?.ratingParam(RatingSource.Trakt),
+            imdbRatings = filters?.ratingParam(RatingSource.Imdb),
+            rtMeters = filters?.ratingParam(RatingSource.RottenTomatoes),
+            rtUserMeters = filters?.ratingParam(RatingSource.RottenTomatoesAudience),
             startDate2 = null,
             endDate = null,
             runtimes = filters?.runtime?.let { "${it.first}-${it.second}" },
@@ -64,7 +68,10 @@ class UserCalendarRemoteSource(
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
-            ratings = filters?.rating?.let { "${it.first}-${it.second}" },
+            ratings = filters?.ratingParam(RatingSource.Trakt),
+            imdbRatings = filters?.ratingParam(RatingSource.Imdb),
+            rtMeters = filters?.ratingParam(RatingSource.RottenTomatoes),
+            rtUserMeters = filters?.ratingParam(RatingSource.RottenTomatoesAudience),
             startDate2 = null,
             endDate = null,
             runtimes = filters?.runtime?.let { "${it.first}-${it.second}" },
@@ -99,7 +106,10 @@ class UserCalendarRemoteSource(
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
-            ratings = filters?.rating?.let { "${it.first}-${it.second}" },
+            ratings = filters?.ratingParam(RatingSource.Trakt),
+            imdbRatings = filters?.ratingParam(RatingSource.Imdb),
+            rtMeters = filters?.ratingParam(RatingSource.RottenTomatoes),
+            rtUserMeters = filters?.ratingParam(RatingSource.RottenTomatoesAudience),
             startDate2 = null,
             endDate = null,
             runtimes = filters?.runtime?.let { "${it.first}-${it.second}" },

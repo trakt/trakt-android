@@ -144,6 +144,9 @@ class V3RecommendationsApi(
         request.subgenres?.let { parameter("subgenres", it) }
         request.years?.let { parameter("years", it) }
         request.ratings?.let { parameter("ratings", it) }
+        request.imdbRatings?.let { parameter("imdb_ratings", it) }
+        request.rtMeters?.let { parameter("rt_meters", it) }
+        request.rtUserMeters?.let { parameter("rt_user_meters", it) }
         request.runtimes?.let { parameter("runtimes", it) }
         request.certifications?.let { parameter("certifications", it) }
         request.parentalNudity?.let { parameter("parental_nudity", it) }

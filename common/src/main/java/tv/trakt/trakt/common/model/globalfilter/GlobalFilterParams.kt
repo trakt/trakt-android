@@ -7,7 +7,6 @@ fun GlobalFilter.toApiParams(): Map<String, String> {
         "genres" to genresParam,
         "subgenres" to subgenre?.joinToList { it },
         "years" to years?.let { "${it.first}-${it.second}" },
-        "ratings" to rating?.let { "${it.first}-${it.second}" },
         "runtimes" to runtime?.let { "${it.first}-${it.second}" },
         "certifications" to certificationsParam,
         "watchnow" to watchnowParam,
@@ -15,6 +14,8 @@ fun GlobalFilter.toApiParams(): Map<String, String> {
         "statuses" to statusesParam,
         "ignore_watched" to hideWatched.takeIf { it }?.toString(),
         "ignore_watchlisted" to hideWatchlist.takeIf { it }?.toString(),
+    ).plus(
+        RatingSource.entries.map { it.apiKey to ratingParam(it) },
     ).plus(
         ParentalGuideCategory.entries.map { it.apiKey to parentalParam(it) },
     ).mapNotNull { (key, value) -> value?.let { key to it } }

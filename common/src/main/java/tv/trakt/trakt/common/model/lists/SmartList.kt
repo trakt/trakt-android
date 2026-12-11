@@ -30,6 +30,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.discover.DiscoverSection
 import tv.trakt.trakt.common.model.globalfilter.EXCLUSION_PREFIX
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.common.model.globalfilter.RatingSource
 import tv.trakt.trakt.common.model.globalfilter.toExclusionTokens
 import tv.trakt.trakt.common.networking.SmartListDto
 import tv.trakt.trakt.common.networking.SmartListFiltersDto
@@ -514,7 +515,11 @@ data class SmartListFilters(
                 availability = filter.availability,
                 streamingServices = filter.streamingServices,
                 years = filter.years?.toRange(),
-                ratings = filter.rating?.takeIf { it != 0 to 100 }?.toRange(),
+                ratings = filter.ratingRange(RatingSource.Trakt)?.toRange(),
+                imdbRatings = filter.ratingRange(RatingSource.Imdb)
+                    ?.let { persistentListOf(it.first / 10f, it.second / 10f) },
+                rtMeters = filter.ratingRange(RatingSource.RottenTomatoes)?.toRange(),
+                rtUserMeters = filter.ratingRange(RatingSource.RottenTomatoesAudience)?.toRange(),
                 runtimes = filter.runtime?.toRange(),
                 parentalNudity = filter.parentalNudity?.toRange(),
                 parentalViolence = filter.parentalViolence?.toRange(),

@@ -19,6 +19,7 @@ import org.openapitools.client.models.PostUsersListsListAddRequestShowsInner
 import org.openapitools.client.models.PostUsersListsListAddRequestShowsInnerIds
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.common.model.globalfilter.RatingSource
 import tv.trakt.trakt.common.model.lists.ParentalGuideCategory
 import tv.trakt.trakt.common.model.sorting.Sorting
 import tv.trakt.trakt.common.model.toTraktId
@@ -52,7 +53,10 @@ class ShowsSyncRemoteSource(
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
-            ratings = filters?.rating?.let { "${it.first}-${it.second}" },
+            ratings = filters?.ratingParam(RatingSource.Trakt),
+            imdbRatings = filters?.ratingParam(RatingSource.Imdb),
+            rtMeters = filters?.ratingParam(RatingSource.RottenTomatoes),
+            rtUserMeters = filters?.ratingParam(RatingSource.RottenTomatoesAudience),
             startDate = null,
             endDate = null,
             runtimes = filters?.runtime?.let { "${it.first}-${it.second}" },

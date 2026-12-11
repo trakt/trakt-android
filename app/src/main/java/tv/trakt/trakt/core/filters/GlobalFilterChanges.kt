@@ -1,6 +1,7 @@
 package tv.trakt.trakt.core.filters
 
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.common.model.globalfilter.RatingSource
 import tv.trakt.trakt.common.model.lists.ParentalGuideCategory
 
 internal data class GlobalFilterChange(
@@ -16,10 +17,11 @@ private val filterKeys: List<Pair<String, (GlobalFilter) -> Any?>> = listOf(
     "certifications" to GlobalFilter::certificationsParam,
     "countries" to GlobalFilter::countriesParam,
     "statuses" to GlobalFilter::statusesParam,
-    "ratings" to GlobalFilter::rating,
     "ignore_watched" to GlobalFilter::hideWatched,
     "ignore_watchlisted" to GlobalFilter::hideWatchlist,
-) + ParentalGuideCategory.entries.map { category ->
+) + RatingSource.entries.map { source ->
+    source.apiKey to { filter: GlobalFilter -> filter.ratingRange(source) }
+} + ParentalGuideCategory.entries.map { category ->
     category.apiKey to { filter: GlobalFilter -> filter.parentalRange(category) }
 }
 

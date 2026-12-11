@@ -5,6 +5,7 @@ import org.openapitools.client.models.PostUsersFollow201Response
 import tv.trakt.trakt.common.helpers.extensions.toInstant
 import tv.trakt.trakt.common.helpers.extensions.toZonedDateTime
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.common.model.globalfilter.RatingSource
 import tv.trakt.trakt.common.model.lists.ParentalGuideCategory
 import tv.trakt.trakt.common.model.pagination.Pagination
 import tv.trakt.trakt.common.networking.SocialActivityItemDto
@@ -39,7 +40,10 @@ class UserSocialRemoteSource(
             genres = filters?.genresParam,
             subgenres = filters?.subgenre?.joinToString(","),
             years = filters?.years?.let { "${it.first}-${it.second}" },
-            ratings = filters?.rating?.let { "${it.first}-${it.second}" },
+            ratings = filters?.ratingParam(RatingSource.Trakt),
+            imdbRatings = filters?.ratingParam(RatingSource.Imdb),
+            rtMeters = filters?.ratingParam(RatingSource.RottenTomatoes),
+            rtUserMeters = filters?.ratingParam(RatingSource.RottenTomatoesAudience),
             runtimes = filters?.runtime?.let { "${it.first}-${it.second}" },
             countries = filters?.countriesParam,
             statuses = filters?.statusesParam,
