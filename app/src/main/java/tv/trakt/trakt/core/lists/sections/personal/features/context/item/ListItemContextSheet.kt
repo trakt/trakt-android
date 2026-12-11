@@ -32,6 +32,7 @@ import tv.trakt.trakt.core.lists.model.CustomListItem.EpisodeItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.MovieItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.SeasonItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.ShowItem
+import tv.trakt.trakt.core.offline.toActionErrorMessage
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -104,12 +105,12 @@ internal fun ListItemContextSheet(
                             }
                         }
                 },
-                onError = {
+                onError = { error ->
                     sheetScope.dismissWithMessage(
                         state = state,
                         snackHost = localSnack,
                         onDismiss = onDismiss,
-                        message = localRes.getString(R.string.error_text_unexpected_error_short),
+                        message = error.toActionErrorMessage(localRes),
                     )
                 },
                 modifier = Modifier
@@ -139,7 +140,7 @@ private fun CoroutineScope.dismissWithMessage(
     state: SheetState,
     onDismiss: () -> Unit,
     snackHost: SnackbarHostState,
-    message: String,
+    message: String?,
 ) {
     launch { state.hide() }
         .invokeOnCompletion {
@@ -147,6 +148,9 @@ private fun CoroutineScope.dismissWithMessage(
                 onDismiss()
             }
         }
+    if (message == null) {
+        return
+    }
     launch {
         val job = this@dismissWithMessage.launch {
             snackHost.showSnackbar(message)

@@ -118,6 +118,8 @@ internal class FirebaseAnalytics(
         const val LOGIN_FAIL = "login_fail"
         const val STREAMING_SERVICE = "streaming_service"
         const val REPORT_OPEN = "report_open"
+        const val OFFLINE_QUEUED = "offline_queued"
+        const val OFFLINE_REPLAYED = "offline_replayed"
         const val SPOILER_REVEAL = "spoiler_reveal"
         const val REPORT_SEND = "report_send"
         const val STATS_DRILLDOWN = "stats_drilldown"
@@ -171,6 +173,8 @@ internal class FirebaseAnalytics(
             LOGIN_FAIL,
             STREAMING_SERVICE,
             REPORT_OPEN,
+            OFFLINE_QUEUED,
+            OFFLINE_REPLAYED,
             SPOILER_REVEAL,
             REPORT_SEND,
             STATS_DRILLDOWN,
@@ -451,6 +455,22 @@ internal class FirebaseAnalytics(
     override fun logReportOpen(type: String) {
         firebaseAnalytics.logEvent(eventName(REPORT_OPEN)) {
             param(PARAMETER_TYPE, type)
+        }
+    }
+
+    override fun logOfflineQueued(type: String) {
+        firebaseAnalytics.logEvent(eventName(OFFLINE_QUEUED)) {
+            param(PARAMETER_TYPE, type)
+        }
+    }
+
+    override fun logOfflineReplayed(
+        type: String,
+        outcome: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(OFFLINE_REPLAYED)) {
+            param(PARAMETER_TYPE, type)
+            param(PARAMETER_OUTCOME, outcome)
         }
     }
 

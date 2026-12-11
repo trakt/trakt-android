@@ -11,12 +11,12 @@ import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 
-class UpdateShowFavoritesUseCase(
+open class UpdateShowFavoritesUseCase(
     private val remoteSource: ShowsSyncRemoteSource,
     private val userFavoritesLocalSource: UserFavoritesLocalSource,
     private val dataChanges: DataChanges,
 ) {
-    suspend fun addToFavorites(show: Show) {
+    open suspend fun addToFavorites(show: Show) {
         try {
             remoteSource.addToFavorites(
                 showId = show.ids.trakt,
@@ -37,7 +37,7 @@ class UpdateShowFavoritesUseCase(
         dataChanges.notify(Kind.Favorites)
     }
 
-    suspend fun removeFromFavorites(showId: TraktId) {
+    open suspend fun removeFromFavorites(showId: TraktId) {
         remoteSource.removeFromFavorites(
             showId = showId,
         )

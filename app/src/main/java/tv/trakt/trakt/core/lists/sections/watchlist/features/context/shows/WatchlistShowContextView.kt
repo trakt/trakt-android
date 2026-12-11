@@ -59,7 +59,7 @@ internal fun WatchlistShowContextView(
     onAddWatched: (Show) -> Unit,
     onRemoveWatchlist: (Show) -> Unit,
     onListsClick: () -> Unit,
-    onError: () -> Unit,
+    onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -75,9 +75,7 @@ internal fun WatchlistShowContextView(
     }
 
     LaunchedEffect(state.error) {
-        if (state.error != null) {
-            onError()
-        }
+        state.error?.let { onError(it) }
     }
 
     WatchlistShowContextViewContent(

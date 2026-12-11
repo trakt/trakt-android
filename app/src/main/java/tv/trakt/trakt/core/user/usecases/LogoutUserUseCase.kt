@@ -46,6 +46,7 @@ import tv.trakt.trakt.core.home.sections.activity.data.local.personal.HomePerson
 import tv.trakt.trakt.core.notifications.data.work.ScheduleNotificationsWorker
 import tv.trakt.trakt.core.notifications.data.work.mir.ScheduleMonthReviewNotificationWorker
 import tv.trakt.trakt.core.notifications.push.data.work.DeletePushTokenWorker
+import tv.trakt.trakt.core.offline.data.OfflineActionsLocalSource
 import tv.trakt.trakt.core.profile.sections.activity.data.local.comments.ProfileCommentsLocalSource
 import tv.trakt.trakt.core.profile.sections.activity.data.local.ratings.ProfileRatingsLocalSource
 import tv.trakt.trakt.core.profile.sections.progress.data.local.completed.ProgressCompletedLocalSource
@@ -98,6 +99,7 @@ internal class LogoutUserUseCase(
     private val localSoundtrack: SoundtrackLocalSource,
     private val localSmartListTemplates: SmartListTemplatesLocalSource,
     private val localPushToken: PushTokenLocalSource,
+    private val localOfflineActions: OfflineActionsLocalSource,
     private val appReviewUseCase: RequestAppReviewUseCase,
     private val analytics: Analytics,
 ) {
@@ -147,6 +149,7 @@ internal class LogoutUserUseCase(
         localSoundtrack.clear()
         localSmartListTemplates.clear()
         localPushToken.clearUploadedToken()
+        localOfflineActions.clear()
 
         localRecommendedShows.clear()
         localRecommendedMovies.clear()

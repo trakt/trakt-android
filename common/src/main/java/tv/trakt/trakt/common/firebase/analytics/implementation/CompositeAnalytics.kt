@@ -194,6 +194,17 @@ internal class CompositeAnalytics(
         targets.forEach { it.logReportOpen(type) }
     }
 
+    override fun logOfflineQueued(type: String) {
+        targets.forEach { it.logOfflineQueued(type) }
+    }
+
+    override fun logOfflineReplayed(
+        type: String,
+        outcome: String,
+    ) {
+        targets.forEach { it.logOfflineReplayed(type, outcome) }
+    }
+
     override fun logSpoilerReveal(type: String) {
         targets.forEach { it.logSpoilerReveal(type) }
     }

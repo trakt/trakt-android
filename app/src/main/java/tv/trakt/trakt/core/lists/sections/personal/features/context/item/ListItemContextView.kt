@@ -55,7 +55,7 @@ internal fun ListItemContextView(
     onRemoveWatched: () -> Unit,
     onRemoveList: () -> Unit,
     onListsClick: () -> Unit,
-    onError: () -> Unit,
+    onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -78,9 +78,7 @@ internal fun ListItemContextView(
     }
 
     LaunchedEffect(state.error) {
-        if (state.error != null) {
-            onError()
-        }
+        state.error?.let { onError(it) }
     }
 
     ListItemContextViewContent(

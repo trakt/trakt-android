@@ -67,6 +67,7 @@ import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.Media
 import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.Recap
 import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.Social
 import tv.trakt.trakt.core.notifications.di.notificationsModule
+import tv.trakt.trakt.core.offline.di.offlineModule
 import tv.trakt.trakt.core.people.di.peopleModule
 import tv.trakt.trakt.core.profile.di.profileDataModule
 import tv.trakt.trakt.core.profile.di.profileModule
@@ -201,6 +202,7 @@ internal class TraktApplication : Application() {
                 commonSearchModule,
                 reactionsModule,
                 ratingsDataModule,
+                offlineModule,
                 ratingsModule,
                 syncModule,
                 notificationsModule,
@@ -257,6 +259,7 @@ internal class TraktApplication : Application() {
                             TraktNotificationChannel.SocialFollowers,
                             TraktNotificationChannel.SocialCollaborations,
                             -> Social.id
+                            TraktNotificationChannel.OfflineSync -> null
                             else -> Media.id
                         }
                     },

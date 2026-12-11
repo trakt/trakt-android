@@ -12,6 +12,8 @@ import tv.trakt.trakt.common.data.remote.MoviesSyncRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.DateSelectionResult
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.core.offline.OfflineActionsExecutor
+import tv.trakt.trakt.core.offline.model.OfflineAction
 import tv.trakt.trakt.core.ratings.RemoveOrphanedRatingUseCase
 
 /**
@@ -21,6 +23,7 @@ import tv.trakt.trakt.core.ratings.RemoveOrphanedRatingUseCase
  */
 internal class UpdateMovieHistoryUseCase(
     private val remoteSource: MoviesSyncRemoteSource,
+    private val offlineActions: OfflineActionsExecutor,
     private val orphanedRatings: RemoveOrphanedRatingUseCase,
     private val loadProgressUseCase: LoadUserProgressUseCase,
     private val userProgressLocalSource: UserProgressLocalSource,
@@ -37,10 +40,12 @@ internal class UpdateMovieHistoryUseCase(
         val watchedAt = customDate?.dateString
             ?: nowUtcInstant().toString()
 
-        val response = remoteSource.addToWatched(
-            movieId = movieId,
-            watchedAt = watchedAt,
-        )
+        val response = offlineActions.execute(OfflineAction.AddMovieToHistory(movieId, watchedAt)) {
+            remoteSource.addToWatched(
+                movieId = movieId,
+                watchedAt = watchedAt,
+            )
+        }
 
         if (refreshProgress) {
             loadProgressUseCase.loadMoviesProgress()
@@ -57,9 +62,11 @@ internal class UpdateMovieHistoryUseCase(
         origin: ChangeOrigin? = null,
     ) {
         val orphanedRating = orphanedRatings.findMovie(movieId)
-        remoteSource.removeAllFromHistory(
-            movieId = movieId,
-        )
+        offlineActions.execute(OfflineAction.RemoveMovieFromHistory(movieId)) {
+            remoteSource.removeAllFromHistory(
+                movieId = movieId,
+            )
+        }
         orphanedRatings.remove(orphanedRating)
 
         userProgressLocalSource.removeMovies(ids = setOf(movieId))
@@ -73,9 +80,11 @@ internal class UpdateMovieHistoryUseCase(
         refreshProgress: Boolean = true,
     ) {
         val orphanedRating = orphanedRatings.findMovie(movieId)
-        remoteSource.removeSingleFromHistory(
-            playId = playId,
-        )
+        offlineActions.execute(OfflineAction.RemoveMoviePlay(movieId, playId)) {
+            remoteSource.removeSingleFromHistory(
+                playId = playId,
+            )
+        }
         orphanedRatings.remove(orphanedRating)
 
         if (refreshProgress) {

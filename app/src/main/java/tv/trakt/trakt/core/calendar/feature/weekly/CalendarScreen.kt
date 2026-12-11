@@ -98,6 +98,7 @@ import tv.trakt.trakt.core.discover.sections.releases.model.ReleaseType
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.offline.model.OfflineQueuedException
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.TraktHeader
@@ -652,7 +653,7 @@ private fun CalendarContent(
 ) {
     var animateIn by rememberSaveable { mutableStateOf(false) }
 
-    if (state.error != null) {
+    if (state.error != null && state.error !is OfflineQueuedException) {
         Text(
             text = "${
                 stringResource(

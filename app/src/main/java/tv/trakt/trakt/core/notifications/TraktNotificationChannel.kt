@@ -57,6 +57,12 @@ enum class TraktNotificationChannel(
         description = "Invites to collaborate on lists",
         importance = NotificationManager.IMPORTANCE_DEFAULT,
     ),
+    OfflineSync(
+        id = "id_channel_offline_sync",
+        title = "Offline sync",
+        description = "Problems syncing activity saved while offline",
+        importance = NotificationManager.IMPORTANCE_DEFAULT,
+    ),
     ;
 
     fun createChannel(): NotificationChannel {

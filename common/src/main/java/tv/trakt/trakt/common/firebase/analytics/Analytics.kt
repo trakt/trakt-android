@@ -254,6 +254,22 @@ interface Analytics {
     fun logReportOpen(type: String)
 
     /**
+     * Logs a tracking action saved to the offline queue.
+     * @param type The queued action (history:add, watchlist:remove, ...).
+     */
+    fun logOfflineQueued(type: String)
+
+    /**
+     * Logs the result of replaying a queued offline action.
+     * @param type The replayed action (history:add, watchlist:remove, ...).
+     * @param outcome The replay result (done, failed).
+     */
+    fun logOfflineReplayed(
+        type: String,
+        outcome: String,
+    )
+
+    /**
      * Logs revealing a blurred spoiler outside comments, such as an episode count.
      * @param type The revealed media type (show).
      */

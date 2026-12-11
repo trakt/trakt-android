@@ -75,6 +75,8 @@ internal object HalContract {
     const val EVENT_LOGOUT = "auth-action.logout"
     const val EVENT_STREAMING_SERVICE = "streaming-action.service"
     const val EVENT_REPORT_OPEN = "action.report-open"
+    const val EVENT_OFFLINE_QUEUED = "offline.queued"
+    const val EVENT_OFFLINE_REPLAYED = "offline.replayed"
     const val EVENT_REPORT = "action.report"
     const val EVENT_SPOILER_REVEAL = "action.spoiler-reveal"
     const val EVENT_GIF_PICKER = "action.gif-picker"

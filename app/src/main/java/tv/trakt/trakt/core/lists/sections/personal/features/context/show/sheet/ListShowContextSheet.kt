@@ -29,6 +29,7 @@ import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.lists.sections.personal.features.context.show.ListShowContextView
+import tv.trakt.trakt.core.offline.toActionErrorMessage
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -114,12 +115,12 @@ internal fun ListShowContextSheet(
                         message = localRes.getString(R.string.text_info_list_removed),
                     )
                 },
-                onError = {
+                onError = { error ->
                     sheetScope.dismissWithMessage(
                         state = state,
                         snackHost = localSnack,
                         onDismiss = onDismiss,
-                        message = localRes.getString(R.string.error_text_unexpected_error_short),
+                        message = error.toActionErrorMessage(localRes),
                     )
                 },
                 modifier = Modifier

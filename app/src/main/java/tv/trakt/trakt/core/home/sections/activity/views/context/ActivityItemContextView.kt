@@ -59,7 +59,7 @@ internal fun ActivityItemContextView(
     onPlayRemove: () -> Unit,
     onAddWatchlist: () -> Unit,
     onRemoveWatchlist: () -> Unit,
-    onError: () -> Unit,
+    onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -81,9 +81,7 @@ internal fun ActivityItemContextView(
     }
 
     LaunchedEffect(state.error) {
-        if (state.error != null) {
-            onError()
-        }
+        state.error?.let { onError(it) }
     }
 
     ActivityItemContextViewContent(

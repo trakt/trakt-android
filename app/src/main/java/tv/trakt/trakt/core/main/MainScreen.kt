@@ -124,6 +124,8 @@ import tv.trakt.trakt.core.main.ui.yir.MainYearInReviewView
 import tv.trakt.trakt.core.mixtape.navigation.LocalStartMixtape
 import tv.trakt.trakt.core.mixtape.navigation.MIXTAPE_SOURCE_POSTER_MENU
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtape
+import tv.trakt.trakt.core.offline.model.OfflineQueuedException
+import tv.trakt.trakt.core.offline.toMessage
 import tv.trakt.trakt.core.profile.navigation.ProfileDestination
 import tv.trakt.trakt.core.profile.sections.social.all.navigation.navigateToProfileSocial
 import tv.trakt.trakt.core.ratings.data.work.PostRatingException
@@ -185,6 +187,7 @@ internal fun MainScreen(
         viewModel.loadCheckIn()
         viewModel.loadNotifications()
         viewModel.loadYearInReview()
+        offlineViewModel.restoreSyncFailures()
     }
 
     LaunchedUpdateEffect(state.user) {
@@ -263,6 +266,12 @@ internal fun MainScreen(
                     message = localRes.getString(R.string.error_text_unexpected_error_short),
                 )
             }
+            error is OfflineQueuedException -> {
+                localSnackbar.showSnackbar(
+                    message = localRes.getString(R.string.text_offline_queued_message),
+                    duration = SnackbarDuration.Long,
+                )
+            }
             error is PostRatingException -> {
                 localSnackbar.showSnackbar(
                     message = localRes.getString(R.string.error_text_rating_not_saved),
@@ -282,6 +291,15 @@ internal fun MainScreen(
             }
         }
         viewModel.clearError()
+    }
+
+    LaunchedEffect(offlineState.syncResult) {
+        val result = offlineState.syncResult ?: return@LaunchedEffect
+        localSnackbar.showSnackbar(
+            message = result.toMessage(localRes),
+            duration = SnackbarDuration.Long,
+        )
+        offlineViewModel.consumeSyncResult(result)
     }
 
     LaunchedAppReview(

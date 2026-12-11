@@ -21,11 +21,14 @@ import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.fromDto
+import tv.trakt.trakt.core.offline.OfflineActionsExecutor
+import tv.trakt.trakt.core.offline.model.OfflineAction
 import tv.trakt.trakt.core.ratings.RemoveOrphanedRatingUseCase
 import tv.trakt.trakt.widgets.data.WidgetsUpdater
 
 internal class UpdateShowHistoryUseCase(
     private val remoteSource: ShowsSyncRemoteSource,
+    private val offlineActions: OfflineActionsExecutor,
     private val remoteEpisodesSyncSource: EpisodesSyncRemoteSource,
     private val remoteShowsSource: ShowsRemoteSource,
     private val remoteEpisodesSource: EpisodesRemoteSource,
@@ -49,28 +52,30 @@ internal class UpdateShowHistoryUseCase(
         val watchedAt = customDate?.dateString
             ?: nowUtcInstant().toString()
 
-        val watchedIds = when (loadProgressUseCase.isShowsLoaded()) {
-            true -> loadProgressUseCase.loadLocalShows()
-            false -> loadProgressUseCase.loadShowsProgress()
-        }
-            .firstOrNull { it.showId == showId }
-            ?.seasons
-            ?.flatMap { season -> season.episodes.map { it.id } }
-            ?.toSet()
-            .orEmpty()
+        offlineActions.execute(OfflineAction.AddShowToHistory(showId, watchedAt, watchAgain)) {
+            val watchedIds = when (loadProgressUseCase.isShowsLoaded()) {
+                true -> loadProgressUseCase.loadLocalShows()
+                false -> loadProgressUseCase.loadShowsProgress()
+            }
+                .firstOrNull { it.showId == showId }
+                ?.seasons
+                ?.flatMap { season -> season.episodes.map { it.id } }
+                ?.toSet()
+                .orEmpty()
 
-        if (watchedIds.isEmpty() || watchAgain) {
-            remoteSource.addToWatched(
-                showId = showId,
-                watchedAt = watchedAt,
-            )
-        } else {
-            val unwatchedIds = getUnwatchedEpisodeIds(showId, watchedIds)
-            if (unwatchedIds.isNotEmpty()) {
-                remoteEpisodesSyncSource.addToHistory(
-                    episodeIds = unwatchedIds,
+            if (watchedIds.isEmpty() || watchAgain) {
+                remoteSource.addToWatched(
+                    showId = showId,
                     watchedAt = watchedAt,
                 )
+            } else {
+                val unwatchedIds = getUnwatchedEpisodeIds(showId, watchedIds)
+                if (unwatchedIds.isNotEmpty()) {
+                    remoteEpisodesSyncSource.addToHistory(
+                        episodeIds = unwatchedIds,
+                        watchedAt = watchedAt,
+                    )
+                }
             }
         }
 
@@ -87,9 +92,11 @@ internal class UpdateShowHistoryUseCase(
         origin: ChangeOrigin? = null,
     ) {
         val orphanedRating = orphanedRatings.findShow(showId)
-        remoteSource.removeAllFromHistory(
-            showId = showId,
-        )
+        offlineActions.execute(OfflineAction.RemoveShowFromHistory(showId)) {
+            remoteSource.removeAllFromHistory(
+                showId = showId,
+            )
+        }
         orphanedRatings.remove(orphanedRating)
         widgetsUpdater.refreshInBackground()
 

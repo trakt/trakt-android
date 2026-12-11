@@ -13,6 +13,8 @@ import tv.trakt.trakt.common.model.DateSelectionResult
 import tv.trakt.trakt.common.model.SeasonEpisode
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.toTraktId
+import tv.trakt.trakt.core.offline.OfflineActionsExecutor
+import tv.trakt.trakt.core.offline.model.OfflineAction
 import tv.trakt.trakt.core.ratings.RemoveOrphanedRatingUseCase
 import tv.trakt.trakt.widgets.data.WidgetsUpdater
 
@@ -22,6 +24,7 @@ import tv.trakt.trakt.widgets.data.WidgetsUpdater
  */
 internal class UpdateEpisodeHistoryUseCase(
     private val remoteSource: EpisodesSyncRemoteSource,
+    private val offlineActions: OfflineActionsExecutor,
     private val widgetsUpdater: WidgetsUpdater,
     private val orphanedRatings: RemoveOrphanedRatingUseCase,
     private val loadProgressUseCase: LoadUserProgressUseCase,
@@ -38,10 +41,12 @@ internal class UpdateEpisodeHistoryUseCase(
         val watchedAt = customDate?.dateString
             ?: nowUtcInstant().toString()
 
-        val response = remoteSource.addToHistory(
-            episodeId = episodeId,
-            watchedAt = watchedAt,
-        )
+        val response = offlineActions.execute(OfflineAction.AddEpisodeToHistory(episodeId, watchedAt)) {
+            remoteSource.addToHistory(
+                episodeId = episodeId,
+                watchedAt = watchedAt,
+            )
+        }
         widgetsUpdater.refreshInBackground()
 
         if (refreshProgress) {
@@ -62,12 +67,16 @@ internal class UpdateEpisodeHistoryUseCase(
         val watchedAt = customDate?.dateString
             ?: nowUtcInstant().toString()
 
-        val response = remoteSource.addToHistory(
-            showId = showId,
-            season = seasonEpisode.season,
-            episode = seasonEpisode.episode,
-            watchedAt = watchedAt,
-        )
+        val response = offlineActions.execute(
+            OfflineAction.AddShowEpisodeToHistory(showId, seasonEpisode.season, seasonEpisode.episode, watchedAt),
+        ) {
+            remoteSource.addToHistory(
+                showId = showId,
+                season = seasonEpisode.season,
+                episode = seasonEpisode.episode,
+                watchedAt = watchedAt,
+            )
+        }
         widgetsUpdater.refreshInBackground()
 
         if (refreshProgress) {
@@ -89,10 +98,12 @@ internal class UpdateEpisodeHistoryUseCase(
         val watchedAt = customDate?.dateString
             ?: nowUtcInstant().toString()
 
-        remoteSource.addToHistory(
-            episodeIds = episodeIds,
-            watchedAt = watchedAt,
-        )
+        offlineActions.execute(OfflineAction.AddEpisodesToHistory(episodeIds, watchedAt)) {
+            remoteSource.addToHistory(
+                episodeIds = episodeIds,
+                watchedAt = watchedAt,
+            )
+        }
         widgetsUpdater.refreshInBackground()
 
         if (refreshProgress) {
@@ -102,9 +113,11 @@ internal class UpdateEpisodeHistoryUseCase(
     }
 
     suspend fun addToHistory(episodes: List<Pair<TraktId, String>>) {
-        remoteSource.addToHistory(
-            episodes = episodes,
-        )
+        offlineActions.execute(OfflineAction.AddDatedEpisodesToHistory(episodes)) {
+            remoteSource.addToHistory(
+                episodes = episodes,
+            )
+        }
         widgetsUpdater.refreshInBackground()
 
         loadProgressUseCase.loadShowsProgress()
@@ -116,7 +129,9 @@ internal class UpdateEpisodeHistoryUseCase(
         origin: ChangeOrigin? = null,
         refreshProgress: Boolean = true,
     ) {
-        removeEpisode(episodeId)
+        offlineActions.execute(OfflineAction.RemoveEpisodeFromHistory(episodeId.toTraktId())) {
+            removeEpisode(episodeId)
+        }
         widgetsUpdater.refreshInBackground()
 
         if (refreshProgress) {
@@ -126,7 +141,9 @@ internal class UpdateEpisodeHistoryUseCase(
     }
 
     suspend fun removeEpisodesFromHistory(episodeIds: List<TraktId>) {
-        episodeIds.forEach { removeEpisode(it.value) }
+        offlineActions.execute(OfflineAction.RemoveEpisodesFromHistory(episodeIds)) {
+            episodeIds.forEach { removeEpisode(it.value) }
+        }
         widgetsUpdater.refreshInBackground()
 
         loadProgressUseCase.loadShowsProgress()
@@ -137,9 +154,11 @@ internal class UpdateEpisodeHistoryUseCase(
         seasonId: Int,
         origin: ChangeOrigin? = null,
     ) {
-        remoteSource.removeSeasonFromHistory(
-            seasonId = seasonId,
-        )
+        offlineActions.execute(OfflineAction.RemoveSeasonFromHistory(seasonId.toTraktId())) {
+            remoteSource.removeSeasonFromHistory(
+                seasonId = seasonId,
+            )
+        }
         widgetsUpdater.refreshInBackground()
 
         loadProgressUseCase.loadShowsProgress()
@@ -153,9 +172,11 @@ internal class UpdateEpisodeHistoryUseCase(
         refreshProgress: Boolean = true,
     ) {
         val orphanedRating = orphanedRatings.findEpisode(episodeId)
-        remoteSource.removePlayFromHistory(
-            playId = playId,
-        )
+        offlineActions.execute(OfflineAction.RemoveEpisodePlay(episodeId, playId)) {
+            remoteSource.removePlayFromHistory(
+                playId = playId,
+            )
+        }
         orphanedRatings.remove(orphanedRating)
         widgetsUpdater.refreshInBackground()
 

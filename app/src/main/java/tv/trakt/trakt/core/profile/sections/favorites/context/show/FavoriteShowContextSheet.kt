@@ -22,6 +22,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.offline.toActionErrorMessage
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -77,12 +78,12 @@ internal fun FavoriteShowContextSheet(
                         message = localRes.getString(R.string.text_info_history_removed),
                     )
                 },
-                onError = {
+                onError = { error ->
                     sheetScope.dismissWithMessage(
                         state = state,
                         snackHost = localSnack,
                         onDismiss = onDismiss,
-                        message = localRes.getString(R.string.error_text_unexpected_error_short),
+                        message = error.toActionErrorMessage(localRes),
                     )
                 },
                 modifier = Modifier
@@ -97,7 +98,7 @@ private fun CoroutineScope.dismissWithMessage(
     state: SheetState,
     onDismiss: () -> Unit,
     snackHost: SnackbarHostState,
-    message: String,
+    message: String?,
 ) {
     launch { state.hide() }
         .invokeOnCompletion {
@@ -105,6 +106,9 @@ private fun CoroutineScope.dismissWithMessage(
                 onDismiss()
             }
         }
+    if (message == null) {
+        return
+    }
     launch {
         val job = this@dismissWithMessage.launch {
             snackHost.showSnackbar(message)

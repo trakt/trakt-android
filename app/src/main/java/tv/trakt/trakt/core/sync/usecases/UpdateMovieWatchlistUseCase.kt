@@ -9,9 +9,12 @@ import tv.trakt.trakt.common.data.remote.MoviesSyncRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.core.offline.OfflineActionsExecutor
+import tv.trakt.trakt.core.offline.model.OfflineAction
 
 internal class UpdateMovieWatchlistUseCase(
     private val remoteSource: MoviesSyncRemoteSource,
+    private val offlineActions: OfflineActionsExecutor,
     private val widgetsUpdater: tv.trakt.trakt.widgets.widget.calendar.CalendarWidgetUpdater,
     private val userWatchlistLocalSource: UserWatchlistLocalSource,
     private val userWatchlistMinLocalSource: UserWatchlistMinimalLocalSource,
@@ -20,9 +23,11 @@ internal class UpdateMovieWatchlistUseCase(
     suspend fun addToWatchlist(movie: Movie) {
         val movieId = movie.ids.trakt
 
-        remoteSource.addToWatchlist(
-            movieId = movieId,
-        )
+        offlineActions.execute(OfflineAction.AddMovieToWatchlist(movie)) {
+            remoteSource.addToWatchlist(
+                movieId = movieId,
+            )
+        }
         widgetsUpdater.refreshInBackground()
 
         userWatchlistLocalSource.addMovies(
@@ -39,9 +44,11 @@ internal class UpdateMovieWatchlistUseCase(
     }
 
     suspend fun removeFromWatchlist(movieId: TraktId) {
-        remoteSource.removeFromWatchlist(
-            movieId = movieId,
-        )
+        offlineActions.execute(OfflineAction.RemoveMovieFromWatchlist(movieId)) {
+            remoteSource.removeFromWatchlist(
+                movieId = movieId,
+            )
+        }
         widgetsUpdater.refreshInBackground()
 
         userWatchlistLocalSource.removeMovies(ids = setOf(movieId))
