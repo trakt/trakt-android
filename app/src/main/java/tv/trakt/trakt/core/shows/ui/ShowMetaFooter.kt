@@ -58,7 +58,7 @@ fun ShowMetaFooter(
     onCheckLongClick: (() -> Unit)? = null,
 ) {
     val epsString = stringResource(R.string.tag_text_number_of_episodes, episodes)
-    val metaString = remember {
+    val metaString = remember(show, episodes, epsString) {
         buildString {
             show.releasedAt?.let {
                 append(it.toLocal().year)
