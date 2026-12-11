@@ -271,9 +271,6 @@ data class GlobalFilter(
         }
     }
 
-    val isRatingLinked: Boolean
-        get() = RatingSource.entries.map(::ratingRange).distinct().size == 1
-
     private val isRatingActive: Boolean
         get() = RatingSource.entries.any { ratingRange(it) != null }
 

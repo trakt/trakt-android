@@ -181,8 +181,11 @@ internal fun GlobalFiltersAdvancedView(
             )
 
             RatingFilters(
-                filter = state.filter,
-                onFilterChange = { onUpdateFilter(it, true) },
+                rangeOf = state.filter::ratingRange,
+                onRangeChange = { source, range ->
+                    onUpdateFilter(state.filter.withRatingRange(source, range), true)
+                },
+                onLinkedRangeChange = { onUpdateFilter(state.filter.withLinkedRatingRange(it), true) },
                 modifier = Modifier.padding(top = 10.dp),
             )
 

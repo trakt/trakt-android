@@ -27,7 +27,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.LoadingState
@@ -37,11 +36,13 @@ import tv.trakt.trakt.common.model.MediaStatus
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter.Availability
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter.Certification
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter.Region
+import tv.trakt.trakt.common.model.globalfilter.RatingSource
 import tv.trakt.trakt.common.model.lists.ParentalGuideSeverity
 import tv.trakt.trakt.common.model.lists.SmartListFilters
 import tv.trakt.trakt.core.filters.ColumnsSpacing
 import tv.trakt.trakt.core.filters.RowsSpacing
 import tv.trakt.trakt.core.filters.views.ParentalGuideFilters
+import tv.trakt.trakt.core.filters.views.RatingFilters
 import tv.trakt.trakt.core.filters.views.StreamingAdvancedFilter
 import tv.trakt.trakt.core.filters.views.StreamingSelection
 import tv.trakt.trakt.core.filters.views.dropdowns.DropdownExclusion
@@ -53,6 +54,7 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktRangeSlider
 import tv.trakt.trakt.ui.components.switch.TraktSwitch
 import tv.trakt.trakt.ui.theme.TraktTheme
+import kotlin.math.roundToInt
 
 private val YearsMin = 1930
 private val YearsMax = 2040
@@ -163,10 +165,14 @@ internal fun CreateSmartListFiltersAdvancedView(
                 enabled = enabled,
             )
 
-            RatingFilter(
-                state = state,
-                onUpdateFilter = onFiltersChange,
+            RatingFilters(
+                rangeOf = state.filters::ratingRange,
+                onRangeChange = { source, range ->
+                    onFiltersChange(state.filters.withRatingRange(source, range), true)
+                },
+                onLinkedRangeChange = { onFiltersChange(state.filters.withLinkedRatingRange(it), true) },
                 enabled = enabled,
+                modifier = Modifier.padding(top = 10.dp),
             )
 
             SwitchesFilter(
@@ -785,113 +791,6 @@ private fun RuntimeFilter(
 }
 
 @Composable
-private fun RatingFilter(
-    state: CreateSmartListState,
-    onUpdateFilter: (SmartListFilters, Boolean) -> Unit,
-    enabled: Boolean,
-) {
-    Column(
-        verticalArrangement = spacedBy(8.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 10.dp),
-    ) {
-        val rangeRatingValue = remember(state.filters.ratings) {
-            mutableStateOf(
-                state.filters.ratings?.let {
-                    (it.getOrNull(0) ?: RatingMin).toFloat()..(it.getOrNull(1) ?: RatingMax).toFloat()
-                } ?: (RatingMin.toFloat()..RatingMax.toFloat()),
-            )
-        }
-
-        Text(
-            text = stringResource(
-                R.string.advanced_filter_label_ratings,
-                rangeRatingValue.value.start.toInt(),
-                rangeRatingValue.value.endInclusive.toInt(),
-            ),
-            color = TraktTheme.colors.textPrimary,
-            style = TraktTheme.typography.buttonTertiary,
-            maxLines = 1,
-            overflow = Ellipsis,
-        )
-
-        TraktRangeSlider(
-            value = rangeRatingValue.value,
-            enabled = enabled,
-            valueRange = RatingMin.toFloat()..RatingMax.toFloat(),
-            steps = 99, // Step every 1%
-            onValueChange = { range ->
-                rangeRatingValue.value = range
-            },
-            onValueChangeFinished = {
-                val value = rangeRatingValue.value
-                val start = value.start.toInt()
-                val end = value.endInclusive.toInt()
-                onUpdateFilter(
-                    state.filters.withRatingRange(
-                        if (start == RatingMin && end == RatingMax) {
-                            null
-                        } else {
-                            persistentListOf(start, end)
-                        },
-                    ),
-                    true,
-                )
-            },
-            colors = SliderDefaults.colors(
-                activeTrackColor = TraktTheme.colors.accent,
-                inactiveTrackColor = Color.White,
-                thumbColor = TraktTheme.colors.accent,
-                activeTickColor = Color.Transparent,
-                inactiveTickColor = Color.Transparent,
-                disabledActiveTrackColor = TraktTheme.colors.dialogOnContainer,
-                disabledActiveTickColor = TraktTheme.colors.dialogOnContainer,
-                disabledThumbColor = TraktTheme.colors.dialogOnContainer,
-                disabledInactiveTrackColor = TraktTheme.colors.dialogOnContainer,
-                disabledInactiveTickColor = TraktTheme.colors.dialogOnContainer,
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(25.dp),
-        )
-
-        Box(
-            contentAlignment = Alignment.Center,
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                for (i in RatingMin..RatingMax step 100) {
-                    Text(
-                        text = "$i%",
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.meta,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 46.dp),
-            ) {
-                for (i in 20..80 step 20) {
-                    Text(
-                        text = "$i%",
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.meta,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun SwitchesFilter(
     state: CreateSmartListState,
     onUpdateFilter: (SmartListFilters, Boolean) -> Unit,
@@ -1040,14 +939,35 @@ private fun PreviewDisabled() {
     }
 }
 
-// The advanced rating range applies to the Trakt, IMDb and Rotten Tomatoes scores at once.
-private fun SmartListFilters.withRatingRange(range: ImmutableList<Int>?): SmartListFilters {
-    return copy(
-        ratings = range,
-        imdbRatings = range?.map { it / 10f }?.toImmutableList(),
-        rtMeters = range,
-        rtUserMeters = range,
-    )
+// IMDb ranges are mapped to tenths so every rating source shares the 0-100 slider scale.
+private fun SmartListFilters.ratingRange(source: RatingSource): Pair<Int, Int>? {
+    val range = when (source) {
+        RatingSource.Trakt -> ratings
+        RatingSource.Imdb -> imdbRatings?.map { (it * 10).roundToInt() }
+        RatingSource.RottenTomatoes -> rtMeters
+        RatingSource.RottenTomatoesAudience -> rtUserMeters
+    }
+    val min = range?.getOrNull(0) ?: return null
+    return (min to (range.getOrNull(1) ?: RatingMax)).takeUnless { it == RatingMin to RatingMax }
+}
+
+private fun SmartListFilters.withRatingRange(
+    source: RatingSource,
+    range: Pair<Int, Int>?,
+): SmartListFilters {
+    val value = range
+        ?.takeUnless { it == RatingMin to RatingMax }
+        ?.let { persistentListOf(it.first, it.second) }
+    return when (source) {
+        RatingSource.Trakt -> copy(ratings = value)
+        RatingSource.Imdb -> copy(imdbRatings = value?.map { it / 10f }?.toImmutableList())
+        RatingSource.RottenTomatoes -> copy(rtMeters = value)
+        RatingSource.RottenTomatoesAudience -> copy(rtUserMeters = value)
+    }
+}
+
+private fun SmartListFilters.withLinkedRatingRange(range: Pair<Int, Int>?): SmartListFilters {
+    return RatingSource.entries.fold(this) { filters, source -> filters.withRatingRange(source, range) }
 }
 
 private fun List<Int>.toSeverityRange(): Pair<Int, Int>? {

@@ -46,12 +46,14 @@ private const val RATING_MAX = 100
 
 @Composable
 internal fun RatingFilters(
-    filter: GlobalFilter,
-    onFilterChange: (GlobalFilter) -> Unit,
+    rangeOf: (RatingSource) -> Pair<Int, Int>?,
+    onRangeChange: (RatingSource, Pair<Int, Int>?) -> Unit,
+    onLinkedRangeChange: (Pair<Int, Int>?) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
-    var expanded by rememberSaveable { mutableStateOf(!filter.isRatingLinked) }
-    val isLinked = filter.isRatingLinked
+    val isLinked = RatingSource.entries.map(rangeOf).distinct().size == 1
+    var expanded by rememberSaveable { mutableStateOf(!isLinked) }
 
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180F else 0F,
@@ -92,22 +94,24 @@ internal fun RatingFilters(
                 RatingSource.entries.forEach { source ->
                     RatingSourceFilter(
                         source = source,
-                        range = filter.ratingRange(source),
-                        onRangeChange = { onFilterChange(filter.withRatingRange(source, it)) },
+                        range = rangeOf(source),
+                        enabled = enabled,
+                        onRangeChange = { onRangeChange(source, it) },
                     )
                 }
             }
 
             isLinked -> {
                 LinkedRatingFilter(
-                    range = filter.ratingRange(RatingSource.Trakt),
-                    onRangeChange = { onFilterChange(filter.withLinkedRatingRange(it)) },
+                    range = rangeOf(RatingSource.Trakt),
+                    enabled = enabled,
+                    onRangeChange = onLinkedRangeChange,
                 )
             }
 
             else -> {
                 RatingSourceChips(
-                    filter = filter,
+                    rangeOf = rangeOf,
                     onClick = { expanded = true },
                 )
             }
@@ -118,6 +122,7 @@ internal fun RatingFilters(
 @Composable
 private fun LinkedRatingFilter(
     range: Pair<Int, Int>?,
+    enabled: Boolean,
     onRangeChange: (Pair<Int, Int>?) -> Unit,
 ) {
     val rangeValue = remember(range) {
@@ -142,6 +147,7 @@ private fun LinkedRatingFilter(
 
         RatingSlider(
             value = rangeValue.value,
+            enabled = enabled,
             onValueChange = { rangeValue.value = it },
             onValueChangeFinished = { onRangeChange(rangeValue.value.toRange()) },
         )
@@ -154,6 +160,7 @@ private fun LinkedRatingFilter(
 private fun RatingSourceFilter(
     source: RatingSource,
     range: Pair<Int, Int>?,
+    enabled: Boolean,
     onRangeChange: (Pair<Int, Int>?) -> Unit,
 ) {
     val rangeValue = remember(range) {
@@ -194,6 +201,7 @@ private fun RatingSourceFilter(
 
         RatingSlider(
             value = rangeValue.value,
+            enabled = enabled,
             onValueChange = { rangeValue.value = it },
             onValueChangeFinished = { onRangeChange(rangeValue.value.toRange()) },
         )
@@ -204,7 +212,7 @@ private fun RatingSourceFilter(
 
 @Composable
 private fun RatingSourceChips(
-    filter: GlobalFilter,
+    rangeOf: (RatingSource) -> Pair<Int, Int>?,
     onClick: () -> Unit,
 ) {
     FlowRow(
@@ -213,7 +221,7 @@ private fun RatingSourceChips(
         modifier = Modifier.fillMaxWidth(),
     ) {
         RatingSource.entries.forEach { source ->
-            val range = filter.ratingRange(source)
+            val range = rangeOf(source)
             if (range != null) {
                 FilterChip(
                     selected = true,
@@ -237,11 +245,13 @@ private fun RatingSourceChips(
 @Composable
 private fun RatingSlider(
     value: ClosedFloatingPointRange<Float>,
+    enabled: Boolean,
     onValueChange: (ClosedFloatingPointRange<Float>) -> Unit,
     onValueChangeFinished: () -> Unit,
 ) {
     TraktRangeSlider(
         value = value,
+        enabled = enabled,
         valueRange = RATING_MIN.toFloat()..RATING_MAX.toFloat(),
         steps = RATING_MAX - RATING_MIN - 1,
         onValueChange = onValueChange,
@@ -252,6 +262,11 @@ private fun RatingSlider(
             thumbColor = TraktTheme.colors.accent,
             activeTickColor = Color.Transparent,
             inactiveTickColor = Color.Transparent,
+            disabledActiveTrackColor = TraktTheme.colors.dialogOnContainer,
+            disabledActiveTickColor = TraktTheme.colors.dialogOnContainer,
+            disabledThumbColor = TraktTheme.colors.dialogOnContainer,
+            disabledInactiveTrackColor = TraktTheme.colors.dialogOnContainer,
+            disabledInactiveTickColor = TraktTheme.colors.dialogOnContainer,
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -364,8 +379,9 @@ private val RatingSource.labelRes: Int
 private fun LinkedPreview() {
     TraktTheme {
         RatingFilters(
-            filter = GlobalFilter.Default.withLinkedRatingRange(60 to 100),
-            onFilterChange = {},
+            rangeOf = { 60 to 100 },
+            onRangeChange = { _, _ -> },
+            onLinkedRangeChange = {},
         )
     }
 }
@@ -378,10 +394,11 @@ private fun LinkedPreview() {
 private fun SplitPreview() {
     TraktTheme {
         RatingFilters(
-            filter = GlobalFilter.Default
+            rangeOf = GlobalFilter.Default
                 .withRatingRange(RatingSource.Imdb, 70 to 100)
-                .withRatingRange(RatingSource.RottenTomatoes, 80 to 100),
-            onFilterChange = {},
+                .withRatingRange(RatingSource.RottenTomatoes, 80 to 100)::ratingRange,
+            onRangeChange = { _, _ -> },
+            onLinkedRangeChange = {},
         )
     }
 }
