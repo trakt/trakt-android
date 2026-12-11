@@ -177,6 +177,7 @@ internal val profileModule = module {
             localSoundtrack = get(),
             localSmartListTemplates = get(),
             localPushToken = get(),
+            unregisterPushToken = get(),
             localOfflineActions = get(),
             appReviewUseCase = get(),
             analytics = get(),
