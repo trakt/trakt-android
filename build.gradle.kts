@@ -16,6 +16,7 @@ openApiGenerate {
     generateModelTests = false
     typeMappings = mapOf(
         "number+int64" to "kotlin.Long",
+        "number" to "kotlin.Double",
     )
     configOptions = mapOf(
         "library" to "jvm-ktor",
