@@ -28,6 +28,7 @@ import tv.trakt.trakt.common.networking.SyncLibraryMediaDto
 import tv.trakt.trakt.common.networking.UserStatsDto
 import tv.trakt.trakt.common.networking.UserWatchingDto
 import tv.trakt.trakt.common.networking.api.v3.V3UserApi
+import tv.trakt.trakt.common.networking.api.v3.model.V3DeletePushTokenRequest
 import tv.trakt.trakt.common.networking.api.v3.model.V3PushTokenRequest
 import tv.trakt.trakt.common.networking.api.v3.model.V3SyncConnectionResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3UserMatchResponse
@@ -292,6 +293,12 @@ class UserRemoteSource(
                 deviceId = deviceId,
                 platform = "android",
             ),
+        )
+    }
+
+    suspend fun deletePushToken(deviceId: String) {
+        v3UserApi.deletePushToken(
+            V3DeletePushTokenRequest(deviceId = deviceId),
         )
     }
 

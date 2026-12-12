@@ -5,10 +5,12 @@ import android.app.NotificationManager
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.crashlytics
 import com.jakewharton.processphoenix.ProcessPhoenix
+import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.koin.androidContext
@@ -99,6 +101,7 @@ import tv.trakt.trakt.core.sync.di.syncModule
 import tv.trakt.trakt.core.today.di.todayDataModule
 import tv.trakt.trakt.core.today.di.todayModule
 import tv.trakt.trakt.core.trivia.di.triviaModule
+import tv.trakt.trakt.core.user.usecases.LogoutExpiredSessionUseCase
 import tv.trakt.trakt.core.userprofile.di.userProfileModule
 import tv.trakt.trakt.core.vipveteran.di.vipVeteranModule
 import tv.trakt.trakt.helpers.player.di.youTubePlayerModule
@@ -126,6 +129,7 @@ internal class TraktApplication : Application() {
         setupFirebaseCrashlytics()
 
         registerCoilImageLoader { get() }
+        observeExpiredSession()
     }
 
     fun setupFirebaseCrashlytics() {
@@ -231,6 +235,16 @@ internal class TraktApplication : Application() {
     private fun setupProcessLifecycle() {
         val observer = AppLifecycleObserver(appLifecycleProvider.value)
         ProcessLifecycleOwner.get().lifecycle.addObserver(observer)
+    }
+
+    private fun observeExpiredSession() {
+        if (isTelevision()) {
+            return
+        }
+
+        ProcessLifecycleOwner.get().lifecycleScope.launch {
+            get<LogoutExpiredSessionUseCase>().observe()
+        }
     }
 
     fun setupTimber() {

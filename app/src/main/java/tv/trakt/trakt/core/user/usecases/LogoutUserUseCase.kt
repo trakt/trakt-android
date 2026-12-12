@@ -46,6 +46,7 @@ import tv.trakt.trakt.core.home.sections.activity.data.local.personal.HomePerson
 import tv.trakt.trakt.core.notifications.data.work.ScheduleNotificationsWorker
 import tv.trakt.trakt.core.notifications.data.work.mir.ScheduleMonthReviewNotificationWorker
 import tv.trakt.trakt.core.notifications.push.data.work.DeletePushTokenWorker
+import tv.trakt.trakt.core.notifications.push.usecases.UnregisterPushTokenUseCase
 import tv.trakt.trakt.core.offline.data.OfflineActionsLocalSource
 import tv.trakt.trakt.core.profile.sections.activity.data.local.comments.ProfileCommentsLocalSource
 import tv.trakt.trakt.core.profile.sections.activity.data.local.ratings.ProfileRatingsLocalSource
@@ -99,6 +100,7 @@ internal class LogoutUserUseCase(
     private val localSoundtrack: SoundtrackLocalSource,
     private val localSmartListTemplates: SmartListTemplatesLocalSource,
     private val localPushToken: PushTokenLocalSource,
+    private val unregisterPushToken: UnregisterPushTokenUseCase,
     private val localOfflineActions: OfflineActionsLocalSource,
     private val appReviewUseCase: RequestAppReviewUseCase,
     private val analytics: Analytics,
@@ -106,6 +108,10 @@ internal class LogoutUserUseCase(
     suspend fun logoutUser() {
         val accessToken = tokenProvider.getToken()?.accessToken
 
+        if (!accessToken.isNullOrBlank()) {
+            unregisterPushToken.unregisterToken()
+        }
+        localPushToken.clearUploadedToken()
         sessionManager.clear()
         authPreferences.edit { it[forceLoginKey] = true }
         collapsingManager.clear()
@@ -148,7 +154,6 @@ internal class LogoutUserUseCase(
         localProfileComments.clear()
         localSoundtrack.clear()
         localSmartListTemplates.clear()
-        localPushToken.clearUploadedToken()
         localOfflineActions.clear()
 
         localRecommendedShows.clear()

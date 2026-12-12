@@ -3,6 +3,7 @@ package tv.trakt.trakt.common.networking.api.v3
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
@@ -16,6 +17,7 @@ import kotlinx.serialization.json.JsonObject
 import org.openapitools.client.infrastructure.ApiClient
 import tv.trakt.trakt.common.model.pagination.Pagination
 import tv.trakt.trakt.common.networking.api.v3.model.V3ClientStateRequest
+import tv.trakt.trakt.common.networking.api.v3.model.V3DeletePushTokenRequest
 import tv.trakt.trakt.common.networking.api.v3.model.V3LeaderboardEntryResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3LeaderboardResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3NudgeResponse
@@ -92,6 +94,12 @@ class V3UserApi(
 
     suspend fun postPushToken(request: V3PushTokenRequest) {
         client.post("${baseUrl}users/token") {
+            setBody(request)
+        }
+    }
+
+    suspend fun deletePushToken(request: V3DeletePushTokenRequest) {
+        client.delete("${baseUrl}users/token") {
             setBody(request)
         }
     }

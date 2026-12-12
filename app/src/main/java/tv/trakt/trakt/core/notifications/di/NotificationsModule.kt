@@ -14,6 +14,7 @@ import tv.trakt.trakt.core.notifications.push.data.work.DeletePushTokenWorker
 import tv.trakt.trakt.core.notifications.push.data.work.SyncPushTokenWorker
 import tv.trakt.trakt.core.notifications.push.usecases.DeletePushTokenUseCase
 import tv.trakt.trakt.core.notifications.push.usecases.SyncPushTokenUseCase
+import tv.trakt.trakt.core.notifications.push.usecases.UnregisterPushTokenUseCase
 import tv.trakt.trakt.core.notifications.usecases.ScheduleNotificationsUseCase
 
 internal val notificationsModule = module {
@@ -42,6 +43,7 @@ internal val notificationsModule = module {
     single { FirebaseMessaging.getInstance() }
     factoryOf(::SyncPushTokenUseCase)
     factoryOf(::DeletePushTokenUseCase)
+    factoryOf(::UnregisterPushTokenUseCase)
     factoryOf(::ScheduleNotificationsUseCase)
     workerOf(::SyncPushTokenWorker)
     workerOf(::DeletePushTokenWorker)
