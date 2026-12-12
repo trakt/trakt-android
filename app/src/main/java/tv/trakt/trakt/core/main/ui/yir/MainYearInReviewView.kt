@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,10 +23,10 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.ui.components.yir.YearInReviewBanner
+import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val ScrimColor = Color.Black.copy(alpha = 0.9F)
-private val BannerShape = RoundedCornerShape(20.dp)
 
 @Composable
 internal fun MainYearInReviewView(
@@ -55,7 +54,7 @@ internal fun MainYearInReviewView(
                     interactionSource = null,
                 )
                 .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(12.dp),
+                .padding(16.dp),
         ) {
             YearInReviewBanner(
                 onCheckClick = {
@@ -68,7 +67,7 @@ internal fun MainYearInReviewView(
                         enter = scaleIn(tween(350), initialScale = 0.95F),
                         exit = scaleOut(tween(150), targetScale = 0.95F),
                     )
-                    .clip(BannerShape),
+                    .clip(DefaultCardShape),
             )
         }
     }

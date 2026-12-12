@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="button_text_ok">OK</string>
-  <string name="header_ratings_rotten_tomatoes_audience">Rotten Tomatoes Audience</string>
   <string name="label_minutes_short">%dm</string>
   <string name="label_rating_source_imdb">IMDb</string>
   <string name="label_rating_source_rotten_tomatoes">Rotten Tomatoes</string>
