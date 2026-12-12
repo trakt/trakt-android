@@ -87,6 +87,7 @@ internal fun MovieSocialItemView(
             InfoChip(
                 text = item.activityAt.toLocal().relativePastDateString(),
                 iconPainter = painterResource(R.drawable.ic_calendar_check),
+                containerColor = TraktTheme.colors.chipContainer.copy(alpha = 0.7F),
             )
         },
         footerContent = {
