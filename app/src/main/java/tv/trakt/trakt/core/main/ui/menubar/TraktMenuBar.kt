@@ -49,7 +49,7 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
 
-private val menuBarPillHeight = 62.dp
+private val menuBarPillHeight = 60.dp
 internal val menuBarSideInset = 4.dp
 private val pillPadding = 6.dp
 private val itemsSpacing = 8.dp

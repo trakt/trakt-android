@@ -131,7 +131,6 @@ import tv.trakt.trakt.core.profile.sections.social.all.navigation.navigateToProf
 import tv.trakt.trakt.core.ratings.data.work.PostRatingException
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.ShowMedia
-import tv.trakt.trakt.core.search.navigation.SearchDestination
 import tv.trakt.trakt.core.summary.episodes.navigation.navigateToEpisode
 import tv.trakt.trakt.core.summary.movies.navigation.navigateToMovie
 import tv.trakt.trakt.core.summary.shows.navigation.navigateToShow
@@ -147,7 +146,7 @@ import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
 private const val IN_APP_UPDATE_REQUEST_CODE = 4001
 private const val IN_APP_UPDATE_STALENESS_DAYS = 7
 
-private val navigationBarBottomPadding = 16.dp
+private val navigationBarBottomPadding = 12.dp
 
 @Composable
 internal fun MainScreen(
