@@ -93,8 +93,23 @@ internal class CompositeAnalytics(
     override fun logShare(
         source: String,
         type: String?,
+        method: String?,
     ) {
-        targets.forEach { it.logShare(source, type) }
+        targets.forEach { it.logShare(source, type, method) }
+    }
+
+    override fun logShareOpen(
+        source: String,
+        type: String?,
+    ) {
+        targets.forEach { it.logShareOpen(source, type) }
+    }
+
+    override fun logSharePrompt(
+        source: String,
+        type: String?,
+    ) {
+        targets.forEach { it.logSharePrompt(source, type) }
     }
 
     override fun logFollow(action: String) {
@@ -330,15 +345,17 @@ private class CompositeReactions(
     override fun logMediaReactionAdd(
         reaction: String,
         mediaType: String,
+        source: String?,
     ) {
-        targets.forEach { it.logMediaReactionAdd(reaction, mediaType) }
+        targets.forEach { it.logMediaReactionAdd(reaction, mediaType, source) }
     }
 
     override fun logMediaReactionRemove(
         reaction: String,
         mediaType: String,
+        source: String?,
     ) {
-        targets.forEach { it.logMediaReactionRemove(reaction, mediaType) }
+        targets.forEach { it.logMediaReactionRemove(reaction, mediaType, source) }
     }
 }
 
@@ -348,19 +365,24 @@ private class CompositeRatings(
     override fun logRatingAdd(
         rating: Int,
         mediaType: String,
+        source: String?,
     ) {
-        targets.forEach { it.logRatingAdd(rating, mediaType) }
+        targets.forEach { it.logRatingAdd(rating, mediaType, source) }
     }
 
     override fun logRatingChange(
         rating: Int,
         mediaType: String,
+        source: String?,
     ) {
-        targets.forEach { it.logRatingChange(rating, mediaType) }
+        targets.forEach { it.logRatingChange(rating, mediaType, source) }
     }
 
-    override fun logRatingRemove(mediaType: String) {
-        targets.forEach { it.logRatingRemove(mediaType) }
+    override fun logRatingRemove(
+        mediaType: String,
+        source: String?,
+    ) {
+        targets.forEach { it.logRatingRemove(mediaType, source) }
     }
 
     override fun logFavoriteAdd(mediaType: String) {

@@ -92,8 +92,23 @@ internal class DebugAnalytics(
     override fun logShare(
         source: String,
         type: String?,
+        method: String?,
     ) {
-        Timber.d("logShare: source=%s, type=%s", source, type)
+        Timber.d("logShare: source=%s, type=%s, method=%s", source, type, method)
+    }
+
+    override fun logShareOpen(
+        source: String,
+        type: String?,
+    ) {
+        Timber.d("logShareOpen: source=%s, type=%s", source, type)
+    }
+
+    override fun logSharePrompt(
+        source: String,
+        type: String?,
+    ) {
+        Timber.d("logSharePrompt: source=%s, type=%s", source, type)
     }
 
     override fun logFollow(action: String) {
@@ -327,15 +342,27 @@ internal class DebugAnalyticsReactions : Analytics.Reactions {
     override fun logMediaReactionAdd(
         reaction: String,
         mediaType: String,
+        source: String?,
     ) {
-        Timber.d("logMediaReactionAdd: reaction=%s, mediaType=%s", reaction.lowercase(), mediaType.lowercase())
+        Timber.d(
+            "logMediaReactionAdd: reaction=%s, mediaType=%s, source=%s",
+            reaction.lowercase(),
+            mediaType.lowercase(),
+            source,
+        )
     }
 
     override fun logMediaReactionRemove(
         reaction: String,
         mediaType: String,
+        source: String?,
     ) {
-        Timber.d("logMediaReactionRemove: reaction=%s, mediaType=%s", reaction.lowercase(), mediaType.lowercase())
+        Timber.d(
+            "logMediaReactionRemove: reaction=%s, mediaType=%s, source=%s",
+            reaction.lowercase(),
+            mediaType.lowercase(),
+            source,
+        )
     }
 }
 
@@ -343,19 +370,24 @@ internal class DebugAnalyticsRatings : Analytics.Ratings {
     override fun logRatingAdd(
         rating: Int,
         mediaType: String,
+        source: String?,
     ) {
-        Timber.d("logRatingAdd: rating=%s, mediaType=%s", rating, mediaType.lowercase())
+        Timber.d("logRatingAdd: rating=%s, mediaType=%s, source=%s", rating, mediaType.lowercase(), source)
     }
 
-    override fun logRatingRemove(mediaType: String) {
-        Timber.d("logRatingRemove: mediaType=%s", mediaType.lowercase())
+    override fun logRatingRemove(
+        mediaType: String,
+        source: String?,
+    ) {
+        Timber.d("logRatingRemove: mediaType=%s, source=%s", mediaType.lowercase(), source)
     }
 
     override fun logRatingChange(
         rating: Int,
         mediaType: String,
+        source: String?,
     ) {
-        Timber.d("logRatingChange: rating=%d, mediaType=%s", rating, mediaType.lowercase())
+        Timber.d("logRatingChange: rating=%d, mediaType=%s, source=%s", rating, mediaType.lowercase(), source)
     }
 
     override fun logFavoriteAdd(mediaType: String) {

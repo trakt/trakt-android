@@ -125,6 +125,23 @@ interface Analytics {
     fun logShare(
         source: String,
         type: String?,
+        method: String? = null,
+    )
+
+    /**
+     * Logs opening the share panel.
+     */
+    fun logShareOpen(
+        source: String,
+        type: String?,
+    )
+
+    /**
+     * Logs showing a card that offers to share a title.
+     */
+    fun logSharePrompt(
+        source: String,
+        type: String?,
     )
 
     /**
@@ -465,6 +482,7 @@ interface Analytics {
         fun logMediaReactionAdd(
             reaction: String,
             mediaType: String,
+            source: String? = null,
         )
 
         /**
@@ -473,6 +491,7 @@ interface Analytics {
         fun logMediaReactionRemove(
             reaction: String,
             mediaType: String,
+            source: String? = null,
         )
     }
 
@@ -483,12 +502,16 @@ interface Analytics {
         fun logRatingAdd(
             rating: Int,
             mediaType: String,
+            source: String? = null,
         )
 
         /**
          * Logs the removal of a rating.
          */
-        fun logRatingRemove(mediaType: String)
+        fun logRatingRemove(
+            mediaType: String,
+            source: String? = null,
+        )
 
         /**
          * Logs replacing an existing rating with a new value.
@@ -496,6 +519,7 @@ interface Analytics {
         fun logRatingChange(
             rating: Int,
             mediaType: String,
+            source: String? = null,
         )
 
         /**

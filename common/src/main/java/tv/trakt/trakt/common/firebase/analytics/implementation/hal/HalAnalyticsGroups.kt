@@ -85,18 +85,26 @@ internal class HalAnalyticsReactions(
     override fun logMediaReactionAdd(
         reaction: String,
         mediaType: String,
-    ) = react(ACTION_ADD, mediaType.lowercase())
+        source: String?,
+    ) = react(ACTION_ADD, mediaType.lowercase(), source)
 
     override fun logMediaReactionRemove(
         reaction: String,
         mediaType: String,
-    ) = react(ACTION_REMOVE, mediaType.lowercase())
+        source: String?,
+    ) = react(ACTION_REMOVE, mediaType.lowercase(), source)
 
     private fun react(
         action: String,
         type: String,
+        source: String? = null,
     ) {
-        events.track(EVENT_REACT, dims = mapOf(DIM_ACTION to action, DIM_TYPE to type))
+        val dims = buildMap {
+            put(DIM_ACTION, action)
+            put(DIM_TYPE, type)
+            source?.let { put(DIM_SOURCE, it) }
+        }
+        events.track(EVENT_REACT, dims = dims)
     }
 
     private companion object {
@@ -110,15 +118,20 @@ internal class HalAnalyticsRatings(
     override fun logRatingAdd(
         rating: Int,
         mediaType: String,
-    ) = rate("added", rating)
+        source: String?,
+    ) = rate("added", rating, source)
 
     override fun logRatingChange(
         rating: Int,
         mediaType: String,
-    ) = rate("changed", rating)
+        source: String?,
+    ) = rate("changed", rating, source)
 
-    override fun logRatingRemove(mediaType: String) {
-        events.track(EVENT_RATE, dims = mapOf(DIM_ACTION to "removed"))
+    override fun logRatingRemove(
+        mediaType: String,
+        source: String?,
+    ) {
+        events.track(EVENT_RATE, dims = rateDims("removed", source))
     }
 
     override fun logFavoriteAdd(mediaType: String) {
@@ -135,12 +148,21 @@ internal class HalAnalyticsRatings(
     private fun rate(
         action: String,
         rating: Int,
+        source: String?,
     ) {
         events.track(
             EVENT_RATE,
-            dims = mapOf(DIM_ACTION to action),
+            dims = rateDims(action, source),
             metrics = mapOf(METRIC_RATING to rating.toLong()),
         )
+    }
+
+    private fun rateDims(
+        action: String,
+        source: String?,
+    ) = buildMap {
+        put(DIM_ACTION, action)
+        source?.let { put(DIM_SOURCE, it) }
     }
 }
 
