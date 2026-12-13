@@ -27,6 +27,7 @@ import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
+import tv.trakt.trakt.common.helpers.errors.GlobalErrorsManager
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter.Certification
@@ -52,6 +53,7 @@ internal class CreateSmartListViewModel(
     private val updateSmartListUseCase: UpdateSmartListUseCase,
     private val collectionStateProvider: CollectionStateProvider,
     private val getStreamingServiceOptionsUseCase: GetStreamingServiceOptionsUseCase,
+    private val errorsManager: GlobalErrorsManager,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val destination = savedStateHandle.toRoute<CreateSmartListDestination>()
@@ -186,9 +188,11 @@ internal class CreateSmartListViewModel(
                 successState.update { true }
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    Timber.recordError(error)
-                    errorState.update { error }
                     creatingState.update { Idle }
+                    if (!errorsManager.tryEmitVipLimit(error)) {
+                        Timber.recordError(error)
+                        errorState.update { error }
+                    }
                 }
             }
         }
