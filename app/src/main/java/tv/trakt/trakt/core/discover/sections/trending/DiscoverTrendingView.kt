@@ -115,12 +115,14 @@ internal fun DiscoverTrendingView(
 
     ShowContextSheet(
         onListClick = onListClick,
+        shareSource = "trending-menu",
         show = contextShowSheet,
         onDismiss = { contextShowSheet = null },
     )
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "trending-menu",
         movie = contextMovieSheet,
         onDismiss = { contextMovieSheet = null },
     )

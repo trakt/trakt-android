@@ -6,6 +6,7 @@ import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
+import java.time.Instant
 
 @Immutable
 sealed interface RatePromptMedia {
@@ -13,6 +14,7 @@ sealed interface RatePromptMedia {
     val mediaType: MediaType
     val title: String
     val images: Images?
+    val watchedAt: Instant
 
     /** Favorites are a movie-only affordance; shows never expose the heart. */
     val favorite: Boolean
@@ -20,6 +22,7 @@ sealed interface RatePromptMedia {
     @Immutable
     data class MovieMedia(
         val movie: Movie,
+        override val watchedAt: Instant,
         override val favorite: Boolean,
     ) : RatePromptMedia {
         override val id: TraktId get() = movie.ids.trakt
@@ -31,6 +34,7 @@ sealed interface RatePromptMedia {
     @Immutable
     data class ShowMedia(
         val show: Show,
+        override val watchedAt: Instant,
     ) : RatePromptMedia {
         override val id: TraktId get() = show.ids.trakt
         override val mediaType: MediaType get() = MediaType.Show

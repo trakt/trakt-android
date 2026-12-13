@@ -27,6 +27,7 @@ internal data class MovieDetailsState(
     val loadingFavorite: LoadingState = LoadingState.Idle,
     val info: StringResource? = null,
     val notePrompt: Boolean = false,
+    val watchlistPrompt: Boolean = false,
     val error: Exception? = null,
     val user: User? = null,
     val lightsaber: Boolean = false,

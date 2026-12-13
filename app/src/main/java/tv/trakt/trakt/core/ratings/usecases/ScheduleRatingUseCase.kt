@@ -13,6 +13,7 @@ internal class ScheduleRatingUseCase(
         mediaId: TraktId,
         mediaType: MediaType,
         rating: Int,
+        source: String? = null,
         origin: ChangeOrigin? = null,
     ) {
         PostRatingWorker.scheduleOneTime(
@@ -20,6 +21,7 @@ internal class ScheduleRatingUseCase(
             mediaId = mediaId,
             mediaType = mediaType,
             rating = rating,
+            source = source,
             origin = origin,
         )
     }

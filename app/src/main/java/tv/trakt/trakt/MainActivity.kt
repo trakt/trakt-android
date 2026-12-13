@@ -75,10 +75,12 @@ import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.ThemeMode
+import java.time.Instant
 
 internal val LocalBottomBarVisibility = compositionLocalOf { mutableStateOf(true) }
 internal val LocalCheckInVisibility = compositionLocalOf { mutableStateOf(true) }
 internal val LocalRatePromptVisibility = compositionLocalOf { mutableStateOf(true) }
+internal val LocalRatePromptWatchedSince = compositionLocalOf { mutableStateOf<Instant?>(null) }
 internal val LocalSnackbarState = compositionLocalOf { SnackbarHostState() }
 internal val LocalStartAuthorization = staticCompositionLocalOf<(LoginSource) -> Unit> { {} }
 
@@ -196,6 +198,7 @@ internal class MainActivity : AppCompatActivity() {
             val bottomBarVisibility = remember { mutableStateOf(true) }
             val checkInVisibility = remember { mutableStateOf(true) }
             val ratePromptVisibility = remember { mutableStateOf(true) }
+            val ratePromptWatchedSince = remember { mutableStateOf<Instant?>(null) }
             val snackbarState = remember { SnackbarHostState() }
 
             val startAuthorization = remember {
@@ -219,6 +222,7 @@ internal class MainActivity : AppCompatActivity() {
                     LocalBottomBarVisibility provides bottomBarVisibility,
                     LocalCheckInVisibility provides checkInVisibility,
                     LocalRatePromptVisibility provides ratePromptVisibility,
+                    LocalRatePromptWatchedSince provides ratePromptWatchedSince,
                     LocalSnackbarState provides snackbarState,
                     LocalStartAuthorization provides startAuthorization,
                     LocalSeasonalTheme provides seasonalTheme,

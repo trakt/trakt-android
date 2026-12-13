@@ -67,6 +67,8 @@ import kotlin.math.abs
 
 private val ItemsSpacing = 10.dp
 
+internal val RatingBarTopPadding = 22.dp
+
 @Composable
 internal fun UserRatingBar(
     modifier: Modifier = Modifier,
@@ -78,7 +80,7 @@ internal fun UserRatingBar(
     size: Dp = 23.dp,
     spacing: Dp = 8.dp,
     textSpacing: Dp = 44.dp,
-    topPadding: Dp = 22.dp,
+    topPadding: Dp = RatingBarTopPadding,
     separatorVisible: Boolean = false,
     onRatingDrag: (Boolean) -> Unit = {},
     onRatingClick: (Int) -> Unit = {},

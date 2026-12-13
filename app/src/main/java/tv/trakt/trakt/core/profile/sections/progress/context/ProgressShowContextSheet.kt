@@ -23,6 +23,7 @@ import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.common.model.profile.ProfileProgressItem
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -35,6 +36,7 @@ internal fun ProgressShowContextSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     item: ProfileProgressItem.ShowItem?,
+    shareSource: String,
     onDismiss: () -> Unit,
 ) {
     val sheetScope = rememberCoroutineScope()
@@ -50,6 +52,7 @@ internal fun ProgressShowContextSheet(
         ) {
             ProgressShowContextView(
                 show = item.show,
+                shareTarget = item.show.toShareTarget(shareSource),
                 showDrop = item.hiddenAt == null,
                 viewModel = koinViewModel(
                     key = viewModelKey,

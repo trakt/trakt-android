@@ -173,6 +173,7 @@ internal fun SmartListDetailsScreen(
 
     ShowContextSheet(
         onListClick = onListClick,
+        shareSource = "smart-list-menu",
         show = showContextSheet?.show,
         onDismiss = {
             showContextSheet = null
@@ -181,6 +182,7 @@ internal fun SmartListDetailsScreen(
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "smart-list-menu",
         movie = movieContextSheet?.movie,
         onDismiss = {
             movieContextSheet = null

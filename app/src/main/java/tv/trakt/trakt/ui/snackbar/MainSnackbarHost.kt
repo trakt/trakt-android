@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import tv.trakt.trakt.LocalBottomBarVisibility
 import tv.trakt.trakt.LocalCheckInVisibility
-import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.core.main.ui.offline.OfflineBannerHeight
@@ -63,7 +62,6 @@ internal fun MainSnackbarHost(
 ) {
     val localBottomBarVisibility = LocalBottomBarVisibility.current
     val localCheckInVisibility = LocalCheckInVisibility.current
-    val localRatePromptVisibility = LocalRatePromptVisibility.current
 
     val padding = WindowInsets.navigationBars.asPaddingValues()
         .calculateBottomPadding()
@@ -82,7 +80,7 @@ internal fun MainSnackbarHost(
         )
         .plus(
             when {
-                ratePromptVisible && localRatePromptVisibility.value -> TraktTheme.size.navigationPromptHeight
+                ratePromptVisible -> TraktTheme.size.navigationPromptHeight
                 else -> 0.dp
             },
         )
@@ -134,11 +132,22 @@ internal fun MainSnackbarHost(
                             .padding(horizontal = 16.dp)
                             .align(Alignment.BottomCenter),
                     ) {
-                        MainSnackbar(
-                            message = data.visuals.message,
-                            actionLabel = data.visuals.actionLabel,
-                            onActionClick = data::performAction,
-                        )
+                        when (val visuals = data.visuals) {
+                            is WatchlistAddedVisuals -> {
+                                WatchlistAddedCard(
+                                    visuals = visuals,
+                                    onChangeListClick = data::performAction,
+                                    onDismiss = data::dismiss,
+                                )
+                            }
+                            else -> {
+                                MainSnackbar(
+                                    message = visuals.message,
+                                    actionLabel = visuals.actionLabel,
+                                    onActionClick = data::performAction,
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -213,11 +222,6 @@ private fun Preview() {
             MainSnackbar(
                 message = stringResource(R.string.text_info_update_downloaded),
                 actionLabel = stringResource(R.string.button_text_install),
-                onActionClick = {},
-            )
-            MainSnackbar(
-                message = stringResource(R.string.action_toast_added_to_watchlist, "The Shawshank Redemption"),
-                actionLabel = stringResource(R.string.action_toast_action_change_list),
                 onActionClick = {},
             )
         }

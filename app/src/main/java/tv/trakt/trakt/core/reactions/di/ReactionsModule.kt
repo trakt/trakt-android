@@ -27,9 +27,10 @@ internal val reactionsModule = module {
     factoryOf(::PostMediaReactionUseCase)
     factoryOf(::DeleteMediaReactionUseCase)
 
-    viewModel { (target: MediaReactionsTarget) ->
+    viewModel { params ->
         MediaReactionsViewModel(
-            target = target,
+            target = params.get<MediaReactionsTarget>(),
+            source = params.getOrNull<String>(),
             sessionManager = get(),
             getSummaryUseCase = get(),
             loadUserReactionsUseCase = get(),

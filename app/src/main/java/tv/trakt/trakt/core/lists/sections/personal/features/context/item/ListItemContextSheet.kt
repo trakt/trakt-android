@@ -33,6 +33,10 @@ import tv.trakt.trakt.core.lists.model.CustomListItem.MovieItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.SeasonItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.ShowItem
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.episodeShareTarget
+import tv.trakt.trakt.core.share.panel.seasonShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -46,6 +50,7 @@ internal fun ListItemContextSheet(
     ),
     item: CustomListItem?,
     list: CustomList?,
+    shareSource: String,
     removable: Boolean,
     onRemoveListItem: () -> Unit = {},
     onListClick: (CustomList) -> Unit,
@@ -65,6 +70,7 @@ internal fun ListItemContextSheet(
         ) {
             ListItemContextView(
                 item = item,
+                shareTarget = item.shareTarget(shareSource),
                 list = list,
                 removable = removable,
                 viewModel = koinViewModel(
@@ -157,5 +163,15 @@ private fun CoroutineScope.dismissWithMessage(
         }
         delay(ShortSnackDuration)
         job.cancel()
+    }
+}
+
+@Composable
+private fun CustomListItem.shareTarget(source: String): ShareTarget {
+    return when (this) {
+        is MovieItem -> movie.toShareTarget(source)
+        is ShowItem -> show.toShareTarget(source)
+        is SeasonItem -> show.seasonShareTarget(season, source)
+        is EpisodeItem -> show.episodeShareTarget(episode, source)
     }
 }

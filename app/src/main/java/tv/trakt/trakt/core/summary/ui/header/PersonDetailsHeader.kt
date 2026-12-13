@@ -72,7 +72,6 @@ internal fun PersonDetailsHeader(
                 personImdb = person.ids.imdb,
                 onBackClick = onBackClick,
                 onShareClick = onShareClick,
-                onShareImageClick = null,
                 onWatchedClick = {},
                 topRightContent = topRightContent,
                 extraRightColumn = {

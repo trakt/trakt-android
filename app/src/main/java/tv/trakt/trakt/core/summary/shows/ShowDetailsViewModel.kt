@@ -35,7 +35,6 @@ import tv.trakt.trakt.common.model.DateSelectionResult
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.ExternalRating
 import tv.trakt.trakt.common.model.ExtraVideo
-import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.MediaType.Show
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.Show
@@ -84,6 +83,7 @@ internal class ShowDetailsViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val infoState = MutableStateFlow(initialState.info)
     private val notePromptState = MutableStateFlow(initialState.notePrompt)
+    private val watchlistPromptState = MutableStateFlow(initialState.watchlistPrompt)
     private val errorState = MutableStateFlow(initialState.error)
     private val lightsaberState = MutableStateFlow(initialState.lightsaber)
 
@@ -92,6 +92,7 @@ internal class ShowDetailsViewModel(
         showId = showId,
         origin = origin,
         onInfo = { info -> infoState.update { info } },
+        onWatchlistAdded = { watchlistPromptState.update { true } },
         onError = { error -> errorState.update { error } },
         currentShow = { showState.value },
     )
@@ -314,12 +315,12 @@ internal class ShowDetailsViewModel(
         notePromptState.update { false }
     }
 
-    fun clearNavigation() {
-        navigateEpisodeState.update { null }
+    fun clearWatchlistPrompt() {
+        watchlistPromptState.update { false }
     }
 
-    fun logShare() {
-        analytics.logShare(source = "media", type = MediaType.Show.value)
+    fun clearNavigation() {
+        navigateEpisodeState.update { null }
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -341,6 +342,7 @@ internal class ShowDetailsViewModel(
         sessionManager.observeProfile(),
         lightsaberState,
         notePromptState,
+        watchlistPromptState,
     ) { state ->
         ShowDetailsState(
             show = state[0] as Show?,
@@ -360,6 +362,7 @@ internal class ShowDetailsViewModel(
             user = state[14] as User?,
             lightsaber = state[15] as Boolean,
             notePrompt = state[16] as Boolean,
+            watchlistPrompt = state[17] as Boolean,
         )
     }.stateIn(
         scope = viewModelScope,

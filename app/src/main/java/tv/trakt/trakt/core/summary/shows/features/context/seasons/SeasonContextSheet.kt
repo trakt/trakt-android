@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.model.Season
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.share.panel.seasonShareTarget
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 
 @Composable
@@ -50,6 +51,7 @@ internal fun SeasonContextSheet(
             SeasonContextView(
                 show = show,
                 season = season,
+                shareTarget = show.seasonShareTarget(season, source = "season-menu"),
                 watched = watched,
                 onTrackClick = dismissAfter(onTrackClick),
                 onRemoveClick = dismissAfter(onRemoveClick),

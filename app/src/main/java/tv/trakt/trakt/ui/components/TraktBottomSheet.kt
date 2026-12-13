@@ -17,8 +17,14 @@ import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
@@ -26,7 +32,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
+import kotlinx.coroutines.launch
 import tv.trakt.trakt.ui.theme.TraktTheme
+
+/** Hides the enclosing [TraktBottomSheet], then runs the given action. */
+internal val LocalSheetDismiss = staticCompositionLocalOf<(then: () -> Unit) -> Unit> { { it() } }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,6 +50,21 @@ internal fun TraktBottomSheet(
     onDismiss: () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val scope = rememberCoroutineScope()
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
+    val dismiss = remember(sheetState) {
+        { then: () -> Unit ->
+            scope.launch { sheetState.hide() }
+                .invokeOnCompletion {
+                    if (!sheetState.isVisible) {
+                        currentOnDismiss()
+                        then()
+                    }
+                }
+            Unit
+        }
+    }
+
     ModalBottomSheet(
         modifier = modifier,
         sheetState = sheetState,
@@ -85,7 +110,9 @@ internal fun TraktBottomSheet(
             }
         }
 
-        content()
+        CompositionLocalProvider(LocalSheetDismiss provides dismiss) {
+            content()
+        }
     }
 }
 

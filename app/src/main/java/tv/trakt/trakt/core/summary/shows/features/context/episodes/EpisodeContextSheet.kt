@@ -13,6 +13,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.share.panel.episodeShareTarget
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.EpisodeItem
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 
@@ -22,6 +24,7 @@ internal fun EpisodeContextSheet(
         initialValue = Hidden,
         enabledValues = setOf(Hidden, Expanded),
     ),
+    show: Show?,
     episodeItem: EpisodeItem?,
     onTrackClick: (EpisodeItem) -> Unit,
     onWatchedUntilClick: (EpisodeItem) -> Unit,
@@ -30,13 +33,14 @@ internal fun EpisodeContextSheet(
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    if (episodeItem != null) {
+    if (show != null && episodeItem != null) {
         TraktBottomSheet(
             sheetState = state,
             onDismiss = onDismiss,
         ) {
             EpisodeContextView(
                 episode = episodeItem.episode,
+                shareTarget = show.episodeShareTarget(episodeItem.episode, source = "season-episode-list-menu"),
                 watched = episodeItem.isWatched,
                 onTrackClick = {
                     onTrackClick(episodeItem)

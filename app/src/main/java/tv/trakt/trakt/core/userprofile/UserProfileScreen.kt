@@ -2,8 +2,6 @@
 
 package tv.trakt.trakt.core.userprofile
 
-import android.content.Context
-import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateContentSize
@@ -68,12 +66,10 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalSnackbarState
-import tv.trakt.trakt.common.Config.WEB_V3_BASE_URL
 import tv.trakt.trakt.common.helpers.extensions.DevicePreview
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
-import tv.trakt.trakt.common.helpers.extensions.toShareUrl
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.Movie
@@ -91,6 +87,8 @@ import tv.trakt.trakt.core.profile.sections.thismonth.ProfileStatsCard
 import tv.trakt.trakt.core.profile.sections.thismonth.model.ProfileStats
 import tv.trakt.trakt.core.report.ReportSheet
 import tv.trakt.trakt.core.report.model.ReportTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.core.user.model.UserFollowRequest
 import tv.trakt.trakt.core.userprofile.sections.favorites.UserProfileFavoritesView
 import tv.trakt.trakt.core.userprofile.sections.history.UserProfileHistoryView
@@ -132,6 +130,7 @@ internal fun UserProfileScreen(
 
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val openShare = LocalOpenShare.current
     val snack = LocalSnackbarState.current
 
     var confirmBlockSheet by remember { mutableStateOf(false) }
@@ -177,12 +176,7 @@ internal fun UserProfileScreen(
             matchSheet = true
         },
         onShareClick = {
-            viewModel.logShare()
-            shareUser(
-                user = state.user,
-                shareCode = state.shareCode,
-                context = context,
-            )
+            openShare(state.user.toShareTarget(source = "profile", type = "other"))
         },
         onFollowClick = {
             when {
@@ -835,21 +829,6 @@ private fun BlockedAvatarBadge() {
             )
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )
-}
-
-private fun shareUser(
-    user: User,
-    shareCode: String?,
-    context: Context,
-) {
-    val shareText = "${WEB_V3_BASE_URL}profile/${user.ids.slug.value}".toShareUrl(shareCode)
-    val intent = Intent().apply {
-        action = Intent.ACTION_SEND
-        putExtra(Intent.EXTRA_TEXT, shareText)
-        type = "text/plain"
-    }
-
-    context.startActivity(Intent.createChooser(intent, user.displayName))
 }
 
 @Composable

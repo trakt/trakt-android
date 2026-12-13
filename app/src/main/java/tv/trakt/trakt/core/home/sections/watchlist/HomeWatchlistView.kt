@@ -154,6 +154,7 @@ internal fun HomeWatchlistView(
 
     WatchlistShowSheet(
         onListClick = onListClick,
+        shareSource = "start-watching-menu",
         addLocally = false,
         watched = false,
         show = contextShowSheet?.show,
@@ -170,6 +171,7 @@ internal fun HomeWatchlistView(
 
     WatchlistMovieSheet(
         onListClick = onListClick,
+        shareSource = "start-watching-menu",
         addLocally = false,
         skipSnack = true,
         watched = false,

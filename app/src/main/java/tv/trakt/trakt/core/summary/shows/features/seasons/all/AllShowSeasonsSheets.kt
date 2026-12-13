@@ -69,6 +69,7 @@ internal fun AllShowSeasonsSheets(
     onListClick: (CustomList) -> Unit,
 ) {
     EpisodeContextSheet(
+        show = state.show,
         episodeItem = sheetState.episodeContext,
         onTrackClick = {
             sheetState.episodeDate = it

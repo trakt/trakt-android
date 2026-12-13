@@ -24,9 +24,14 @@ import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.model.activity.HomeActivityItem
+import tv.trakt.trakt.common.model.activity.HomeActivityItem.EpisodeItem
+import tv.trakt.trakt.common.model.activity.HomeActivityItem.MovieItem
 import tv.trakt.trakt.core.home.sections.activity.views.context.ActivityItemContextView
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.episodeShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -40,6 +45,7 @@ internal fun HomeActivityItemSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     sheetItem: HomeActivityItem?,
+    shareSource: String,
     onPlayRemoved: (HomeActivityItem) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -57,6 +63,7 @@ internal fun HomeActivityItemSheet(
         ) {
             ActivityItemContextView(
                 item = sheetItem,
+                shareTarget = sheetItem.shareTarget(shareSource),
                 viewModel = koinViewModel(
                     key = viewModelKey,
                     parameters = { parametersOf(sheetItem) },
@@ -91,7 +98,7 @@ internal fun HomeActivityItemSheet(
                         launch {
                             localSnack.showWatchlistAdded(
                                 resources = localRes,
-                                title = movie.title,
+                                movie = movie,
                                 onChangeList = { listsTarget = ManageListsTarget.MovieTarget(movie) },
                             )
                         }
@@ -143,4 +150,12 @@ internal fun HomeActivityItemSheet(
         target = listsTarget,
         onDismiss = { listsTarget = null },
     )
+}
+
+@Composable
+private fun HomeActivityItem.shareTarget(source: String): ShareTarget {
+    return when (this) {
+        is MovieItem -> movie.toShareTarget(source)
+        is EpisodeItem -> show.episodeShareTarget(episode, source)
+    }
 }

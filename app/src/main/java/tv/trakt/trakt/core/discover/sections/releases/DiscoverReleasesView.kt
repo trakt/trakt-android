@@ -103,12 +103,14 @@ internal fun DiscoverReleasesView(
 
     CalendarEpisodeContextSheet(
         onListClick = onListClick,
+        shareSource = "releases-menu",
         item = contextEpisodeSheet,
         onDismiss = { contextEpisodeSheet = null },
     )
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "releases-menu",
         movie = contextMovieSheet,
         onDismiss = { contextMovieSheet = null },
     )

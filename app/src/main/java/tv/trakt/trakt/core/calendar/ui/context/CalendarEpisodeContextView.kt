@@ -31,6 +31,9 @@ import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.calendar.CalendarItem
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.confirmation.ConfirmationSheet
@@ -41,6 +44,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun CalendarEpisodeContextView(
     item: CalendarItem.EpisodeItem,
+    shareTarget: ShareTarget,
     viewModel: CalendarEpisodeContextViewModel,
     modifier: Modifier = Modifier,
     showWatchlist: Boolean,
@@ -89,6 +93,7 @@ internal fun CalendarEpisodeContextView(
 
     CalendarEpisodeContextViewContent(
         item = item,
+        shareTarget = shareTarget,
         subtitle = subtitle,
         state = state,
         showWatchlist = showWatchlist,
@@ -168,6 +173,7 @@ internal fun CalendarEpisodeContextView(
 @Composable
 private fun CalendarEpisodeContextViewContent(
     item: CalendarItem.EpisodeItem,
+    shareTarget: ShareTarget,
     subtitle: String,
     state: CalendarEpisodeContextState,
     showWatchlist: Boolean,
@@ -228,6 +234,16 @@ private fun CalendarEpisodeContextViewContent(
                 modifier = Modifier.padding(top = 14.dp),
             )
         }
+
+        ShareMenuButton(
+            target = shareTarget,
+            modifier = Modifier.padding(
+                top = when {
+                    state.user != null -> TraktTheme.spacing.contextItemsSpace
+                    else -> 14.dp
+                },
+            ),
+        )
     }
 }
 
@@ -375,6 +391,7 @@ private fun Preview() {
         )
         CalendarEpisodeContextViewContent(
             item = item,
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             subtitle = item.subtitle(),
             state = CalendarEpisodeContextState(
                 user = PreviewData.user1,
@@ -400,6 +417,7 @@ private fun PreviewWatched() {
         )
         CalendarEpisodeContextViewContent(
             item = item,
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             subtitle = item.subtitle(),
             state = CalendarEpisodeContextState(
                 isWatched = true,

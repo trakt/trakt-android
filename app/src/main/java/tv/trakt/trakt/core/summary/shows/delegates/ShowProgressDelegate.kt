@@ -46,6 +46,7 @@ internal class ShowProgressDelegate private constructor(
     private val showId: TraktId,
     private val origin: ChangeOrigin,
     private val onInfo: (StringResource) -> Unit,
+    private val onWatchlistAdded: () -> Unit,
     private val onError: (Exception) -> Unit,
     private val currentShow: () -> Show?,
 ) {
@@ -264,7 +265,7 @@ internal class ShowProgressDelegate private constructor(
                     )
                 }
 
-                onInfo(DynamicStringResource(R.string.text_info_watchlist_added))
+                onWatchlistAdded()
                 appReviewUseCase.incrementCount()
                 analytics.progress.logAddWatchlistMedia(
                     mediaType = "show",
@@ -361,6 +362,7 @@ internal class ShowProgressDelegate private constructor(
             showId: TraktId,
             origin: ChangeOrigin,
             onInfo: (StringResource) -> Unit,
+            onWatchlistAdded: () -> Unit,
             onError: (Exception) -> Unit,
             currentShow: () -> Show?,
         ): ShowProgressDelegate {
@@ -378,6 +380,7 @@ internal class ShowProgressDelegate private constructor(
                 showId = showId,
                 origin = origin,
                 onInfo = onInfo,
+                onWatchlistAdded = onWatchlistAdded,
                 onError = onError,
                 currentShow = currentShow,
             )

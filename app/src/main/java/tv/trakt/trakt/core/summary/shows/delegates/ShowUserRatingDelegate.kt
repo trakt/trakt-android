@@ -29,6 +29,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import tv.trakt.trakt.core.summary.shows.ShowDetailsState.UserRatingsState
+import tv.trakt.trakt.core.summary.ui.RATE_NOW_SOURCE
 import tv.trakt.trakt.resources.R
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -270,6 +271,7 @@ internal class ShowUserRatingDelegate private constructor(
                 mediaType = Show,
                 rating = newRating,
                 origin = origin,
+                source = RATE_NOW_SOURCE,
             )
         }
     }
@@ -303,6 +305,7 @@ internal class ShowUserRatingDelegate private constructor(
                 mediaType = Show,
                 rating = 0, // A rating of 0 indicates removal of rating
                 origin = origin,
+                source = RATE_NOW_SOURCE,
             )
         }
     }

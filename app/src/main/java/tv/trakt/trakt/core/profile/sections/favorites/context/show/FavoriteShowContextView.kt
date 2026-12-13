@@ -40,6 +40,9 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.customAnnotatedString
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.core.shows.ui.ShowMetaFooter
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -52,6 +55,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun FavoriteShowContextView(
     show: Show,
+    shareTarget: ShareTarget,
     viewModel: FavoriteShowContextViewModel,
     modifier: Modifier = Modifier,
     onRemovedFromFavorites: () -> Unit,
@@ -86,6 +90,7 @@ internal fun FavoriteShowContextView(
 
     FavoriteShowContextViewContent(
         show = show,
+        shareTarget = shareTarget,
         state = state,
         modifier = modifier,
         onRemoveClick = {
@@ -164,6 +169,7 @@ internal fun FavoriteShowContextView(
 @Composable
 private fun FavoriteShowContextViewContent(
     show: Show,
+    shareTarget: ShareTarget,
     state: FavoriteShowContextState,
     modifier: Modifier = Modifier,
     onRemoveClick: () -> Unit = {},
@@ -212,6 +218,17 @@ private fun FavoriteShowContextViewContent(
                 onWatchedClick = onWatchedClick,
             )
         }
+
+        ShareMenuButton(
+            target = shareTarget,
+            iconSpace = 10.dp,
+            modifier = Modifier.padding(
+                top = when {
+                    state.user != null -> TraktTheme.spacing.contextItemsSpace
+                    else -> 14.dp
+                },
+            ),
+        )
     }
 }
 
@@ -285,6 +302,7 @@ private fun Preview() {
                     user = PreviewData.user1,
                 ),
                 show = PreviewData.show1,
+                shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             )
         }
     }
@@ -305,6 +323,7 @@ private fun PreviewWatched() {
                     isWatched = true,
                 ),
                 show = PreviewData.show1,
+                shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             )
         }
     }

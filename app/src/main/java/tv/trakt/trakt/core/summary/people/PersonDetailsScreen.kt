@@ -2,8 +2,6 @@
 
 package tv.trakt.trakt.core.summary.people
 
-import android.content.Context
-import android.content.Intent
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -47,7 +45,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -62,7 +59,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.serialization.json.Json
-import tv.trakt.trakt.common.Config.WEB_V3_BASE_URL
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
@@ -71,7 +67,6 @@ import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
 import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
-import tv.trakt.trakt.common.helpers.extensions.toShareUrl
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.MediaType
@@ -89,6 +84,8 @@ import tv.trakt.trakt.core.applinks.rememberAppLinkUriHandler
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
 import tv.trakt.trakt.core.summary.awards.AwardsSheet
 import tv.trakt.trakt.core.summary.awards.AwardsState
@@ -188,7 +185,6 @@ internal fun PersonDetailsScreen(
         onShowLinkClick = viewModel::navigateToShow,
         onMovieLinkClick = viewModel::navigateToMovie,
         onBackClick = onNavigateBack,
-        onShareClick = viewModel::logShare,
         onLinkClick = viewModel::logLink,
         onEpisodeCountReveal = viewModel::logEpisodeCountReveal,
         onFiltersClick = {
@@ -209,6 +205,7 @@ internal fun PersonDetailsScreen(
 
     ShowContextSheet(
         onListClick = onNavigateToList,
+        shareSource = "credits-menu",
         show = contextShowSheet,
         onDismiss = {
             contextShowSheet = null
@@ -217,6 +214,7 @@ internal fun PersonDetailsScreen(
 
     MovieContextSheet(
         onListClick = onNavigateToList,
+        shareSource = "credits-menu",
         movie = contextMovieSheet,
         onDismiss = {
             contextMovieSheet = null
@@ -264,13 +262,12 @@ internal fun PersonDetailsContent(
     onShowLinkClick: ((SlugId) -> Unit)? = null,
     onMovieLinkClick: ((SlugId) -> Unit)? = null,
     onBackClick: (() -> Unit)? = null,
-    onShareClick: (() -> Unit)? = null,
     onLinkClick: ((PersonLinkType) -> Unit)? = null,
     onEpisodeCountReveal: (() -> Unit)? = null,
     onFiltersClick: (() -> Unit)? = null,
     onMoreClick: ((PersonCreditsSection, String?) -> Unit)? = null,
 ) {
-    val context = LocalContext.current
+    val openShare = LocalOpenShare.current
 
     val listState = rememberLazyListState()
 
@@ -312,8 +309,7 @@ internal fun PersonDetailsContent(
                         person = person,
                         loading = state.loadingDetails.isLoading,
                         onShareClick = {
-                            onShareClick?.invoke()
-                            sharePerson(person, state.user?.settings?.shareCode, context)
+                            openShare(person.toShareTarget(source = "person"))
                         },
                         onLinkClick = onLinkClick,
                         topRightContent = onFiltersClick?.let { onClick ->
@@ -747,21 +743,6 @@ internal fun ListEmptyView(contentPadding: PaddingValues) {
         style = TraktTheme.typography.heading6,
         modifier = Modifier.padding(contentPadding),
     )
-}
-
-private fun sharePerson(
-    person: Person,
-    shareCode: String?,
-    context: Context,
-) {
-    val shareText = "${WEB_V3_BASE_URL}people/${person.ids.slug.value}".toShareUrl(shareCode)
-    val intent = Intent().apply {
-        action = Intent.ACTION_SEND
-        type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, shareText)
-    }
-
-    context.startActivity(Intent.createChooser(intent, person.name))
 }
 
 @Preview(

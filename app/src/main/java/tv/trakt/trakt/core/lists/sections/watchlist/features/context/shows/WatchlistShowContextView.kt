@@ -41,6 +41,9 @@ import tv.trakt.trakt.common.helpers.extensions.customAnnotatedString
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.DateSelectionResult
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.core.shows.ui.ShowMetaFooter
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
@@ -52,6 +55,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun WatchlistShowContextView(
     show: Show,
+    shareTarget: ShareTarget,
     watched: Boolean,
     viewModel: WatchlistShowContextViewModel,
     modifier: Modifier = Modifier,
@@ -80,6 +84,7 @@ internal fun WatchlistShowContextView(
 
     WatchlistShowContextViewContent(
         show = show,
+        shareTarget = shareTarget,
         watched = watched,
         state = state,
         modifier = modifier,
@@ -146,6 +151,7 @@ internal fun WatchlistShowContextView(
 @Composable
 private fun WatchlistShowContextViewContent(
     show: Show,
+    shareTarget: ShareTarget,
     watched: Boolean,
     state: WatchlistShowContextState,
     modifier: Modifier = Modifier,
@@ -199,6 +205,16 @@ private fun WatchlistShowContextViewContent(
                 onListsClick = onListsClick,
             )
         }
+
+        ShareMenuButton(
+            target = shareTarget,
+            modifier = Modifier.padding(
+                top = when {
+                    state.user != null -> TraktTheme.spacing.contextItemsSpace
+                    else -> 14.dp
+                },
+            ),
+        )
     }
 }
 
@@ -312,6 +328,7 @@ private fun Preview() {
                     user = PreviewData.user1,
                 ),
                 show = PreviewData.show1,
+                shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
                 watched = false,
             )
         }

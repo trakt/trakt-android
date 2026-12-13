@@ -102,12 +102,14 @@ internal fun LoreScreen(
     }
 
     MovieContextSheet(
+        shareSource = "movie-lore-menu",
         movie = (state.menu as? LoreMenuMedia.Movie)?.movie,
         onListClick = onNavigateToList,
         onDismiss = viewModel::closeMenu,
     )
 
     ShowContextSheet(
+        shareSource = "movie-lore-menu",
         show = (state.menu as? LoreMenuMedia.Show)?.show,
         onListClick = onNavigateToList,
         onDismiss = viewModel::closeMenu,

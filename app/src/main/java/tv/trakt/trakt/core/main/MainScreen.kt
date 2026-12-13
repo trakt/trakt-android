@@ -35,6 +35,8 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.LocalBottomBarVisibility
+import tv.trakt.trakt.LocalRatePromptVisibility
+import tv.trakt.trakt.LocalRatePromptWatchedSince
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.LocalStartAuthorization
 import tv.trakt.trakt.common.model.Comment
@@ -82,6 +84,12 @@ import tv.trakt.trakt.core.profile.sections.social.all.navigation.navigateToProf
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.ShowMedia
+import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptState
+import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptState.UnratedMedia
+import tv.trakt.trakt.core.ratings.rateprompt.model.watchedSince
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
+import tv.trakt.trakt.core.share.panel.SharePanelSheet
 import tv.trakt.trakt.core.summary.episodes.navigation.navigateToEpisode
 import tv.trakt.trakt.core.summary.movies.navigation.navigateToMovie
 import tv.trakt.trakt.core.summary.shows.navigation.navigateToShow
@@ -90,6 +98,7 @@ import tv.trakt.trakt.core.welcome.WelcomeScreen
 import tv.trakt.trakt.core.welcome.onboarding.OnboardingScreen
 import tv.trakt.trakt.ui.components.seasonal.SeasonalDecor
 import tv.trakt.trakt.ui.snackbar.MainSnackbarHost
+import tv.trakt.trakt.ui.snackbar.WatchlistAddedVisuals
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
 
@@ -197,6 +206,9 @@ internal fun MainScreen(
         )
     }
 
+    var shareTarget by remember { mutableStateOf<ShareTarget?>(null) }
+    val openShare = remember { { target: ShareTarget -> shareTarget = target } }
+
     CompositionLocalProvider(LocalUriHandler provides inReviewUriHandler) {
         LaunchedIntentHandler(
             intent = intent,
@@ -212,6 +224,7 @@ internal fun MainScreen(
         CompositionLocalProvider(
             LocalUserTierState provides state.userTiers,
             LocalStartMixtape provides startMixtape.takeIf { state.user != null },
+            LocalOpenShare provides openShare,
         ) {
             MainScreenContent(
                 modifier = modifier,
@@ -225,6 +238,11 @@ internal fun MainScreen(
                 appLinkLoading = appLinkState.loading.isLoading,
                 onDismissWelcome = viewModel::dismissWelcome,
                 onDismissCheckIn = viewModel::dismissCheckIn,
+            )
+
+            SharePanelSheet(
+                target = shareTarget,
+                onDismiss = { shareTarget = null },
             )
         }
 
@@ -276,6 +294,11 @@ private fun MainScreenContent(
     val localBottomBarVisibility = LocalBottomBarVisibility.current
     val startAuthorization = LocalStartAuthorization.current
     var gettingStartedSheetVisible by remember { mutableStateOf(false) }
+
+    val ratePromptMedia = visibleRatePromptMedia(
+        ratePrompt = state.ratePrompt,
+        isWatchlistCardShown = localSnackbar.currentSnackbarData?.visuals is WatchlistAddedVisuals,
+    )
 
     val gettingStartedHeader = remember(state.user, gettingStartedState) {
         GettingStartedHeader(
@@ -330,6 +353,7 @@ private fun MainScreenContent(
                             gettingStartedActions = gettingStartedActions,
                             gettingStartedSheetVisible = gettingStartedSheetVisible,
                             searchState = searchState,
+                            ratePromptMedia = ratePromptMedia,
                             currentDestination = currentDestination,
                             modifier = Modifier.align(BottomCenter),
                             onGettingStartedSheetDismiss = { gettingStartedSheetVisible = false },
@@ -368,7 +392,7 @@ private fun MainScreenContent(
                         MainSnackbarHost(
                             snackbarHostState = localSnackbar,
                             checkInVisible = state.checkIn?.isActive() == true,
-                            ratePromptVisible = state.ratePrompt?.isActive() == true,
+                            ratePromptVisible = ratePromptMedia.isNotEmpty(),
                             offlineVisible = offlineState.offline,
                         )
 
@@ -386,6 +410,27 @@ private fun MainScreenContent(
             ) {
                 AppLinkLoadingMask()
             }
+        }
+    }
+}
+
+@Composable
+private fun visibleRatePromptMedia(
+    ratePrompt: RatePromptState?,
+    isWatchlistCardShown: Boolean,
+): List<RatePromptMedia> {
+    val visible by LocalRatePromptVisibility.current
+    val watchedSince by LocalRatePromptWatchedSince.current
+
+    return when {
+        !visible || isWatchlistCardShown -> {
+            emptyList()
+        }
+        else -> {
+            (ratePrompt as? UnratedMedia)
+                ?.media
+                .orEmpty()
+                .watchedSince(watchedSince)
         }
     }
 }

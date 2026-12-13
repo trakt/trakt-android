@@ -30,6 +30,7 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.calendar.ui.context.CalendarEpisodeContextView
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.panel.episodeShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -43,6 +44,7 @@ internal fun CalendarEpisodeContextSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     item: CalendarItem.EpisodeItem?,
+    shareSource: String,
     showWatchlist: Boolean = true,
     showDrop: Boolean = false,
     onDataChange: () -> Unit = {},
@@ -72,6 +74,7 @@ internal fun CalendarEpisodeContextSheet(
         ) {
             CalendarEpisodeContextView(
                 item = item,
+                shareTarget = item.show.episodeShareTarget(item.episode, shareSource),
                 showWatchlist = showWatchlist,
                 showDrop = showDrop,
                 viewModel = koinViewModel(
@@ -89,7 +92,7 @@ internal fun CalendarEpisodeContextSheet(
                     sheetScope.launch {
                         localSnack.showWatchlistAdded(
                             resources = localRes,
-                            title = item.show.title,
+                            show = item.show,
                             onChangeList = { listsTarget = ManageListsTarget.ShowTarget(item.show) },
                         )
                     }

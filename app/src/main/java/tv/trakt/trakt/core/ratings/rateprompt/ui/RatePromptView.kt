@@ -3,8 +3,6 @@
 package tv.trakt.trakt.core.ratings.rateprompt.ui
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -21,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -71,12 +68,17 @@ import tv.trakt.trakt.common.model.reactions.MediaReaction
 import tv.trakt.trakt.common.model.reactions.MediaReactionsSummary
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
+import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.ShowMedia
 import tv.trakt.trakt.core.ratings.ui.RatingSeparator
 import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.reactions.media.MediaReactionsView
 import tv.trakt.trakt.core.reactions.media.MediaReactionsViewModel
 import tv.trakt.trakt.core.reactions.media.ui.MediaReactionsBadge
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
+import tv.trakt.trakt.core.share.panel.ShareIconButton
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.AutoDismissButton
 import tv.trakt.trakt.ui.theme.HorizontalCheckInImageAspectRatio
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.Instant
@@ -103,7 +105,12 @@ internal fun RatePromptView(
     onMediaClick: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val openShare = LocalOpenShare.current
     var reactionsActive by remember { mutableStateOf(false) }
+
+    LaunchedEffect(media.id) {
+        viewModel.onPromptShown()
+    }
 
     Box(
         modifier = modifier
@@ -134,9 +141,10 @@ internal fun RatePromptView(
             key = media.id.toString(),
             image = media.images?.getFanartUrl(Size.Thumb),
             title = media.title,
-            subtitle = stringResource(
-                remember(media.id) { ratePrompts.random() },
-            ),
+            subtitle = when (state.dismissing) {
+                null -> stringResource(remember(media.id) { ratePrompts.random() })
+                else -> stringResource(R.string.text_share_prompt)
+            },
             rating = state.rating,
             favorite = state.favorite,
             favoriteVisible = media is MovieMedia,
@@ -144,6 +152,14 @@ internal fun RatePromptView(
             dismissing = state.dismissing,
             dismissPaused = reactionsActive,
             onMediaClick = onMediaClick,
+            onShareClick = {
+                openShare(
+                    when (media) {
+                        is MovieMedia -> media.movie.toShareTarget(WATCHED_PROMPT_SOURCE)
+                        is ShowMedia -> media.show.toShareTarget(WATCHED_PROMPT_SOURCE)
+                    },
+                )
+            },
             onCloseClick = {
                 viewModel.dismiss()
             },
@@ -193,6 +209,7 @@ private fun ExpandedView(
     onRate: (Int?) -> Unit = {},
     onFavoriteClick: () -> Unit = {},
     onMediaClick: () -> Unit = {},
+    onShareClick: () -> Unit = {},
     onCloseClick: () -> Unit = {},
     reactions: @Composable () -> Unit = {},
 ) {
@@ -288,55 +305,26 @@ private fun ExpandedView(
                         ) {
                             reactions()
                         }
+
+                        ShareIconButton(
+                            size = 22.dp,
+                            onClick = onShareClick,
+                            modifier = Modifier.alpha(ratingAlphaMask),
+                        )
                     }
                 }
             }
         }
 
-        val animatedProgress = remember { Animatable(0F) }
-        LaunchedEffect(dismissing, isDraggingRate, favoriteLoading, dismissPaused) {
-            if (dismissing != null && !isDraggingRate && !favoriteLoading && !dismissPaused) {
-                animatedProgress.snapTo(0F)
-                animatedProgress.animateTo(
-                    targetValue = 1F,
-                    animationSpec = tween(5000, easing = LinearEasing),
-                )
-                onCloseClick()
-            } else {
-                animatedProgress.snapTo(0F)
-            }
-        }
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        AutoDismissButton(
+            running = dismissing != null && !isDraggingRate && !favoriteLoading && !dismissPaused,
+            restartKey = dismissing,
+            onDismiss = onCloseClick,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .alpha(ratingAlphaMask)
                 .padding(top = 2.dp, end = 4.dp),
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(24.dp),
-            ) {
-                CircularProgressIndicator(
-                    progress = { animatedProgress.value },
-                    modifier = Modifier.size(24.dp),
-                    trackColor = Color.Transparent,
-                    color = TraktTheme.colors.textPrimary,
-                    strokeWidth = 1.5.dp,
-                )
-                Icon(
-                    painter = painterResource(R.drawable.ic_close_2),
-                    contentDescription = null,
-                    tint = TraktTheme.colors.textPrimary,
-                    modifier = Modifier
-                        .size(21.dp)
-                        .onClick(onClick = onCloseClick),
-                )
-            }
-        }
+        )
     }
 }
 

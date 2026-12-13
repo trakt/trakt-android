@@ -198,6 +198,7 @@ internal fun AllWatchlistScreen(
 
     WatchlistMovieSheet(
         onListClick = onListClick,
+        shareSource = "watchlist-menu",
         movie = contextMovieSheet?.movie,
         addLocally = true,
         watched = contextMovieSheet?.movie?.ids?.trakt?.let {
@@ -214,6 +215,7 @@ internal fun AllWatchlistScreen(
 
     WatchlistShowSheet(
         onListClick = onListClick,
+        shareSource = "watchlist-menu",
         show = contextShowSheet?.show,
         addLocally = true,
         watched = contextShowSheet?.show?.let {

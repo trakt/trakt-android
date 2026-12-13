@@ -298,10 +298,6 @@ internal class AllListsViewModel(
         }
     }
 
-    fun logListShare() {
-        analytics.logShare(source = "user-list", type = null)
-    }
-
     fun logMovedListView() {
         analytics.lists.logListCollaborator("view-moved")
     }

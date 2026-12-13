@@ -32,6 +32,7 @@ import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.mixtape.navigation.LocalStartMixtape
 import tv.trakt.trakt.core.movies.ui.context.MovieContextView
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -45,6 +46,7 @@ internal fun MovieContextSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     movie: Movie?,
+    shareSource: String,
     showWatched: Boolean = true,
     showRecommended: Boolean = false,
     onHideRecommendation: (Movie) -> Unit = {},
@@ -68,6 +70,7 @@ internal fun MovieContextSheet(
         ) {
             MovieContextView(
                 movie = movie,
+                shareTarget = movie.toShareTarget(shareSource),
                 showWatched = showWatched,
                 showRecommended = showRecommended,
                 viewModel = koinViewModel(
@@ -93,7 +96,7 @@ internal fun MovieContextSheet(
                     sheetScope.launch {
                         localSnack.showWatchlistAdded(
                             resources = localRes,
-                            title = movie.title,
+                            movie = movie,
                             onChangeList = { listsTarget = ManageListsTarget.MovieTarget(movie) },
                         )
                     }

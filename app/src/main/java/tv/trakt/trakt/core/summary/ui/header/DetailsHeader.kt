@@ -82,7 +82,6 @@ private fun Preview() {
                     personImdb = null,
                     onBackClick = {},
                     onShareClick = {},
-                    onShareImageClick = {},
                     onWatchedClick = {},
                 )
             },

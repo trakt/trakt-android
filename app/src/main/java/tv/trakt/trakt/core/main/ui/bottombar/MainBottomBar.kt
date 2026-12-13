@@ -58,6 +58,7 @@ internal fun MainBottomBar(
     gettingStartedActions: GettingStartedActions,
     gettingStartedSheetVisible: Boolean,
     searchState: MainSearchStateHolder,
+    ratePromptMedia: List<RatePromptMedia>,
     currentDestination: NavDestination?,
     modifier: Modifier = Modifier,
     onGettingStartedSheetDismiss: () -> Unit = {},
@@ -99,7 +100,7 @@ internal fun MainBottomBar(
             )
 
             MainRatePromptView(
-                state = state,
+                ratePromptMedia = ratePromptMedia,
                 onMediaClick = onRatePromptMediaClick,
             )
 
@@ -156,6 +157,7 @@ private fun Preview() {
             gettingStartedActions = GettingStartedActions(),
             gettingStartedSheetVisible = false,
             searchState = MainSearchStateHolder(),
+            ratePromptMedia = emptyList(),
             currentDestination = null,
         )
     }

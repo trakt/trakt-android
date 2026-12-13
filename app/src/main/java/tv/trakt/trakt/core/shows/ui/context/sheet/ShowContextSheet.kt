@@ -31,6 +31,7 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.mixtape.navigation.LocalStartMixtape
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.shows.ui.context.ShowContextView
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
@@ -45,6 +46,7 @@ internal fun ShowContextSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     show: Show?,
+    shareSource: String,
     showWatched: Boolean = true,
     showRecommended: Boolean = false,
     onHideRecommendation: (Show) -> Unit = {},
@@ -67,6 +69,7 @@ internal fun ShowContextSheet(
         ) {
             ShowContextView(
                 show = show,
+                shareTarget = show.toShareTarget(shareSource),
                 showWatched = showWatched,
                 showRecommended = showRecommended,
                 viewModel = koinViewModel(
@@ -91,7 +94,7 @@ internal fun ShowContextSheet(
                     sheetScope.launch {
                         localSnack.showWatchlistAdded(
                             resources = localRes,
-                            title = show.title,
+                            show = show,
                             onChangeList = { listsTarget = ManageListsTarget.ShowTarget(show) },
                         )
                     }

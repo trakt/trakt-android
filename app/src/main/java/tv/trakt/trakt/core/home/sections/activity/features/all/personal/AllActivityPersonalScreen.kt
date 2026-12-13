@@ -145,6 +145,7 @@ internal fun AllActivityPersonalScreen(
     )
 
     HomeActivityItemSheet(
+        shareSource = "watch-history-menu",
         sheetItem = contextSheet,
         onDismiss = { contextSheet = null },
         onPlayRemoved = { viewModel.removeItem(it) },

@@ -255,6 +255,7 @@ internal fun CalendarScreen(
 
     CalendarEpisodeContextSheet(
         onListClick = onListClick,
+        shareSource = "calendar-menu",
         item = contextEpisodeSheet,
         showWatchlist = state.source.showWatchlistAction,
         showDrop = state.source.showDropAction,
@@ -264,6 +265,7 @@ internal fun CalendarScreen(
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "calendar-menu",
         movie = contextMovieSheet,
         onWatchedChange = viewModel::refreshData,
         onDismiss = { contextMovieSheet = null },

@@ -236,10 +236,6 @@ internal class ProfileViewModel(
         upsellImpressions.log(source)
     }
 
-    fun logShare() {
-        analytics.logShare(source = "profile", type = "own")
-    }
-
     val state = combine(
         monthStatsState,
         monthBackgroundState,

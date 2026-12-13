@@ -56,6 +56,7 @@ internal class MovieProgressDelegate private constructor(
     private val movieId: TraktId,
     private val origin: ChangeOrigin,
     private val onInfo: (StringResource) -> Unit,
+    private val onWatchlistAdded: () -> Unit,
     private val onError: (Exception) -> Unit,
 ) {
     private val progressState = MutableStateFlow<MovieDetailsState.ProgressState?>(null)
@@ -306,7 +307,7 @@ internal class MovieProgressDelegate private constructor(
                     source = "movie_details",
                 )
 
-                onInfo(DynamicStringResource(R.string.text_info_watchlist_added))
+                onWatchlistAdded()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     if (!errorsManager.tryEmitVipLimit(error)) {
@@ -402,6 +403,7 @@ internal class MovieProgressDelegate private constructor(
             movieId: TraktId,
             origin: ChangeOrigin,
             onInfo: (StringResource) -> Unit,
+            onWatchlistAdded: () -> Unit,
             onError: (Exception) -> Unit,
         ): MovieProgressDelegate {
             return MovieProgressDelegate(
@@ -422,6 +424,7 @@ internal class MovieProgressDelegate private constructor(
                 movieId = movieId,
                 origin = origin,
                 onInfo = onInfo,
+                onWatchlistAdded = onWatchlistAdded,
                 onError = onError,
             )
         }

@@ -23,6 +23,7 @@ import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -35,6 +36,7 @@ internal fun FavoriteMovieContextSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     movie: Movie?,
+    shareSource: String,
     onDismiss: () -> Unit,
 ) {
     val sheetScope = rememberCoroutineScope()
@@ -50,6 +52,7 @@ internal fun FavoriteMovieContextSheet(
         ) {
             FavoriteMovieContextView(
                 movie = movie,
+                shareTarget = movie.toShareTarget(shareSource),
                 viewModel = koinViewModel(
                     key = viewModelKey,
                     parameters = { parametersOf(movie) },

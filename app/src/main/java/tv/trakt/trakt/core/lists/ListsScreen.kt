@@ -86,7 +86,6 @@ import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeaderIcon
 import tv.trakt.trakt.core.gettingstarted.ui.LocalGettingStartedHeader
 import tv.trakt.trakt.core.home.views.HomeEmptyView
 import tv.trakt.trakt.core.lists.features.convert.nudge.SmartListNudgeView
-import tv.trakt.trakt.core.lists.helpers.shareList
 import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType
 import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType.Collaborations
 import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType.Liked
@@ -106,6 +105,9 @@ import tv.trakt.trakt.core.lists.sheets.EditListSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.LeaveCollaborationConfirmation
 import tv.trakt.trakt.core.lists.sheets.collaborators.ManageCollaboratorsSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.showListMovedSnackbar
+import tv.trakt.trakt.core.share.model.LIST_SHARE_SOURCE
+import tv.trakt.trakt.core.share.model.toListShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.helpers.ScreenHeaderState
 import tv.trakt.trakt.helpers.rememberHeaderState
 import tv.trakt.trakt.resources.R
@@ -161,6 +163,7 @@ internal fun ListsScreen(
     var smartListRecipe by remember { mutableStateOf<SmartList?>(null) }
 
     val context = LocalContext.current
+    val openShare = LocalOpenShare.current
     val resources = LocalResources.current
     val snackbar = LocalSnackbarState.current
     val startAuthorization = LocalStartAuthorization.current
@@ -207,12 +210,9 @@ internal fun ListsScreen(
         onAddFromListsClick = onNavigateToAddFromLists,
         onConvertSmartListClick = onNavigateToConvertSmartList,
         onShareListClick = { list ->
-            viewModel.logListShare()
-            shareList(
-                user = state.user.user,
-                list = list.ids.slug.value,
-                context = context,
-            )
+            state.user.user?.let { user ->
+                openShare(user.toListShareTarget(list.ids.slug, list.name, source = LIST_SHARE_SOURCE))
+            }
         },
         onPersonalListClick = onNavigateToPersonalList,
         onCustomListClick = onNavigateToCustomList,

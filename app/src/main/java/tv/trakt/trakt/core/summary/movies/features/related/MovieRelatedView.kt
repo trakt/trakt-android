@@ -88,6 +88,7 @@ internal fun MovieRelatedView(
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "related-menu",
         movie = contextSheet,
         onDismiss = { contextSheet = null },
     )

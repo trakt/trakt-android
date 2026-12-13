@@ -35,7 +35,6 @@ internal fun ShowDetailsHeader(
     watching: Boolean,
     onCreatorClick: (Person) -> Unit,
     onShareClick: () -> Unit,
-    onShareImageClick: () -> Unit,
     onNotesClick: () -> Unit,
     onInfoClick: () -> Unit,
     onWatchedClick: () -> Unit,
@@ -60,7 +59,6 @@ internal fun ShowDetailsHeader(
                 personImdb = null,
                 onBackClick = onBackClick,
                 onShareClick = onShareClick,
-                onShareImageClick = onShareImageClick,
                 onWatchedClick = onWatchedClick,
                 extraRightColumn = {
                     DetailsHeaderNotesButton(

@@ -30,6 +30,9 @@ import tv.trakt.trakt.common.model.NoteType
 import tv.trakt.trakt.core.home.sections.upnext.features.context.UpNextItemContextView
 import tv.trakt.trakt.core.notes.ui.AddNoteSheet
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.episodeShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -43,6 +46,7 @@ internal fun UpNextItemContextSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     sheetItem: UpNextItem?,
+    shareSource: String,
     onAddWatched: (UpNextItem) -> Unit,
     onDropped: (UpNextItem) -> Unit,
     onDismiss: () -> Unit,
@@ -63,6 +67,7 @@ internal fun UpNextItemContextSheet(
         ) {
             UpNextItemContextView(
                 item = sheetItem,
+                shareTarget = sheetItem.shareTarget(shareSource),
                 viewModel = koinViewModel(
                     key = viewModelKey,
                 ),
@@ -144,5 +149,19 @@ internal fun UpNextItemContextSheet(
             },
             onDismiss = { noteItem = null },
         )
+    }
+}
+
+@Composable
+private fun UpNextItem.shareTarget(source: String): ShareTarget {
+    return when (this) {
+        is UpNextMovie -> {
+            movie.toShareTarget(source)
+        }
+        is UpNextShow -> {
+            progress.nextEpisode
+                ?.let { show.episodeShareTarget(it, source) }
+                ?: show.toShareTarget(source)
+        }
     }
 }

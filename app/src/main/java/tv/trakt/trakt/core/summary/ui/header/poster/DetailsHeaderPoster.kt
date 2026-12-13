@@ -39,9 +39,9 @@ import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.ifOrElse
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.ImdbId
+import tv.trakt.trakt.core.share.panel.ShareIconButton
 import tv.trakt.trakt.core.summary.ui.DetailsPoster
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.TraktShareButton
 import tv.trakt.trakt.ui.extensions.isAtLeastLarge
 import tv.trakt.trakt.ui.extensions.isAtLeastMedium
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -60,7 +60,6 @@ fun DetailsHeaderPoster(
     personImdb: ImdbId?,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
-    onShareImageClick: (() -> Unit)?,
     onWatchedClick: () -> Unit,
     topRightContent: (@Composable () -> Unit)? = null,
     extraRightColumn: @Composable () -> Unit = {},
@@ -216,9 +215,8 @@ fun DetailsHeaderPoster(
                     }
                 }
 
-                TraktShareButton(
-                    onShareLinkClick = onShareClick,
-                    onShareImageClick = onShareImageClick,
+                ShareIconButton(
+                    onClick = onShareClick,
                     modifier = Modifier.padding(start = 20.dp),
                 )
 
@@ -253,7 +251,6 @@ private fun Preview() {
             personImdb = null,
             onBackClick = {},
             onShareClick = {},
-            onShareImageClick = {},
             onWatchedClick = {},
             modifier = Modifier
                 .padding(bottom = 9.dp),
@@ -282,7 +279,6 @@ private fun Preview2() {
             personImdb = null,
             onBackClick = {},
             onShareClick = {},
-            onShareImageClick = {},
             onWatchedClick = {},
             modifier = Modifier
                 .padding(bottom = 9.dp),

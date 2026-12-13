@@ -119,6 +119,7 @@ internal fun ListsWatchlistView(
 
     WatchlistShowSheet(
         onListClick = onListClick,
+        shareSource = "watchlist-menu",
         addLocally = true,
         show = showContextSheet,
         watched = showContextSheet?.let {
@@ -135,6 +136,7 @@ internal fun ListsWatchlistView(
 
     WatchlistMovieSheet(
         onListClick = onListClick,
+        shareSource = "watchlist-menu",
         addLocally = true,
         movie = movieContextSheet,
         watched = movieContextSheet?.ids?.trakt?.let {

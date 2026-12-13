@@ -30,6 +30,7 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.lists.sections.personal.features.context.show.ListShowContextView
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -44,6 +45,7 @@ internal fun ListShowContextSheet(
     ),
     show: Show?,
     list: CustomList?,
+    shareSource: String,
     onRemoveListItem: (() -> Unit)? = null,
     onListClick: (CustomList) -> Unit,
     onDismiss: () -> Unit,
@@ -62,6 +64,7 @@ internal fun ListShowContextSheet(
         ) {
             ListShowContextView(
                 show = show,
+                shareTarget = show.toShareTarget(shareSource),
                 list = list,
                 viewModel = koinViewModel(
                     key = viewModelKey,
@@ -85,7 +88,7 @@ internal fun ListShowContextSheet(
                     sheetScope.launch {
                         localSnack.showWatchlistAdded(
                             resources = localRes,
-                            title = show.title,
+                            show = show,
                             onChangeList = { listsTarget = ManageListsTarget.ShowTarget(show) },
                         )
                     }

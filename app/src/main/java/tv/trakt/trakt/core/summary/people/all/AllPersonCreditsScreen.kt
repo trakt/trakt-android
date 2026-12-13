@@ -124,12 +124,14 @@ internal fun AllPersonCreditsScreen(
 
     ShowContextSheet(
         onListClick = onNavigateToList,
+        shareSource = "credits-menu",
         show = contextShowSheet,
         onDismiss = { contextShowSheet = null },
     )
 
     MovieContextSheet(
         onListClick = onNavigateToList,
+        shareSource = "credits-menu",
         movie = contextMovieSheet,
         onDismiss = { contextMovieSheet = null },
     )

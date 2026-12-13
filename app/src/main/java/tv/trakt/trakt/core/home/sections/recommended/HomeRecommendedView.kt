@@ -151,6 +151,7 @@ internal fun HomeRecommendedView(
 
     ShowContextSheet(
         onListClick = onListClick,
+        shareSource = "recommended-menu",
         show = contextShowSheet?.show,
         showRecommended = true,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
@@ -160,6 +161,7 @@ internal fun HomeRecommendedView(
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "recommended-menu",
         movie = contextMovieSheet?.movie,
         showRecommended = true,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
