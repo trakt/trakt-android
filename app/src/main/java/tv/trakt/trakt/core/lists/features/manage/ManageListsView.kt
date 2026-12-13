@@ -220,7 +220,7 @@ private fun ManageListsTarget.subtitle(): String {
         is MovieTarget -> "${movie.released?.year ?: movie.year}  •  ${genresText(movie.genres)}"
         is ShowTarget -> "${show.releasedAt?.toLocal()?.year ?: show.year}  •  ${genresText(show.genres)}"
         is SeasonTarget -> show.title
-        is EpisodeTarget -> "${show.title}  •  ${episode.seasonEpisode.toDisplayString()}"
+        is EpisodeTarget -> "${show.title}  •  ${episode.seasonEpisodeLabel()}"
     }
 }
 

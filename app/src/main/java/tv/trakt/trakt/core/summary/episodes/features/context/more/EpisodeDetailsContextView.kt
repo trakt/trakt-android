@@ -122,7 +122,7 @@ private fun EpisodeDetailsContextViewContent(
                 )
 
                 Text(
-                    text = episode.seasonEpisode.toDisplayString(),
+                    text = episode.seasonEpisodeLabel(),
                     color = TraktTheme.colors.textSecondary,
                     style = TraktTheme.typography.paragraphSmaller,
                     maxLines = 1,
