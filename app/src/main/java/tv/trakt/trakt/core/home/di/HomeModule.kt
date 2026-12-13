@@ -132,6 +132,7 @@ internal val homeModule = module {
             userWatchlistMinLocalSource = get(),
             loadUserProgressUseCase = get(),
             loadWatchlistUseCase = get(),
+            errorsManager = get(),
             analytics = get(),
         )
     }
