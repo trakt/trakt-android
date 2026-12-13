@@ -62,7 +62,6 @@ import androidx.navigation.compose.rememberNavController
 import com.google.android.play.core.crossdeviceprompt.CrossDevicePromptManagerFactory
 import com.google.android.play.core.crossdeviceprompt.model.CrossDevicePromptInstallationRequest
 import com.google.android.play.core.install.model.AppUpdateType
-import com.google.android.play.core.install.model.UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
 import com.google.android.play.core.ktx.AppUpdateResult.Available
 import com.google.android.play.core.ktx.AppUpdateResult.Downloaded
 import com.google.android.play.core.ktx.clientVersionStalenessDays
@@ -148,8 +147,9 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
 
 private const val IN_APP_UPDATE_REQUEST_CODE = 4001
-private const val IN_APP_UPDATE_STALENESS_DAYS = 7
+private const val IN_APP_UPDATE_STALENESS_DAYS = 5
 private const val IN_APP_UPDATE_IMMEDIATE_PRIORITY = 4
+private const val IN_APP_UPDATE_BLOCKING_PRIORITY = 5
 
 private val navigationBarBottomPadding = 12.dp
 
@@ -728,18 +728,18 @@ private fun LaunchedAppUpdate(
             is Available -> {
                 val updateInfo = update.updateInfo
 
-                val isImmediate = updateInfo.updatePriority() >= IN_APP_UPDATE_IMMEDIATE_PRIORITY &&
+                val priority = updateInfo.updatePriority()
+                val isImmediate = priority >= IN_APP_UPDATE_IMMEDIATE_PRIORITY &&
                     updateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
-                val isInProgress = updateInfo.updateAvailability() == DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
                 val isStale = (updateInfo.clientVersionStalenessDays ?: -1) >= IN_APP_UPDATE_STALENESS_DAYS
 
-                // Returning from a declined prompt must not reopen it at once; a download
-                // the user already accepted has to be resumed.
-                val isJustDeclined = hasLeftImmediateUpdate && !isInProgress
+                // A blocking update reopens as soon as the user leaves it; any other
+                // immediate update waits for the next return to the foreground.
+                val isJustDismissed = hasLeftImmediateUpdate && priority < IN_APP_UPDATE_BLOCKING_PRIORITY
                 hasLeftImmediateUpdate = false
 
                 when {
-                    isImmediate && isJustDeclined -> {}
+                    isImmediate && isJustDismissed -> {}
                     isImmediate -> {
                         hasStartedImmediateUpdate = true
                         update.startImmediateUpdate(immediateUpdateLauncher)
