@@ -6,6 +6,8 @@ import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
@@ -50,6 +52,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle.Event.ON_RESUME
+import androidx.lifecycle.Lifecycle.Event.ON_START
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
@@ -59,6 +62,7 @@ import androidx.navigation.compose.rememberNavController
 import com.google.android.play.core.crossdeviceprompt.CrossDevicePromptManagerFactory
 import com.google.android.play.core.crossdeviceprompt.model.CrossDevicePromptInstallationRequest
 import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
 import com.google.android.play.core.ktx.AppUpdateResult.Available
 import com.google.android.play.core.ktx.AppUpdateResult.Downloaded
 import com.google.android.play.core.ktx.clientVersionStalenessDays
@@ -145,6 +149,7 @@ import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
 
 private const val IN_APP_UPDATE_REQUEST_CODE = 4001
 private const val IN_APP_UPDATE_STALENESS_DAYS = 7
+private const val IN_APP_UPDATE_IMMEDIATE_PRIORITY = 4
 
 private val navigationBarBottomPadding = 12.dp
 
@@ -314,6 +319,7 @@ internal fun MainScreen(
             }
         },
         onClearUpdate = viewModel::clearInAppUpdate,
+        onRefreshUpdate = viewModel::refreshInAppUpdate,
     )
 
     LaunchedInstallPrompt(
@@ -695,6 +701,7 @@ private fun LaunchedAppUpdate(
     state: MainState,
     onCompleteUpdate: () -> Unit,
     onClearUpdate: () -> Unit,
+    onRefreshUpdate: () -> Unit,
 ) {
     val localRes = LocalResources.current
     val localActivity = LocalActivity.current
@@ -702,19 +709,45 @@ private fun LaunchedAppUpdate(
 
     var hasPromptedUpdate by rememberSaveable { mutableStateOf(false) }
     var hasPromptedDownload by rememberSaveable { mutableStateOf(false) }
+    var hasStartedImmediateUpdate by rememberSaveable { mutableStateOf(false) }
+    var hasLeftImmediateUpdate by rememberSaveable { mutableStateOf(false) }
+
+    val immediateUpdateLauncher = rememberLauncherForActivityResult(StartIntentSenderForResult()) {
+        hasLeftImmediateUpdate = true
+        onRefreshUpdate()
+    }
+
+    LifecycleEventEffect(ON_START) {
+        if (hasStartedImmediateUpdate) {
+            onRefreshUpdate()
+        }
+    }
 
     LaunchedEffect(state.update) {
         when (val update = state.update) {
             is Available -> {
                 val updateInfo = update.updateInfo
 
+                val isImmediate = updateInfo.updatePriority() >= IN_APP_UPDATE_IMMEDIATE_PRIORITY &&
+                    updateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
+                val isInProgress = updateInfo.updateAvailability() == DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
                 val isStale = (updateInfo.clientVersionStalenessDays ?: -1) >= IN_APP_UPDATE_STALENESS_DAYS
-                val isAllowed = updateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)
 
-                if (isStale && isAllowed && !hasPromptedUpdate) {
-                    localActivity?.let { activity ->
+                // Returning from a declined prompt must not reopen it at once; a download
+                // the user already accepted has to be resumed.
+                val isJustDeclined = hasLeftImmediateUpdate && !isInProgress
+                hasLeftImmediateUpdate = false
+
+                when {
+                    isImmediate && isJustDeclined -> {}
+                    isImmediate -> {
+                        hasStartedImmediateUpdate = true
+                        update.startImmediateUpdate(immediateUpdateLauncher)
+                    }
+                    localActivity == null || hasPromptedUpdate -> {}
+                    isStale && updateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE) -> {
                         hasPromptedUpdate = true
-                        update.startFlexibleUpdate(activity, IN_APP_UPDATE_REQUEST_CODE)
+                        update.startFlexibleUpdate(localActivity, IN_APP_UPDATE_REQUEST_CODE)
                     }
                 }
             }
