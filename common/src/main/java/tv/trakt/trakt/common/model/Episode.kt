@@ -75,12 +75,17 @@ data class Episode(
     }
 
     @Composable
-    fun seasonEpisodeString(): String {
-        val string = stringResource(
+    fun seasonEpisodeLabel(): String {
+        return stringResource(
             R.string.episode_footer_season_episode,
             this.season,
             this.number,
         )
+    }
+
+    @Composable
+    fun seasonEpisodeString(): String {
+        val string = seasonEpisodeLabel()
         val isSpoilerHidden = LocalSpoilerState.current.isEpisodeHidden(ids.trakt)
         return when {
             title.isBlank() || isSpoilerHidden -> string

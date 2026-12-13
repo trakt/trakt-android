@@ -46,7 +46,7 @@ sealed interface ProfileCommentItem {
         get() = when (this) {
             is ShowItem -> show.title
             is MovieItem -> movie.title
-            is EpisodeItem -> "${show.title} - ${episode.seasonEpisode.toDisplayString()}"
+            is EpisodeItem -> "${show.title} - ${episode.seasonEpisodeLabel()}"
         }
 
     val images: Images?

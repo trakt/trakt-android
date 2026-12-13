@@ -187,7 +187,7 @@ internal fun ShowEpisodesList(
                                     }
 
                                     Text(
-                                        text = item.episode.seasonEpisode.toDisplayString(),
+                                        text = item.episode.seasonEpisodeLabel(),
                                         style = TraktTheme.typography.cardSubtitle,
                                         color = TraktTheme.colors.textSecondary,
                                         maxLines = 1,
