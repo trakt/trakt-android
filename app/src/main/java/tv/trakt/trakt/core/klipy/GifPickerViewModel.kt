@@ -114,7 +114,7 @@ internal class GifPickerViewModel(
                 val result = loadPage(page = page + 1)
                 page = result.page
                 hasNextPage = result.hasNext
-                gifsState.update { current -> (current + result.items).toImmutableList() }
+                gifsState.update { current -> (current + result.items).distinctBy { it.id }.toImmutableList() }
                 cacheDefaultGifs()
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -160,7 +160,7 @@ internal class GifPickerViewModel(
 
                 page = result.page
                 hasNextPage = result.hasNext
-                gifsState.update { result.items }
+                gifsState.update { result.items.distinctBy { it.id }.toImmutableList() }
 
                 cacheDefaultGifs()
             } catch (error: Exception) {
