@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.helpers.errors.GlobalErrorsManager
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.TraktId
@@ -52,6 +53,7 @@ internal class MixtapeResultsViewModel(
     private val getListsUseCase: GetMixtapeListsUseCase,
     private val saveUseCase: SaveMixtapeUseCase,
     private val swipeHintUseCase: MixtapeSwipeHintUseCase,
+    private val errorsManager: GlobalErrorsManager,
 ) : ViewModel() {
     private val destination = savedStateHandle.toRoute<MixtapeResultsDestination>()
     private val picks = destination.picks.map(::TraktId)
@@ -184,7 +186,9 @@ internal class MixtapeResultsViewModel(
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    Timber.recordError(error)
+                    if (!errorsManager.tryEmitVipLimit(error)) {
+                        Timber.recordError(error)
+                    }
                 }
                 if (error is OfflineQueuedException) {
                     logResult(RESULT_WATCHLIST, position)

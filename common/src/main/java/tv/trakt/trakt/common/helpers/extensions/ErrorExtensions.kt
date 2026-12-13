@@ -8,6 +8,7 @@ const val HTTP_ERROR_NOT_FOUND = 404
 const val HTTP_ERROR_TRAKT_VIP_ONLY = 426
 const val HTTP_ERROR_TRAKT_VIP_LIMIT = 420
 const val HTTP_ERROR_CONFLICT = 409
+const val HTTP_ERROR_UNPROCESSABLE = 422
 const val HTTP_ERROR_RATE_LIMITED = 429
 
 fun Throwable.rethrowCancellation(action: () -> Unit = {}) {

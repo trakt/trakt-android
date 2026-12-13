@@ -24,6 +24,8 @@ import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
 import tv.trakt.trakt.common.data.remote.CheckInRemoteSource
 import tv.trakt.trakt.common.data.remote.UserRemoteSource
 import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.helpers.extensions.HTTP_ERROR_UNPROCESSABLE
+import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
@@ -159,6 +161,7 @@ internal class DefaultCheckInManager(
         } catch (error: Exception) {
             error.rethrowCancellation {
                 state.update { CheckInState.Error(error) }
+                if (error.getHttpCode() == HTTP_ERROR_UNPROCESSABLE) return@rethrowCancellation
                 Timber.recordError(
                     error = error,
                     keysValues = CustomKeysAndValues.Builder()
@@ -242,6 +245,7 @@ internal class DefaultCheckInManager(
         } catch (error: Exception) {
             error.rethrowCancellation {
                 state.update { CheckInState.Error(error) }
+                if (error.getHttpCode() == HTTP_ERROR_UNPROCESSABLE) return@rethrowCancellation
                 Timber.recordError(
                     error = error,
                     keysValues = CustomKeysAndValues.Builder()
