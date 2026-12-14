@@ -54,6 +54,7 @@ import kotlin.time.Duration.Companion.milliseconds
 private val SEARCH_DEBOUNCE = 300.milliseconds
 private const val OPEN_SOURCE = "navbar"
 private const val PICK_SOURCE_GRID = "grid"
+private const val PICK_SOURCE_CLOSEST = "closest"
 private const val PICK_SOURCE_SEARCH = "search"
 private val DEEP_FITS_TIMEOUT = 1500.milliseconds
 
@@ -311,7 +312,11 @@ internal class MixtapeViewModel(
         if (picks.size >= MAX_MIXTAPE_PICKS || picks.any { it.id == item.id }) return
 
         analytics.mixtape.logPick(
-            source = if (queryState.value.isBlank()) PICK_SOURCE_GRID else PICK_SOURCE_SEARCH,
+            source = when {
+                queryState.value.isNotBlank() -> PICK_SOURCE_SEARCH
+                state.value.picker.kind == MixtapePicker.Kind.Closest -> PICK_SOURCE_CLOSEST
+                else -> PICK_SOURCE_GRID
+            },
             type = typeState.value.value,
             picks = picks.size + 1,
         )
@@ -415,12 +420,26 @@ internal class MixtapeViewModel(
             deepTimedOut -> scoreFitsUseCase.appendFits(localFits.orEmpty(), deepFits)
             else -> scoreFitsUseCase.mergeFits(localFits.orEmpty(), deepFits)
         }
+        val failed = state[11] as Set<MixtapePicker.Kind>
+        val closest = when {
+            deepReady && fits.isEmpty() && MixtapePicker.Kind.Fits !in failed -> {
+                scoreFitsUseCase.findClosest(
+                    picks = pickIds,
+                    candidates = known.keys,
+                    vectors = state[10] as MixtapeVectors,
+                )
+            }
+            else -> {
+                emptyList()
+            }
+        }
         val picker = MixtapePicker.create(
             history = state[3] as List<MixtapeItem>,
             searchResults = state[5] as List<MixtapeItem>,
             known = known,
             picks = pickIds,
             fits = fits,
+            closest = closest,
             query = query,
         )
 
@@ -440,7 +459,7 @@ internal class MixtapeViewModel(
                 (settling && (shown === picker || shown.items.isEmpty())) ||
                 searchPending,
             settling = settling,
-            error = shown.kind in (state[11] as Set<MixtapePicker.Kind>) && shown.items.isEmpty(),
+            error = shown.kind in failed && shown.items.isEmpty(),
             mixing = state[12] as Boolean,
         )
     }.flowOn(Dispatchers.Default)

@@ -16,6 +16,7 @@ internal data class MixtapePicker(
     enum class Kind {
         Recent,
         Fits,
+        Closest,
         Search,
     }
 
@@ -32,6 +33,7 @@ internal data class MixtapePicker(
             known: Map<TraktId, MixtapeItem>,
             picks: List<TraktId>,
             fits: List<Fit>,
+            closest: List<Fit>,
             query: String,
         ): MixtapePicker {
             val unpicked = history.filterNot { it.id in picks }
@@ -57,13 +59,22 @@ internal data class MixtapePicker(
                 )
             }
 
-            return MixtapePicker(
-                kind = Kind.Fits,
-                items = fits
-                    .filterNot { it.id in picks }
-                    .mapNotNull { fit -> known[fit.id]?.let { Entry(item = it) } }
-                    .toImmutableList(),
-            )
+            val fitEntries = fits.toEntries(known, picks)
+            val closestEntries = if (fitEntries.isEmpty()) closest.toEntries(known, picks) else persistentListOf()
+
+            return when {
+                closestEntries.isNotEmpty() -> MixtapePicker(kind = Kind.Closest, items = closestEntries)
+                else -> MixtapePicker(kind = Kind.Fits, items = fitEntries)
+            }
+        }
+
+        private fun List<Fit>.toEntries(
+            known: Map<TraktId, MixtapeItem>,
+            picks: List<TraktId>,
+        ): ImmutableList<Entry> {
+            return filterNot { it.id in picks }
+                .mapNotNull { fit -> known[fit.id]?.let { Entry(item = it) } }
+                .toImmutableList()
         }
     }
 }

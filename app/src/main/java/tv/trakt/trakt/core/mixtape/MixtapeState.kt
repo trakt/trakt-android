@@ -23,10 +23,12 @@ internal data class MixtapeState(
         get() = picks.size >= MAX_MIXTAPE_PICKS
 
     val isOutOfFits: Boolean
-        get() = picker.kind == MixtapePicker.Kind.Fits &&
-            picker.items.isEmpty() &&
+        get() = (picker.kind == MixtapePicker.Kind.Closest || hasEmptyFits) &&
             !loading &&
             !settling &&
             !isFull &&
             !error
+
+    private val hasEmptyFits: Boolean
+        get() = picker.kind == MixtapePicker.Kind.Fits && picker.items.isEmpty()
 }
