@@ -85,7 +85,6 @@ internal fun ListMovieContextSheet(
                     sheetScope.launch {
                         localSnack.showWatchlistAdded(
                             resources = localRes,
-                            title = movie.title,
                             onChangeList = { listsTarget = ManageListsTarget.MovieTarget(movie) },
                         )
                     }

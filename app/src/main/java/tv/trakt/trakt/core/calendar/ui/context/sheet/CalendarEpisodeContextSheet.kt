@@ -89,7 +89,6 @@ internal fun CalendarEpisodeContextSheet(
                     sheetScope.launch {
                         localSnack.showWatchlistAdded(
                             resources = localRes,
-                            title = item.show.title,
                             onChangeList = { listsTarget = ManageListsTarget.ShowTarget(item.show) },
                         )
                     }

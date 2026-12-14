@@ -85,7 +85,6 @@ internal fun ListShowContextSheet(
                     sheetScope.launch {
                         localSnack.showWatchlistAdded(
                             resources = localRes,
-                            title = show.title,
                             onChangeList = { listsTarget = ManageListsTarget.ShowTarget(show) },
                         )
                     }

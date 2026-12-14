@@ -8,11 +8,10 @@ import tv.trakt.trakt.resources.R
 
 internal suspend fun SnackbarHostState.showWatchlistAdded(
     resources: Resources,
-    title: String,
     onChangeList: () -> Unit,
 ) {
     val result = showSnackbar(
-        message = resources.getString(R.string.action_toast_added_to_watchlist, title),
+        message = resources.getString(R.string.action_toast_added_to_watchlist_generic),
         actionLabel = resources.getString(R.string.action_toast_action_change_list),
         duration = SnackbarDuration.Long,
     )

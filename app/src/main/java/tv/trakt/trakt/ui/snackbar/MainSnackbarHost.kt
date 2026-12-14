@@ -216,7 +216,7 @@ private fun Preview() {
                 onActionClick = {},
             )
             MainSnackbar(
-                message = stringResource(R.string.action_toast_added_to_watchlist, "The Shawshank Redemption"),
+                message = stringResource(R.string.action_toast_added_to_watchlist_generic, "The Shawshank Redemption"),
                 actionLabel = stringResource(R.string.action_toast_action_change_list),
                 onActionClick = {},
             )
