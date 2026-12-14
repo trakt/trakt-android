@@ -19,8 +19,6 @@ import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.calendar.CalendarItem
 import tv.trakt.trakt.common.model.calendar.CalendarItem.EpisodeItem
 import tv.trakt.trakt.common.model.calendar.CalendarItem.MovieItem
-import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
-import tv.trakt.trakt.core.discover.sections.releases.model.ReleaseType
 import tv.trakt.trakt.core.home.sections.upcoming.usecases.GetUpcomingUseCase
 import tv.trakt.trakt.core.notifications.TraktNotificationChannel
 import tv.trakt.trakt.core.notifications.model.DeliveryAdjustment
@@ -91,18 +89,18 @@ internal class ScheduleNotificationsWorker(
 
             delay(3.seconds)
             val nowUtc = nowUtcInstant()
-            val fetchedAt = getUpcomingUseCase.getLocalFetchedAt()
+            val fetchedAt = getUpcomingUseCase.getLocalUnfilteredFetchedAt()
             val needsRemote = when {
                 fetchedAt == null -> true
                 forceRemote -> fetchedAt.plus(UPCOMING_MAX_AGE.toJavaDuration()) < nowUtc
                 else -> false
             }
 
-            // Notifications cover all upcoming items regardless of the UI type filter.
-            var upcomingItems = getUpcomingUseCase.getLocalUpcoming(GlobalFilter.Default, ReleaseType.All)
+            // Notifications cover all upcoming items regardless of the UI filters.
+            var upcomingItems = getUpcomingUseCase.getLocalUnfilteredUpcoming()
             if (needsRemote) {
                 try {
-                    upcomingItems = getUpcomingUseCase.getUpcoming(GlobalFilter.Default, ReleaseType.All)
+                    upcomingItems = getUpcomingUseCase.getUnfilteredUpcoming()
                 } catch (error: Exception) {
                     error.rethrowCancellation {
                         Timber.recordError(error)

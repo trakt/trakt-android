@@ -15,25 +15,33 @@ class HomeUpcomingLocalSource {
     private val mutex = Mutex()
 
     private val storage = mutableMapOf<TraktId, CalendarItem>()
+    private val unfilteredStorage = mutableMapOf<TraktId, CalendarItem>()
+    private var unfilteredFetchedAt: Instant? = null
     private val updatedAt = MutableSharedFlow<Instant?>(
         replay = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
-    private var fetchedAt: Instant? = null
 
-    suspend fun setItems(items: List<CalendarItem>) {
+    suspend fun setItems(
+        items: List<CalendarItem>,
+        filtered: Boolean,
+    ) {
         mutex.withLock {
-            with(storage) {
-                clear()
-                putAll(items.associateBy { it.id })
+            storage.replaceWith(items)
+            if (filtered) {
+                // A filtered load cannot refresh the unfiltered copy, so it is marked for a refetch.
+                unfilteredFetchedAt = null
+            } else {
+                unfilteredStorage.replaceWith(items)
+                unfilteredFetchedAt = nowUtcInstant()
             }
-            fetchedAt = nowUtcInstant()
         }
     }
 
-    suspend fun getFetchedAt(): Instant? {
-        return mutex.withLock {
-            fetchedAt
+    suspend fun setUnfilteredItems(items: List<CalendarItem>) {
+        mutex.withLock {
+            unfilteredStorage.replaceWith(items)
+            unfilteredFetchedAt = nowUtcInstant()
         }
     }
 
@@ -43,21 +51,25 @@ class HomeUpcomingLocalSource {
         }
     }
 
+    suspend fun getUnfilteredItems(): List<CalendarItem> {
+        return mutex.withLock {
+            unfilteredStorage.values.toList()
+        }
+    }
+
+    suspend fun getUnfilteredFetchedAt(): Instant? {
+        return mutex.withLock {
+            unfilteredFetchedAt
+        }
+    }
+
     suspend fun removeShowItems(
         showIds: List<TraktId>,
         notify: Boolean,
     ) {
         mutex.withLock {
-            val toRemove = storage.values
-                .filterIsInstance<CalendarItem.EpisodeItem>()
-                .filter { it.show.ids.trakt in showIds }
-                .map { it.id }
-
-            toRemove.forEach { id ->
-                if (storage[id] is CalendarItem.EpisodeItem) {
-                    storage.remove(id)
-                }
-            }
+            storage.removeShows(showIds)
+            unfilteredStorage.removeShows(showIds)
 
             if (notify) {
                 updatedAt.tryEmit(nowUtcInstant())
@@ -71,7 +83,17 @@ class HomeUpcomingLocalSource {
 
     fun clear() {
         storage.clear()
-        fetchedAt = null
+        unfilteredStorage.clear()
+        unfilteredFetchedAt = null
         updatedAt.tryEmit(null)
+    }
+
+    private fun MutableMap<TraktId, CalendarItem>.replaceWith(items: List<CalendarItem>) {
+        clear()
+        putAll(items.associateBy { it.id })
+    }
+
+    private fun MutableMap<TraktId, CalendarItem>.removeShows(showIds: List<TraktId>) {
+        values.removeAll { it is CalendarItem.EpisodeItem && it.show.ids.trakt in showIds }
     }
 }

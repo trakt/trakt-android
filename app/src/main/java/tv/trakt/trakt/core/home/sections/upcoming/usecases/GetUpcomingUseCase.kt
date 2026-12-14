@@ -44,8 +44,20 @@ internal class GetUpcomingUseCase(
     private val localDataSource: HomeUpcomingLocalSource,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
-    suspend fun getLocalFetchedAt(): Instant? {
-        return localDataSource.getFetchedAt()
+    suspend fun getLocalUnfilteredFetchedAt(): Instant? {
+        return localDataSource.getUnfilteredFetchedAt()
+    }
+
+    suspend fun getLocalUnfilteredUpcoming(): ImmutableList<CalendarItem> {
+        return localDataSource.getUnfilteredItems()
+            .sortedBy { it.releasedAt }
+            .toImmutableList()
+    }
+
+    suspend fun getUnfilteredUpcoming(): ImmutableList<CalendarItem> {
+        return fetchUpcoming(GlobalFilter.Default)
+            .also { localDataSource.setUnfilteredItems(it) }
+            .toImmutableList()
     }
 
     suspend fun getLocalUpcoming(
@@ -69,6 +81,25 @@ internal class GetUpcomingUseCase(
         filter: GlobalFilter,
         type: ReleaseType,
     ): ImmutableList<CalendarItem> {
+        return fetchUpcoming(filter)
+            .also {
+                localDataSource.setItems(
+                    items = it,
+                    filtered = filter.isActive,
+                )
+            }
+            .filter {
+                when (filter.mode) {
+                    Media -> true
+                    Shows -> it is CalendarItem.EpisodeItem
+                    Movies -> it is CalendarItem.MovieItem
+                }
+            }
+            .filterByType(type)
+            .toImmutableList()
+    }
+
+    private suspend fun fetchUpcoming(filter: GlobalFilter): List<CalendarItem> {
         return coroutineScope {
             val showsAsync = async { getShows(filter) }
             val moviesAsync = async { getMovies(filter) }
@@ -76,22 +107,7 @@ internal class GetUpcomingUseCase(
                 showsAsync.await() + moviesAsync.await(),
             )
 
-            return@coroutineScope items
-                .sortedBy { it.releasedAt }
-                .also {
-                    localDataSource.setItems(
-                        items = it,
-                    )
-                }
-                .filter {
-                    when (filter.mode) {
-                        Media -> true
-                        Shows -> it is CalendarItem.EpisodeItem
-                        Movies -> it is CalendarItem.MovieItem
-                    }
-                }
-                .filterByType(type)
-                .toImmutableList()
+            return@coroutineScope items.sortedBy { it.releasedAt }
         }
     }
 
