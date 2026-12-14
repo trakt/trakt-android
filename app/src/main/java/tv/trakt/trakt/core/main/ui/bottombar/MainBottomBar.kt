@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush.Companion.verticalGradient
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
@@ -126,6 +127,8 @@ internal fun MainBottomBar(
             TraktMenuBar(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // An empty pointer input wins hit testing, so taps in the bar's gaps and insets skip the content underneath.
+                    .pointerInput(Unit) {}
                     .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
                     .padding(horizontal = horizontalPadding)
                     .padding(bottom = navigationBarBottomPadding),
