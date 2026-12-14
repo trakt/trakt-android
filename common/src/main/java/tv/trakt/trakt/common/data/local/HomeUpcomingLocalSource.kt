@@ -19,6 +19,7 @@ class HomeUpcomingLocalSource {
         replay = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
+    private var fetchedAt: Instant? = null
 
     suspend fun setItems(items: List<CalendarItem>) {
         mutex.withLock {
@@ -26,6 +27,13 @@ class HomeUpcomingLocalSource {
                 clear()
                 putAll(items.associateBy { it.id })
             }
+            fetchedAt = nowUtcInstant()
+        }
+    }
+
+    suspend fun getFetchedAt(): Instant? {
+        return mutex.withLock {
+            fetchedAt
         }
     }
 
@@ -63,6 +71,7 @@ class HomeUpcomingLocalSource {
 
     fun clear() {
         storage.clear()
+        fetchedAt = null
         updatedAt.tryEmit(null)
     }
 }

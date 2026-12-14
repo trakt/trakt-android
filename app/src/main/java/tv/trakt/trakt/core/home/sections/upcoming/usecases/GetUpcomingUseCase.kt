@@ -23,6 +23,7 @@ import tv.trakt.trakt.common.model.calendar.CalendarItem
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.core.discover.sections.releases.model.ReleaseType
+import java.time.Instant
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit.DAYS
 
@@ -43,6 +44,10 @@ internal class GetUpcomingUseCase(
     private val localDataSource: HomeUpcomingLocalSource,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
+    suspend fun getLocalFetchedAt(): Instant? {
+        return localDataSource.getFetchedAt()
+    }
+
     suspend fun getLocalUpcoming(
         filter: GlobalFilter,
         type: ReleaseType,

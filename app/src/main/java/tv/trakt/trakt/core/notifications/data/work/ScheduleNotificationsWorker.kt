@@ -29,10 +29,12 @@ import tv.trakt.trakt.core.notifications.usecases.EnableNotificationsUseCase
 import tv.trakt.trakt.core.notifications.usecases.UpdateNotificationsDeliveryUseCase
 import tv.trakt.trakt.resources.R
 import java.time.temporal.ChronoUnit
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.toJavaDuration
 
 private const val WORK_ID = "schedule_notifications_work"
+private val UPCOMING_MAX_AGE = 3.hours
 
 internal class ScheduleNotificationsWorker(
     appContext: Context,
@@ -88,9 +90,17 @@ internal class ScheduleNotificationsWorker(
             }
 
             delay(3.seconds)
+            val nowUtc = nowUtcInstant()
+            val fetchedAt = getUpcomingUseCase.getLocalFetchedAt()
+            val needsRemote = when {
+                fetchedAt == null -> true
+                forceRemote -> fetchedAt.plus(UPCOMING_MAX_AGE.toJavaDuration()) < nowUtc
+                else -> false
+            }
+
             // Notifications cover all upcoming items regardless of the UI type filter.
             var upcomingItems = getUpcomingUseCase.getLocalUpcoming(GlobalFilter.Default, ReleaseType.All)
-            if (upcomingItems.isEmpty() || forceRemote) {
+            if (needsRemote) {
                 try {
                     upcomingItems = getUpcomingUseCase.getUpcoming(GlobalFilter.Default, ReleaseType.All)
                 } catch (error: Exception) {
@@ -105,7 +115,6 @@ internal class ScheduleNotificationsWorker(
                 return Result.success()
             }
 
-            val nowUtc = nowUtcInstant()
             val deliveryAdjustment = notificationsDeliveryUseCase.getDeliveryTime()
 
             val futureItems = upcomingItems
