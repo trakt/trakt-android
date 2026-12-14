@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalCoilApi::class)
+@file:OptIn(ExperimentalCoilApi::class)
 
 package tv.trakt.trakt.core.ratings.rateprompt.ui
 
@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -79,8 +78,8 @@ import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.core.share.panel.ShareIconButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.AutoDismissButton
-import tv.trakt.trakt.ui.theme.HorizontalCheckInImageAspectRatio
 import tv.trakt.trakt.ui.theme.TraktTheme
+import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 import java.time.Instant
 
 private val ratePrompts = listOf(
@@ -139,7 +138,7 @@ internal fun RatePromptView(
     ) {
         ExpandedView(
             key = media.id.toString(),
-            image = media.images?.getFanartUrl(Size.Thumb),
+            image = media.images?.getPosterUrl(Size.Thumb),
             title = media.title,
             subtitle = when (state.dismissing) {
                 null -> stringResource(remember(media.id) { ratePrompts.random() })
@@ -281,7 +280,7 @@ private fun ExpandedView(
                 ) {
                     Row(
                         verticalAlignment = Alignment.Bottom,
-                        horizontalArrangement = Arrangement.spacedBy(ratingItemsSpace, Alignment.End),
+                        horizontalArrangement = Arrangement.spacedBy(ratingItemsSpace),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         UserRatingBar(
@@ -301,15 +300,19 @@ private fun ExpandedView(
                         )
 
                         Box(
-                            modifier = Modifier.alpha(ratingAlphaMask),
+                            modifier = Modifier
+                                .weight(1F)
+                                .alpha(ratingAlphaMask),
                         ) {
                             reactions()
                         }
 
                         ShareIconButton(
-                            size = 22.dp,
+                            size = 21.dp,
                             onClick = onShareClick,
-                            modifier = Modifier.alpha(ratingAlphaMask),
+                            modifier = Modifier
+                                .padding(bottom = 2.5.dp)
+                                .alpha(ratingAlphaMask),
                         )
                     }
                 }
@@ -353,7 +356,7 @@ private fun ImageView(
             onError = { isError = true },
             modifier = modifier
                 .height(height)
-                .aspectRatio(HorizontalCheckInImageAspectRatio)
+                .aspectRatio(VerticalImageAspectRatio)
                 .shadow(shadow, shape)
                 .clip(shape)
                 .background(color = TraktTheme.colors.placeholderContainer),
@@ -378,7 +381,7 @@ private fun ImageViewPlaceholder(
     Box(
         modifier = modifier
             .height(height)
-            .aspectRatio(HorizontalCheckInImageAspectRatio)
+            .aspectRatio(VerticalImageAspectRatio)
             .shadow(shadow, shape)
             .clip(shape)
             .background(color = TraktTheme.colors.placeholderContainer),
@@ -388,7 +391,7 @@ private fun ImageViewPlaceholder(
             contentDescription = null,
             tint = TraktTheme.colors.placeholderContent,
             modifier = Modifier
-                .size(remember(height) { height / 1.3F })
+                .size(remember(height) { height / 2.2F })
                 .align(Alignment.Center),
         )
     }
@@ -396,7 +399,7 @@ private fun ImageViewPlaceholder(
 
 @Preview(
     name = "Expanded",
-    device = "id:pixel_5",
+    device = "id:pixel_6",
     showBackground = false,
     locale = "en",
 )
