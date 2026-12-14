@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Не удалось выполнить. Пожалуйста, попробуйте еще раз.</string>
   <string name="action_toast_action_view_lists">Посмотреть</string>
   <string name="action_toast_action_view_smart_list">Посмотреть список</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> был добавлен в ваш список просмотра</string>
   <string name="action_toast_added_to_watchlist_generic">Добавлено в список просмотра</string>
   <string name="action_toast_cleanup_removed">Удалено: <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">Удалено %d название</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Просмотрено между %1$s и %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Установить дату сюда</string>
   <string name="button_label_home">Вернуться на главную страницу</string>
+  <string name="button_label_import_as">Импортировать этот файл с помощью импорта %s</string>
   <string name="button_label_import_more">Сбросить и начать новый импорт.</string>
   <string name="button_label_import_selected">Импортировать выбранные вами совпадения фильмов.</string>
   <string name="button_label_include_option">Включить %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Текущая обложка</string>
   <string name="button_text_activity_ratings">Рейтинги</string>
   <string name="button_text_activity_reviews">Отзывы</string>
+  <string name="button_text_add_collaborators">Добавить соавторов</string>
   <string name="button_text_add_from_lists">Добавить из ваших списков</string>
   <string name="button_text_add_note">Добавить заметку</string>
   <string name="button_text_add_reply">Добавить ответ</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Скрыть рекомендацию</string>
   <string name="button_text_history_slot_picker_reset">Сброс</string>
   <string name="button_text_hold_to_confirm">Удерживайте для подтверждения</string>
+  <string name="button_text_import_as">Импортировать как %s</string>
   <string name="button_text_import_more">Импортировать еще</string>
   <string name="button_text_import_selected">Импортировать выбранное</string>
   <string name="button_text_install">Установить</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Отметить</string>
   <string name="header_landing_trending_now">Популярное сейчас</string>
   <string name="header_language">Язык</string>
+  <string name="header_list_created_collaborators">Список создан. Будете вести его вместе?</string>
   <string name="header_list_description">Описание</string>
   <string name="header_main_cast">Основной состав</string>
   <string name="header_manage_lists">Добавить в список</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Несколько совпадений</string>
   <string name="import_tab_unresolved">Пропущено</string>
   <string name="import_vip_limit_exceeded">Ваш импорт содержит %d элементов — больше, чем можно импортировать с бесплатного аккаунта. Это ограничение аккаунта, а не размера файла. VIP снимает его.</string>
+  <string name="import_wrong_source_description">Вы выбрали %s, но мы можем прочитать и этот файл.</string>
+  <string name="import_wrong_source_title">Похоже, это файл для импорта %s</string>
   <string name="input_label_mention_search">Поиск актёров</string>
   <string name="input_label_mixtape_list_name">Название списка</string>
   <string name="input_label_mixtape_search">Искать в истории</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Найти пользователей</string>
   <string name="onboarding_step_follow_hint">Узнайте, что смотрят друзья.</string>
   <string name="onboarding_step_follow_objective">Подпишитесь на одного пользователя</string>
+  <string name="onboarding_step_follow_share_cta">Поделиться профилем</string>
+  <string name="onboarding_step_follow_team_cta">Встретиться с командой</string>
   <string name="onboarding_step_follow_title">Подписаться на пользователя</string>
   <string name="onboarding_step_rate_cta">Поставить оценку</string>
   <string name="onboarding_step_rate_hint">Рекомендации станут точнее.</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Обновите до VIP, чтобы узнать, какое место вы занимаете среди друзей</string>
   <string name="text_leaderboard_you">Вы</string>
   <string name="text_library">Библиотека</string>
+  <string name="text_list_created_collaborators">Соавторы могут добавлять и удалять элементы. Выберите из людей, которые на вас подписаны.</string>
   <string name="text_list_item_limit_reached">Этот список заполнен: достигнут лимит в %s элементов. Создайте новый список, чтобы продолжить добавление.</string>
   <string name="text_list_no_description">У этого списка еще нет описания.</string>
   <string name="text_list_preview_empty">В этом списке пока ничего нет.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Сезон %d · следующий</string>
   <string name="text_recap_upsell_in_depth">Получите полный разбор сезона с VIP</string>
   <string name="text_recap_upsell_story">Единая история до последнего просмотренного сезона с VIP</string>
+  <string name="text_recommendation_no_reasons">Пока нет точной причины для этой рекомендации. Смотрите больше фильмов и сериалов, оценивайте и добавляйте в избранное, чтобы узнать, почему мы их рекомендуем.</string>
   <string name="text_recommendation_person_more_titles">+Еще %d</string>
   <string name="text_recommendation_person_watched_acting_one">Снялся в %d просмотренном вами проекте</string>
   <string name="text_recommendation_person_watched_acting_other">Снялся в %d просмотренных вами проектах</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Не удалось скопировать ссылку</string>
   <string name="text_share_not_opened">Ещё не открыто</string>
   <string name="text_share_opened_time_ago">Открыто %s</string>
+  <string name="text_share_prompt">Кому стоит посмотреть следующим?</string>
   <string name="text_share_send_failed">Не удалось отправить. Попробуйте снова.</string>
   <string name="text_share_send_limit_reached">Вы достигли дневного лимита в %d отправок. Вы сможете отправить больше завтра.</string>
   <string name="text_share_sent_by_friend">%s отправил(а)</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Создайте больше списков.</string>
   <string name="text_vip_upsell_more_stats">Откройте больше статистики с VIP</string>
   <string name="text_vip_upsell_preview_features">Обновите до VIP, чтобы разблокировать предварительные функции.</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIP-пользователи видят все тайтлы и участников, повлиявших на выбор</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Посмотреть все причины</string>
   <string name="text_vip_upsell_sentiment">Обновите до VIP, чтобы получить больше информации.</string>
   <string name="text_vip_upsell_smart_lists">Обновите до VIP, чтобы разблокировать более высокие лимиты.</string>
   <string name="text_vip_veteran_promoted">Теперь вы %s</string>

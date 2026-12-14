@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Αυτό δεν λειτούργησε. Παρακαλώ δοκιμάστε ξανά.</string>
   <string name="action_toast_action_view_lists">Προβολή</string>
   <string name="action_toast_action_view_smart_list">Προβολή λίστας</string>
-  <string name="action_toast_added_to_watchlist">Το <b>%s</b> προστέθηκε στη λίστα παρακολούθησής σας</string>
   <string name="action_toast_added_to_watchlist_generic">Προστέθηκε στη λίστα παρακολούθησής σας</string>
   <string name="action_toast_cleanup_removed">Αφαιρέθηκε το <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">Αφαιρέθηκε %d τίτλος</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Παρακολουθήθηκε μεταξύ %1$s και %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Ορισμός ημερομηνίας εδώ</string>
   <string name="button_label_home">Επιστροφή στην αρχική σελίδα</string>
+  <string name="button_label_import_as">Εισαγωγή αυτού του αρχείου με την εισαγωγή %s</string>
   <string name="button_label_import_more">Επαναφορά και έναρξη νέας εισαγωγής.</string>
   <string name="button_label_import_selected">Εισαγάγετε τις αντιστοιχίσεις ταινιών που επιλέξατε παραπάνω.</string>
   <string name="button_label_include_option">Συμπερίληψη %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Τρέχον εξώφυλλο</string>
   <string name="button_text_activity_ratings">Αξιολογήσεις</string>
   <string name="button_text_activity_reviews">Κριτικές</string>
+  <string name="button_text_add_collaborators">Προσθήκη συνεργατών</string>
   <string name="button_text_add_from_lists">Προσθήκη από τις λίστες σας</string>
   <string name="button_text_add_note">Προσθήκη Σημείωσης</string>
   <string name="button_text_add_reply">Προσθήκη Απάντησης</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Απόκρυψη πρότασης</string>
   <string name="button_text_history_slot_picker_reset">Επαναφορά</string>
   <string name="button_text_hold_to_confirm">Κρατήστε πατημένο για επιβεβαίωση</string>
+  <string name="button_text_import_as">Εισαγωγή ως %s</string>
   <string name="button_text_import_more">Εισαγωγή περισσότερων</string>
   <string name="button_text_import_selected">Εισαγωγή επιλεγμένων</string>
   <string name="button_text_install">Εγκατάσταση</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Παρακολουθήστε</string>
   <string name="header_landing_trending_now">Τάσεις τώρα</string>
   <string name="header_language">Γλώσσα</string>
+  <string name="header_list_created_collaborators">Η λίστα δημιουργήθηκε. Θέλετε να τη φτιάξετε μαζί;</string>
   <string name="header_list_description">Περιγραφή</string>
   <string name="header_main_cast">Κύριο Καστ</string>
   <string name="header_manage_lists">Διαχείριση λιστών</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Πολλαπλές αντιστοιχίσεις</string>
   <string name="import_tab_unresolved">Παραλείφθηκαν</string>
   <string name="import_vip_limit_exceeded">Η εισαγωγή σας περιέχει %d στοιχεία, περισσότερα από όσα μπορεί να εισαγάγει ένας δωρεάν λογαριασμός. Αυτό είναι όριο λογαριασμού, όχι όριο μεγέθους αρχείου. Το VIP το καταργεί.</string>
+  <string name="import_wrong_source_description">Επιλέξατε %s, αλλά μπορούμε να διαβάσουμε και αυτό το αρχείο.</string>
+  <string name="import_wrong_source_title">Αυτό μοιάζει με αρχείο για την εισαγωγή %s</string>
   <string name="input_label_mention_search">Αναζήτηση ηθοποιών</string>
   <string name="input_label_mixtape_list_name">Όνομα λίστας</string>
   <string name="input_label_mixtape_search">Αναζήτηση στο ιστορικό σας</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Εύρεση ατόμων</string>
   <string name="onboarding_step_follow_hint">Δείτε τι παρακολουθούν οι φίλοι σας.</string>
   <string name="onboarding_step_follow_objective">Ακολουθήστε ένα άτομο</string>
+  <string name="onboarding_step_follow_share_cta">Κοινοποίηση του προφίλ μου</string>
+  <string name="onboarding_step_follow_team_cta">Γνωρίστε την ομάδα</string>
   <string name="onboarding_step_follow_title">Ακολουθήστε κάποιον</string>
   <string name="onboarding_step_rate_cta">Αξιολογήστε κάτι</string>
   <string name="onboarding_step_rate_hint">Οι προτάσεις σας γίνονται πιο έξυπνες.</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Αναβαθμίστε σε VIP για να δείτε πού κατατάσσεστε μεταξύ των φίλων σας</string>
   <string name="text_leaderboard_you">Εσείς</string>
   <string name="text_library">Βιβλιοθήκη</string>
+  <string name="text_list_created_collaborators">Οι συνεργάτες μπορούν να προσθέτουν και να αφαιρούν στοιχεία. Επιλέξτε από άτομα που σας ακολουθούν.</string>
   <string name="text_list_item_limit_reached">Αυτή η λίστα γέμισε στα %s στοιχεία. Δημιουργήστε μια νέα λίστα για να συνεχίσετε την προσθήκη.</string>
   <string name="text_list_no_description">Αυτή η λίστα δεν έχει ακόμη περιγραφή.</string>
   <string name="text_list_preview_empty">Δεν υπάρχει τίποτα σε αυτή τη λίστα ακόμα.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Σεζόν %d · ακολουθεί</string>
   <string name="text_recap_upsell_in_depth">Αποκτήστε την πλήρη ανάλυση της σεζόν με το VIP</string>
   <string name="text_recap_upsell_story">Μία ιστορία μέχρι την τελευταία σεζόν που ολοκληρώσατε, με το VIP</string>
+  <string name="text_recommendation_no_reasons">Δεν έχουμε σαφή λόγο για αυτό ακόμα. Παρακολουθήστε, βαθμολογήστε και προσθέστε στα αγαπημένα περισσότερους τίτλους για να δείτε γιατί τους επιλέγουμε.</string>
   <string name="text_recommendation_person_more_titles">+%d ακόμη</string>
   <string name="text_recommendation_person_watched_acting_one">Πρωταγωνίστησε σε %d τίτλο που παρακολουθήσατε</string>
   <string name="text_recommendation_person_watched_acting_other">Πρωταγωνίστησε σε %d τίτλους που παρακολουθήσατε</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Δεν ήταν δυνατή η αντιγραφή του συνδέσμου</string>
   <string name="text_share_not_opened">Δεν έχει ανοιχτεί ακόμα</string>
   <string name="text_share_opened_time_ago">Ανοίχτηκε %s</string>
+  <string name="text_share_prompt">Ποιος πρέπει να το δει μετά;</string>
   <string name="text_share_send_failed">Δεν ήταν δυνατή η αποστολή. Δοκιμάστε ξανά.</string>
   <string name="text_share_send_limit_reached">Φτάσατε το σημερινό όριο των %d αποστολών. Μπορείτε να στείλετε περισσότερα αύριο.</string>
   <string name="text_share_sent_by_friend">Στάλθηκε από %s</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Δημιουργήστε περισσότερες λίστες.</string>
   <string name="text_vip_upsell_more_stats">Ξεκλειδώστε περισσότερα στατιστικά με VIP</string>
   <string name="text_vip_upsell_preview_features">Αναβαθμίστε σε VIP για να ξεκλειδώσετε λειτουργίες προεπισκόπησης.</string>
+  <string name="text_vip_upsell_recommendation_reasons">Τα μέλη VIP βλέπουν όλους τους τίτλους και τα πρόσωπα πίσω από κάθε επιλογή</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Δείτε κάθε λόγο</string>
   <string name="text_vip_upsell_sentiment">Αναβαθμίστε σε VIP για να ξεκλειδώσετε περισσότερες πληροφορίες.</string>
   <string name="text_vip_upsell_smart_lists">Αναβαθμίστε σε VIP για να ξεκλειδώσετε υψηλότερα όρια.</string>
   <string name="text_vip_veteran_promoted">Είστε πλέον %s</string>

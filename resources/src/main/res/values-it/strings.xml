@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Non ha funzionato. Riprova.</string>
   <string name="action_toast_action_view_lists">Visualizza</string>
   <string name="action_toast_action_view_smart_list">Visualizza lista</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> è stato aggiunto alla tua watchlist</string>
   <string name="action_toast_added_to_watchlist_generic">Aggiunto alla tua watchlist</string>
   <string name="action_toast_cleanup_removed">Rimosso <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">Rimosso %d titolo</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Visto tra il %1$s e il %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Imposta la data qui</string>
   <string name="button_label_home">Torna alla homepage</string>
+  <string name="button_label_import_as">Importa questo file con l\'importazione da %s</string>
   <string name="button_label_import_more">Resetta e avvia una nuova importazione.</string>
   <string name="button_label_import_selected">Importa i film corrispondenti che hai scelto sopra.</string>
   <string name="button_label_include_option">Includi %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Copertina attuale</string>
   <string name="button_text_activity_ratings">Valutazioni</string>
   <string name="button_text_activity_reviews">Recensioni</string>
+  <string name="button_text_add_collaborators">Aggiungi collaboratori</string>
   <string name="button_text_add_from_lists">Aggiungi dalle tue liste</string>
   <string name="button_text_add_note">Aggiungi nota</string>
   <string name="button_text_add_reply">Aggiungi Risposta</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Nascondi raccomandazione</string>
   <string name="button_text_history_slot_picker_reset">Reimposta</string>
   <string name="button_text_hold_to_confirm">Tieni premuto per confermare</string>
+  <string name="button_text_import_as">Importa come %s</string>
   <string name="button_text_import_more">Importa altro</string>
   <string name="button_text_import_selected">Importa selezionati</string>
   <string name="button_text_install">Installa</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Traccia</string>
   <string name="header_landing_trending_now">In tendenza</string>
   <string name="header_language">Lingua</string>
+  <string name="header_list_created_collaborators">Lista creata. Vuoi crearla insieme?</string>
   <string name="header_list_description">Descrizione</string>
   <string name="header_main_cast">Cast principale</string>
   <string name="header_manage_lists">Gestisci liste</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Corrispondenze multiple</string>
   <string name="import_tab_unresolved">Saltati</string>
   <string name="import_vip_limit_exceeded">La tua importazione contiene %d elementi, più di quanti ne possa importare un account gratuito. Questo è un limite dell\'account, non delle dimensioni del file. VIP lo rimuove.</string>
+  <string name="import_wrong_source_description">Hai scelto %s, ma possiamo leggere anche questo file.</string>
+  <string name="import_wrong_source_title">Sembra un file per l\'importazione da %s</string>
   <string name="input_label_mention_search">Cerca cast</string>
   <string name="input_label_mixtape_list_name">Nome lista</string>
   <string name="input_label_mixtape_search">Cerca nella tua cronologia</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Trova persone</string>
   <string name="onboarding_step_follow_hint">Scopri cosa stanno guardando gli amici.</string>
   <string name="onboarding_step_follow_objective">Segui una persona</string>
+  <string name="onboarding_step_follow_share_cta">Condividi il mio profilo</string>
+  <string name="onboarding_step_follow_team_cta">Conosci il team</string>
   <string name="onboarding_step_follow_title">Segui qualcuno</string>
   <string name="onboarding_step_rate_cta">Valuta qualcosa</string>
   <string name="onboarding_step_rate_hint">I tuoi consigli diventano più mirati.</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Passa a VIP per vedere la tua posizione tra i tuoi amici</string>
   <string name="text_leaderboard_you">Tu</string>
   <string name="text_library">Libreria</string>
+  <string name="text_list_created_collaborators">I collaboratori possono aggiungere e rimuovere elementi. Scegli tra le persone che ti seguono.</string>
   <string name="text_list_item_limit_reached">Questa lista ha raggiunto il limite di %s elementi. Crea una nuova lista per continuare ad aggiungerne.</string>
   <string name="text_list_no_description">Questa lista non ha ancora una descrizione.</string>
   <string name="text_list_preview_empty">Nessun elemento in questa lista ancora.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Stagione %d · prossima</string>
   <string name="text_recap_upsell_in_depth">Ottieni l\'analisi completa della stagione con VIP</string>
   <string name="text_recap_upsell_story">Un\'unica storia fino all\'ultima stagione completata, con VIP</string>
+  <string name="text_recommendation_no_reasons">Non abbiamo ancora un motivo chiaro per questo titolo. Guarda, valuta e aggiungi ai preferiti altri titoli per scoprire perché li consigliamo.</string>
   <string name="text_recommendation_person_more_titles">+%d altro</string>
   <string name="text_recommendation_person_watched_acting_one">Ha recitato in %d titolo che hai visto</string>
   <string name="text_recommendation_person_watched_acting_other">Ha recitato in %d titoli che hai visto</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Impossibile copiare il link</string>
   <string name="text_share_not_opened">Non ancora aperto</string>
   <string name="text_share_opened_time_ago">Aperto %s</string>
+  <string name="text_share_prompt">Chi dovrebbe vederlo?</string>
   <string name="text_share_send_failed">Impossibile inviare. Riprova.</string>
   <string name="text_share_send_limit_reached">Hai raggiunto il limite giornaliero di %d invii. Potrai inviarne altri domani.</string>
   <string name="text_share_sent_by_friend">Inviato da %s</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Crea più liste.</string>
   <string name="text_vip_upsell_more_stats">Sblocca più statistiche con VIP</string>
   <string name="text_vip_upsell_preview_features">Passa a VIP per sbloccare le funzionalità in anteprima.</string>
+  <string name="text_vip_upsell_recommendation_reasons">I VIP vedono tutti i titoli e le persone dietro ogni consiglio</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Scopri tutti i motivi</string>
   <string name="text_vip_upsell_sentiment">Passa a VIP per sbloccare più approfondimenti.</string>
   <string name="text_vip_upsell_smart_lists">Passa a VIP per sbloccare limiti più alti.</string>
   <string name="text_vip_veteran_promoted">Ora sei un %s</string>

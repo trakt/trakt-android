@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Bu işe yaramadı. Lütfen tekrar deneyin.</string>
   <string name="action_toast_action_view_lists">Görüntüle</string>
   <string name="action_toast_action_view_smart_list">Listeyi Görüntüle</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> izleme listenize eklendi</string>
   <string name="action_toast_added_to_watchlist_generic">İzleme listenize eklendi</string>
   <string name="action_toast_cleanup_removed"><b>%s</b> kaldırıldı</string>
   <string name="action_toast_cleanup_removed_count_one">%d başlık kaldırıldı</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">%1$s ile %2$s arasında izlendi</string>
   <string name="button_label_history_slot_picker_insert_here">Tarihi buraya ayarla</string>
   <string name="button_label_home">Ana sayfaya geri dön</string>
+  <string name="button_label_import_as">Bu dosyayı %s içe aktarmasıyla içe aktar</string>
   <string name="button_label_import_more">Sıfırla ve yeni bir içe aktarma başlat.</string>
   <string name="button_label_import_selected">Yukarıda seçtiğiniz film eşleşmelerini içe aktarın.</string>
   <string name="button_label_include_option">%s Dahil Et</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Mevcut kapak</string>
   <string name="button_text_activity_ratings">Derecelendirmeler</string>
   <string name="button_text_activity_reviews">Yorumlar</string>
+  <string name="button_text_add_collaborators">İş birlikçi ekle</string>
   <string name="button_text_add_from_lists">Listelerinizden ekle</string>
   <string name="button_text_add_note">Not Ekle</string>
   <string name="button_text_add_reply">Yanıt Ekle</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Öneriyi gizle</string>
   <string name="button_text_history_slot_picker_reset">Sıfırla</string>
   <string name="button_text_hold_to_confirm">Onaylamak İçin Basılı Tutun</string>
+  <string name="button_text_import_as">%s olarak içe aktar</string>
   <string name="button_text_import_more">Daha fazla içe aktar</string>
   <string name="button_text_import_selected">Seçilenleri içe aktar</string>
   <string name="button_text_install">Yükle</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Takip Et</string>
   <string name="header_landing_trending_now">Şimdi trend olanlar</string>
   <string name="header_language">Dil</string>
+  <string name="header_list_created_collaborators">Liste oluşturuldu. Birlikte hazırlamak ister misiniz?</string>
   <string name="header_list_description">Açıklama</string>
   <string name="header_main_cast">Ana Oyuncular</string>
   <string name="header_manage_lists">Listeleri yönet</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Çoklu eşleşmeler</string>
   <string name="import_tab_unresolved">Atlandı</string>
   <string name="import_vip_limit_exceeded">İçe aktarmanızda %d öge bulunuyor; bu, ücretsiz bir hesabın içe aktarabileceğinden daha fazla. Bu bir dosya boyutu sınırı değil, hesap sınırıdır. VIP bunu kaldırır.</string>
+  <string name="import_wrong_source_description">%s seçtiniz ama bu dosyayı da okuyabiliriz.</string>
+  <string name="import_wrong_source_title">Bu, %s içe aktarmasına ait bir dosya gibi görünüyor</string>
   <string name="input_label_mention_search">Oyuncuları ara</string>
   <string name="input_label_mixtape_list_name">Liste adı</string>
   <string name="input_label_mixtape_search">Geçmişinde ara</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Kişileri bulun</string>
   <string name="onboarding_step_follow_hint">Arkadaşlarınızın neler izlediğini görün.</string>
   <string name="onboarding_step_follow_objective">Bir kişiyi takip edin</string>
+  <string name="onboarding_step_follow_share_cta">Profilimi paylaş</string>
+  <string name="onboarding_step_follow_team_cta">Ekiple Tanışın</string>
   <string name="onboarding_step_follow_title">Birini takip edin</string>
   <string name="onboarding_step_rate_cta">Bir şeyleri puanlayın</string>
   <string name="onboarding_step_rate_hint">Önerileriniz daha isabetli hâle gelir.</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Arkadaşların arasında nerede sıralandığını görmek için VIP\'ye yükselt</string>
   <string name="text_leaderboard_you">Sen</string>
   <string name="text_library">Kütüphane</string>
+  <string name="text_list_created_collaborators">İş birlikçiler öğe ekleyebilir ve çıkarabilir. Sizi takip eden kişiler arasından seçim yapın.</string>
   <string name="text_list_item_limit_reached">Bu liste %s ögeyle doldu. Eklemeye devam etmek için yeni bir liste oluşturun.</string>
   <string name="text_list_no_description">Bu listenin henüz bir açıklaması yok.</string>
   <string name="text_list_preview_empty">Bu listede henüz hiçbir şey yok.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Sezon %d · sırada</string>
   <string name="text_recap_upsell_in_depth">VIP ile sezonun ayrıntılı dökümüne ulaşın</string>
   <string name="text_recap_upsell_story">VIP ile son bitirdiğiniz sezona kadar tek bir hikâye</string>
+  <string name="text_recommendation_no_reasons">Bunun için henüz net bir nedenimiz yok. Bunları neden seçtiğimizi görmek için daha fazla yapım izleyin, puanlayın ve favorilere ekleyin.</string>
   <string name="text_recommendation_person_more_titles">+%d daha</string>
   <string name="text_recommendation_person_watched_acting_one">İzlediğiniz %d yapımda rol aldı</string>
   <string name="text_recommendation_person_watched_acting_other">İzlediğiniz %d yapımda rol aldı</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Bağlantı kopyalanamadı</string>
   <string name="text_share_not_opened">Henüz açılmadı</string>
   <string name="text_share_opened_time_ago">%s açıldı</string>
+  <string name="text_share_prompt">Bunu bundan sonra kim izlemeli?</string>
   <string name="text_share_send_failed">Gönderilemedi. Tekrar dene.</string>
   <string name="text_share_send_limit_reached">Bugünkü %d gönderme sınırına ulaştın. Yarın daha fazlasını gönderebilirsin.</string>
   <string name="text_share_sent_by_friend">%s gönderdi</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Daha fazla liste oluşturun.</string>
   <string name="text_vip_upsell_more_stats">VIP ile daha fazla istatistiğin kilidini aç</string>
   <string name="text_vip_upsell_preview_features">Önizleme özelliklerini açmak için VIP\'e yükseltin.</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIP üyeler, her seçimin arkasındaki tüm yapımları ve kişileri görür</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Tüm nedenleri görün</string>
   <string name="text_vip_upsell_sentiment">Daha fazla bilgi edinmek için VIP\'e yükseltin.</string>
   <string name="text_vip_upsell_smart_lists">Daha yüksek limitleri açmak için VIP\'e yükseltin.</string>
   <string name="text_vip_veteran_promoted">Artık bir %s oldunuz</string>

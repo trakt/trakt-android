@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Ez nem sikerült. Kérjük, próbálja újra.</string>
   <string name="action_toast_action_view_lists">Megtekintés</string>
   <string name="action_toast_action_view_smart_list">Lista megtekintése</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> hozzá lett adva a Megnézendőkhöz</string>
   <string name="action_toast_added_to_watchlist_generic">Hozzáadva a Megnézendőkhöz</string>
   <string name="action_toast_cleanup_removed"><b>%s</b> eltávolítva</string>
   <string name="action_toast_cleanup_removed_count_one">%d cím eltávolítva</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Megnézve %1$s és %2$s között</string>
   <string name="button_label_history_slot_picker_insert_here">Dátum beállítása ide</string>
   <string name="button_label_home">Vissza a kezdőlapra</string>
+  <string name="button_label_import_as">A fájl importálása a(z) %s importtal</string>
   <string name="button_label_import_more">Visszaállítás és új importálás indítása.</string>
   <string name="button_label_import_selected">Importálja a fent kiválasztott filmtalálatokat.</string>
   <string name="button_label_include_option">%s belefoglalása</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Jelenlegi borító</string>
   <string name="button_text_activity_ratings">Értékelések</string>
   <string name="button_text_activity_reviews">Értékelések</string>
+  <string name="button_text_add_collaborators">Közreműködők hozzáadása</string>
   <string name="button_text_add_from_lists">Hozzáadás a listáidból</string>
   <string name="button_text_add_note">Jegyzet hozzáadása</string>
   <string name="button_text_add_reply">Válasz hozzáadása</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Ajánlás elrejtése</string>
   <string name="button_text_history_slot_picker_reset">Visszaállítás</string>
   <string name="button_text_hold_to_confirm">Tartsa lenyomva a megerősítéshez</string>
+  <string name="button_text_import_as">Importálás mint %s</string>
   <string name="button_text_import_more">Több importálása</string>
   <string name="button_text_import_selected">Kiválasztottak importálása</string>
   <string name="button_text_install">Telepítés</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Láttam</string>
   <string name="header_landing_trending_now">Éppen most felkapott</string>
   <string name="header_language">Nyelv</string>
+  <string name="header_list_created_collaborators">Lista létrehozva. Készítsétek együtt?</string>
   <string name="header_list_description">Leírás</string>
   <string name="header_main_cast">Főszereplők</string>
   <string name="header_manage_lists">Listák kezelése</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Több találat</string>
   <string name="import_tab_unresolved">Kihagyott</string>
   <string name="import_vip_limit_exceeded">Az importálásod %d elemet tartalmaz, ami több, mint amennyit egy ingyenes fiók importálhat. Ez fiókkorlát, nem pedig fájlméret-korlát. A VIP feloldja ezt.</string>
+  <string name="import_wrong_source_description">A(z) %s lehetőséget választottad, de ezt a fájlt is be tudjuk olvasni.</string>
+  <string name="import_wrong_source_title">Ez a fájl a(z) %s importhoz tartozónak tűnik</string>
   <string name="input_label_mention_search">Szereplők keresése</string>
   <string name="input_label_mixtape_list_name">Lista neve</string>
   <string name="input_label_mixtape_search">Keresés az előzményekben</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Emberek keresése</string>
   <string name="onboarding_step_follow_hint">Nézd meg, mit néznek a barátaid.</string>
   <string name="onboarding_step_follow_objective">Kövess be egy felhasználót</string>
+  <string name="onboarding_step_follow_share_cta">Profilom megosztása</string>
+  <string name="onboarding_step_follow_team_cta">Ismerd meg a csapatot</string>
   <string name="onboarding_step_follow_title">Kövess be valakit</string>
   <string name="onboarding_step_rate_cta">Értékelj valamit</string>
   <string name="onboarding_step_rate_hint">Az ajánlásaid egyre pontosabbak lesznek.</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Frissíts VIP-re, hogy lásd, hol helyezkedsz el a barátaid között</string>
   <string name="text_leaderboard_you">Te</string>
   <string name="text_library">Könyvtár</string>
+  <string name="text_list_created_collaborators">A közreműködők elemeket adhatnak hozzá és távolíthatnak el. Válaszd ki azok közül, akik követnek téged.</string>
   <string name="text_list_item_limit_reached">Ez a lista megtelt (%s elem). Hozz létre egy új listát a hozzáadás folytatásához.</string>
   <string name="text_list_no_description">Ennek a listának még nincs leírása.</string>
   <string name="text_list_preview_empty">Még semmi sincs ezen a listán.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">%d. évad · következő</string>
   <string name="text_recap_upsell_in_depth">Érd el a teljes évadbontást VIP-tagsággal</string>
   <string name="text_recap_upsell_story">Egyetlen történet az általad befejezett évadig, VIP-tagsággal</string>
+  <string name="text_recommendation_no_reasons">Erre még nincs egyértelmű indokunk. Nézz meg, értékelj és jelölj kedvencnek több címet, hogy lásd, miért választjuk őket.</string>
   <string name="text_recommendation_person_more_titles">+%d további</string>
   <string name="text_recommendation_person_watched_acting_one">Szerepelt %d általad nézett címben</string>
   <string name="text_recommendation_person_watched_acting_other">Szerepelt %d általad nézett címben</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Nem sikerült másolni a linket</string>
   <string name="text_share_not_opened">Még nincs megnyitva</string>
   <string name="text_share_opened_time_ago">Megnyitva: %s</string>
+  <string name="text_share_prompt">Ki nézze meg legközelebb?</string>
   <string name="text_share_send_failed">Nem sikerült elküldeni. Próbáld újra.</string>
   <string name="text_share_send_limit_reached">Elérted a mai %d küldési limitet. Holnap küldhetsz többet.</string>
   <string name="text_share_sent_by_friend">%s küldte</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Több lista létrehozása.</string>
   <string name="text_vip_upsell_more_stats">Oldj fel több statisztikát VIP-vel</string>
   <string name="text_vip_upsell_preview_features">Frissíts VIP-re, hogy feloldhasd az előnézeti funkciókat.</string>
+  <string name="text_vip_upsell_recommendation_reasons">A VIP-tagok látják az egyes ajánlások mögött álló összes címet és személyt</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Minden indok megtekintése</string>
   <string name="text_vip_upsell_sentiment">Válts VIP-re a részletesebb statisztikák feloldásához!</string>
   <string name="text_vip_upsell_smart_lists">Frissíts VIP-re, hogy feloldhasd a magasabb korlátokat.</string>
   <string name="text_vip_veteran_promoted">Most már %s vagy</string>

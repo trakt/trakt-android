@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Nu a funcționat. Te rog să încerci din nou.</string>
   <string name="action_toast_action_view_lists">Vezi</string>
   <string name="action_toast_action_view_smart_list">Vezi lista</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> a fost adăugat(ă) la lista ta de vizionare</string>
   <string name="action_toast_added_to_watchlist_generic">Adăugat(ă) la lista ta de vizionare</string>
   <string name="action_toast_cleanup_removed">S-a eliminat <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">S-a eliminat %d titlu</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Vizionat între %1$s și %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Setează data aici</string>
   <string name="button_label_home">Înapoi la pagina principală</string>
+  <string name="button_label_import_as">Importă acest fișier cu importul %s</string>
   <string name="button_label_import_more">Resetează și începe un nou import.</string>
   <string name="button_label_import_selected">Importă filmele selectate mai sus.</string>
   <string name="button_label_include_option">Include %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Copertă actuală</string>
   <string name="button_text_activity_ratings">Evaluări</string>
   <string name="button_text_activity_reviews">Recenzii</string>
+  <string name="button_text_add_collaborators">Adăugați colaboratori</string>
   <string name="button_text_add_from_lists">Adaugă din listele tale</string>
   <string name="button_text_add_note">Adaugă notă</string>
   <string name="button_text_add_reply">Adaugă răspuns</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Ascunde recomandarea</string>
   <string name="button_text_history_slot_picker_reset">Resetează</string>
   <string name="button_text_hold_to_confirm">Ține apăsat pentru a confirma</string>
+  <string name="button_text_import_as">Importă ca %s</string>
   <string name="button_text_import_more">Importă mai mult</string>
   <string name="button_text_import_selected">Importă selectate</string>
   <string name="button_text_install">Instalează</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Urmărește</string>
   <string name="header_landing_trending_now">În tendințe acum</string>
   <string name="header_language">Limbă</string>
+  <string name="header_list_created_collaborators">Listă creată. O creați împreună?</string>
   <string name="header_list_description">Descriere</string>
   <string name="header_main_cast">Distribuție principală</string>
   <string name="header_manage_lists">Gestionează liste</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Potriviri multiple</string>
   <string name="import_tab_unresolved">Omise</string>
   <string name="import_vip_limit_exceeded">Importul tău are %d elemente, mai mult decât poate importa un cont gratuit. Aceasta este o limită a contului, nu a mărimii fișierului. VIP o elimină.</string>
+  <string name="import_wrong_source_description">Ați ales %s, dar putem citi și acest fișier.</string>
+  <string name="import_wrong_source_title">Acesta pare a fi un fișier pentru importul %s</string>
   <string name="input_label_mention_search">Căută distribuția</string>
   <string name="input_label_mixtape_list_name">Numele listei</string>
   <string name="input_label_mixtape_search">Căutați în istoricul dvs.</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Găsește persoane</string>
   <string name="onboarding_step_follow_hint">Vezi ce urmăresc prietenii.</string>
   <string name="onboarding_step_follow_objective">Urmărește o persoană</string>
+  <string name="onboarding_step_follow_share_cta">Distribuie profilul meu</string>
+  <string name="onboarding_step_follow_team_cta">Fă cunoștință cu echipa</string>
   <string name="onboarding_step_follow_title">Urmărește pe cineva</string>
   <string name="onboarding_step_rate_cta">Evaluează ceva</string>
   <string name="onboarding_step_rate_hint">Recomandările tale devin mai inteligente.</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Faceți upgrade la VIP pentru a vedea unde vă clasați printre prietenii dvs.</string>
   <string name="text_leaderboard_you">Tu</string>
   <string name="text_library">Bibliotecă</string>
+  <string name="text_list_created_collaborators">Colaboratorii pot adăuga și elimina elemente. Alegeți dintre persoanele care vă urmăresc.</string>
   <string name="text_list_item_limit_reached">Această listă este plină la %s elemente. Creează o listă nouă pentru a continua să adaugi.</string>
   <string name="text_list_no_description">Această listă nu are încă o descriere.</string>
   <string name="text_list_preview_empty">Nu este nimic pe această listă încă.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Sezonul %d · urmează</string>
   <string name="text_recap_upsell_in_depth">Obține analiza completă a sezonului cu VIP</string>
   <string name="text_recap_upsell_story">O singură poveste până la ultimul sezon terminat, cu VIP</string>
+  <string name="text_recommendation_no_reasons">Nu avem încă un motiv clar pentru aceasta. Vizionează, evaluează și adaugă la favorite mai multe titluri pentru a vedea de ce le alegem.</string>
   <string name="text_recommendation_person_more_titles">+%d mai multe</string>
   <string name="text_recommendation_person_watched_acting_one">A jucat în %d titlu vizionat de tine</string>
   <string name="text_recommendation_person_watched_acting_other">A jucat în %d titluri vizionate de tine</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Nu s-a putut copia linkul</string>
   <string name="text_share_not_opened">Nedeschis încă</string>
   <string name="text_share_opened_time_ago">Deschis %s</string>
+  <string name="text_share_prompt">Cine ar trebui să-l vadă mai departe?</string>
   <string name="text_share_send_failed">Nu s-a putut trimite. Încearcă din nou.</string>
   <string name="text_share_send_limit_reached">Ai atins limita de %d trimiteri pentru astăzi. Poți trimite mai multe mâine.</string>
   <string name="text_share_sent_by_friend">%s a trimis</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Creează mai multe liste.</string>
   <string name="text_vip_upsell_more_stats">Deblochează mai multe statistici cu VIP</string>
   <string name="text_vip_upsell_preview_features">Treci la VIP pentru a debloca funcțiile de previzualizare.</string>
+  <string name="text_vip_upsell_recommendation_reasons">Membrii VIP văd toate titlurile și persoanele din spatele fiecărei alegeri</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Vezi toate motivele</string>
   <string name="text_vip_upsell_sentiment">Treci la VIP pentru a debloca mai multe informații.</string>
   <string name="text_vip_upsell_smart_lists">Treci la VIP pentru a debloca limite mai mari.</string>
   <string name="text_vip_veteran_promoted">Acum ești un %s</string>

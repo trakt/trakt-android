@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">失敗しました。もう一度お試しください。</string>
   <string name="action_toast_action_view_lists">表示</string>
   <string name="action_toast_action_view_smart_list">リストを表示</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> がウォッチリストに追加されました</string>
   <string name="action_toast_added_to_watchlist_generic">ウォッチリストに追加されました</string>
   <string name="action_toast_cleanup_removed"><b>%s</b>を削除しました</string>
   <string name="action_toast_cleanup_removed_count_one">%d件のタイトルを削除しました</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">%1$sから%2$sの間に視聴</string>
   <string name="button_label_history_slot_picker_insert_here">ここに日付を設定</string>
   <string name="button_label_home">ホームページに戻る</string>
+  <string name="button_label_import_as">%sインポートでこのファイルをインポートする</string>
   <string name="button_label_import_more">リセットして新しいインポートを開始します。</string>
   <string name="button_label_import_selected">上で選択した映画の一致項目をインポートします。</string>
   <string name="button_label_include_option">%sを含める</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">現在のカバー</string>
   <string name="button_text_activity_ratings">評価</string>
   <string name="button_text_activity_reviews">レビュー</string>
+  <string name="button_text_add_collaborators">コラボレーターを追加</string>
   <string name="button_text_add_from_lists">マイリストから追加</string>
   <string name="button_text_add_note">ノートを追加</string>
   <string name="button_text_add_reply">返信を追加</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">おすすめを非表示</string>
   <string name="button_text_history_slot_picker_reset">リセット</string>
   <string name="button_text_hold_to_confirm">長押しして確定</string>
+  <string name="button_text_import_as">%sとしてインポート</string>
   <string name="button_text_import_more">さらにインポート</string>
   <string name="button_text_import_selected">選択した項目をインポート</string>
   <string name="button_text_install">インストール</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">記録</string>
   <string name="header_landing_trending_now">今トレンド</string>
   <string name="header_language">言語</string>
+  <string name="header_list_created_collaborators">リストを作成しました。一緒に作りませんか？</string>
   <string name="header_list_description">説明</string>
   <string name="header_main_cast">メインキャスト</string>
   <string name="header_manage_lists">リストを管理</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">複数の一致</string>
   <string name="import_tab_unresolved">スキップ済み</string>
   <string name="import_vip_limit_exceeded">インポート対象が%d件あり、無料アカウントでインポートできる上限を超えています。これはファイルサイズではなくアカウントの制限です。VIPに登録するとこの制限が解除されます。</string>
+  <string name="import_wrong_source_description">%sが選択されましたが、このファイルも読み込むことができます。</string>
+  <string name="import_wrong_source_title">%sインポート用のファイルのようです</string>
   <string name="input_label_mention_search">キャストを検索</string>
   <string name="input_label_mixtape_list_name">リスト名</string>
   <string name="input_label_mixtape_search">履歴を検索</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">ユーザーを見つける</string>
   <string name="onboarding_step_follow_hint">友達が観ている作品をチェックしましょう。</string>
   <string name="onboarding_step_follow_objective">ユーザーを1人フォローする</string>
+  <string name="onboarding_step_follow_share_cta">プロフィールを共有</string>
+  <string name="onboarding_step_follow_team_cta">チームを見る</string>
   <string name="onboarding_step_follow_title">ユーザーをフォローする</string>
   <string name="onboarding_step_rate_cta">作品を評価する</string>
   <string name="onboarding_step_rate_hint">おすすめの精度がアップします。</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">VIPにアップグレードして、友達の中でのあなたの順位を確認しましょう</string>
   <string name="text_leaderboard_you">あなた</string>
   <string name="text_library">ライブラリ</string>
+  <string name="text_list_created_collaborators">コラボレーターは項目を追加・削除できます。あなたをフォローしている人から選択してください。</string>
   <string name="text_list_item_limit_reached">このリストは上限の%s件に達しています。追加を続けるには新しいリストを作成してください。</string>
   <string name="text_list_no_description">このリストにはまだ説明がありません。</string>
   <string name="text_list_preview_empty">このリストにはまだ何もありません。</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">シーズン%d · 次に見る</string>
   <string name="text_recap_upsell_in_depth">VIPでシーズン全体の詳細解説を見る</string>
   <string name="text_recap_upsell_story">VIPで見終わったシーズンまでのストーリーをまとめて確認</string>
+  <string name="text_recommendation_no_reasons">この作品にはまだ明確な理由がありません。より多くの作品を視聴、評価、お気に入り登録して、おすすめの理由を確認しましょう。</string>
   <string name="text_recommendation_person_more_titles">+あと%d件</string>
   <string name="text_recommendation_person_watched_acting_one">出演した · 視聴済みのタイトル%d件</string>
   <string name="text_recommendation_person_watched_acting_other">出演した · 視聴済みのタイトル%d件</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">リンクをコピーできませんでした</string>
   <string name="text_share_not_opened">未開封</string>
   <string name="text_share_opened_time_ago">開封: %s</string>
+  <string name="text_share_prompt">次は誰に観てもらいますか？</string>
   <string name="text_share_send_failed">送信できませんでした。もう一度お試しください。</string>
   <string name="text_share_send_limit_reached">本日の送信上限（%d件）に達しました。明日また送信できます。</string>
   <string name="text_share_sent_by_friend">%sが送信</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">より多くのリストを作成しましょう。</string>
   <string name="text_vip_upsell_more_stats">VIPでさらに多くの統計をアンロック</string>
   <string name="text_vip_upsell_preview_features">プレビュー機能をアンロックするにはVIPにアップグレードしてください。</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIPなら、各おすすめの元となったすべての作品や人物を確認できます</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">すべての理由を見る</string>
   <string name="text_vip_upsell_sentiment">より多くのインサイトをアンロックするにはVIPにアップグレードしてください。</string>
   <string name="text_vip_upsell_smart_lists">より高い制限をアンロックするにはVIPにアップグレードしてください。</string>
   <string name="text_vip_veteran_promoted">あなたは現在、%sです</string>

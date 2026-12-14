@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">این عمل انجام نشد. لطفاً دوباره تلاش کنید.</string>
   <string name="action_toast_action_view_lists">مشاهده</string>
   <string name="action_toast_action_view_smart_list">مشاهده لیست</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> به لیست تماشای شما اضافه شد</string>
   <string name="action_toast_added_to_watchlist_generic">به لیست تماشای شما اضافه شد</string>
   <string name="action_toast_cleanup_removed">‏<b>%s</b> حذف شد</string>
   <string name="action_toast_cleanup_removed_count_one">%d عنوان حذف شد</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">تماشا شده بین %1$s و %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">تنظیم تاریخ به اینجا</string>
   <string name="button_label_home">بازگشت به صفحه اصلی</string>
+  <string name="button_label_import_as">وارد کردن این فایل از طریق وارد کردن %s</string>
   <string name="button_label_import_more">بازنشانی و شروع یک وارد کردن جدید.</string>
   <string name="button_label_import_selected">فیلم‌های مطابق انتخاب شده در بالا را وارد کنید.</string>
   <string name="button_label_include_option">شامل %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">کاور فعلی</string>
   <string name="button_text_activity_ratings">امتیازات</string>
   <string name="button_text_activity_reviews">بازخوردها</string>
+  <string name="button_text_add_collaborators">افزودن همکاران</string>
   <string name="button_text_add_from_lists">افزودن از لیست‌های شما</string>
   <string name="button_text_add_note">افزودن یادداشت</string>
   <string name="button_text_add_reply">افزودن پاسخ</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">پنهان کردن توصیه</string>
   <string name="button_text_history_slot_picker_reset">بازنشانی</string>
   <string name="button_text_hold_to_confirm">نگه دارید تا تایید کنید</string>
+  <string name="button_text_import_as">وارد کردن به‌عنوان %s</string>
   <string name="button_text_import_more">وارد کردن بیشتر</string>
   <string name="button_text_import_selected">انتخاب شده‌ها را وارد کنید</string>
   <string name="button_text_install">نصب</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">ردیابی</string>
   <string name="header_landing_trending_now">پرطرفدار در حال حاضر</string>
   <string name="header_language">زبان</string>
+  <string name="header_list_created_collaborators">لیست ایجاد شد. با هم بسازیدش؟</string>
   <string name="header_list_description">توضیحات</string>
   <string name="header_main_cast">بازیگران اصلی</string>
   <string name="header_manage_lists">مدیریت لیست‌ها</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">چندین مورد منطبق</string>
   <string name="import_tab_unresolved">نادیده گرفته شده</string>
   <string name="import_vip_limit_exceeded">درون‌ریزی شما شامل %d مورد است، بیشتر از آنچه یک حساب رایگان می‌تواند درون‌ریزی کند. این یک محدودیت حساب کاربری است، نه محدودیت حجم فایل. اشتراک VIP این محدودیت را حذف می‌کند.</string>
+  <string name="import_wrong_source_description">شما %s را انتخاب کردید، اما می‌توانیم این فایل را هم بخوانیم.</string>
+  <string name="import_wrong_source_title">به نظر می‌رسد این فایل برای وارد کردن از %s است</string>
   <string name="input_label_mention_search">جستجوی بازیگران</string>
   <string name="input_label_mixtape_list_name">نام لیست</string>
   <string name="input_label_mixtape_search">جستجو در تاریخچه شما</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">یافتن افراد</string>
   <string name="onboarding_step_follow_hint">ببینید دوستانتان چه چیزی تماشا می‌کنند.</string>
   <string name="onboarding_step_follow_objective">یک نفر را دنبال کنید</string>
+  <string name="onboarding_step_follow_share_cta">اشتراک‌گذاری پروفایل من</string>
+  <string name="onboarding_step_follow_team_cta">با تیم آشنا شوید</string>
   <string name="onboarding_step_follow_title">دنبال کردن یک نفر</string>
   <string name="onboarding_step_rate_cta">امتیاز دادن به چیزی</string>
   <string name="onboarding_step_rate_hint">پیشنهادهای شما هوشمندانه‌تر می‌شوند.</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">برای مشاهده رتبه خود در میان دوستانتان، به VIP ارتقا دهید</string>
   <string name="text_leaderboard_you">شما</string>
   <string name="text_library">کتابخانه</string>
+  <string name="text_list_created_collaborators">همکاران می‌توانند موارد را اضافه و حذف کنند. از میان افرادی که شما را دنبال می‌کنند انتخاب کنید.</string>
   <string name="text_list_item_limit_reached">این فهرست با %s مورد پر شده است. برای ادامه افزودن، فهرست جدیدی بسازید.</string>
   <string name="text_list_no_description">این لیست هنوز توضیحی ندارد.</string>
   <string name="text_list_preview_empty">هنوز چیزی در این لیست نیست.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">فصل %d · بعدی</string>
   <string name="text_recap_upsell_in_depth">مشاهده بررسی کامل فصل با VIP</string>
   <string name="text_recap_upsell_story">داستان پیوسته تا آخرین فصلی که به پایان رسانده‌اید، با VIP</string>
+  <string name="text_recommendation_no_reasons">هنوز دلیل مشخصی برای این مورد نداریم. عناوین بیشتری را تماشا کنید، امتیاز دهید و به علاقه‌مندی‌ها اضافه کنید تا ببینید چرا آن‌ها را پیشنهاد می‌کنیم.</string>
   <string name="text_recommendation_person_more_titles">+%d مورد دیگر</string>
   <string name="text_recommendation_person_watched_acting_one">در %d عنوانی که تماشا کرده‌اید بازی کرده</string>
   <string name="text_recommendation_person_watched_acting_other">در %d عنوانی که تماشا کرده‌اید بازی کرده</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">کپی کردن لینک انجام نشد</string>
   <string name="text_share_not_opened">هنوز باز نشده</string>
   <string name="text_share_opened_time_ago">باز شده %s</string>
+  <string name="text_share_prompt">نفر بعدی که باید این را ببیند کیست؟</string>
   <string name="text_share_send_failed">ارسال نشد. دوباره تلاش کنید.</string>
   <string name="text_share_send_limit_reached">به سقف مجاز %d ارسال امروز رسیدید. فردا می‌توانید موارد بیشتری بفرستید.</string>
   <string name="text_share_sent_by_friend">%s فرستاد</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">لیست‌های بیشتری ایجاد کنید.</string>
   <string name="text_vip_upsell_more_stats">با VIP آمار بیشتری را باز کنید</string>
   <string name="text_vip_upsell_preview_features">برای باز کردن ویژگی‌های پیش‌نمایش به VIP ارتقا دهید.</string>
+  <string name="text_vip_upsell_recommendation_reasons">کاربران VIP همه عناوین و افراد پشت هر پیشنهاد را می‌بینند</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">مشاهده همه دلایل</string>
   <string name="text_vip_upsell_sentiment">برای باز کردن بینش‌های بیشتر به VIP ارتقا دهید.</string>
   <string name="text_vip_upsell_smart_lists">برای باز کردن محدودیت‌های بالاتر به VIP ارتقا دهید.</string>
   <string name="text_vip_veteran_promoted">شما اکنون یک %s هستید</string>

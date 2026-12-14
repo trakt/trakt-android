@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">That didn\'t work. Please try again.</string>
   <string name="action_toast_action_view_lists">View</string>
   <string name="action_toast_action_view_smart_list">View list</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> was added to your watchlist</string>
   <string name="action_toast_added_to_watchlist_generic">Added to your watchlist</string>
   <string name="action_toast_cleanup_removed">Removed <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">Removed %d title</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Watched between %1$s and %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Set date to here</string>
   <string name="button_label_home">Go back to the homepage</string>
+  <string name="button_label_import_as">Import this file with the %s import</string>
   <string name="button_label_import_more">Reset and start a new import.</string>
   <string name="button_label_import_selected">Import the movie matches you picked above.</string>
   <string name="button_label_include_option">Include %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Current cover</string>
   <string name="button_text_activity_ratings">Ratings</string>
   <string name="button_text_activity_reviews">Reviews</string>
+  <string name="button_text_add_collaborators">Add collaborators</string>
   <string name="button_text_add_from_lists">Add from your lists</string>
   <string name="button_text_add_note">Add Note</string>
   <string name="button_text_add_reply">Add Reply</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Hide recommendation</string>
   <string name="button_text_history_slot_picker_reset">Reset</string>
   <string name="button_text_hold_to_confirm">Hold to Confirm</string>
+  <string name="button_text_import_as">Import as %s</string>
   <string name="button_text_import_more">Import more</string>
   <string name="button_text_import_selected">Import selected</string>
   <string name="button_text_install">Install</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Track</string>
   <string name="header_landing_trending_now">Trending now</string>
   <string name="header_language">Language</string>
+  <string name="header_list_created_collaborators">List created. Make it together?</string>
   <string name="header_list_description">Description</string>
   <string name="header_main_cast">Main Cast</string>
   <string name="header_manage_lists">Manage lists</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Multiple matches</string>
   <string name="import_tab_unresolved">Skipped</string>
   <string name="import_vip_limit_exceeded">Your import has %d items, more than a free account can import. This is an account limit, not a file size limit. VIP removes it.</string>
+  <string name="import_wrong_source_description">You picked %s, but we can read this file too.</string>
+  <string name="import_wrong_source_title">This looks like a file for the %s import</string>
   <string name="input_label_mention_search">Search cast</string>
   <string name="input_label_mixtape_list_name">List name</string>
   <string name="input_label_mixtape_search">Search your history</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Find people</string>
   <string name="onboarding_step_follow_hint">See what friends are watching.</string>
   <string name="onboarding_step_follow_objective">Follow one person</string>
+  <string name="onboarding_step_follow_share_cta">Share my profile</string>
+  <string name="onboarding_step_follow_team_cta">Meet the team</string>
   <string name="onboarding_step_follow_title">Follow someone</string>
   <string name="onboarding_step_rate_cta">Rate something</string>
   <string name="onboarding_step_rate_hint">Your recommendations get smarter.</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Upgrade to VIP to see where you rank amongst your friends</string>
   <string name="text_leaderboard_you">You</string>
   <string name="text_library">Library</string>
+  <string name="text_list_created_collaborators">Collaborators can add and remove items. Choose from people who follow you.</string>
   <string name="text_list_item_limit_reached">This list is full at %s items. Start a new list to keep adding.</string>
   <string name="text_list_no_description">This list doesn\'t have a description yet.</string>
   <string name="text_list_preview_empty">Nothing on this list yet.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Season %d · up next</string>
   <string name="text_recap_upsell_in_depth">Get the full season breakdown with VIP</string>
   <string name="text_recap_upsell_story">One story up to the last season you finished, with VIP</string>
+  <string name="text_recommendation_no_reasons">We don\'t have a clear reason for this one yet. Watch, rate and favorite more titles to see why we pick them.</string>
   <string name="text_recommendation_person_more_titles">+%d more</string>
   <string name="text_recommendation_person_watched_acting_one">Acted in %d title you watched</string>
   <string name="text_recommendation_person_watched_acting_other">Acted in %d titles you watched</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Couldn\'t copy the link</string>
   <string name="text_share_not_opened">Not opened yet</string>
   <string name="text_share_opened_time_ago">Opened %s</string>
+  <string name="text_share_prompt">Who should see it next?</string>
   <string name="text_share_send_failed">Couldn\'t send. Try again.</string>
   <string name="text_share_send_limit_reached">You\'ve reached today\'s limit of %d sends. You can send more tomorrow.</string>
   <string name="text_share_sent_by_friend">%s sent</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Create more lists.</string>
   <string name="text_vip_upsell_more_stats">Unlock more stats with VIP</string>
   <string name="text_vip_upsell_preview_features">Upgrade to VIP to unlock preview features.</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIPs see all the titles and people behind each pick</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">See every reason</string>
   <string name="text_vip_upsell_sentiment">Upgrade to VIP to unlock more insights.</string>
   <string name="text_vip_upsell_smart_lists">Upgrade to VIP to unlock higher limits.</string>
   <string name="text_vip_veteran_promoted">You\'re now a %s</string>
