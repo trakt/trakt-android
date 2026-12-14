@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Eso no funcionó. Inténtalo de nuevo.</string>
   <string name="action_toast_action_view_lists">Ver</string>
   <string name="action_toast_action_view_smart_list">Ver lista</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> se añadió a tu lista de seguimiento</string>
   <string name="action_toast_added_to_watchlist_generic">Añadido a tu lista de seguimiento</string>
   <string name="action_toast_cleanup_removed">Se eliminó <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">Se eliminó %d título</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Visto entre %1$s y %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Establecer fecha aquí</string>
   <string name="button_label_home">Volver a la página de inicio</string>
+  <string name="button_label_import_as">Importar este archivo con la importación de %s</string>
   <string name="button_label_import_more">Restablecer e iniciar una nueva importación.</string>
   <string name="button_label_import_selected">Importar las coincidencias de películas que seleccionaste arriba.</string>
   <string name="button_label_include_option">Incluir %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Portada actual</string>
   <string name="button_text_activity_ratings">Calificaciones</string>
   <string name="button_text_activity_reviews">Reseñas</string>
+  <string name="button_text_add_collaborators">Añadir colaboradores</string>
   <string name="button_text_add_from_lists">Añadir de tus listas</string>
   <string name="button_text_add_note">Añadir nota</string>
   <string name="button_text_add_reply">Añadir respuesta</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Ocultar recomendación</string>
   <string name="button_text_history_slot_picker_reset">Restablecer</string>
   <string name="button_text_hold_to_confirm">Mantén pulsado para confirmar</string>
+  <string name="button_text_import_as">Importar como %s</string>
   <string name="button_text_import_more">Importar más</string>
   <string name="button_text_import_selected">Importar seleccionados</string>
   <string name="button_text_install">Instalar</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Registra</string>
   <string name="header_landing_trending_now">En tendencia</string>
   <string name="header_language">Idioma</string>
+  <string name="header_list_created_collaborators">Lista creada. ¿La hacemos juntos?</string>
   <string name="header_list_description">Descripción</string>
   <string name="header_main_cast">Reparto principal</string>
   <string name="header_manage_lists">Administrar listas</string>
@@ -1227,10 +1230,10 @@
   <string name="hype_tier_cant_wait">No veo la hora</string>
   <string name="hype_tier_looking_good">Pinta bien</string>
   <string name="image_alt_comment_gif">GIF adjunto al comentario</string>
-  <string name="image_alt_hype_score">%d%% de expectativa para ti</string>
+  <string name="image_alt_hype_score">%d% de expectativa para ti</string>
   <string name="image_alt_hype_unknown">Aún no hay puntuación de expectativa para ti</string>
   <string name="image_alt_list_preview_poster">Póster de una entrada en %s</string>
-  <string name="image_alt_match_score">%d%% de coincidencia para ti</string>
+  <string name="image_alt_match_score">%d% de coincidencia para ti</string>
   <string name="image_alt_match_unknown">Aún no hay puntuación de coincidencia para ti</string>
   <string name="image_alt_media_poster">Póster de \"%s\"</string>
   <string name="image_alt_person_headshot">Retrato de %s</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Múltiples coincidencias</string>
   <string name="import_tab_unresolved">Omitidos</string>
   <string name="import_vip_limit_exceeded">Tu importación tiene %d elementos, más de lo que puede importar una cuenta gratuita. Este es un límite de la cuenta, no un límite de tamaño de archivo. VIP lo elimina.</string>
+  <string name="import_wrong_source_description">Elegiste %s, pero también podemos leer este archivo.</string>
+  <string name="import_wrong_source_title">Parece un archivo para la importación de %s</string>
   <string name="input_label_mention_search">Buscar reparto</string>
   <string name="input_label_mixtape_list_name">Nombre de la lista</string>
   <string name="input_label_mixtape_search">Buscar en tu historial</string>
@@ -1645,7 +1650,7 @@
   <string name="match_label_soulmates">Almas gemelas</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Coincidencia:</string>
-  <string name="match_pill_aria_label">%1$d%% de coincidencia, %2$s. Abrir detalles de la coincidencia.</string>
+  <string name="match_pill_aria_label">%1$d% de coincidencia, %2$s. Abrir detalles de la coincidencia.</string>
   <string name="match_pill_loading_aria_label">Calculando puntuación de compatibilidad</string>
   <string name="match_tier_good_fit">Buena opción</string>
   <string name="match_tier_maybe">Tal vez</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Buscar personas</string>
   <string name="onboarding_step_follow_hint">Descubre qué están viendo tus amigos.</string>
   <string name="onboarding_step_follow_objective">Sigue a una persona</string>
+  <string name="onboarding_step_follow_share_cta">Compartir mi perfil</string>
+  <string name="onboarding_step_follow_team_cta">Conocer al equipo</string>
   <string name="onboarding_step_follow_title">Seguir a alguien</string>
   <string name="onboarding_step_rate_cta">Valorar algo</string>
   <string name="onboarding_step_rate_hint">Tus recomendaciones serán más inteligentes.</string>
@@ -2001,7 +2008,7 @@
   <string name="tag_media_sync_webhook_only">Solo Webhook</string>
   <string name="tag_mixtape_different_mood">Otro ambiente</string>
   <string name="tag_mixtape_kept">Guardado</string>
-  <string name="tag_mixtape_match">%s%% de coincidencia</string>
+  <string name="tag_mixtape_match">%s% de coincidencia</string>
   <string name="tag_mixtape_tap_details">Toca para ver detalles</string>
   <string name="tag_text_award_nominee">Nominado</string>
   <string name="tag_text_award_pending">Nominado</string>
@@ -2350,7 +2357,7 @@
   <string name="text_hoard_to_go_years_months">%1$d a. %2$d m.</string>
   <string name="text_hoard_to_go_years_other">%d años</string>
   <string name="text_hype_lists">Uno de los próximos títulos más añadidos a listas</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">La gente sigue añadiéndolo a sus listas</string>
   <string name="text_hype_out_on">Estreno el %s</string>
   <string name="text_hype_series_about">En torno a lo habitual</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Actualiza a VIP para ver tu posición entre tus amigos</string>
   <string name="text_leaderboard_you">Tú</string>
   <string name="text_library">Biblioteca</string>
+  <string name="text_list_created_collaborators">Los colaboradores pueden añadir y eliminar elementos. Elige entre las personas que te siguen.</string>
   <string name="text_list_item_limit_reached">Esta lista está llena con %s elementos. Crea una nueva lista para seguir añadiendo.</string>
   <string name="text_list_no_description">Esta lista aún no tiene una descripción.</string>
   <string name="text_list_preview_empty">Todavía no hay nada en esta lista.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Temporada %d · a continuación</string>
   <string name="text_recap_upsell_in_depth">Obtén el desglose completo de la temporada con VIP</string>
   <string name="text_recap_upsell_story">Una sola historia hasta la última temporada que terminaste, con VIP</string>
+  <string name="text_recommendation_no_reasons">Aún no tenemos un motivo claro para este título. Mira, califica y añade a favoritos más títulos para ver por qué los elegimos.</string>
   <string name="text_recommendation_person_more_titles">+%d más</string>
   <string name="text_recommendation_person_watched_acting_one">Actuó en %d título que viste</string>
   <string name="text_recommendation_person_watched_acting_other">Actuó en %d títulos que viste</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">No se pudo copiar el enlace</string>
   <string name="text_share_not_opened">Aún sin abrir</string>
   <string name="text_share_opened_time_ago">Abierto %s</string>
+  <string name="text_share_prompt">¿Quién debería verla a continuación?</string>
   <string name="text_share_send_failed">No se pudo enviar. Inténtalo de nuevo.</string>
   <string name="text_share_send_limit_reached">Has alcanzado el límite de %d envíos de hoy. Podrás enviar más mañana.</string>
   <string name="text_share_sent_by_friend">Enviado por %s</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Crea más listas.</string>
   <string name="text_vip_upsell_more_stats">Desbloquea más estadísticas con VIP</string>
   <string name="text_vip_upsell_preview_features">Actualiza a VIP para desbloquear las funciones de vista previa.</string>
+  <string name="text_vip_upsell_recommendation_reasons">Los VIP ven todos los títulos y personas detrás de cada recomendación</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Ver todos los motivos</string>
   <string name="text_vip_upsell_sentiment">Actualiza a VIP para desbloquear más información.</string>
   <string name="text_vip_upsell_smart_lists">Actualiza a VIP para desbloquear límites más altos.</string>
   <string name="text_vip_veteran_promoted">Ahora eres un %s</string>
@@ -3473,7 +3485,7 @@
   <string name="yir_2026_preview_runner_none">Ninguno (sin híbrido)</string>
   <string name="yir_2026_preview_runner_up">Segundo puesto</string>
   <string name="yir_2026_preview_title">Vista previa de personalidad</string>
-  <string name="yir_2026_rarity">Solo el %1$d%% son %2$s</string>
+  <string name="yir_2026_rarity">Solo el %1$d% son %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Un poco %s</string>
   <string name="yir_2026_reel_and_you_are">Y eres</string>
   <string name="yir_2026_reel_but_mostly">Pero sobre todo</string>

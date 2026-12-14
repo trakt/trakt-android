@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">لم ينجح ذلك. الرجاء المحاولة مرة أخرى.</string>
   <string name="action_toast_action_view_lists">عرض</string>
   <string name="action_toast_action_view_smart_list">عرض القائمة</string>
-  <string name="action_toast_added_to_watchlist">تمت إضافة <b>%s</b> إلى قائمة المشاهدة الخاصة بك</string>
   <string name="action_toast_added_to_watchlist_generic">تمت الإضافة إلى قائمة المشاهدة</string>
   <string name="action_toast_cleanup_removed">تمت إزالة <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">تمت إزالة %d عنوان</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">تمت المشاهدة بين %1$s و%2$s</string>
   <string name="button_label_history_slot_picker_insert_here">تعيين التاريخ هنا</string>
   <string name="button_label_home">العودة إلى الصفحة الرئيسية</string>
+  <string name="button_label_import_as">استيراد هذا الملف باستخدام استيراد %s</string>
   <string name="button_label_import_more">إعادة تعيين وبدء استيراد جديد.</string>
   <string name="button_label_import_selected">قم باستيراد تطابقات الفيلم التي اخترتها أعلاه.</string>
   <string name="button_label_include_option">تضمين %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">الغلاف الحالي</string>
   <string name="button_text_activity_ratings">التقييمات</string>
   <string name="button_text_activity_reviews">التعليقات</string>
+  <string name="button_text_add_collaborators">إضافة متعاونين</string>
   <string name="button_text_add_from_lists">إضافة من قوائمك</string>
   <string name="button_text_add_note">أضف ملاحظة</string>
   <string name="button_text_add_reply">أضف الرد</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">إخفاء التوصية</string>
   <string name="button_text_history_slot_picker_reset">إعادة تعيين</string>
   <string name="button_text_hold_to_confirm">اضغط للتأكيد</string>
+  <string name="button_text_import_as">استيراد كـ %s</string>
   <string name="button_text_import_more">استيراد المزيد</string>
   <string name="button_text_import_selected">استيراد المحدد</string>
   <string name="button_text_install">تثبيت</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">تتبع</string>
   <string name="header_landing_trending_now">رائج الآن</string>
   <string name="header_language">اللغة</string>
+  <string name="header_list_created_collaborators">تم إنشاء القائمة. هل ترغب في إعدادها معاً؟</string>
   <string name="header_list_description">الوصف</string>
   <string name="header_main_cast">طاقم التمثيل الرئيسي</string>
   <string name="header_manage_lists">إدارة القوائم</string>
@@ -1227,10 +1230,10 @@
   <string name="hype_tier_cant_wait">بفارغ الصبر</string>
   <string name="hype_tier_looking_good">يبدو واعداً</string>
   <string name="image_alt_comment_gif">صورة GIF مرفقة بالتعليق</string>
-  <string name="image_alt_hype_score">ترقب بنسبة %d%% لك</string>
+  <string name="image_alt_hype_score">ترقب بنسبة %d% لك</string>
   <string name="image_alt_hype_unknown">لا توجد درجة ترقب لك بعد</string>
   <string name="image_alt_list_preview_poster">ملصق لإدخال في %s</string>
-  <string name="image_alt_match_score">يناسبك بنسبة %d%%</string>
+  <string name="image_alt_match_score">يناسبك بنسبة %d%</string>
   <string name="image_alt_match_unknown">لا توجد درجة ملاءمة لك بعد</string>
   <string name="image_alt_media_poster">\"%s\" ملصق</string>
   <string name="image_alt_person_headshot">صورة %s</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">تطابقات متعددة</string>
   <string name="import_tab_unresolved">تخطي</string>
   <string name="import_vip_limit_exceeded">يحتوي الاستيراد الخاص بك على %d من العناصر، وهو أكثر مما يمكن لحساب مجاني استيراده. هذا حد متعلق بالحساب وليس بحجم الملف. اشتراك VIP يزيل هذا الحد.</string>
+  <string name="import_wrong_source_description">لقد اخترت %s، ولكن يمكننا قراءة هذا الملف أيضًا.</string>
+  <string name="import_wrong_source_title">يبدو هذا كملف مخصص لاستيراد %s</string>
   <string name="input_label_mention_search">بحث عن طاقم العمل</string>
   <string name="input_label_mixtape_list_name">اسم القائمة</string>
   <string name="input_label_mixtape_search">ابحث في سجلك</string>
@@ -1645,7 +1650,7 @@
   <string name="match_label_soulmates">رفقاء الروح</string>
   <string name="match_label_spin_off">عرضية</string>
   <string name="match_pill_anchor">تطابق:</string>
-  <string name="match_pill_aria_label">%1$d%% تطابق، %2$s. فتح تفاصيل التطابق.</string>
+  <string name="match_pill_aria_label">%1$d% تطابق، %2$s. فتح تفاصيل التطابق.</string>
   <string name="match_pill_loading_aria_label">جارٍ حساب نتيجة التطابق</string>
   <string name="match_tier_good_fit">مناسب لك</string>
   <string name="match_tier_maybe">ربما</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">البحث عن أشخاص</string>
   <string name="onboarding_step_follow_hint">اطّلع على ما يشاهده الأصدقاء.</string>
   <string name="onboarding_step_follow_objective">تابِع شخصاً واحداً</string>
+  <string name="onboarding_step_follow_share_cta">مشاركة ملفي الشخصي</string>
+  <string name="onboarding_step_follow_team_cta">تعرف على فريقنا</string>
   <string name="onboarding_step_follow_title">تابِع شخصاً ما</string>
   <string name="onboarding_step_rate_cta">تقييم عمل</string>
   <string name="onboarding_step_rate_hint">ستصبح توصياتك أكثر دقة.</string>
@@ -2001,7 +2008,7 @@
   <string name="tag_media_sync_webhook_only">ويب هوك فقط</string>
   <string name="tag_mixtape_different_mood">مزاج مختلف</string>
   <string name="tag_mixtape_kept">محفوظ</string>
-  <string name="tag_mixtape_match">مطابقة بنسبة %s%%</string>
+  <string name="tag_mixtape_match">مطابقة بنسبة %s%</string>
   <string name="tag_mixtape_tap_details">انقر للتفاصيل</string>
   <string name="tag_text_award_nominee">مرشح</string>
   <string name="tag_text_award_pending">قيد الترشيح</string>
@@ -2350,7 +2357,7 @@
   <string name="text_hoard_to_go_years_months">%1$d سنة و%2$d شهر</string>
   <string name="text_hoard_to_go_years_other">%d سنة</string>
   <string name="text_hype_lists">من أكثر الأعمال القادمة إضافةً للقوائم</string>
-  <string name="text_hype_lists_badge">أعلى %s%%</string>
+  <string name="text_hype_lists_badge">أعلى %s%</string>
   <string name="text_hype_lists_detail">يواصل المستخدمون إضافته إلى قوائمهم</string>
   <string name="text_hype_out_on">يصدر في %s</string>
   <string name="text_hype_series_about">في حدود تقييمك المعتاد</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">قم بالترقية إلى VIP لترى ترتيبك بين أصدقائك</string>
   <string name="text_leaderboard_you">أنت</string>
   <string name="text_library">مكتبة</string>
+  <string name="text_list_created_collaborators">يمكن للمتعاونين إضافة عناصر وإزالتها. اختر من بين الأشخاص الذين يتابعونك.</string>
   <string name="text_list_item_limit_reached">هذه القائمة ممتلئة بـ %s عنصرًا. أنشئ قائمة جديدة لمواصلة الإضافة.</string>
   <string name="text_list_no_description">لا يوجد وصف لهذه القائمة بعد.</string>
   <string name="text_list_preview_empty">لا يوجد شيء في هذه القائمة حتى الآن.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">الموسم %d · التالي</string>
   <string name="text_recap_upsell_in_depth">احصل على التفصيل الكامل للموسم مع VIP</string>
   <string name="text_recap_upsell_story">قصة واحدة حتى آخر موسم أنهيته، مع VIP</string>
+  <string name="text_recommendation_no_reasons">ليس لدينا سبب واضح لهذا العمل حتى الآن. شاهد وقيّم وأضف المزيد من الأعمال إلى المفضلة لمعرفة سبب اختيارنا لها.</string>
   <string name="text_recommendation_person_more_titles">+%d المزيد</string>
   <string name="text_recommendation_person_watched_acting_one">مثل في %d عنوان شاهدته</string>
   <string name="text_recommendation_person_watched_acting_other">مثل في %d عناوين شاهدتها</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">تعذر نسخ الرابط</string>
   <string name="text_share_not_opened">لم يُفتح بعد</string>
   <string name="text_share_opened_time_ago">تم الفتح %s</string>
+  <string name="text_share_prompt">من ينبغي أن يشاهده بعد ذلك؟</string>
   <string name="text_share_send_failed">تعذر الإرسال. حاول مرة أخرى.</string>
   <string name="text_share_send_limit_reached">لقد وصلت إلى الحد اليومي البالغ %d من مرات الإرسال. يمكنك إرسال المزيد غداً.</string>
   <string name="text_share_sent_by_friend">%s أرسل</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">إنشاء المزيد من القوائم.</string>
   <string name="text_vip_upsell_more_stats">افتح المزيد من الإحصائيات مع VIP</string>
   <string name="text_vip_upsell_preview_features">قم بالترقية إلى VIP لفتح ميزات المعاينة.</string>
+  <string name="text_vip_upsell_recommendation_reasons">يمكن لأعضاء VIP رؤية جميع الأعمال والأشخاص وراء كل ترشيح</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">عرض جميع الأسباب</string>
   <string name="text_vip_upsell_sentiment">قم بالترقية إلى VIP لفتح المزيد من الأفكار.</string>
   <string name="text_vip_upsell_smart_lists">قم بالترقية إلى VIP لفتح حدود أعلى.</string>
   <string name="text_vip_veteran_promoted">أنت الآن %s</string>
@@ -3473,7 +3485,7 @@
   <string name="yir_2026_preview_runner_none">لا شيء (لا يوجد هجين)</string>
   <string name="yir_2026_preview_runner_up">الوصيف</string>
   <string name="yir_2026_preview_title">معاينة الشخصية</string>
-  <string name="yir_2026_rarity">فقط %1$d%% هم %2$s</string>
+  <string name="yir_2026_rarity">فقط %1$d% هم %2$s</string>
   <string name="yir_2026_reel_a_little_bit">قليلاً %s</string>
   <string name="yir_2026_reel_and_you_are">وأنت كذلك</string>
   <string name="yir_2026_reel_but_mostly">ولكن غالبًا</string>

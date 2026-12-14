@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Dat is mislukt. Probeer het opnieuw.</string>
   <string name="action_toast_action_view_lists">Bekijken</string>
   <string name="action_toast_action_view_smart_list">Bekijk lijst</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> is toegevoegd aan je kijklijst</string>
   <string name="action_toast_added_to_watchlist_generic">Toegevoegd aan je kijklijst</string>
   <string name="action_toast_cleanup_removed"><b>%s</b> verwijderd</string>
   <string name="action_toast_cleanup_removed_count_one">%d titel verwijderd</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Bekeken tussen %1$s en %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Datum hier instellen</string>
   <string name="button_label_home">Terug naar de startpagina gaan</string>
+  <string name="button_label_import_as">Importeer dit bestand met de %s-import</string>
   <string name="button_label_import_more">Reset en start een nieuwe import.</string>
   <string name="button_label_import_selected">Importeer de filmmatches die je hierboven hebt gekozen.</string>
   <string name="button_label_include_option">%s opnemen</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Huidige omslag</string>
   <string name="button_text_activity_ratings">Beoordelingen</string>
   <string name="button_text_activity_reviews">Recensies</string>
+  <string name="button_text_add_collaborators">Medewerkers toevoegen</string>
   <string name="button_text_add_from_lists">Toevoegen vanuit je lijsten</string>
   <string name="button_text_add_note">Notitie toevoegen</string>
   <string name="button_text_add_reply">Reactie toevoegen</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Aanbeveling verbergen</string>
   <string name="button_text_history_slot_picker_reset">Resetten</string>
   <string name="button_text_hold_to_confirm">Vasthouden om te bevestigen</string>
+  <string name="button_text_import_as">Importeer als %s</string>
   <string name="button_text_import_more">Meer importeren</string>
   <string name="button_text_import_selected">Geselecteerde importeren</string>
   <string name="button_text_install">Installeren</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Volgen</string>
   <string name="header_landing_trending_now">Nu trending</string>
   <string name="header_language">Taal</string>
+  <string name="header_list_created_collaborators">Lijst aangemaakt. Maak hem samen?</string>
   <string name="header_list_description">Beschrijving</string>
   <string name="header_main_cast">Hoofdrolspelers</string>
   <string name="header_manage_lists">Lijsten beheren</string>
@@ -1227,10 +1230,10 @@
   <string name="hype_tier_cant_wait">Kan niet wachten</string>
   <string name="hype_tier_looking_good">Ziet er goed uit</string>
   <string name="image_alt_comment_gif">GIF toegevoegd aan de reactie</string>
-  <string name="image_alt_hype_score">%d%% hype voor jou</string>
+  <string name="image_alt_hype_score">%d% hype voor jou</string>
   <string name="image_alt_hype_unknown">Nog geen hypescore voor jou</string>
   <string name="image_alt_list_preview_poster">Poster voor een item in %s</string>
-  <string name="image_alt_match_score">%d%% match voor jou</string>
+  <string name="image_alt_match_score">%d% match voor jou</string>
   <string name="image_alt_match_unknown">Nog geen matchscore voor jou</string>
   <string name="image_alt_media_poster">Poster van \"%s\"</string>
   <string name="image_alt_person_headshot">Portret van %s</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Meerdere overeenkomsten</string>
   <string name="import_tab_unresolved">Overgeslagen</string>
   <string name="import_vip_limit_exceeded">Je import bevat %d items, meer dan een gratis account kan importeren. Dit is een accountlimiet, geen limiet voor de bestandsgrootte. VIP heft deze op.</string>
+  <string name="import_wrong_source_description">Je hebt %s gekozen, maar we kunnen dit bestand ook lezen.</string>
+  <string name="import_wrong_source_title">Dit lijkt op een bestand voor de %s-import</string>
   <string name="input_label_mention_search">Zoek cast</string>
   <string name="input_label_mixtape_list_name">Naam lijst</string>
   <string name="input_label_mixtape_search">Zoek in je geschiedenis</string>
@@ -1645,7 +1650,7 @@
   <string name="match_label_soulmates">Zielsverwanten</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Overeenkomst:</string>
-  <string name="match_pill_aria_label">%1$d%% match, %2$s. Open matchdetails.</string>
+  <string name="match_pill_aria_label">%1$d% match, %2$s. Open matchdetails.</string>
   <string name="match_pill_loading_aria_label">Matchscore berekenen</string>
   <string name="match_tier_good_fit">Goede match</string>
   <string name="match_tier_maybe">Misschien</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Mensen zoeken</string>
   <string name="onboarding_step_follow_hint">Zie wat vrienden kijken.</string>
   <string name="onboarding_step_follow_objective">Volg één persoon</string>
+  <string name="onboarding_step_follow_share_cta">Deel mijn profiel</string>
+  <string name="onboarding_step_follow_team_cta">Maak kennis met het team</string>
   <string name="onboarding_step_follow_title">Volg iemand</string>
   <string name="onboarding_step_rate_cta">Beoordeel iets</string>
   <string name="onboarding_step_rate_hint">Je aanbevelingen worden slimmer.</string>
@@ -2001,7 +2008,7 @@
   <string name="tag_media_sync_webhook_only">Alleen webhook</string>
   <string name="tag_mixtape_different_mood">Andere sfeer</string>
   <string name="tag_mixtape_kept">Bewaard</string>
-  <string name="tag_mixtape_match">%s%% overeenkomst</string>
+  <string name="tag_mixtape_match">%s% overeenkomst</string>
   <string name="tag_mixtape_tap_details">Tik voor details</string>
   <string name="tag_text_award_nominee">Genomineerde</string>
   <string name="tag_text_award_pending">Genomineerd</string>
@@ -2350,7 +2357,7 @@
   <string name="text_hoard_to_go_years_months">%1$d jr %2$d mnd</string>
   <string name="text_hoard_to_go_years_other">%d jaar</string>
   <string name="text_hype_lists">Een van de meest aan lijsten toegevoegde aankomende titels</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">Mensen blijven dit aan hun lijsten toevoegen</string>
   <string name="text_hype_out_on">Verschijnt %s</string>
   <string name="text_hype_series_about">Ongeveer zoals gewoonlijk</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Upgrade naar VIP om te zien hoe je scoort onder je vrienden</string>
   <string name="text_leaderboard_you">Jij</string>
   <string name="text_library">Bibliotheek</string>
+  <string name="text_list_created_collaborators">Medewerkers kunnen items toevoegen en verwijderen. Kies uit mensen die je volgen.</string>
   <string name="text_list_item_limit_reached">Deze lijst is vol met %s items. Maak een nieuwe lijst om te blijven toevoegen.</string>
   <string name="text_list_no_description">Deze lijst heeft nog geen beschrijving.</string>
   <string name="text_list_preview_empty">Er staat nog niets in deze lijst.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Seizoen %d · hierna</string>
   <string name="text_recap_upsell_in_depth">Krijg het volledige seizoensoverzicht met VIP</string>
   <string name="text_recap_upsell_story">Eén verhaal tot het laatste seizoen dat je hebt afgerond, met VIP</string>
+  <string name="text_recommendation_no_reasons">We hebben hier nog geen duidelijke reden voor. Kijk, beoordeel en voeg meer titels toe aan je favorieten om te zien waarom we ze kiezen.</string>
   <string name="text_recommendation_person_more_titles">+%d meer</string>
   <string name="text_recommendation_person_watched_acting_one">Speelde in %d titel die je hebt gekeken</string>
   <string name="text_recommendation_person_watched_acting_other">Speelde in %d titels die je hebt gekeken</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Kon de link niet kopiëren</string>
   <string name="text_share_not_opened">Nog niet geopend</string>
   <string name="text_share_opened_time_ago">Geopend %s</string>
+  <string name="text_share_prompt">Wie moet dit hierna zien?</string>
   <string name="text_share_send_failed">Kon niet worden verzonden. Probeer het opnieuw.</string>
   <string name="text_share_send_limit_reached">Je hebt de limiet van vandaag van %d verzendingen bereikt. Morgen kun je weer versturen.</string>
   <string name="text_share_sent_by_friend">%s stuurde</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Maak meer lijsten.</string>
   <string name="text_vip_upsell_more_stats">Ontgrendel meer statistieken met VIP</string>
   <string name="text_vip_upsell_preview_features">Upgrade naar VIP om preview-functies te ontgrendelen.</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIP\'s zien alle titels en personen achter elke aanbeveling</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Bekijk elke reden</string>
   <string name="text_vip_upsell_sentiment">Upgrade naar VIP om meer inzichten te ontgrendelen.</string>
   <string name="text_vip_upsell_smart_lists">Upgrade naar VIP om hogere limieten te ontgrendelen.</string>
   <string name="text_vip_veteran_promoted">Je bent nu een %s</string>
@@ -3473,7 +3485,7 @@
   <string name="yir_2026_preview_runner_none">Geen (geen hybride)</string>
   <string name="yir_2026_preview_runner_up">Runner-up</string>
   <string name="yir_2026_preview_title">Persona voorbeeld</string>
-  <string name="yir_2026_rarity">Slechts %1$d%% is %2$s</string>
+  <string name="yir_2026_rarity">Slechts %1$d% is %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Een beetje %s</string>
   <string name="yir_2026_reel_and_you_are">En jij bent</string>
   <string name="yir_2026_reel_but_mostly">Maar meestal</string>

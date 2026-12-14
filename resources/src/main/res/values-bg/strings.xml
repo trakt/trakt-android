@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Това не проработи. Моля, опитайте отново.</string>
   <string name="action_toast_action_view_lists">Преглед</string>
   <string name="action_toast_action_view_smart_list">Преглед на списъка</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> беше добавен към списъка ви за гледане</string>
   <string name="action_toast_added_to_watchlist_generic">Добавено към списъка ви за гледане</string>
   <string name="action_toast_cleanup_removed">Премахнато: <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">Премахнато е %d заглавие</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Гледано между %1$s и %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Задайте дата тук</string>
   <string name="button_label_home">Върни се към началната страница</string>
+  <string name="button_label_import_as">Импортиране на този файл с импорта от %s</string>
   <string name="button_label_import_more">Нулирайте и започнете нов импорт.</string>
   <string name="button_label_import_selected">Импортирайте съвпадащите филми, които избрахте по-горе.</string>
   <string name="button_label_include_option">Включи %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Текуща корица</string>
   <string name="button_text_activity_ratings">Оценки</string>
   <string name="button_text_activity_reviews">Рецензии</string>
+  <string name="button_text_add_collaborators">Добавяне на сътрудници</string>
   <string name="button_text_add_from_lists">Добавяне от вашите списъци</string>
   <string name="button_text_add_note">Добавяне на бележка</string>
   <string name="button_text_add_reply">Добави отговор</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Скрий препоръка</string>
   <string name="button_text_history_slot_picker_reset">Нулиране</string>
   <string name="button_text_hold_to_confirm">Задръжте за потвърждение</string>
+  <string name="button_text_import_as">Импортиране като %s</string>
   <string name="button_text_import_more">Импортирайте още</string>
   <string name="button_text_import_selected">Импортирай избраното</string>
   <string name="button_text_install">Инсталирай</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Проследявай</string>
   <string name="header_landing_trending_now">Набиращи популярност в момента</string>
   <string name="header_language">Език</string>
+  <string name="header_list_created_collaborators">Списъкът е създаден. Да го направите заедно?</string>
   <string name="header_list_description">Описание</string>
   <string name="header_main_cast">Основен актьорски състав</string>
   <string name="header_manage_lists">Управление на списъци</string>
@@ -1227,10 +1230,10 @@
   <string name="hype_tier_cant_wait">Нямам търпение</string>
   <string name="hype_tier_looking_good">Изглежда добре</string>
   <string name="image_alt_comment_gif">GIF, прикачен към коментара</string>
-  <string name="image_alt_hype_score">%d%% очакване за вас</string>
+  <string name="image_alt_hype_score">%d% очакване за вас</string>
   <string name="image_alt_hype_unknown">Все още няма оценка за очакване за вас</string>
   <string name="image_alt_list_preview_poster">Плакат за запис в %s</string>
-  <string name="image_alt_match_score">%d%% съвпадение за вас</string>
+  <string name="image_alt_match_score">%d% съвпадение за вас</string>
   <string name="image_alt_match_unknown">Все още няма оценка за съвпадение за вас</string>
   <string name="image_alt_media_poster">Плакат на \"%s\"</string>
   <string name="image_alt_person_headshot">Портретна снимка на %s</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Множество съвпадения</string>
   <string name="import_tab_unresolved">Пропуснати</string>
   <string name="import_vip_limit_exceeded">Импортът ви съдържа %d елемента – повече, отколкото безплатен акаунт може да импортира. Това е ограничение на акаунта, а не на размера на файла. VIP го премахва.</string>
+  <string name="import_wrong_source_description">Избрахте %s, но можем да прочетем и този файл.</string>
+  <string name="import_wrong_source_title">Това изглежда като файл за импортиране от %s</string>
   <string name="input_label_mention_search">Търси актьори</string>
   <string name="input_label_mixtape_list_name">Име на списъка</string>
   <string name="input_label_mixtape_search">Търсене в историята ви</string>
@@ -1645,7 +1650,7 @@
   <string name="match_label_soulmates">Сродни души</string>
   <string name="match_label_spin_off">Спин-оф</string>
   <string name="match_pill_anchor">Съвпадение:</string>
-  <string name="match_pill_aria_label">%1$d%% съвпадение, %2$s. Отворете подробности за съвпадението.</string>
+  <string name="match_pill_aria_label">%1$d% съвпадение, %2$s. Отворете подробности за съвпадението.</string>
   <string name="match_pill_loading_aria_label">Изчисляване на резултат за съвпадение</string>
   <string name="match_tier_good_fit">Добро съвпадение</string>
   <string name="match_tier_maybe">Може би</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Намери хора</string>
   <string name="onboarding_step_follow_hint">Виж какво гледат приятелите ти.</string>
   <string name="onboarding_step_follow_objective">Последвай един човек</string>
+  <string name="onboarding_step_follow_share_cta">Сподели профила ми</string>
+  <string name="onboarding_step_follow_team_cta">Запознай се с екипа</string>
   <string name="onboarding_step_follow_title">Последвай някого</string>
   <string name="onboarding_step_rate_cta">Оцени нещо</string>
   <string name="onboarding_step_rate_hint">Препоръките ти стават по-умни.</string>
@@ -2001,7 +2008,7 @@
   <string name="tag_media_sync_webhook_only">Само Webhook</string>
   <string name="tag_mixtape_different_mood">Различно усещане</string>
   <string name="tag_mixtape_kept">Запазено</string>
-  <string name="tag_mixtape_match">%s%% съвпадение</string>
+  <string name="tag_mixtape_match">%s% съвпадение</string>
   <string name="tag_mixtape_tap_details">Докоснете за подробности</string>
   <string name="tag_text_award_nominee">Номинация</string>
   <string name="tag_text_award_pending">Номиниран</string>
@@ -2350,7 +2357,7 @@
   <string name="text_hoard_to_go_years_months">%1$d г. %2$d мес.</string>
   <string name="text_hoard_to_go_years_other">%d години</string>
   <string name="text_hype_lists">Едно от най-добавяните предстоящи заглавия</string>
-  <string name="text_hype_lists_badge">Топ %s%%</string>
+  <string name="text_hype_lists_badge">Топ %s%</string>
   <string name="text_hype_lists_detail">Хората продължават да го добавят в списъците си</string>
   <string name="text_hype_out_on">Излиза на %s</string>
   <string name="text_hype_series_about">Около обичайното за вас</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Надстройте до VIP, за да видите къде се класирате сред приятелите си</string>
   <string name="text_leaderboard_you">Вие</string>
   <string name="text_library">Библиотека</string>
+  <string name="text_list_created_collaborators">Сътрудниците могат да добавят и премахват елементи. Изберете от хора, които ви следват.</string>
   <string name="text_list_item_limit_reached">Този списък е пълен с %s елемента. Създайте нов списък, за да продължите да добавяте.</string>
   <string name="text_list_no_description">Този списък все още няма описание.</string>
   <string name="text_list_preview_empty">Все още няма нищо в този списък.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Сезон %d · следва</string>
   <string name="text_recap_upsell_in_depth">Вземете пълен разбор на сезона с VIP</string>
   <string name="text_recap_upsell_story">Цялостна история до последния изгледан сезон с VIP</string>
+  <string name="text_recommendation_no_reasons">Все още нямаме ясна причина за това. Гледайте, оценявайте и добавяйте още заглавия в любими, за да видите защо ги избираме.</string>
   <string name="text_recommendation_person_more_titles">+още %d</string>
   <string name="text_recommendation_person_watched_acting_one">Участвал в %d заглавие, което си гледал</string>
   <string name="text_recommendation_person_watched_acting_other">Участвал в %d заглавия, които си гледал</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Неуспешно копиране на връзката</string>
   <string name="text_share_not_opened">Все още неотворено</string>
   <string name="text_share_opened_time_ago">Отворено %s</string>
+  <string name="text_share_prompt">Кой трябва да го гледа след това?</string>
   <string name="text_share_send_failed">Неуспешно изпращане. Опитайте отново.</string>
   <string name="text_share_send_limit_reached">Достигнахте днешния лимит от %d изпращания. Можете да изпратите още утре.</string>
   <string name="text_share_sent_by_friend">%s изпрати</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Създайте повече списъци.</string>
   <string name="text_vip_upsell_more_stats">Отключете още статистики с VIP</string>
   <string name="text_vip_upsell_preview_features">Надградете до VIP, за да отключите функции за предварителен преглед.</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIP потребителите виждат всички заглавия и хора, стоящи зад всеки избор</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Вижте всяка причина</string>
   <string name="text_vip_upsell_sentiment">Надградете до VIP, за да отключите повече прозрения.</string>
   <string name="text_vip_upsell_smart_lists">Надградете до VIP, за да отключите по-високи лимити.</string>
   <string name="text_vip_veteran_promoted">Вече сте %s</string>
@@ -3473,7 +3485,7 @@
   <string name="yir_2026_preview_runner_none">Няма (без хибрид)</string>
   <string name="yir_2026_preview_runner_up">Подгласник</string>
   <string name="yir_2026_preview_title">Предварителен преглед на персона</string>
-  <string name="yir_2026_rarity">Само %1$d%% са %2$s</string>
+  <string name="yir_2026_rarity">Само %1$d% са %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Малко %s</string>
   <string name="yir_2026_reel_and_you_are">И вие сте</string>
   <string name="yir_2026_reel_but_mostly">Но предимно</string>

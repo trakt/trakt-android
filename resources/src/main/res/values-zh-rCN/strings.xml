@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">操作失败。请再试一次。</string>
   <string name="action_toast_action_view_lists">查看</string>
   <string name="action_toast_action_view_smart_list">查看列表</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> 已添加到你的待看列表</string>
   <string name="action_toast_added_to_watchlist_generic">已添加到你的待看列表</string>
   <string name="action_toast_cleanup_removed">已移除 <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">已移除 %d 项</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">在 %1$s 到 %2$s 期间观看</string>
   <string name="button_label_history_slot_picker_insert_here">将日期设为此处</string>
   <string name="button_label_home">返回主页</string>
+  <string name="button_label_import_as">使用 %s 导入功能导入此文件</string>
   <string name="button_label_import_more">重置并开始新的导入。</string>
   <string name="button_label_import_selected">导入您在上方选择的电影匹配项。</string>
   <string name="button_label_include_option">包含 %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">当前封面</string>
   <string name="button_text_activity_ratings">评分</string>
   <string name="button_text_activity_reviews">评论</string>
+  <string name="button_text_add_collaborators">添加协作者</string>
   <string name="button_text_add_from_lists">从你的列表中添加</string>
   <string name="button_text_add_note">添加笔记</string>
   <string name="button_text_add_reply">添加回复</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">隐藏推荐</string>
   <string name="button_text_history_slot_picker_reset">重置</string>
   <string name="button_text_hold_to_confirm">按住以确认</string>
+  <string name="button_text_import_as">作为 %s 导入</string>
   <string name="button_text_import_more">导入更多</string>
   <string name="button_text_import_selected">导入所选</string>
   <string name="button_text_install">安装</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">标记为已观看</string>
   <string name="header_landing_trending_now">当前热门</string>
   <string name="header_language">语言</string>
+  <string name="header_list_created_collaborators">列表已创建。要一起制作吗？</string>
   <string name="header_list_description">描述</string>
   <string name="header_main_cast">主演</string>
   <string name="header_manage_lists">管理列表</string>
@@ -1227,10 +1230,10 @@
   <string name="hype_tier_cant_wait">迫不及待</string>
   <string name="hype_tier_looking_good">值得期待</string>
   <string name="image_alt_comment_gif">评论附带的GIF</string>
-  <string name="image_alt_hype_score">你的期待度为 %d%%</string>
+  <string name="image_alt_hype_score">你的期待度为 %d%</string>
   <string name="image_alt_hype_unknown">暂无期待度分数</string>
   <string name="image_alt_list_preview_poster">%s 中的条目海报</string>
-  <string name="image_alt_match_score">与你的匹配度为 %d%%</string>
+  <string name="image_alt_match_score">与你的匹配度为 %d%</string>
   <string name="image_alt_match_unknown">暂无匹配分数</string>
   <string name="image_alt_media_poster">“%s”海报</string>
   <string name="image_alt_person_headshot">%s 的大头照</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">多重匹配</string>
   <string name="import_tab_unresolved">已跳过</string>
   <string name="import_vip_limit_exceeded">您的导入包含 %d 个项目，超出了免费账户的导入限制。这是账户限制，而非文件大小限制。VIP 可解除此限制。</string>
+  <string name="import_wrong_source_description">您选择了 %s，但我们也可以读取此文件。</string>
+  <string name="import_wrong_source_title">这看起来像是用于 %s 导入的文件</string>
   <string name="input_label_mention_search">搜索演职人员</string>
   <string name="input_label_mixtape_list_name">列表名称</string>
   <string name="input_label_mixtape_search">搜索您的历史记录</string>
@@ -1645,7 +1650,7 @@
   <string name="match_label_soulmates">灵魂伴侣</string>
   <string name="match_label_spin_off">衍生作品</string>
   <string name="match_pill_anchor">匹配:</string>
-  <string name="match_pill_aria_label">%1$d%% 匹配，%2$s。打开匹配详情。</string>
+  <string name="match_pill_aria_label">%1$d% 匹配，%2$s。打开匹配详情。</string>
   <string name="match_pill_loading_aria_label">正在计算匹配度</string>
   <string name="match_tier_good_fit">契合喜好</string>
   <string name="match_tier_maybe">或许喜欢</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">寻找用户</string>
   <string name="onboarding_step_follow_hint">看看好友在看什么。</string>
   <string name="onboarding_step_follow_objective">关注一位用户</string>
+  <string name="onboarding_step_follow_share_cta">分享我的个人资料</string>
+  <string name="onboarding_step_follow_team_cta">认识团队</string>
   <string name="onboarding_step_follow_title">关注其他用户</string>
   <string name="onboarding_step_rate_cta">为作品评分</string>
   <string name="onboarding_step_rate_hint">推荐内容会变得更加精准。</string>
@@ -2001,7 +2008,7 @@
   <string name="tag_media_sync_webhook_only">仅限 Webhook</string>
   <string name="tag_mixtape_different_mood">风格不符</string>
   <string name="tag_mixtape_kept">已保留</string>
-  <string name="tag_mixtape_match">%s%% 匹配</string>
+  <string name="tag_mixtape_match">%s% 匹配</string>
   <string name="tag_mixtape_tap_details">轻触查看详情</string>
   <string name="tag_text_award_nominee">提名</string>
   <string name="tag_text_award_pending">已提名</string>
@@ -2350,7 +2357,7 @@
   <string name="text_hoard_to_go_years_months">%1$d 年 %2$d 个月</string>
   <string name="text_hoard_to_go_years_other">%d 年</string>
   <string name="text_hype_lists">被加入列表最多的待推出作品之一</string>
-  <string name="text_hype_lists_badge">前 %s%%</string>
+  <string name="text_hype_lists_badge">前 %s%</string>
   <string name="text_hype_lists_detail">大家不断将其加入列表</string>
   <string name="text_hype_out_on">%s 推出</string>
   <string name="text_hype_series_about">与您的平时评分相当</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">升级为VIP，查看您在好友中的排名</string>
   <string name="text_leaderboard_you">你</string>
   <string name="text_library">媒体库</string>
+  <string name="text_list_created_collaborators">协作者可以添加和删除项目。从关注您的人中选择。</string>
   <string name="text_list_item_limit_reached">此列表已达 %s 个项目的上限。创建新列表以继续添加。</string>
   <string name="text_list_no_description">此列表尚无描述。</string>
   <string name="text_list_preview_empty">此列表尚无内容。</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">第 %d 季 · 接续观看</string>
   <string name="text_recap_upsell_in_depth">升级 VIP 获取整季深度解析</string>
   <string name="text_recap_upsell_story">升级 VIP，一览截至你看毕季度的完整剧情</string>
+  <string name="text_recommendation_no_reasons">我们目前对该推荐还没有明确的理由。观看、评分并收藏更多作品，即可了解我们推荐它们的原因。</string>
   <string name="text_recommendation_person_more_titles">+%d 更多</string>
   <string name="text_recommendation_person_watched_acting_one">在您观看的 %d 部作品中出演</string>
   <string name="text_recommendation_person_watched_acting_other">在您观看的 %d 部作品中出演</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">无法复制链接</string>
   <string name="text_share_not_opened">尚未打开</string>
   <string name="text_share_opened_time_ago">已于 %s 打开</string>
+  <string name="text_share_prompt">接下来推荐给谁看？</string>
   <string name="text_share_send_failed">无法发送。请重试。</string>
   <string name="text_share_send_limit_reached">你已达到今日 %d 次的发送上限。明天可以继续发送。</string>
   <string name="text_share_sent_by_friend">%s 已发送</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">创建更多列表。</string>
   <string name="text_vip_upsell_more_stats">成为 VIP 以解锁更多统计数据</string>
   <string name="text_vip_upsell_preview_features">升级到 VIP 以解锁预览功能。</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIP 会员可查看每项推荐背后的所有作品和演职人员</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">查看所有理由</string>
   <string name="text_vip_upsell_sentiment">升级到 VIP 以解锁更多见解。</string>
   <string name="text_vip_upsell_smart_lists">升级到 VIP 以解锁更高限制。</string>
   <string name="text_vip_veteran_promoted">您现在是 %s</string>
@@ -3473,7 +3485,7 @@
   <string name="yir_2026_preview_runner_none">无（非混合）</string>
   <string name="yir_2026_preview_runner_up">第二名</string>
   <string name="yir_2026_preview_title">角色预览</string>
-  <string name="yir_2026_rarity">仅有 %1$d%% 是 %2$s</string>
+  <string name="yir_2026_rarity">仅有 %1$d% 是 %2$s</string>
   <string name="yir_2026_reel_a_little_bit">有点 %s</string>
   <string name="yir_2026_reel_and_you_are">而您是</string>
   <string name="yir_2026_reel_but_mostly">但主要是</string>

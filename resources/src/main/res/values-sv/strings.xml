@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Det fungerade inte. Försök igen.</string>
   <string name="action_toast_action_view_lists">Visa</string>
   <string name="action_toast_action_view_smart_list">Visa lista</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> lades till i din bevakningslista</string>
   <string name="action_toast_added_to_watchlist_generic">Lades till i din bevakningslista</string>
   <string name="action_toast_cleanup_removed">Tog bort <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">Tog bort %d titel</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Sedda mellan %1$s och %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Ställ in datum här</string>
   <string name="button_label_home">Gå tillbaka till startsidan</string>
+  <string name="button_label_import_as">Importera den här filen med %s-importen</string>
   <string name="button_label_import_more">Återställ och starta en ny import.</string>
   <string name="button_label_import_selected">Importera de filmmatchningar du valde ovan.</string>
   <string name="button_label_include_option">Inkludera %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Nuvarande omslag</string>
   <string name="button_text_activity_ratings">Betyg</string>
   <string name="button_text_activity_reviews">Recensioner</string>
+  <string name="button_text_add_collaborators">Lägg till samarbetspartners</string>
   <string name="button_text_add_from_lists">Lägg till från dina listor</string>
   <string name="button_text_add_note">Lägg till anteckning</string>
   <string name="button_text_add_reply">Lägg till svar</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Dölj rekommendation</string>
   <string name="button_text_history_slot_picker_reset">Återställ</string>
   <string name="button_text_hold_to_confirm">Håll för att bekräfta</string>
+  <string name="button_text_import_as">Importera som %s</string>
   <string name="button_text_import_more">Importera mer</string>
   <string name="button_text_import_selected">Importera valda</string>
   <string name="button_text_install">Installera</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Spåra</string>
   <string name="header_landing_trending_now">Trendar nu</string>
   <string name="header_language">Språk</string>
+  <string name="header_list_created_collaborators">Listan har skapats. Skapa den tillsammans?</string>
   <string name="header_list_description">Beskrivning</string>
   <string name="header_main_cast">Huvudroller</string>
   <string name="header_manage_lists">Hantera listor</string>
@@ -1227,10 +1230,10 @@
   <string name="hype_tier_cant_wait">Kan inte vänta</string>
   <string name="hype_tier_looking_good">Ser lovande ut</string>
   <string name="image_alt_comment_gif">GIF bifogad till kommentaren</string>
-  <string name="image_alt_hype_score">%d %% hype för dig</string>
+  <string name="image_alt_hype_score">%d % hype för dig</string>
   <string name="image_alt_hype_unknown">Ingen hype-poäng för dig än</string>
   <string name="image_alt_list_preview_poster">Affisch för ett objekt i %s</string>
-  <string name="image_alt_match_score">%d %% matchning för dig</string>
+  <string name="image_alt_match_score">%d % matchning för dig</string>
   <string name="image_alt_match_unknown">Ingen matchningspoäng för dig än</string>
   <string name="image_alt_media_poster">\"%s\" affisch</string>
   <string name="image_alt_person_headshot">Porträtt av %s</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Flera matchningar</string>
   <string name="import_tab_unresolved">Överhoppade</string>
   <string name="import_vip_limit_exceeded">Din import innehåller %d objekt, vilket är fler än vad ett gratiskonto kan importera. Detta är en kontogräns, inte en filstorleksgräns. VIP tar bort den.</string>
+  <string name="import_wrong_source_description">Du valde %s, men vi kan läsa den här filen också.</string>
+  <string name="import_wrong_source_title">Det här ser ut som en fil för %s-importen</string>
   <string name="input_label_mention_search">Sök skådespelare</string>
   <string name="input_label_mixtape_list_name">Listnamn</string>
   <string name="input_label_mixtape_search">Sök i din historik</string>
@@ -1645,7 +1650,7 @@
   <string name="match_label_soulmates">Själsfränder</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Matchning:</string>
-  <string name="match_pill_aria_label">%1$d%% match, %2$s. Öppna matchningsdetaljer.</string>
+  <string name="match_pill_aria_label">%1$d% match, %2$s. Öppna matchningsdetaljer.</string>
   <string name="match_pill_loading_aria_label">Beräknar kompatibilitetspoäng</string>
   <string name="match_tier_good_fit">Bra match</string>
   <string name="match_tier_maybe">Kanske</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Hitta personer</string>
   <string name="onboarding_step_follow_hint">Se vad vänner tittar på.</string>
   <string name="onboarding_step_follow_objective">Följ en person</string>
+  <string name="onboarding_step_follow_share_cta">Dela min profil</string>
+  <string name="onboarding_step_follow_team_cta">Möt teamet</string>
   <string name="onboarding_step_follow_title">Följ någon</string>
   <string name="onboarding_step_rate_cta">Betygsätt något</string>
   <string name="onboarding_step_rate_hint">Dina rekommendationer blir smartare.</string>
@@ -2001,7 +2008,7 @@
   <string name="tag_media_sync_webhook_only">Endast Webhook</string>
   <string name="tag_mixtape_different_mood">Annan känsla</string>
   <string name="tag_mixtape_kept">Behållen</string>
-  <string name="tag_mixtape_match">%s%% matchning</string>
+  <string name="tag_mixtape_match">%s% matchning</string>
   <string name="tag_mixtape_tap_details">Tryck för detaljer</string>
   <string name="tag_text_award_nominee">Nominerad</string>
   <string name="tag_text_award_pending">Nominerad</string>
@@ -2350,7 +2357,7 @@
   <string name="text_hoard_to_go_years_months">%1$d år %2$d mån</string>
   <string name="text_hoard_to_go_years_other">%d år</string>
   <string name="text_hype_lists">En av de mest listade kommande titlarna</string>
-  <string name="text_hype_lists_badge">Topp %s%%</string>
+  <string name="text_hype_lists_badge">Topp %s%</string>
   <string name="text_hype_lists_detail">Folk fortsätter lägga till den på sina listor</string>
   <string name="text_hype_out_on">Släpps %s</string>
   <string name="text_hype_series_about">Ungefär som du brukar</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Uppgradera till VIP för att se din rankning bland dina vänner</string>
   <string name="text_leaderboard_you">Du</string>
   <string name="text_library">Bibliotek</string>
+  <string name="text_list_created_collaborators">Samarbetspartners kan lägga till och ta bort objekt. Välj bland personer som följer dig.</string>
   <string name="text_list_item_limit_reached">Den här listan är full med %s objekt. Skapa en ny lista för att fortsätta lägga till.</string>
   <string name="text_list_no_description">Den här listan har ingen beskrivning än.</string>
   <string name="text_list_preview_empty">Det finns inget i den här listan ännu.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Säsong %d · näst på tur</string>
   <string name="text_recap_upsell_in_depth">Få hela säsongsgenomgången med VIP</string>
   <string name="text_recap_upsell_story">En sammanhängande berättelse fram till den senaste säsongen du slutförde, med VIP</string>
+  <string name="text_recommendation_no_reasons">Vi har ingen tydlig anledning till den här än. Titta på, betygsätt och favoritmarkera fler titlar för att se varför vi väljer dem.</string>
   <string name="text_recommendation_person_more_titles">+%d till</string>
   <string name="text_recommendation_person_watched_acting_one">Spelade i %d titel du tittat på</string>
   <string name="text_recommendation_person_watched_acting_other">Spelade i %d titlar du tittat på</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Kunde inte kopiera länken</string>
   <string name="text_share_not_opened">Inte öppnad än</string>
   <string name="text_share_opened_time_ago">Öppnad %s</string>
+  <string name="text_share_prompt">Vem borde se den härnäst?</string>
   <string name="text_share_send_failed">Kunde inte skicka. Försök igen.</string>
   <string name="text_share_send_limit_reached">Du har nått dagens gräns på %d skickade. Du kan skicka fler imorgon.</string>
   <string name="text_share_sent_by_friend">%s skickade</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Skapa fler listor.</string>
   <string name="text_vip_upsell_more_stats">Lås upp mer statistik med VIP</string>
   <string name="text_vip_upsell_preview_features">Uppgradera till VIP för att låsa upp förhandsfunktioner.</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIP-medlemmar ser alla titlar och personer bakom varje val</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Se alla anledningar</string>
   <string name="text_vip_upsell_sentiment">Uppgradera till VIP för att låsa upp fler insikter.</string>
   <string name="text_vip_upsell_smart_lists">Uppgradera till VIP för att låsa upp högre gränser.</string>
   <string name="text_vip_veteran_promoted">Du är nu en %s</string>
@@ -3473,7 +3485,7 @@
   <string name="yir_2026_preview_runner_none">Ingen (ingen hybrid)</string>
   <string name="yir_2026_preview_runner_up">Andraplats</string>
   <string name="yir_2026_preview_title">Personaförhandsvisning</string>
-  <string name="yir_2026_rarity">Endast %1$d%% är %2$s</string>
+  <string name="yir_2026_rarity">Endast %1$d% är %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Litegrann %s</string>
   <string name="yir_2026_reel_and_you_are">Och du är</string>
   <string name="yir_2026_reel_but_mostly">Men mestadels</string>

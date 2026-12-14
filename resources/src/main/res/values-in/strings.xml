@@ -18,7 +18,6 @@
   <string name="action_toast_action_failed">Itu tidak berhasil. Silakan coba lagi.</string>
   <string name="action_toast_action_view_lists">Lihat</string>
   <string name="action_toast_action_view_smart_list">Lihat daftar</string>
-  <string name="action_toast_added_to_watchlist"><b>%s</b> telah ditambahkan ke daftar tontonan Anda</string>
   <string name="action_toast_added_to_watchlist_generic">Ditambahkan ke daftar tontonan Anda</string>
   <string name="action_toast_cleanup_removed">Berhasil menghapus <b>%s</b></string>
   <string name="action_toast_cleanup_removed_count_one">Berhasil menghapus %d judul</string>
@@ -175,6 +174,7 @@
   <string name="button_label_history_slot">Ditonton antara %1$s dan %2$s</string>
   <string name="button_label_history_slot_picker_insert_here">Atur tanggal di sini</string>
   <string name="button_label_home">Kembali ke beranda</string>
+  <string name="button_label_import_as">Impor file ini dengan impor %s</string>
   <string name="button_label_import_more">Atur ulang dan mulai impor baru.</string>
   <string name="button_label_import_selected">Impor film yang cocok yang Anda pilih di atas.</string>
   <string name="button_label_include_option">Sertakan %s</string>
@@ -436,6 +436,7 @@
   <string name="button_subtitle_cover_image_selected">Sampul Saat Ini</string>
   <string name="button_text_activity_ratings">Peringkat</string>
   <string name="button_text_activity_reviews">Ulasan</string>
+  <string name="button_text_add_collaborators">Tambah kolaborator</string>
   <string name="button_text_add_from_lists">Tambah dari daftar Anda</string>
   <string name="button_text_add_note">Tambah Catatan</string>
   <string name="button_text_add_reply">Tambahkan Balasan</string>
@@ -529,6 +530,7 @@
   <string name="button_text_hide_recommendation">Sembunyikan rekomendasi</string>
   <string name="button_text_history_slot_picker_reset">Setel Ulang</string>
   <string name="button_text_hold_to_confirm">Tahan untuk Konfirmasi</string>
+  <string name="button_text_import_as">Impor sebagai %s</string>
   <string name="button_text_import_more">Impor lagi</string>
   <string name="button_text_import_selected">Impor yang dipilih</string>
   <string name="button_text_install">Pasang</string>
@@ -1061,6 +1063,7 @@
   <string name="header_landing_track">Lacak</string>
   <string name="header_landing_trending_now">Sedang Tren</string>
   <string name="header_language">Bahasa</string>
+  <string name="header_list_created_collaborators">Daftar dibuat. Buat bersama?</string>
   <string name="header_list_description">Deskripsi</string>
   <string name="header_main_cast">Pemeran Utama</string>
   <string name="header_manage_lists">Kelola daftar</string>
@@ -1227,10 +1230,10 @@
   <string name="hype_tier_cant_wait">Tak sabar</string>
   <string name="hype_tier_looking_good">Tampak menarik</string>
   <string name="image_alt_comment_gif">GIF terlampir pada komentar</string>
-  <string name="image_alt_hype_score">%d%% antusiasme untuk Anda</string>
+  <string name="image_alt_hype_score">%d% antusiasme untuk Anda</string>
   <string name="image_alt_hype_unknown">Belum ada skor antusiasme untuk Anda</string>
   <string name="image_alt_list_preview_poster">Poster untuk entri di %s</string>
-  <string name="image_alt_match_score">%d%% cocok untuk Anda</string>
+  <string name="image_alt_match_score">%d% cocok untuk Anda</string>
   <string name="image_alt_match_unknown">Belum ada skor kecocokan untuk Anda</string>
   <string name="image_alt_media_poster">Poster \"%s\"</string>
   <string name="image_alt_person_headshot">Foto kepala %s</string>
@@ -1310,6 +1313,8 @@
   <string name="import_tab_ambiguous">Beberapa kecocokan</string>
   <string name="import_tab_unresolved">Dilewati</string>
   <string name="import_vip_limit_exceeded">Impor Anda memiliki %d item, lebih banyak dari yang dapat diimpor oleh akun gratis. Ini adalah batasan akun, bukan batasan ukuran file. VIP menghapusnya.</string>
+  <string name="import_wrong_source_description">Anda memilih %s, tetapi kami juga dapat membaca file ini.</string>
+  <string name="import_wrong_source_title">Ini tampak seperti file untuk impor %s</string>
   <string name="input_label_mention_search">Cari pemeran</string>
   <string name="input_label_mixtape_list_name">Nama daftar</string>
   <string name="input_label_mixtape_search">Cari riwayat Anda</string>
@@ -1645,7 +1650,7 @@
   <string name="match_label_soulmates">Satu Frekuensi</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Cocok:</string>
-  <string name="match_pill_aria_label">Kecocokan %1$d%%, %2$s. Buka detail kecocokan.</string>
+  <string name="match_pill_aria_label">Kecocokan %1$d%, %2$s. Buka detail kecocokan.</string>
   <string name="match_pill_loading_aria_label">Menghitung skor kecocokan</string>
   <string name="match_tier_good_fit">Cocok</string>
   <string name="match_tier_maybe">Mungkin</string>
@@ -1731,6 +1736,8 @@
   <string name="onboarding_step_follow_cta">Cari orang</string>
   <string name="onboarding_step_follow_hint">Lihat apa yang ditonton teman.</string>
   <string name="onboarding_step_follow_objective">Ikuti satu orang</string>
+  <string name="onboarding_step_follow_share_cta">Bagikan profil saya</string>
+  <string name="onboarding_step_follow_team_cta">Temui tim</string>
   <string name="onboarding_step_follow_title">Ikuti seseorang</string>
   <string name="onboarding_step_rate_cta">Beri rating sesuatu</string>
   <string name="onboarding_step_rate_hint">Rekomendasi Anda menjadi lebih cerdas.</string>
@@ -2001,7 +2008,7 @@
   <string name="tag_media_sync_webhook_only">Webhook saja</string>
   <string name="tag_mixtape_different_mood">Nuansa berbeda</string>
   <string name="tag_mixtape_kept">Disimpan</string>
-  <string name="tag_mixtape_match">%s%% cocok</string>
+  <string name="tag_mixtape_match">%s% cocok</string>
   <string name="tag_mixtape_tap_details">Ketuk untuk detail</string>
   <string name="tag_text_award_nominee">Nomine</string>
   <string name="tag_text_award_pending">Dinominasikan</string>
@@ -2350,7 +2357,7 @@
   <string name="text_hoard_to_go_years_months">%1$d thn %2$d bln</string>
   <string name="text_hoard_to_go_years_other">%d tahun</string>
   <string name="text_hype_lists">Salah satu judul mendatang yang paling banyak masuk daftar</string>
-  <string name="text_hype_lists_badge">%s%% Teratas</string>
+  <string name="text_hype_lists_badge">%s% Teratas</string>
   <string name="text_hype_lists_detail">Orang-orang terus menambahkannya ke daftar mereka</string>
   <string name="text_hype_out_on">Rilis %s</string>
   <string name="text_hype_series_about">Sekitar nilai biasa Anda</string>
@@ -2424,6 +2431,7 @@
   <string name="text_leaderboard_upsell_footer">Upgrade ke VIP untuk melihat peringkat Anda di antara teman-teman Anda</string>
   <string name="text_leaderboard_you">Anda</string>
   <string name="text_library">Pustaka</string>
+  <string name="text_list_created_collaborators">Kolaborator dapat menambah dan menghapus item. Pilih dari orang-orang yang mengikuti Anda.</string>
   <string name="text_list_item_limit_reached">Daftar ini sudah penuh pada %s item. Buat daftar baru untuk terus menambahkan.</string>
   <string name="text_list_no_description">Daftar ini belum ada deskripsi.</string>
   <string name="text_list_preview_empty">Belum ada apa-apa di daftar ini.</string>
@@ -2674,6 +2682,7 @@
   <string name="text_recap_story_up_next">Musim %d · berikutnya</string>
   <string name="text_recap_upsell_in_depth">Dapatkan rincian lengkap musim dengan VIP</string>
   <string name="text_recap_upsell_story">Satu cerita hingga musim terakhir yang kamu selesaikan, dengan VIP</string>
+  <string name="text_recommendation_no_reasons">Kami belum memiliki alasan yang jelas untuk yang satu ini. Tonton, beri nilai, dan favoritkan lebih banyak judul untuk mengetahui alasan kami memilihnya.</string>
   <string name="text_recommendation_person_more_titles">+%d lainnya</string>
   <string name="text_recommendation_person_watched_acting_one">Berperan dalam %d judul yang Anda tonton</string>
   <string name="text_recommendation_person_watched_acting_other">Berperan dalam %d judul yang Anda tonton</string>
@@ -2740,6 +2749,7 @@
   <string name="text_share_link_copy_failed">Gagal menyalin tautan</string>
   <string name="text_share_not_opened">Belum dibuka</string>
   <string name="text_share_opened_time_ago">Dibuka %s</string>
+  <string name="text_share_prompt">Siapa yang harus menonton ini selanjutnya?</string>
   <string name="text_share_send_failed">Gagal mengirim. Coba lagi.</string>
   <string name="text_share_send_limit_reached">Anda telah mencapai batas pengiriman hari ini sebanyak %d. Anda dapat mengirim lagi besok.</string>
   <string name="text_share_sent_by_friend">%s mengirim</string>
@@ -2982,6 +2992,8 @@
   <string name="text_vip_upsell_more_lists">Buat lebih banyak daftar.</string>
   <string name="text_vip_upsell_more_stats">Buka lebih banyak statistik dengan VIP</string>
   <string name="text_vip_upsell_preview_features">Tingkatkan ke VIP untuk membuka fitur pratinjau.</string>
+  <string name="text_vip_upsell_recommendation_reasons">VIP dapat melihat semua judul dan orang di balik setiap pilihan</string>
+  <string name="text_vip_upsell_recommendation_reasons_title">Lihat semua alasan</string>
   <string name="text_vip_upsell_sentiment">Tingkatkan ke VIP untuk membuka lebih banyak wawasan.</string>
   <string name="text_vip_upsell_smart_lists">Tingkatkan ke VIP untuk membuka batas yang lebih tinggi.</string>
   <string name="text_vip_veteran_promoted">Anda sekarang adalah seorang %s</string>
@@ -3473,7 +3485,7 @@
   <string name="yir_2026_preview_runner_none">Tidak ada (tanpa hibrida)</string>
   <string name="yir_2026_preview_runner_up">Runner-up</string>
   <string name="yir_2026_preview_title">Pratinjau Persona</string>
-  <string name="yir_2026_rarity">Hanya %1$d%% adalah %2$s</string>
+  <string name="yir_2026_rarity">Hanya %1$d% adalah %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Sedikit %s</string>
   <string name="yir_2026_reel_and_you_are">Dan Anda adalah</string>
   <string name="yir_2026_reel_but_mostly">Tapi sebagian besar</string>
