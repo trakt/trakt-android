@@ -23,6 +23,7 @@ import tv.trakt.trakt.common.model.calendar.CalendarItem
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.core.discover.sections.releases.model.ReleaseType
+import java.time.Instant
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit.DAYS
 
@@ -43,6 +44,22 @@ internal class GetUpcomingUseCase(
     private val localDataSource: HomeUpcomingLocalSource,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
+    suspend fun getLocalUnfilteredFetchedAt(): Instant? {
+        return localDataSource.getUnfilteredFetchedAt()
+    }
+
+    suspend fun getLocalUnfilteredUpcoming(): ImmutableList<CalendarItem> {
+        return localDataSource.getUnfilteredItems()
+            .sortedBy { it.releasedAt }
+            .toImmutableList()
+    }
+
+    suspend fun getUnfilteredUpcoming(): ImmutableList<CalendarItem> {
+        return fetchUpcoming(GlobalFilter.Default)
+            .also { localDataSource.setUnfilteredItems(it) }
+            .toImmutableList()
+    }
+
     suspend fun getLocalUpcoming(
         filter: GlobalFilter,
         type: ReleaseType,
@@ -64,6 +81,25 @@ internal class GetUpcomingUseCase(
         filter: GlobalFilter,
         type: ReleaseType,
     ): ImmutableList<CalendarItem> {
+        return fetchUpcoming(filter)
+            .also {
+                localDataSource.setItems(
+                    items = it,
+                    filtered = filter.isActive,
+                )
+            }
+            .filter {
+                when (filter.mode) {
+                    Media -> true
+                    Shows -> it is CalendarItem.EpisodeItem
+                    Movies -> it is CalendarItem.MovieItem
+                }
+            }
+            .filterByType(type)
+            .toImmutableList()
+    }
+
+    private suspend fun fetchUpcoming(filter: GlobalFilter): List<CalendarItem> {
         return coroutineScope {
             val showsAsync = async { getShows(filter) }
             val moviesAsync = async { getMovies(filter) }
@@ -71,22 +107,7 @@ internal class GetUpcomingUseCase(
                 showsAsync.await() + moviesAsync.await(),
             )
 
-            return@coroutineScope items
-                .sortedBy { it.releasedAt }
-                .also {
-                    localDataSource.setItems(
-                        items = it,
-                    )
-                }
-                .filter {
-                    when (filter.mode) {
-                        Media -> true
-                        Shows -> it is CalendarItem.EpisodeItem
-                        Movies -> it is CalendarItem.MovieItem
-                    }
-                }
-                .filterByType(type)
-                .toImmutableList()
+            return@coroutineScope items.sortedBy { it.releasedAt }
         }
     }
 

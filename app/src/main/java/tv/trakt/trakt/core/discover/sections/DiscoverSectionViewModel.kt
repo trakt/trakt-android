@@ -15,9 +15,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.common.data.local.DiscoverFreshnessLocalSource
+import tv.trakt.trakt.common.data.local.DiscoverRequest
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.lifecycle.AppLifecycleProvider
@@ -47,6 +50,7 @@ internal class DiscoverSectionViewModel(
     private val getMoviesUseCase: GetAllDiscoverMoviesUseCase,
     private val getDiscoverMediaUseCase: GetDiscoverMediaUseCase,
     private val seasonalThemeUseCase: SeasonalThemeUseCase,
+    private val freshnessLocalSource: DiscoverFreshnessLocalSource,
     private val appLifecycleProvider: AppLifecycleProvider,
     collapsingManager: CollapsingManager,
 ) : ViewModel() {
@@ -99,8 +103,14 @@ internal class DiscoverSectionViewModel(
         dataJob?.cancel()
         dataJob = viewModelScope.launch {
             try {
-                loadLocalData()
-                loadRemoteData()
+                val filter = filterState.value
+                val hasLocalData = loadLocalData(filter)
+                val request = createRequest(filter)
+                if (hasLocalData && freshnessLocalSource.isFresh(request, nowUtcInstant())) {
+                    return@launch
+                }
+                loadRemoteData(filter)
+                freshnessLocalSource.markFetched(request, nowUtcInstant())
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     if (!ignoreErrors) {
@@ -115,8 +125,17 @@ internal class DiscoverSectionViewModel(
         }
     }
 
-    private suspend fun loadLocalData() {
-        val localItems = when (filterState.value.mode) {
+    private suspend fun createRequest(filter: GlobalFilter): DiscoverRequest {
+        val seasonal = seasonalThemeUseCase.listParams(section = section, filters = filter)
+        return DiscoverRequest(
+            rail = "${section.name}:${filter.mode.name}",
+            filter = seasonal.filters,
+            variant = seasonal.theme,
+        )
+    }
+
+    private suspend fun loadLocalData(filter: GlobalFilter): Boolean {
+        val localItems = when (filter.mode) {
             Media -> getDiscoverMediaUseCase.getLocalMedia(section)
             Shows -> getShowsUseCase.getLocalShows(section)
             Movies -> getMoviesUseCase.getLocalMovies(section)
@@ -128,10 +147,11 @@ internal class DiscoverSectionViewModel(
         } else {
             loadingState.update { Loading }
         }
+
+        return localItems.isNotEmpty()
     }
 
-    private suspend fun loadRemoteData() {
-        val filter = filterState.value
+    private suspend fun loadRemoteData(filter: GlobalFilter) {
         val items = when (filter.mode) {
             Media -> {
                 getDiscoverMediaUseCase.getMedia(

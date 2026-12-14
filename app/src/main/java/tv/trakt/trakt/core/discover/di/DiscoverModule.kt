@@ -102,6 +102,7 @@ internal val discoverModule = module {
             getMoviesUseCase = get(named("defaultAllDiscoverMoviesUseCase")),
             getDiscoverMediaUseCase = get(),
             seasonalThemeUseCase = get(),
+            freshnessLocalSource = get(),
             appLifecycleProvider = get(),
             collapsingManager = get(),
         )
@@ -114,6 +115,7 @@ internal val discoverModule = module {
             getReleasesShowsUseCase = get(named("defaultReleasesShowsUseCase")),
             getReleasesMoviesUseCase = get(named("defaultReleasesMoviesUseCase")),
             getReleasesTypeUseCase = get(),
+            freshnessLocalSource = get(),
             appLifecycleProvider = get(),
         )
     }

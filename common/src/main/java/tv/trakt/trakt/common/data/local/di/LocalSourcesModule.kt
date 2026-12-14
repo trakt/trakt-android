@@ -20,6 +20,7 @@ import tv.trakt.trakt.common.data.local.AllActivityLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedMoviesLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedShowsLocalSource
+import tv.trakt.trakt.common.data.local.DiscoverFreshnessLocalSource
 import tv.trakt.trakt.common.data.local.EpisodeLocalSource
 import tv.trakt.trakt.common.data.local.GettingStartedLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
@@ -84,6 +85,7 @@ private const val ANTICIPATED_RECOMMENDATIONS_PREFERENCES = "anticipated_recomme
 
 val localSourcesModule = module {
     singleOf(::AllActivityLocalSource)
+    singleOf(::DiscoverFreshnessLocalSource)
     singleOf(::EpisodeLocalSource)
     singleOf(::HomeUpNextLocalSource)
     singleOf(::HomeUpcomingLocalSource)
