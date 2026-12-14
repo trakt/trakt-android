@@ -1,30 +1,30 @@
 package tv.trakt.trakt.core.share.panel
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
-import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.toSlugId
 import tv.trakt.trakt.core.share.model.ShareTarget
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.TraktHeader
+import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
@@ -40,41 +40,63 @@ internal fun SharePanelView(
     val enabled = state.url != null
 
     Column(
-        verticalArrangement = spacedBy(12.dp),
+        verticalArrangement = spacedBy(0.dp),
         modifier = modifier.fillMaxWidth(),
     ) {
-        TraktHeader(
-            title = stringResource(R.string.header_share_sheet_share),
-            subtitle = state.target.title,
-        )
+        Column(
+            verticalArrangement = spacedBy(2.dp),
+        ) {
+            Text(
+                text = state.target.title,
+                color = TraktTheme.colors.textPrimary,
+                style = TraktTheme.typography.heading3,
+                maxLines = 1,
+                overflow = Ellipsis,
+                autoSize = TextAutoSize.StepBased(
+                    maxFontSize = TraktTheme.typography.heading3.fontSize,
+                    minFontSize = 20.sp,
+                    stepSize = 2.sp,
+                ),
+            )
+            Text(
+                text = stringResource(R.string.header_share_sheet_share),
+                color = TraktTheme.colors.textSecondary,
+                style = TraktTheme.typography.paragraphSmaller,
+            )
+        }
 
-        Column {
-            ShareRow(
+        Column(
+            verticalArrangement = spacedBy(10.dp),
+            modifier = Modifier.padding(top = 16.dp),
+        ) {
+            ShareButton(
                 icon = R.drawable.ic_whatsapp,
                 text = stringResource(R.string.button_text_share_whatsapp),
                 enabled = enabled,
                 onClick = onWhatsAppClick,
             )
-            ShareRow(
+            ShareButton(
                 icon = R.drawable.ic_telegram,
                 text = stringResource(R.string.button_text_share_telegram),
                 enabled = enabled,
                 onClick = onTelegramClick,
             )
-            ShareRow(
+            ShareSeparator()
+            ShareButton(
                 icon = R.drawable.ic_link,
-                text = stringResource(R.string.button_text_copy_link),
+                text = stringResource(R.string.button_text_media_share_type_link),
                 enabled = enabled,
                 onClick = onCopyLinkClick,
             )
             if (state.target.image != null) {
-                ShareRow(
+                ShareButton(
                     icon = R.drawable.ic_image,
                     text = stringResource(R.string.button_text_media_share_type_image),
                     onClick = onImageClick,
                 )
             }
-            ShareRow(
+            ShareSeparator()
+            ShareButton(
                 icon = R.drawable.ic_share,
                 text = stringResource(R.string.button_text_share_via),
                 enabled = enabled,
@@ -85,38 +107,33 @@ internal fun SharePanelView(
 }
 
 @Composable
-private fun ShareRow(
+private fun ShareSeparator() {
+    Spacer(
+        modifier = Modifier
+            .background(TraktTheme.colors.separator)
+            .fillMaxWidth()
+            .height(1.dp),
+    )
+}
+
+@Composable
+private fun ShareButton(
     @DrawableRes icon: Int,
     text: String,
-    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onClick: () -> Unit = {},
 ) {
-    Row(
-        verticalAlignment = CenterVertically,
-        horizontalArrangement = spacedBy(16.dp),
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .onClick(
-                enabled = enabled,
-                onClick = onClick,
-            ),
-    ) {
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = null,
-            tint = TraktTheme.colors.textPrimary,
-            modifier = Modifier.size(22.dp),
-        )
-        Text(
-            text = text,
-            style = TraktTheme.typography.buttonPrimary,
-            color = TraktTheme.colors.textPrimary,
-            maxLines = 1,
-            overflow = Ellipsis,
-        )
-    }
+    GhostButton(
+        enabled = enabled,
+        text = text,
+        onClick = onClick,
+        icon = painterResource(icon),
+        iconSize = 22.dp,
+        iconSpace = 16.dp,
+        modifier = Modifier.graphicsLayer {
+            translationX = -6.dp.toPx()
+        },
+    )
 }
 
 @PreviewTraktLightDark
