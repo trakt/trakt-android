@@ -1,5 +1,12 @@
 default_platform(:android)
 
+def in_app_update_priority(options)
+  input = (options[:priority] || UI.input("Enter in-app update priority 0-5 (press Enter for 0): ")).to_s.strip
+  priority = input.empty? ? 0 : Integer(input, exception: false)
+  UI.user_error!("In-app update priority must be a whole number from 0 to 5") unless (0..5).cover?(priority)
+  priority
+end
+
 platform :android do
   desc "Distribute Firebase version to me only"
   lane :firebase_distribute_me do
@@ -51,7 +58,9 @@ platform :android do
   end
 
   desc "Upload version to PlayStore Internal Track"
-    lane :playstore_upload_internal do
+    lane :playstore_upload_internal do |options|
+      update_priority = in_app_update_priority(options)
+
       gradle(
         task: "app:bundlePlaystoreRelease"
       )
@@ -60,6 +69,7 @@ platform :android do
         track: "internal",
         aab: "app/build/outputs/bundle/playstoreRelease/app-playstore-release.aab",
         rollout: "1",
+        in_app_update_priority: update_priority,
         skip_upload_apk: true,
         skip_upload_metadata: true,
         skip_upload_images: true,
@@ -83,7 +93,9 @@ platform :android do
   end
 
   desc "Upload to PlayStore Internal Track and promote to Production"
-    lane :playstore_release_all do
+    lane :playstore_release_all do |options|
+      update_priority = in_app_update_priority(options)
+
       gradle(
         task: "app:bundlePlaystoreRelease"
       )
@@ -92,6 +104,7 @@ platform :android do
         track: "internal",
         aab: "app/build/outputs/bundle/playstoreRelease/app-playstore-release.aab",
         rollout: "1",
+        in_app_update_priority: update_priority,
         skip_upload_apk: true,
         skip_upload_metadata: true,
         skip_upload_images: true,

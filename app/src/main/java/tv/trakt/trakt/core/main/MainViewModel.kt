@@ -9,6 +9,7 @@ import com.google.android.play.core.ktx.AppUpdateResult
 import com.google.android.play.core.ktx.requestCompleteUpdate
 import com.google.android.play.core.ktx.requestUpdateFlow
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -115,6 +116,8 @@ internal class MainViewModel(
     private val errorState = MutableStateFlow(initialState.error)
     private val userTiersState = MutableStateFlow(initialState.userTiers)
 
+    private var inAppUpdateJob: Job? = null
+
     private var lastLoadTime: Instant? = null
 
     init {
@@ -200,7 +203,8 @@ internal class MainViewModel(
     }
 
     private fun observeInAppUpdate() {
-        inAppUpdateManager
+        inAppUpdateJob?.cancel()
+        inAppUpdateJob = inAppUpdateManager
             .requestUpdateFlow()
             .debounce(200.milliseconds)
             .catch { error ->
@@ -528,6 +532,10 @@ internal class MainViewModel(
 
     fun clearInAppUpdate() {
         updateState.update { null }
+    }
+
+    fun refreshInAppUpdate() {
+        observeInAppUpdate()
     }
 
     fun clearPaywall() {
