@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,14 +23,16 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Alignment.Companion.TopEnd
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight.Companion.W700
+import androidx.compose.ui.text.font.FontWeight.Companion.W500
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.persistentListOf
 import org.koin.androidx.compose.koinViewModel
@@ -42,19 +43,21 @@ import tv.trakt.trakt.common.model.reactions.MediaReactionsSummary
 import tv.trakt.trakt.core.reactions.media.MediaReactionsView
 import tv.trakt.trakt.core.reactions.media.ui.MediaReactionsBadge
 import tv.trakt.trakt.core.share.panel.LocalOpenShare
+import tv.trakt.trakt.core.share.panel.ShareIconButton
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.AutoDismissButton
-import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 import kotlin.random.Random.Default.nextInt
 
 private val CardShape = RoundedCornerShape(20.dp)
-private val PosterShape = RoundedCornerShape(12.dp)
-private val PosterHeight = 88.dp
-private val ActionHeight = 36.dp
+private val PosterShape = RoundedCornerShape(14.dp)
+private val CardPadding = 7.dp
+private val PosterHeight = 76.dp
+private val PosterShadow = 3.dp
+private val ActionHeight = 30.dp
 
 @Composable
 internal fun WatchlistAddedCard(
@@ -118,12 +121,22 @@ private fun WatchlistAddedCardContent(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .shadow(4.dp, CardShape)
+            .dropShadow(
+                shape = CardShape,
+                shadow = remember {
+                    Shadow(
+                        radius = 1.dp,
+                        color = Color.Black,
+                        spread = 0.75.dp,
+                        alpha = 0.1F,
+                    )
+                },
+            )
             .background(TraktTheme.colors.navigationContainer, CardShape)
             .onEmptyClick()
-            .padding(8.dp),
+            .padding(CardPadding),
     ) {
-        Row(horizontalArrangement = spacedBy(12.dp)) {
+        Row(horizontalArrangement = spacedBy(10.dp)) {
             AsyncImage(
                 model = posterUrl,
                 contentDescription = null,
@@ -131,6 +144,7 @@ private fun WatchlistAddedCardContent(
                 modifier = Modifier
                     .height(PosterHeight)
                     .aspectRatio(VerticalImageAspectRatio)
+                    .shadow(PosterShadow, PosterShape)
                     .clip(PosterShape)
                     .background(TraktTheme.colors.placeholderContainer),
             )
@@ -140,23 +154,23 @@ private fun WatchlistAddedCardContent(
                 modifier = Modifier
                     .weight(1F)
                     .height(PosterHeight)
-                    .padding(top = 4.dp),
+                    .padding(vertical = 2.dp),
             ) {
                 Column(
                     verticalArrangement = spacedBy(2.dp),
-                    modifier = Modifier.padding(end = 40.dp),
+                    modifier = Modifier.padding(end = 42.dp),
                 ) {
                     Text(
-                        text = subtitle,
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.cardSubtitle,
+                        text = title,
+                        color = TraktTheme.colors.textPrimary,
+                        style = TraktTheme.typography.cardTitle.copy(fontWeight = W500),
                         maxLines = 1,
                         overflow = Ellipsis,
                     )
                     Text(
-                        text = title,
-                        color = TraktTheme.colors.textPrimary,
-                        style = TraktTheme.typography.cardTitle.copy(fontWeight = W700),
+                        text = subtitle,
+                        color = TraktTheme.colors.textSecondary,
+                        style = TraktTheme.typography.cardSubtitle.copy(fontSize = 11.sp),
                         maxLines = 1,
                         overflow = Ellipsis,
                     )
@@ -165,27 +179,25 @@ private fun WatchlistAddedCardContent(
                 Row(
                     verticalAlignment = CenterVertically,
                     horizontalArrangement = spacedBy(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(end = 5.dp),
                 ) {
                     PrimaryButton(
-                        text = stringResource(R.string.button_text_share),
-                        textStyle = TraktTheme.typography.buttonTertiary,
-                        icon = painterResource(R.drawable.ic_share),
-                        iconSize = 16.dp,
-                        iconSpace = 6.dp,
-                        height = ActionHeight,
-                        border = BorderStroke(1.dp, TraktTheme.colors.textSecondary),
-                        containerColor = Color.Transparent,
-                        contentColor = TraktTheme.colors.textPrimary,
-                        onClick = onShareClick,
-                    )
-                    reactions()
-                    Spacer(modifier = Modifier.weight(1F))
-                    GhostButton(
                         text = changeListLabel,
                         textStyle = TraktTheme.typography.buttonTertiary,
-                        uppercase = false,
-                        fillWidth = false,
+                        height = ActionHeight,
+                        border = BorderStroke(1.dp, TraktTheme.colors.chipContainer),
+                        containerColor = Color.Transparent,
+                        contentColor = TraktTheme.colors.textPrimary,
                         onClick = onChangeListClick,
+                    )
+                    Box(modifier = Modifier.weight(1F)) {
+                        reactions()
+                    }
+                    ShareIconButton(
+                        size = 21.dp,
+                        onClick = onShareClick,
                     )
                 }
             }
