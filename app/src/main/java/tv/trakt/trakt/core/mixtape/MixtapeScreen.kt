@@ -349,12 +349,26 @@ private fun LazyGridScope.headerItems(
                     .weight(1F),
             )
 
-            if (state.picker.kind == MixtapePicker.Kind.Fits && !state.loading) {
-                Text(
-                    text = stringResource(
+            val note = when (state.picker.kind) {
+                MixtapePicker.Kind.Fits -> {
+                    stringResource(
                         R.string.text_mixtape_fits_count,
                         state.picker.items.size.toString(),
-                    ),
+                    )
+                }
+                MixtapePicker.Kind.Closest -> {
+                    stringResource(R.string.text_mixtape_closest)
+                }
+                MixtapePicker.Kind.Recent,
+                MixtapePicker.Kind.Search,
+                -> {
+                    null
+                }
+            }
+
+            if (note != null && !state.loading) {
+                Text(
+                    text = note,
                     style = TraktTheme.typography.meta.copy(
                         fontWeight = W400,
                         lineHeight = 1.2.em,
@@ -433,7 +447,9 @@ private fun LazyGridScope.pickerItems(
             messageItem(
                 textRes = when (state.picker.kind) {
                     MixtapePicker.Kind.Search -> R.string.text_mixtape_no_search_results
-                    MixtapePicker.Kind.Fits -> R.string.text_mixtape_no_fits
+                    MixtapePicker.Kind.Fits,
+                    MixtapePicker.Kind.Closest,
+                    -> R.string.text_mixtape_no_fits
                     MixtapePicker.Kind.Recent -> R.string.text_mixtape_empty_history
                 },
             )
@@ -647,6 +663,9 @@ private fun MixtapePicker.Kind.headerRes(type: MediaType): Int {
         }
         MixtapePicker.Kind.Fits -> {
             R.string.header_mixtape_fits
+        }
+        MixtapePicker.Kind.Closest -> {
+            R.string.header_mixtape_closest
         }
         MixtapePicker.Kind.Recent -> {
             when (type) {

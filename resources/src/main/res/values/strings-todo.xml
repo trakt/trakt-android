@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="button_text_ok">OK</string>
+  <string name="header_mixtape_closest">Closest in your history</string>
   <string name="label_minutes_short">%dm</string>
   <string name="label_rating_source_imdb">IMDb</string>
   <string name="label_rating_source_rotten_tomatoes">Rotten Tomatoes</string>
@@ -10,6 +11,7 @@
   <string name="tag_text_user_tier_pro">Pro</string>
   <string name="tag_text_user_tier_veteran">Veteran</string>
   <string name="text_error_code">Code: %s</string>
+  <string name="text_mixtape_closest">A looser match than usual</string>
   <string name="text_no_internet_connection">No internet connection</string>
   <string name="text_player_source_url">Source URL: %s</string>
   <string name="text_today_date_range">%1$s - %2$s</string>

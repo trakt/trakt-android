@@ -7,6 +7,9 @@ import tv.trakt.trakt.common.model.mixtape.Mixtape.Fit
 import tv.trakt.trakt.common.model.mixtape.MixtapeVectors
 import kotlin.math.sqrt
 
+private const val MAX_CLOSEST = 6
+private const val LOWEST_SCORE = -1.0
+
 internal class ScoreMixtapeFitsUseCase {
     /**
      * Returns null while a pick has no vector yet, so callers can tell "not scorable" from "no fits".
@@ -29,6 +32,17 @@ internal class ScoreMixtapeFitsUseCase {
                 Fit(id = id, score = score, item = null).takeIf { score >= vectors.cutoff }
             }
             .sortedByDescending { it.score }
+            .toImmutableList()
+    }
+
+    fun findClosest(
+        picks: List<TraktId>,
+        candidates: Collection<TraktId>,
+        vectors: MixtapeVectors,
+    ): ImmutableList<Fit> {
+        return scoreLocalFits(picks, candidates, vectors.copy(cutoff = LOWEST_SCORE))
+            .orEmpty()
+            .take(MAX_CLOSEST)
             .toImmutableList()
     }
 
