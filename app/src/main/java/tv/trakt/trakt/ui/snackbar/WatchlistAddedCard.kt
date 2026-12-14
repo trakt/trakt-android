@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalCoilApi::class)
+
 package tv.trakt.trakt.ui.snackbar
 
 import androidx.compose.foundation.BorderStroke
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -27,18 +30,24 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W500
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.ColorImage
+import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImage
-import kotlinx.collections.immutable.persistentListOf
+import coil3.compose.AsyncImagePreviewHandler
+import coil3.compose.LocalAsyncImagePreviewHandler
+import kotlinx.collections.immutable.toImmutableList
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onEmptyClick
+import tv.trakt.trakt.common.model.reactions.MediaReaction
 import tv.trakt.trakt.common.model.reactions.MediaReactionsSummary
 import tv.trakt.trakt.core.reactions.media.MediaReactionsView
 import tv.trakt.trakt.core.reactions.media.ui.MediaReactionsBadge
@@ -214,10 +223,65 @@ private fun WatchlistAddedCardContent(
     }
 }
 
+@Composable
+private fun PreviewContainer(content: @Composable () -> Unit) {
+    TraktThemePreview {
+        val previewHandler = AsyncImagePreviewHandler {
+            ColorImage(Color.Blue.toArgb())
+        }
+        CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
+            content()
+        }
+    }
+}
+
+@Composable
+private fun PreviewReactions(reactions: List<MediaReaction> = emptyList()) {
+    MediaReactionsBadge(
+        summary = MediaReactionsSummary(),
+        userReactions = reactions.toImmutableList(),
+        compact = true,
+    )
+}
+
 @PreviewTraktLightDark
 @Composable
-private fun Preview() {
-    TraktThemePreview {
+private fun PosterPreview() {
+    PreviewContainer {
+        WatchlistAddedCardContent(
+            title = "Dune: Part Two",
+            subtitle = stringResource(R.string.action_toast_added_to_watchlist_generic),
+            posterUrl = "",
+            changeListLabel = stringResource(R.string.action_toast_action_change_list),
+            timerRunning = false,
+            timerKey = 0,
+            modifier = Modifier.padding(16.dp),
+            reactions = { PreviewReactions() },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun ReactedPreview() {
+    PreviewContainer {
+        WatchlistAddedCardContent(
+            title = "Severance",
+            subtitle = stringResource(R.string.action_toast_added_to_watchlist_generic),
+            posterUrl = "",
+            changeListLabel = stringResource(R.string.action_toast_action_change_list),
+            timerRunning = true,
+            timerKey = 0,
+            modifier = Modifier.padding(16.dp),
+            reactions = { PreviewReactions(listOf(MediaReaction.Fire)) },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PlaceholderPreview() {
+    PreviewContainer {
         WatchlistAddedCardContent(
             title = "The Lord of the Rings: The Fellowship of the Ring",
             subtitle = stringResource(R.string.action_toast_added_to_watchlist_generic),
@@ -226,13 +290,7 @@ private fun Preview() {
             timerRunning = false,
             timerKey = 0,
             modifier = Modifier.padding(16.dp),
-            reactions = {
-                MediaReactionsBadge(
-                    summary = MediaReactionsSummary(),
-                    userReactions = persistentListOf(),
-                    compact = true,
-                )
-            },
+            reactions = { PreviewReactions() },
         )
     }
 }

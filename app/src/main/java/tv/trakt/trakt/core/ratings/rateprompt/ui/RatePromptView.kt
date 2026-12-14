@@ -57,7 +57,7 @@ import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -94,7 +94,7 @@ private val viewPadding = 7.dp
 private val imageShape = RoundedCornerShape(14.dp)
 private val imageHeight = 76.dp
 private val imageShadow = 3.dp
-private val ratingItemsSpace = 10.dp
+private val ratingItemsSpace = 8.dp
 
 @Composable
 internal fun RatePromptView(
@@ -287,7 +287,8 @@ private fun ExpandedView(
                         UserRatingBar(
                             key = key,
                             size = 22.dp,
-                            spacing = 5.dp,
+                            spacing = 4.dp,
+                            itemsSpacing = ratingItemsSpace,
                             textSpacing = 42.dp,
                             rating = rating,
                             favorite = favorite,
@@ -398,9 +399,8 @@ private fun ImageViewPlaceholder(
     }
 }
 
-@PreviewTraktLightDark
 @Composable
-private fun Preview() {
+private fun PreviewContainer(content: @Composable () -> Unit) {
     TraktThemePreview {
         val previewHandler = AsyncImagePreviewHandler {
             ColorImage(Color.Blue.toArgb())
@@ -417,32 +417,104 @@ private fun Preview() {
                             shape = viewShape,
                         ),
                 ) {
-                    ExpandedView(
-                        key = null,
-                        image = "",
-                        title = "Lord of the Rings: The Fellowship of the Ring",
-                        rating = 7,
-                        favorite = true,
-                        favoriteVisible = true,
-                        favoriteLoading = false,
-                        dismissing = null,
-                        subtitle = "How did you like it?",
-                        modifier = Modifier.padding(viewPadding),
-                        reactions = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                RatingSeparator(
-                                    modifier = Modifier.padding(end = ratingItemsSpace),
-                                )
-                                MediaReactionsBadge(
-                                    summary = MediaReactionsSummary(),
-                                    userReactions = persistentListOf(MediaReaction.Fire),
-                                    compact = true,
-                                )
-                            }
-                        },
-                    )
+                    content()
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun PreviewReactions(reactions: List<MediaReaction> = emptyList()) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        RatingSeparator(
+            modifier = Modifier.padding(end = ratingItemsSpace),
+        )
+        MediaReactionsBadge(
+            summary = MediaReactionsSummary(),
+            userReactions = reactions.toImmutableList(),
+            compact = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun RatedMoviePreview() {
+    PreviewContainer {
+        ExpandedView(
+            key = null,
+            image = "",
+            title = "Lord of the Rings: The Fellowship of the Ring",
+            rating = 7,
+            favorite = true,
+            favoriteVisible = true,
+            favoriteLoading = false,
+            dismissing = null,
+            subtitle = "How did you like it?",
+            modifier = Modifier.padding(viewPadding),
+            reactions = { PreviewReactions(listOf(MediaReaction.Fire)) },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun UnratedShowPreview() {
+    PreviewContainer {
+        ExpandedView(
+            key = null,
+            image = "",
+            title = "Severance",
+            rating = null,
+            favorite = false,
+            favoriteVisible = false,
+            favoriteLoading = false,
+            dismissing = null,
+            subtitle = "How did you like it?",
+            modifier = Modifier.padding(viewPadding),
+            reactions = { PreviewReactions() },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SharePromptPreview() {
+    PreviewContainer {
+        ExpandedView(
+            key = null,
+            image = "",
+            title = "Dune: Part Two",
+            rating = 9,
+            favorite = false,
+            favoriteVisible = true,
+            favoriteLoading = false,
+            dismissing = Instant.EPOCH,
+            dismissPaused = true,
+            subtitle = "Who should see it next?",
+            modifier = Modifier.padding(viewPadding),
+            reactions = { PreviewReactions(listOf(MediaReaction.Fire)) },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PlaceholderLoadingPreview() {
+    PreviewContainer {
+        ExpandedView(
+            key = null,
+            image = null,
+            title = "Everything Everywhere All at Once: The Extended Director's Cut",
+            rating = 4,
+            favorite = false,
+            favoriteVisible = true,
+            favoriteLoading = true,
+            dismissing = null,
+            subtitle = "How did you like it?",
+            modifier = Modifier.padding(viewPadding),
+            reactions = { PreviewReactions() },
+        )
     }
 }

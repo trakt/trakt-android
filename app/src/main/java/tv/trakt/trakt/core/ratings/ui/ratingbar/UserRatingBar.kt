@@ -79,6 +79,7 @@ internal fun UserRatingBar(
     favoriteLoading: Boolean = false,
     size: Dp = 23.dp,
     spacing: Dp = 8.dp,
+    itemsSpacing: Dp = ItemsSpacing,
     textSpacing: Dp = 44.dp,
     topPadding: Dp = RatingBarTopPadding,
     separatorVisible: Boolean = false,
@@ -185,8 +186,8 @@ internal fun UserRatingBar(
 
     // Shifts the drag label left so it stays centered over the stars, not the whole row.
     val favoriteOffset = when {
-        showSeparator -> (ItemsSpacing * 2 + RatingSeparatorWidth + size) / 2
-        else -> (ItemsSpacing + size) / 2
+        showSeparator -> (itemsSpacing * 2 + RatingSeparatorWidth + size) / 2
+        else -> (itemsSpacing + size) / 2
     }
 
     Box(
@@ -222,7 +223,7 @@ internal fun UserRatingBar(
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = spacedBy(ItemsSpacing, CenterHorizontally),
+            horizontalArrangement = spacedBy(itemsSpacing, CenterHorizontally),
         ) {
             Box {
                 Row(
