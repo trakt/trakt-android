@@ -14,6 +14,7 @@ import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
@@ -125,6 +126,7 @@ private fun WidgetBody(
                     WidgetBackground.None -> WidgetTheme.colors.backgroundNone
                 },
             )
+            .appWidgetBackground()
             .cornerRadius(android.R.dimen.system_app_widget_background_radius)
             .clickable(actionStartActivity(MainActivity::class.java)),
     ) {

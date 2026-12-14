@@ -16,6 +16,7 @@ import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
+import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.provideContent
@@ -117,6 +118,7 @@ private fun WidgetBody(
                         WidgetBackground.None -> WidgetTheme.colors.backgroundNone
                     },
                 )
+                .appWidgetBackground()
                 .cornerRadius(android.R.dimen.system_app_widget_background_radius)
                 .padding(horizontal = WidgetDimensions.spacingLarge),
         ) {

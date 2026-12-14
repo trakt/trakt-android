@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:tools="http://schemas.android.com/tools"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
   android:configure="tv.trakt.trakt.widgets.configuration.WidgetConfigurationActivity"
   android:description="@string/text_cta_up_next_media"
   android:initialLayout="@layout/glance_default_loading_layout"
@@ -14,5 +15,7 @@
   android:updatePeriodMillis="1800000"
   android:widgetCategory="home_screen"
   android:widgetFeatures="reconfigurable|configuration_optional"
+  app:widgetSize="small|wideSmall|medium|large"
+  app:widgetStyle="colorful"
   tools:targetApi="31"
   />
