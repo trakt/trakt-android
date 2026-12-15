@@ -40,6 +40,7 @@ import tv.trakt.trakt.ui.components.EpisodeProgressBar
 import tv.trakt.trakt.ui.components.chips.EpisodeStatusChip
 import tv.trakt.trakt.ui.components.mediacards.HorizontalMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
+import kotlin.math.ceil
 
 @Composable
 internal fun HomeUpNextShowView(
@@ -77,6 +78,10 @@ internal fun HomeUpNextShowView(
                     item.progress.remainingPercent
                 }
 
+                val remainingMinutesString = rememberDurationFormat(
+                    item.progress.remainingMinutes?.roundUpToHoursInDays(),
+                )
+
                 Column(
                     verticalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
@@ -98,10 +103,10 @@ internal fun HomeUpNextShowView(
 
                     EpisodeProgressBar(
                         startText = rememberDurationFormat(runtime),
-                        endText = stringResource(
-                            R.string.tag_text_remaining_episodes,
-                            remainingEpisodes,
-                        ),
+                        endText = listOfNotNull(
+                            stringResource(R.string.tag_text_remaining_episodes, remainingEpisodes),
+                            remainingMinutesString.takeIf { item.progress.remainingMinutes != null },
+                        ).joinToString(" • "),
                         progress = remainingPercent,
                         containerColor = TraktTheme.colors.upNextChipContainer.copy(alpha = 0.66F),
                         modifier = Modifier
@@ -169,6 +174,13 @@ internal fun HomeUpNextShowView(
         },
         modifier = modifier,
     )
+}
+
+private const val MINUTES_IN_DAY = 24 * 60
+
+private fun Long.roundUpToHoursInDays(): Long {
+    if (this < MINUTES_IN_DAY) return this
+    return ceil(this / 60.0).toLong() * 60
 }
 
 @PreviewTraktLightDark
