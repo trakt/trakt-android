@@ -18,6 +18,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
+import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.currentState
@@ -36,7 +37,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import tv.trakt.trakt.MainActivity
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.theme.HorizontalImageAspectRatio
 import tv.trakt.trakt.widgets.WidgetIntentTarget
 import tv.trakt.trakt.widgets.data.widgetAppearance
 import tv.trakt.trakt.widgets.model.WidgetAppearance
@@ -51,13 +51,8 @@ import androidx.glance.appwidget.action.actionStartActivity as actionStartActivi
 
 private const val ITEMS_PER_ROW = 2
 
-private const val MIN_ROW_COUNT = 1
-private const val MAX_ROW_COUNT = 3
-internal const val MAX_ITEM_COUNT = MAX_ROW_COUNT * ITEMS_PER_ROW
-
-private val HEADER_HEIGHT = 22.dp
-
-private val CARD_FOOTER_HEIGHT = 35.dp
+/** Every card bitmap rides in one RemoteViews payload, so the scrollable list is capped. */
+internal const val MAX_ITEM_COUNT = 10
 
 private val CONTENT_PADDING_TOP = WidgetDimensions.spacingRegular - 2.dp
 private val CONTENT_PADDING_BOTTOM = WidgetDimensions.spacingRegular + 1.dp
@@ -107,13 +102,7 @@ private fun WidgetBody(
 ) {
     val context = LocalContext.current
 
-    val size = LocalSize.current
-    val cardWidth = getCardWidth(widgetWidth = size.width)
-    val itemCount = getRowCount(
-        widgetHeight = size.height,
-        cardWidth = cardWidth,
-        titleVisible = appearance.titleVisible,
-    ) * ITEMS_PER_ROW
+    val cardWidth = getCardWidth(widgetWidth = LocalSize.current.width)
 
     Column(
         modifier = GlanceModifier
@@ -121,6 +110,7 @@ private fun WidgetBody(
     ) {
         Column(
             modifier = GlanceModifier
+                .fillMaxSize()
                 .background(
                     when (appearance.background) {
                         WidgetBackground.Solid -> WidgetTheme.colors.backgroundPrimary
@@ -131,10 +121,7 @@ private fun WidgetBody(
                 .appWidgetBackground()
                 .cornerRadius(android.R.dimen.system_app_widget_background_radius)
                 .padding(horizontal = WidgetDimensions.spacingLarge)
-                .padding(
-                    top = CONTENT_PADDING_TOP,
-                    bottom = CONTENT_PADDING_BOTTOM,
-                ),
+                .padding(top = CONTENT_PADDING_TOP),
         ) {
             if (appearance.titleVisible) {
                 HeaderView(
@@ -169,8 +156,8 @@ private fun WidgetBody(
                 }
 
                 else -> {
-                    ItemsGridView(
-                        items = state.items.take(itemCount),
+                    ItemsListView(
+                        items = state.items,
                         cardWidth = cardWidth,
                     )
                 }
@@ -212,21 +199,31 @@ private fun HeaderView(modifier: GlanceModifier = GlanceModifier) {
 }
 
 // Glance has no arrangement spacing, so the gaps between rows come from `Spacer`.
+// Glance LazyColumn has no overscrollEffect parameter.
+@Suppress("MissingOverscrollEffect")
 @Composable
-private fun ItemsGridView(
+private fun ItemsListView(
     items: List<ContinueWatchingWidgetItem>,
     cardWidth: Dp,
 ) {
-    Column(modifier = GlanceModifier.fillMaxWidth()) {
+    LazyColumn(modifier = GlanceModifier.fillMaxSize()) {
         items.chunked(ITEMS_PER_ROW).forEachIndexed { index, rowItems ->
-            if (index > 0) {
-                Spacer(modifier = GlanceModifier.height(WidgetDimensions.spacingRegular))
-            }
+            item {
+                Column(modifier = GlanceModifier.fillMaxWidth()) {
+                    if (index > 0) {
+                        Spacer(modifier = GlanceModifier.height(WidgetDimensions.spacingRegular))
+                    }
 
-            ItemsRowView(
-                items = rowItems,
-                cardWidth = cardWidth,
-            )
+                    ItemsRowView(
+                        items = rowItems,
+                        cardWidth = cardWidth,
+                    )
+                }
+            }
+        }
+
+        item {
+            Spacer(modifier = GlanceModifier.height(CONTENT_PADDING_BOTTOM))
         }
     }
 }
@@ -258,31 +255,6 @@ private fun ItemsRowView(
             }
         }
     }
-}
-
-private fun getRowCount(
-    widgetHeight: Dp,
-    cardWidth: Dp,
-    titleVisible: Boolean,
-): Int {
-    // A hidden title gives its row height back to the cards.
-    val header = when {
-        titleVisible -> HEADER_HEIGHT + WidgetDimensions.spacingRegular
-        else -> 0.dp
-    }
-    val chrome = CONTENT_PADDING_TOP + CONTENT_PADDING_BOTTOM + header
-    val rowHeight = cardWidth / HorizontalImageAspectRatio +
-        WidgetDimensions.spacingSmall + CARD_FOOTER_HEIGHT
-
-    if (rowHeight <= 0.dp) {
-        return MIN_ROW_COUNT
-    }
-
-    // Every row past the first also costs a gap, so both sides gain one to cancel it out.
-    val available = widgetHeight - chrome + WidgetDimensions.spacingRegular
-    val fits = available / (rowHeight + WidgetDimensions.spacingRegular)
-
-    return fits.toInt().coerceIn(MIN_ROW_COUNT, MAX_ROW_COUNT)
 }
 
 private fun getCardWidth(widgetWidth: Dp): Dp {
