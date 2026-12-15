@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
@@ -81,8 +82,9 @@ internal fun ShowDetailsHeader(
             )
         },
         details = {
+            val genres = remember { show.genres.take(2).toImmutableList() }
             DetailsHeaderMeta(
-                genres = show.genres,
+                genres = genres,
                 date = {
                     DetailsHeaderDate(
                         text = when {
