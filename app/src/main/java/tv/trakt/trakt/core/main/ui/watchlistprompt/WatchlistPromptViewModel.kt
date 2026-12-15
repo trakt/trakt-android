@@ -1,4 +1,4 @@
-package tv.trakt.trakt.ui.snackbar
+package tv.trakt.trakt.core.main.ui.watchlistprompt
 
 import androidx.lifecycle.ViewModel
 import tv.trakt.trakt.common.firebase.analytics.Analytics

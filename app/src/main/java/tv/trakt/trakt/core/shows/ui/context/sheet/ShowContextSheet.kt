@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalSnackbarState
+import tv.trakt.trakt.LocalWatchlistPromptState
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Show
@@ -36,7 +37,6 @@ import tv.trakt.trakt.core.shows.ui.context.ShowContextView
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
-import tv.trakt.trakt.ui.snackbar.showWatchlistAdded
 import kotlin.random.Random.Default.nextInt
 
 @Composable
@@ -60,6 +60,7 @@ internal fun ShowContextSheet(
 
     if (show != null) {
         val localSnack = LocalSnackbarState.current
+        val watchlistPrompt = LocalWatchlistPromptState.current
         val startMixtape = LocalStartMixtape.current
         val localRes = LocalResources.current
 
@@ -92,8 +93,7 @@ internal fun ShowContextSheet(
                         message = null,
                     )
                     sheetScope.launch {
-                        localSnack.showWatchlistAdded(
-                            resources = localRes,
+                        watchlistPrompt.show(
                             show = show,
                             onChangeList = { listsTarget = ManageListsTarget.ShowTarget(show) },
                         )

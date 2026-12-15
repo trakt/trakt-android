@@ -131,22 +131,11 @@ internal fun MainSnackbarHost(
                             .padding(horizontal = 16.dp)
                             .align(Alignment.BottomCenter),
                     ) {
-                        when (val visuals = data.visuals) {
-                            is WatchlistAddedVisuals -> {
-                                WatchlistAddedCard(
-                                    visuals = visuals,
-                                    onChangeListClick = data::performAction,
-                                    onDismiss = data::dismiss,
-                                )
-                            }
-                            else -> {
-                                MainSnackbar(
-                                    message = visuals.message,
-                                    actionLabel = visuals.actionLabel,
-                                    onActionClick = data::performAction,
-                                )
-                            }
-                        }
+                        MainSnackbar(
+                            message = data.visuals.message,
+                            actionLabel = data.visuals.actionLabel,
+                            onActionClick = data::performAction,
+                        )
                     }
                 }
             }

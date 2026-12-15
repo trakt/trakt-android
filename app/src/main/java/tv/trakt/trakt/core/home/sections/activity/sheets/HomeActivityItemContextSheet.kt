@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalSnackbarState
+import tv.trakt.trakt.LocalWatchlistPromptState
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.model.activity.HomeActivityItem
 import tv.trakt.trakt.common.model.activity.HomeActivityItem.EpisodeItem
@@ -35,7 +36,6 @@ import tv.trakt.trakt.core.share.panel.episodeShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
-import tv.trakt.trakt.ui.snackbar.showWatchlistAdded
 import kotlin.random.Random.Default.nextInt
 
 @Composable
@@ -50,6 +50,7 @@ internal fun HomeActivityItemSheet(
     onDismiss: () -> Unit,
 ) {
     val localSnack = LocalSnackbarState.current
+    val watchlistPrompt = LocalWatchlistPromptState.current
     val localRes = LocalResources.current
 
     val sheetScope = rememberCoroutineScope()
@@ -96,8 +97,7 @@ internal fun HomeActivityItemSheet(
                             }
                         val movie = (sheetItem as? HomeActivityItem.MovieItem)?.movie ?: return@run
                         launch {
-                            localSnack.showWatchlistAdded(
-                                resources = localRes,
+                            watchlistPrompt.show(
                                 movie = movie,
                                 onChangeList = { listsTarget = ManageListsTarget.MovieTarget(movie) },
                             )

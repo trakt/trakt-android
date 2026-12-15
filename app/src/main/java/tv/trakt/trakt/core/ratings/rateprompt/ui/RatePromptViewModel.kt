@@ -222,7 +222,7 @@ internal class RatePromptViewModel(
         )
     }
 
-    fun onReactionToggle() {
+    fun onInteraction() {
         ratePromptManager.onUserInteraction(media)
         dismissingState.update { nowUtcInstant() }
     }

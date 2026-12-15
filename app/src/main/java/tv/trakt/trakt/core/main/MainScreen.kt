@@ -39,6 +39,7 @@ import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.LocalRatePromptWatchedSince
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.LocalStartAuthorization
+import tv.trakt.trakt.LocalWatchlistPromptState
 import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.GettingStartedStep
 import tv.trakt.trakt.common.model.MediaType
@@ -98,7 +99,6 @@ import tv.trakt.trakt.core.welcome.WelcomeScreen
 import tv.trakt.trakt.core.welcome.onboarding.OnboardingScreen
 import tv.trakt.trakt.ui.components.seasonal.SeasonalDecor
 import tv.trakt.trakt.ui.snackbar.MainSnackbarHost
-import tv.trakt.trakt.ui.snackbar.WatchlistAddedVisuals
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
 
@@ -291,13 +291,14 @@ private fun MainScreenContent(
     onDismissCheckIn: () -> Unit = {},
 ) {
     val localSnackbar = LocalSnackbarState.current
+    val watchlistPrompt = LocalWatchlistPromptState.current.currentPrompt
     val localBottomBarVisibility = LocalBottomBarVisibility.current
     val startAuthorization = LocalStartAuthorization.current
     var gettingStartedSheetVisible by remember { mutableStateOf(false) }
 
     val ratePromptMedia = visibleRatePromptMedia(
         ratePrompt = state.ratePrompt,
-        isWatchlistCardShown = localSnackbar.currentSnackbarData?.visuals is WatchlistAddedVisuals,
+        isWatchlistCardShown = watchlistPrompt != null,
     )
 
     val gettingStartedHeader = remember(state.user, gettingStartedState) {
@@ -354,6 +355,7 @@ private fun MainScreenContent(
                             gettingStartedSheetVisible = gettingStartedSheetVisible,
                             searchState = searchState,
                             ratePromptMedia = ratePromptMedia,
+                            watchlistPrompt = watchlistPrompt,
                             currentDestination = currentDestination,
                             modifier = Modifier.align(BottomCenter),
                             onGettingStartedSheetDismiss = { gettingStartedSheetVisible = false },
@@ -392,7 +394,7 @@ private fun MainScreenContent(
                         MainSnackbarHost(
                             snackbarHostState = localSnackbar,
                             checkInVisible = state.checkIn?.isActive() == true,
-                            ratePromptVisible = ratePromptMedia.isNotEmpty(),
+                            ratePromptVisible = ratePromptMedia.isNotEmpty() || watchlistPrompt != null,
                             offlineVisible = offlineState.offline,
                         )
 

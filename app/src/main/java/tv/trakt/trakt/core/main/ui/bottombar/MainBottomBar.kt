@@ -43,6 +43,8 @@ import tv.trakt.trakt.core.main.ui.menubar.menuBarSideInset
 import tv.trakt.trakt.core.main.ui.offline.MainOfflineView
 import tv.trakt.trakt.core.main.ui.offline.OfflineState
 import tv.trakt.trakt.core.main.ui.rateprompt.MainRatePromptView
+import tv.trakt.trakt.core.main.ui.watchlistprompt.MainWatchlistPromptView
+import tv.trakt.trakt.core.main.ui.watchlistprompt.WatchlistPrompt
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -59,6 +61,7 @@ internal fun MainBottomBar(
     gettingStartedSheetVisible: Boolean,
     searchState: MainSearchStateHolder,
     ratePromptMedia: List<RatePromptMedia>,
+    watchlistPrompt: WatchlistPrompt?,
     currentDestination: NavDestination?,
     modifier: Modifier = Modifier,
     onGettingStartedSheetDismiss: () -> Unit = {},
@@ -102,6 +105,10 @@ internal fun MainBottomBar(
             MainRatePromptView(
                 ratePromptMedia = ratePromptMedia,
                 onMediaClick = onRatePromptMediaClick,
+            )
+
+            MainWatchlistPromptView(
+                prompt = watchlistPrompt,
             )
 
             GettingStartedTracker(
@@ -158,6 +165,7 @@ private fun Preview() {
             gettingStartedSheetVisible = false,
             searchState = MainSearchStateHolder(),
             ratePromptMedia = emptyList(),
+            watchlistPrompt = null,
             currentDestination = null,
         )
     }

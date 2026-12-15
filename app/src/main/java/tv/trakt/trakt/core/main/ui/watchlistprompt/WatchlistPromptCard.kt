@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalCoilApi::class)
 
-package tv.trakt.trakt.ui.snackbar
+package tv.trakt.trakt.core.main.ui.watchlistprompt
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -18,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -69,44 +68,42 @@ private val PosterShadow = 3.dp
 private val ActionHeight = 30.dp
 
 @Composable
-internal fun WatchlistAddedCard(
-    visuals: WatchlistAddedVisuals,
-    onChangeListClick: () -> Unit,
-    onDismiss: () -> Unit,
+internal fun WatchlistPromptCard(
+    prompt: WatchlistPrompt,
     modifier: Modifier = Modifier,
 ) {
-    val viewModelKey = remember(visuals) { nextInt().toString() }
+    val viewModelKey = remember(prompt) { nextInt().toString() }
     koinViewModel<WatchlistPromptViewModel>(
         key = "prompt-$viewModelKey",
-        parameters = { parametersOf(visuals.shareTarget) },
+        parameters = { parametersOf(prompt.shareTarget) },
     )
 
     val openShare = LocalOpenShare.current
     var reactionsActive by remember { mutableStateOf(false) }
-    var reactionsCount by remember { mutableIntStateOf(0) }
+    var interacted by remember { mutableStateOf(false) }
 
-    WatchlistAddedCardContent(
-        title = visuals.shareTarget.title,
-        subtitle = visuals.message,
-        posterUrl = visuals.posterUrl,
-        changeListLabel = visuals.actionLabel,
-        timerRunning = !reactionsActive,
-        timerKey = reactionsCount,
+    WatchlistPromptCardContent(
+        title = prompt.shareTarget.title,
+        posterUrl = prompt.posterUrl,
+        timerRunning = !interacted && !reactionsActive,
         onShareClick = {
-            onDismiss()
-            openShare(visuals.shareTarget)
+            interacted = true
+            openShare(prompt.shareTarget)
         },
-        onChangeListClick = onChangeListClick,
-        onDismiss = onDismiss,
+        onChangeListClick = {
+            interacted = true
+            prompt.onChangeList()
+        },
+        onDismiss = prompt::dismiss,
         modifier = modifier,
         reactions = {
             MediaReactionsView(
                 viewModel = koinViewModel(
                     key = "reactions-$viewModelKey",
-                    parameters = { parametersOf(visuals.reactionsTarget, WATCHLIST_PROMPT_SOURCE) },
+                    parameters = { parametersOf(prompt.reactionsTarget, WATCHLIST_PROMPT_SOURCE) },
                 ),
                 compact = true,
-                onReactionToggle = { reactionsCount++ },
+                onReactionToggle = { interacted = true },
                 onActiveChange = { reactionsActive = it },
             )
         },
@@ -114,13 +111,10 @@ internal fun WatchlistAddedCard(
 }
 
 @Composable
-private fun WatchlistAddedCardContent(
+private fun WatchlistPromptCardContent(
     title: String,
-    subtitle: String,
     posterUrl: String?,
-    changeListLabel: String,
     timerRunning: Boolean,
-    timerKey: Int,
     modifier: Modifier = Modifier,
     onShareClick: () -> Unit = {},
     onChangeListClick: () -> Unit = {},
@@ -177,7 +171,7 @@ private fun WatchlistAddedCardContent(
                         overflow = Ellipsis,
                     )
                     Text(
-                        text = subtitle,
+                        text = stringResource(R.string.action_toast_added_to_watchlist_generic),
                         color = TraktTheme.colors.textSecondary,
                         style = TraktTheme.typography.cardSubtitle.copy(fontSize = 11.sp),
                         maxLines = 1,
@@ -193,7 +187,7 @@ private fun WatchlistAddedCardContent(
                         .padding(end = 5.dp),
                 ) {
                     PrimaryButton(
-                        text = changeListLabel,
+                        text = stringResource(R.string.action_toast_action_change_list),
                         textStyle = TraktTheme.typography.buttonTertiary,
                         height = ActionHeight,
                         border = BorderStroke(1.dp, TraktTheme.colors.chipContainer),
@@ -214,7 +208,6 @@ private fun WatchlistAddedCardContent(
 
         AutoDismissButton(
             running = timerRunning,
-            restartKey = timerKey,
             onDismiss = onDismiss,
             modifier = Modifier
                 .align(TopEnd)
@@ -248,13 +241,10 @@ private fun PreviewReactions(reactions: List<MediaReaction> = emptyList()) {
 @Composable
 private fun PosterPreview() {
     PreviewContainer {
-        WatchlistAddedCardContent(
+        WatchlistPromptCardContent(
             title = "Dune: Part Two",
-            subtitle = stringResource(R.string.action_toast_added_to_watchlist_generic),
             posterUrl = "",
-            changeListLabel = stringResource(R.string.action_toast_action_change_list),
             timerRunning = false,
-            timerKey = 0,
             modifier = Modifier.padding(16.dp),
             reactions = { PreviewReactions() },
         )
@@ -265,13 +255,10 @@ private fun PosterPreview() {
 @Composable
 private fun ReactedPreview() {
     PreviewContainer {
-        WatchlistAddedCardContent(
+        WatchlistPromptCardContent(
             title = "Severance",
-            subtitle = stringResource(R.string.action_toast_added_to_watchlist_generic),
             posterUrl = "",
-            changeListLabel = stringResource(R.string.action_toast_action_change_list),
             timerRunning = true,
-            timerKey = 0,
             modifier = Modifier.padding(16.dp),
             reactions = { PreviewReactions(listOf(MediaReaction.Fire)) },
         )
@@ -282,13 +269,10 @@ private fun ReactedPreview() {
 @Composable
 private fun PlaceholderPreview() {
     PreviewContainer {
-        WatchlistAddedCardContent(
+        WatchlistPromptCardContent(
             title = "The Lord of the Rings: The Fellowship of the Ring",
-            subtitle = stringResource(R.string.action_toast_added_to_watchlist_generic),
             posterUrl = null,
-            changeListLabel = stringResource(R.string.action_toast_action_change_list),
             timerRunning = false,
-            timerKey = 0,
             modifier = Modifier.padding(16.dp),
             reactions = { PreviewReactions() },
         )

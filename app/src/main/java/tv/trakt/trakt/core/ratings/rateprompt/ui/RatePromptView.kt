@@ -153,6 +153,7 @@ internal fun RatePromptView(
             dismissPaused = reactionsActive,
             onMediaClick = onMediaClick,
             onShareClick = {
+                viewModel.onInteraction()
                 openShare(
                     when (media) {
                         is MovieMedia -> media.movie.toShareTarget(WATCHED_PROMPT_SOURCE)
@@ -180,7 +181,7 @@ internal fun RatePromptView(
                 MediaReactionsView(
                     viewModel = reactionsViewModel,
                     compact = true,
-                    onReactionToggle = { viewModel.onReactionToggle() },
+                    onReactionToggle = { viewModel.onInteraction() },
                     onActiveChange = { reactionsActive = it },
                     leading = {
                         RatingSeparator(
