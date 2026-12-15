@@ -407,6 +407,7 @@ private fun HomeScreenContent(
                         onListClick = onListClick,
                         onMoreClick = onMoreRecommendedClick,
                         onEmptyClick = onShowsClick,
+                        onVipClick = { onVipClick(VipUpsellSource.RecommendationReasons) },
                     )
                 }
             }

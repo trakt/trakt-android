@@ -45,6 +45,8 @@ internal fun WhyThisView(
     title: String,
     state: WhyThisState,
     modifier: Modifier = Modifier,
+    onVipClick: () -> Unit = {},
+    onVipSeen: () -> Unit = {},
 ) {
     Column(
         verticalArrangement = spacedBy(24.dp),
@@ -71,7 +73,7 @@ internal fun WhyThisView(
             )
         } else if (state.sources.isEmpty() && state.people.isEmpty()) {
             Text(
-                text = stringResource(R.string.list_placeholder_empty),
+                text = stringResource(R.string.text_recommendation_no_reasons),
                 style = TraktTheme.typography.paragraphSmall,
                 color = TraktTheme.colors.textSecondary,
                 modifier = Modifier.padding(horizontal = 24.dp),
@@ -146,6 +148,14 @@ internal fun WhyThisView(
                     },
                 )
             }
+        }
+
+        if (!state.loading.isLoading && state.isFreeUser) {
+            WhyThisUpsell(
+                onVipClick = onVipClick,
+                onVipSeen = onVipSeen,
+                modifier = Modifier.padding(horizontal = 24.dp),
+            )
         }
 
         Spacer(modifier = Modifier.size(24.dp))
@@ -239,7 +249,10 @@ private fun EmptyPreview() {
     TraktThemePreview {
         WhyThisView(
             title = PreviewData.movie1.title,
-            state = WhyThisState(loading = Done),
+            state = WhyThisState(
+                loading = Done,
+                user = PreviewData.user1.copy(isVip = false, isVipEp = false, isVipOg = false),
+            ),
         )
     }
 }

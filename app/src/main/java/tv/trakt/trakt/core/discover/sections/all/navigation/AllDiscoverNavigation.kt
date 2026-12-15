@@ -22,6 +22,7 @@ internal fun NavGraphBuilder.discoverAllScreen(
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToCreateSmartList: (SmartListFilters) -> Unit,
     onNavigateToList: (CustomList) -> Unit,
+    onNavigateToVip: () -> Unit,
 ) {
     composable<DiscoverDestination> {
         AllDiscoverScreen(
@@ -29,6 +30,7 @@ internal fun NavGraphBuilder.discoverAllScreen(
             onNavigateToShow = onNavigateToShow,
             onNavigateToMovie = onNavigateToMovie,
             onNavigateToCreateSmartList = onNavigateToCreateSmartList,
+            onNavigateToVip = onNavigateToVip,
             onNavigateBack = onNavigateBack,
             onNavigateToList = onNavigateToList,
         )

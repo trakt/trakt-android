@@ -71,6 +71,7 @@ internal fun AllDiscoverScreen(
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToList: (CustomList) -> Unit,
     onNavigateToCreateSmartList: (SmartListFilters) -> Unit,
+    onNavigateToVip: () -> Unit,
     onNavigateBack: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -155,6 +156,7 @@ internal fun AllDiscoverScreen(
 
     WhyThisSheet(
         item = whyThisItem,
+        onVipClick = onNavigateToVip,
         onDismiss = { whyThisItem = null },
     )
 

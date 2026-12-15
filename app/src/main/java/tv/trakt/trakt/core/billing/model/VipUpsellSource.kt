@@ -21,4 +21,5 @@ internal enum class VipUpsellSource(
     VipLimit("vip-limit"),
     PreviewFeatures("preview-features"),
     HomeNudge("home-nudge"),
+    RecommendationReasons("recommendation-reasons"),
 }

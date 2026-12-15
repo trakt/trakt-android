@@ -95,6 +95,7 @@ internal fun HomeRecommendedView(
     onListClick: (CustomList) -> Unit,
     onMoreClick: () -> Unit = {},
     onEmptyClick: () -> Unit = {},
+    onVipClick: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -171,6 +172,7 @@ internal fun HomeRecommendedView(
 
     WhyThisSheet(
         item = whyThisItem,
+        onVipClick = onVipClick,
         onDismiss = { whyThisItem = null },
     )
 }
