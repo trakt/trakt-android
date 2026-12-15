@@ -41,7 +41,6 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.InputField
 import tv.trakt.trakt.ui.components.TraktHeader
-import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -94,15 +93,27 @@ private fun CollaboratorsOfferContent(
     onNotNowClick: () -> Unit = {},
 ) {
     Column(
-        verticalArrangement = spacedBy(8.dp),
+        verticalArrangement = spacedBy(10.dp),
         modifier = Modifier
             .padding(horizontal = 24.dp)
             .padding(bottom = 24.dp),
     ) {
         TraktHeader(
             title = stringResource(R.string.header_list_created_collaborators),
-            subtitle = stringResource(R.string.text_list_created_collaborators),
-            modifier = Modifier.padding(bottom = 16.dp),
+            modifier = Modifier.padding(bottom = 12.dp),
+        )
+
+        Text(
+            text = stringResource(R.string.text_list_created_collaborators),
+            color = TraktTheme.colors.textSecondary,
+            style = TraktTheme.typography.paragraphSmall,
+            maxLines = 3,
+            overflow = Ellipsis,
+            modifier = Modifier
+                .padding(
+                    start = 1.dp,
+                    bottom = 18.dp,
+                ),
         )
 
         PrimaryButton(
@@ -112,8 +123,9 @@ private fun CollaboratorsOfferContent(
             modifier = Modifier.fillMaxWidth(),
         )
 
-        GhostButton(
+        PrimaryButton(
             text = stringResource(R.string.button_text_not_now),
+            containerColor = TraktTheme.colors.primaryButtonContainerDisabled,
             onClick = onNotNowClick,
             modifier = Modifier.fillMaxWidth(),
         )
