@@ -13,6 +13,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.LocalSnackbarState
+import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.lists.sheets.create.CreateListView
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
@@ -28,6 +29,7 @@ internal fun CreateListSheet(
     ),
     active: Boolean,
     onListCreated: () -> Unit,
+    onAddCollaboratorsClick: (CustomList) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val localSnack = LocalSnackbarState.current
@@ -45,7 +47,12 @@ internal fun CreateListSheet(
                 viewModel = koinViewModel(
                     key = viewModelKey,
                 ),
-                onListCreated = {
+                onListCreated = { offerCollaborators ->
+                    if (offerCollaborators) {
+                        onListCreated()
+                        return@CreateListView
+                    }
+
                     sheetScope
                         .launch { state.hide() }
                         .invokeOnCompletion {
@@ -62,6 +69,25 @@ internal fun CreateListSheet(
                         delay(ShortSnackDuration)
                         job.cancel()
                     }
+                },
+                onAddCollaboratorsClick = { list ->
+                    sheetScope
+                        .launch { state.hide() }
+                        .invokeOnCompletion {
+                            if (!state.isVisible) {
+                                onDismiss()
+                                onAddCollaboratorsClick(list)
+                            }
+                        }
+                },
+                onNotNowClick = {
+                    sheetScope
+                        .launch { state.hide() }
+                        .invokeOnCompletion {
+                            if (!state.isVisible) {
+                                onDismiss()
+                            }
+                        }
                 },
                 onError = {
                     sheetScope

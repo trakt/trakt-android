@@ -39,7 +39,7 @@ class ListsRemoteSource(
         name: String,
         description: String?,
         privacy: String,
-    ): TraktId {
+    ): ListDto {
         val request = PostUsersListsCreateRequest(
             name = name,
             description = description,
@@ -52,7 +52,7 @@ class ListsRemoteSource(
         )
 
         cacheMarker.invalidate()
-        return TraktId(response.body().ids.trakt)
+        return response.body()
     }
 
     suspend fun editList(
