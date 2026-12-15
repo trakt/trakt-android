@@ -36,6 +36,9 @@ import tv.trakt.trakt.core.lists.model.CustomListItem.EpisodeItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.MovieItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.SeasonItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.ShowItem
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.helpers.extensions.isSpoilerHidden
 import tv.trakt.trakt.resources.R
@@ -47,6 +50,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun ListItemContextView(
     item: CustomListItem,
+    shareTarget: ShareTarget,
     list: CustomList,
     removable: Boolean,
     viewModel: ListItemContextViewModel,
@@ -83,6 +87,7 @@ internal fun ListItemContextView(
 
     ListItemContextViewContent(
         item = item,
+        shareTarget = shareTarget,
         state = state,
         removable = removable,
         modifier = modifier,
@@ -140,6 +145,7 @@ internal fun ListItemContextView(
 @Composable
 private fun ListItemContextViewContent(
     item: CustomListItem,
+    shareTarget: ShareTarget,
     state: ListItemContextState,
     removable: Boolean,
     modifier: Modifier = Modifier,
@@ -192,6 +198,17 @@ private fun ListItemContextViewContent(
             onRemoveListClick = onRemoveListClick,
             onListsClick = onListsClick,
         )
+
+        ShareMenuButton(
+            target = shareTarget,
+            enabled = !state.isLoadingOrDone,
+            modifier = Modifier.padding(
+                top = when {
+                    state.isAuthenticated -> TraktTheme.spacing.contextItemsSpace
+                    else -> 0.dp
+                },
+            ),
+        )
     }
 }
 
@@ -204,11 +221,7 @@ private fun ActionButtons(
     onRemoveListClick: () -> Unit,
     onListsClick: () -> Unit,
 ) {
-    val isLoadingOrDone =
-        state.loadingWatched.isLoading ||
-            state.loadingWatched.isDone ||
-            state.loadingList.isLoading ||
-            state.loadingList.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
@@ -292,6 +305,7 @@ private fun CustomListItem.subtitle(): String {
 private fun Preview() {
     TraktThemePreview {
         ListItemContextViewContent(
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             item = EpisodeItem(
                 show = PreviewData.show1,
                 episode = PreviewData.episode1,

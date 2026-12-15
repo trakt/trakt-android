@@ -216,6 +216,7 @@ internal fun CalendarMonthlyScreen(
 
     CalendarEpisodeContextSheet(
         onListClick = onListClick,
+        shareSource = "calendar-menu",
         item = contextEpisodeSheet,
         showWatchlist = state.source.showWatchlistAction,
         showDrop = state.source.showDropAction,
@@ -225,6 +226,7 @@ internal fun CalendarMonthlyScreen(
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "calendar-menu",
         movie = contextMovieSheet,
         onWatchedChange = viewModel::refreshData,
         onDismiss = { contextMovieSheet = null },

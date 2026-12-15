@@ -139,6 +139,7 @@ internal fun HomeUpcomingView(
 
     CalendarEpisodeContextSheet(
         onListClick = onListClick,
+        shareSource = "calendar-menu",
         item = contextEpisodeSheet,
         showWatchlist = false,
         showDrop = true,
@@ -147,6 +148,7 @@ internal fun HomeUpcomingView(
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "calendar-menu",
         movie = contextMovieSheet,
         onDismiss = { contextMovieSheet = null },
     )

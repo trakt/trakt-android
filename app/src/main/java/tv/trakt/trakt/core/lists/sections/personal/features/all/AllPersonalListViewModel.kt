@@ -372,10 +372,6 @@ internal class AllPersonalListViewModel(
         super.onCleared()
     }
 
-    fun logShare() {
-        analytics.logShare(source = "user-list", type = null)
-    }
-
     @Suppress("UNCHECKED_CAST")
     val state = combine(
         loadingState,

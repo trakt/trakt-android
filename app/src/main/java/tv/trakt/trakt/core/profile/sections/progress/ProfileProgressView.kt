@@ -86,6 +86,7 @@ internal fun ProfileProgressView(
     )
 
     ProgressShowContextSheet(
+        shareSource = "progress-menu",
         item = contextSheet,
         onDismiss = { contextSheet = null },
     )

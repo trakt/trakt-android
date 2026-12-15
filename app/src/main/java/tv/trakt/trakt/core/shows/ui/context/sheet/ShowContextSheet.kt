@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalSnackbarState
+import tv.trakt.trakt.LocalWatchlistPromptState
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Show
@@ -31,11 +32,11 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.mixtape.navigation.LocalStartMixtape
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.shows.ui.context.ShowContextView
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
-import tv.trakt.trakt.ui.snackbar.showWatchlistAdded
 import kotlin.random.Random.Default.nextInt
 
 @Composable
@@ -45,6 +46,7 @@ internal fun ShowContextSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     show: Show?,
+    shareSource: String,
     showWatched: Boolean = true,
     showRecommended: Boolean = false,
     onHideRecommendation: (Show) -> Unit = {},
@@ -58,6 +60,7 @@ internal fun ShowContextSheet(
 
     if (show != null) {
         val localSnack = LocalSnackbarState.current
+        val watchlistPrompt = LocalWatchlistPromptState.current
         val startMixtape = LocalStartMixtape.current
         val localRes = LocalResources.current
 
@@ -67,6 +70,7 @@ internal fun ShowContextSheet(
         ) {
             ShowContextView(
                 show = show,
+                shareTarget = show.toShareTarget(shareSource),
                 showWatched = showWatched,
                 showRecommended = showRecommended,
                 viewModel = koinViewModel(
@@ -89,8 +93,8 @@ internal fun ShowContextSheet(
                         message = null,
                     )
                     sheetScope.launch {
-                        localSnack.showWatchlistAdded(
-                            resources = localRes,
+                        watchlistPrompt.show(
+                            show = show,
                             onChangeList = { listsTarget = ManageListsTarget.ShowTarget(show) },
                         )
                     }

@@ -38,7 +38,7 @@ internal fun DetailsHeaderMeta(
     certification: String? = null,
     onInfoClick: (() -> Unit)? = null,
 ) {
-    val genresText = genres.take(1)
+    val genresText = genres
         .map { stringResource(it.displayStringRes) }
         .joinToString(", ")
 

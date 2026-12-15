@@ -270,6 +270,7 @@ internal fun ListDetailsScreen(
 
     ShowContextSheet(
         onListClick = onListClick,
+        shareSource = "user-list-menu",
         show = showContextSheet?.show,
         onDismiss = {
             showContextSheet = null
@@ -278,6 +279,7 @@ internal fun ListDetailsScreen(
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "user-list-menu",
         movie = movieContextSheet?.movie,
         onDismiss = {
             movieContextSheet = null
@@ -286,6 +288,7 @@ internal fun ListDetailsScreen(
 
     ListItemContextSheet(
         onListClick = onListClick,
+        shareSource = "user-list-menu",
         item = itemContextSheet,
         list = state.list?.list,
         removable = false,

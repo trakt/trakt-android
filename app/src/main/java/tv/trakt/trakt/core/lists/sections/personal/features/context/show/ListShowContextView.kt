@@ -41,6 +41,9 @@ import tv.trakt.trakt.common.helpers.extensions.customAnnotatedString
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.lists.CustomList
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.core.shows.ui.ShowMetaFooter
 import tv.trakt.trakt.core.shows.ui.context.ShowContextState
 import tv.trakt.trakt.core.shows.ui.context.ShowContextViewModel
@@ -55,6 +58,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun ListShowContextView(
     show: Show,
+    shareTarget: ShareTarget,
     list: CustomList,
     viewModel: ShowContextViewModel,
     modifier: Modifier = Modifier,
@@ -105,6 +109,7 @@ internal fun ListShowContextView(
 
     ListShowContextViewContent(
         show = show,
+        shareTarget = shareTarget,
         state = state,
         modifier = modifier,
         onWatchedClick = {
@@ -204,6 +209,7 @@ internal fun ListShowContextView(
 @Composable
 private fun ListShowContextViewContent(
     show: Show,
+    shareTarget: ShareTarget,
     state: ShowContextState,
     modifier: Modifier = Modifier,
     onWatchedClick: () -> Unit = {},
@@ -252,6 +258,14 @@ private fun ListShowContextViewContent(
             onWatchlistClick = onWatchlistClick,
             onRemoveListClick = onRemoveListClick,
         )
+
+        ShareMenuButton(
+            target = shareTarget,
+            enabled = !state.isLoadingOrDone,
+            modifier = Modifier.padding(
+                top = TraktTheme.spacing.contextItemsSpace,
+            ),
+        )
     }
 }
 
@@ -263,13 +277,7 @@ private fun ActionButtons(
     onWatchlistClick: () -> Unit,
     onRemoveListClick: () -> Unit,
 ) {
-    val isLoadingOrDone =
-        state.loadingWatched.isLoading ||
-            state.loadingWatchlist.isLoading ||
-            state.loadingWatchlist.isDone ||
-            state.loadingWatched.isDone ||
-            state.loadingList.isLoading ||
-            state.loadingList.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
@@ -359,6 +367,7 @@ private fun Preview() {
             ListShowContextViewContent(
                 state = ShowContextState(),
                 show = PreviewData.show1,
+                shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             )
         }
     }

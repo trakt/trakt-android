@@ -117,12 +117,14 @@ internal fun DiscoverPopularView(
 
     ShowContextSheet(
         onListClick = onListClick,
+        shareSource = "popular-menu",
         show = contextShowSheet,
         onDismiss = { contextShowSheet = null },
     )
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "popular-menu",
         movie = contextMovieSheet,
         onDismiss = { contextMovieSheet = null },
     )

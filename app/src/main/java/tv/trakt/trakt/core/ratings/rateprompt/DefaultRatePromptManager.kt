@@ -374,6 +374,7 @@ internal class DefaultRatePromptManager(
             is HomeActivityItem.MovieItem -> {
                 val media = MovieMedia(
                     movie = movie,
+                    watchedAt = activityAt,
                     favorite = moviesFavorites.any { it.id == movie.ids.trakt },
                 )
                 val isEligible = !moviesRatings.contains(movie.ids.trakt) &&
@@ -384,7 +385,10 @@ internal class DefaultRatePromptManager(
             }
 
             is HomeActivityItem.EpisodeItem -> {
-                val media = ShowMedia(show = show)
+                val media = ShowMedia(
+                    show = show,
+                    watchedAt = activityAt,
+                )
                 val isEligible = !showsRatings.contains(show.ids.trakt) &&
                     !dismissed.contains(media.dismissalKey()) &&
                     isShowRatingCandidateUseCase.isCandidate(

@@ -14,4 +14,12 @@ internal data class ShowContextState(
     val loadingList: LoadingState = Idle,
     val user: User? = null,
     val error: Exception? = null,
-)
+) {
+    val isLoadingOrDone: Boolean
+        get() = loadingWatched.isLoading ||
+            loadingWatchlist.isLoading ||
+            loadingList.isLoading ||
+            loadingWatched.isDone ||
+            loadingWatchlist.isDone ||
+            loadingList.isDone
+}

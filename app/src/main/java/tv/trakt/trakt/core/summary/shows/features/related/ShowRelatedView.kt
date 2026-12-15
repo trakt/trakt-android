@@ -88,6 +88,7 @@ internal fun ShowRelatedView(
 
     ShowContextSheet(
         onListClick = onListClick,
+        shareSource = "related-menu",
         show = contextSheet,
         onDismiss = { contextSheet = null },
     )

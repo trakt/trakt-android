@@ -11,4 +11,10 @@ internal data class ListItemContextState(
     val loadingWatched: LoadingState = Idle,
     val loadingList: LoadingState = Idle,
     val error: Exception? = null,
-)
+) {
+    val isLoadingOrDone: Boolean
+        get() = loadingWatched.isLoading ||
+            loadingList.isLoading ||
+            loadingWatched.isDone ||
+            loadingList.isDone
+}

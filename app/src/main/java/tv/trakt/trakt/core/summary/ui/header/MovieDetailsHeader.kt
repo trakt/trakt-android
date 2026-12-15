@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
@@ -34,7 +35,6 @@ internal fun MovieDetailsHeader(
     notes: Boolean,
     onCreatorClick: (Person) -> Unit,
     onShareClick: () -> Unit,
-    onShareImageClick: () -> Unit,
     onNotesClick: () -> Unit,
     onInfoClick: () -> Unit,
     onWatchedClick: () -> Unit,
@@ -59,7 +59,6 @@ internal fun MovieDetailsHeader(
                 personImdb = null,
                 onBackClick = onBackClick,
                 onShareClick = onShareClick,
-                onShareImageClick = onShareImageClick,
                 onWatchedClick = onWatchedClick,
                 extraRightColumn = {
                     DetailsHeaderNotesButton(
@@ -82,8 +81,9 @@ internal fun MovieDetailsHeader(
             )
         },
         details = {
+            val genres = remember { movie.genres.take(2).toImmutableList() }
             DetailsHeaderMeta(
-                genres = movie.genres,
+                genres = genres,
                 date = {
                     DetailsHeaderDate(
                         text = when {

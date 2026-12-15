@@ -161,6 +161,7 @@ internal fun ShowSeasonsView(
     )
 
     EpisodeContextSheet(
+        show = state.show,
         episodeItem = episodeContextSheet,
         onTrackClick = {
             episodeDateSheet = it

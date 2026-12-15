@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.core.translations.model.MediaTranslation
@@ -215,8 +216,9 @@ internal fun EpisodeDetailsHeader(
             )
         },
         details = {
+            val genres = remember { show.genres.take(1).toImmutableList() }
             DetailsHeaderMeta(
-                genres = show.genres,
+                genres = genres,
                 date = {
                     DetailsHeaderDate(
                         text = episode.releasedAt?.toLocal()

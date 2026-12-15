@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -75,7 +74,6 @@ import tv.trakt.trakt.core.lists.features.details.ui.ListDetailsEpisodeView
 import tv.trakt.trakt.core.lists.features.details.ui.ListDetailsMovieView
 import tv.trakt.trakt.core.lists.features.details.ui.ListDetailsSeasonView
 import tv.trakt.trakt.core.lists.features.details.ui.ListDetailsShowView
-import tv.trakt.trakt.core.lists.helpers.shareList
 import tv.trakt.trakt.core.lists.model.CustomListItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.EpisodeItem
 import tv.trakt.trakt.core.lists.model.CustomListItem.MovieItem
@@ -87,6 +85,9 @@ import tv.trakt.trakt.core.lists.sections.personal.features.context.show.sheet.L
 import tv.trakt.trakt.core.lists.sheets.EditListSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.ManageCollaboratorsSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.showListMovedSnackbar
+import tv.trakt.trakt.core.share.model.LIST_SHARE_SOURCE
+import tv.trakt.trakt.core.share.model.toListShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.MediaModeFilters
@@ -115,7 +116,7 @@ internal fun AllPersonalListScreen(
     onSmartListRedirect: (SmartList) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
-    val context = LocalContext.current
+    val openShare = LocalOpenShare.current
     val resources = LocalResources.current
     val snackbar = LocalSnackbarState.current
     val scope = rememberCoroutineScope()
@@ -200,12 +201,11 @@ internal fun AllPersonalListScreen(
             )
         },
         onShareClick = {
-            viewModel.logShare()
-            shareList(
-                context = context,
-                user = state.user,
-                list = state.list?.ids?.slug?.value.orEmpty(),
-            )
+            val user = state.user
+            val list = state.list
+            if (user != null && list != null) {
+                openShare(user.toListShareTarget(list.ids.slug, list.name, source = LIST_SHARE_SOURCE))
+            }
         },
         onMoreClick = {
             editListSheet = state.list
@@ -238,6 +238,7 @@ internal fun AllPersonalListScreen(
 
     ListShowContextSheet(
         onListClick = onListClick,
+        shareSource = "user-list-menu",
         show = showContextSheet?.show,
         list = state.list,
         onRemoveListItem = {
@@ -250,6 +251,7 @@ internal fun AllPersonalListScreen(
 
     ListMovieContextSheet(
         onListClick = onListClick,
+        shareSource = "user-list-menu",
         movie = movieContextSheet?.movie,
         list = state.list,
         onRemoveListItem = {
@@ -262,6 +264,7 @@ internal fun AllPersonalListScreen(
 
     ListItemContextSheet(
         onListClick = onListClick,
+        shareSource = "user-list-menu",
         item = itemContextSheet,
         list = state.list,
         removable = true,

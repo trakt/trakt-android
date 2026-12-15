@@ -2,17 +2,17 @@
 
 package tv.trakt.trakt.core.summary.episodes
 
-import android.content.Context
-import android.content.Intent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.Center
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Alignment.Companion.TopCenter
@@ -60,13 +61,11 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.LocalSnackbarState
-import tv.trakt.trakt.common.Config.WEB_V3_BASE_URL
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.extensions.ifOrElse
 import tv.trakt.trakt.common.helpers.extensions.onClick
-import tv.trakt.trakt.common.helpers.extensions.toShareUrl
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.Images.Size
@@ -83,6 +82,8 @@ import tv.trakt.trakt.core.comments.model.CommentsMedia
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
+import tv.trakt.trakt.core.share.panel.episodeShareTarget
 import tv.trakt.trakt.core.summary.episodes.features.comments.EpisodeReviewsSheets
 import tv.trakt.trakt.core.summary.episodes.features.comments.rememberEpisodeReviewsSheetState
 import tv.trakt.trakt.core.summary.episodes.features.comments.toReviewsState
@@ -103,6 +104,9 @@ import tv.trakt.trakt.core.summary.social.ui.MediaSocialView
 import tv.trakt.trakt.core.summary.ui.DetailsActions
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.DetailsTabButtons
+import tv.trakt.trakt.core.summary.ui.EPISODE_SHARE_SOURCE
+import tv.trakt.trakt.core.summary.ui.RATE_NOW_SOURCE
+import tv.trakt.trakt.core.summary.ui.RateNowShareButton
 import tv.trakt.trakt.core.summary.ui.header.EpisodeDetailsHeader
 import tv.trakt.trakt.core.summary.ui.header.EpisodeDetailsTitleBar
 import tv.trakt.trakt.core.summary.ui.people.PeopleMode
@@ -132,11 +136,19 @@ internal fun EpisodeDetailsScreen(
     onNavigateBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val openShare = LocalOpenShare.current
     val haptic = LocalHapticFeedback.current
     val snack = LocalSnackbarState.current
     val localRateVisibility = LocalRatePromptVisibility.current
 
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val shareTarget = state.episode?.let { episode ->
+        state.show?.episodeShareTarget(episode, source = EPISODE_SHARE_SOURCE)
+    }
+    val onShareClick = { source: String ->
+        shareTarget?.let { openShare(it.copy(source = source)) }
+        Unit
+    }
     val swipeHint by swipeHintViewModel.state.collectAsStateWithLifecycle()
 
     val scope = rememberCoroutineScope()
@@ -251,15 +263,7 @@ internal fun EpisodeDetailsScreen(
                 dateSheet = true
             }
         },
-        onShareClick = {
-            viewModel.logShare()
-            shareEpisode(
-                show = state.show,
-                episode = state.episode,
-                shareCode = state.user?.settings?.shareCode,
-                context = context,
-            )
-        },
+        onShareClick = onShareClick,
         onSocialActivityClick = {
             state.episodeSocials?.let {
                 socialActivitySheet = it
@@ -349,15 +353,7 @@ internal fun EpisodeDetailsScreen(
                 )
             }
         },
-        onShareClick = {
-            viewModel.logShare()
-            shareEpisode(
-                show = state.show,
-                episode = state.episode,
-                shareCode = state.user?.settings?.shareCode,
-                context = context,
-            )
-        },
+        onShareClick = { onShareClick(EPISODE_SHARE_SOURCE) },
         onCoverClick = {
             coverImageSheet = true
         },
@@ -473,7 +469,7 @@ internal fun EpisodeDetailsContent(
     episodesContent: (LazyListScope.() -> Unit)? = null,
     reviewsContent: (LazyListScope.() -> Unit)? = null,
     onTrackClick: (() -> Unit)? = null,
-    onShareClick: (() -> Unit)? = null,
+    onShareClick: ((source: String) -> Unit)? = null,
     onSocialActivityClick: (() -> Unit)? = null,
     onMoreClick: (() -> Unit)? = null,
     onWatchedClick: (() -> Unit)? = null,
@@ -549,7 +545,7 @@ internal fun EpisodeDetailsContent(
                         episodeTranslation = state.episodeTranslation,
                         spoilersHidden = state.spoilersHidden,
                         onShowClick = onShowClick ?: {},
-                        onShareClick = onShareClick ?: {},
+                        onShareClick = { onShareClick?.invoke(EPISODE_SHARE_SOURCE) },
                         onBackClick = onBackClick ?: {},
                         modifier = Modifier
                             .alpha(ratingAlphaMask)
@@ -621,6 +617,7 @@ internal fun EpisodeDetailsContent(
                         onRatingClick = onRatingClick ?: {},
                         onRatingRemoveClick = onRatingRemoveClick ?: {},
                         onRatingDrag = { ratingAlphaMaskActive = it },
+                        onShareClick = { onShareClick?.invoke(RATE_NOW_SOURCE) },
                     )
                 }
 
@@ -750,6 +747,7 @@ fun DetailsRating(
     onRatingDrag: (Boolean) -> Unit,
     onRatingClick: (Int) -> Unit,
     onRatingRemoveClick: () -> Unit,
+    onShareClick: () -> Unit,
 ) {
     var animated by remember { mutableStateOf(false) }
 
@@ -766,19 +764,25 @@ fun DetailsRating(
             ),
     ) {
         if (visible) {
-            UserRatingBar(
-                rating = rating?.rating,
-                favoriteVisible = false,
-                onRatingDrag = {
-                    animated = it
-                    onRatingDrag(it)
-                },
-                onRatingClick = onRatingClick,
-                onRatingRemoveClick = onRatingRemoveClick,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.padding(
                     horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
                 ),
-            )
+            ) {
+                UserRatingBar(
+                    rating = rating?.rating,
+                    favoriteVisible = false,
+                    onRatingDrag = {
+                        animated = it
+                        onRatingDrag(it)
+                    },
+                    onRatingClick = onRatingClick,
+                    onRatingRemoveClick = onRatingRemoveClick,
+                )
+                RateNowShareButton(onClick = onShareClick)
+            }
         }
     }
 }
@@ -822,31 +826,6 @@ private fun episodePath(
     }
 
     return "/shows/${show.ids.slug.value}/seasons/${episode.season}/episodes/${episode.number}"
-}
-
-private fun shareEpisode(
-    show: Show?,
-    episode: Episode?,
-    shareCode: String?,
-    context: Context,
-) {
-    if (show == null || episode == null) {
-        return
-    }
-
-    val shareText = (
-        "${WEB_V3_BASE_URL}shows/${show.ids.slug.value}" +
-            "/seasons/${episode.season}" +
-            "/episodes/${episode.number}"
-    ).toShareUrl(shareCode)
-
-    val intent = Intent().apply {
-        action = Intent.ACTION_SEND
-        type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, shareText)
-    }
-
-    context.startActivity(Intent.createChooser(intent, show.title))
 }
 
 @Preview(

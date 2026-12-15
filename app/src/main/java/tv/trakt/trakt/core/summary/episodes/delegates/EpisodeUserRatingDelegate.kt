@@ -21,6 +21,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import tv.trakt.trakt.core.summary.episodes.EpisodeDetailsState.UserRatingsState
+import tv.trakt.trakt.core.summary.ui.RATE_NOW_SOURCE
 
 internal class EpisodeUserRatingDelegate private constructor(
     private val scheduleRatingUseCase: ScheduleRatingUseCase,
@@ -122,6 +123,7 @@ internal class EpisodeUserRatingDelegate private constructor(
                 mediaType = Episode,
                 rating = newRating,
                 origin = origin,
+                source = RATE_NOW_SOURCE,
             )
         }
     }
@@ -159,6 +161,7 @@ internal class EpisodeUserRatingDelegate private constructor(
                 mediaType = Episode,
                 rating = 0, // A rating of 0 indicates removal of rating
                 origin = origin,
+                source = RATE_NOW_SOURCE,
             )
         }
     }

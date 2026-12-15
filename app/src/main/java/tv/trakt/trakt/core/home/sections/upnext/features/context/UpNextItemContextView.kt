@@ -36,6 +36,9 @@ import tv.trakt.trakt.common.helpers.extensions.nowUtc
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.confirmation.ConfirmationSheet
@@ -44,6 +47,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun UpNextItemContextView(
     item: UpNextItem,
+    shareTarget: ShareTarget,
     viewModel: UpNextItemContextViewModel,
     modifier: Modifier = Modifier,
     onAddWatched: (UpNextItem) -> Unit,
@@ -67,6 +71,7 @@ internal fun UpNextItemContextView(
 
     UpNextItemContextViewContent(
         item = item,
+        shareTarget = shareTarget,
         state = state,
         modifier = modifier,
         onAddWatched = {
@@ -112,6 +117,7 @@ internal fun UpNextItemContextView(
 @Composable
 private fun UpNextItemContextViewContent(
     item: UpNextItem,
+    shareTarget: ShareTarget,
     state: UpNextItemContextState,
     modifier: Modifier = Modifier,
     onAddWatched: () -> Unit = {},
@@ -162,9 +168,7 @@ private fun UpNextItemContextViewContent(
             verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
             modifier = Modifier.padding(top = 14.dp),
         ) {
-            val isLoading =
-                state.loadingWatched.isLoading ||
-                    state.loadingDrop.isLoading
+            val isLoading = state.isLoading
 
             GhostButton(
                 enabled = !isLoading,
@@ -198,6 +202,12 @@ private fun UpNextItemContextViewContent(
                         translationX = -8.dp.toPx()
                     },
             )
+
+            ShareMenuButton(
+                target = shareTarget,
+                enabled = !state.isLoading,
+                iconSpace = 13.dp,
+            )
         }
     }
 }
@@ -212,6 +222,7 @@ private fun Preview() {
     TraktTheme {
         UpNextItemContextViewContent(
             state = UpNextItemContextState(),
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             item = UpNextShow(
                 progress = Progress(
                     lastWatchedAt = nowUtc(),
@@ -242,6 +253,7 @@ private fun Preview2() {
     TraktTheme {
         UpNextItemContextViewContent(
             state = UpNextItemContextState(),
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             item = UpNextMovie(
                 movie = PreviewData.movie1,
                 progress = UpNextMovie.Progress(

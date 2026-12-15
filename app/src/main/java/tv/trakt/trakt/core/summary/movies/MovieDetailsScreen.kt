@@ -2,17 +2,17 @@
 
 package tv.trakt.trakt.core.summary.movies
 
-import android.content.Context
-import android.content.Intent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -56,13 +56,12 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.LocalSnackbarState
-import tv.trakt.trakt.common.Config.WEB_V3_BASE_URL
+import tv.trakt.trakt.LocalWatchlistPromptState
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.ifOrElse
 import tv.trakt.trakt.common.helpers.extensions.onClick
-import tv.trakt.trakt.common.helpers.extensions.toShareUrl
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.ExtraVideo
 import tv.trakt.trakt.common.model.Images
@@ -87,7 +86,8 @@ import tv.trakt.trakt.core.notes.ui.NoteEditorSheet
 import tv.trakt.trakt.core.notes.ui.NotesSheet
 import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.settings.features.cover.CoverImageSheet
-import tv.trakt.trakt.core.share.ShareSheet
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.core.summary.MediaDetailsButtonsView
 import tv.trakt.trakt.core.summary.awards.AwardsSheet
 import tv.trakt.trakt.core.summary.awards.AwardsState
@@ -114,6 +114,9 @@ import tv.trakt.trakt.core.summary.soundtrack.SoundtrackView
 import tv.trakt.trakt.core.summary.ui.DetailsActions
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.DetailsSocialRow
+import tv.trakt.trakt.core.summary.ui.MEDIA_SHARE_SOURCE
+import tv.trakt.trakt.core.summary.ui.RATE_NOW_SOURCE
+import tv.trakt.trakt.core.summary.ui.RateNowShareButton
 import tv.trakt.trakt.core.summary.ui.header.MovieDetailsHeader
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.SpoilerBlur
@@ -152,8 +155,10 @@ internal fun MovieDetailsScreen(
     onNavigateBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val openShare = LocalOpenShare.current
     val haptic = LocalHapticFeedback.current
     val snack = LocalSnackbarState.current
+    val watchlistPrompt = LocalWatchlistPromptState.current
     val localRateVisibility = LocalRatePromptVisibility.current
 
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -169,7 +174,6 @@ internal fun MovieDetailsScreen(
     var confirmRemoveWatchedSheet by remember { mutableStateOf(false) }
     var confirmRemoveWatchlistSheet by remember { mutableStateOf(false) }
     var dateSheet by remember { mutableStateOf(false) }
-    var shareSheet by remember { mutableStateOf(false) }
     var coverImageSheet by remember { mutableStateOf<Movie?>(null) }
     var awardsSheet by remember { mutableStateOf(false) }
     var socialActivitySheet by remember { mutableStateOf<ImmutableList<MediaSocialActivity>?>(null) }
@@ -209,14 +213,8 @@ internal fun MovieDetailsScreen(
                 dateSheet = true
             }
         },
-        onShareClick = {
-            state.movie?.let {
-                viewModel.logShare()
-                shareMovie(it, state.user?.settings?.shareCode, context)
-            }
-        },
-        onShareImageClick = {
-            state.movie?.let { shareSheet = true }
+        onShareClick = { source ->
+            state.movie?.let { openShare(it.toShareTarget(source)) }
         },
         notes = notesState.hasNotes,
         onNotesClick = { notesSheet = true },
@@ -429,13 +427,6 @@ internal fun MovieDetailsScreen(
         },
     )
 
-    ShareSheet(
-        active = shareSheet,
-        mediaSlug = state.movie?.ids?.slug,
-        mediaType = MediaType.Movie,
-        onDismiss = { shareSheet = false },
-    )
-
     AwardsSheet(
         active = awardsSheet,
         groups = awardsState.groups,
@@ -491,6 +482,24 @@ internal fun MovieDetailsScreen(
         }
     }
 
+    LaunchedEffect(state.watchlistPrompt) {
+        val movie = state.movie
+        if (!state.watchlistPrompt || movie == null) {
+            return@LaunchedEffect
+        }
+        haptic.performHapticFeedback(Confirm)
+        viewModel.clearWatchlistPrompt()
+        if (listsSheet != null) {
+            return@LaunchedEffect
+        }
+        scope.launch {
+            watchlistPrompt.show(
+                movie = movie,
+                onChangeList = { listsSheet = movie },
+            )
+        }
+    }
+
     LaunchedEffect(state.info) {
         if (state.info == null) {
             return@LaunchedEffect
@@ -517,8 +526,7 @@ internal fun MovieDetailsContent(
     modifier: Modifier = Modifier,
     onMovieClick: ((Movie) -> Unit)? = null,
     onTrackClick: (() -> Unit)? = null,
-    onShareClick: (() -> Unit)? = null,
-    onShareImageClick: (() -> Unit)? = null,
+    onShareClick: ((source: String) -> Unit)? = null,
     notes: Boolean = false,
     onNotesClick: (() -> Unit)? = null,
     onSocialActivityClick: (() -> Unit)? = null,
@@ -617,8 +625,7 @@ internal fun MovieDetailsContent(
                             state.loadingProgress.isLoading,
                         onCreatorClick = { onPersonClick?.invoke(it, PersonCreditsRole.Directing) },
                         onBackClick = onBackClick ?: {},
-                        onShareClick = onShareClick ?: {},
-                        onShareImageClick = onShareImageClick ?: {},
+                        onShareClick = { onShareClick?.invoke(MEDIA_SHARE_SOURCE) },
                         notes = notes,
                         onNotesClick = onNotesClick ?: {},
                         onInfoClick = onInfoClick ?: {},
@@ -687,6 +694,7 @@ internal fun MovieDetailsContent(
                         onRatingClick = onRatingClick ?: {},
                         onRatingRemoveClick = onRatingRemoveClick ?: {},
                         onFavoriteClick = onFavoriteClick ?: {},
+                        onShareClick = { onShareClick?.invoke(RATE_NOW_SOURCE) },
                     )
                 }
 
@@ -941,6 +949,7 @@ fun DetailsRating(
     onRatingClick: (Int) -> Unit,
     onRatingRemoveClick: () -> Unit,
     onFavoriteClick: () -> Unit,
+    onShareClick: () -> Unit,
 ) {
     var animated by remember { mutableStateOf(false) }
 
@@ -957,39 +966,30 @@ fun DetailsRating(
             ),
     ) {
         if (visible) {
-            UserRatingBar(
-                rating = rating?.rating,
-                favoriteLoading = loading,
-                favoriteVisible = true,
-                favorite = rating?.favorite == true,
-                onRatingDrag = {
-                    animated = it
-                    onRatingDrag(it)
-                },
-                onRatingClick = onRatingClick,
-                onRatingRemoveClick = onRatingRemoveClick,
-                onFavoriteClick = onFavoriteClick,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.padding(
                     horizontal = TraktTheme.spacing.mainPageHorizontalSpace,
                 ),
-            )
+            ) {
+                UserRatingBar(
+                    rating = rating?.rating,
+                    favoriteLoading = loading,
+                    favoriteVisible = true,
+                    favorite = rating?.favorite == true,
+                    onRatingDrag = {
+                        animated = it
+                        onRatingDrag(it)
+                    },
+                    onRatingClick = onRatingClick,
+                    onRatingRemoveClick = onRatingRemoveClick,
+                    onFavoriteClick = onFavoriteClick,
+                )
+                RateNowShareButton(onClick = onShareClick)
+            }
         }
     }
-}
-
-private fun shareMovie(
-    movie: Movie,
-    shareCode: String?,
-    context: Context,
-) {
-    val shareText = "${WEB_V3_BASE_URL}movies/${movie.ids.slug.value}".toShareUrl(shareCode)
-    val intent = Intent().apply {
-        action = Intent.ACTION_SEND
-        putExtra(Intent.EXTRA_TEXT, shareText)
-        type = "text/plain"
-    }
-
-    context.startActivity(Intent.createChooser(intent, movie.title))
 }
 
 @Preview(

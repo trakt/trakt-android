@@ -38,6 +38,8 @@ import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
 
+internal const val WATCHED_PROMPT_SOURCE = "watched-prompt"
+
 internal class RatePromptViewModel(
     private val media: RatePromptMedia,
     private val scheduleRatingUseCase: ScheduleRatingUseCase,
@@ -57,6 +59,7 @@ internal class RatePromptViewModel(
     private val errorState = MutableStateFlow(initialState.error)
 
     private var ratingJob: Job? = null
+    private var isPromptLogged = false
 
     init {
         observeRatePrompt()
@@ -108,6 +111,7 @@ internal class RatePromptViewModel(
                 mediaId = media.id,
                 mediaType = media.mediaType,
                 rating = newRating,
+                source = WATCHED_PROMPT_SOURCE,
                 origin = ChangeOrigin.RatePrompt,
             )
         }
@@ -133,6 +137,7 @@ internal class RatePromptViewModel(
                 mediaId = media.id,
                 mediaType = media.mediaType,
                 rating = 0, // A rating of 0 indicates removal of rating
+                source = WATCHED_PROMPT_SOURCE,
                 origin = ChangeOrigin.RatePrompt,
             )
         }
@@ -206,7 +211,18 @@ internal class RatePromptViewModel(
         }
     }
 
-    fun onReactionToggle() {
+    fun onPromptShown() {
+        if (isPromptLogged) {
+            return
+        }
+        isPromptLogged = true
+        analytics.logSharePrompt(
+            source = WATCHED_PROMPT_SOURCE,
+            type = media.mediaType.value,
+        )
+    }
+
+    fun onInteraction() {
         ratePromptManager.onUserInteraction(media)
         dismissingState.update { nowUtcInstant() }
     }

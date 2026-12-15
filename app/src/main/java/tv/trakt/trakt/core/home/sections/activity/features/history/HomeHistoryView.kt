@@ -128,6 +128,7 @@ internal fun HomeHistoryView(
     )
 
     HomeActivityItemSheet(
+        shareSource = "watch-history-menu",
         sheetItem = contextSheet,
         onDismiss = { contextSheet = null },
         onPlayRemoved = {

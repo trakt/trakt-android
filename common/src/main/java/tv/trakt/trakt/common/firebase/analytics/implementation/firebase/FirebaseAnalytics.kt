@@ -16,6 +16,7 @@ private const val EVENT_NAME_LIMIT = 40
 private const val EVENT_NAME_ERROR = "Firebase event names must be less than 40 characters long"
 
 private const val PARAMETER_MEDIA_TYPE = "media_type"
+private const val PARAMETER_METHOD = "method"
 private const val PARAMETER_SOURCE = "source"
 private const val PARAMETER_DATE = "date"
 private const val PARAMETER_REACTION = "reaction"
@@ -101,6 +102,8 @@ internal class FirebaseAnalytics(
         const val NOTE_EDIT = "note_edit"
         const val NOTE_DELETE = "note_delete"
         const val SHARE = "share"
+        const val SHARE_OPEN = "share_open"
+        const val SHARE_PROMPT = "share_prompt"
         const val SOCIAL_FOLLOW = "social_follow"
         const val SOCIAL_BLOCK = "social_block"
         const val GETTING_STARTED_START = "getting_started_start"
@@ -156,6 +159,8 @@ internal class FirebaseAnalytics(
             NOTE_EDIT,
             NOTE_DELETE,
             SHARE,
+            SHARE_OPEN,
+            SHARE_PROMPT,
             SOCIAL_FOLLOW,
             SOCIAL_BLOCK,
             GETTING_STARTED_START,
@@ -309,8 +314,30 @@ internal class FirebaseAnalytics(
     override fun logShare(
         source: String,
         type: String?,
+        method: String?,
     ) {
         firebaseAnalytics.logEvent(eventName(SHARE)) {
+            param(PARAMETER_SOURCE, source)
+            type?.let { param(PARAMETER_TYPE, it.lowercase()) }
+            method?.let { param(PARAMETER_METHOD, it) }
+        }
+    }
+
+    override fun logShareOpen(
+        source: String,
+        type: String?,
+    ) {
+        firebaseAnalytics.logEvent(eventName(SHARE_OPEN)) {
+            param(PARAMETER_SOURCE, source)
+            type?.let { param(PARAMETER_TYPE, it.lowercase()) }
+        }
+    }
+
+    override fun logSharePrompt(
+        source: String,
+        type: String?,
+    ) {
+        firebaseAnalytics.logEvent(eventName(SHARE_PROMPT)) {
             param(PARAMETER_SOURCE, source)
             type?.let { param(PARAMETER_TYPE, it.lowercase()) }
         }
@@ -661,20 +688,24 @@ internal class FirebaseAnalyticsReactions(
     override fun logMediaReactionAdd(
         reaction: String,
         mediaType: String,
+        source: String?,
     ) {
         firebase.logEvent(eventName(MEDIA_REACTIONS_ADD)) {
             param(PARAMETER_REACTION, reaction.lowercase())
             param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            source?.let { param(PARAMETER_SOURCE, it) }
         }
     }
 
     override fun logMediaReactionRemove(
         reaction: String,
         mediaType: String,
+        source: String?,
     ) {
         firebase.logEvent(eventName(MEDIA_REACTIONS_REMOVE)) {
             param(PARAMETER_REACTION, reaction.lowercase())
             param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            source?.let { param(PARAMETER_SOURCE, it) }
         }
     }
 }
@@ -701,26 +732,34 @@ internal class FirebaseAnalyticsRatings(
     override fun logRatingAdd(
         rating: Int,
         mediaType: String,
+        source: String?,
     ) {
         firebase.logEvent(eventName(RATINGS_ADD)) {
             param(PARAMETER_RATING, rating.toLong())
             param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            source?.let { param(PARAMETER_SOURCE, it) }
         }
     }
 
     override fun logRatingChange(
         rating: Int,
         mediaType: String,
+        source: String?,
     ) {
         firebase.logEvent(eventName(RATINGS_CHANGE)) {
             param(PARAMETER_RATING, rating.toLong())
             param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            source?.let { param(PARAMETER_SOURCE, it) }
         }
     }
 
-    override fun logRatingRemove(mediaType: String) {
+    override fun logRatingRemove(
+        mediaType: String,
+        source: String?,
+    ) {
         firebase.logEvent(eventName(RATINGS_REMOVE)) {
             param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
+            source?.let { param(PARAMETER_SOURCE, it) }
         }
     }
 

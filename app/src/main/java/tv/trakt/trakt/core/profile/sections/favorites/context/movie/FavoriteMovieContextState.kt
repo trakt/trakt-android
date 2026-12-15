@@ -12,4 +12,10 @@ internal data class FavoriteMovieContextState(
     val loadingWatched: LoadingState = Idle,
     val user: User? = null,
     val error: Exception? = null,
-)
+) {
+    val isLoadingOrDone: Boolean
+        get() = loadingFavorite.isLoading ||
+            loadingWatched.isLoading ||
+            loadingFavorite.isDone ||
+            loadingWatched.isDone
+}

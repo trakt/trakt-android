@@ -68,6 +68,7 @@ import tv.trakt.trakt.core.auth.usecase.authRedirectUriKey
 import tv.trakt.trakt.core.auth.usecase.codeVerifierKey
 import tv.trakt.trakt.core.auth.usecase.forceLoginKey
 import tv.trakt.trakt.core.main.MainScreen
+import tv.trakt.trakt.core.main.ui.watchlistprompt.WatchlistPromptHostState
 import tv.trakt.trakt.core.settings.data.ThemeModeCache
 import tv.trakt.trakt.core.settings.usecases.SeasonalThemeUseCase
 import tv.trakt.trakt.core.settings.usecases.ThemeModeUseCase
@@ -75,11 +76,14 @@ import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.ThemeMode
+import java.time.Instant
 
 internal val LocalBottomBarVisibility = compositionLocalOf { mutableStateOf(true) }
 internal val LocalCheckInVisibility = compositionLocalOf { mutableStateOf(true) }
 internal val LocalRatePromptVisibility = compositionLocalOf { mutableStateOf(true) }
+internal val LocalRatePromptWatchedSince = compositionLocalOf { mutableStateOf<Instant?>(null) }
 internal val LocalSnackbarState = compositionLocalOf { SnackbarHostState() }
+internal val LocalWatchlistPromptState = compositionLocalOf { WatchlistPromptHostState() }
 internal val LocalStartAuthorization = staticCompositionLocalOf<(LoginSource) -> Unit> { {} }
 
 internal class MainActivity : AppCompatActivity() {
@@ -196,7 +200,9 @@ internal class MainActivity : AppCompatActivity() {
             val bottomBarVisibility = remember { mutableStateOf(true) }
             val checkInVisibility = remember { mutableStateOf(true) }
             val ratePromptVisibility = remember { mutableStateOf(true) }
+            val ratePromptWatchedSince = remember { mutableStateOf<Instant?>(null) }
             val snackbarState = remember { SnackbarHostState() }
+            val watchlistPromptState = remember { WatchlistPromptHostState() }
 
             val startAuthorization = remember {
                 { source: LoginSource -> startAuthorization(source) }
@@ -219,7 +225,9 @@ internal class MainActivity : AppCompatActivity() {
                     LocalBottomBarVisibility provides bottomBarVisibility,
                     LocalCheckInVisibility provides checkInVisibility,
                     LocalRatePromptVisibility provides ratePromptVisibility,
+                    LocalRatePromptWatchedSince provides ratePromptWatchedSince,
                     LocalSnackbarState provides snackbarState,
+                    LocalWatchlistPromptState provides watchlistPromptState,
                     LocalStartAuthorization provides startAuthorization,
                     LocalSeasonalTheme provides seasonalTheme,
                     LocalSeasonalFiltersEnabled provides (activeSeason != null),

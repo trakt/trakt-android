@@ -1,10 +1,8 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalCoilApi::class)
+@file:OptIn(ExperimentalCoilApi::class)
 
 package tv.trakt.trakt.core.ratings.rateprompt.ui
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -21,8 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +45,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W500
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -62,8 +57,9 @@ import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import org.koin.androidx.compose.koinViewModel
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.onEmptyClick
 import tv.trakt.trakt.common.model.Images.Size
@@ -71,14 +67,20 @@ import tv.trakt.trakt.common.model.reactions.MediaReaction
 import tv.trakt.trakt.common.model.reactions.MediaReactionsSummary
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
+import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.ShowMedia
 import tv.trakt.trakt.core.ratings.ui.RatingSeparator
 import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.reactions.media.MediaReactionsView
 import tv.trakt.trakt.core.reactions.media.MediaReactionsViewModel
 import tv.trakt.trakt.core.reactions.media.ui.MediaReactionsBadge
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
+import tv.trakt.trakt.core.share.panel.ShareIconButton
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.theme.HorizontalCheckInImageAspectRatio
+import tv.trakt.trakt.ui.components.AutoDismissButton
 import tv.trakt.trakt.ui.theme.TraktTheme
+import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 import java.time.Instant
 
 private val ratePrompts = listOf(
@@ -92,7 +94,7 @@ private val viewPadding = 7.dp
 private val imageShape = RoundedCornerShape(14.dp)
 private val imageHeight = 76.dp
 private val imageShadow = 3.dp
-private val ratingItemsSpace = 10.dp
+private val ratingItemsSpace = 8.dp
 
 @Composable
 internal fun RatePromptView(
@@ -103,7 +105,12 @@ internal fun RatePromptView(
     onMediaClick: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val openShare = LocalOpenShare.current
     var reactionsActive by remember { mutableStateOf(false) }
+
+    LaunchedEffect(media.id) {
+        viewModel.onPromptShown()
+    }
 
     Box(
         modifier = modifier
@@ -132,11 +139,12 @@ internal fun RatePromptView(
     ) {
         ExpandedView(
             key = media.id.toString(),
-            image = media.images?.getFanartUrl(Size.Thumb),
+            image = media.images?.getPosterUrl(Size.Thumb),
             title = media.title,
-            subtitle = stringResource(
-                remember(media.id) { ratePrompts.random() },
-            ),
+            subtitle = when (state.dismissing) {
+                null -> stringResource(remember(media.id) { ratePrompts.random() })
+                else -> stringResource(R.string.text_share_prompt)
+            },
             rating = state.rating,
             favorite = state.favorite,
             favoriteVisible = media is MovieMedia,
@@ -144,6 +152,15 @@ internal fun RatePromptView(
             dismissing = state.dismissing,
             dismissPaused = reactionsActive,
             onMediaClick = onMediaClick,
+            onShareClick = {
+                viewModel.onInteraction()
+                openShare(
+                    when (media) {
+                        is MovieMedia -> media.movie.toShareTarget(WATCHED_PROMPT_SOURCE)
+                        is ShowMedia -> media.show.toShareTarget(WATCHED_PROMPT_SOURCE)
+                    },
+                )
+            },
             onCloseClick = {
                 viewModel.dismiss()
             },
@@ -164,7 +181,7 @@ internal fun RatePromptView(
                 MediaReactionsView(
                     viewModel = reactionsViewModel,
                     compact = true,
-                    onReactionToggle = { viewModel.onReactionToggle() },
+                    onReactionToggle = { viewModel.onInteraction() },
                     onActiveChange = { reactionsActive = it },
                     leading = {
                         RatingSeparator(
@@ -193,6 +210,7 @@ private fun ExpandedView(
     onRate: (Int?) -> Unit = {},
     onFavoriteClick: () -> Unit = {},
     onMediaClick: () -> Unit = {},
+    onShareClick: () -> Unit = {},
     onCloseClick: () -> Unit = {},
     reactions: @Composable () -> Unit = {},
 ) {
@@ -264,13 +282,14 @@ private fun ExpandedView(
                 ) {
                     Row(
                         verticalAlignment = Alignment.Bottom,
-                        horizontalArrangement = Arrangement.spacedBy(ratingItemsSpace, Alignment.End),
+                        horizontalArrangement = Arrangement.spacedBy(ratingItemsSpace),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         UserRatingBar(
                             key = key,
                             size = 22.dp,
-                            spacing = 5.dp,
+                            spacing = 4.dp,
+                            itemsSpacing = ratingItemsSpace,
                             textSpacing = 42.dp,
                             rating = rating,
                             favorite = favorite,
@@ -284,59 +303,34 @@ private fun ExpandedView(
                         )
 
                         Box(
-                            modifier = Modifier.alpha(ratingAlphaMask),
+                            modifier = Modifier
+                                .weight(1F)
+                                .alpha(ratingAlphaMask),
                         ) {
                             reactions()
                         }
+
+                        ShareIconButton(
+                            size = 21.dp,
+                            onClick = onShareClick,
+                            modifier = Modifier
+                                .padding(bottom = 2.5.dp)
+                                .alpha(ratingAlphaMask),
+                        )
                     }
                 }
             }
         }
 
-        val animatedProgress = remember { Animatable(0F) }
-        LaunchedEffect(dismissing, isDraggingRate, favoriteLoading, dismissPaused) {
-            if (dismissing != null && !isDraggingRate && !favoriteLoading && !dismissPaused) {
-                animatedProgress.snapTo(0F)
-                animatedProgress.animateTo(
-                    targetValue = 1F,
-                    animationSpec = tween(5000, easing = LinearEasing),
-                )
-                onCloseClick()
-            } else {
-                animatedProgress.snapTo(0F)
-            }
-        }
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        AutoDismissButton(
+            running = dismissing != null && !isDraggingRate && !favoriteLoading && !dismissPaused,
+            restartKey = dismissing,
+            onDismiss = onCloseClick,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .alpha(ratingAlphaMask)
                 .padding(top = 2.dp, end = 4.dp),
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(24.dp),
-            ) {
-                CircularProgressIndicator(
-                    progress = { animatedProgress.value },
-                    modifier = Modifier.size(24.dp),
-                    trackColor = Color.Transparent,
-                    color = TraktTheme.colors.textPrimary,
-                    strokeWidth = 1.5.dp,
-                )
-                Icon(
-                    painter = painterResource(R.drawable.ic_close_2),
-                    contentDescription = null,
-                    tint = TraktTheme.colors.textPrimary,
-                    modifier = Modifier
-                        .size(21.dp)
-                        .onClick(onClick = onCloseClick),
-                )
-            }
-        }
+        )
     }
 }
 
@@ -365,7 +359,7 @@ private fun ImageView(
             onError = { isError = true },
             modifier = modifier
                 .height(height)
-                .aspectRatio(HorizontalCheckInImageAspectRatio)
+                .aspectRatio(VerticalImageAspectRatio)
                 .shadow(shadow, shape)
                 .clip(shape)
                 .background(color = TraktTheme.colors.placeholderContainer),
@@ -390,7 +384,7 @@ private fun ImageViewPlaceholder(
     Box(
         modifier = modifier
             .height(height)
-            .aspectRatio(HorizontalCheckInImageAspectRatio)
+            .aspectRatio(VerticalImageAspectRatio)
             .shadow(shadow, shape)
             .clip(shape)
             .background(color = TraktTheme.colors.placeholderContainer),
@@ -400,21 +394,15 @@ private fun ImageViewPlaceholder(
             contentDescription = null,
             tint = TraktTheme.colors.placeholderContent,
             modifier = Modifier
-                .size(remember(height) { height / 1.3F })
+                .size(remember(height) { height / 2.2F })
                 .align(Alignment.Center),
         )
     }
 }
 
-@Preview(
-    name = "Expanded",
-    device = "id:pixel_5",
-    showBackground = false,
-    locale = "en",
-)
 @Composable
-private fun Preview() {
-    TraktTheme {
+private fun PreviewContainer(content: @Composable () -> Unit) {
+    TraktThemePreview {
         val previewHandler = AsyncImagePreviewHandler {
             ColorImage(Color.Blue.toArgb())
         }
@@ -430,32 +418,104 @@ private fun Preview() {
                             shape = viewShape,
                         ),
                 ) {
-                    ExpandedView(
-                        key = null,
-                        image = "",
-                        title = "Lord of the Rings: The Fellowship of the Ring",
-                        rating = 7,
-                        favorite = true,
-                        favoriteVisible = true,
-                        favoriteLoading = false,
-                        dismissing = null,
-                        subtitle = "How did you like it?",
-                        modifier = Modifier.padding(viewPadding),
-                        reactions = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                RatingSeparator(
-                                    modifier = Modifier.padding(end = ratingItemsSpace),
-                                )
-                                MediaReactionsBadge(
-                                    summary = MediaReactionsSummary(),
-                                    userReactions = persistentListOf(MediaReaction.Fire),
-                                    compact = true,
-                                )
-                            }
-                        },
-                    )
+                    content()
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun PreviewReactions(reactions: List<MediaReaction> = emptyList()) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        RatingSeparator(
+            modifier = Modifier.padding(end = ratingItemsSpace),
+        )
+        MediaReactionsBadge(
+            summary = MediaReactionsSummary(),
+            userReactions = reactions.toImmutableList(),
+            compact = true,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun RatedMoviePreview() {
+    PreviewContainer {
+        ExpandedView(
+            key = null,
+            image = "",
+            title = "Lord of the Rings: The Fellowship of the Ring",
+            rating = 7,
+            favorite = true,
+            favoriteVisible = true,
+            favoriteLoading = false,
+            dismissing = null,
+            subtitle = "How did you like it?",
+            modifier = Modifier.padding(viewPadding),
+            reactions = { PreviewReactions(listOf(MediaReaction.Fire)) },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun UnratedShowPreview() {
+    PreviewContainer {
+        ExpandedView(
+            key = null,
+            image = "",
+            title = "Severance",
+            rating = null,
+            favorite = false,
+            favoriteVisible = false,
+            favoriteLoading = false,
+            dismissing = null,
+            subtitle = "How did you like it?",
+            modifier = Modifier.padding(viewPadding),
+            reactions = { PreviewReactions() },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun SharePromptPreview() {
+    PreviewContainer {
+        ExpandedView(
+            key = null,
+            image = "",
+            title = "Dune: Part Two",
+            rating = 9,
+            favorite = false,
+            favoriteVisible = true,
+            favoriteLoading = false,
+            dismissing = Instant.EPOCH,
+            dismissPaused = true,
+            subtitle = "Who should see it next?",
+            modifier = Modifier.padding(viewPadding),
+            reactions = { PreviewReactions(listOf(MediaReaction.Fire)) },
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PlaceholderLoadingPreview() {
+    PreviewContainer {
+        ExpandedView(
+            key = null,
+            image = null,
+            title = "Everything Everywhere All at Once: The Extended Director's Cut",
+            rating = 4,
+            favorite = false,
+            favoriteVisible = true,
+            favoriteLoading = true,
+            dismissing = null,
+            subtitle = "How did you like it?",
+            modifier = Modifier.padding(viewPadding),
+            reactions = { PreviewReactions() },
+        )
     }
 }

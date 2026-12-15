@@ -12,4 +12,10 @@ internal data class ProgressShowContextState(
     val loadingWatched: LoadingState = Idle,
     val user: User? = null,
     val error: Exception? = null,
-)
+) {
+    val isLoadingOrDone: Boolean
+        get() = loadingDrop.isLoading ||
+            loadingWatched.isLoading ||
+            loadingDrop.isDone ||
+            loadingWatched.isDone
+}

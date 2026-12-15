@@ -10,4 +10,10 @@ internal data class ActivityItemContextState(
     val loadingRemove: LoadingState = Idle,
     val loadingWatchlist: LoadingState = Idle,
     val error: Exception? = null,
-)
+) {
+    val isLoadingOrDone: Boolean
+        get() = loadingRemove.isLoading ||
+            loadingWatchlist.isLoading ||
+            loadingRemove.isDone ||
+            loadingWatchlist.isDone
+}

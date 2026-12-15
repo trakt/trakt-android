@@ -21,6 +21,9 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Season
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
@@ -29,6 +32,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun SeasonContextView(
     show: Show,
+    shareTarget: ShareTarget,
     season: Season,
     watched: Boolean,
     modifier: Modifier = Modifier,
@@ -119,6 +123,11 @@ internal fun SeasonContextView(
                         },
                 )
             }
+
+            ShareMenuButton(
+                target = shareTarget,
+                iconSpace = 14.dp,
+            )
         }
     }
 }
@@ -129,6 +138,7 @@ private fun Preview() {
     TraktThemePreview {
         SeasonContextView(
             show = PreviewData.show1,
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             season = PreviewData.season1,
             watched = false,
             onListsClick = {},
@@ -142,6 +152,7 @@ private fun PreviewWatched() {
     TraktThemePreview {
         SeasonContextView(
             show = PreviewData.show1,
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             season = PreviewData.season1,
             watched = true,
         )

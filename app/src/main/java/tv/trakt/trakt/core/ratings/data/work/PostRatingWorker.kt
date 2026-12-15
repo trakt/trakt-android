@@ -56,6 +56,7 @@ internal class PostRatingWorker(
             mediaId: TraktId,
             mediaType: MediaType,
             rating: Int,
+            source: String? = null,
             origin: ChangeOrigin? = null,
         ) {
             val workRequest = OneTimeWorkRequestBuilder<PostRatingWorker>()
@@ -64,6 +65,7 @@ internal class PostRatingWorker(
                         .putInt("mediaId", mediaId.value)
                         .putString("mediaType", mediaType.name)
                         .putInt("rating", rating)
+                        .putString("source", source)
                         .putString("origin", origin?.key)
                         .build(),
                 )
@@ -90,6 +92,7 @@ internal class PostRatingWorker(
         val mediaId = inputData.getInt("mediaId", -1)
         val mediaType = MediaType.entries.find { it.name == inputData.getString("mediaType") }
         val ratingValue = inputData.getInt("rating", -1)
+        val source = inputData.getString("source")
         val origin = inputData.getString("origin")?.let(::ChangeOrigin)
 
         if (mediaId == -1) {
@@ -118,6 +121,7 @@ internal class PostRatingWorker(
                     mediaId = mediaId.toTraktId(),
                     mediaType = mediaType,
                     rating = ratingValue,
+                    source = source,
                 )
             }
         } catch (error: Exception) {
@@ -204,6 +208,7 @@ internal class PostRatingWorker(
         mediaId: TraktId,
         mediaType: MediaType,
         rating: Int,
+        source: String?,
     ) {
         if (rating <= 0) {
             deleteRatingUseCase.deleteRating(
@@ -212,6 +217,7 @@ internal class PostRatingWorker(
             )
             analytics.ratings.logRatingRemove(
                 mediaType = mediaType.value,
+                source = source,
             )
             return
         }
@@ -227,11 +233,13 @@ internal class PostRatingWorker(
             analytics.ratings.logRatingChange(
                 rating = rating,
                 mediaType = mediaType.value,
+                source = source,
             )
         } else {
             analytics.ratings.logRatingAdd(
                 rating = rating,
                 mediaType = mediaType.value,
+                source = source,
             )
         }
     }

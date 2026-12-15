@@ -38,6 +38,9 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.core.movies.ui.MovieMetaFooter
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
@@ -48,6 +51,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun FavoriteMovieContextView(
     movie: Movie,
+    shareTarget: ShareTarget,
     viewModel: FavoriteMovieContextViewModel,
     modifier: Modifier = Modifier,
     onRemovedFromFavorites: () -> Unit,
@@ -81,6 +85,7 @@ internal fun FavoriteMovieContextView(
 
     FavoriteMovieContextViewContent(
         movie = movie,
+        shareTarget = shareTarget,
         state = state,
         modifier = modifier,
         onRemoveClick = {
@@ -135,6 +140,7 @@ internal fun FavoriteMovieContextView(
 @Composable
 private fun FavoriteMovieContextViewContent(
     movie: Movie,
+    shareTarget: ShareTarget,
     state: FavoriteMovieContextState,
     modifier: Modifier = Modifier,
     onRemoveClick: () -> Unit = {},
@@ -183,6 +189,18 @@ private fun FavoriteMovieContextViewContent(
                 onWatchedClick = onWatchedClick,
             )
         }
+
+        ShareMenuButton(
+            target = shareTarget,
+            enabled = !state.isLoadingOrDone,
+            iconSpace = 10.dp,
+            modifier = Modifier.padding(
+                top = when {
+                    state.user != null -> TraktTheme.spacing.contextItemsSpace
+                    else -> 14.dp
+                },
+            ),
+        )
     }
 }
 
@@ -194,11 +212,7 @@ private fun MovieActionButtons(
     onWatchedClick: () -> Unit,
 ) {
     val isReleased = remember { movie.isReleased }
-    val isLoadingOrDone =
-        state.loadingFavorite.isLoading ||
-            state.loadingFavorite.isDone ||
-            state.loadingWatched.isLoading ||
-            state.loadingWatched.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
@@ -256,6 +270,7 @@ private fun Preview() {
                     user = PreviewData.user1,
                 ),
                 movie = PreviewData.movie1,
+                shareTarget = PreviewData.movie1.toShareTarget(source = "preview"),
             )
         }
     }
@@ -276,6 +291,7 @@ private fun PreviewWatched() {
                     isWatched = true,
                 ),
                 movie = PreviewData.movie1,
+                shareTarget = PreviewData.movie1.toShareTarget(source = "preview"),
             )
         }
     }

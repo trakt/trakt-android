@@ -63,6 +63,7 @@ internal fun EpisodeSeasonSheets(
     var confirmWatchedUntilSheet by remember { mutableStateOf<Episode?>(null) }
 
     EpisodeContextSheet(
+        show = state.show,
         episodeItem = sheetState.context,
         onTrackClick = {
             sheetState.date = it

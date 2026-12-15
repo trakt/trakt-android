@@ -41,6 +41,9 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.movies.ui.MovieMetaFooter
 import tv.trakt.trakt.core.movies.ui.context.MovieContextState
 import tv.trakt.trakt.core.movies.ui.context.MovieContextViewModel
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
@@ -50,6 +53,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun ListMovieContextView(
     movie: Movie,
+    shareTarget: ShareTarget,
     list: CustomList,
     viewModel: MovieContextViewModel,
     modifier: Modifier = Modifier,
@@ -102,6 +106,7 @@ internal fun ListMovieContextView(
 
     ListMovieContextViewContent(
         movie = movie,
+        shareTarget = shareTarget,
         state = state,
         modifier = modifier,
         onWatchedClick = {
@@ -184,6 +189,7 @@ internal fun ListMovieContextView(
 @Composable
 private fun ListMovieContextViewContent(
     movie: Movie,
+    shareTarget: ShareTarget,
     state: MovieContextState,
     modifier: Modifier = Modifier,
     onWatchedClick: () -> Unit = {},
@@ -231,6 +237,14 @@ private fun ListMovieContextViewContent(
             onWatchedClick = onWatchedClick,
             onWatchlistClick = onWatchlistClick,
             onRemoveListClick = onRemoveListClick,
+        )
+
+        ShareMenuButton(
+            target = shareTarget,
+            enabled = !state.isLoadingOrDone,
+            modifier = Modifier.padding(
+                top = TraktTheme.spacing.contextItemsSpace,
+            ),
         )
     }
 }
@@ -338,6 +352,7 @@ private fun Preview() {
             ListMovieContextViewContent(
                 state = MovieContextState(),
                 movie = PreviewData.movie1,
+                shareTarget = PreviewData.movie1.toShareTarget(source = "preview"),
             )
         }
     }

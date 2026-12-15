@@ -274,10 +274,6 @@ internal class PersonDetailsViewModel(
         navigateMovieState.update { null }
     }
 
-    fun logShare() {
-        analytics.logShare(source = "person", type = null)
-    }
-
     fun logLink(type: PersonLinkType) {
         analytics.logLink(source = "person-summary", target = type.target)
     }

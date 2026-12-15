@@ -6,6 +6,7 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.D
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_FEATURE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_FLOW
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_ID
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_METHOD
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_MODE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_OUTCOME
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.DIM_PLAN
@@ -66,6 +67,8 @@ import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.E
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SETTINGS
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHARE
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHARE_ARRIVAL
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHARE_OPEN
+import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHARE_PROMPT
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHOW_LORE_OPEN
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHOW_LORE_REVEAL
 import tv.trakt.trakt.common.firebase.analytics.implementation.hal.HalContract.EVENT_SHOW_LORE_TAB
@@ -186,12 +189,32 @@ internal class HalAnalytics(
     override fun logShare(
         source: String,
         type: String?,
+        method: String?,
     ) {
-        val dims = buildMap {
-            put(DIM_SOURCE, source)
-            type?.let { put(DIM_TYPE, it.lowercase()) }
-        }
+        val dims = shareDims(source, type) + listOfNotNull(method?.let { DIM_METHOD to it })
         events.track(EVENT_SHARE, dims = dims)
+    }
+
+    override fun logShareOpen(
+        source: String,
+        type: String?,
+    ) {
+        events.track(EVENT_SHARE_OPEN, dims = shareDims(source, type))
+    }
+
+    override fun logSharePrompt(
+        source: String,
+        type: String?,
+    ) {
+        events.track(EVENT_SHARE_PROMPT, dims = shareDims(source, type))
+    }
+
+    private fun shareDims(
+        source: String,
+        type: String?,
+    ) = buildMap {
+        put(DIM_SOURCE, source)
+        type?.let { put(DIM_TYPE, it.lowercase()) }
     }
 
     override fun logFollow(action: String) {

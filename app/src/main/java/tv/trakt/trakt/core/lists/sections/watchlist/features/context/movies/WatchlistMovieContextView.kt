@@ -39,6 +39,9 @@ import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.DateSelectionResult
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.core.movies.ui.MovieMetaFooter
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
@@ -48,6 +51,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun WatchlistMovieContextView(
     item: Movie,
+    shareTarget: ShareTarget,
     watched: Boolean,
     addLocally: Boolean,
     viewModel: WatchlistMovieContextViewModel,
@@ -77,6 +81,7 @@ internal fun WatchlistMovieContextView(
 
     WatchlistMovieContextViewContent(
         movie = item,
+        shareTarget = shareTarget,
         watched = watched,
         state = state,
         modifier = modifier,
@@ -128,6 +133,7 @@ internal fun WatchlistMovieContextView(
 @Composable
 private fun WatchlistMovieContextViewContent(
     movie: Movie,
+    shareTarget: ShareTarget,
     watched: Boolean,
     state: WatchlistMovieContextState,
     modifier: Modifier = Modifier,
@@ -183,6 +189,17 @@ private fun WatchlistMovieContextViewContent(
                     .padding(top = 14.dp),
             )
         }
+
+        ShareMenuButton(
+            target = shareTarget,
+            enabled = !state.isLoading,
+            modifier = Modifier.padding(
+                top = when {
+                    state.user != null -> TraktTheme.spacing.contextItemsSpace
+                    else -> 14.dp
+                },
+            ),
+        )
     }
 }
 
@@ -201,10 +218,7 @@ private fun MovieActionButtons(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
         modifier = modifier,
     ) {
-        val isLoading =
-            state.loadingWatched.isLoading ||
-                state.loadingWatchlist.isLoading ||
-                state.loadingCheckIn.isLoading
+        val isLoading = state.isLoading
 
         val isReleased = remember { movie.isReleased }
         if (isReleased) {
@@ -297,6 +311,7 @@ private fun Preview() {
                     user = PreviewData.user1,
                 ),
                 movie = PreviewData.movie1,
+                shareTarget = PreviewData.movie1.toShareTarget(source = "preview"),
                 watched = false,
             )
         }

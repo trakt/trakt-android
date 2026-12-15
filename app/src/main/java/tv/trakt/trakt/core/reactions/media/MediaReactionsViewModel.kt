@@ -40,6 +40,7 @@ private val SyncDebounce = 750.milliseconds
 @Suppress("UNCHECKED_CAST")
 internal class MediaReactionsViewModel(
     private val target: MediaReactionsTarget,
+    private val source: String?,
     private val sessionManager: SessionManager,
     private val getSummaryUseCase: GetMediaReactionsSummaryUseCase,
     private val loadUserReactionsUseCase: LoadUserMediaReactionsUseCase,
@@ -148,6 +149,7 @@ internal class MediaReactionsViewModel(
                     analytics.reactions.logMediaReactionRemove(
                         reaction = it.value,
                         mediaType = target.type.value,
+                        source = source,
                     )
                 }
             }
@@ -159,6 +161,7 @@ internal class MediaReactionsViewModel(
                     analytics.reactions.logMediaReactionAdd(
                         reaction = it.value,
                         mediaType = target.type.value,
+                        source = source,
                     )
                 }
             }

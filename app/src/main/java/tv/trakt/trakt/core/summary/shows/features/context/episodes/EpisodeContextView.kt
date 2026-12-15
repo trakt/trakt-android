@@ -23,6 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.helpers.extensions.spoilerFreeTitle
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
@@ -31,6 +34,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun EpisodeContextView(
     episode: Episode,
+    shareTarget: ShareTarget,
     watched: Boolean,
     modifier: Modifier = Modifier,
     onTrackClick: () -> Unit = {},
@@ -136,6 +140,8 @@ internal fun EpisodeContextView(
                         },
                 )
             }
+
+            ShareMenuButton(target = shareTarget)
         }
     }
 }
@@ -150,6 +156,7 @@ private fun Preview() {
     TraktTheme {
         EpisodeContextView(
             episode = PreviewData.episode1,
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             watched = false,
             onListsClick = {},
         )
@@ -166,6 +173,7 @@ private fun PreviewWatched() {
     TraktTheme {
         EpisodeContextView(
             episode = PreviewData.episode1,
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             watched = true,
         )
     }

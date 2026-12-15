@@ -111,11 +111,13 @@ internal fun ProfileFavoritesView(
     )
 
     FavoriteShowContextSheet(
+        shareSource = "favorites-menu",
         show = showContextSheet,
         onDismiss = { showContextSheet = null },
     )
 
     FavoriteMovieContextSheet(
+        shareSource = "favorites-menu",
         movie = movieContextSheet,
         onDismiss = { movieContextSheet = null },
     )

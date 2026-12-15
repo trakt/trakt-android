@@ -2,8 +2,6 @@
 
 package tv.trakt.trakt.core.profile
 
-import android.content.Context
-import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -41,7 +39,6 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -53,13 +50,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastRoundToInt
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import timber.log.Timber
-import tv.trakt.trakt.common.Config.WEB_V3_BASE_URL
 import tv.trakt.trakt.common.Config.webYearReviewUrl
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
-import tv.trakt.trakt.common.helpers.extensions.toShareUrl
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.TraktId
@@ -78,6 +72,8 @@ import tv.trakt.trakt.core.profile.sections.screentime.ProfileScreenTimeView
 import tv.trakt.trakt.core.profile.sections.social.ProfileSocialView
 import tv.trakt.trakt.core.profile.sections.thismonth.ProfileStatsCard
 import tv.trakt.trakt.core.profile.sections.thismonth.all.AllTimeStatsSheet
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.helpers.ScreenHeaderState
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.helpers.rememberHeaderState
@@ -106,7 +102,7 @@ internal fun ProfileScreen(
     onNavigateToLeaderboard: (followingCount: Int?) -> Unit,
     onNavigateToVip: (VipUpsellSource) -> Unit,
 ) {
-    val context = LocalContext.current
+    val openShare = LocalOpenShare.current
     val uriHandler = LocalUriHandler.current
 
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -135,11 +131,7 @@ internal fun ProfileScreen(
             allTimeStatsSheet = true
         },
         onShareClick = {
-            viewModel.logShare()
-            shareProfile(
-                user = state.user,
-                context = context,
-            )
+            state.user?.let { openShare(it.toShareTarget(source = "profile", type = "own")) }
         },
     )
 
@@ -490,26 +482,6 @@ private fun ProfileHeaderActions(
                 .onClick(onClick = onSettingsClick),
         )
     }
-}
-
-private fun shareProfile(
-    user: User?,
-    context: Context,
-) {
-    if (user == null) {
-        Timber.e("Unable to share profile: user is null")
-        return
-    }
-
-    val shareText = "${WEB_V3_BASE_URL}profile/${user.ids.slug.value}"
-        .toShareUrl(user.settings?.shareCode)
-    val intent = Intent().apply {
-        action = Intent.ACTION_SEND
-        putExtra(Intent.EXTRA_TEXT, shareText)
-        type = "text/plain"
-    }
-
-    context.startActivity(Intent.createChooser(intent, user.displayName))
 }
 
 // Previews

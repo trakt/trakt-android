@@ -32,6 +32,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -44,7 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastRoundToInt
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tv.trakt.trakt.LocalCheckInVisibility
-import tv.trakt.trakt.LocalRatePromptVisibility
+import tv.trakt.trakt.LocalRatePromptWatchedSince
 import tv.trakt.trakt.common.core.search.SearchState
 import tv.trakt.trakt.common.core.search.SearchViewModel
 import tv.trakt.trakt.common.core.search.model.SearchFilter
@@ -55,6 +56,7 @@ import tv.trakt.trakt.common.core.search.model.SearchFilter.People
 import tv.trakt.trakt.common.core.search.model.SearchFilter.Shows
 import tv.trakt.trakt.common.core.search.model.SearchInput
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
+import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.Show
@@ -95,7 +97,8 @@ internal fun SearchScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val localCheckInVisibility = LocalCheckInVisibility.current
-    val localRateVisibility = LocalRatePromptVisibility.current
+    val localRateWatchedSince = LocalRatePromptWatchedSince.current
+    val openedAt = rememberSaveable { nowUtcInstant() }
 
     val contentGridState = rememberLazyGridState()
     val searchFocusRequester = remember { FocusRequester() }
@@ -106,11 +109,11 @@ internal fun SearchScreen(
 
     DisposableEffect(Unit) {
         localCheckInVisibility.value = false
-        localRateVisibility.value = false
+        localRateWatchedSince.value = openedAt
 
         onDispose {
             localCheckInVisibility.value = true
-            localRateVisibility.value = true
+            localRateWatchedSince.value = null
         }
     }
 
@@ -179,12 +182,14 @@ internal fun SearchScreen(
 
     ShowContextSheet(
         onListClick = onListClick,
+        shareSource = "search-menu",
         show = showContextSheet,
         onDismiss = { showContextSheet = null },
     )
 
     MovieContextSheet(
         onListClick = onListClick,
+        shareSource = "search-menu",
         movie = movieContextSheet,
         onDismiss = { movieContextSheet = null },
     )

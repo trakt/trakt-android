@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import tv.trakt.trakt.LocalBottomBarVisibility
 import tv.trakt.trakt.LocalCheckInVisibility
-import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.core.main.ui.offline.OfflineBannerHeight
@@ -63,15 +62,13 @@ internal fun MainSnackbarHost(
 ) {
     val localBottomBarVisibility = LocalBottomBarVisibility.current
     val localCheckInVisibility = LocalCheckInVisibility.current
-    val localRatePromptVisibility = LocalRatePromptVisibility.current
 
     val padding = WindowInsets.navigationBars.asPaddingValues()
         .calculateBottomPadding()
-        .plus(12.dp)
         .plus(
             when {
                 localBottomBarVisibility.value -> TraktTheme.size.navigationBarHeight
-                else -> 0.dp
+                else -> 12.dp
             },
         )
         .plus(
@@ -82,7 +79,7 @@ internal fun MainSnackbarHost(
         )
         .plus(
             when {
-                ratePromptVisible && localRatePromptVisibility.value -> TraktTheme.size.navigationPromptHeight
+                ratePromptVisible -> TraktTheme.size.navigationPromptHeight
                 else -> 0.dp
             },
         )
@@ -213,11 +210,6 @@ private fun Preview() {
             MainSnackbar(
                 message = stringResource(R.string.text_info_update_downloaded),
                 actionLabel = stringResource(R.string.button_text_install),
-                onActionClick = {},
-            )
-            MainSnackbar(
-                message = stringResource(R.string.action_toast_added_to_watchlist_generic, "The Shawshank Redemption"),
-                actionLabel = stringResource(R.string.action_toast_action_change_list),
                 onActionClick = {},
             )
         }

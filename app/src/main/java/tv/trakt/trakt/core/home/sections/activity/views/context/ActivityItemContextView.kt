@@ -46,6 +46,9 @@ import tv.trakt.trakt.common.model.activity.HomeActivityItem
 import tv.trakt.trakt.common.model.activity.HomeActivityItem.EpisodeItem
 import tv.trakt.trakt.common.model.activity.HomeActivityItem.MovieItem
 import tv.trakt.trakt.core.movies.ui.MovieMetaFooter
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
@@ -54,6 +57,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun ActivityItemContextView(
     item: HomeActivityItem,
+    shareTarget: ShareTarget,
     viewModel: ActivityItemContextViewModel,
     modifier: Modifier = Modifier,
     onPlayRemove: () -> Unit,
@@ -86,6 +90,7 @@ internal fun ActivityItemContextView(
 
     ActivityItemContextViewContent(
         item = item,
+        shareTarget = shareTarget,
         state = state,
         modifier = modifier,
         onRemoveWatchedClick = {
@@ -136,6 +141,7 @@ internal fun ActivityItemContextView(
 @Composable
 private fun ActivityItemContextViewContent(
     item: HomeActivityItem,
+    shareTarget: ShareTarget,
     state: ActivityItemContextState,
     modifier: Modifier = Modifier,
     onRemoveWatchedClick: () -> Unit = {},
@@ -216,10 +222,7 @@ private fun ActivityItemContextViewContent(
             verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
             modifier = Modifier.padding(top = 14.dp),
         ) {
-            val isLoadingOrDone = state.loadingRemove.isLoading ||
-                state.loadingRemove.isDone ||
-                state.loadingWatchlist.isLoading ||
-                state.loadingWatchlist.isDone
+            val isLoadingOrDone = state.isLoadingOrDone
 
             GhostButton(
                 enabled = !isLoadingOrDone,
@@ -256,6 +259,12 @@ private fun ActivityItemContextViewContent(
                         },
                 )
             }
+
+            ShareMenuButton(
+                target = shareTarget,
+                enabled = !state.isLoadingOrDone,
+                iconSpace = 8.dp,
+            )
         }
     }
 }
@@ -275,6 +284,7 @@ private fun Preview() {
         CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
             ActivityItemContextViewContent(
                 state = ActivityItemContextState(),
+                shareTarget = PreviewData.movie1.toShareTarget(source = "preview"),
                 item = EpisodeItem(
                     id = 1L,
                     user = PreviewData.user1,
@@ -304,6 +314,7 @@ private fun Preview2() {
         CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
             ActivityItemContextViewContent(
                 state = ActivityItemContextState(),
+                shareTarget = PreviewData.movie1.toShareTarget(source = "preview"),
                 item = MovieItem(
                     id = 1L,
                     user = PreviewData.user1,

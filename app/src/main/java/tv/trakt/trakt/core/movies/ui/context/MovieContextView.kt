@@ -38,6 +38,9 @@ import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.core.movies.ui.MovieMetaFooter
+import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
+import tv.trakt.trakt.core.share.panel.ShareMenuButton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.components.confirmation.RemoveConfirmationSheet
@@ -47,6 +50,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun MovieContextView(
     movie: Movie,
+    shareTarget: ShareTarget,
     viewModel: MovieContextViewModel,
     modifier: Modifier = Modifier,
     showWatched: Boolean = true,
@@ -101,6 +105,7 @@ internal fun MovieContextView(
 
     MovieContextViewContent(
         movie = movie,
+        shareTarget = shareTarget,
         state = state,
         showWatched = showWatched,
         showRecommended = showRecommended,
@@ -183,6 +188,7 @@ internal fun MovieContextView(
 private fun MovieContextViewContent(
     modifier: Modifier = Modifier,
     movie: Movie,
+    shareTarget: ShareTarget,
     state: MovieContextState,
     showWatched: Boolean,
     showRecommended: Boolean = false,
@@ -244,6 +250,17 @@ private fun MovieContextViewContent(
                     .padding(top = 14.dp),
             )
         }
+
+        ShareMenuButton(
+            target = shareTarget,
+            enabled = !state.isLoadingOrDone,
+            modifier = Modifier.padding(
+                top = when {
+                    state.user != null -> TraktTheme.spacing.contextItemsSpace
+                    else -> 14.dp
+                },
+            ),
+        )
     }
 }
 
@@ -262,13 +279,7 @@ private fun MovieActionButtons(
     onMixtapeClick: (() -> Unit)?,
 ) {
     val isReleased = remember { movie.isReleased }
-    val isLoadingOrDone =
-        state.loadingWatched.isLoading ||
-            state.loadingWatchlist.isLoading ||
-            state.loadingCheckIn.isLoading ||
-            state.loadingWatchlist.isDone ||
-            state.loadingWatched.isDone ||
-            state.loadingCheckIn.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
@@ -409,6 +420,7 @@ private fun Preview() {
                     user = PreviewData.user1,
                 ),
                 movie = PreviewData.movie1,
+                shareTarget = PreviewData.movie1.toShareTarget(source = "preview"),
                 showWatched = true,
                 showRecommended = true,
             )

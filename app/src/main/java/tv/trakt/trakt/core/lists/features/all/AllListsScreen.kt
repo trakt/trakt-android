@@ -65,7 +65,6 @@ import tv.trakt.trakt.common.model.lists.SmartListTemplate
 import tv.trakt.trakt.common.model.sorting.ListsSortType
 import tv.trakt.trakt.common.model.sorting.ListsSorting
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
-import tv.trakt.trakt.core.lists.helpers.shareList
 import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType
 import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType.Collaborations
 import tv.trakt.trakt.core.lists.sections.personal.model.PersonalListType.Liked
@@ -82,6 +81,9 @@ import tv.trakt.trakt.core.lists.sheets.EditListSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.LeaveCollaborationConfirmation
 import tv.trakt.trakt.core.lists.sheets.collaborators.ManageCollaboratorsSheet
 import tv.trakt.trakt.core.lists.sheets.collaborators.showListMovedSnackbar
+import tv.trakt.trakt.core.share.model.LIST_SHARE_SOURCE
+import tv.trakt.trakt.core.share.model.toListShareTarget
+import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.TraktSectionHeader
@@ -128,6 +130,7 @@ internal fun AllListsScreen(
 
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val openShare = LocalOpenShare.current
     val resources = LocalResources.current
     val snackbar = LocalSnackbarState.current
 
@@ -156,12 +159,9 @@ internal fun AllListsScreen(
         onListReorderClick = onNavigateListReorder,
         onAddFromListsClick = onNavigateAddFromLists,
         onListShareClick = { list ->
-            viewModel.logListShare()
-            shareList(
-                user = state.user,
-                list = list.ids.slug.value,
-                context = context,
-            )
+            state.user?.let { user ->
+                openShare(user.toListShareTarget(list.ids.slug, list.name, source = LIST_SHARE_SOURCE))
+            }
         },
         onSmartListDeleteClick = { smartListToDelete = it },
         onSmartListEditClick = onNavigateEditSmartList,

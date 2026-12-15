@@ -27,6 +27,7 @@ import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.lists.features.manage.ManageListsSheet
 import tv.trakt.trakt.core.lists.sections.watchlist.features.context.movies.WatchlistMovieContextView
 import tv.trakt.trakt.core.offline.toActionErrorMessage
+import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.snackbar.ShortSnackDuration
@@ -39,6 +40,7 @@ internal fun WatchlistMovieSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     movie: Movie?,
+    shareSource: String,
     watched: Boolean,
     addLocally: Boolean,
     skipSnack: Boolean = false,
@@ -61,6 +63,7 @@ internal fun WatchlistMovieSheet(
         ) {
             WatchlistMovieContextView(
                 item = movie,
+                shareTarget = movie.toShareTarget(shareSource),
                 watched = watched,
                 addLocally = addLocally,
                 viewModel = koinViewModel(

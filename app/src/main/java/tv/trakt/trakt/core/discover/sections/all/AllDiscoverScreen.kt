@@ -129,6 +129,7 @@ internal fun AllDiscoverScreen(
 
     ShowContextSheet(
         onListClick = onNavigateToList,
+        shareSource = "${state.type?.name?.lowercase()}-menu",
         show = contextShowSheet?.show,
         showRecommended = state.type == Recommended,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
@@ -141,6 +142,7 @@ internal fun AllDiscoverScreen(
 
     MovieContextSheet(
         onListClick = onNavigateToList,
+        shareSource = "${state.type?.name?.lowercase()}-menu",
         movie = contextMovieSheet?.movie,
         showRecommended = state.type == Recommended,
         onHideRecommendation = { viewModel.hideRecommendation(it) },

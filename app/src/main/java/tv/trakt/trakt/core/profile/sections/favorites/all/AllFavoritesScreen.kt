@@ -129,11 +129,13 @@ internal fun AllFavoritesScreen(
     )
 
     FavoriteMovieContextSheet(
+        shareSource = "favorites-menu",
         movie = contextMovieSheet,
         onDismiss = { contextMovieSheet = null },
     )
 
     FavoriteShowContextSheet(
+        shareSource = "favorites-menu",
         show = contextShowSheet,
         onDismiss = { contextShowSheet = null },
     )
