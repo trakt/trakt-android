@@ -363,3 +363,24 @@ private val previewState = GettingStartedState(
         StepItem(GettingStartedStep.Follow, StepStatus.Todo),
     ),
 )
+
+@PreviewTraktLightDark
+@Composable
+private fun GettingStartedViewFollowPreview() {
+    TraktThemePreview {
+        GettingStartedView(
+            state = previewState.copy(
+                steps = persistentListOf(
+                    StepItem(GettingStartedStep.Account, StepStatus.Done),
+                    StepItem(GettingStartedStep.Watchlist, StepStatus.Done),
+                    StepItem(GettingStartedStep.Watched, StepStatus.Done),
+                    StepItem(GettingStartedStep.Rate, StepStatus.Skipped),
+                    StepItem(GettingStartedStep.Follow, StepStatus.Todo),
+                ),
+            ),
+            onStepClick = {},
+            onSkip = {},
+            onUndoSkip = {},
+        )
+    }
+}

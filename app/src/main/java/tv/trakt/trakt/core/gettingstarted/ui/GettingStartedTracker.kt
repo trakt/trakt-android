@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -83,6 +84,7 @@ private fun GettingStartedToast(toast: GettingStartedState.Toast) {
             .fillMaxWidth()
             .shadow(TraktTheme.colors.shadowSmall, containerShape, clip = false)
             .background(TraktTheme.colors.navigationContainer, containerShape)
+            .pointerInput(Unit) {}
             .padding(horizontal = 13.dp, vertical = 12.dp),
     ) {
         GettingStartedRing(done = toast.done, total = toast.total, skipped = toast.skipped)
@@ -109,6 +111,7 @@ private fun TrackerContent(
             .fillMaxWidth()
             .shadow(TraktTheme.colors.shadowSmall, containerShape, clip = false)
             .background(TraktTheme.colors.navigationContainer, containerShape)
+            .pointerInput(Unit) {}
             .padding(
                 start = 13.dp,
                 end = 8.dp,

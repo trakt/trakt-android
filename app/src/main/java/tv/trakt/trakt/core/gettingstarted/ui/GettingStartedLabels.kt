@@ -37,7 +37,7 @@ internal val GettingStartedStep.cta: Int?
         Watchlist -> R.string.onboarding_step_watchlist_cta
         Watched -> R.string.onboarding_step_watched_cta
         Rate -> R.string.onboarding_step_rate_cta
-        Follow -> R.string.onboarding_step_follow_cta
+        Follow -> R.string.onboarding_step_follow_share_cta
     }
 
 @get:StringRes

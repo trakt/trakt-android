@@ -81,7 +81,6 @@ import tv.trakt.trakt.core.mixtape.navigation.LocalStartMixtape
 import tv.trakt.trakt.core.mixtape.navigation.MIXTAPE_SOURCE_POSTER_MENU
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtape
 import tv.trakt.trakt.core.profile.navigation.ProfileDestination
-import tv.trakt.trakt.core.profile.sections.social.all.navigation.navigateToProfileSocial
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.ShowMedia
@@ -89,6 +88,7 @@ import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptState
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptState.UnratedMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.watchedSince
 import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.core.share.panel.SharePanelSheet
 import tv.trakt.trakt.core.summary.episodes.navigation.navigateToEpisode
@@ -101,6 +101,8 @@ import tv.trakt.trakt.ui.components.seasonal.SeasonalDecor
 import tv.trakt.trakt.ui.snackbar.MainSnackbarHost
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.WithoutSeasonalTheme
+
+private const val GETTING_STARTED_SHARE_SOURCE = "getting_started"
 
 @Composable
 internal fun MainScreen(
@@ -294,6 +296,7 @@ private fun MainScreenContent(
     val watchlistPrompt = LocalWatchlistPromptState.current.currentPrompt
     val localBottomBarVisibility = LocalBottomBarVisibility.current
     val startAuthorization = LocalStartAuthorization.current
+    val openShare = LocalOpenShare.current
     var gettingStartedSheetVisible by remember { mutableStateOf(false) }
 
     val ratePromptMedia = visibleRatePromptMedia(
@@ -362,7 +365,18 @@ private fun MainScreenContent(
                             onGettingStartedStepClick = { step ->
                                 gettingStartedSheetVisible = false
                                 gettingStartedActions.onTrack(step)
-                                navController.navigateToGettingStartedStep(step)
+                                when (step) {
+                                    GettingStartedStep.Follow -> {
+                                        state.user?.let {
+                                            openShare(
+                                                it.toShareTarget(source = GETTING_STARTED_SHARE_SOURCE, type = "own"),
+                                            )
+                                        }
+                                    }
+                                    else -> {
+                                        navController.navigateToGettingStartedStep(step)
+                                    }
+                                }
                             },
                             onRatePromptMediaClick = navController::navigateToRatePromptMedia,
                             onCheckInMediaClick = { navController.navigateToCheckIn(state.checkIn) },
@@ -474,7 +488,6 @@ private fun NavHostController.navigateToCheckIn(checkIn: CheckInState?) {
 private fun NavHostController.navigateToGettingStartedStep(step: GettingStartedStep) {
     when (step) {
         GettingStartedStep.Rate -> navigateToAllActivityPersonal(filtersEnabled = false)
-        GettingStartedStep.Follow -> navigateToProfileSocial()
         else -> navigateToMainDestination(DiscoverDestination)
     }
 }
