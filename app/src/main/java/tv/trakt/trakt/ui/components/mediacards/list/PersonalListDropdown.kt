@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.core.share.shareIconRes
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -101,7 +102,7 @@ internal fun PersonalListDropdown(
 
             MenuItem(
                 text = stringResource(R.string.button_text_share),
-                icon = R.drawable.ic_share,
+                icon = shareIconRes(),
                 iconSize = 22.dp,
                 onClick = {
                     showMenu = false

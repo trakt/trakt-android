@@ -35,6 +35,7 @@ import tv.trakt.trakt.app.core.streamings.di.allStreamingsModule
 import tv.trakt.trakt.app.core.streamings.di.plexDataModule
 import tv.trakt.trakt.app.core.sync.di.syncModule
 import tv.trakt.trakt.app.ui.theme.TraktTheme
+import tv.trakt.trakt.common.analytics.di.analyticsModule
 import tv.trakt.trakt.common.auth.di.commonAuthModule
 import tv.trakt.trakt.common.core.lists.di.manageListsModule
 import tv.trakt.trakt.common.core.search.di.commonSearchModule
@@ -45,7 +46,6 @@ import tv.trakt.trakt.common.core.translations.di.translationsModule
 import tv.trakt.trakt.common.core.tutorials.di.tutorialsModule
 import tv.trakt.trakt.common.data.local.di.localSourcesModule
 import tv.trakt.trakt.common.data.remote.di.remoteSourcesModule
-import tv.trakt.trakt.common.firebase.analytics.di.analyticsModule
 import tv.trakt.trakt.common.firebase.config.RemoteConfigManager
 import tv.trakt.trakt.common.firebase.config.di.remoteConfigModule
 import tv.trakt.trakt.common.firebase.inappreview.di.inAppReviewModule

@@ -1,7 +1,7 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation.debug
+package tv.trakt.trakt.common.analytics.implementation.debug
 
 import timber.log.Timber
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 
 internal class DebugAnalytics(
     override val reactions: Analytics.Reactions,
@@ -93,8 +93,9 @@ internal class DebugAnalytics(
         source: String,
         type: String?,
         method: String?,
+        experiment: String?,
     ) {
-        Timber.d("logShare: source=%s, type=%s, method=%s", source, type, method)
+        Timber.d("logShare: source=%s, type=%s, method=%s, experiment=%s", source, type, method, experiment)
     }
 
     override fun logShareOpen(

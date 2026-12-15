@@ -1,10 +1,10 @@
 ---
 trigger: glob
-globs: 'common/src/main/java/tv/trakt/trakt/common/firebase/analytics/**'
+globs: 'common/src/main/java/tv/trakt/trakt/common/analytics/**'
 description: 'Analytics interface, Firebase + HAL backends, screen views, user action events, HAL parity with trakt-web, event allowlist, privacy.'
-applyTo: 'common/src/main/java/tv/trakt/trakt/common/firebase/analytics/**'
+applyTo: 'common/src/main/java/tv/trakt/trakt/common/analytics/**'
 paths:
-  - 'common/src/main/java/tv/trakt/trakt/common/firebase/analytics/**/*'
+  - 'common/src/main/java/tv/trakt/trakt/common/analytics/**/*'
 ---
 
 # Analytics
@@ -39,11 +39,12 @@ web events must land in the same HAL rows, so **any HAL work starts by checking 
 
 ## Pipeline
 
-All code lives in `common/.../firebase/analytics/`:
+All code lives in `common/.../analytics/`:
 
 ```
 Analytics.kt                    # public interface, the only type features touch
 di/AnalyticsModule.kt           # Koin wiring, picks Debug vs Composite
+experiments/                    # user-bucketed A/B variants, hashed like web
 implementation/
 ├── CompositeAnalytics.kt       # forwards every call to each target
 ├── debug/DebugAnalytics.kt     # Timber only, nothing leaves the device
@@ -84,7 +85,7 @@ implementation/
 - **Constructor injection** of `Analytics` into ViewModels, use-cases and workers. No
   `koinInject<Analytics>()` in composables, no `GlobalContext` lookups.
 - **Never call a backend directly.** No `Firebase.analytics`, `HalEngine` or `HalSendWorker`
-  usage outside `firebase/analytics/` (lint: Konsist `PlatformBoundariesTest`).
+  usage outside `analytics/` (lint: Konsist `PlatformBoundariesTest`).
 - Calls are fire-and-forget and non-suspending. Don't wrap them in `launch` or `try`.
 - Side effects at the edges: log from ViewModels, use-cases or workers, never from composables,
   mappers or state types.

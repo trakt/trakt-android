@@ -1,9 +1,9 @@
 package tv.trakt.trakt.core.home.sections.recommended.usecase
 
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
 import tv.trakt.trakt.common.data.local.RecommendedMoviesLocalSource
 import tv.trakt.trakt.common.data.remote.MoviesSyncRemoteSource
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.home.sections.recommended.data.media.RecommendedMediaLocalSource

@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.core.main.usecases.MaintenanceModeUseCase
 
 internal class MaintenanceViewModel(

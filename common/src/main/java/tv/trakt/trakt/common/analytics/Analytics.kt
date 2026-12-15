@@ -1,4 +1,4 @@
-package tv.trakt.trakt.common.firebase.analytics
+package tv.trakt.trakt.common.analytics
 
 /**
  * Analytics interface for logging events.
@@ -121,11 +121,13 @@ interface Analytics {
      * Logs sharing a link through the system share sheet.
      * @param source The shared surface (media, episode, person, profile, user-list).
      * @param type The shared media type, or own/other for profiles.
+     * @param experiment The running experiment and variant (share-icon:test).
      */
     fun logShare(
         source: String,
         type: String?,
         method: String? = null,
+        experiment: String? = null,
     )
 
     /**

@@ -89,6 +89,7 @@ import tv.trakt.trakt.core.report.ReportSheet
 import tv.trakt.trakt.core.report.model.ReportTarget
 import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.share.panel.LocalOpenShare
+import tv.trakt.trakt.core.share.shareIconRes
 import tv.trakt.trakt.core.user.model.UserFollowRequest
 import tv.trakt.trakt.core.userprofile.sections.favorites.UserProfileFavoritesView
 import tv.trakt.trakt.core.userprofile.sections.history.UserProfileHistoryView
@@ -649,7 +650,7 @@ private fun TopBar(
                 horizontalArrangement = spacedBy(22.dp),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_share),
+                    painter = painterResource(shareIconRes()),
                     contentDescription = null,
                     tint = TraktTheme.colors.textPrimary,
                     modifier = Modifier

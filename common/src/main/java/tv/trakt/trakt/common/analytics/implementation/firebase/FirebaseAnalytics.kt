@@ -1,4 +1,4 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation.firebase
+package tv.trakt.trakt.common.analytics.implementation.firebase
 
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.FirebaseAnalytics.Event.LOGIN
@@ -7,7 +7,7 @@ import com.google.firebase.analytics.FirebaseAnalytics.Param
 import com.google.firebase.analytics.ParametersBuilder
 import com.google.firebase.analytics.logEvent
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 
 // Android V3 events identifier
 private const val EVENT_NAME_PREFIX = "av3_"
@@ -17,6 +17,7 @@ private const val EVENT_NAME_ERROR = "Firebase event names must be less than 40 
 
 private const val PARAMETER_MEDIA_TYPE = "media_type"
 private const val PARAMETER_METHOD = "method"
+private const val PARAMETER_EXPERIMENT = "experiment"
 private const val PARAMETER_SOURCE = "source"
 private const val PARAMETER_DATE = "date"
 private const val PARAMETER_REACTION = "reaction"
@@ -315,11 +316,13 @@ internal class FirebaseAnalytics(
         source: String,
         type: String?,
         method: String?,
+        experiment: String?,
     ) {
         firebaseAnalytics.logEvent(eventName(SHARE)) {
             param(PARAMETER_SOURCE, source)
             type?.let { param(PARAMETER_TYPE, it.lowercase()) }
             method?.let { param(PARAMETER_METHOD, it) }
+            experiment?.let { param(PARAMETER_EXPERIMENT, it) }
         }
     }
 

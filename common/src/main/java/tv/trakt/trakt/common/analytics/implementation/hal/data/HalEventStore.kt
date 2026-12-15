@@ -1,4 +1,4 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation.hal.data
+package tv.trakt.trakt.common.analytics.implementation.hal.data
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update

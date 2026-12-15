@@ -1,8 +1,8 @@
 package tv.trakt.trakt.app.core.details.ratings.usecases
 
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.core.favorites.usecases.UpdateMovieFavoritesUseCase
 import tv.trakt.trakt.common.core.favorites.usecases.UpdateShowFavoritesUseCase
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Show

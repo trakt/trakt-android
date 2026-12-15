@@ -3,7 +3,7 @@ package tv.trakt.trakt.core.offline
 import android.content.Context
 import kotlinx.coroutines.currentCoroutineContext
 import timber.log.Timber
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.helpers.errors.GlobalErrorsManager
 import tv.trakt.trakt.common.helpers.extensions.isOnline
 import tv.trakt.trakt.core.offline.data.OfflineActionsLocalSource

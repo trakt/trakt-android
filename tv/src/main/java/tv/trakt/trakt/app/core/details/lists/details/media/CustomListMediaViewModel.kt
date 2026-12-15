@@ -21,11 +21,11 @@ import tv.trakt.trakt.app.core.details.lists.details.media.navigation.CustomList
 import tv.trakt.trakt.app.core.details.lists.details.media.usecases.GetListItemsUseCase
 import tv.trakt.trakt.app.core.lists.usecases.liked.AddLikedListUseCase
 import tv.trakt.trakt.app.core.lists.usecases.liked.RemoveLikedListUseCase
+import tv.trakt.trakt.common.analytics.Analytics
+import tv.trakt.trakt.common.analytics.logListSort
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserLikedListsUseCase
-import tv.trakt.trakt.common.firebase.analytics.Analytics
-import tv.trakt.trakt.common.firebase.analytics.logListSort
 import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.StringResource
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation

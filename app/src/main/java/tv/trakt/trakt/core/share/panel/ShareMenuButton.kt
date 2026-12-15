@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.shareIconRes
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.LocalSheetDismiss
 import tv.trakt.trakt.ui.components.buttons.GhostButton
@@ -31,7 +32,7 @@ internal fun ShareMenuButton(
         onClick = {
             dismissSheet { openShare(target) }
         },
-        icon = painterResource(R.drawable.ic_share),
+        icon = painterResource(shareIconRes()),
         iconSize = 22.dp,
         iconSpace = iconSpace,
         modifier = modifier.graphicsLayer {

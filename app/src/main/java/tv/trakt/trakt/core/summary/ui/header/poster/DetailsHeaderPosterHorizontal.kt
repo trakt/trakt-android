@@ -32,6 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.ifOrElse
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.core.share.shareIconRes
 import tv.trakt.trakt.core.summary.ui.DetailsHorizontalPoster
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.extensions.isAtLeastLarge
@@ -106,7 +107,7 @@ fun DetailsHeaderPosterHorizontal(
                     extraRightColumn.invoke()
 
                     Icon(
-                        painter = painterResource(R.drawable.ic_share),
+                        painter = painterResource(shareIconRes()),
                         tint = TraktTheme.colors.textPrimary,
                         contentDescription = null,
                         modifier = Modifier

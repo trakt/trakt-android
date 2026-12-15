@@ -1,6 +1,6 @@
 package tv.trakt.trakt.core.comments.helpers
 
-import tv.trakt.trakt.common.firebase.analytics.Analytics.CommentContent
+import tv.trakt.trakt.common.analytics.Analytics.CommentContent
 import tv.trakt.trakt.common.model.CommentGif
 
 internal fun commentAnalyticsContent(

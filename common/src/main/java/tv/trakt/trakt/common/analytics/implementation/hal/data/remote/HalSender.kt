@@ -1,4 +1,4 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.remote
+package tv.trakt.trakt.common.analytics.implementation.hal.data.remote
 
 import io.ktor.client.HttpClient
 import io.ktor.client.request.header

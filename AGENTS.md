@@ -39,7 +39,7 @@ areas such as `analytics.*` calls, so still read by area:
   Konsist tests, `lint/detekt-baseline.xml`), adding, changing or switching
   off a check: `packages.md`
 - Analytics events, screen views, the `Analytics` interface and backends
-  (`common/.../firebase/analytics/`, any `analytics.*` call): `analytics.md`
+  (`common/.../analytics/`, any `analytics.*` call): `analytics.md`
 - Preview features and feature flags (`core/featureflags/`, `FeatureFlag`,
   `FeatureFlagsUseCase`, `preview_feature_*` Remote Config keys, gating a
   feature for directors, VIPs or everyone), and any Remote Config read,
