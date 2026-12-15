@@ -7,6 +7,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -33,6 +35,11 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.EpisodeProgressBar
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+private val PanelCorner = 16.dp
+
+// Matches the inner spacing of the episode cards listed below the panel.
+private val PanelPadding = 12.dp
+
 @Composable
 internal fun SeasonProgressSummary(
     season: Int,
@@ -40,6 +47,7 @@ internal fun SeasonProgressSummary(
     endText: String,
     progressPercent: Float,
     modifier: Modifier = Modifier,
+    inPanel: Boolean = false,
 ) {
     val completions = rememberSeasonCompleteCount(
         seasonNumber = season,
@@ -48,8 +56,8 @@ internal fun SeasonProgressSummary(
     )
 
     Column(
-        verticalArrangement = Arrangement.Absolute.spacedBy(6.dp),
-        modifier = modifier,
+        verticalArrangement = spacedBy(if (inPanel) 10.dp else 6.dp),
+        modifier = modifier.then(if (inPanel) Modifier.progressPanel() else Modifier),
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -80,9 +88,10 @@ internal fun SeasonProgressSummary(
                 startText = startText,
                 endText = endText,
                 progress = progressPercent,
-                containerColor = when (TraktTheme.colors.isLight) {
-                    true -> TraktTheme.colors.chipContainer
-                    false -> TraktTheme.colors.panelCardContainer
+                containerColor = when {
+                    TraktTheme.colors.isLight -> TraktTheme.colors.chipContainer
+                    inPanel -> TraktTheme.colors.chipContainerOnContent
+                    else -> TraktTheme.colors.panelCardContainer
                 },
             )
             SeasonCompleteSweep(
@@ -94,7 +103,10 @@ internal fun SeasonProgressSummary(
 }
 
 @Composable
-internal fun SeasonProgressSummarySkeleton(modifier: Modifier = Modifier) {
+internal fun SeasonProgressSummarySkeleton(
+    modifier: Modifier = Modifier,
+    inPanel: Boolean = false,
+) {
     val infiniteTransition = rememberInfiniteTransition(label = "infiniteTransition")
     val shimmerColor by infiniteTransition.animateColor(
         initialValue = TraktTheme.colors.skeletonContainer,
@@ -107,8 +119,8 @@ internal fun SeasonProgressSummarySkeleton(modifier: Modifier = Modifier) {
     )
 
     Column(
-        verticalArrangement = Arrangement.Absolute.spacedBy(8.dp),
-        modifier = modifier,
+        verticalArrangement = spacedBy(if (inPanel) 10.dp else 6.dp),
+        modifier = modifier.then(if (inPanel) Modifier.progressPanel() else Modifier),
     ) {
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -122,6 +134,17 @@ internal fun SeasonProgressSummarySkeleton(modifier: Modifier = Modifier) {
         }
         SkeletonBox(color = shimmerColor, width = null, height = 26.dp)
     }
+}
+
+@Composable
+private fun Modifier.progressPanel(): Modifier {
+    return shadow(
+        elevation = TraktTheme.colors.shadowDynamicDefault,
+        shape = RoundedCornerShape(PanelCorner),
+        clip = false,
+    )
+        .background(TraktTheme.colors.panelCardContainer, RoundedCornerShape(PanelCorner))
+        .padding(PanelPadding)
 }
 
 @Composable
@@ -145,13 +168,23 @@ private fun SkeletonBox(
 @Composable
 private fun Preview() {
     TraktThemeLightDark {
-        SeasonProgressSummary(
-            season = 1,
-            startText = "Runtime",
-            endText = "Remaining",
-            progressPercent = 0.33F,
-            modifier = Modifier.padding(16.dp),
-        )
+        Column {
+            SeasonProgressSummary(
+                season = 1,
+                startText = "Runtime",
+                endText = "Remaining",
+                progressPercent = 0.33F,
+                modifier = Modifier.padding(16.dp),
+            )
+            SeasonProgressSummary(
+                season = 1,
+                startText = "Runtime",
+                endText = "Remaining",
+                progressPercent = 0.33F,
+                inPanel = true,
+                modifier = Modifier.padding(16.dp),
+            )
+        }
     }
 }
 
@@ -159,8 +192,14 @@ private fun Preview() {
 @Composable
 private fun SkeletonPreview() {
     TraktThemeLightDark {
-        SeasonProgressSummarySkeleton(
-            modifier = Modifier.padding(16.dp),
-        )
+        Column {
+            SeasonProgressSummarySkeleton(
+                modifier = Modifier.padding(16.dp),
+            )
+            SeasonProgressSummarySkeleton(
+                inPanel = true,
+                modifier = Modifier.padding(16.dp),
+            )
+        }
     }
 }

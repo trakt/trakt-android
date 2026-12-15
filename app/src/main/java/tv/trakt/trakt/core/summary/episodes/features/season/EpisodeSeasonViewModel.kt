@@ -5,15 +5,19 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
@@ -61,7 +65,9 @@ internal class EpisodeSeasonViewModel(
 
     private val showState = MutableStateFlow(show)
     private val episodeState = MutableStateFlow(episode)
+    private val seasonNumberState = MutableStateFlow(episode.season)
     private val episodesState = MutableStateFlow(initialState.episodes)
+    private val seasonsState = MutableStateFlow(initialState.seasons)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val loadingEpisodeState = MutableStateFlow(initialState.loadingEpisode)
     private val infoState = MutableStateFlow(initialState.info)
@@ -69,8 +75,11 @@ internal class EpisodeSeasonViewModel(
     private val watchedUntilPromptState = MutableStateFlow(initialState.watchedUntilPrompt)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
 
+    private var loadJob: Job? = null
+
     init {
         loadData()
+        loadSeasons()
         observeData()
         observeSpoilers()
     }
@@ -90,9 +99,27 @@ internal class EpisodeSeasonViewModel(
             .launchIn(viewModelScope)
     }
 
-    private fun loadData(ignoreErrors: Boolean = false) {
+    private fun loadSeasons() {
         viewModelScope.launch {
             try {
+                val seasons = getSeasonDetailsUseCase.getSeasonNumbers(
+                    showId = show.ids.trakt,
+                    includeSpecials = true,
+                )
+                seasonsState.update { seasons.toImmutableList() }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.recordError(error)
+                }
+            }
+        }
+    }
+
+    private fun loadData(ignoreErrors: Boolean = false): Job {
+        loadJob?.cancel()
+        return viewModelScope.launch {
+            try {
+                val seasonNumber = seasonNumberState.value
                 loadingState.update { Loading }
                 val authenticated = sessionManager.isAuthenticated()
 
@@ -100,7 +127,7 @@ internal class EpisodeSeasonViewModel(
                     try {
                         return@async getSeasonDetailsUseCase.getSeasonEpisodes(
                             showId = show.ids.trakt,
-                            seasonNumber = episode.season,
+                            seasonNumber = seasonNumber,
                         )
                     } catch (error: Exception) {
                         error.rethrowCancellation {
@@ -139,7 +166,7 @@ internal class EpisodeSeasonViewModel(
                 val markedEpisodes = markWatchedEpisodes(
                     inputEpisodes = episodes,
                     progress = watched?.seasons
-                        ?.firstOrNull { it.number == episode.season }
+                        ?.firstOrNull { it.number == seasonNumber }
                         ?.episodes,
                     checkable = authenticated,
                 )
@@ -153,7 +180,34 @@ internal class EpisodeSeasonViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingState.update { Done }
+                if (isActive) {
+                    loadingState.update { Done }
+                }
+            }
+        }.also { loadJob = it }
+    }
+
+    fun setEpisode(episode: Episode) {
+        episodeState.update { episode }
+        if (episode.season != seasonNumberState.value) {
+            seasonNumberState.update { episode.season }
+            loadData()
+        }
+    }
+
+    fun selectSeason(seasonNumber: Int) {
+        if (seasonNumber == seasonNumberState.value) {
+            return
+        }
+
+        seasonNumberState.update { seasonNumber }
+        val job = loadData()
+        viewModelScope.launch {
+            job.join()
+            if (seasonNumberState.value == seasonNumber) {
+                episodesState.value.firstOrNull()?.let {
+                    eventsFlow.emit(it.episode)
+                }
             }
         }
     }
@@ -195,7 +249,7 @@ internal class EpisodeSeasonViewModel(
                     markWatchedEpisodes(
                         inputEpisodes = episodesState.value,
                         progress = progress?.seasons
-                            ?.firstOrNull { season -> season.number == episode.season }
+                            ?.firstOrNull { season -> season.number == seasonNumberState.value }
                             ?.episodes,
                         checkable = true,
                     )
@@ -252,7 +306,7 @@ internal class EpisodeSeasonViewModel(
                     markWatchedEpisodes(
                         inputEpisodes = episodesState.value,
                         progress = progress?.seasons
-                            ?.firstOrNull { season -> season.number == episode.season }
+                            ?.firstOrNull { season -> season.number == seasonNumberState.value }
                             ?.episodes,
                         checkable = true,
                     )
@@ -343,6 +397,7 @@ internal class EpisodeSeasonViewModel(
         errorState,
         watchedUntilPromptState,
         spoilersHiddenState,
+        seasonsState,
     ) { state ->
         EpisodeSeasonState(
             episode = state[0] as Episode,
@@ -354,10 +409,14 @@ internal class EpisodeSeasonViewModel(
             error = state[6] as Exception?,
             watchedUntilPrompt = state[7] as Episode?,
             spoilersHidden = state[8] as Boolean,
+            seasons = state[9] as ImmutableList<Int>,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
         initialValue = initialState,
     )
+
+    private val eventsFlow = MutableSharedFlow<Episode>(replay = 0)
+    val events = eventsFlow.asSharedFlow()
 }

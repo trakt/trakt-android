@@ -98,6 +98,7 @@ import tv.trakt.trakt.core.summary.episodes.features.swipehint.EpisodeSwipeHintV
 import tv.trakt.trakt.core.summary.episodes.model.EpisodeDetailsMode
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.ui.SeasonEpisodesSection
+import tv.trakt.trakt.core.summary.shows.features.seasons.ui.SeasonDropdownHeader
 import tv.trakt.trakt.core.summary.social.MediaSocialActivitySheet
 import tv.trakt.trakt.core.summary.social.model.MediaSocialActivity
 import tv.trakt.trakt.core.summary.social.ui.MediaSocialView
@@ -182,28 +183,31 @@ internal fun EpisodeDetailsScreen(
     val commentsState = commentsViewModel?.state?.collectAsStateWithLifecycle()?.value
     val reviewsSheetState = rememberEpisodeReviewsSheetState()
 
-    val seasonKey = remember(state.episode?.season) {
-        "episode_season_${state.episode?.season}"
-    }
     val seasonViewModel: EpisodeSeasonViewModel? = state.show?.let { show ->
         state.episode?.let { episode ->
             koinViewModel(
-                key = seasonKey,
+                key = "episode_season_${show.ids.trakt.value}",
                 parameters = { parametersOf(show, episode) },
             )
         }
     }
     val seasonState = seasonViewModel?.state?.collectAsStateWithLifecycle()?.value
+    LaunchedEffect(seasonViewModel, state.episode) {
+        state.episode?.let { seasonViewModel?.setEpisode(it) }
+    }
     val seasonSheetState = rememberEpisodeSeasonSheetState()
     val tabContentPadding = PaddingValues(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
     val listState = rememberLazyListState()
+
+    LaunchedEffect(seasonViewModel) {
+        seasonViewModel?.events?.collect(viewModel::selectEpisode)
+    }
 
     EpisodeDetailsContent(
         state = state,
         listState = listState,
         modifier = modifier,
         onShowClick = onShowClick,
-        onEpisodeClick = viewModel::selectEpisode,
         onPreviousEpisodeClick = state.adjacentEpisodes.previous?.let { { viewModel.selectEpisode(it) } },
         onNextEpisodeClick = state.adjacentEpisodes.next?.let { { viewModel.selectEpisode(it) } },
         swipeHint = swipeHint,
@@ -213,6 +217,20 @@ internal fun EpisodeDetailsScreen(
         episodesContent = seasonViewModel?.let { vm ->
             {
                 val season = seasonState ?: EpisodeSeasonState()
+                item(key = "season_dropdown_header") {
+                    SeasonDropdownHeader(
+                        seasons = season.seasons,
+                        selectedSeason = state.episode?.season,
+                        subtitle = season.episodes.size
+                            .takeIf { it > 0 }
+                            ?.let { stringResource(R.string.text_stats_episodes_count, it) },
+                        onSeasonClick = vm::selectSeason,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(tabContentPadding)
+                            .padding(bottom = 17.dp),
+                    )
+                }
                 SeasonEpisodesSection(
                     show = season.show,
                     season = state.episode?.season ?: 0,
@@ -228,6 +246,7 @@ internal fun EpisodeDetailsScreen(
                     onCheckEpisodeLongClick = { seasonSheetState.date = it },
                     onMoreClick = { seasonSheetState.context = it },
                     selectedEpisodeId = state.episode?.ids?.trakt,
+                    progressInPanel = true,
                 )
             }
         },
@@ -255,7 +274,6 @@ internal fun EpisodeDetailsScreen(
                 )
             }
         },
-        onNavigateToList = onNavigateToList,
         onTrackClick = {
             if (state.episodeProgress?.watched == true) {
                 confirmRemoveWatchedSheet = true
@@ -305,7 +323,6 @@ internal fun EpisodeDetailsScreen(
                 onNavigateToAllStreamings(show, episode)
             }
         },
-        onNavigateToUser = onNavigateToUser,
         onBackClick = onNavigateBack,
     )
 
@@ -459,7 +476,6 @@ internal fun EpisodeDetailsContent(
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
     onShowClick: ((Show) -> Unit)? = null,
-    onEpisodeClick: ((Episode) -> Unit)? = null,
     onPreviousEpisodeClick: (() -> Unit)? = null,
     onNextEpisodeClick: (() -> Unit)? = null,
     swipeHint: Boolean = false,
@@ -477,8 +493,6 @@ internal fun EpisodeDetailsContent(
     onRatingClick: ((Int) -> Unit)? = null,
     onRatingRemoveClick: (() -> Unit)? = null,
     onAllStreamingsClick: (() -> Unit)? = null,
-    onNavigateToUser: ((User) -> Unit)? = null,
-    onNavigateToList: (CustomList) -> Unit = {},
     onBackClick: (() -> Unit)? = null,
 ) {
     val previewMode = LocalInspectionMode.current

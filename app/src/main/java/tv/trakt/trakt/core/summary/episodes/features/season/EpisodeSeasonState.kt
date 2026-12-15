@@ -14,6 +14,7 @@ internal data class EpisodeSeasonState(
     val show: Show? = null,
     val episode: Episode? = null,
     val episodes: ImmutableList<EpisodeItem> = EmptyImmutableList,
+    val seasons: ImmutableList<Int> = EmptyImmutableList,
     val loading: LoadingState = LoadingState.Idle,
     val loadingEpisode: LoadingState = LoadingState.Idle,
     val info: StringResource? = null,

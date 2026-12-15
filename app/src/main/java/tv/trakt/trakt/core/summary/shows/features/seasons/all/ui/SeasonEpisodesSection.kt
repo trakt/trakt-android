@@ -40,6 +40,7 @@ internal fun LazyListScope.SeasonEpisodesSection(
     onCheckEpisodeLongClick: ((EpisodeItem) -> Unit)?,
     onMoreClick: ((EpisodeItem) -> Unit)?,
     selectedEpisodeId: TraktId? = null,
+    progressInPanel: Boolean = false,
 ) {
     when {
         loading -> {
@@ -47,9 +48,10 @@ internal fun LazyListScope.SeasonEpisodesSection(
                 key = "season_progress_summary_load",
             ) {
                 SeasonProgressSummarySkeleton(
+                    inPanel = progressInPanel,
                     modifier = Modifier
                         .padding(contentPadding)
-                        .padding(bottom = 23.dp),
+                        .padding(bottom = if (progressInPanel) 23.dp else 23.dp),
                 )
             }
             items(count = 10) {
@@ -107,9 +109,10 @@ internal fun LazyListScope.SeasonEpisodesSection(
                         }
                     },
                     progressPercent = progressPercent,
+                    inPanel = progressInPanel,
                     modifier = Modifier
                         .padding(contentPadding)
-                        .padding(bottom = 23.dp),
+                        .padding(bottom = if (progressInPanel) 20.dp else 23.dp),
                 )
             }
 

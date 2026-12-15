@@ -31,10 +31,13 @@ internal class GetEpisodeSeasonUseCase(
             .toImmutableList()
     }
 
-    suspend fun getSeasonNumbers(showId: TraktId): List<Int> {
+    suspend fun getSeasonNumbers(
+        showId: TraktId,
+        includeSpecials: Boolean = false,
+    ): List<Int> {
         return remoteShowsSource.getSeasons(showId)
             .map { Season.fromDto(it) }
-            .filter { !it.isSpecial && (it.episodeCount ?: 0) > 0 }
+            .filter { (includeSpecials || !it.isSpecial) && (it.episodeCount ?: 0) > 0 }
             .map { it.number }
             .sorted()
     }
