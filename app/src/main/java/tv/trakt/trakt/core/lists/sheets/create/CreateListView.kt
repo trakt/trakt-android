@@ -71,6 +71,7 @@ internal fun CreateListView(
     val offerList = state.collaboratorsOffer
     if (offerList != null) {
         CollaboratorsOfferContent(
+            listName = offerList.name,
             onAddCollaboratorsClick = {
                 viewModel.logCollaboratorsOfferOpen()
                 onAddCollaboratorsClick(offerList)
@@ -89,6 +90,7 @@ internal fun CreateListView(
 
 @Composable
 private fun CollaboratorsOfferContent(
+    listName: String,
     onAddCollaboratorsClick: () -> Unit = {},
     onNotNowClick: () -> Unit = {},
 ) {
@@ -100,12 +102,13 @@ private fun CollaboratorsOfferContent(
     ) {
         TraktHeader(
             title = stringResource(R.string.header_list_created_collaborators),
+            subtitle = listName,
             modifier = Modifier.padding(bottom = 12.dp),
         )
 
         Text(
             text = stringResource(R.string.text_list_created_collaborators),
-            color = TraktTheme.colors.textSecondary,
+            color = TraktTheme.colors.textPrimary,
             style = TraktTheme.typography.paragraphSmall,
             maxLines = 3,
             overflow = Ellipsis,
@@ -325,6 +328,8 @@ private fun Preview2() {
 @Composable
 private fun CollaboratorsOfferPreview() {
     TraktThemePreview {
-        CollaboratorsOfferContent()
+        CollaboratorsOfferContent(
+            listName = "My Favorite Movies",
+        )
     }
 }
