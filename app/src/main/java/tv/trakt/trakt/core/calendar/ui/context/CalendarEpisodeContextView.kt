@@ -237,6 +237,7 @@ private fun CalendarEpisodeContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoadingOrDone,
             modifier = Modifier.padding(
                 top = when {
                     state.user != null -> TraktTheme.spacing.contextItemsSpace
@@ -261,13 +262,7 @@ private fun CalendarEpisodeActionButtons(
 ) {
     val isReleased = item.episodes.last().rememberReleased()
 
-    val isLoadingOrDone =
-        state.loadingWatched.isLoading ||
-            state.loadingWatchlist.isLoading ||
-            state.loadingDrop.isLoading ||
-            state.loadingWatched.isDone ||
-            state.loadingWatchlist.isDone ||
-            state.loadingDrop.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),

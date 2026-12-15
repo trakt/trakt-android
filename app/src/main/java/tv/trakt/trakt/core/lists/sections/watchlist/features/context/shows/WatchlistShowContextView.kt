@@ -208,6 +208,7 @@ private fun WatchlistShowContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoadingOrDone,
             modifier = Modifier.padding(
                 top = when {
                     state.user != null -> TraktTheme.spacing.contextItemsSpace
@@ -230,11 +231,7 @@ private fun ShowActionButtons(
 ) {
     val isReleased = show.rememberReleased()
 
-    val isLoadingOrDone =
-        state.loadingWatched.isLoading ||
-            state.loadingWatchlist.isLoading ||
-            state.loadingWatchlist.isDone ||
-            state.loadingWatched.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),

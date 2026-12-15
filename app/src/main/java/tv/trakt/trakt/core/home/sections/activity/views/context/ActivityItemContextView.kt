@@ -222,10 +222,7 @@ private fun ActivityItemContextViewContent(
             verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
             modifier = Modifier.padding(top = 14.dp),
         ) {
-            val isLoadingOrDone = state.loadingRemove.isLoading ||
-                state.loadingRemove.isDone ||
-                state.loadingWatchlist.isLoading ||
-                state.loadingWatchlist.isDone
+            val isLoadingOrDone = state.isLoadingOrDone
 
             GhostButton(
                 enabled = !isLoadingOrDone,
@@ -265,6 +262,7 @@ private fun ActivityItemContextViewContent(
 
             ShareMenuButton(
                 target = shareTarget,
+                enabled = !state.isLoadingOrDone,
                 iconSpace = 8.dp,
             )
         }

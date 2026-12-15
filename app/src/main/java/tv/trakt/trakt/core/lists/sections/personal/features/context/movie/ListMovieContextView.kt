@@ -241,6 +241,7 @@ private fun ListMovieContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoadingOrDone,
             modifier = Modifier.padding(
                 top = TraktTheme.spacing.contextItemsSpace,
             ),

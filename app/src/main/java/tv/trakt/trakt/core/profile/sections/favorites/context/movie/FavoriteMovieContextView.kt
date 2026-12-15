@@ -192,6 +192,7 @@ private fun FavoriteMovieContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoadingOrDone,
             iconSpace = 10.dp,
             modifier = Modifier.padding(
                 top = when {
@@ -211,11 +212,7 @@ private fun MovieActionButtons(
     onWatchedClick: () -> Unit,
 ) {
     val isReleased = remember { movie.isReleased }
-    val isLoadingOrDone =
-        state.loadingFavorite.isLoading ||
-            state.loadingFavorite.isDone ||
-            state.loadingWatched.isLoading ||
-            state.loadingWatched.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),

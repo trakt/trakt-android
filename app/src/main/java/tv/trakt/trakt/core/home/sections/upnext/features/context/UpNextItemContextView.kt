@@ -168,9 +168,7 @@ private fun UpNextItemContextViewContent(
             verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
             modifier = Modifier.padding(top = 14.dp),
         ) {
-            val isLoading =
-                state.loadingWatched.isLoading ||
-                    state.loadingDrop.isLoading
+            val isLoading = state.isLoading
 
             GhostButton(
                 enabled = !isLoading,
@@ -207,6 +205,7 @@ private fun UpNextItemContextViewContent(
 
             ShareMenuButton(
                 target = shareTarget,
+                enabled = !state.isLoading,
                 iconSpace = 13.dp,
             )
         }

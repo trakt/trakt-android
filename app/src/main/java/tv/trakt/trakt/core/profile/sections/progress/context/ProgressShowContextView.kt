@@ -225,6 +225,7 @@ private fun ProgressShowContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoadingOrDone,
             iconSpace = 10.dp,
             modifier = Modifier.padding(
                 top = when {
@@ -245,11 +246,7 @@ private fun ShowActionButtons(
     onWatchedClick: () -> Unit,
 ) {
     val isReleased = show.rememberReleased()
-    val isLoadingOrDone =
-        state.loadingDrop.isLoading ||
-            state.loadingDrop.isDone ||
-            state.loadingWatched.isLoading ||
-            state.loadingWatched.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),

@@ -261,6 +261,7 @@ private fun ListShowContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoadingOrDone,
             modifier = Modifier.padding(
                 top = TraktTheme.spacing.contextItemsSpace,
             ),
@@ -276,13 +277,7 @@ private fun ActionButtons(
     onWatchlistClick: () -> Unit,
     onRemoveListClick: () -> Unit,
 ) {
-    val isLoadingOrDone =
-        state.loadingWatched.isLoading ||
-            state.loadingWatchlist.isLoading ||
-            state.loadingWatchlist.isDone ||
-            state.loadingWatched.isDone ||
-            state.loadingList.isLoading ||
-            state.loadingList.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),

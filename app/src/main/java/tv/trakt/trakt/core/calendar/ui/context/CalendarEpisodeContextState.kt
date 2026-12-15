@@ -14,4 +14,12 @@ internal data class CalendarEpisodeContextState(
     val loadingDrop: LoadingState = Idle,
     val user: User? = null,
     val error: Exception? = null,
-)
+) {
+    val isLoadingOrDone: Boolean
+        get() = loadingWatched.isLoading ||
+            loadingWatchlist.isLoading ||
+            loadingDrop.isLoading ||
+            loadingWatched.isDone ||
+            loadingWatchlist.isDone ||
+            loadingDrop.isDone
+}

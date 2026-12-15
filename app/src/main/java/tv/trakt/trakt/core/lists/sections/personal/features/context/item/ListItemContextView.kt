@@ -201,6 +201,7 @@ private fun ListItemContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoadingOrDone,
             modifier = Modifier.padding(
                 top = when {
                     state.isAuthenticated -> TraktTheme.spacing.contextItemsSpace
@@ -220,11 +221,7 @@ private fun ActionButtons(
     onRemoveListClick: () -> Unit,
     onListsClick: () -> Unit,
 ) {
-    val isLoadingOrDone =
-        state.loadingWatched.isLoading ||
-            state.loadingWatched.isDone ||
-            state.loadingList.isLoading ||
-            state.loadingList.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),

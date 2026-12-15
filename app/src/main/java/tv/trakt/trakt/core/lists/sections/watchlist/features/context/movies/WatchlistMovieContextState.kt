@@ -12,4 +12,9 @@ internal data class WatchlistMovieContextState(
     val loadingCheckIn: LoadingState = Idle,
     val user: User? = null,
     val error: Exception? = null,
-)
+) {
+    val isLoading: Boolean
+        get() = loadingWatched.isLoading ||
+            loadingWatchlist.isLoading ||
+            loadingCheckIn.isLoading
+}

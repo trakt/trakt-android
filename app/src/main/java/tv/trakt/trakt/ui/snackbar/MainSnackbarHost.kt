@@ -65,11 +65,10 @@ internal fun MainSnackbarHost(
 
     val padding = WindowInsets.navigationBars.asPaddingValues()
         .calculateBottomPadding()
-        .plus(12.dp)
         .plus(
             when {
                 localBottomBarVisibility.value -> TraktTheme.size.navigationBarHeight
-                else -> 0.dp
+                else -> 12.dp
             },
         )
         .plus(

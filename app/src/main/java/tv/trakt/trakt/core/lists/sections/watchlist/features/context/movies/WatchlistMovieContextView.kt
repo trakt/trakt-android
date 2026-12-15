@@ -192,6 +192,7 @@ private fun WatchlistMovieContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoading,
             modifier = Modifier.padding(
                 top = when {
                     state.user != null -> TraktTheme.spacing.contextItemsSpace
@@ -217,10 +218,7 @@ private fun MovieActionButtons(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
         modifier = modifier,
     ) {
-        val isLoading =
-            state.loadingWatched.isLoading ||
-                state.loadingWatchlist.isLoading ||
-                state.loadingCheckIn.isLoading
+        val isLoading = state.isLoading
 
         val isReleased = remember { movie.isReleased }
         if (isReleased) {

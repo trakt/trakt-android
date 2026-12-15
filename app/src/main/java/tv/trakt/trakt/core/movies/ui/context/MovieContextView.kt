@@ -253,6 +253,7 @@ private fun MovieContextViewContent(
 
         ShareMenuButton(
             target = shareTarget,
+            enabled = !state.isLoadingOrDone,
             modifier = Modifier.padding(
                 top = when {
                     state.user != null -> TraktTheme.spacing.contextItemsSpace
@@ -278,13 +279,7 @@ private fun MovieActionButtons(
     onMixtapeClick: (() -> Unit)?,
 ) {
     val isReleased = remember { movie.isReleased }
-    val isLoadingOrDone =
-        state.loadingWatched.isLoading ||
-            state.loadingWatchlist.isLoading ||
-            state.loadingCheckIn.isLoading ||
-            state.loadingWatchlist.isDone ||
-            state.loadingWatched.isDone ||
-            state.loadingCheckIn.isDone
+    val isLoadingOrDone = state.isLoadingOrDone
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),

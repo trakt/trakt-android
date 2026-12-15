@@ -9,4 +9,8 @@ internal data class UpNextItemContextState(
     val loadingWatched: LoadingState = Idle,
     val loadingDrop: LoadingState = Idle,
     val error: Exception? = null,
-)
+) {
+    val isLoading: Boolean
+        get() = loadingWatched.isLoading ||
+            loadingDrop.isLoading
+}
