@@ -255,6 +255,17 @@ outside all windows.
 
 First switch back: `git switch -q "$(cat "$S/origin-branch.txt")"` (clean checkout required).
 
+Then, for PR runs only, delete each local issue branch whose PR is open and whose remote branch
+holds the same commit. Keep the branch when the SHAs differ, the push or PR failed, or it is the
+starting branch. The push goes by URL with no upstream, so `git branch -d` refuses; compare first:
+
+```bash
+remote=$(git -c credential.helper='!gh auth git-credential' ls-remote https://github.com/trakt/trakt-android.git "refs/heads/<branch>" | cut -f1)
+[ -n "$remote" ] && [ "$remote" = "$(git rev-parse <branch>)" ] && git branch -D <branch>
+```
+
+Local-branch runs keep every branch.
+
 Build it from the `$S/resultN.md` summaries. Lead with the result. Per issue: link (PR or branch name), what changed in plain words, what was already in place, any deviation from web. Then:
 
 - Tracking: events added and whether they mirror web, or why none.
