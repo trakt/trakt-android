@@ -18,6 +18,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import tv.trakt.trakt.common.data.local.DiscoverFreshnessLocalSource
+import tv.trakt.trakt.common.data.local.DiscoverRequest
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -49,6 +51,7 @@ internal class DiscoverReleasesViewModel(
     private val getReleasesMoviesUseCase: GetReleasesMoviesUseCase,
     private val getReleasesTypeUseCase: GetReleasesTypeUseCase,
     private val collapsingManager: CollapsingManager,
+    private val freshnessLocalSource: DiscoverFreshnessLocalSource,
     private val appLifecycleProvider: AppLifecycleProvider,
 ) : ViewModel() {
     private val initialState = DiscoverReleasesState()
@@ -99,8 +102,18 @@ internal class DiscoverReleasesViewModel(
         dataJob = viewModelScope.launch {
             try {
                 loadType()
-                loadLocalData()
+                val hasLocalData = loadLocalData()
+                val now = nowUtcInstant()
+                val request = DiscoverRequest(
+                    rail = "releases",
+                    filter = filterState.value,
+                    variant = "${typeState.value.name}:${now.toLocalDay()}",
+                )
+                if (hasLocalData && freshnessLocalSource.isFresh(request, now)) {
+                    return@launch
+                }
                 loadRemoteData()
+                freshnessLocalSource.markFetched(request, nowUtcInstant())
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     if (!ignoreErrors) {
@@ -119,7 +132,7 @@ internal class DiscoverReleasesViewModel(
         typeState.update { getReleasesTypeUseCase.getType() }
     }
 
-    private suspend fun loadLocalData() {
+    private suspend fun loadLocalData(): Boolean {
         return coroutineScope {
             val startDate = nowUtcInstant()
             val startDay = startDate.toLocalDay()
@@ -148,6 +161,8 @@ internal class DiscoverReleasesViewModel(
             } else {
                 loadingState.update { Loading }
             }
+
+            return@coroutineScope localShows.isNotEmpty() || localMovies.isNotEmpty()
         }
     }
 
