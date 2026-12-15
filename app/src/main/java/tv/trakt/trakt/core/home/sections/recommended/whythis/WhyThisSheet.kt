@@ -10,7 +10,9 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
@@ -24,8 +26,10 @@ internal fun WhyThisSheet(
         enabledValues = setOf(Hidden, Expanded),
     ),
     item: RecommendedItem?,
+    onVipClick: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val sheetScope = rememberCoroutineScope()
     val viewModelKey = remember(item) { nextInt().toString() }
 
     if (item != null) {
@@ -42,6 +46,17 @@ internal fun WhyThisSheet(
             WhyThisView(
                 title = item.title,
                 state = viewState,
+                onVipSeen = viewModel::logUpsellSeen,
+                onVipClick = {
+                    sheetScope
+                        .launch { state.hide() }
+                        .invokeOnCompletion {
+                            if (!state.isVisible) {
+                                onDismiss()
+                                onVipClick()
+                            }
+                        }
+                },
             )
         }
     }

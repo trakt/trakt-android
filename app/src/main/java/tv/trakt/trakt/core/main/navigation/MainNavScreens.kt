@@ -264,6 +264,7 @@ internal fun NavGraphBuilder.discoverScreens(controller: NavHostController) {
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateToCreateSmartList = { navigateToCreateSmartList(it) },
             onNavigateToList = { navigateToListDetails(it) },
+            onNavigateToVip = { navigateToBilling(source = VipUpsellSource.RecommendationReasons) },
         )
     }
 }
