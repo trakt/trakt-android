@@ -242,6 +242,7 @@ internal fun ListsScreen(
     CreateListSheet(
         active = createListSheet,
         onListCreated = viewModel::loadData,
+        onAddCollaboratorsClick = { collaboratorsSheet = it },
         onDismiss = { createListSheet = false },
     )
 

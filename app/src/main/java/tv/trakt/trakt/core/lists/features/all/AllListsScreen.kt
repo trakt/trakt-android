@@ -191,6 +191,7 @@ internal fun AllListsScreen(
         onListCreated = {
             viewModel.loadData(reload = true)
         },
+        onAddCollaboratorsClick = { collaboratorsSheet = it },
         onDismiss = { createListSheet = false },
     )
 

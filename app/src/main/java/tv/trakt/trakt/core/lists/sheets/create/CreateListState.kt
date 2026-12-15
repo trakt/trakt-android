@@ -12,4 +12,5 @@ internal data class CreateListState(
     val error: Exception? = null,
     val listsLimitError: Exception? = null,
     val initialPrivacy: CustomList.Privacy = Public,
+    val collaboratorsOffer: CustomList? = null,
 )

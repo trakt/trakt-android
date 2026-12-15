@@ -10,11 +10,12 @@ internal class CreateListUseCase(
         name: String,
         description: String?,
         privacy: CustomList.Privacy,
-    ) {
-        remoteSource.createList(
+    ): CustomList {
+        val response = remoteSource.createList(
             name = name.trim(),
             description = description?.trim(),
             privacy = privacy.value,
         )
+        return CustomList.fromDto(response)
     }
 }

@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W400
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
@@ -31,10 +32,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.lists.CustomList.Privacy.Private
 import tv.trakt.trakt.common.model.lists.CustomList.Privacy.Public
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.InputField
 import tv.trakt.trakt.ui.components.TraktHeader
@@ -44,7 +47,9 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun CreateListView(
     viewModel: CreateListViewModel,
-    onListCreated: () -> Unit = {},
+    onListCreated: (offerCollaborators: Boolean) -> Unit = {},
+    onAddCollaboratorsClick: (CustomList) -> Unit = {},
+    onNotNowClick: () -> Unit = {},
     onListLimitError: () -> Unit = {},
     onError: () -> Unit = {},
 ) {
@@ -52,7 +57,7 @@ internal fun CreateListView(
 
     LaunchedEffect(state.loading) {
         if (state.loading == Done) {
-            onListCreated()
+            onListCreated(state.collaboratorsOffer != null)
         }
     }
 
@@ -63,12 +68,71 @@ internal fun CreateListView(
         }
     }
 
-    CreateListContent(
-        state = state,
-        onCreateClick = { name, description, privacy ->
-            viewModel.createList(name, description, privacy)
-        },
-    )
+    val offerList = state.collaboratorsOffer
+    if (offerList != null) {
+        CollaboratorsOfferContent(
+            listName = offerList.name,
+            onAddCollaboratorsClick = {
+                viewModel.logCollaboratorsOfferOpen()
+                onAddCollaboratorsClick(offerList)
+            },
+            onNotNowClick = onNotNowClick,
+        )
+    } else {
+        CreateListContent(
+            state = state,
+            onCreateClick = { name, description, privacy ->
+                viewModel.createList(name, description, privacy)
+            },
+        )
+    }
+}
+
+@Composable
+private fun CollaboratorsOfferContent(
+    listName: String,
+    onAddCollaboratorsClick: () -> Unit = {},
+    onNotNowClick: () -> Unit = {},
+) {
+    Column(
+        verticalArrangement = spacedBy(10.dp),
+        modifier = Modifier
+            .padding(horizontal = 24.dp)
+            .padding(bottom = 24.dp),
+    ) {
+        TraktHeader(
+            title = listName,
+            subtitle = stringResource(R.string.header_list_created_collaborators),
+            modifier = Modifier.padding(bottom = 12.dp),
+        )
+
+        Text(
+            text = stringResource(R.string.text_list_created_collaborators),
+            color = TraktTheme.colors.textPrimary,
+            style = TraktTheme.typography.paragraphSmall,
+            maxLines = 3,
+            overflow = Ellipsis,
+            modifier = Modifier
+                .padding(
+                    start = 1.dp,
+                    bottom = 18.dp,
+                ),
+        )
+
+        PrimaryButton(
+            text = stringResource(R.string.button_text_add_collaborators),
+            icon = painterResource(R.drawable.ic_person_add),
+            onClick = onAddCollaboratorsClick,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        PrimaryButton(
+            text = stringResource(R.string.button_text_not_now),
+            containerColor = TraktTheme.colors.primaryButtonContainerDisabled,
+            onClick = onNotNowClick,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
 
 @Composable
@@ -256,6 +320,16 @@ private fun Preview2() {
             state = CreateListState(
                 loading = Loading,
             ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun CollaboratorsOfferPreview() {
+    TraktThemePreview {
+        CollaboratorsOfferContent(
+            listName = "My Favorite Movies",
         )
     }
 }

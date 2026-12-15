@@ -5,6 +5,7 @@ import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserListsUseCase
 import tv.trakt.trakt.common.data.remote.ListsRemoteSource
+import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.mixtape.model.MixtapeTarget.PersonalList
 
@@ -35,7 +36,7 @@ internal class GetMixtapeListsUseCase(
             name = name.trim(),
             description = null,
             privacy = CustomList.Privacy.Private.value,
-        )
+        ).ids.trakt.let(::TraktId)
         dataChanges.notify(Kind.Lists)
 
         return PersonalList(
