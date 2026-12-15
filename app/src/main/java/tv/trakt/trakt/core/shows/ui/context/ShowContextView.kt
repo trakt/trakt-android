@@ -387,7 +387,7 @@ private fun ShowActionButtons(
         onMixtapeClick?.let {
             GhostButton(
                 enabled = !isLoadingOrDone,
-                text = stringResource(R.string.button_text_start_mixtape_with_this),
+                text = stringResource(R.string.button_text_start_mixtape),
                 onClick = it,
                 iconSize = 22.dp,
                 iconSpace = 16.dp,

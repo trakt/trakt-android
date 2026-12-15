@@ -223,11 +223,7 @@ private fun dateLine(
     }
 
     val format = dayMonthFormat()
-    return stringResource(
-        R.string.text_today_date_range,
-        range.start.toLocal().format(format),
-        range.end.toLocal().format(format),
-    )
+    return "${range.start.toLocal().format(format)} - ${range.end.toLocal().format(format)}"
 }
 
 @PreviewTraktLightDark

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="button_search_selection" translatable="false">Trakt search</string>
+  <string name="button_text_ok">OK</string>
+  <string name="label_rating_source_rotten_tomatoes">Rotten Tomatoes</string>
+  <string name="label_rating_source_imdb">IMDb</string>
+  <string name="label_rating_source_trakt">Trakt</string>
 
   <string name="header_whats_new" translatable="false">What\'s New</string>
   <string name="header_rate_us_1" translatable="false">Loving Trakt so far?</string>
