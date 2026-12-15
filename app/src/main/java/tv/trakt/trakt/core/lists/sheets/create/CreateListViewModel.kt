@@ -2,6 +2,8 @@ package tv.trakt.trakt.core.lists.sheets.create
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -41,11 +43,11 @@ internal class CreateListViewModel(
     private val initialPrivacyState = MutableStateFlow(initialState.initialPrivacy)
     private val collaboratorsOfferState = MutableStateFlow(initialState.collaboratorsOffer)
 
-    private var hasFollowers = false
+    private val hasFollowers: Deferred<Boolean>
 
     init {
         loadData()
-        loadFollowers()
+        hasFollowers = loadFollowers()
     }
 
     private fun loadData() {
@@ -57,14 +59,15 @@ internal class CreateListViewModel(
         }
     }
 
-    private fun loadFollowers() {
-        viewModelScope.launch {
+    private fun loadFollowers(): Deferred<Boolean> {
+        return viewModelScope.async {
             try {
-                hasFollowers = loadSocialUseCase.loadFollowers().isNotEmpty()
+                loadSocialUseCase.loadFollowers().isNotEmpty()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.w(error, "Failed to load followers")
                 }
+                false
             }
         }
     }
@@ -91,7 +94,7 @@ internal class CreateListViewModel(
                 // Clear cached lists to force refresh next time lists are accessed.
                 userListsLocalSource.clear()
 
-                if (hasFollowers) {
+                if (hasFollowers.await()) {
                     collaboratorsOfferState.update { list }
                     analytics.lists.logListCollaborator(ACTION_OFFER)
                 }
