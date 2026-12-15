@@ -18,7 +18,7 @@ internal val Spacing: TraktSpacing = TraktSpacing(
     filterChipsSpace = 4.dp,
     contextItemsSpace = 12.dp,
     detailsHeaderHorizontalSpace = 64.dp,
-    detailsActionsHorizontalSpace = 42.dp,
+    detailsActionsHorizontalSpace = 32.dp,
     shadowClipSpace = 4.dp,
 )
 

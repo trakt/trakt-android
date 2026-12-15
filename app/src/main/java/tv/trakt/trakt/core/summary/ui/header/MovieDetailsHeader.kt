@@ -34,7 +34,6 @@ internal fun MovieDetailsHeader(
     loading: Boolean,
     notes: Boolean,
     onCreatorClick: (Person) -> Unit,
-    onShareClick: () -> Unit,
     onNotesClick: () -> Unit,
     onInfoClick: () -> Unit,
     onWatchedClick: () -> Unit,
@@ -58,7 +57,6 @@ internal fun MovieDetailsHeader(
                 watching = false,
                 personImdb = null,
                 onBackClick = onBackClick,
-                onShareClick = onShareClick,
                 onWatchedClick = onWatchedClick,
                 extraRightColumn = {
                     DetailsHeaderNotesButton(

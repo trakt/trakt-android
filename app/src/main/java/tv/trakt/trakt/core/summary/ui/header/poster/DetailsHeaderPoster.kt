@@ -59,8 +59,8 @@ fun DetailsHeaderPoster(
     watching: Boolean,
     personImdb: ImdbId?,
     onBackClick: () -> Unit,
-    onShareClick: () -> Unit,
     onWatchedClick: () -> Unit,
+    onShareClick: (() -> Unit)? = null,
     topRightContent: (@Composable () -> Unit)? = null,
     extraRightColumn: @Composable () -> Unit = {},
     extraRightColumnAtBottom: Boolean = false,
@@ -215,10 +215,12 @@ fun DetailsHeaderPoster(
                     }
                 }
 
-                ShareIconButton(
-                    onClick = onShareClick,
-                    modifier = Modifier.padding(start = 20.dp),
-                )
+                if (onShareClick != null) {
+                    ShareIconButton(
+                        onClick = onShareClick,
+                        modifier = Modifier.padding(start = 20.dp),
+                    )
+                }
 
                 if (extraRightColumnAtBottom) {
                     Spacer(modifier = Modifier.weight(1F))

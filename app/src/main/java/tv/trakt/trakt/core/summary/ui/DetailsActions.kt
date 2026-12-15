@@ -25,13 +25,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.DefaultShadowColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -50,6 +50,13 @@ import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.model.SeasonalTheme
 
+private val ActionsSpacing = 32.dp
+
+// Transparent side margin inside each glyph at its rendered size, so gaps measure ink to ink.
+private val BookmarkInset = 5.dp
+private val ShareInset = 1.8.dp
+private val MoreInset = 7.9.dp
+
 @Composable
 internal fun DetailsActions(
     modifier: Modifier = Modifier,
@@ -67,6 +74,7 @@ internal fun DetailsActions(
     onSecondaryClick: (() -> Unit)? = null,
     onSecondaryLongClick: (() -> Unit)? = null,
     onTrailerClick: (() -> Unit)? = null,
+    onShareClick: (() -> Unit)? = null,
     onLightsaberToggle: ((Boolean) -> Unit)? = null,
     onMoreClick: (() -> Unit)? = null,
 ) {
@@ -118,10 +126,7 @@ internal fun DetailsActions(
                         top = 8.dp,
                         bottom = 8.dp,
                         start = 8.5.dp,
-                        end = when {
-                            secondaryVisible -> 20.dp
-                            else -> 32.dp
-                        },
+                        end = 20.dp,
                     ),
             ) {
                 Row(
@@ -202,7 +207,7 @@ internal fun DetailsActions(
                         }
                     }
 
-                    Spacer(modifier = Modifier.width(32.dp))
+                    Spacer(modifier = Modifier.width(ActionsSpacing / 2))
 
                     if (secondaryVisible) {
                         Icon(
@@ -216,14 +221,13 @@ internal fun DetailsActions(
                             },
                             contentDescription = null,
                             modifier = Modifier
+                                .padding(horizontal = ActionsSpacing / 2 - BookmarkInset)
                                 .onClickCombined(
                                     onClick = onSecondaryClick,
                                     onLongClick = onSecondaryLongClick,
                                 )
                                 .size(24.dp),
                         )
-
-                        Spacer(modifier = Modifier.width(32.dp))
 
                         Icon(
                             painter = painterResource(R.drawable.ic_trailer),
@@ -233,14 +237,28 @@ internal fun DetailsActions(
                             },
                             contentDescription = null,
                             modifier = Modifier
+                                .padding(horizontal = ActionsSpacing / 2)
+                                .graphicsLayer {
+                                    translationX = 1.dp.toPx()
+                                }
                                 .onClick(
                                     enabled = enabled && trailer,
                                     onClick = onTrailerClick ?: {},
                                 )
                                 .size(21.dp),
                         )
+                    }
 
-                        Spacer(modifier = Modifier.width(32.dp))
+                    if (onShareClick != null) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_share),
+                            tint = TraktTheme.colors.textPrimary,
+                            contentDescription = null,
+                            modifier = Modifier
+                                .padding(horizontal = ActionsSpacing / 2 - ShareInset)
+                                .onClick(onClick = onShareClick)
+                                .size(22.dp),
+                        )
                     }
 
                     Icon(
@@ -251,12 +269,12 @@ internal fun DetailsActions(
                         },
                         contentDescription = null,
                         modifier = Modifier
+                            .padding(start = ActionsSpacing / 2 - MoreInset)
                             .onClick(
                                 enabled = enabled,
                                 onClick = onMoreClick ?: {},
                             )
-                            .rotate(90F)
-                            .size(21.dp),
+                            .size(19.dp),
                     )
                 }
             }
@@ -297,12 +315,14 @@ private fun Preview() {
         ) {
             DetailsActions(
                 watched = true,
+                onShareClick = {},
             )
 
             DetailsActions(
                 watched = false,
                 watchlist = true,
                 lightsaber = true,
+                onShareClick = {},
             )
 
             DetailsActions(

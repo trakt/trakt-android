@@ -79,7 +79,6 @@ internal fun EpisodeDetailsTitleBar(
     episodeTranslation: MediaTranslation?,
     spoilersHidden: Boolean,
     onShowClick: (Show) -> Unit,
-    onShareClick: () -> Unit,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -121,15 +120,6 @@ internal fun EpisodeDetailsTitleBar(
             modifier = Modifier
                 .weight(1F)
                 .onClick(onClick = { onShowClick(show) }),
-        )
-
-        Icon(
-            painter = painterResource(R.drawable.ic_share),
-            tint = TraktTheme.colors.textPrimary,
-            contentDescription = null,
-            modifier = Modifier
-                .size(22.dp)
-                .onClick(onClick = onShareClick),
         )
     }
 }
@@ -439,7 +429,6 @@ private fun PreviewTitleBar() {
                 episodeTranslation = null,
                 spoilersHidden = false,
                 onShowClick = {},
-                onShareClick = {},
                 onBackClick = {},
             )
             EpisodeDetailsTitleBar(
@@ -448,7 +437,6 @@ private fun PreviewTitleBar() {
                 episodeTranslation = null,
                 spoilersHidden = true,
                 onShowClick = {},
-                onShareClick = {},
                 onBackClick = {},
             )
         }

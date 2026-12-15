@@ -125,8 +125,6 @@ import tv.trakt.trakt.core.summary.ui.DetailsActions
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.DetailsSocialRow
 import tv.trakt.trakt.core.summary.ui.MEDIA_SHARE_SOURCE
-import tv.trakt.trakt.core.summary.ui.RATE_NOW_SOURCE
-import tv.trakt.trakt.core.summary.ui.RateNowShareButton
 import tv.trakt.trakt.core.summary.ui.header.ShowDetailsHeader
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.SpoilerBlur
@@ -729,7 +727,6 @@ internal fun ShowDetailsContent(
                             state.loadingProgress.isLoading,
                         onCreatorClick = { onPersonClick?.invoke(it, PersonCreditsRole.CreatedBy) },
                         onBackClick = onBackClick ?: {},
-                        onShareClick = { onShareClick?.invoke(MEDIA_SHARE_SOURCE) },
                         notes = notes,
                         onNotesClick = onNotesClick ?: {},
                         onInfoClick = onInfoClick ?: {},
@@ -770,6 +767,7 @@ internal fun ShowDetailsContent(
                         onSecondaryClick = onWatchlistClick,
                         onSecondaryLongClick = onListsClick,
                         onTrailerClick = onTrailerClick,
+                        onShareClick = { onShareClick?.invoke(MEDIA_SHARE_SOURCE) },
                         onLightsaberToggle = onLightsaberToggle,
                         onMoreClick = onMoreClick,
                         modifier = Modifier
@@ -804,7 +802,6 @@ internal fun ShowDetailsContent(
                         onRatingClick = onRatingClick ?: {},
                         onRatingRemoveClick = onRatingRemoveClick ?: {},
                         onFavoriteClick = onFavoriteClick ?: {},
-                        onShareClick = { onShareClick?.invoke(RATE_NOW_SOURCE) },
                     )
                 }
 
@@ -1054,7 +1051,6 @@ fun DetailsRating(
     onRatingClick: (Int) -> Unit,
     onRatingRemoveClick: () -> Unit,
     onFavoriteClick: () -> Unit,
-    onShareClick: () -> Unit,
 ) {
     var animated by remember { mutableStateOf(false) }
 
@@ -1091,7 +1087,6 @@ fun DetailsRating(
                     onRatingRemoveClick = onRatingRemoveClick,
                     onFavoriteClick = onFavoriteClick,
                 )
-                RateNowShareButton(onClick = onShareClick)
             }
         }
     }
