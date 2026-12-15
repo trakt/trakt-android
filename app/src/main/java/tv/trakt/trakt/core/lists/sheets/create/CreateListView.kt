@@ -101,8 +101,8 @@ private fun CollaboratorsOfferContent(
             .padding(bottom = 24.dp),
     ) {
         TraktHeader(
-            title = stringResource(R.string.header_list_created_collaborators),
-            subtitle = listName,
+            title = listName,
+            subtitle = stringResource(R.string.header_list_created_collaborators),
             modifier = Modifier.padding(bottom = 12.dp),
         )
 
