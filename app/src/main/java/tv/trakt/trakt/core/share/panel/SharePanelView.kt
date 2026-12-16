@@ -22,6 +22,7 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.toSlugId
 import tv.trakt.trakt.core.share.model.ShareTarget
+import tv.trakt.trakt.core.share.shareIconRes
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
@@ -97,7 +98,7 @@ internal fun SharePanelView(
             }
             ShareSeparator()
             ShareButton(
-                icon = R.drawable.ic_share,
+                icon = shareIconRes(),
                 text = stringResource(R.string.button_text_share_via),
                 enabled = enabled,
                 onClick = onShareViaClick,

@@ -1,7 +1,7 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation.hal
+package tv.trakt.trakt.common.analytics.implementation.hal
 
-import tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.HalEvent
-import tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.HalEventStore
+import tv.trakt.trakt.common.analytics.implementation.hal.data.HalEvent
+import tv.trakt.trakt.common.analytics.implementation.hal.data.HalEventStore
 
 internal const val HAL_USER_TYPE_DIM = "user_type"
 private const val HAL_ANONYMOUS_USER_TYPE = "anonymous"

@@ -16,9 +16,9 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.details.lists.details.media.model.ListMediaItem
 import tv.trakt.trakt.app.core.lists.ListsConfig.LISTS_PAGE_LIMIT
 import tv.trakt.trakt.app.core.lists.usecases.GetListsShowsWatchlistUseCase
+import tv.trakt.trakt.common.analytics.Analytics
+import tv.trakt.trakt.common.analytics.logListSort
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
-import tv.trakt.trakt.common.firebase.analytics.Analytics
-import tv.trakt.trakt.common.firebase.analytics.logListSort
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.Show

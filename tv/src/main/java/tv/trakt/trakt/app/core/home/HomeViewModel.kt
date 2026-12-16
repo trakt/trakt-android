@@ -15,10 +15,10 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.Authenticated
 import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.Loading
 import tv.trakt.trakt.app.core.home.HomeState.AuthenticationState.Unauthenticated
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.data.local.MediaModeLocalSource
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.BACKGROUND_IMAGE_URL
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.User
 

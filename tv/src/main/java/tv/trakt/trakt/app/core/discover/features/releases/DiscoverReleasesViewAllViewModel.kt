@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.discover.DiscoverConfig.DISCOVER_RELEASES_LIMIT
 import tv.trakt.trakt.app.core.discover.DiscoverConfig.DISCOVER_RELEASES_RANGE
 import tv.trakt.trakt.app.core.discover.usecase.GetDiscoverMediaUseCase
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.calendar.CalendarItem
 

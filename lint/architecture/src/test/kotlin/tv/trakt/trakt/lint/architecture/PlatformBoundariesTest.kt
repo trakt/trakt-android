@@ -16,10 +16,10 @@ class PlatformBoundariesTest {
     @Test
     fun `firebase analytics stays behind the analytics interface`() {
         assertNoFiles(
-            "Use the Analytics interface outside common/firebase/analytics/.",
+            "Use the Analytics interface outside common/analytics/.",
             Project.scope.files
                 .filter { file -> file.imports.any { it.name.startsWith("com.google.firebase.analytics") } }
-                .filterNot { "/common/firebase/analytics/" in it.path },
+                .filterNot { "/common/analytics/" in it.path },
         )
     }
 

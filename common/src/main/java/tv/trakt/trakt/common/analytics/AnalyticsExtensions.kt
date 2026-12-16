@@ -1,4 +1,4 @@
-package tv.trakt.trakt.common.firebase.analytics
+package tv.trakt.trakt.common.analytics
 
 import tv.trakt.trakt.common.model.sorting.SortType
 import tv.trakt.trakt.common.model.sorting.Sorting

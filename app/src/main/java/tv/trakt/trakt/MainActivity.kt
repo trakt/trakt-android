@@ -43,10 +43,12 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.qualifier.named
 import timber.log.Timber
 import tv.trakt.trakt.app.TvSplashActivity
+import tv.trakt.trakt.common.analytics.Analytics
+import tv.trakt.trakt.common.analytics.experiments.Experiment
+import tv.trakt.trakt.common.analytics.experiments.usecases.GetExperimentVariantUseCase
 import tv.trakt.trakt.common.core.user.SpoilerState
 import tv.trakt.trakt.common.core.user.usecases.spoilers.GetSpoilerStateUseCase
 import tv.trakt.trakt.common.firebase.FirebaseConfig.RemoteKey.MOBILE_HTTPS_AUTH_CALLBACK_ENABLED
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.firebase.config.RemoteConfigManager
 import tv.trakt.trakt.common.helpers.extensions.isTelevision
 import tv.trakt.trakt.common.helpers.extensions.recordError
@@ -72,6 +74,7 @@ import tv.trakt.trakt.core.main.ui.watchlistprompt.WatchlistPromptHostState
 import tv.trakt.trakt.core.settings.data.ThemeModeCache
 import tv.trakt.trakt.core.settings.usecases.SeasonalThemeUseCase
 import tv.trakt.trakt.core.settings.usecases.ThemeModeUseCase
+import tv.trakt.trakt.core.share.LocalShareIconVariant
 import tv.trakt.trakt.ui.theme.LocalSeasonalFiltersEnabled
 import tv.trakt.trakt.ui.theme.LocalSeasonalTheme
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -113,6 +116,10 @@ internal class MainActivity : AppCompatActivity() {
 
     private val getSpoilerStateUseCase: GetSpoilerStateUseCase by lazy {
         inject<GetSpoilerStateUseCase>().value
+    }
+
+    private val getExperimentVariantUseCase: GetExperimentVariantUseCase by lazy {
+        inject<GetExperimentVariantUseCase>().value
     }
 
     private val authBrowser = AuthBrowser(
@@ -211,6 +218,9 @@ internal class MainActivity : AppCompatActivity() {
             val spoilerState by remember { getSpoilerStateUseCase.observe() }
                 .collectAsStateWithLifecycle(initialValue = SpoilerState())
 
+            val shareIconVariant by remember { getExperimentVariantUseCase.observe(Experiment.ShareIcon) }
+                .collectAsStateWithLifecycle(initialValue = null)
+
             val revealSpoiler = remember {
                 { type: MediaType -> analytics.logSpoilerReveal(type.value) }
             }
@@ -233,6 +243,7 @@ internal class MainActivity : AppCompatActivity() {
                     LocalSeasonalFiltersEnabled provides (activeSeason != null),
                     LocalSpoilerState provides spoilerState,
                     LocalSpoilerReveal provides revealSpoiler,
+                    LocalShareIconVariant provides shareIconVariant,
                 ) {
                     MainScreen(
                         viewModel = koinViewModel(),

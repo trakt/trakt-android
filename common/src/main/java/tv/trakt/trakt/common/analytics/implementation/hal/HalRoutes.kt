@@ -1,4 +1,4 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation.hal
+package tv.trakt.trakt.common.analytics.implementation.hal
 
 private val ROUTE_INVALID_CHARACTERS = Regex("[^a-z0-9_.-]")
 

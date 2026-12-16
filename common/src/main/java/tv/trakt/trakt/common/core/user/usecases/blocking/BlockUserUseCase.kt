@@ -1,7 +1,7 @@
 package tv.trakt.trakt.common.core.user.usecases.blocking
 
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.data.remote.UserSocialRemoteSource
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.model.TraktId
 
 /**

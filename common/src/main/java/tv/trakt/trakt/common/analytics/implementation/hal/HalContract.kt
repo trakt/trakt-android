@@ -1,6 +1,6 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation.hal
+package tv.trakt.trakt.common.analytics.implementation.hal
 
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 
 /**
  * Event names and dim keys accepted by HAL.
@@ -112,6 +112,7 @@ internal object HalContract {
     const val DIM_SOURCE = "source"
     const val DIM_SET = "set"
     const val DIM_STEP = "step"
+    const val DIM_EXPERIMENT = "experiment"
     const val DIM_METHOD = "method"
     const val DIM_MODE = "mode"
     const val DIM_FEATURE = "feature"

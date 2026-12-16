@@ -42,6 +42,7 @@ import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.common.ui.theme.colors.Shade10
 import tv.trakt.trakt.common.ui.theme.colors.Shade400
 import tv.trakt.trakt.common.ui.theme.colors.Shade900
+import tv.trakt.trakt.core.share.shareIconRes
 import tv.trakt.trakt.core.summary.helpers.Lightsaber
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -251,7 +252,7 @@ internal fun DetailsActions(
 
                     if (onShareClick != null) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_share),
+                            painter = painterResource(shareIconRes()),
                             tint = TraktTheme.colors.textPrimary,
                             contentDescription = null,
                             modifier = Modifier

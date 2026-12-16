@@ -18,8 +18,8 @@ import tv.trakt.trakt.app.core.profile.sections.favorites.model.getFavoritesSort
 import tv.trakt.trakt.app.core.profile.sections.favorites.model.interleaveFavorites
 import tv.trakt.trakt.app.core.profile.sections.favorites.usecases.GetFavoriteMoviesUseCase
 import tv.trakt.trakt.app.core.profile.sections.favorites.usecases.GetFavoriteShowsUseCase
-import tv.trakt.trakt.common.firebase.analytics.Analytics
-import tv.trakt.trakt.common.firebase.analytics.logListSort
+import tv.trakt.trakt.common.analytics.Analytics
+import tv.trakt.trakt.common.analytics.logListSort
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.sorting.Sorting
 

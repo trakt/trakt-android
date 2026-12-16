@@ -1,6 +1,6 @@
 package tv.trakt.trakt.core.billing.analytics
 
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import java.util.concurrent.atomic.AtomicBoolean
 

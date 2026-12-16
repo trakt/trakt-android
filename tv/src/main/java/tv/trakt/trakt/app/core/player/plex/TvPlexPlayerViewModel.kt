@@ -3,7 +3,7 @@ package tv.trakt.trakt.app.core.player.plex
 import androidx.lifecycle.ViewModel
 import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient
 import tv.trakt.trakt.app.core.plex.data.PlexTimelineClient.Snapshot
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.model.MediaType
 
 internal class TvPlexPlayerViewModel(

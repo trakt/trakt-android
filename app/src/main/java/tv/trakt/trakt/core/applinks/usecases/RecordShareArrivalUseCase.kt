@@ -1,8 +1,8 @@
 package tv.trakt.trakt.core.applinks.usecases
 
 import timber.log.Timber
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.auth.session.SessionManager
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.networking.api.v3.V3SocialApi
 import tv.trakt.trakt.common.networking.api.v3.model.V3ShareClickRequest

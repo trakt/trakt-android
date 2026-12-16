@@ -1,6 +1,6 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation
+package tv.trakt.trakt.common.analytics.implementation
 
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 
 internal class CompositeAnalytics(
     private val targets: List<Analytics>,
@@ -94,8 +94,9 @@ internal class CompositeAnalytics(
         source: String,
         type: String?,
         method: String?,
+        experiment: String?,
     ) {
-        targets.forEach { it.logShare(source, type, method) }
+        targets.forEach { it.logShare(source, type, method, experiment) }
     }
 
     override fun logShareOpen(

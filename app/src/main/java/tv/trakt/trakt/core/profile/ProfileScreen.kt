@@ -74,6 +74,7 @@ import tv.trakt.trakt.core.profile.sections.thismonth.ProfileStatsCard
 import tv.trakt.trakt.core.profile.sections.thismonth.all.AllTimeStatsSheet
 import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.share.panel.LocalOpenShare
+import tv.trakt.trakt.core.share.shareIconRes
 import tv.trakt.trakt.helpers.ScreenHeaderState
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.helpers.rememberHeaderState
@@ -460,7 +461,7 @@ private fun ProfileHeaderActions(
             GettingStartedHeaderIcon(header = gettingStarted)
         } else {
             Icon(
-                painter = painterResource(R.drawable.ic_share),
+                painter = painterResource(shareIconRes()),
                 contentDescription = null,
                 tint = TraktTheme.colors.textPrimary,
                 modifier = Modifier

@@ -16,9 +16,9 @@ import kotlinx.coroutines.launch
 import tv.trakt.trakt.app.core.discover.DiscoverConfig.DISCOVER_PAGE_LIMIT
 import tv.trakt.trakt.app.core.discover.features.media.navigation.DiscoverMediaDestination
 import tv.trakt.trakt.app.core.discover.usecase.GetDiscoverMediaUseCase
+import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.core.user.CollectionStateProvider
 import tv.trakt.trakt.common.core.user.UserCollectionState
-import tv.trakt.trakt.common.firebase.analytics.Analytics
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.discover.DiscoverItem
 

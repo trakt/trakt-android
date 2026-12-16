@@ -1,4 +1,4 @@
-package tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.work
+package tv.trakt.trakt.common.analytics.implementation.hal.data.work
 
 import android.content.Context
 import androidx.work.BackoffPolicy
@@ -11,11 +11,11 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.CancellationException
 import timber.log.Timber
-import tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.HalEvent
-import tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.HalEventStore
-import tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.encodeHalBatch
-import tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.remote.HalDelivery
-import tv.trakt.trakt.common.firebase.analytics.implementation.hal.data.remote.HalSender
+import tv.trakt.trakt.common.analytics.implementation.hal.data.HalEvent
+import tv.trakt.trakt.common.analytics.implementation.hal.data.HalEventStore
+import tv.trakt.trakt.common.analytics.implementation.hal.data.encodeHalBatch
+import tv.trakt.trakt.common.analytics.implementation.hal.data.remote.HalDelivery
+import tv.trakt.trakt.common.analytics.implementation.hal.data.remote.HalSender
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.toJavaDuration
 

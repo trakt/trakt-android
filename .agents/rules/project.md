@@ -46,7 +46,8 @@ trakt-android/
 │       ├── data/            # remote/ and local/ sources, hand-written dto/ and request/ types
 │       ├── model/           # domain models
 │       ├── networking/      # Ktor client factory, interceptors
-│       ├── firebase/        # Crashlytics, Remote Config, analytics (see analytics.md)
+│       ├── analytics/       # Analytics interface, backends, experiments (see analytics.md)
+│       ├── firebase/        # Remote Config, in-app review
 │       ├── helpers/
 │       └── ui/              # cross-platform Compose primitives
 ├── resources/           # com.android.library — strings, drawables, i18n

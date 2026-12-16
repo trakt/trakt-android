@@ -1,7 +1,7 @@
 package tv.trakt.trakt.core.comments.features.translation.external
 
 import androidx.lifecycle.ViewModel
-import tv.trakt.trakt.common.firebase.analytics.Analytics
+import tv.trakt.trakt.common.analytics.Analytics
 
 internal class ExternalTranslationViewModel(
     private val analytics: Analytics,

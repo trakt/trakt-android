@@ -19,6 +19,7 @@ import org.koin.androidx.workmanager.koin.workManagerFactory
 import org.koin.core.context.startKoin
 import timber.log.Timber
 import tv.trakt.trakt.app.TvActivity
+import tv.trakt.trakt.common.analytics.di.analyticsModule
 import tv.trakt.trakt.common.auth.di.commonAuthModule
 import tv.trakt.trakt.common.core.lists.di.manageListsModule
 import tv.trakt.trakt.common.core.search.di.commonSearchModule
@@ -29,7 +30,6 @@ import tv.trakt.trakt.common.core.translations.di.translationsModule
 import tv.trakt.trakt.common.core.tutorials.di.tutorialsModule
 import tv.trakt.trakt.common.data.local.di.localSourcesModule
 import tv.trakt.trakt.common.data.remote.di.remoteSourcesModule
-import tv.trakt.trakt.common.firebase.analytics.di.analyticsModule
 import tv.trakt.trakt.common.firebase.config.RemoteConfigManager
 import tv.trakt.trakt.common.firebase.config.di.remoteConfigModule
 import tv.trakt.trakt.common.firebase.inappreview.di.inAppReviewModule
