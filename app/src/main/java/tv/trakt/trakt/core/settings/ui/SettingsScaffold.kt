@@ -48,6 +48,7 @@ internal fun SettingsScaffold(
             .plus(4.dp),
         bottom = WindowInsets.navigationBars.asPaddingValues()
             .calculateBottomPadding()
+            .plus(TraktTheme.size.navigationBarHeight)
             .plus(TraktTheme.spacing.mainPageBottomSpace),
     )
 
