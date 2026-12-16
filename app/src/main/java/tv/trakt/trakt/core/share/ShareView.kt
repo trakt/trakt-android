@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -34,7 +33,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign.Companion.Center
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -45,6 +43,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaType
@@ -54,7 +53,7 @@ import tv.trakt.trakt.core.share.model.ShareImageVariant
 import tv.trakt.trakt.core.share.model.ShareImageVariant.Default
 import tv.trakt.trakt.core.share.model.ShareImageVariant.Feed
 import tv.trakt.trakt.core.share.model.ShareImageVariant.Story
-import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.buttons.PrimaryButton
@@ -75,7 +74,6 @@ internal fun ShareView(
     )
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ShareContent(
     state: ShareState,
@@ -177,6 +175,7 @@ private fun ShareContent(
                     iconSize = 24.dp,
                     iconSpace = 4.dp,
                     containerColor = Color.Transparent,
+                    contentColor = TraktTheme.colors.textPrimary,
                     onClick = {
                         if (isLoading) {
                             return@PrimaryButton
@@ -220,7 +219,6 @@ private fun ShareContent(
 }
 
 @Composable
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private fun ShareButtons(
     modifier: Modifier = Modifier,
     selectedVariant: ShareImageVariant,
@@ -349,15 +347,10 @@ private suspend fun shareToInstagramStories(
     }
 }
 
-@Preview(
-    device = "id:pixel_5",
-    showBackground = true,
-    backgroundColor = 0xFF131517,
-    widthDp = 400,
-)
+@PreviewTraktLightDark
 @Composable
 private fun PreviewShareContent() {
-    TraktThemeLightDark {
+    TraktThemePreview {
         ShareContent(
             state = ShareState(
                 media = ShareState.Media(
@@ -365,6 +358,16 @@ private fun PreviewShareContent() {
                     slug = "the-matrix".toSlugId(),
                 ),
             ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewShareContentLoading() {
+    TraktThemePreview {
+        ShareContent(
+            state = ShareState(media = null),
         )
     }
 }
