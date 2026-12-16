@@ -15,6 +15,7 @@ import tv.trakt.trakt.widgets.widgetTargetIntent
 internal fun ContinueWatchingMovieView(
     item: ContinueWatchingWidgetItem.Movie,
     width: Dp,
+    imageHeight: Dp,
     modifier: GlanceModifier = GlanceModifier,
 ) {
     val context = LocalContext.current
@@ -24,6 +25,7 @@ internal fun ContinueWatchingMovieView(
         subtitle = item.runtimeText,
         image = item.image,
         width = width,
+        imageHeight = imageHeight,
         onImageClick = actionStartActivity(context.widgetTargetIntent(item.imageTarget)),
         onTitleClick = actionStartActivity(context.widgetTargetIntent(item.titleTarget)),
         modifier = modifier,

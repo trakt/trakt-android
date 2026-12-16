@@ -10,6 +10,7 @@ import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.request.allowRgb565
 import coil3.size.Precision
+import coil3.size.Scale
 import coil3.toBitmap
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.async
@@ -22,6 +23,7 @@ import tv.trakt.trakt.common.core.home.model.UpNextShow
 import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.durationFormat
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.home.sections.upnext.usecases.GetUpNextUseCase
 import tv.trakt.trakt.resources.R
@@ -97,8 +99,8 @@ internal class ContinueWatchingWidgetDataSource(
                     title = show.title,
                     image = loadImage(
                         context = context,
-                        url = show.images?.getFanartUrl()
-                            .withFallback(progress.nextEpisode?.images?.getScreenshotUrl()),
+                        url = show.images?.getFanartUrl(Thumb)
+                            .withFallback(progress.nextEpisode?.images?.getScreenshotUrl(Thumb)),
                     ),
                     progress = progress.remainingPercent,
                     imageTarget = progress.nextEpisode.episodeTarget(showId = show.ids.trakt),
@@ -120,8 +122,7 @@ internal class ContinueWatchingWidgetDataSource(
                 ContinueWatchingWidgetItem.Movie(
                     key = key,
                     title = movie.title,
-                    image = loadImage(context = context, url = movie.images?.getFanartUrl()),
-                    // Mirrors `HomeUpNextMovieView`: never a full bar, so the chip keeps its shape.
+                    image = loadImage(context = context, url = movie.images?.getFanartUrl(Thumb)),
                     progress = (progress.progress / 100F).coerceIn(0F, MAX_MOVIE_PROGRESS),
                     imageTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
                     titleTarget = WidgetIntentTarget.Movie(movieId = movie.ids.trakt.value),
@@ -145,6 +146,7 @@ internal class ContinueWatchingWidgetDataSource(
             .data(url)
             .size(IMAGE_WIDTH_PX, IMAGE_HEIGHT_PX)
             .precision(Precision.INEXACT)
+            .scale(Scale.FILL)
             .allowRgb565(true)
             .allowHardware(false)
             .build()
@@ -160,7 +162,7 @@ internal class ContinueWatchingWidgetDataSource(
 
         // Downscaled deliberately: every bitmap rides along in the RemoteViews parcel.
         const val IMAGE_WIDTH_PX = 384
-        const val IMAGE_HEIGHT_PX = 216
+        const val IMAGE_HEIGHT_PX = 384
     }
 }
 
