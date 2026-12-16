@@ -31,6 +31,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.countryLocale
+import tv.trakt.trakt.common.helpers.extensions.rememberMinutesFormat
 import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaStatus
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
@@ -664,7 +665,7 @@ private fun RuntimeFilter(
             ) {
                 for (i in 0..500 step 500) {
                     Text(
-                        text = stringResource(R.string.label_minutes_short, i),
+                        text = i.rememberMinutesFormat(),
                         color = TraktTheme.colors.textSecondary,
                         style = TraktTheme.typography.meta,
                         textAlign = TextAlign.Center,
@@ -678,7 +679,7 @@ private fun RuntimeFilter(
             ) {
                 for (i in 100..400 step 100) {
                     Text(
-                        text = stringResource(R.string.label_minutes_short, i),
+                        text = i.rememberMinutesFormat(),
                         color = TraktTheme.colors.textSecondary,
                         style = TraktTheme.typography.meta,
                         textAlign = TextAlign.Center,
