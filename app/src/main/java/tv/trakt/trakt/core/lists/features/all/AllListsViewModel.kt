@@ -278,7 +278,7 @@ internal class AllListsViewModel(
 
                 if (newItems.isNotEmpty()) {
                     itemsState.update { state ->
-                        val lists = state?.plus(newItems)
+                        val lists = state?.plus(newItems)?.distinctBy { it.id }
                         when (filterState.value) {
                             Collaborations -> lists?.sortedByDescending { it.updatedAt }
                             else -> lists
