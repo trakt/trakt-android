@@ -132,6 +132,7 @@ dependencies {
     implementation(libs.androidx.foundation)
     implementation(libs.android.material)
     implementation(libs.androidx.navigation)
+    implementation(libs.androidx.navigationevent.compose)
     implementation(libs.androidx.datastore)
     implementation(libs.androidx.work)
     implementation(libs.android.billing)

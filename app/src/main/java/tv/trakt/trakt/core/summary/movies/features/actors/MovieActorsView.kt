@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
@@ -52,7 +53,6 @@ import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
-import kotlin.random.Random.Default.nextInt
 
 @Composable
 internal fun MovieActorsView(
@@ -158,10 +158,10 @@ private fun ContentList(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainRowSpace),
         contentPadding = contentPadding,
     ) {
-        items(
+        itemsIndexed(
             items = listItems,
-            key = { it.person.ids.trakt.value.plus(nextInt()) },
-        ) { item ->
+            key = { index, item -> "${item.person.ids.trakt.value}_$index" },
+        ) { _, item ->
             VerticalMediaCard(
                 title = "",
                 more = false,

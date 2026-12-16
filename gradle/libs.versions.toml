@@ -39,6 +39,7 @@ material3 = "1.5.0"
 material3Adaptive = "1.3.0"
 openapi = "7.28.0"
 media3 = "1.11.1"
+navigationEvent = "1.2.0"
 phoenix = "3.0.0"
 qr = "1.0.1"
 timber = "5.0.1"
@@ -88,6 +89,7 @@ androidx-tv-foundation = { group = "androidx.tv", name = "tv-foundation", versio
 androidx-tv-material = { group = "androidx.tv", name = "tv-material", version.ref = "tvMaterial" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref = "composeNavigation" }
+androidx-navigationevent-compose = { group = "androidx.navigationevent", name = "navigationevent-compose", version.ref = "navigationEvent" }
 androidx-datastore = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 androidx-app-review = { group = "com.google.android.play", name = "review-ktx", version.ref = "inAppReview" }
 androidx-app-update = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "inAppUpdate" }
