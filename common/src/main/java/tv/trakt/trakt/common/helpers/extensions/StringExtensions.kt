@@ -119,6 +119,17 @@ fun Int.rememberYearsFormat(): String {
     }
 }
 
+@Composable
+fun Int.rememberMinutesFormat(): String {
+    val appLocale = remember(LocalConfiguration.current) {
+        AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault()
+    }
+    return remember(this, appLocale) {
+        MeasureFormat.getInstance(appLocale, FormatWidth.NARROW)
+            .format(Measure(this, MeasureUnit.MINUTE))
+    }
+}
+
 /**
  * Composable function that formats a duration in minutes into a human-readable string and remembers the result.
  * If the duration is null, it returns "N/A".
