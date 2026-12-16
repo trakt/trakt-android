@@ -1,5 +1,23 @@
 [
   {
+    "id": 37,
+    "version": "3.34.0",
+    "notes": [
+      {
+        "title": "Share & React",
+        "text": "After adding or watching a title, share it or react right away. Every title menu now has Share too."
+      },
+      {
+        "title": "Widgets Update",
+        "text": "New scrollable Continue Watching widget to see up to 10 titles. The default widget now fills its space."
+      },
+      {
+        "title": "List Collaborators",
+        "text": "Just created a list? Invite friends and followers right away to build it together!"
+      }
+    ]
+  },
+  {
     "id": 36,
     "version": "3.32.0",
     "notes": [
@@ -94,28 +112,6 @@
       {
         "title": "Manage Lists",
         "text": "Add anything to your lists straight from the long-press menu on movies, shows, seasons and episodes."
-      }
-    ]
-  },
-  {
-    "id": 31,
-    "version": "3.27.0",
-    "notes": [
-      {
-        "title": "Taste Match",
-        "text": "See how your taste compares with other members. Tap the match score on their profile to see your shared favorites and topics."
-      },
-      {
-        "title": "Sorting",
-        "text": "Sort Progress and Continue Watching by title, release date, rating and more with the new sort button."
-      },
-      {
-        "title": "Episode Lists",
-        "text": "Add episodes and seasons to your lists. Tap Manage lists in the episode menu, or the lists icon on the seasons screen."
-      },
-      {
-        "title": "Person Credits Details",
-        "text": "Tap Shows, Movies or From My History on a person page to browse all their credits, filtered by department."
       }
     ]
   }
