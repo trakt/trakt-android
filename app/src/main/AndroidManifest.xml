@@ -224,6 +224,21 @@
     </receiver>
 
     <receiver
+      android:name=".widgets.widget.continuewatching.ScrollableContinueWatchingWidgetReceiver"
+      android:exported="false"
+      android:label="@string/page_title_up_next_scrollable"
+      >
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_continue_watching"
+        />
+    </receiver>
+
+    <receiver
       android:name=".widgets.widget.calendar.CalendarWidgetReceiver"
       android:exported="false"
       android:label="@string/page_title_calendar"

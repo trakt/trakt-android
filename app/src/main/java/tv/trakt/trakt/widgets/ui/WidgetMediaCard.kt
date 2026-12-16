@@ -43,6 +43,7 @@ internal fun WidgetMediaCard(
     image: Bitmap?,
     width: Dp,
     onImageClick: Action,
+    imageHeight: Dp = width / HorizontalImageAspectRatio,
     onTitleClick: Action,
     modifier: GlanceModifier = GlanceModifier,
     @DrawableRes titleIconRes: Int? = null,
@@ -54,7 +55,7 @@ internal fun WidgetMediaCard(
             contentAlignment = Alignment.BottomStart,
             modifier = GlanceModifier
                 .width(width)
-                .height(width / HorizontalImageAspectRatio)
+                .height(imageHeight)
                 .background(WidgetTheme.colors.placeholderContainer)
                 .cornerRadius(WidgetDimensions.cardCornerRadius)
                 .clickable(onImageClick),

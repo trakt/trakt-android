@@ -15,7 +15,7 @@ import timber.log.Timber
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.offline.model.OfflineQueuedException
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.widgets.widget.continuewatching.ContinueWatchingWidget
+import tv.trakt.trakt.widgets.widget.continuewatching.ContinueWatchingWidgetUpdater
 import tv.trakt.trakt.widgets.widget.continuewatching.data.ContinueWatchingWidgetDataSource
 import tv.trakt.trakt.widgets.widget.continuewatching.usecases.WidgetAddToHistoryUseCase
 
@@ -28,6 +28,7 @@ internal class MarkWatchedAction :
     KoinComponent {
     private val dataSource: ContinueWatchingWidgetDataSource by inject()
     private val addToHistoryUseCase: WidgetAddToHistoryUseCase by inject()
+    private val updater: ContinueWatchingWidgetUpdater by inject()
 
     override suspend fun onAction(
         context: Context,
@@ -37,11 +38,9 @@ internal class MarkWatchedAction :
         val itemKey = parameters[ITEM_KEY_PARAM] ?: return
         val episodeId = parameters[EPISODE_ID_PARAM] ?: return
 
-        val widget = ContinueWatchingWidget(dataSource)
-
         dataSource.setPendingItem(itemKey)
         // A live session recomposes off the data source; this covers an idle widget without one.
-        widget.update(context, glanceId)
+        updater.render(glanceId)
 
         try {
             addToHistoryUseCase.addToHistory(episodeId = episodeId.toTraktId())
@@ -54,7 +53,7 @@ internal class MarkWatchedAction :
             showMessage(context, R.string.error_text_unexpected_error_short)
         } finally {
             dataSource.setPendingItem(null)
-            widget.update(context, glanceId)
+            updater.render(glanceId)
         }
     }
 

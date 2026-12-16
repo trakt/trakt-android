@@ -1,6 +1,7 @@
 package tv.trakt.trakt.widgets.widget.continuewatching
 
 import android.content.Context
+import androidx.glance.GlanceId
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.CoroutineScope
@@ -21,16 +22,19 @@ internal class ContinueWatchingWidgetUpdater(
     /** No-ops for ids owned by other widgets, so config can render every updater blindly. */
     suspend fun render(appWidgetId: Int) {
         try {
-            val manager = GlanceAppWidgetManager(context)
-            val glanceId = manager.getGlanceIdBy(appWidgetId)
-            if (glanceId !in manager.getGlanceIds(ContinueWatchingWidget::class.java)) return
-
-            ContinueWatchingWidget(dataSource).update(context, glanceId)
+            render(GlanceAppWidgetManager(context).getGlanceIdBy(appWidgetId))
         } catch (error: Exception) {
             error.rethrowCancellation {
                 Timber.w(error, "Failed to render the Continue Watching widget %d", appWidgetId)
             }
         }
+    }
+
+    suspend fun render(glanceId: GlanceId) {
+        val manager = GlanceAppWidgetManager(context)
+        widgets()
+            .firstOrNull { glanceId in manager.getGlanceIds(it.javaClass) }
+            ?.update(context, glanceId)
     }
 
     fun refreshInBackground() {
@@ -39,16 +43,23 @@ internal class ContinueWatchingWidgetUpdater(
 
     suspend fun refresh() {
         try {
-            GlanceAppWidgetManager(context)
-                .getGlanceIds(ContinueWatchingWidget::class.java)
-                .also { if (it.isEmpty()) return }
+            val manager = GlanceAppWidgetManager(context)
+            val placed = widgets().filter { manager.getGlanceIds(it.javaClass).isNotEmpty() }
+            if (placed.isEmpty()) return
 
             dataSource.refresh(context = context, limit = MAX_ITEM_COUNT)
-            ContinueWatchingWidget(dataSource).updateAll(context)
+            placed.forEach { it.updateAll(context) }
         } catch (error: Exception) {
             error.rethrowCancellation {
                 Timber.w(error, "Failed to refresh the Continue Watching widget")
             }
         }
+    }
+
+    private fun widgets(): List<ContinueWatchingWidget> {
+        return listOf(
+            ContinueWatchingWidget(dataSource),
+            ScrollableContinueWatchingWidget(dataSource),
+        )
     }
 }
