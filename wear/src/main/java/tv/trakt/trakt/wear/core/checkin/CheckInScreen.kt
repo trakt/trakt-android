@@ -28,6 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.material3.AlertDialog
 import androidx.wear.compose.material3.AlertDialogDefaults
 import androidx.wear.compose.material3.CircularProgressIndicator
+import androidx.wear.compose.material3.CircularProgressIndicatorDefaults
 import androidx.wear.compose.material3.CompactButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
@@ -49,7 +50,7 @@ import kotlin.math.roundToLong
 import kotlin.time.Duration.Companion.seconds
 
 // Keeps the progress ring off the bezel.
-private val ringPadding = 4.dp
+private val ringPadding = 5.dp
 
 // Keeps the text inside the visible area of a round screen.
 private val contentPadding = 28.dp
@@ -136,6 +137,7 @@ private fun ActiveView(
             indicatorColor = TraktTheme.colors.accent,
             trackColor = TraktTheme.colors.chipContainer,
         ),
+        strokeWidth = CircularProgressIndicatorDefaults.largeStrokeWidth,
         modifier = Modifier
             .fillMaxSize()
             .padding(ringPadding),
@@ -145,12 +147,13 @@ private fun ActiveView(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(contentSpacing, Alignment.CenterVertically),
         modifier = Modifier
+            .padding(top = 8.dp)
             .fillMaxSize()
             .padding(contentPadding),
     ) {
         Text(
             text = stringResource(R.string.button_text_checkin),
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.bodyExtraSmall,
             color = TraktTheme.colors.textSecondary,
             maxLines = 1,
         )
