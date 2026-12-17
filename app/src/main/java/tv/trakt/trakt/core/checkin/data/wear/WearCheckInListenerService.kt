@@ -28,7 +28,7 @@ internal class WearCheckInListenerService : WearableListenerService() {
             WearCheckIn.PATH_REFRESH -> {
                 scope.launch {
                     checkInManager.checkActive()
-                    wearCheckInSync.syncNow()
+                    wearCheckInSync.clearIfIdle()
                 }
             }
         }
