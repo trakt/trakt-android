@@ -72,6 +72,9 @@ private const val PAGE_RATING = 1
 private const val RING_GAP_ANGLE = 14F
 private const val FULL_CIRCLE_ANGLE = 360F
 
+// Below this the ring draws a dot or a stub that is easy to miss right after a check-in starts.
+private const val RING_MIN_PROGRESS = 0.04F
+
 @Composable
 internal fun CheckInScreen(viewModel: CheckInViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -238,7 +241,7 @@ private fun ProgressView(
         modifier = Modifier.fillMaxSize(),
     ) {
         CircularProgressIndicator(
-            progress = { checkIn.progressAt(now) },
+            progress = { checkIn.progressAt(now).coerceAtLeast(RING_MIN_PROGRESS) },
             colors = ProgressIndicatorDefaults.colors(
                 indicatorColor = TraktTheme.colors.accentPalette.shade400,
                 trackColor = TraktTheme.colors.chipContainer,
