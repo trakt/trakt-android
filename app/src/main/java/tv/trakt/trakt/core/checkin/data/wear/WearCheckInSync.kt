@@ -22,6 +22,7 @@ import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.extensions.stripMarkdown
+import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.core.checkin.data.CheckInManager
 import tv.trakt.trakt.core.checkin.model.CheckInState
@@ -29,7 +30,7 @@ import tv.trakt.trakt.core.checkin.model.afterCredits
 import tv.trakt.trakt.core.trivia.usecases.GetTriviaUseCase
 
 // A data item holds at most 100 KB, so only the first facts travel to the watch.
-private const val TRIVIA_LIMIT = 30
+private const val TRIVIA_LIMIT = 20
 
 internal class WearCheckInSync(
     private val appContext: Context,
@@ -164,6 +165,7 @@ private fun CheckInState.toWearCheckIn(): WearCheckIn? {
                 expiresAtMillis = expiresAt.toEpochMilli(),
                 endsAtMillis = endsAt.toEpochMilli(),
                 afterCredits = afterCredits,
+                fanartUrl = movie.images?.getFanartUrl(Images.Size.Thumb),
             )
         }
         is CheckInState.ActiveEpisode -> {
@@ -174,6 +176,7 @@ private fun CheckInState.toWearCheckIn(): WearCheckIn? {
                 endsAtMillis = endsAt.toEpochMilli(),
                 season = episode.season,
                 episode = episode.number,
+                fanartUrl = show.images?.getFanartUrl(Images.Size.Thumb),
             )
         }
         CheckInState.Idle, CheckInState.Loading, is CheckInState.Error -> {

@@ -16,6 +16,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -38,6 +45,7 @@ import androidx.wear.compose.material3.ProgressIndicatorDefaults
 import androidx.wear.compose.material3.SwipeToDismissBox
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.VerticalPagerScaffold
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.core.wear.WearCheckIn
@@ -57,7 +65,7 @@ import kotlin.math.roundToLong
 import kotlin.time.Duration.Companion.seconds
 
 // Keeps the progress ring off the bezel.
-private val ringPadding = 4.dp
+private val ringPadding = 5.dp
 
 // Keeps the text inside the visible area of a round screen.
 private val contentPadding = 32.dp
@@ -71,6 +79,13 @@ private const val PAGE_RATING = 1
 // The ring leaves a gap at 3 o'clock, where the page indicator sits.
 private const val RING_GAP_ANGLE = 14F
 private const val FULL_CIRCLE_ANGLE = 360F
+
+// The fanart is a faint backdrop inside the ring: the text on top of it has to stay readable.
+private const val FANART_ALPHA = 0.3F
+
+// Share of the radius that stays fully visible before the image fades out towards the ring.
+private const val FANART_FADE_START = 0.6F
+private val fanartGap = 2.dp
 
 // Below this the ring draws a dot or a stub that is easy to miss right after a check-in starts.
 private const val RING_MIN_PROGRESS = 0.04F
@@ -236,17 +251,43 @@ private fun ProgressView(
         Instant.ofEpochMilli(checkIn.expiresAtMillis).toLocal().format(timeFormatter)
     }
 
+    val ringStrokeWidth = CircularProgressIndicatorDefaults.largeStrokeWidth
+
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.fillMaxSize(),
     ) {
+        if (checkIn.fanartUrl != null) {
+            AsyncImage(
+                model = checkIn.fanartUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alpha = FANART_ALPHA,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(ringPadding + ringStrokeWidth + fanartGap)
+                    // Offscreen, so the fade erases the image only and not what is behind it.
+                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                    .drawWithContent {
+                        drawContent()
+                        drawRect(
+                            brush = Brush.radialGradient(
+                                FANART_FADE_START to Color.Black,
+                                1F to Color.Transparent,
+                            ),
+                            blendMode = BlendMode.DstIn,
+                        )
+                    },
+            )
+        }
+
         CircularProgressIndicator(
             progress = { checkIn.progressAt(now).coerceAtLeast(RING_MIN_PROGRESS) },
             colors = ProgressIndicatorDefaults.colors(
                 indicatorColor = TraktTheme.colors.accentPalette.shade400,
-                trackColor = TraktTheme.colors.chipContainer,
+                trackColor = TraktTheme.colors.chipContainer.copy(alpha = 0.75F),
             ),
-            strokeWidth = CircularProgressIndicatorDefaults.largeStrokeWidth,
+            strokeWidth = ringStrokeWidth,
             startAngle = RING_GAP_ANGLE,
             endAngle = FULL_CIRCLE_ANGLE - RING_GAP_ANGLE,
             modifier = Modifier
