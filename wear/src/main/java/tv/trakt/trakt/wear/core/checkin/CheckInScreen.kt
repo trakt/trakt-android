@@ -25,15 +25,19 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.wear.compose.foundation.pager.PagerState
+import androidx.wear.compose.foundation.pager.VerticalPager
+import androidx.wear.compose.foundation.pager.rememberPagerState
 import androidx.wear.compose.material3.AlertDialog
 import androidx.wear.compose.material3.AlertDialogDefaults
 import androidx.wear.compose.material3.CircularProgressIndicator
 import androidx.wear.compose.material3.CircularProgressIndicatorDefaults
-import androidx.wear.compose.material3.CompactButton
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ProgressIndicatorDefaults
+import androidx.wear.compose.material3.SwipeToDismissBox
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.VerticalPagerScaffold
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.core.wear.WearCheckIn
@@ -44,18 +48,26 @@ import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.timeFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.wear.core.checkin.components.CheckInActionsView
+import tv.trakt.trakt.wear.core.checkin.components.CheckInTriviaView
 import tv.trakt.trakt.wear.ui.theme.TraktTheme
 import java.time.Instant
 import kotlin.math.roundToLong
 import kotlin.time.Duration.Companion.seconds
 
 // Keeps the progress ring off the bezel.
-private val ringPadding = 5.dp
+private val ringPadding = 6.dp
 
 // Keeps the text inside the visible area of a round screen.
-private val contentPadding = 28.dp
-private val contentSpacing = 2.dp
+private val contentPadding = 32.dp
+private val contentSpacing = 0.dp
 private val logoSize = 32.dp
+
+private const val PAGE_COUNT = 2
+
+// The ring leaves a gap at 3 o'clock, where the page indicator sits.
+private const val RING_GAP_ANGLE = 12F
+private const val FULL_CIRCLE_ANGLE = 360F
 
 @Composable
 internal fun CheckInScreen(viewModel: CheckInViewModel = koinViewModel()) {
@@ -87,6 +99,8 @@ private fun CheckInContent(
     }
 
     val checkIn = state.checkIn?.takeIf { now.toEpochMilli() < it.endsAtMillis }
+    var triviaVisible by rememberSaveable(checkIn?.startedAtMillis) { mutableStateOf(false) }
+    val pagerState = rememberPagerState(pageCount = { PAGE_COUNT })
 
     Box(
         contentAlignment = Alignment.Center,
@@ -94,12 +108,31 @@ private fun CheckInContent(
             .fillMaxSize()
             .background(TraktTheme.colors.backgroundPrimary),
     ) {
-        if (checkIn != null) {
+        if (checkIn != null && triviaVisible) {
+            SwipeToDismissBox(
+                onDismissed = { triviaVisible = false },
+            ) { isBackground ->
+                if (isBackground) {
+                    ActiveView(
+                        checkIn = checkIn,
+                        now = now,
+                        stopping = state.stopping,
+                        pagerState = pagerState,
+                        onStopClick = onStopClick,
+                        onTriviaClick = {},
+                    )
+                } else {
+                    CheckInTriviaView(facts = checkIn.trivia)
+                }
+            }
+        } else if (checkIn != null) {
             ActiveView(
                 checkIn = checkIn,
                 now = now,
                 stopping = state.stopping,
+                pagerState = pagerState,
                 onStopClick = onStopClick,
+                onTriviaClick = { triviaVisible = true },
             )
         } else if (state.loading == LoadingState.Done) {
             EmptyView()
@@ -112,89 +145,30 @@ private fun ActiveView(
     checkIn: WearCheckIn,
     now: Instant,
     stopping: Boolean,
+    pagerState: PagerState,
     onStopClick: () -> Unit,
+    onTriviaClick: () -> Unit,
 ) {
     var confirmStop by remember { mutableStateOf(false) }
-    var endsAtMode by rememberSaveable { mutableStateOf(true) }
 
-    val season = checkIn.season
-    val episode = checkIn.episode
-
-    val secondsLeft = ((checkIn.expiresAtMillis - now.toEpochMilli()) / 1000).coerceAtLeast(0)
-    val durationText = when {
-        secondsLeft > 60 -> rememberDurationFormat((secondsLeft / 60F).roundToLong())
-        else -> "<${rememberDurationFormat(1)}"
-    }
-
-    val timeFormatter = timeFormat()
-    val endsAtText = remember(checkIn.expiresAtMillis, timeFormatter) {
-        Instant.ofEpochMilli(checkIn.expiresAtMillis).toLocal().format(timeFormatter)
-    }
-
-    CircularProgressIndicator(
-        progress = { checkIn.progressAt(now) },
-        colors = ProgressIndicatorDefaults.colors(
-            indicatorColor = TraktTheme.colors.accent,
-            trackColor = TraktTheme.colors.chipContainer,
-        ),
-        strokeWidth = CircularProgressIndicatorDefaults.largeStrokeWidth,
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(ringPadding),
-    )
-
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(contentSpacing, Alignment.CenterVertically),
-        modifier = Modifier
-            .padding(top = 8.dp)
-            .fillMaxSize()
-            .padding(contentPadding),
-    ) {
-        Text(
-            text = stringResource(R.string.button_text_checkin),
-            style = MaterialTheme.typography.bodyExtraSmall,
-            color = TraktTheme.colors.textSecondary,
-            maxLines = 1,
-        )
-        Text(
-            text = checkIn.title,
-            style = MaterialTheme.typography.titleMedium,
-            color = TraktTheme.colors.textPrimary,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(
-            text = when {
-                season != null && episode != null -> {
-                    stringResource(R.string.episode_footer_season_episode, season, episode)
-                }
-                else -> {
-                    stringResource(R.string.translated_value_type_movie)
-                }
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = TraktTheme.colors.textSecondary,
-            maxLines = 1,
-        )
-        Text(
-            text = when {
-                endsAtMode -> stringResource(R.string.text_ends_at, endsAtText)
-                else -> stringResource(R.string.tag_text_remaining_duration, durationText)
-            },
-            style = MaterialTheme.typography.bodySmall,
-            color = TraktTheme.colors.textPrimary,
-            maxLines = 1,
-            modifier = Modifier.onClick { endsAtMode = !endsAtMode },
-        )
-        CompactButton(
-            onClick = { confirmStop = true },
-            enabled = !stopping,
-            label = {
-                Text(text = stringResource(R.string.button_text_stop))
-            },
-        )
+    VerticalPagerScaffold(pagerState = pagerState) {
+        VerticalPager(
+            state = pagerState,
+        ) { page ->
+            if (page == 0) {
+                ProgressView(
+                    checkIn = checkIn,
+                    now = now,
+                )
+            } else {
+                CheckInActionsView(
+                    triviaAvailable = checkIn.trivia.isNotEmpty(),
+                    stopping = stopping,
+                    onTriviaClick = onTriviaClick,
+                    onStopClick = { confirmStop = true },
+                )
+            }
+        }
     }
 
     AlertDialog(
@@ -226,10 +200,103 @@ private fun ActiveView(
 }
 
 @Composable
+private fun ProgressView(
+    checkIn: WearCheckIn,
+    now: Instant,
+) {
+    var endsAtMode by rememberSaveable { mutableStateOf(true) }
+
+    val season = checkIn.season
+    val episode = checkIn.episode
+
+    val secondsLeft = ((checkIn.expiresAtMillis - now.toEpochMilli()) / 1000).coerceAtLeast(0)
+    val durationText = when {
+        secondsLeft > 60 -> rememberDurationFormat((secondsLeft / 60F).roundToLong())
+        else -> "<${rememberDurationFormat(1)}"
+    }
+
+    val timeFormatter = timeFormat()
+    val endsAtText = remember(checkIn.expiresAtMillis, timeFormatter) {
+        Instant.ofEpochMilli(checkIn.expiresAtMillis).toLocal().format(timeFormatter)
+    }
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier.fillMaxSize(),
+    ) {
+        CircularProgressIndicator(
+            progress = { checkIn.progressAt(now) },
+            colors = ProgressIndicatorDefaults.colors(
+                indicatorColor = TraktTheme.colors.accentPalette.shade400,
+                trackColor = TraktTheme.colors.chipContainer,
+            ),
+            strokeWidth = CircularProgressIndicatorDefaults.largeStrokeWidth,
+            startAngle = RING_GAP_ANGLE,
+            endAngle = FULL_CIRCLE_ANGLE - RING_GAP_ANGLE,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(ringPadding),
+        )
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(contentSpacing, Alignment.CenterVertically),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(contentPadding),
+        ) {
+            Text(
+                text = stringResource(R.string.button_text_checkin),
+                style = MaterialTheme.typography.bodyExtraSmall,
+                color = TraktTheme.colors.textSecondary,
+                maxLines = 1,
+            )
+            Text(
+                text = checkIn.title,
+                style = MaterialTheme.typography.titleMedium,
+                color = TraktTheme.colors.textPrimary,
+                textAlign = TextAlign.Center,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = when {
+                    season != null && episode != null -> {
+                        stringResource(R.string.episode_footer_season_episode, season, episode)
+                    }
+                    checkIn.afterCredits > 0 -> {
+                        listOf(
+                            stringResource(R.string.header_post_credits),
+                            checkIn.afterCredits.toString(),
+                        ).joinToString(" • ")
+                    }
+                    else -> {
+                        stringResource(R.string.translated_value_type_movie)
+                    }
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = TraktTheme.colors.textSecondary,
+                maxLines = 1,
+            )
+            Text(
+                text = when {
+                    endsAtMode -> stringResource(R.string.text_ends_at, endsAtText)
+                    else -> stringResource(R.string.tag_text_remaining_duration, durationText)
+                },
+                style = MaterialTheme.typography.bodySmall,
+                color = TraktTheme.colors.textPrimary,
+                maxLines = 1,
+                modifier = Modifier.onClick { endsAtMode = !endsAtMode },
+            )
+        }
+    }
+}
+
+@Composable
 private fun EmptyView() {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(contentSpacing * 4, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         modifier = Modifier
             .fillMaxSize()
             .padding(contentPadding),
@@ -242,7 +309,7 @@ private fun EmptyView() {
         )
         Text(
             text = stringResource(R.string.text_checkin_empty),
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.bodySmall,
             color = TraktTheme.colors.textSecondary,
             textAlign = TextAlign.Center,
         )
@@ -287,9 +354,11 @@ private fun PreviewMovie() {
             state = CheckInState(
                 checkIn = WearCheckIn(
                     title = "The Lord of the Rings: The Fellowship of the Ring",
-                    startedAtMillis = now - 6_000_000,
+                    startedAtMillis = now - 7_000_000,
                     expiresAtMillis = now + 4_800_000,
                     endsAtMillis = now + 4_200_000,
+                    afterCredits = 12,
+                    trivia = listOf("The Shire scenes were filmed on a working sheep farm."),
                 ),
                 loading = LoadingState.Done,
             ),

@@ -20,6 +20,8 @@ data class WearCheckIn(
     val endsAtMillis: Long,
     val season: Int? = null,
     val episode: Int? = null,
+    val afterCredits: Int = 0,
+    val trivia: List<String> = emptyList(),
 ) {
     @OptIn(ExperimentalSerializationApi::class)
     fun encode(): ByteArray = ProtoBuf.encodeToByteArray(this)
