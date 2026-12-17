@@ -21,6 +21,7 @@ import tv.trakt.trakt.common.helpers.extensions.HTTP_ERROR_NOT_FOUND
 import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.helpers.extensions.stripMarkdown
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.core.checkin.data.CheckInManager
 import tv.trakt.trakt.core.checkin.model.CheckInState
@@ -123,7 +124,7 @@ internal class WearCheckInSync(
             trivia.facts
                 .filterNot { it.spoiler }
                 .take(TRIVIA_LIMIT)
-                .map { it.text }
+                .map { it.text.stripMarkdown() }
         } catch (error: Exception) {
             error.rethrowCancellation {
                 if (error.getHttpCode() != HTTP_ERROR_NOT_FOUND) {
