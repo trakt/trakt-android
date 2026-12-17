@@ -52,6 +52,11 @@ fun String.stripMarkdownLinks(): String {
     return replace(LINK, "$1")
 }
 
+/** Removes all markdown syntax and keeps the text, for surfaces that cannot style it. */
+fun String.stripMarkdown(): String {
+    return toMarkdownText().text
+}
+
 /**
  * Links are limited to http(s) urls on trakt.tv and its subdomains; any other url is plain text.
  * Links are also rendered as plain text when [linkColor] is null.
