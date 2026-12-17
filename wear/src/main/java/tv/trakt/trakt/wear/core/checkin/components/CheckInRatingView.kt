@@ -96,9 +96,17 @@ internal fun CheckInRatingView(
         // A finger on the stars hides everything below it, so the dragged value shows above them.
         Text(
             text = when (val dragged = dragRating) {
-                null -> stringResource(R.string.header_rate_now)
-                0 -> stringResource(R.string.text_no_rating)
-                else -> UserRating.getSlug(dragged / 2F, resources)
+                null -> {
+                    stringResource(R.string.header_rate_now)
+                }
+                0 -> {
+                    stringResource(R.string.text_no_rating)
+                }
+                else -> {
+                    val stars = dragged / 2F
+                    val starsText = stars.toString().removeSuffix(".0")
+                    "$starsText • ${UserRating.getSlug(stars, resources)}"
+                }
             },
             style = MaterialTheme.typography.bodyExtraSmall,
             color = when (dragRating) {
