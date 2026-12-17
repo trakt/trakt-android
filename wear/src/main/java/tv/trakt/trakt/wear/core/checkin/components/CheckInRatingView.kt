@@ -149,7 +149,12 @@ internal fun CheckInRatingView(
                 contentAlignment = Alignment.BottomCenter,
                 modifier = Modifier
                     .weight(1F)
-                    .padding(bottom = 20.dp),
+                    .padding(
+                        bottom = when {
+                            canReact || canFavorite -> 20.dp
+                            else -> 12.dp
+                        },
+                    ),
             ) {
                 // A finger on the stars hides everything below it, so the dragged value shows above them.
                 Text(

@@ -90,8 +90,8 @@ private const val FULL_CIRCLE_ANGLE = 360F
 
 private const val FANART_ALPHA = 0.3F
 
-private const val FANART_FADE_START = 0.4F
-private val fanartGap = 4.dp
+private const val FANART_FADE_START = 0.1F
+private val fanartGap = 2.dp
 
 private const val RING_MIN_PROGRESS = 0.04F
 
@@ -231,7 +231,6 @@ private fun ActiveView(
         VerticalPager(
             state = pagerState,
         ) { page ->
-            // Each page fades with its distance from the settled position, so neighbours blend mid-swipe.
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -240,31 +239,35 @@ private fun ActiveView(
                         alpha = 1F - abs(offset).coerceIn(0F, 1F)
                     },
             ) {
-                if (page == PAGE_PROGRESS) {
-                    ProgressView(
-                        checkIn = checkIn,
-                        now = now,
-                        fanartOnly = fanartOnly && checkIn.fanartUrl != null,
-                        onFanartOnlyChange = { fanartOnly = it },
-                    )
-                } else if (page == PAGE_RATING) {
-                    CheckInRatingView(
-                        rating = checkIn.rating,
-                        canFavorite = checkIn.canFavorite,
-                        favorite = checkIn.favorite,
-                        canReact = checkIn.canReact,
-                        reactions = reactions,
-                        onRateClick = onRateClick,
-                        onFavoriteClick = onFavoriteClick,
-                        onReactionsClick = onReactionsClick,
-                    )
-                } else {
-                    CheckInActionsView(
-                        triviaAvailable = checkIn.trivia.isNotEmpty(),
-                        stopping = stopping,
-                        onTriviaClick = onTriviaClick,
-                        onStopClick = { confirmStop = true },
-                    )
+                when (page) {
+                    PAGE_PROGRESS -> {
+                        ProgressView(
+                            checkIn = checkIn,
+                            now = now,
+                            fanartOnly = fanartOnly && checkIn.fanartUrl != null,
+                            onFanartOnlyChange = { fanartOnly = it },
+                        )
+                    }
+                    PAGE_RATING -> {
+                        CheckInRatingView(
+                            rating = checkIn.rating,
+                            canFavorite = checkIn.canFavorite,
+                            favorite = checkIn.favorite,
+                            canReact = checkIn.canReact,
+                            reactions = reactions,
+                            onRateClick = onRateClick,
+                            onFavoriteClick = onFavoriteClick,
+                            onReactionsClick = onReactionsClick,
+                        )
+                    }
+                    else -> {
+                        CheckInActionsView(
+                            triviaAvailable = checkIn.trivia.isNotEmpty(),
+                            stopping = stopping,
+                            onTriviaClick = onTriviaClick,
+                            onStopClick = { confirmStop = true },
+                        )
+                    }
                 }
             }
         }
@@ -337,11 +340,11 @@ private fun ProgressView(
             AsyncImage(
                 model = checkIn.fanartUrl,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.FillHeight,
                 alpha = lerp(FANART_ALPHA, 1F, fanartFraction),
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(lerp(ringPadding + ringStrokeWidth + fanartGap, 0.dp, fanartFraction))
+                    .padding(lerp(fanartGap, 0.dp, fanartFraction))
                     // Offscreen, so the fade erases the image only and not what is behind it.
                     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                     .drawWithContent {
