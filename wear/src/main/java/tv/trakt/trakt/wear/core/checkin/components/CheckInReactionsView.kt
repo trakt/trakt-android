@@ -36,7 +36,7 @@ private const val DISABLED_ALPHA = 0.3F
 
 // Three in a row must fit the width of a small round screen away from its centre line.
 private val reactionSize = 45.dp
-private val reactionSpacing = 4.dp
+private val reactionSpacing = 6.dp
 
 private val reactionRows = MediaReaction.entries.chunked(REACTIONS_PER_ROW)
 
@@ -130,7 +130,7 @@ private fun ReactionItem(
     ) {
         Text(
             text = reaction.emoji,
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.labelLarge,
         )
     }
 }
