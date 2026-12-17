@@ -232,9 +232,9 @@ private fun EmptyView() {
             .padding(contentPadding),
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_trakt_icon),
+            painter = painterResource(R.drawable.ic_shows_movies),
             contentDescription = null,
-            tint = TraktTheme.colors.accent,
+            tint = TraktTheme.colors.textPrimary,
             modifier = Modifier.size(logoSize),
         )
         Text(
