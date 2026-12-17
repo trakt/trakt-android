@@ -4,33 +4,41 @@ import android.content.Context
 import android.net.Uri
 import com.google.android.gms.wearable.PutDataRequest
 import com.google.android.gms.wearable.Wearable
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.dropWhile
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
+import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserFavoritesUseCase
 import tv.trakt.trakt.common.core.user.usecases.ratings.LoadUserRatingsUseCase
 import tv.trakt.trakt.common.core.wear.WearCheckIn
+import tv.trakt.trakt.common.data.local.UserMediaReactionsLocalSource
 import tv.trakt.trakt.common.helpers.extensions.HTTP_ERROR_NOT_FOUND
 import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.extensions.stripMarkdown
-import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.core.checkin.data.CheckInManager
 import tv.trakt.trakt.core.checkin.model.CheckInState
 import tv.trakt.trakt.core.checkin.model.afterCredits
+import tv.trakt.trakt.core.checkin.model.reactionsTarget
+import tv.trakt.trakt.core.reactions.media.usecases.LoadUserMediaReactionsUseCase
 import tv.trakt.trakt.core.trivia.usecases.GetTriviaUseCase
+import kotlin.time.Duration.Companion.milliseconds
 
 // A data item holds at most 100 KB, so only the first facts travel to the watch.
 private const val TRIVIA_LIMIT = 20
+
+private val CHANGES_DEBOUNCE = 300.milliseconds
 
 internal class WearCheckInSync(
     private val appContext: Context,
@@ -38,6 +46,9 @@ internal class WearCheckInSync(
     private val sessionManager: SessionManager,
     private val getTriviaUseCase: GetTriviaUseCase,
     private val loadUserRatingsUseCase: LoadUserRatingsUseCase,
+    private val loadUserFavoritesUseCase: LoadUserFavoritesUseCase,
+    private val loadUserReactionsUseCase: LoadUserMediaReactionsUseCase,
+    private val userReactionsLocalSource: UserMediaReactionsLocalSource,
     private val dataChanges: DataChanges,
 ) {
     private val checkInUri = Uri.Builder()
@@ -45,6 +56,7 @@ internal class WearCheckInSync(
         .path(WearCheckIn.PATH)
         .build()
 
+    @OptIn(FlowPreview::class)
     suspend fun observe() {
         checkInManager.observe()
             // A fresh process starts idle before it knows about a running check-in,
@@ -58,12 +70,18 @@ internal class WearCheckInSync(
                     return@collectLatest
                 }
 
-                push(checkIn.copy(rating = getRating(state)))
+                push(checkIn.withUserData(state))
 
                 val trivia = getTrivia(state)
-                merge(flowOf(Unit), dataChanges.observe(Kind.Ratings).map { })
+                merge(
+                    dataChanges.observe(Kind.Ratings, Kind.Favorites).map { },
+                    userReactionsLocalSource.observeUpdates().map { },
+                )
+                    // One action on the watch can write twice, and the watch should only see the result.
+                    .debounce(CHANGES_DEBOUNCE)
+                    .onStart { emit(Unit) }
                     .collect {
-                        push(checkIn.copy(trivia = trivia, rating = getRating(state)))
+                        push(checkIn.copy(trivia = trivia).withUserData(state))
                     }
             }
     }
@@ -71,6 +89,52 @@ internal class WearCheckInSync(
     suspend fun clearIfIdle() {
         if (!checkInManager.isActive()) {
             push(null)
+        }
+    }
+
+    private suspend fun WearCheckIn.withUserData(state: CheckInState): WearCheckIn {
+        return copy(
+            rating = getRating(state),
+            favorite = getFavorite(state),
+            reactions = getReactions(state),
+        )
+    }
+
+    private suspend fun getFavorite(state: CheckInState): Boolean {
+        if (state !is CheckInState.ActiveMovie) {
+            return false
+        }
+
+        return try {
+            val favorites = when {
+                loadUserFavoritesUseCase.isMoviesLoaded() -> loadUserFavoritesUseCase.loadLocalMovies()
+                else -> loadUserFavoritesUseCase.loadMovies()
+            }
+            favorites.any { it.id == state.movie.ids.trakt }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+            false
+        }
+    }
+
+    private suspend fun getReactions(state: CheckInState): List<String> {
+        val target = state.reactionsTarget ?: return emptyList()
+
+        return try {
+            val reactions = when {
+                loadUserReactionsUseCase.isLoaded(target) -> loadUserReactionsUseCase.loadLocalReactions(target)
+                else -> loadUserReactionsUseCase.loadReactions(target)
+            }
+            reactions
+                .map { it.reaction.value }
+                .distinct()
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+            emptyList()
         }
     }
 
@@ -165,7 +229,9 @@ private fun CheckInState.toWearCheckIn(): WearCheckIn? {
                 expiresAtMillis = expiresAt.toEpochMilli(),
                 endsAtMillis = endsAt.toEpochMilli(),
                 afterCredits = afterCredits,
-                fanartUrl = movie.images?.getFanartUrl(Images.Size.Thumb),
+                canFavorite = true,
+                canReact = true,
+                fanartUrl = movie.images?.getFanartUrl(),
             )
         }
         is CheckInState.ActiveEpisode -> {
@@ -176,7 +242,7 @@ private fun CheckInState.toWearCheckIn(): WearCheckIn? {
                 endsAtMillis = endsAt.toEpochMilli(),
                 season = episode.season,
                 episode = episode.number,
-                fanartUrl = show.images?.getFanartUrl(Images.Size.Thumb),
+                fanartUrl = show.images?.getFanartUrl(),
             )
         }
         CheckInState.Idle, CheckInState.Loading, is CheckInState.Error -> {

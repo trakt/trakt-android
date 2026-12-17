@@ -11,9 +11,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 import tv.trakt.trakt.common.core.wear.WearCheckIn
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import kotlin.time.Duration.Companion.seconds
+
+private val REACTIONS_TIMEOUT = 10.seconds
 
 internal class WearCheckInRepository(
     context: Context,
@@ -55,6 +59,28 @@ internal class WearCheckInRepository(
 
     suspend fun requestRate(rating: Int) {
         send(WearCheckIn.PATH_RATE, byteArrayOf(rating.toByte()))
+    }
+
+    suspend fun requestFavorite(favorite: Boolean) {
+        send(WearCheckIn.PATH_FAVORITE, byteArrayOf(if (favorite) 1 else 0))
+    }
+
+    /** Returns the reactions the phone holds after the change, or null when it was not applied. */
+    suspend fun requestReactions(reactions: List<String>): List<String>? {
+        return try {
+            val node = nodeClient.connectedNodes.await().firstOrNull() ?: return null
+            val reply = withTimeoutOrNull(REACTIONS_TIMEOUT) {
+                messageClient
+                    .sendRequest(node.id, WearCheckIn.PATH_REACTIONS, WearCheckIn.encodeReactions(reactions))
+                    .await()
+            }
+            reply?.let(WearCheckIn::decodeReactionsReply)
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.w(error, "Reactions not confirmed by the phone")
+            }
+            null
+        }
     }
 
     private suspend fun getCheckIn(): WearCheckIn? {

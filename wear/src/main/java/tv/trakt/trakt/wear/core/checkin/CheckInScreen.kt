@@ -1,6 +1,10 @@
 package tv.trakt.trakt.wear.core.checkin
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +26,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,6 +34,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
+import androidx.compose.ui.util.lerp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,6 +51,7 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ProgressIndicatorDefaults
 import androidx.wear.compose.material3.SwipeToDismissBox
 import androidx.wear.compose.material3.Text
+import androidx.wear.compose.material3.VerticalPageIndicator
 import androidx.wear.compose.material3.VerticalPagerScaffold
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
@@ -55,19 +63,20 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.timeFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
+import tv.trakt.trakt.common.model.reactions.MediaReaction
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.wear.core.checkin.components.CheckInActionsView
 import tv.trakt.trakt.wear.core.checkin.components.CheckInRatingView
+import tv.trakt.trakt.wear.core.checkin.components.CheckInReactionsView
 import tv.trakt.trakt.wear.core.checkin.components.CheckInTriviaView
 import tv.trakt.trakt.wear.ui.theme.TraktTheme
 import java.time.Instant
+import kotlin.math.abs
 import kotlin.math.roundToLong
 import kotlin.time.Duration.Companion.seconds
 
-// Keeps the progress ring off the bezel.
 private val ringPadding = 5.dp
 
-// Keeps the text inside the visible area of a round screen.
 private val contentPadding = 32.dp
 private val contentSpacing = 0.dp
 private val logoSize = 32.dp
@@ -76,19 +85,23 @@ private const val PAGE_COUNT = 3
 private const val PAGE_PROGRESS = 0
 private const val PAGE_RATING = 1
 
-// The ring leaves a gap at 3 o'clock, where the page indicator sits.
 private const val RING_GAP_ANGLE = 14F
 private const val FULL_CIRCLE_ANGLE = 360F
 
-// The fanart is a faint backdrop inside the ring: the text on top of it has to stay readable.
 private const val FANART_ALPHA = 0.3F
 
-// Share of the radius that stays fully visible before the image fades out towards the ring.
-private const val FANART_FADE_START = 0.6F
-private val fanartGap = 2.dp
+private const val FANART_FADE_START = 0.4F
+private val fanartGap = 4.dp
 
-// Below this the ring draws a dot or a stub that is easy to miss right after a check-in starts.
 private const val RING_MIN_PROGRESS = 0.04F
+
+private const val FANART_ONLY_ANIMATION_MILLIS = 300
+
+private enum class CheckInOverlay {
+    None,
+    Trivia,
+    Reactions,
+}
 
 @Composable
 internal fun CheckInScreen(viewModel: CheckInViewModel = koinViewModel()) {
@@ -101,6 +114,8 @@ internal fun CheckInScreen(viewModel: CheckInViewModel = koinViewModel()) {
     CheckInContent(
         state = state,
         onRateClick = viewModel::rate,
+        onFavoriteClick = viewModel::toggleFavorite,
+        onReactionClick = viewModel::toggleReaction,
         onStopClick = viewModel::stopCheckIn,
     )
 }
@@ -110,6 +125,8 @@ private fun CheckInContent(
     state: CheckInState,
     modifier: Modifier = Modifier,
     onRateClick: (Int) -> Unit = {},
+    onFavoriteClick: () -> Unit = {},
+    onReactionClick: (MediaReaction) -> Unit = {},
     onStopClick: () -> Unit = {},
 ) {
     var now by remember { mutableStateOf(nowUtcInstant()) }
@@ -122,7 +139,10 @@ private fun CheckInContent(
     }
 
     val checkIn = state.checkIn?.takeIf { now.toEpochMilli() < it.endsAtMillis }
-    var triviaVisible by rememberSaveable(checkIn?.startedAtMillis) { mutableStateOf(false) }
+    var overlay by rememberSaveable(checkIn?.startedAtMillis) { mutableStateOf(CheckInOverlay.None) }
+    val reactions = remember(checkIn?.reactions) {
+        checkIn?.reactions.orEmpty().mapNotNull(MediaReaction::fromValue)
+    }
     val pagerState = rememberPagerState(pageCount = { PAGE_COUNT })
 
     Box(
@@ -131,19 +151,28 @@ private fun CheckInContent(
             .fillMaxSize()
             .background(TraktTheme.colors.backgroundPrimary),
     ) {
-        if (checkIn != null && triviaVisible) {
+        if (checkIn != null && overlay != CheckInOverlay.None) {
             SwipeToDismissBox(
-                onDismissed = { triviaVisible = false },
+                onDismissed = { overlay = CheckInOverlay.None },
             ) { isBackground ->
                 if (isBackground) {
                     ActiveView(
                         checkIn = checkIn,
                         now = now,
                         stopping = state.stopping,
+                        reactions = reactions,
                         pagerState = pagerState,
                         onRateClick = onRateClick,
+                        onFavoriteClick = onFavoriteClick,
+                        onReactionsClick = {},
                         onStopClick = onStopClick,
                         onTriviaClick = {},
+                    )
+                } else if (overlay == CheckInOverlay.Reactions) {
+                    CheckInReactionsView(
+                        reactions = reactions,
+                        pending = state.reactionPending,
+                        onReactionClick = onReactionClick,
                     )
                 } else {
                     CheckInTriviaView(facts = checkIn.trivia)
@@ -154,10 +183,13 @@ private fun CheckInContent(
                 checkIn = checkIn,
                 now = now,
                 stopping = state.stopping,
+                reactions = reactions,
                 pagerState = pagerState,
                 onRateClick = onRateClick,
+                onFavoriteClick = onFavoriteClick,
+                onReactionsClick = { overlay = CheckInOverlay.Reactions },
                 onStopClick = onStopClick,
-                onTriviaClick = { triviaVisible = true },
+                onTriviaClick = { overlay = CheckInOverlay.Trivia },
             )
         } else if (state.loading == LoadingState.Done) {
             EmptyView()
@@ -170,34 +202,70 @@ private fun ActiveView(
     checkIn: WearCheckIn,
     now: Instant,
     stopping: Boolean,
+    reactions: List<MediaReaction>,
     pagerState: PagerState,
     onRateClick: (Int) -> Unit,
+    onFavoriteClick: () -> Unit,
+    onReactionsClick: () -> Unit,
     onStopClick: () -> Unit,
     onTriviaClick: () -> Unit,
 ) {
     var confirmStop by remember { mutableStateOf(false) }
+    var fanartOnly by rememberSaveable(checkIn.startedAtMillis) { mutableStateOf(false) }
 
-    VerticalPagerScaffold(pagerState = pagerState) {
+    // Covers the crown and swipes, which never reach the fanart itself.
+    LaunchedEffect(pagerState.isScrollInProgress) {
+        if (pagerState.isScrollInProgress) {
+            fanartOnly = false
+        }
+    }
+
+    VerticalPagerScaffold(
+        pagerState = pagerState,
+        pageIndicator = {
+            if (!fanartOnly) {
+                VerticalPageIndicator(pagerState = pagerState)
+            }
+        },
+    ) {
         VerticalPager(
             state = pagerState,
         ) { page ->
-            if (page == PAGE_PROGRESS) {
-                ProgressView(
-                    checkIn = checkIn,
-                    now = now,
-                )
-            } else if (page == PAGE_RATING) {
-                CheckInRatingView(
-                    rating = checkIn.rating,
-                    onRateClick = onRateClick,
-                )
-            } else {
-                CheckInActionsView(
-                    triviaAvailable = checkIn.trivia.isNotEmpty(),
-                    stopping = stopping,
-                    onTriviaClick = onTriviaClick,
-                    onStopClick = { confirmStop = true },
-                )
+            // Each page fades with its distance from the settled position, so neighbours blend mid-swipe.
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        val offset = pagerState.currentPage - page + pagerState.currentPageOffsetFraction
+                        alpha = 1F - abs(offset).coerceIn(0F, 1F)
+                    },
+            ) {
+                if (page == PAGE_PROGRESS) {
+                    ProgressView(
+                        checkIn = checkIn,
+                        now = now,
+                        fanartOnly = fanartOnly && checkIn.fanartUrl != null,
+                        onFanartOnlyChange = { fanartOnly = it },
+                    )
+                } else if (page == PAGE_RATING) {
+                    CheckInRatingView(
+                        rating = checkIn.rating,
+                        canFavorite = checkIn.canFavorite,
+                        favorite = checkIn.favorite,
+                        canReact = checkIn.canReact,
+                        reactions = reactions,
+                        onRateClick = onRateClick,
+                        onFavoriteClick = onFavoriteClick,
+                        onReactionsClick = onReactionsClick,
+                    )
+                } else {
+                    CheckInActionsView(
+                        triviaAvailable = checkIn.trivia.isNotEmpty(),
+                        stopping = stopping,
+                        onTriviaClick = onTriviaClick,
+                        onStopClick = { confirmStop = true },
+                    )
+                }
             }
         }
     }
@@ -234,8 +302,16 @@ private fun ActiveView(
 private fun ProgressView(
     checkIn: WearCheckIn,
     now: Instant,
+    fanartOnly: Boolean,
+    onFanartOnlyChange: (Boolean) -> Unit,
 ) {
     var endsAtMode by rememberSaveable { mutableStateOf(true) }
+
+    val fanartFraction by animateFloatAsState(
+        targetValue = if (fanartOnly) 1F else 0F,
+        animationSpec = tween(FANART_ONLY_ANIMATION_MILLIS),
+        label = "fanartFraction",
+    )
 
     val season = checkIn.season
     val episode = checkIn.episode
@@ -262,10 +338,10 @@ private fun ProgressView(
                 model = checkIn.fanartUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                alpha = FANART_ALPHA,
+                alpha = lerp(FANART_ALPHA, 1F, fanartFraction),
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(ringPadding + ringStrokeWidth + fanartGap)
+                    .padding(lerp(ringPadding + ringStrokeWidth + fanartGap, 0.dp, fanartFraction))
                     // Offscreen, so the fade erases the image only and not what is behind it.
                     .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                     .drawWithContent {
@@ -273,7 +349,7 @@ private fun ProgressView(
                         drawRect(
                             brush = Brush.radialGradient(
                                 FANART_FADE_START to Color.Black,
-                                1F to Color.Transparent,
+                                1F to Color.Black.copy(alpha = fanartFraction),
                             ),
                             blendMode = BlendMode.DstIn,
                         )
@@ -292,7 +368,8 @@ private fun ProgressView(
             endAngle = FULL_CIRCLE_ANGLE - RING_GAP_ANGLE,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(ringPadding),
+                .padding(ringPadding)
+                .graphicsLayer { alpha = 1F - fanartFraction },
         )
 
         Column(
@@ -300,7 +377,8 @@ private fun ProgressView(
             verticalArrangement = Arrangement.spacedBy(contentSpacing, Alignment.CenterVertically),
             modifier = Modifier
                 .fillMaxSize()
-                .padding(contentPadding),
+                .padding(contentPadding)
+                .graphicsLayer { alpha = 1F - fanartFraction },
         ) {
             Text(
                 text = stringResource(R.string.button_text_checkin),
@@ -315,6 +393,9 @@ private fun ProgressView(
                 textAlign = TextAlign.Center,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.onClick(enabled = checkIn.fanartUrl != null) {
+                    onFanartOnlyChange(true)
+                },
             )
             Text(
                 text = when {
@@ -344,6 +425,20 @@ private fun ProgressView(
                 color = TraktTheme.colors.textPrimary,
                 maxLines = 1,
                 modifier = Modifier.onClick { endsAtMode = !endsAtMode },
+            )
+        }
+
+        if (fanartOnly) {
+            // Sits on top, so the first touch restores the screen instead of reaching what is hidden.
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .pointerInput(Unit) {
+                        awaitEachGesture {
+                            awaitFirstDown(requireUnconsumed = false)
+                            onFanartOnlyChange(false)
+                        }
+                    },
             )
         }
     }
