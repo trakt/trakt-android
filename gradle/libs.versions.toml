@@ -3,6 +3,7 @@ versionCode = "459"
 versionName = "3.34.0"
 
 minSdk = "31"
+minSdkWear = "33"
 compileSdk = "37"
 compileSdkMinor = "2"
 targetSdk = "37"
@@ -52,6 +53,8 @@ glance = "1.3.0-alpha02"
 mlkitGenaiPrompt = "1.0.0"
 mlkitTranslate = "17.0.3"
 coroutinesPlayServices = "1.11.0"
+playServicesWearable = "20.0.1"
+wearCompose = "1.7.2"
 
 # Testing Libraries
 
@@ -143,6 +146,10 @@ firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging
 mlkit-genai-prompt = { group = "com.google.mlkit", name = "genai-prompt", version.ref = "mlkitGenaiPrompt" }
 mlkit-translate = { group = "com.google.mlkit", name = "translate", version.ref = "mlkitTranslate" }
 kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutinesPlayServices" }
+
+androidx-wear-compose-foundation = { group = "androidx.wear.compose", name = "compose-foundation", version.ref = "wearCompose" }
+androidx-wear-compose-material3 = { group = "androidx.wear.compose", name = "compose-material3", version.ref = "wearCompose" }
+play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 

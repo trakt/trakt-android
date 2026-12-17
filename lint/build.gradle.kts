@@ -5,7 +5,7 @@ plugins {
 }
 
 val repoRoot: File = rootDir.parentFile
-val sources = listOf("app/src", "tv/src", "common/src").map(repoRoot::resolve)
+val sources = listOf("app/src", "tv/src", "wear/src", "common/src").map(repoRoot::resolve)
 
 val detektCli = configurations.create("detektCli") {
     isCanBeConsumed = false

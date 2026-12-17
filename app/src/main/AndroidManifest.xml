@@ -74,6 +74,20 @@
         />
     </service>
 
+    <service
+      android:name=".core.checkin.data.wear.WearCheckInListenerService"
+      android:exported="true"
+      >
+      <intent-filter>
+        <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+        <data
+          android:host="*"
+          android:pathPrefix="/checkin"
+          android:scheme="wear"
+          />
+      </intent-filter>
+    </service>
+
     <activity
       android:name=".MainActivity"
       android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"

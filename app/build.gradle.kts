@@ -179,6 +179,7 @@ dependencies {
     implementation(libs.mlkit.genai.prompt)
     implementation(libs.mlkit.translate)
     implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.play.services.wearable)
 
     // Testing
 

@@ -9,7 +9,7 @@ internal object Project {
     private val root = requireNotNull(System.getProperty("repoRoot")) { "The repoRoot system property is missing." }
 
     val scope: KoScope by lazy {
-        listOf("app/src", "tv/src", "common/src")
+        listOf("app/src", "tv/src", "wear/src", "common/src")
             .map { Konsist.scopeFromExternalDirectory("$root/$it") }
             .reduce(KoScope::plus)
     }

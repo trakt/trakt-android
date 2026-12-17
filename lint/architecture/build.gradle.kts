@@ -14,6 +14,6 @@ dependencies {
 tasks.test {
     systemProperty("repoRoot", rootDir.parentFile.path)
     inputs.files(
-        listOf("app/src", "tv/src", "common/src").map(rootDir.parentFile::resolve),
+        listOf("app/src", "tv/src", "wear/src", "common/src").map(rootDir.parentFile::resolve),
     )
 }
