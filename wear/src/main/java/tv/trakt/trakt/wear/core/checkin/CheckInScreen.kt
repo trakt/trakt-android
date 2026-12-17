@@ -49,6 +49,7 @@ import tv.trakt.trakt.common.helpers.extensions.timeFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.wear.core.checkin.components.CheckInActionsView
+import tv.trakt.trakt.wear.core.checkin.components.CheckInRatingView
 import tv.trakt.trakt.wear.core.checkin.components.CheckInTriviaView
 import tv.trakt.trakt.wear.ui.theme.TraktTheme
 import java.time.Instant
@@ -56,17 +57,19 @@ import kotlin.math.roundToLong
 import kotlin.time.Duration.Companion.seconds
 
 // Keeps the progress ring off the bezel.
-private val ringPadding = 6.dp
+private val ringPadding = 4.dp
 
 // Keeps the text inside the visible area of a round screen.
 private val contentPadding = 32.dp
 private val contentSpacing = 0.dp
 private val logoSize = 32.dp
 
-private const val PAGE_COUNT = 2
+private const val PAGE_COUNT = 3
+private const val PAGE_PROGRESS = 0
+private const val PAGE_RATING = 1
 
 // The ring leaves a gap at 3 o'clock, where the page indicator sits.
-private const val RING_GAP_ANGLE = 12F
+private const val RING_GAP_ANGLE = 14F
 private const val FULL_CIRCLE_ANGLE = 360F
 
 @Composable
@@ -79,6 +82,7 @@ internal fun CheckInScreen(viewModel: CheckInViewModel = koinViewModel()) {
 
     CheckInContent(
         state = state,
+        onRateClick = viewModel::rate,
         onStopClick = viewModel::stopCheckIn,
     )
 }
@@ -87,6 +91,7 @@ internal fun CheckInScreen(viewModel: CheckInViewModel = koinViewModel()) {
 private fun CheckInContent(
     state: CheckInState,
     modifier: Modifier = Modifier,
+    onRateClick: (Int) -> Unit = {},
     onStopClick: () -> Unit = {},
 ) {
     var now by remember { mutableStateOf(nowUtcInstant()) }
@@ -118,6 +123,7 @@ private fun CheckInContent(
                         now = now,
                         stopping = state.stopping,
                         pagerState = pagerState,
+                        onRateClick = onRateClick,
                         onStopClick = onStopClick,
                         onTriviaClick = {},
                     )
@@ -131,6 +137,7 @@ private fun CheckInContent(
                 now = now,
                 stopping = state.stopping,
                 pagerState = pagerState,
+                onRateClick = onRateClick,
                 onStopClick = onStopClick,
                 onTriviaClick = { triviaVisible = true },
             )
@@ -146,6 +153,7 @@ private fun ActiveView(
     now: Instant,
     stopping: Boolean,
     pagerState: PagerState,
+    onRateClick: (Int) -> Unit,
     onStopClick: () -> Unit,
     onTriviaClick: () -> Unit,
 ) {
@@ -155,10 +163,15 @@ private fun ActiveView(
         VerticalPager(
             state = pagerState,
         ) { page ->
-            if (page == 0) {
+            if (page == PAGE_PROGRESS) {
                 ProgressView(
                     checkIn = checkIn,
                     now = now,
+                )
+            } else if (page == PAGE_RATING) {
+                CheckInRatingView(
+                    rating = checkIn.rating,
+                    onRateClick = onRateClick,
                 )
             } else {
                 CheckInActionsView(

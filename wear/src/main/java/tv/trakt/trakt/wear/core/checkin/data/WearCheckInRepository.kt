@@ -53,6 +53,10 @@ internal class WearCheckInRepository(
         send(WearCheckIn.PATH_STOP)
     }
 
+    suspend fun requestRate(rating: Int) {
+        send(WearCheckIn.PATH_RATE, byteArrayOf(rating.toByte()))
+    }
+
     private suspend fun getCheckIn(): WearCheckIn? {
         val items = dataClient.getDataItems(checkInUri).await()
         try {
@@ -62,10 +66,13 @@ internal class WearCheckInRepository(
         }
     }
 
-    private suspend fun send(path: String) {
+    private suspend fun send(
+        path: String,
+        data: ByteArray? = null,
+    ) {
         try {
             nodeClient.connectedNodes.await().forEach { node ->
-                messageClient.sendMessage(node.id, path, null).await()
+                messageClient.sendMessage(node.id, path, data).await()
             }
         } catch (error: Exception) {
             error.rethrowCancellation {

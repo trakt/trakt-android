@@ -22,6 +22,7 @@ data class WearCheckIn(
     val episode: Int? = null,
     val afterCredits: Int = 0,
     val trivia: List<String> = emptyList(),
+    val rating: Int = 0,
 ) {
     @OptIn(ExperimentalSerializationApi::class)
     fun encode(): ByteArray = ProtoBuf.encodeToByteArray(this)
@@ -30,6 +31,9 @@ data class WearCheckIn(
         const val PATH = "/checkin"
         const val PATH_STOP = "/checkin/stop"
         const val PATH_REFRESH = "/checkin/refresh"
+        const val PATH_RATE = "/checkin/rate"
+
+        const val RATING_MAX = 10
 
         // The phone and the watch update separately, so a payload from another version may not decode.
         @OptIn(ExperimentalSerializationApi::class)

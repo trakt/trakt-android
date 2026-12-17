@@ -43,6 +43,13 @@ internal class CheckInViewModel(
         }
     }
 
+    fun rate(rating: Int) {
+        checkInState.update { it?.copy(rating = rating) }
+        viewModelScope.launch {
+            repository.requestRate(rating)
+        }
+    }
+
     fun stopCheckIn() {
         if (stoppingState.value) {
             return

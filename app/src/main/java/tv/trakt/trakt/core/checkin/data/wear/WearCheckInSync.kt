@@ -7,9 +7,15 @@ import com.google.android.gms.wearable.Wearable
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.dropWhile
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
+import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
+import tv.trakt.trakt.common.core.sync.changes.DataChanges
+import tv.trakt.trakt.common.core.user.usecases.ratings.LoadUserRatingsUseCase
 import tv.trakt.trakt.common.core.wear.WearCheckIn
 import tv.trakt.trakt.common.helpers.extensions.HTTP_ERROR_NOT_FOUND
 import tv.trakt.trakt.common.helpers.extensions.getHttpCode
@@ -29,6 +35,8 @@ internal class WearCheckInSync(
     private val checkInManager: CheckInManager,
     private val sessionManager: SessionManager,
     private val getTriviaUseCase: GetTriviaUseCase,
+    private val loadUserRatingsUseCase: LoadUserRatingsUseCase,
+    private val dataChanges: DataChanges,
 ) {
     private val checkInUri = Uri.Builder()
         .scheme(PutDataRequest.WEAR_URI_SCHEME)
@@ -43,22 +51,54 @@ internal class WearCheckInSync(
             .distinctUntilChangedBy { it.toWearCheckIn() }
             .collectLatest { state ->
                 val checkIn = state.toWearCheckIn()
-                push(checkIn)
-
                 if (checkIn == null) {
+                    push(null)
                     return@collectLatest
                 }
 
+                push(checkIn.copy(rating = getRating(state)))
+
                 val trivia = getTrivia(state)
-                if (trivia.isNotEmpty()) {
-                    push(checkIn.copy(trivia = trivia))
-                }
+                merge(flowOf(Unit), dataChanges.observe(Kind.Ratings).map { })
+                    .collect {
+                        push(checkIn.copy(trivia = trivia, rating = getRating(state)))
+                    }
             }
     }
 
     suspend fun clearIfIdle() {
         if (!checkInManager.isActive()) {
             push(null)
+        }
+    }
+
+    private suspend fun getRating(state: CheckInState): Int {
+        return try {
+            val rating = when (state) {
+                is CheckInState.ActiveMovie -> {
+                    val ratings = when {
+                        loadUserRatingsUseCase.isMoviesLoaded() -> loadUserRatingsUseCase.loadLocalMovies()
+                        else -> loadUserRatingsUseCase.loadMovies()
+                    }
+                    ratings[state.movie.ids.trakt]
+                }
+                is CheckInState.ActiveEpisode -> {
+                    val ratings = when {
+                        loadUserRatingsUseCase.isEpisodesLoaded() -> loadUserRatingsUseCase.loadLocalEpisodes()
+                        else -> loadUserRatingsUseCase.loadEpisodes()
+                    }
+                    ratings[state.episode.ids.trakt]
+                }
+                CheckInState.Idle, CheckInState.Loading, is CheckInState.Error -> {
+                    null
+                }
+            }
+            rating?.rating ?: 0
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+            0
         }
     }
 
