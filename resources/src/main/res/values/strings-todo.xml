@@ -4,6 +4,7 @@
   <string name="tag_text_user_tier_legend">Legend</string>
   <string name="tag_text_user_tier_pro">Pro</string>
   <string name="tag_text_user_tier_veteran">Veteran</string>
+  <string name="text_checkin_empty">You\'re not watching anything right now.</string>
   <string name="text_error_code">Code: %s</string>
   <string name="text_no_internet_connection">No internet connection</string>
   <string name="text_player_source_url">Source URL: %s</string>
