@@ -20,20 +20,29 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import tv.trakt.trakt.common.core.today.model.FollowingActivity.Detail
+import tv.trakt.trakt.common.helpers.extensions.MarkdownSpoilers
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
 import tv.trakt.trakt.common.ui.theme.colors.Red500
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val MAX_LINES = 4
+private const val ELLIPSIS = '\u2026'
 
 private val GifHeight = 120.dp
 private val GifOnlyPadding = 10.dp
@@ -46,17 +55,25 @@ private val BubbleShape = RoundedCornerShape(16.dp)
 internal fun TodayCommentBubble(
     comment: Detail.Comment,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
     onRevealSpoiler: (() -> Unit)? = null,
 ) {
     var isRevealed by remember(comment.id) { mutableStateOf(false) }
+    var revealedSpans by remember(comment.id) { mutableStateOf(emptySet<Int>()) }
 
     TodayCommentBubbleContent(
         comment = comment,
         isSpoilerHidden = comment.isSpoiler && !isRevealed,
+        revealedSpans = revealedSpans,
+        onRevealSpan = {
+            revealedSpans = revealedSpans + it
+            onRevealSpoiler?.invoke()
+        },
         onReveal = {
             isRevealed = true
             onRevealSpoiler?.invoke()
         },
+        onClick = onClick,
         modifier = modifier,
     )
 }
@@ -66,6 +83,9 @@ private fun TodayCommentBubbleContent(
     comment: Detail.Comment,
     isSpoilerHidden: Boolean,
     modifier: Modifier = Modifier,
+    revealedSpans: Set<Int> = emptySet(),
+    onRevealSpan: (Int) -> Unit = {},
+    onClick: (() -> Unit)? = null,
     onReveal: () -> Unit,
 ) {
     val hasText = comment.text.isNotBlank()
@@ -74,6 +94,22 @@ private fun TodayCommentBubbleContent(
     // Unbounded so the blur spreads past the text bounds instead of ending in a hard edge.
     val textBlur = if (isSpoilerHidden) Modifier.blur(SpoilerBlur, BlurredEdgeTreatment.Unbounded) else Modifier
     val gifBlur = if (isSpoilerHidden) Modifier.blur(SpoilerBlur) else Modifier
+
+    val textColor = TraktTheme.colors.textPrimary
+    val spanBlurRadius = with(LocalDensity.current) { SpoilerBlur.toPx() }
+    val markdownText = remember(comment.text, revealedSpans, isSpoilerHidden, textColor, spanBlurRadius) {
+        comment.text.trim().toMarkdownText(
+            linkColor = textColor.takeUnless { isSpoilerHidden },
+            spoilers = MarkdownSpoilers(
+                hiddenStyle = SpanStyle(
+                    color = Color.Transparent,
+                    shadow = Shadow(color = textColor, blurRadius = spanBlurRadius),
+                ),
+                revealed = revealedSpans,
+                onReveal = if (isSpoilerHidden) null else onRevealSpan,
+            ),
+        )
+    }
 
     Column(
         verticalArrangement = spacedBy(10.dp),
@@ -88,8 +124,8 @@ private fun TodayCommentBubbleContent(
             .background(TraktTheme.colors.commentContainer, BubbleShape)
             .clip(BubbleShape)
             .onClick(
-                enabled = isSpoilerHidden,
-                onClick = onReveal,
+                enabled = isSpoilerHidden || onClick != null,
+                onClick = { if (isSpoilerHidden) onReveal() else onClick?.invoke() },
             )
             .padding(
                 horizontal = if (isGifOnly) GifOnlyPadding else 16.dp,
@@ -105,12 +141,8 @@ private fun TodayCommentBubbleContent(
         }
 
         if (hasText) {
-            Text(
-                text = comment.text.trim(),
-                style = TraktTheme.typography.paragraphSmall,
-                color = TraktTheme.colors.textPrimary,
-                maxLines = MAX_LINES,
-                overflow = TextOverflow.Ellipsis,
+            UnclippedEllipsisText(
+                text = markdownText,
                 modifier = textBlur,
             )
         }
@@ -127,6 +159,51 @@ private fun TodayCommentBubbleContent(
                     .then(gifBlur),
             )
         }
+    }
+}
+
+@Composable
+private fun UnclippedEllipsisText(
+    text: AnnotatedString,
+    modifier: Modifier = Modifier,
+) {
+    // Text clips to its bounds when it truncates, cutting off the blurred spoiler shadows,
+    // so the text is truncated here and drawn with TextOverflow.Visible.
+    var truncation by remember(text) { mutableStateOf<Truncation?>(null) }
+    val truncated = truncation?.text
+
+    Text(
+        text = truncated ?: text,
+        style = TraktTheme.typography.paragraphSmall,
+        color = TraktTheme.colors.textPrimary,
+        maxLines = MAX_LINES,
+        overflow = if (truncated != null) TextOverflow.Visible else TextOverflow.Ellipsis,
+        onTextLayout = { layout ->
+            val width = layout.layoutInput.constraints.maxWidth
+            val current = truncation
+            truncation = when {
+                current == null -> Truncation(width, layout.ellipsizedText(text))
+                current.width != width -> null
+                else -> current
+            }
+        },
+        modifier = modifier,
+    )
+}
+
+private data class Truncation(
+    val width: Int,
+    val text: AnnotatedString?,
+)
+
+private fun TextLayoutResult.ellipsizedText(text: AnnotatedString): AnnotatedString? {
+    val lastLine = lineCount - 1
+    if (lastLine < 0 || !isLineEllipsized(lastLine)) return null
+
+    val end = text.substring(0, getLineEnd(lastLine, visibleEnd = true)).trimEnd().length
+    return buildAnnotatedString {
+        append(text.subSequence(0, end))
+        append(ELLIPSIS)
     }
 }
 
@@ -203,6 +280,22 @@ private fun GifPreview() {
         )
         TodayCommentBubble(
             comment = previewComment.copy(isSpoiler = true, gifUrl = PREVIEW_GIF_URL),
+        )
+    }
+}
+
+@Preview(
+    showBackground = true,
+    backgroundColor = 0xFF131517,
+    widthDp = 360,
+)
+@Composable
+private fun MarkdownPreview() {
+    PreviewColumn {
+        TodayCommentBubble(
+            comment = previewComment.copy(
+                text = "**Great** episode, *loved* the ending. [spoiler]He was the villain all along[/spoiler]",
+            ),
         )
     }
 }

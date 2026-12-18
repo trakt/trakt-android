@@ -41,6 +41,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.persistentSetOf
 import org.koin.compose.viewmodel.koinViewModel
+import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.LoadingState
@@ -52,7 +53,9 @@ import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
+import tv.trakt.trakt.core.comments.features.details.CommentDetailsSheet
 import tv.trakt.trakt.core.today.model.TodayTitleStory
 import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.overview.model.TodayDayPart
@@ -139,6 +142,13 @@ internal fun TodayOverviewScreen(
         onUserClick = onNavigateToUser,
         onTitleClick = { openStoryKey = it.key },
         onPersonClick = { openPersonKey = it.key },
+        onCommentClick = { viewModel.openComment(it.id.toInt().toTraktId()) },
+    )
+
+    CommentDetailsSheet(
+        comment = state.comment,
+        onUserClick = onNavigateToUser,
+        onDismiss = viewModel::clearComment,
     )
 
     TodayTitleSheet(
@@ -167,6 +177,7 @@ private fun TodayOverviewContent(
     onMediaClick: (TodayMedia) -> Unit = {},
     onForYouClick: (TodayForYouItem) -> Unit = {},
     onUserClick: (User) -> Unit = {},
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit = {},
     onTitleClick: (TodayTitleStory) -> Unit = {},
     onPersonClick: (TodayPersonGroup) -> Unit = {},
 ) {
@@ -324,6 +335,7 @@ private fun TodayOverviewContent(
                                     isWatchedToo = entry.media.key in state.watchedKeys,
                                     onMediaClick = onMediaClick,
                                     onUserClick = onUserClick,
+                                    onCommentClick = onCommentClick,
                                     modifier = bodyModifier.padding(vertical = 6.dp),
                                 )
                             }
