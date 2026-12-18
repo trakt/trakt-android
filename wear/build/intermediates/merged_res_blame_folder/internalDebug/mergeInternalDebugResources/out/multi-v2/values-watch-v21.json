@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "tv.trakt.trakt.wear-mergeInternalDebugResources-73:/values-watch-v21/values-watch-v21.xml",
+            "map": [
+                {
+                    "source": "/Users/michal/.gradle/caches/9.6.0/transforms/02f6720c8ca970b40635e0ae96eb228b/transformed/appcompat-1.7.1/res/values-watch-v21/values-watch-v21.xml",
+                    "from": {
+                        "startLines": "2,6,10",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,271,499",
+                        "endLines": "5,9,13",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "266,494,724"
+                    }
+                }
+            ]
+        }
+    ]
+}

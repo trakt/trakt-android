@@ -98,11 +98,7 @@ internal val homeModule = module {
 
     factoryOf(::GetVipNudgeUseCase)
 
-    factory {
-        YearInReviewCompactBannerUseCase(
-            dataStore = get(named(HOME_PREFERENCES)),
-        )
-    }
+    factoryOf(::YearInReviewCompactBannerUseCase)
 
     factory {
         MonthReviewBannerUseCase(

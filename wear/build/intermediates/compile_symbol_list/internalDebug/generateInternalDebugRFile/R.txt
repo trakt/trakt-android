@@ -1,0 +1,4 @@
+int color icon_background 0x0
+int drawable ic_launcher_foreground 0x0
+int font google_sans_flex 0x0
+int mipmap ic_launcher 0x0

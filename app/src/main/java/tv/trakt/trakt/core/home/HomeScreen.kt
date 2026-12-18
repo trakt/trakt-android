@@ -28,9 +28,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastRoundToInt
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -70,6 +72,8 @@ import tv.trakt.trakt.ui.components.headerbar.HeaderBar
 import tv.trakt.trakt.ui.components.whatsnew.WhatsNewSheet
 import tv.trakt.trakt.ui.components.yir.YearInReviewCompactBanner
 import tv.trakt.trakt.ui.theme.TraktTheme
+
+private val YearInReviewBottomOverlap = 12.dp
 
 @Composable
 internal fun HomeScreen(
@@ -150,7 +154,6 @@ internal fun HomeScreen(
         },
         onDismissWelcomeClick = viewModel::dismissWelcomeBanner,
         onYearInReviewClick = viewModel::openYearInReview,
-        onDismissYearInReviewClick = viewModel::dismissYearInReview,
         onMonthReviewClick = viewModel::openMonthReview,
         onDismissMonthReviewClick = viewModel::dismissMonthReview,
         onDismissNudgeClick = nudgeViewModel::dismissNudge,
@@ -206,7 +209,6 @@ private fun HomeScreenContent(
     onTodayClick: (groupKey: String) -> Unit = {},
     onDismissWelcomeClick: () -> Unit = {},
     onYearInReviewClick: () -> Unit = {},
-    onDismissYearInReviewClick: () -> Unit = {},
     onMonthReviewClick: (target: String) -> Unit = {},
     onDismissMonthReviewClick: () -> Unit = {},
     onDismissNudgeClick: () -> Unit = {},
@@ -275,10 +277,16 @@ private fun HomeScreenContent(
                             uriHandler.openUri(yearInReviewUrl)
                             onYearInReviewClick()
                         },
-                        onCloseClick = onDismissYearInReviewClick,
                         modifier = Modifier
                             .padding(sectionPadding)
                             .fillMaxWidth()
+                            .layout { measurable, constraints ->
+                                val placeable = measurable.measure(constraints)
+                                val height = placeable.height - YearInReviewBottomOverlap.roundToPx()
+                                layout(placeable.width, height.coerceAtLeast(0)) {
+                                    placeable.place(0, 0)
+                                }
+                            }
                             .animateItem(),
                     )
                 }

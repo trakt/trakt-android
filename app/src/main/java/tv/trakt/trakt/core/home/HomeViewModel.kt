@@ -53,7 +53,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private const val MONTH_REVIEW_BANNER_ID = "month-in-review"
 private const val MONTH_REVIEW_LINK_SOURCE = "mir-banner"
-private const val YEAR_IN_REVIEW_BANNER_ID = "year-in-review"
 private const val YEAR_IN_REVIEW_LINK_SOURCE = "yir-banner"
 
 @Suppress("UNCHECKED_CAST")
@@ -186,23 +185,6 @@ internal class HomeViewModel(
             source = YEAR_IN_REVIEW_LINK_SOURCE,
             target = "/users/me/year/$YEAR_IN_REVIEW_YEAR",
         )
-    }
-
-    fun dismissYearInReview() {
-        viewModelScope.launch {
-            try {
-                yearInReviewState.update { null }
-                yearInReviewBannerUseCase.dismissBanner()
-                analytics.logBannerDismiss(
-                    id = YEAR_IN_REVIEW_BANNER_ID,
-                    value = YEAR_IN_REVIEW_YEAR.toString(),
-                )
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    Timber.recordError(error)
-                }
-            }
-        }
     }
 
     private fun loadMonthReview(user: User?) {

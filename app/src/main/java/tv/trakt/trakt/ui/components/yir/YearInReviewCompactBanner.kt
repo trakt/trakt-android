@@ -1,16 +1,12 @@
 package tv.trakt.trakt.ui.components.yir
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,9 +17,9 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,32 +28,30 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val FADE_WIDTH = 0.5F
 private const val FADE_SLOPE = 0.33F
 
-private val BannerHeight = 132.dp
-private val CloseScrim = Color.Black.copy(alpha = 0.75F)
-private val TaglineColor = Color.White.copy(alpha = 0.7F)
+private val BannerHeight = 56.dp
+private val Shape = RoundedCornerShape(22.dp)
 
 @Composable
 internal fun YearInReviewCompactBanner(
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
-    onCloseClick: () -> Unit = {},
 ) {
     Box(
         modifier = modifier
             .height(BannerHeight)
-            .shadow(TraktTheme.colors.shadowLarge, DefaultCardShape)
-            .clip(DefaultCardShape)
+            .shadow(TraktTheme.colors.shadowDefault, Shape)
+            .clip(Shape)
             .yearInReviewBackground()
             .onClick(onClick = onClick),
     ) {
         YearInReviewPosterRibbons(
             posterWidth = { maxHeight * 0.6F * POSTER_RATIO },
+            animated = false,
             modifier = Modifier
                 .align(Alignment.CenterEnd)
                 .fillMaxHeight()
@@ -81,43 +75,26 @@ internal fun YearInReviewCompactBanner(
         )
 
         Column(
-            verticalArrangement = spacedBy(4.dp),
             modifier = Modifier
                 .align(Alignment.CenterStart)
-                .fillMaxWidth(0.6F)
                 .padding(start = 20.dp),
         ) {
             Text(
-                text = stringResource(R.string.header_year_in_review_banner, YEAR_IN_REVIEW_YEAR),
-                style = TraktTheme.typography.heading5,
+                text = YEAR_IN_REVIEW_YEAR.toString(),
+                style = TraktTheme.typography.heading6,
                 color = Color.White,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                maxLines = 1,
             )
 
             Text(
-                text = stringResource(R.string.text_year_in_review_banner_tagline),
-                style = TraktTheme.typography.paragraphSmaller.copy(
+                text = stringResource(R.string.mir_banner_in_review).toUpperCase(Locale.current),
+                style = TraktTheme.typography.heading6.copy(
                     fontSize = 12.sp,
                 ),
-                color = TaglineColor,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                color = Color.White,
+                maxLines = 1,
             )
         }
-
-        Icon(
-            painter = painterResource(R.drawable.ic_close),
-            contentDescription = null,
-            tint = Color.White,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(10.dp)
-                .onClick(onClick = onCloseClick)
-                .background(CloseScrim, CircleShape)
-                .padding(5.dp)
-                .size(12.dp),
-        )
     }
 }
 

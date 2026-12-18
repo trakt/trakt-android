@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "tv.trakt.trakt.wear-mergeInternalDebugResources-73:/values-v25/values-v25.xml",
+            "map": [
+                {
+                    "source": "/Users/michal/.gradle/caches/9.6.0/transforms/02f6720c8ca970b40635e0ae96eb228b/transformed/appcompat-1.7.1/res/values-v25/values-v25.xml",
+                    "from": {
+                        "startLines": "2,3,4,6",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,126,209,308",
+                        "endLines": "2,3,5,7",
+                        "endColumns": "70,82,12,12",
+                        "endOffsets": "121,204,303,414"
+                    }
+                }
+            ]
+        }
+    ]
+}

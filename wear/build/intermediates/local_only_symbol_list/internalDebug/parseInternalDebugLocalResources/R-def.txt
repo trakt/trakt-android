@@ -1,0 +1,6 @@
+R_DEF: Internal format may change without notice
+local
+color icon_background
+drawable ic_launcher_foreground
+font google_sans_flex
+mipmap ic_launcher

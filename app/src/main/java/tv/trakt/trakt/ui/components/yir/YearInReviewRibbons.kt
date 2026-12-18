@@ -120,6 +120,7 @@ internal fun Modifier.alphaMask(brush: DrawScope.() -> Brush): Modifier =
 internal fun YearInReviewPosterRibbons(
     posterWidth: BoxWithConstraintsScope.() -> Dp,
     modifier: Modifier = Modifier,
+    animated: Boolean = true,
 ) {
     BoxWithConstraints(
         contentAlignment = Alignment.Center,
@@ -132,7 +133,7 @@ internal fun YearInReviewPosterRibbons(
         // Each ribbon must overhang both screen edges by one full cycle so the loop never shows a gap.
         val copies = ceil(maxWidth * 1.3F / cycleWidth).toInt() + 2
 
-        val progress = rememberRibbonProgress()
+        val progress = rememberRibbonProgress(animated)
 
         Column(
             verticalArrangement = spacedBy(posterSpacing * 1.5F),
@@ -167,8 +168,8 @@ internal fun YearInReviewPosterRibbons(
 }
 
 @Composable
-private fun rememberRibbonProgress(): () -> Float {
-    if (rememberAnimationsDisabled()) {
+private fun rememberRibbonProgress(animated: Boolean): () -> Float {
+    if (!animated || rememberAnimationsDisabled()) {
         return { 0.5F }
     }
 
