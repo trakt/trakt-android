@@ -53,7 +53,6 @@ import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
-import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.comments.features.details.CommentDetailsSheet
 import tv.trakt.trakt.core.today.model.TodayTitleStory
@@ -142,19 +141,14 @@ internal fun TodayOverviewScreen(
         onUserClick = onNavigateToUser,
         onTitleClick = { openStoryKey = it.key },
         onPersonClick = { openPersonKey = it.key },
-        onCommentClick = { viewModel.openComment(it.id.toInt().toTraktId()) },
-    )
-
-    CommentDetailsSheet(
-        comment = state.comment,
-        onUserClick = onNavigateToUser,
-        onDismiss = viewModel::clearComment,
+        onCommentClick = viewModel::openComment,
     )
 
     TodayTitleSheet(
         story = state.overview?.titles?.firstOrNull { it.key == openStoryKey },
         onMediaClick = viewModel::navigateToMedia,
         onPlayClick = { onNavigateToStories(it.key, state.day) },
+        onCommentClick = viewModel::openComment,
         onDismiss = { openStoryKey = null },
     )
 
@@ -162,7 +156,14 @@ internal fun TodayOverviewScreen(
         group = state.overview?.personGroups?.firstOrNull { it.key == openPersonKey },
         onUserClick = onNavigateToUser,
         onMediaClick = viewModel::navigateToMedia,
+        onCommentClick = viewModel::openComment,
         onDismiss = { openPersonKey = null },
+    )
+
+    CommentDetailsSheet(
+        comment = state.comment,
+        onUserClick = onNavigateToUser,
+        onDismiss = viewModel::clearComment,
     )
 }
 

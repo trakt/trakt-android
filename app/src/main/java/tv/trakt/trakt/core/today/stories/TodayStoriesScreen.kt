@@ -28,6 +28,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -84,11 +85,13 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.LocalBottomBarVisibility
+import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.core.comments.features.details.CommentDetailsSheet
 import tv.trakt.trakt.core.today.model.TodayStoryFrame
 import tv.trakt.trakt.core.today.model.TodayStoryGroup
 import tv.trakt.trakt.core.today.stories.ui.TodayStoryFrameContent
@@ -120,6 +123,7 @@ private val SnapVelocityThreshold = 400.dp
 
 private val PosterTopGap = 24.dp
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TodayStoriesScreen(
     viewModel: TodayStoriesViewModel,
@@ -164,6 +168,11 @@ internal fun TodayStoriesScreen(
         }
     }
 
+    val onUserClick: (User) -> Unit = { user ->
+        viewModel.leave()
+        onNavigateToUser(user)
+    }
+
     TodayStoriesContent(
         state = state,
         onNext = viewModel::next,
@@ -171,17 +180,21 @@ internal fun TodayStoriesScreen(
         onSelectGroup = viewModel::selectGroup,
         onNextGroup = viewModel::nextGroup,
         onPreviousGroup = viewModel::previousGroup,
-        onUserClick = { user ->
-            viewModel.leave()
-            onNavigateToUser(user)
-        },
+        onUserClick = onUserClick,
         onMediaClick = viewModel::navigateToMedia,
         onSocialClick = {
             viewModel.leave()
             onNavigateToSocial()
         },
         onRevealSpoiler = viewModel::logSpoilerReveal,
+        onCommentClick = viewModel::openComment,
         onClose = onNavigateBack,
+    )
+
+    CommentDetailsSheet(
+        comment = state.comment,
+        onUserClick = onUserClick,
+        onDismiss = viewModel::clearComment,
     )
 }
 
@@ -198,6 +211,7 @@ private fun TodayStoriesContent(
     onMediaClick: (TodayMedia) -> Unit = {},
     onSocialClick: () -> Unit = {},
     onRevealSpoiler: () -> Unit = {},
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit = {},
     onClose: () -> Unit = {},
 ) {
     val background = TraktTheme.colors.backgroundPrimary
@@ -221,6 +235,7 @@ private fun TodayStoriesContent(
         val isPaused = isHeld ||
             isFlipped ||
             isConfirming ||
+            state.comment != null ||
             pagerState.isScrollInProgress ||
             !lifecycle.isAtLeast(Lifecycle.State.RESUMED)
 
@@ -296,6 +311,7 @@ private fun TodayStoriesContent(
                     onMediaClick = onMediaClick,
                     onConfirmVisibleChange = { if (isActive) isConfirming = it },
                     onRevealSpoiler = onRevealSpoiler,
+                    onCommentClick = { if (isActive) onCommentClick(it) },
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = horizontalPadding),

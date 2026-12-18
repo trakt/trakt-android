@@ -21,36 +21,36 @@ import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
+import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
-import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.TraktId
-import tv.trakt.trakt.core.comments.usecases.GetCommentUseCase
+import tv.trakt.trakt.common.model.toTraktId
+import tv.trakt.trakt.core.comments.features.details.CommentDetailsDelegate
 import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.overview.model.TodayGrouping
 import tv.trakt.trakt.core.today.overview.model.TodayOverview
 import tv.trakt.trakt.core.today.usecases.GetTodayOverviewUseCase
 import tv.trakt.trakt.core.today.usecases.TodayGroupingUseCase
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
-import java.net.HttpURLConnection.HTTP_NOT_FOUND
 import kotlin.time.Duration.Companion.milliseconds
 
 @Suppress("UNCHECKED_CAST")
 internal class TodayOverviewViewModel(
     private val getOverviewUseCase: GetTodayOverviewUseCase,
     private val groupingUseCase: TodayGroupingUseCase,
-    private val getCommentUseCase: GetCommentUseCase,
     private val analytics: Analytics,
     private val dataChanges: DataChanges,
     navigationFactory: MediaNavigationDelegate.Factory,
+    commentDetailsFactory: CommentDetailsDelegate.Factory,
 ) : ViewModel() {
     private val now = nowLocal()
     private val initialState = TodayOverviewState(now = now)
@@ -61,12 +61,11 @@ internal class TodayOverviewViewModel(
     private val watchedState = MutableStateFlow(initialState.watchedKeys)
     private val dayCountsState = MutableStateFlow(initialState.dayCounts)
     private val loadingState = MutableStateFlow(initialState.loading)
-    private val commentState = MutableStateFlow(initialState.comment)
     private val navigation = navigationFactory.create(viewModelScope)
+    private val commentDetails = commentDetailsFactory.create(viewModelScope)
 
     private var loadJob: Job? = null
     private var refreshJob: Job? = null
-    private var commentJob: Job? = null
 
     init {
         loadGrouping()
@@ -194,24 +193,12 @@ internal class TodayOverviewViewModel(
         navigation.clear()
     }
 
-    fun openComment(commentId: TraktId) {
-        commentJob?.cancel()
-        commentJob = viewModelScope.launch {
-            try {
-                commentState.update { getCommentUseCase.getComment(commentId) }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    if (error.getHttpCode() != HTTP_NOT_FOUND) {
-                        Timber.recordError(error)
-                    }
-                }
-            }
-        }
+    fun openComment(comment: FollowingActivity.Detail.Comment) {
+        commentDetails.open(comment.id.toInt().toTraktId())
     }
 
     fun clearComment() {
-        commentJob?.cancel()
-        commentState.update { null }
+        commentDetails.clear()
     }
 
     val state = combine(
@@ -224,7 +211,7 @@ internal class TodayOverviewViewModel(
         navigation.show,
         navigation.movie,
         navigation.episode,
-        commentState,
+        commentDetails.comment,
     ) { state ->
         TodayOverviewState(
             now = now,

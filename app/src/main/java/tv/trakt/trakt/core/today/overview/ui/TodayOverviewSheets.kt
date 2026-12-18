@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
+import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -94,6 +95,7 @@ internal fun TodayTitleSheet(
     ),
     onMediaClick: (TodayMedia) -> Unit,
     onPlayClick: (TodayTitleStory) -> Unit,
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit,
     onDismiss: () -> Unit,
 ) {
     if (story == null) return
@@ -120,6 +122,7 @@ internal fun TodayTitleSheet(
             story = story,
             onHeaderClick = { hideThen { onMediaClick(story.media) } },
             onPlayClick = { hideThen { onPlayClick(story) } },
+            onCommentClick = onCommentClick,
         )
     }
 }
@@ -134,6 +137,7 @@ internal fun TodayPersonSheet(
     ),
     onUserClick: (User) -> Unit,
     onMediaClick: (TodayMedia) -> Unit,
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit,
     onDismiss: () -> Unit,
 ) {
     if (group == null) return
@@ -160,6 +164,7 @@ internal fun TodayPersonSheet(
             group = group,
             onHeaderClick = { hideThen { onUserClick(group.user) } },
             onMediaClick = { media -> hideThen { onMediaClick(media) } },
+            onCommentClick = onCommentClick,
         )
     }
 }
@@ -170,6 +175,7 @@ private fun TodayTitleSheetView(
     modifier: Modifier = Modifier,
     onHeaderClick: () -> Unit = {},
     onPlayClick: () -> Unit = {},
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit = {},
 ) {
     TodaySheetColumn(
         backdropUrl = story.media.images?.getFanartUrl(Images.Size.Medium),
@@ -212,6 +218,7 @@ private fun TodayTitleSheetView(
                     title = action.user.displayName,
                     action = action,
                     footerPadding = 1.dp,
+                    onCommentClick = onCommentClick,
                     lead = {
                         UserAvatar(
                             user = action.user,
@@ -246,6 +253,7 @@ private fun TodayPersonSheetView(
     modifier: Modifier = Modifier,
     onHeaderClick: () -> Unit = {},
     onMediaClick: (TodayMedia) -> Unit = {},
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit = {},
 ) {
     val count = group.actions.size
 
@@ -273,6 +281,7 @@ private fun TodayPersonSheetView(
                 TodayActionPanel(
                     title = entry.media.title,
                     action = entry.action,
+                    onCommentClick = onCommentClick,
                     padding = PaddingValues(
                         start = 7.dp,
                         top = 7.dp,
@@ -424,25 +433,26 @@ private fun TodayActionPanel(
         bottom = 12.dp,
     ),
     footerPadding: Dp = 14.dp,
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit,
     lead: @Composable () -> Unit,
 ) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(12.dp),
+    Column(
+        verticalArrangement = spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
             .shadow(TraktTheme.colors.shadowDynamicSmall, PanelShape)
             .background(TraktTheme.colors.dialogOnContainer, PanelShape)
             .padding(padding),
     ) {
-        lead()
-        Column(
-            verticalArrangement = spacedBy(8.dp),
-            modifier = Modifier.weight(1F),
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = spacedBy(12.dp),
         ) {
+            lead()
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = spacedBy(8.dp),
+                modifier = Modifier.weight(1F),
             ) {
                 Column(
                     verticalArrangement = spacedBy(1.dp),
@@ -477,9 +487,12 @@ private fun TodayActionPanel(
                     ActivityItemRating(rating10 = it.toFloat())
                 }
             }
-            action.comment?.let {
-                TodayCommentBubble(comment = it)
-            }
+        }
+        action.comment?.let {
+            TodayCommentBubble(
+                comment = it,
+                onClick = { onCommentClick(it) },
+            )
         }
     }
 }

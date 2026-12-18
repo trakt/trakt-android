@@ -27,6 +27,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.comments.CommentsViewModel
 import tv.trakt.trakt.core.comments.features.deletecomment.DeleteCommentViewModel
+import tv.trakt.trakt.core.comments.features.details.CommentDetailsDelegate
 import tv.trakt.trakt.core.comments.features.details.CommentDetailsViewModel
 import tv.trakt.trakt.core.comments.features.editcomment.EditCommentViewModel
 import tv.trakt.trakt.core.comments.features.media.MediaCommentsViewModel
@@ -77,6 +78,7 @@ internal val commentsModule = module {
     viewModelOf(::ExternalTranslationViewModel)
 
     factoryOf(::GetCommentUseCase)
+    factoryOf(CommentDetailsDelegate::Factory)
     factoryOf(::GetCommentRepliesUseCase)
     factoryOf(::GetCommentReactionsUseCase)
     factoryOf(::PostCommentUseCase)

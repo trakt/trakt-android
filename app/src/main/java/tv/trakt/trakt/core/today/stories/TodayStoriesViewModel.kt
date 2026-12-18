@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
+import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.data.local.TodaySeenLocalSource
 import tv.trakt.trakt.common.helpers.LoadingState
@@ -24,8 +25,11 @@ import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.toTraktId
+import tv.trakt.trakt.core.comments.features.details.CommentDetailsDelegate
 import tv.trakt.trakt.core.today.model.TodayStoryGroup
 import tv.trakt.trakt.core.today.model.analyticsType
 import tv.trakt.trakt.core.today.overview.model.TodayDayKind
@@ -54,6 +58,7 @@ internal class TodayStoriesViewModel(
     private val seenSource: TodaySeenLocalSource,
     private val analytics: Analytics,
     navigationFactory: MediaNavigationDelegate.Factory,
+    commentDetailsFactory: CommentDetailsDelegate.Factory,
 ) : ViewModel() {
     private val destination = savedStateHandle.toRoute<TodayStoriesDestination>()
     private val initialState = TodayStoriesState(
@@ -64,6 +69,7 @@ internal class TodayStoriesViewModel(
     private val positionState = MutableStateFlow(initialState.position)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val navigation = navigationFactory.create(viewModelScope)
+    private val commentDetails = commentDetailsFactory.create(viewModelScope)
 
     private var openedAt: Instant? = null
     private var shownFrames = emptySet<String>()
@@ -204,6 +210,14 @@ internal class TodayStoriesViewModel(
         navigation.clear()
     }
 
+    fun openComment(comment: FollowingActivity.Detail.Comment) {
+        commentDetails.open(comment.id.toInt().toTraktId())
+    }
+
+    fun clearComment() {
+        commentDetails.clear()
+    }
+
     private fun close(reason: String) {
         finishTracking(reason)
         viewModelScope.launch { events.emit(TodayStoriesEvent.Close) }
@@ -295,6 +309,7 @@ internal class TodayStoriesViewModel(
         loadingState,
         navigation.show,
         navigation.movie,
+        commentDetails.comment,
     ) { state ->
         TodayStoriesState(
             groups = state[0] as ImmutableList<TodayStoryGroup>,
@@ -302,6 +317,7 @@ internal class TodayStoriesViewModel(
             loading = state[2] as LoadingState,
             navigateShow = state[3] as TraktId?,
             navigateMovie = state[4] as TraktId?,
+            comment = state[5] as Comment?,
         )
     }.stateIn(
         scope = viewModelScope,
