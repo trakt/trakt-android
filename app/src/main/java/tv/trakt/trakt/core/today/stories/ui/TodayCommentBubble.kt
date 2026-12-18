@@ -24,7 +24,10 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,6 +42,7 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val MAX_LINES = 4
+private const val ELLIPSIS = '\u2026'
 
 private val GifHeight = 120.dp
 private val GifOnlyPadding = 10.dp
@@ -137,12 +141,8 @@ private fun TodayCommentBubbleContent(
         }
 
         if (hasText) {
-            Text(
+            UnclippedEllipsisText(
                 text = markdownText,
-                style = TraktTheme.typography.paragraphSmall,
-                color = TraktTheme.colors.textPrimary,
-                maxLines = MAX_LINES,
-                overflow = TextOverflow.Ellipsis,
                 modifier = textBlur,
             )
         }
@@ -159,6 +159,51 @@ private fun TodayCommentBubbleContent(
                     .then(gifBlur),
             )
         }
+    }
+}
+
+@Composable
+private fun UnclippedEllipsisText(
+    text: AnnotatedString,
+    modifier: Modifier = Modifier,
+) {
+    // Text clips to its bounds when it truncates, cutting off the blurred spoiler shadows,
+    // so the text is truncated here and drawn with TextOverflow.Visible.
+    var truncation by remember(text) { mutableStateOf<Truncation?>(null) }
+    val truncated = truncation?.text
+
+    Text(
+        text = truncated ?: text,
+        style = TraktTheme.typography.paragraphSmall,
+        color = TraktTheme.colors.textPrimary,
+        maxLines = MAX_LINES,
+        overflow = if (truncated != null) TextOverflow.Visible else TextOverflow.Ellipsis,
+        onTextLayout = { layout ->
+            val width = layout.layoutInput.constraints.maxWidth
+            val current = truncation
+            truncation = when {
+                current == null -> Truncation(width, layout.ellipsizedText(text))
+                current.width != width -> null
+                else -> current
+            }
+        },
+        modifier = modifier,
+    )
+}
+
+private data class Truncation(
+    val width: Int,
+    val text: AnnotatedString?,
+)
+
+private fun TextLayoutResult.ellipsizedText(text: AnnotatedString): AnnotatedString? {
+    val lastLine = lineCount - 1
+    if (lastLine < 0 || !isLineEllipsized(lastLine)) return null
+
+    val end = text.substring(0, getLineEnd(lastLine, visibleEnd = true)).trimEnd().length
+    return buildAnnotatedString {
+        append(text.subSequence(0, end))
+        append(ELLIPSIS)
     }
 }
 
