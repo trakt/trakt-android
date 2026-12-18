@@ -51,6 +51,7 @@ private val BubbleShape = RoundedCornerShape(16.dp)
 internal fun TodayCommentBubble(
     comment: Detail.Comment,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
     onRevealSpoiler: (() -> Unit)? = null,
 ) {
     var isRevealed by remember(comment.id) { mutableStateOf(false) }
@@ -68,6 +69,7 @@ internal fun TodayCommentBubble(
             isRevealed = true
             onRevealSpoiler?.invoke()
         },
+        onClick = onClick,
         modifier = modifier,
     )
 }
@@ -79,6 +81,7 @@ private fun TodayCommentBubbleContent(
     modifier: Modifier = Modifier,
     revealedSpans: Set<Int> = emptySet(),
     onRevealSpan: (Int) -> Unit = {},
+    onClick: (() -> Unit)? = null,
     onReveal: () -> Unit,
 ) {
     val hasText = comment.text.isNotBlank()
@@ -117,8 +120,8 @@ private fun TodayCommentBubbleContent(
             .background(TraktTheme.colors.commentContainer, BubbleShape)
             .clip(BubbleShape)
             .onClick(
-                enabled = isSpoilerHidden,
-                onClick = onReveal,
+                enabled = isSpoilerHidden || onClick != null,
+                onClick = { if (isSpoilerHidden) onReveal() else onClick?.invoke() },
             )
             .padding(
                 horizontal = if (isGifOnly) GifOnlyPadding else 16.dp,

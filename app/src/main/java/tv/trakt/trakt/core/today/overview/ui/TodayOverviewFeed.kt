@@ -82,6 +82,7 @@ internal fun TodayFeedEntry(
     modifier: Modifier = Modifier,
     onMediaClick: (TodayMedia) -> Unit = {},
     onUserClick: (User) -> Unit = {},
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit = {},
 ) {
     val action = entry.action
 
@@ -143,7 +144,10 @@ internal fun TodayFeedEntry(
         )
 
         action.comment?.let {
-            TodayCommentBubble(comment = it)
+            TodayCommentBubble(
+                comment = it,
+                onClick = { onCommentClick(it) },
+            )
         }
     }
 }
