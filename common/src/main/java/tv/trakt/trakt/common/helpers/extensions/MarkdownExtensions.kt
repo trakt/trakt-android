@@ -26,6 +26,15 @@ private class MarkdownStyle(
     val linksBoldOnly: Boolean,
     val mentionColor: Color?,
     val headingColor: Color?,
+    val spoilers: MarkdownSpoilers?,
+) {
+    var nextSpoilerIndex = 0
+}
+
+class MarkdownSpoilers(
+    val hiddenStyle: SpanStyle,
+    val revealed: Set<Int> = emptySet(),
+    val onReveal: ((Int) -> Unit)? = null,
 )
 
 private val HEADING = Regex("^#{1,6}\\s+(.*)$")
@@ -35,7 +44,13 @@ private val QUOTE = Regex("^>\\s?(.*)$")
 private val MENTION = Regex("@[a-zA-Z0-9_]+")
 private val LINK = Regex("\\[([^\\]\\n]+)]\\([^)\\s]+\\)")
 
-private val INLINE = Regex(
+private val MULTILINE_SPOILER = Regex(
+    pattern = "\\[spoiler](.*?)\\[/spoiler]",
+    options = setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL),
+)
+private val LINE_BREAK = Regex("\\s*\\n\\s*")
+
+private const val INLINE_PATTERN =
     "\\\\(?<esc>[\\\\`*_~\\[\\]()#>+.!-])" +
         "|`(?<code>[^`]+)`" +
         "|\\[(?<label>[^\\]]+)]\\((?<href>https?://(?:[^\\s()]|\\([^\\s()]*\\))+)\\)" +
@@ -44,8 +59,10 @@ private val INLINE = Regex(
         "|__(?<bold2>.+?)__" +
         "|~~(?<strike>.+?)~~" +
         "|\\*(?<italic>[^*\\s](?:.*?[^*\\s])?)\\*" +
-        "|(?<![\\p{L}\\p{N}_])_(?<italic2>[^_\\s](?:.*?[^_\\s])?)_(?![\\p{L}\\p{N}_])",
-)
+        "|(?<![\\p{L}\\p{N}_])_(?<italic2>[^_\\s](?:.*?[^_\\s])?)_(?![\\p{L}\\p{N}_])"
+
+private val INLINE = Regex(INLINE_PATTERN)
+private val INLINE_WITH_SPOILERS = Regex("(?i:\\[spoiler])(?<spoiler>.*?)(?i:\\[/spoiler])|$INLINE_PATTERN")
 
 /** Replaces `[label](url)` links with their label. */
 fun String.stripMarkdownLinks(): String {
@@ -58,6 +75,7 @@ fun String.stripMarkdownLinks(): String {
  * Set [linksBoldOnly] to render links as non-clickable [linkWeight] text in the surrounding colour.
  * Pass [mentionColor] to also highlight @mentions.
  * Pass [headingColor] to colour `#` headings.
+ * Pass [spoilers] to render `[spoiler]...[/spoiler]` spans with [MarkdownSpoilers.hiddenStyle] until revealed.
  */
 fun String.toMarkdownText(
     linkColor: Color? = null,
@@ -65,6 +83,7 @@ fun String.toMarkdownText(
     linksBoldOnly: Boolean = false,
     mentionColor: Color? = null,
     headingColor: Color? = null,
+    spoilers: MarkdownSpoilers? = null,
 ): AnnotatedString {
     val style = MarkdownStyle(
         linkColor = linkColor,
@@ -72,9 +91,11 @@ fun String.toMarkdownText(
         linksBoldOnly = linksBoldOnly,
         mentionColor = mentionColor,
         headingColor = headingColor,
+        spoilers = spoilers,
     )
+    val source = if (spoilers == null) this else replace(MULTILINE_SPOILER) { it.value.replace(LINE_BREAK, " ") }
     return buildAnnotatedString {
-        lines().forEachIndexed { index, line ->
+        source.lines().forEachIndexed { index, line ->
             if (index > 0) append('\n')
             appendBlock(line.trimEnd(), style)
         }
@@ -116,11 +137,13 @@ private fun AnnotatedString.Builder.appendInline(
     links: Boolean = true,
 ) {
     var cursor = 0
-    for (match in INLINE.findAll(text)) {
+    val inline = if (style.spoilers == null) INLINE else INLINE_WITH_SPOILERS
+    for (match in inline.findAll(text)) {
         appendPlain(text.substring(cursor, match.range.first), style)
         cursor = match.range.last + 1
 
         val groups = match.groups
+        val spoiler = if (style.spoilers == null) null else groups["spoiler"]?.value
         val escaped = groups["esc"]?.value
         val code = groups["code"]?.value
         val label = groups["label"]?.value
@@ -131,6 +154,9 @@ private fun AnnotatedString.Builder.appendInline(
         val italic = groups["italic"]?.value ?: groups["italic2"]?.value
 
         when {
+            spoiler != null -> {
+                appendSpoiler(spoiler.trim(), style, links)
+            }
             escaped != null -> {
                 append(escaped)
             }
@@ -162,6 +188,28 @@ private fun AnnotatedString.Builder.appendInline(
         }
     }
     appendPlain(text.substring(cursor), style)
+}
+
+private fun AnnotatedString.Builder.appendSpoiler(
+    text: String,
+    style: MarkdownStyle,
+    links: Boolean,
+) {
+    val spoilers = checkNotNull(style.spoilers)
+    val index = style.nextSpoilerIndex++
+    if (index in spoilers.revealed) {
+        appendInline(text, style, links)
+        return
+    }
+
+    val onReveal = spoilers.onReveal
+    if (onReveal == null) {
+        withStyle(spoilers.hiddenStyle) { appendInline(text, style, links = false) }
+        return
+    }
+    withLink(LinkAnnotation.Clickable(tag = "spoiler-$index", linkInteractionListener = { onReveal(index) })) {
+        withStyle(spoilers.hiddenStyle) { appendInline(text, style, links = false) }
+    }
 }
 
 private fun AnnotatedString.Builder.appendLink(

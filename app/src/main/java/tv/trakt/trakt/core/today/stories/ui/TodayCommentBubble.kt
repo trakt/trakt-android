@@ -20,14 +20,19 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import tv.trakt.trakt.common.core.today.model.FollowingActivity.Detail
+import tv.trakt.trakt.common.helpers.extensions.MarkdownSpoilers
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
 import tv.trakt.trakt.common.ui.theme.colors.Red500
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
@@ -49,10 +54,16 @@ internal fun TodayCommentBubble(
     onRevealSpoiler: (() -> Unit)? = null,
 ) {
     var isRevealed by remember(comment.id) { mutableStateOf(false) }
+    var revealedSpans by remember(comment.id) { mutableStateOf(emptySet<Int>()) }
 
     TodayCommentBubbleContent(
         comment = comment,
         isSpoilerHidden = comment.isSpoiler && !isRevealed,
+        revealedSpans = revealedSpans,
+        onRevealSpan = {
+            revealedSpans = revealedSpans + it
+            onRevealSpoiler?.invoke()
+        },
         onReveal = {
             isRevealed = true
             onRevealSpoiler?.invoke()
@@ -66,6 +77,8 @@ private fun TodayCommentBubbleContent(
     comment: Detail.Comment,
     isSpoilerHidden: Boolean,
     modifier: Modifier = Modifier,
+    revealedSpans: Set<Int> = emptySet(),
+    onRevealSpan: (Int) -> Unit = {},
     onReveal: () -> Unit,
 ) {
     val hasText = comment.text.isNotBlank()
@@ -74,6 +87,22 @@ private fun TodayCommentBubbleContent(
     // Unbounded so the blur spreads past the text bounds instead of ending in a hard edge.
     val textBlur = if (isSpoilerHidden) Modifier.blur(SpoilerBlur, BlurredEdgeTreatment.Unbounded) else Modifier
     val gifBlur = if (isSpoilerHidden) Modifier.blur(SpoilerBlur) else Modifier
+
+    val textColor = TraktTheme.colors.textPrimary
+    val spanBlurRadius = with(LocalDensity.current) { SpoilerBlur.toPx() }
+    val markdownText = remember(comment.text, revealedSpans, isSpoilerHidden, textColor, spanBlurRadius) {
+        comment.text.trim().toMarkdownText(
+            linkColor = textColor,
+            spoilers = MarkdownSpoilers(
+                hiddenStyle = SpanStyle(
+                    color = Color.Transparent,
+                    shadow = Shadow(color = textColor, blurRadius = spanBlurRadius),
+                ),
+                revealed = revealedSpans,
+                onReveal = if (isSpoilerHidden) null else onRevealSpan,
+            ),
+        )
+    }
 
     Column(
         verticalArrangement = spacedBy(10.dp),
@@ -106,7 +135,7 @@ private fun TodayCommentBubbleContent(
 
         if (hasText) {
             Text(
-                text = comment.text.trim(),
+                text = markdownText,
                 style = TraktTheme.typography.paragraphSmall,
                 color = TraktTheme.colors.textPrimary,
                 maxLines = MAX_LINES,
@@ -203,6 +232,22 @@ private fun GifPreview() {
         )
         TodayCommentBubble(
             comment = previewComment.copy(isSpoiler = true, gifUrl = PREVIEW_GIF_URL),
+        )
+    }
+}
+
+@Preview(
+    showBackground = true,
+    backgroundColor = 0xFF131517,
+    widthDp = 360,
+)
+@Composable
+private fun MarkdownPreview() {
+    PreviewColumn {
+        TodayCommentBubble(
+            comment = previewComment.copy(
+                text = "**Great** episode, *loved* the ending. [spoiler]He was the villain all along[/spoiler]",
+            ),
         )
     }
 }
