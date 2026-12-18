@@ -92,7 +92,7 @@ private fun TodayCommentBubbleContent(
     val spanBlurRadius = with(LocalDensity.current) { SpoilerBlur.toPx() }
     val markdownText = remember(comment.text, revealedSpans, isSpoilerHidden, textColor, spanBlurRadius) {
         comment.text.trim().toMarkdownText(
-            linkColor = textColor,
+            linkColor = textColor.takeUnless { isSpoilerHidden },
             spoilers = MarkdownSpoilers(
                 hiddenStyle = SpanStyle(
                     color = Color.Transparent,
