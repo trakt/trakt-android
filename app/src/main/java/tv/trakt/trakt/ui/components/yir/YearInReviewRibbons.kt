@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -35,9 +34,9 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.ui.theme.colors.Shade930
@@ -121,6 +120,7 @@ internal fun YearInReviewPosterRibbons(
     posterWidth: BoxWithConstraintsScope.() -> Dp,
     modifier: Modifier = Modifier,
     animated: Boolean = true,
+    posterShape: RoundedCornerShape = PosterShape,
 ) {
     BoxWithConstraints(
         contentAlignment = Alignment.Center,
@@ -145,6 +145,7 @@ internal fun YearInReviewPosterRibbons(
                 posters = TopRibbon,
                 copies = copies,
                 posterWidth = posterWidth,
+                posterShape = posterShape,
                 spacing = posterSpacing,
                 modifier = Modifier
                     .offset(x = posterWidth * 0.1F)
@@ -156,6 +157,7 @@ internal fun YearInReviewPosterRibbons(
                 posters = BottomRibbon,
                 copies = copies,
                 posterWidth = posterWidth,
+                posterShape = posterShape,
                 spacing = posterSpacing,
                 modifier = Modifier
                     .offset(x = -posterWidth * 0.25F)
@@ -192,6 +194,7 @@ private fun PosterRibbon(
     posters: ImmutableList<Poster>,
     copies: Int,
     posterWidth: Dp,
+    posterShape: RoundedCornerShape,
     spacing: Dp,
     modifier: Modifier = Modifier,
 ) {
@@ -202,16 +205,16 @@ private fun PosterRibbon(
     ) {
         repeat(copies) {
             posters.forEach { poster ->
-                Image(
-                    painter = painterResource(poster.drawable),
+                AsyncImage(
+                    model = poster.drawable,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .width(posterWidth)
                         .aspectRatio(POSTER_RATIO)
                         .graphicsLayer { rotationZ = poster.rotation }
-                        .shadow(8.dp, PosterShape)
-                        .clip(PosterShape),
+                        .shadow(8.dp, posterShape)
+                        .clip(posterShape),
                 )
             }
         }

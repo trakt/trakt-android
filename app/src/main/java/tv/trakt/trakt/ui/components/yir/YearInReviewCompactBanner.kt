@@ -51,6 +51,7 @@ internal fun YearInReviewCompactBanner(
     ) {
         YearInReviewPosterRibbons(
             posterWidth = { maxHeight * 0.6F * POSTER_RATIO },
+            posterShape = RoundedCornerShape(4.dp),
             animated = false,
             modifier = Modifier
                 .align(Alignment.CenterEnd)
@@ -58,7 +59,7 @@ internal fun YearInReviewCompactBanner(
                 .fillMaxWidth(0.5F)
                 .clipToBounds()
                 .alphaMask {
-                    val (startX, sign) = when (layoutDirection) {
+                    val [startX, sign] = when (layoutDirection) {
                         LayoutDirection.Ltr -> 0F to 1F
                         LayoutDirection.Rtl -> size.width to -1F
                     }
