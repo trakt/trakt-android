@@ -391,7 +391,7 @@ private fun TodayStoryBackdrop(
             .blur(BackdropBlur),
     ) {
         listOf(startPage, startPage + 1).forEach { page ->
-            val frame = state.frameForGroup(page) ?: return@forEach
+            val frame = state.rememberPageFrame(page) ?: return@forEach
 
             key(page) {
                 AsyncImage(
@@ -472,7 +472,7 @@ private fun TodayStoryPager(
                     ),
                 ),
         ) { page ->
-            val frame = state.frameForGroup(page) ?: return@HorizontalPager
+            val frame = state.rememberPageFrame(page) ?: return@HorizontalPager
 
             Box(
                 modifier = Modifier
@@ -601,6 +601,23 @@ private fun PagerState.settleTarget(
         else -> position.roundToInt()
     }
     return target.coerceIn(0, pageCount - 1)
+}
+
+// A group that was just left keeps its last frame while it slides out, instead of its first.
+@Composable
+private fun TodayStoriesState.rememberPageFrame(page: Int): TodayStoryFrame? {
+    val frame = frameForGroup(page)
+    val isActive = page == groupIndex
+    val lastActiveFrame = remember(groups.getOrNull(page)?.key) {
+        mutableStateOf<TodayStoryFrame?>(null)
+    }
+
+    LaunchedEffect(frame, isActive) {
+        if (isActive) lastActiveFrame.value = frame
+    }
+
+    if (isActive) return frame
+    return lastActiveFrame.value ?: frame
 }
 
 // The page at or just before the swipe position; the next page is the one fading in.

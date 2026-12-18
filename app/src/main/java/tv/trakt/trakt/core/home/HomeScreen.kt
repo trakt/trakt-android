@@ -287,7 +287,8 @@ private fun HomeScreenContent(
                                     placeable.place(0, 0)
                                 }
                             }
-                            .animateItem(),
+                            // A fade-in renders the item offscreen at its bounds, cutting off the overlap until it ends.
+                            .animateItem(fadeInSpec = null),
                     )
                 }
             }
@@ -462,7 +463,7 @@ private fun HomeScreenHeader(
     onTodayClick: (groupKey: String) -> Unit,
     onTodayViewAllClick: () -> Unit,
 ) {
-    val (userLoaded, userLoggedIn) = remember(state.user) {
+    val [userLoaded, userLoggedIn] = remember(state.user) {
         val userLoaded = state.user.loading == Done
         val userLoggedIn = state.user.user != null
         userLoaded to userLoggedIn
