@@ -1,11 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <!--
-    The system splash screen paints windowSplashScreenBackground rather than windowBackground, so
-    it needs the same day/night colour or the splash keeps the platform default.
-  -->
+  <!-- Base application theme. -->
   <style name="Theme.Trakt" parent="Theme.MaterialComponents.DayNight.NoActionBar">
     <item name="android:windowBackground">@color/window_background</item>
-    <item name="android:windowSplashScreenBackground">@color/window_background</item>
   </style>
 
   <!--
