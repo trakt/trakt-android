@@ -19,13 +19,13 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.realitycheck.DocumentaryCheck
 import tv.trakt.trakt.common.model.realitycheck.DocumentaryCheck.DisputeSource
+import tv.trakt.trakt.common.ui.composables.spoilerBlur
 import tv.trakt.trakt.core.summary.sentiment.GetVipView
 import tv.trakt.trakt.core.summary.sentiment.model.RealityCheckSection
 import tv.trakt.trakt.core.summary.ui.views.insights.SegmentMeter
 import tv.trakt.trakt.core.summary.ui.views.insights.documentaryMakersText
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.spoilerBlur
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val MockDisputes = persistentListOf(

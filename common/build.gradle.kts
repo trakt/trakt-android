@@ -105,6 +105,8 @@ dependencies {
 
     implementation(libs.kotlin.immutable.collections)
     implementation(libs.timber)
+    implementation(libs.haze)
+    implementation(libs.haze.blur)
 
     api(libs.coil.compose)
     api(libs.coil.network)

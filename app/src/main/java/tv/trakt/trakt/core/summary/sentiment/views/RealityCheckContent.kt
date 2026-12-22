@@ -35,13 +35,13 @@ import tv.trakt.trakt.common.model.realitycheck.RealityCheck
 import tv.trakt.trakt.common.model.realitycheck.RealityCheck.CharacterKind
 import tv.trakt.trakt.common.model.realitycheck.RealityCheck.ClaimLabel
 import tv.trakt.trakt.common.model.realitycheck.RealityTier
+import tv.trakt.trakt.common.ui.composables.spoilerBlur
 import tv.trakt.trakt.core.summary.sentiment.GetVipView
 import tv.trakt.trakt.core.summary.sentiment.HighlightsCard
 import tv.trakt.trakt.core.summary.sentiment.model.RealityCheckSection
 import tv.trakt.trakt.core.summary.ui.views.insights.SegmentMeter
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.spoilerBlur
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val UNCLEAR_BADGE_ALPHA = 0.12F

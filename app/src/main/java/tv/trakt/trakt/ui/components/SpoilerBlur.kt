@@ -10,23 +10,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.ui.composables.LocalSpoilerReveal
+import tv.trakt.trakt.common.ui.composables.spoilerBlur
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.ui.theme.TraktTheme
-
-private val SpoilerBlurRadius = 6.dp
-
-internal fun Modifier.spoilerBlur(
-    radius: Dp = SpoilerBlurRadius,
-    edgeTreatment: BlurredEdgeTreatment = BlurredEdgeTreatment.Unbounded,
-): Modifier = blur(radius, edgeTreatment)
 
 @Composable
 internal fun SpoilerBlur(
