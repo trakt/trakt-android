@@ -47,6 +47,7 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.components.usertier.UserTierTag
+import tv.trakt.trakt.ui.components.usertier.accentColor
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 internal val AvatarSize = 64.dp
@@ -179,10 +180,10 @@ private fun VipYearsTooltip(
 
 @Composable
 private fun HeaderAvatar(user: User) {
-    val vipAccent = TraktTheme.colors.vipAccent
-    val borderColor = remember(user, vipAccent) {
+    val badgeColor = vipBadgeColor(user)
+    val borderColor = remember(user, badgeColor) {
         when (user.isAnyVip) {
-            true -> vipAccent
+            true -> badgeColor
             else -> Color.White
         }
     }
@@ -194,6 +195,11 @@ private fun HeaderAvatar(user: User) {
         animated = true,
         modifier = Modifier.size(AvatarSize),
     )
+}
+
+@Composable
+internal fun vipBadgeColor(user: User): Color {
+    return LocalUserTierState.current.tierOf(user).accentColor(TraktTheme.colors.isLight)
 }
 
 @Composable
@@ -211,7 +217,7 @@ private fun VipAvatarBadge(user: User) {
                 shape = RoundedCornerShape(100),
             )
             .background(
-                TraktTheme.colors.vipAccent,
+                vipBadgeColor(user),
                 RoundedCornerShape(100),
             )
             .background(
