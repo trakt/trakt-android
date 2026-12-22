@@ -1237,10 +1237,10 @@
   <string name="hype_tier_cant_wait">Tak sabar</string>
   <string name="hype_tier_looking_good">Tampak menarik</string>
   <string name="image_alt_comment_gif">GIF terlampir pada komentar</string>
-  <string name="image_alt_hype_score">%d%% antusiasme untuk Anda</string>
+  <string name="image_alt_hype_score">%d% antusiasme untuk Anda</string>
   <string name="image_alt_hype_unknown">Belum ada skor antusiasme untuk Anda</string>
   <string name="image_alt_list_preview_poster">Poster untuk entri di %s</string>
-  <string name="image_alt_match_score">%d%% cocok untuk Anda</string>
+  <string name="image_alt_match_score">%d% cocok untuk Anda</string>
   <string name="image_alt_match_unknown">Belum ada skor kecocokan untuk Anda</string>
   <string name="image_alt_media_poster">Poster \"%s\"</string>
   <string name="image_alt_person_headshot">Foto kepala %s</string>
@@ -1657,7 +1657,7 @@
   <string name="match_label_soulmates">Satu Frekuensi</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Cocok:</string>
-  <string name="match_pill_aria_label">Kecocokan %1$d%%, %2$s. Buka detail kecocokan.</string>
+  <string name="match_pill_aria_label">Kecocokan %1$d%, %2$s. Buka detail kecocokan.</string>
   <string name="match_pill_loading_aria_label">Menghitung skor kecocokan</string>
   <string name="match_tier_good_fit">Cocok</string>
   <string name="match_tier_maybe">Mungkin</string>
@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Lacak acara dan film Anda dengan Trakt Web — temukan apa yang sedang tren, dapatkan rekomendasi yang dipersonalisasi, dan jangan pernah lewatkan apa yang berikutnya.</string>
   <string name="page_description_media">Jelajahi film dan acara TV yang sedang tren, populer, dan sangat diantisipasi di Trakt Web. Temukan tontonan Anda berikutnya dan lacak semua yang telah Anda lihat.</string>
   <string name="page_description_movies">Jelajahi film-film yang sedang tren, populer, dan sangat diantisipasi di Trakt Web. Temukan tontonan Anda berikutnya dan lacak semua yang telah Anda lihat.</string>
+  <string name="page_description_person">Temukan film dan acara TV bersama %s di Trakt.</string>
   <string name="page_description_releases">Film dan episode yang akan datang dari judul-judul yang sedang tren, direkomendasikan, atau diantisipasi.</string>
   <string name="page_description_shows">Temukan acara TV yang sedang tren, populer, dan sangat diantisipasi di Trakt Web. Temukan serial Anda berikutnya yang layak ditonton dan lacak setiap episode.</string>
   <string name="page_title_about">Tentang</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Rekap musim</string>
   <string name="preview_feature_title_social_hub">Hub sosial</string>
   <string name="preview_feature_title_vip_veteran">Status veteran VIP</string>
+  <string name="review_delayed_body">Jumlah tontonan masih dihitung. Anda dapat meninggalkan halaman ini dan kembali lagi nanti.</string>
+  <string name="review_delayed_title">Membutuhkan waktu sedikit lebih lama dari biasanya</string>
+  <string name="review_preparing_body">Jumlah tontonan masih dihitung. Ini biasanya membutuhkan beberapa menit, dan ulasan akan langsung terbuka di sini jika sudah siap.</string>
+  <string name="review_preparing_title">Ulasan ini sedang disiapkan</string>
   <string name="row_label_loading_title">Memuat nama</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt menggunakan pengaturan bahasa Apple TV Anda. Untuk memperbarui, buka:\n\nPengaturan Apple TV &gt; Umum &gt; Bahasa Apple TV</string>
   <string name="search_report_description">Beri tahu kami apa yang Anda cari. Kami akan mengirimkan hasil yang Anda lihat bersama laporan Anda secara pribadi ke tim.</string>
@@ -2015,7 +2020,7 @@
   <string name="tag_media_sync_webhook_only">Webhook saja</string>
   <string name="tag_mixtape_different_mood">Nuansa berbeda</string>
   <string name="tag_mixtape_kept">Disimpan</string>
-  <string name="tag_mixtape_match">%s%% cocok</string>
+  <string name="tag_mixtape_match">%s% cocok</string>
   <string name="tag_mixtape_tap_details">Ketuk untuk detail</string>
   <string name="tag_text_award_nominee">Nomine</string>
   <string name="tag_text_award_pending">Dinominasikan</string>
@@ -2364,7 +2369,7 @@
   <string name="text_hoard_to_go_years_months">%1$d thn %2$d bln</string>
   <string name="text_hoard_to_go_years_other">%d tahun</string>
   <string name="text_hype_lists">Salah satu judul mendatang yang paling banyak masuk daftar</string>
-  <string name="text_hype_lists_badge">%s%% Teratas</string>
+  <string name="text_hype_lists_badge">%s% Teratas</string>
   <string name="text_hype_lists_detail">Orang-orang terus menambahkannya ke daftar mereka</string>
   <string name="text_hype_out_on">Rilis %s</string>
   <string name="text_hype_series_about">Sekitar nilai biasa Anda</string>
@@ -3492,6 +3497,7 @@
   <string name="yir_2026_hours_of">jam dari %s</string>
   <string name="yir_2026_hybrid">dengan streak %s</string>
   <string name="yir_2026_networks_watched">Jaringan Ditonton</string>
+  <string name="yir_2026_no_plays_body">Tambahkan apa yang Anda tonton di %s ke riwayat Anda, dan Year in Review Anda akan muncul di sini.</string>
   <string name="yir_2026_peak_hour">Jam Puncak</string>
   <string name="yir_2026_peak_week">Minggu paling aktif</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3523,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Penggemar Hari Pertama</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Spoiler tidak bisa mengejar Anda.</string>
   <string name="yir_2026_persona_delayed">Membutuhkan waktu sedikit lebih lama dari biasanya</string>
-  <string name="yir_2026_persona_delayed_body">Kami masih menentukan tipe penonton Anda. Periksa kembali sebentar lagi, tipe penonton Anda akan menunggu di sini.</string>
+  <string name="yir_2026_persona_delayed_body">Kami masih menyusun tahun Anda. Anda dapat meninggalkan halaman ini dan kembali lagi nanti, kami akan terus mengerjakannya.</string>
   <string name="yir_2026_persona_loyalist_basis">Kembali ke satu acara, dan satu genre, secara berulang kali.</string>
   <string name="yir_2026_persona_loyalist_name">Sang Loyalis</string>
   <string name="yir_2026_persona_loyalist_tagline">Satu dunia, berkomitmen penuh.</string>
@@ -3534,7 +3540,7 @@
   <string name="yir_2026_persona_opening_night_name">Malam Pembuka</string>
   <string name="yir_2026_persona_opening_night_tagline">Yang pertama dalam antrean, check-in sebelum trailer berakhir.</string>
   <string name="yir_2026_persona_preparing">Memutar kembali tahun Anda</string>
-  <string name="yir_2026_persona_preparing_body">Kami sedang menelusuri tahun Anda untuk menemukan tipe penonton Anda. Ini biasanya membutuhkan beberapa menit, dan akan langsung terbuka di sini jika sudah siap.</string>
+  <string name="yir_2026_persona_preparing_body">Kami sedang menyusun tahun Anda. Ini biasanya membutuhkan beberapa menit, dan akan langsung terbuka di sini jika sudah siap.</string>
   <string name="yir_2026_persona_preparing_title">Menemukan tipe penonton %s Anda</string>
   <string name="yir_2026_persona_scene_kicker">Tipe penonton</string>
   <string name="yir_2026_persona_scene_lead_close">Sangat tipis, tetapi Anda adalah %s.</string>
@@ -3557,7 +3563,7 @@
   <string name="yir_2026_persona_wildcard_name">Sang Wildcard</string>
   <string name="yir_2026_persona_wildcard_tagline">Tidak ada kategori yang cocok untuk Anda. Itulah intinya.</string>
   <string name="yir_2026_persona_year_so_far">Lihat tahun Anda sejauh ini</string>
-  <string name="yir_2026_rarity">Hanya %1$d%% adalah %2$s</string>
+  <string name="yir_2026_rarity">Hanya %1$d% adalah %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Sedikit %s</string>
   <string name="yir_2026_reel_and_name_is">Dan %s adalah</string>
   <string name="yir_2026_reel_and_name_leans">Dan %s condong ke</string>

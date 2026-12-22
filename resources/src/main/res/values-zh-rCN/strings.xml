@@ -1237,10 +1237,10 @@
   <string name="hype_tier_cant_wait">迫不及待</string>
   <string name="hype_tier_looking_good">值得期待</string>
   <string name="image_alt_comment_gif">评论附带的GIF</string>
-  <string name="image_alt_hype_score">你的期待度为 %d%%</string>
+  <string name="image_alt_hype_score">你的期待度为 %d%</string>
   <string name="image_alt_hype_unknown">暂无期待度分数</string>
   <string name="image_alt_list_preview_poster">%s 中的条目海报</string>
-  <string name="image_alt_match_score">与你的匹配度为 %d%%</string>
+  <string name="image_alt_match_score">与你的匹配度为 %d%</string>
   <string name="image_alt_match_unknown">暂无匹配分数</string>
   <string name="image_alt_media_poster">“%s”海报</string>
   <string name="image_alt_person_headshot">%s 的大头照</string>
@@ -1657,7 +1657,7 @@
   <string name="match_label_soulmates">灵魂伴侣</string>
   <string name="match_label_spin_off">衍生作品</string>
   <string name="match_pill_anchor">匹配:</string>
-  <string name="match_pill_aria_label">%1$d%% 匹配，%2$s。打开匹配详情。</string>
+  <string name="match_pill_aria_label">%1$d% 匹配，%2$s。打开匹配详情。</string>
   <string name="match_pill_loading_aria_label">正在计算匹配度</string>
   <string name="match_tier_good_fit">契合喜好</string>
   <string name="match_tier_maybe">或许喜欢</string>
@@ -1813,6 +1813,7 @@
   <string name="page_description_home">使用 Trakt Web 追踪你的电视节目和电影 — 发现热门内容，获取个性化推荐，绝不错过任何新内容。</string>
   <string name="page_description_media">在 Trakt Web 上浏览热门、流行和备受期待的电影和电视节目。找到你的下一部，并追踪你已观看的所有内容。</string>
   <string name="page_description_movies">在 Trakt Web 上浏览热门、流行和备受期待的电影。找到你的下一部电影，并追踪你已观看的所有内容。</string>
+  <string name="page_description_person">在 Trakt 上探索 %s 参与的电影和剧集。</string>
   <string name="page_description_releases">来自热门、推荐或备受期待影片的即将发布的电影和剧集。</string>
   <string name="page_description_shows">在 Trakt Web 上发现热门、流行和备受期待的电视节目。找到你下一部值得狂刷的剧集，并追踪每一集。</string>
   <string name="page_title_about">关于</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">季回顾</string>
   <string name="preview_feature_title_social_hub">社交中心</string>
   <string name="preview_feature_title_vip_veteran">VIP 资深会员身份</string>
+  <string name="review_delayed_body">播放记录仍在统计中。您可以离开此页面，稍后再来看看。</string>
+  <string name="review_delayed_title">耗时比平时稍长</string>
+  <string name="review_preparing_body">播放记录仍在统计中。这通常需要几分钟时间，准备就绪后会直接在此处打开。</string>
+  <string name="review_preparing_title">回顾正在生成中</string>
   <string name="row_label_loading_title">正在加载名称</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt 使用您的 Apple TV 语言设置。要更新，请前往：\n\nApple TV 设置 &gt; 通用 &gt; Apple TV 语言</string>
   <string name="search_report_description">告诉我们您在寻找什么。我们会将您看到的搜索结果随报告一起私密发送给团队。</string>
@@ -2015,7 +2020,7 @@
   <string name="tag_media_sync_webhook_only">仅限 Webhook</string>
   <string name="tag_mixtape_different_mood">风格不符</string>
   <string name="tag_mixtape_kept">已保留</string>
-  <string name="tag_mixtape_match">%s%% 匹配</string>
+  <string name="tag_mixtape_match">%s% 匹配</string>
   <string name="tag_mixtape_tap_details">轻触查看详情</string>
   <string name="tag_text_award_nominee">提名</string>
   <string name="tag_text_award_pending">已提名</string>
@@ -2364,7 +2369,7 @@
   <string name="text_hoard_to_go_years_months">%1$d 年 %2$d 个月</string>
   <string name="text_hoard_to_go_years_other">%d 年</string>
   <string name="text_hype_lists">被加入列表最多的待推出作品之一</string>
-  <string name="text_hype_lists_badge">前 %s%%</string>
+  <string name="text_hype_lists_badge">前 %s%</string>
   <string name="text_hype_lists_detail">大家不断将其加入列表</string>
   <string name="text_hype_out_on">%s 推出</string>
   <string name="text_hype_series_about">与您的平时评分相当</string>
@@ -3492,6 +3497,7 @@
   <string name="yir_2026_hours_of">%s 小时</string>
   <string name="yir_2026_hybrid">带 %s 特质</string>
   <string name="yir_2026_networks_watched">已观看电视网</string>
+  <string name="yir_2026_no_plays_body">将您在 %s 年观看的内容添加到历史记录中，您的年度回顾就会显示在此处。</string>
   <string name="yir_2026_peak_hour">高峰时段</string>
   <string name="yir_2026_peak_week">最活跃周</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3523,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">首发狂热者</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">剧透追不上您。</string>
   <string name="yir_2026_persona_delayed">耗时比平时稍长</string>
-  <string name="yir_2026_persona_delayed_body">我们仍在计算您的观影人格。请稍后再来看看，准备好后会在这里展示。</string>
+  <string name="yir_2026_persona_delayed_body">我们仍在汇总您的年度记录。您可以离开此页面，稍后再来看看，我们会继续处理。</string>
   <string name="yir_2026_persona_loyalist_basis">反复重温同一部剧集和同一个类型。</string>
   <string name="yir_2026_persona_loyalist_name">忠实拥趸</string>
   <string name="yir_2026_persona_loyalist_tagline">一处天地，全身心投入。</string>
@@ -3534,7 +3540,7 @@
   <string name="yir_2026_persona_opening_night_name">首映之夜</string>
   <string name="yir_2026_persona_opening_night_tagline">排队第一，在预告片结束前签到。</string>
   <string name="yir_2026_persona_preparing">重温您的一年</string>
-  <string name="yir_2026_persona_preparing_body">我们正在梳理您全年的记录以找出您的观影人格。这通常需要几分钟时间，准备就绪后会直接在此处打开。</string>
+  <string name="yir_2026_persona_preparing_body">我们正在汇总您的年度记录。这通常需要几分钟时间，准备就绪后会直接在此处打开。</string>
   <string name="yir_2026_persona_preparing_title">寻找您的 %s 观影人格</string>
   <string name="yir_2026_persona_scene_kicker">观影人格</string>
   <string name="yir_2026_persona_scene_lead_close">难分高下，但您是 %s。</string>
@@ -3557,7 +3563,7 @@
   <string name="yir_2026_persona_wildcard_name">百变牌</string>
   <string name="yir_2026_persona_wildcard_tagline">没有哪个标签能定义您。这正是关键。</string>
   <string name="yir_2026_persona_year_so_far">查看今年以来的统计</string>
-  <string name="yir_2026_rarity">仅有 %1$d%% 是 %2$s</string>
+  <string name="yir_2026_rarity">仅有 %1$d% 是 %2$s</string>
   <string name="yir_2026_reel_a_little_bit">有点 %s</string>
   <string name="yir_2026_reel_and_name_is">而 %s 是</string>
   <string name="yir_2026_reel_and_name_leans">而 %s 偏向于</string>

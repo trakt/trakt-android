@@ -1237,10 +1237,10 @@
   <string name="hype_tier_cant_wait">بی‌صبرانه منتظر</string>
   <string name="hype_tier_looking_good">امیدوارکننده</string>
   <string name="image_alt_comment_gif">گیف پیوست‌شده به نظر</string>
-  <string name="image_alt_hype_score">%d%% هایپ برای شما</string>
+  <string name="image_alt_hype_score">%d% هایپ برای شما</string>
   <string name="image_alt_hype_unknown">هنوز امتیاز هایپی برای شما وجود ندارد</string>
   <string name="image_alt_list_preview_poster">پوستر برای یک ورودی در %s</string>
-  <string name="image_alt_match_score">%d%% تطابق با شما</string>
+  <string name="image_alt_match_score">%d% تطابق با شما</string>
   <string name="image_alt_match_unknown">هنوز امتیاز تطابقی برای شما وجود ندارد</string>
   <string name="image_alt_media_poster">پوستر \"%s\"</string>
   <string name="image_alt_person_headshot">عکس سر %s</string>
@@ -1657,7 +1657,7 @@
   <string name="match_label_soulmates">هم‌روح‌ها</string>
   <string name="match_label_spin_off">اسپین‌آف</string>
   <string name="match_pill_anchor">همخوانی:</string>
-  <string name="match_pill_aria_label">%1$d%% تطابق، %2$s. جزئیات تطابق را باز کنید.</string>
+  <string name="match_pill_aria_label">%1$d% تطابق، %2$s. جزئیات تطابق را باز کنید.</string>
   <string name="match_pill_loading_aria_label">در حال محاسبه امتیاز تطابق</string>
   <string name="match_tier_good_fit">همخوانی خوب</string>
   <string name="match_tier_maybe">شاید</string>
@@ -1813,6 +1813,7 @@
   <string name="page_description_home">نمایش‌ها و فیلم‌های خود را با Trakt Web ردیابی کنید — آنچه پرطرفدار است را کشف کنید، توصیه‌های شخصی‌سازی شده دریافت کنید و هرگز آنچه در راه است را از دست ندهید.</string>
   <string name="page_description_media">فیلم‌ها و برنامه‌های تلویزیونی پرطرفدار، محبوب و مورد انتظار را در Trakt Web مرور کنید. تماشای بعدی خود را پیدا کنید و همه چیزهایی که دیده‌اید را ردیابی کنید.</string>
   <string name="page_description_movies">فیلم‌های پرطرفدار، محبوب و مورد انتظار را در Trakt Web مرور کنید. تماشای بعدی خود را پیدا کنید و همه چیزهایی که دیده‌اید را ردیابی کنید.</string>
+  <string name="page_description_person">کشف فیلم‌ها و سریال‌ها با %s در Trakt.</string>
   <string name="page_description_releases">فیلم‌ها و قسمت‌های آینده از عناوین پرطرفدار، توصیه شده یا مورد انتظار.</string>
   <string name="page_description_shows">برنامه‌های تلویزیونی پرطرفدار، محبوب و مورد انتظار را در Trakt Web کشف کنید. سریال بعدی خود را که ارزش تماشا دارد پیدا کنید و هر قسمت را ردیابی کنید.</string>
   <string name="page_title_about">درباره ما</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">خلاصه فصل</string>
   <string name="preview_feature_title_social_hub">مرکز اجتماعی</string>
   <string name="preview_feature_title_vip_veteran">وضعیت VIP کهنه‌کار</string>
+  <string name="review_delayed_body">دفعات تماشا هنوز در حال جمع‌بندی هستند. می‌توانید این صفحه را ترک کرده و بعداً برگردید.</string>
+  <string name="review_delayed_title">کمی بیشتر از معمول طول می‌کشد</string>
+  <string name="review_preparing_body">دفعات تماشا هنوز در حال جمع‌بندی هستند. این کار معمولاً چند دقیقه طول می‌کشد و مرور به محض آماده شدن در همین‌جا باز می‌شود.</string>
+  <string name="review_preparing_title">این مرور در راه است</string>
   <string name="row_label_loading_title">در حال بارگذاری نام</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt از تنظیمات زبان Apple TV شما استفاده می‌کند. برای به‌روزرسانی آن، به مسیر زیر بروید:\n\nتنظیمات Apple TV &gt; عمومی &gt; زبان‌های Apple TV</string>
   <string name="search_report_description">به ما بگویید دنبال چه چیزی بودید. ما نتایجی را که دیدید همراه با گزارشتان، به‌صورت خصوصی برای تیم ارسال خواهیم کرد.</string>
@@ -2015,7 +2020,7 @@
   <string name="tag_media_sync_webhook_only">فقط وب‌هوک</string>
   <string name="tag_mixtape_different_mood">حس و حال متفاوت</string>
   <string name="tag_mixtape_kept">نگه داشته شده</string>
-  <string name="tag_mixtape_match">%s%% تطابق</string>
+  <string name="tag_mixtape_match">%s% تطابق</string>
   <string name="tag_mixtape_tap_details">برای جزئیات ضربه بزنید</string>
   <string name="tag_text_award_nominee">نامزد</string>
   <string name="tag_text_award_pending">نامزدشده</string>
@@ -3492,6 +3497,7 @@
   <string name="yir_2026_hours_of">ساعت از %s</string>
   <string name="yir_2026_hybrid">با پیوستگی %s</string>
   <string name="yir_2026_networks_watched">شبکه‌های تماشا شده</string>
+  <string name="yir_2026_no_plays_body">آنچه را در %s تماشا کرده‌اید به تاریخچه خود اضافه کنید، و مرور سال شما در اینجا نمایش داده خواهد شد.</string>
   <string name="yir_2026_peak_hour">ساعت اوج</string>
   <string name="yir_2026_peak_week">فعال‌ترین هفته</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3523,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">فدایی روز اول</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">اسپویلرها نمی‌توانند شما را گیر بیندازند.</string>
   <string name="yir_2026_persona_delayed">کمی بیشتر از معمول طول می‌کشد</string>
-  <string name="yir_2026_persona_delayed_body">ما هنوز در حال مشخص کردن نوع تماشاگر شما هستیم. کمی بعد دوباره سر بزنید، همین‌جا منتظرتان خواهد بود.</string>
+  <string name="yir_2026_persona_delayed_body">ما هنوز در حال آماده‌سازی سال شما هستیم. می‌توانید این صفحه را ترک کرده و بعداً برگردید، ما همچنان روی آن کار خواهیم کرد.</string>
   <string name="yir_2026_persona_loyalist_basis">بازگشت مداوم و مکرر به یک سریال و یک ژانر.</string>
   <string name="yir_2026_persona_loyalist_name">وفادار</string>
   <string name="yir_2026_persona_loyalist_tagline">یک جهان، کاملاً متعهد.</string>
@@ -3534,7 +3540,7 @@
   <string name="yir_2026_persona_opening_night_name">شب افتتاحیه</string>
   <string name="yir_2026_persona_opening_night_tagline">اولین نفر در صف، قبل از پایان تریلرها چک این شده است.</string>
   <string name="yir_2026_persona_preparing">مرور سال شما</string>
-  <string name="yir_2026_persona_preparing_body">ما در حال بررسی سال شما برای یافتن نوع تماشاگرتان هستیم. این کار معمولاً چند دقیقه طول می‌کشد و به محض آماده شدن در همین‌جا باز می‌شود.</string>
+  <string name="yir_2026_persona_preparing_body">ما در حال آماده‌سازی سال شما هستیم. این کار معمولاً چند دقیقه طول می‌کشد و به محض آماده شدن در همین‌جا باز می‌شود.</string>
   <string name="yir_2026_persona_preparing_title">یافتن نوع تماشاگر %s شما</string>
   <string name="yir_2026_persona_scene_kicker">نوع تماشاگر</string>
   <string name="yir_2026_persona_scene_lead_close">رقابت نزدیکی بود، اما شما %s هستید.</string>
@@ -3557,7 +3563,7 @@
   <string name="yir_2026_persona_wildcard_name">کارت آزاد</string>
   <string name="yir_2026_persona_wildcard_tagline">هیچ قالبی به شما نمی‌خورد. نکته همین است.</string>
   <string name="yir_2026_persona_year_so_far">مشاهده سال شما تا به امروز</string>
-  <string name="yir_2026_rarity">فقط %1$d%% %2$s هستند</string>
+  <string name="yir_2026_rarity">فقط %1$d% %2$s هستند</string>
   <string name="yir_2026_reel_a_little_bit">کمی %s</string>
   <string name="yir_2026_reel_and_name_is">و %s است</string>
   <string name="yir_2026_reel_and_name_leans">و %s متمایل است به</string>

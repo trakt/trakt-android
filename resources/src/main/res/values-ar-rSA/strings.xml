@@ -1237,10 +1237,10 @@
   <string name="hype_tier_cant_wait">بفارغ الصبر</string>
   <string name="hype_tier_looking_good">يبدو واعداً</string>
   <string name="image_alt_comment_gif">صورة GIF مرفقة بالتعليق</string>
-  <string name="image_alt_hype_score">ترقب بنسبة %d%% لك</string>
+  <string name="image_alt_hype_score">ترقب بنسبة %d% لك</string>
   <string name="image_alt_hype_unknown">لا توجد درجة ترقب لك بعد</string>
   <string name="image_alt_list_preview_poster">ملصق لإدخال في %s</string>
-  <string name="image_alt_match_score">يناسبك بنسبة %d%%</string>
+  <string name="image_alt_match_score">يناسبك بنسبة %d%</string>
   <string name="image_alt_match_unknown">لا توجد درجة ملاءمة لك بعد</string>
   <string name="image_alt_media_poster">\"%s\" ملصق</string>
   <string name="image_alt_person_headshot">صورة %s</string>
@@ -1657,7 +1657,7 @@
   <string name="match_label_soulmates">رفقاء الروح</string>
   <string name="match_label_spin_off">عرضية</string>
   <string name="match_pill_anchor">تطابق:</string>
-  <string name="match_pill_aria_label">%1$d%% تطابق، %2$s. فتح تفاصيل التطابق.</string>
+  <string name="match_pill_aria_label">%1$d% تطابق، %2$s. فتح تفاصيل التطابق.</string>
   <string name="match_pill_loading_aria_label">جارٍ حساب نتيجة التطابق</string>
   <string name="match_tier_good_fit">مناسب لك</string>
   <string name="match_tier_maybe">ربما</string>
@@ -1813,6 +1813,7 @@
   <string name="page_description_home">تتبع برامجك وأفلامك باستخدام Trakt Web - اكتشف ما هو رائج، واحصل على توصيات مخصصة، ولا تفوت أبدًا ما هو التالي.</string>
   <string name="page_description_media">تصفح الأفلام والبرامج التلفزيونية الشائعة والشائعة والمرتقبة على Trakt Web. ابحث عن ساعتك التالية وتتبع كل ما رأيته.</string>
   <string name="page_description_movies">تصفح الأفلام الشائعة والشائعة والمرتقبة على Trakt Web. ابحث عن ساعتك التالية وتتبع كل ما رأيته.</string>
+  <string name="page_description_person">اكتشف الأفلام والمسلسلات التلفزيونية مع %s على Trakt.</string>
   <string name="page_description_releases">الأفلام والحلقات القادمة من العناوين الشائعة أو الموصى بها أو المتوقعة.</string>
   <string name="page_description_shows">اكتشف البرامج التليفزيونية الشائعة والشائعة والمرتقبة على Trakt Web. ابحث عن مسلسلك التالي الذي يستحق المشاهدة وتتبع كل حلقة.</string>
   <string name="page_title_about">حول</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">ملخص الموسم</string>
   <string name="preview_feature_title_social_hub">المركز الاجتماعي</string>
   <string name="preview_feature_title_vip_veteran">حالة VIP المخضرم</string>
+  <string name="review_delayed_body">ما زالت المشاهدات قيد الاحتساب. يمكنك مغادرة هذه الصفحة والعودة لاحقاً.</string>
+  <string name="review_delayed_title">يستغرق وقتاً أطول قليلاً من المعتاد</string>
+  <string name="review_preparing_body">ما زالت المشاهدات قيد الاحتساب. يستغرق هذا عادةً بضع دقائق، وستُعرض المراجعة هنا مباشرةً عندما تصبح جاهزة.</string>
+  <string name="review_preparing_title">هذه المراجعة في طريقها إليك</string>
   <string name="row_label_loading_title">جاري تحميل الاسم</string>
   <string name="screen_account_settings_language_system_message_tvos">يستخدم Trakt إعدادات لغة Apple TV الخاصة بك. لتحديثها، انتقل إلى:\n\nإعدادات Apple TV &gt; عام &gt; لغات Apple TV</string>
   <string name="search_report_description">أخبرنا عما كنت تبحث عنه. سنرسل النتائج التي رأيتها مع تقريرك بشكل خاص إلى الفريق.</string>
@@ -2015,7 +2020,7 @@
   <string name="tag_media_sync_webhook_only">ويب هوك فقط</string>
   <string name="tag_mixtape_different_mood">مزاج مختلف</string>
   <string name="tag_mixtape_kept">محفوظ</string>
-  <string name="tag_mixtape_match">مطابقة بنسبة %s%%</string>
+  <string name="tag_mixtape_match">مطابقة بنسبة %s%</string>
   <string name="tag_mixtape_tap_details">انقر للتفاصيل</string>
   <string name="tag_text_award_nominee">مرشح</string>
   <string name="tag_text_award_pending">قيد الترشيح</string>
@@ -2364,7 +2369,7 @@
   <string name="text_hoard_to_go_years_months">%1$d سنة و%2$d شهر</string>
   <string name="text_hoard_to_go_years_other">%d سنة</string>
   <string name="text_hype_lists">من أكثر الأعمال القادمة إضافةً للقوائم</string>
-  <string name="text_hype_lists_badge">أعلى %s%%</string>
+  <string name="text_hype_lists_badge">أعلى %s%</string>
   <string name="text_hype_lists_detail">يواصل المستخدمون إضافته إلى قوائمهم</string>
   <string name="text_hype_out_on">يصدر في %s</string>
   <string name="text_hype_series_about">في حدود تقييمك المعتاد</string>
@@ -3492,6 +3497,7 @@
   <string name="yir_2026_hours_of">ساعات من %s</string>
   <string name="yir_2026_hybrid">مع سلسلة من %s</string>
   <string name="yir_2026_networks_watched">شبكات تمت مشاهدتها</string>
+  <string name="yir_2026_no_plays_body">أضف ما شاهدته في %s إلى سجلك، وستظهر مراجعة العام الخاصة بك هنا.</string>
   <string name="yir_2026_peak_hour">ساعة الذروة</string>
   <string name="yir_2026_peak_week">الأسبوع الأكثر نشاطًا</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3523,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">المُخلص من اليوم الأول</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">لا يمكن للمفسدين اللحاق بك.</string>
   <string name="yir_2026_persona_delayed">يستغرق وقتاً أطول قليلاً من المعتاد</string>
-  <string name="yir_2026_persona_delayed_body">ما زلنا نعمل على تحديد نمط المشاهد الخاص بك. عُد مجدداً بعد قليل، وسيكون بانتظارك هنا.</string>
+  <string name="yir_2026_persona_delayed_body">ما زلنا نجمع تفاصيل عامك. يمكنك مغادرة هذه الصفحة والعودة لاحقاً، وسنواصل العمل عليه.</string>
   <string name="yir_2026_persona_loyalist_basis">العودة إلى مسلسل واحد ونوع واحد مراراً وتكراراً.</string>
   <string name="yir_2026_persona_loyalist_name">الوفي</string>
   <string name="yir_2026_persona_loyalist_tagline">عالم واحد، ملتزم بالكامل.</string>
@@ -3534,7 +3540,7 @@
   <string name="yir_2026_persona_opening_night_name">ليلة الافتتاح</string>
   <string name="yir_2026_persona_opening_night_tagline">الأول في الصف، سجل الدخول قبل انتهاء العروض الدعائية.</string>
   <string name="yir_2026_persona_preparing">استرجاع عامك</string>
-  <string name="yir_2026_persona_preparing_body">نحن نراجع عامك لتحديد نمط المشاهد الخاص بك. يستغرق هذا عادةً بضع دقائق، وسيُعرض هنا مباشرةً عندما يصبح جاهزاً.</string>
+  <string name="yir_2026_persona_preparing_body">نحن نجمع تفاصيل عامك. يستغرق هذا عادةً بضع دقائق، وسيُعرض هنا مباشرةً عندما يصبح جاهزاً.</string>
   <string name="yir_2026_persona_preparing_title">تحديد نمط المشاهد الخاص بك لعام %s</string>
   <string name="yir_2026_persona_scene_kicker">نمط المشاهد</string>
   <string name="yir_2026_persona_scene_lead_close">منافسة متقاربة، لكنك %s.</string>
@@ -3557,7 +3563,7 @@
   <string name="yir_2026_persona_wildcard_name">الورقة الرابحة</string>
   <string name="yir_2026_persona_wildcard_tagline">لا يوجد قالب يناسبك. هذه هي الفكرة برمتها.</string>
   <string name="yir_2026_persona_year_so_far">عرض عامك حتى الآن</string>
-  <string name="yir_2026_rarity">فقط %1$d%% هم %2$s</string>
+  <string name="yir_2026_rarity">فقط %1$d% هم %2$s</string>
   <string name="yir_2026_reel_a_little_bit">قليلاً %s</string>
   <string name="yir_2026_reel_and_name_is">و%s هو</string>
   <string name="yir_2026_reel_and_name_leans">و%s يميل إلى</string>

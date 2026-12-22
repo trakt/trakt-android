@@ -1237,10 +1237,10 @@
   <string name="hype_tier_cant_wait">Kan inte vänta</string>
   <string name="hype_tier_looking_good">Ser lovande ut</string>
   <string name="image_alt_comment_gif">GIF bifogad till kommentaren</string>
-  <string name="image_alt_hype_score">%d %% hype för dig</string>
+  <string name="image_alt_hype_score">%d % hype för dig</string>
   <string name="image_alt_hype_unknown">Ingen hype-poäng för dig än</string>
   <string name="image_alt_list_preview_poster">Affisch för ett objekt i %s</string>
-  <string name="image_alt_match_score">%d %% matchning för dig</string>
+  <string name="image_alt_match_score">%d % matchning för dig</string>
   <string name="image_alt_match_unknown">Ingen matchningspoäng för dig än</string>
   <string name="image_alt_media_poster">\"%s\" affisch</string>
   <string name="image_alt_person_headshot">Porträtt av %s</string>
@@ -1657,7 +1657,7 @@
   <string name="match_label_soulmates">Själsfränder</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Matchning:</string>
-  <string name="match_pill_aria_label">%1$d%% match, %2$s. Öppna matchningsdetaljer.</string>
+  <string name="match_pill_aria_label">%1$d% match, %2$s. Öppna matchningsdetaljer.</string>
   <string name="match_pill_loading_aria_label">Beräknar kompatibilitetspoäng</string>
   <string name="match_tier_good_fit">Bra match</string>
   <string name="match_tier_maybe">Kanske</string>
@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Håll koll på dina serier och filmer med Trakt Web — upptäck vad som trendar, få personliga rekommendationer och missa aldrig vad som kommer härnäst.</string>
   <string name="page_description_media">Bläddra bland trendiga, populära och mycket efterlängtade filmer och TV-serier på Trakt Web. Hitta nästa att se och håll koll på allt du har sett.</string>
   <string name="page_description_movies">Bläddra bland trendiga, populära och mycket efterlängtade filmer på Trakt Web. Hitta nästa att se och håll koll på allt du har sett.</string>
+  <string name="page_description_person">Upptäck filmer och tv-serier med %s på Trakt.</string>
   <string name="page_description_releases">Kommande filmer och avsnitt från trendande, rekommenderade eller efterlängtade titlar.</string>
   <string name="page_description_shows">Upptäck trendiga, populära och mycket efterlängtade TV-serier på Trakt Web. Hitta din nästa serie att sträcktitta på och håll koll på varje avsnitt.</string>
   <string name="page_title_about">Om</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Säsongssammanfattning</string>
   <string name="preview_feature_title_social_hub">Social hubb</string>
   <string name="preview_feature_title_vip_veteran">VIP-veteranstatus</string>
+  <string name="review_delayed_body">Spelningarna räknas fortfarande ihop. Du kan lämna den här sidan och komma tillbaka senare.</string>
+  <string name="review_delayed_title">Det tar lite längre tid än vanligt</string>
+  <string name="review_preparing_body">Spelningarna räknas fortfarande ihop. Det tar vanligtvis några minuter och sammanfattningen öppnas här så fort den är klar.</string>
+  <string name="review_preparing_title">Den här sammanfattningen är på väg</string>
   <string name="row_label_loading_title">Laddar namn</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt använder dina Apple TV-språkinställningar. För att uppdatera dem, gå till:\n\nApple TV Inställningar &gt; Allmänt &gt; Apple TV-språk</string>
   <string name="search_report_description">Berätta vad du letade efter. Vi skickar resultaten du såg tillsammans med din rapport privat till teamet.</string>
@@ -2015,7 +2020,7 @@
   <string name="tag_media_sync_webhook_only">Endast Webhook</string>
   <string name="tag_mixtape_different_mood">Annan känsla</string>
   <string name="tag_mixtape_kept">Behållen</string>
-  <string name="tag_mixtape_match">%s%% matchning</string>
+  <string name="tag_mixtape_match">%s% matchning</string>
   <string name="tag_mixtape_tap_details">Tryck för detaljer</string>
   <string name="tag_text_award_nominee">Nominerad</string>
   <string name="tag_text_award_pending">Nominerad</string>
@@ -2364,7 +2369,7 @@
   <string name="text_hoard_to_go_years_months">%1$d år %2$d mån</string>
   <string name="text_hoard_to_go_years_other">%d år</string>
   <string name="text_hype_lists">En av de mest listade kommande titlarna</string>
-  <string name="text_hype_lists_badge">Topp %s%%</string>
+  <string name="text_hype_lists_badge">Topp %s%</string>
   <string name="text_hype_lists_detail">Folk fortsätter lägga till den på sina listor</string>
   <string name="text_hype_out_on">Släpps %s</string>
   <string name="text_hype_series_about">Ungefär som du brukar</string>
@@ -3492,6 +3497,7 @@
   <string name="yir_2026_hours_of">timmar av %s</string>
   <string name="yir_2026_hybrid">med en svit av %s</string>
   <string name="yir_2026_networks_watched">Sedda nätverk</string>
+  <string name="yir_2026_no_plays_body">Lägg till det du tittade på under %s i din historik, så visas din årssammanfattning här.</string>
   <string name="yir_2026_peak_hour">Topptimme</string>
   <string name="yir_2026_peak_week">Mest aktiva vecka</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3523,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Hängiven från dag ett</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Spoilers kan inte hinna ikapp dig.</string>
   <string name="yir_2026_persona_delayed">Det tar lite längre tid än vanligt</string>
-  <string name="yir_2026_persona_delayed_body">Vi jobbar fortfarande på att ta fram din tittartyp. Titta tillbaka om en stund så väntar den på dig här.</string>
+  <string name="yir_2026_persona_delayed_body">Vi sammanställer fortfarande ditt år. Du kan lämna den här sidan och komma tillbaka senare, vi fortsätter att arbeta på det.</string>
   <string name="yir_2026_persona_loyalist_basis">Återvänder till en serie, och en genre, om och om igen.</string>
   <string name="yir_2026_persona_loyalist_name">Loyalisten</string>
   <string name="yir_2026_persona_loyalist_tagline">En värld, fullt engagerad.</string>
@@ -3534,7 +3540,7 @@
   <string name="yir_2026_persona_opening_night_name">Premiärkväll</string>
   <string name="yir_2026_persona_opening_night_tagline">Först i kön, incheckad innan trailers slutat.</string>
   <string name="yir_2026_persona_preparing">Spolar tillbaka ditt år</string>
-  <string name="yir_2026_persona_preparing_body">Vi går igenom ditt år för att hitta din tittartyp. Det tar vanligtvis några minuter och öppnas här så fort det är klart.</string>
+  <string name="yir_2026_persona_preparing_body">Vi sammanställer ditt år. Det tar vanligtvis några minuter och öppnas här så fort det är klart.</string>
   <string name="yir_2026_persona_preparing_title">Hittar din tittartyp för %s</string>
   <string name="yir_2026_persona_scene_kicker">Tittartyp</string>
   <string name="yir_2026_persona_scene_lead_close">Det var jämnt, men du är %s.</string>
@@ -3557,7 +3563,7 @@
   <string name="yir_2026_persona_wildcard_name">Wildcardet</string>
   <string name="yir_2026_persona_wildcard_tagline">Ingen kategori passar dig. Det är hela poängen.</string>
   <string name="yir_2026_persona_year_so_far">Se ditt år hittills</string>
-  <string name="yir_2026_rarity">Endast %1$d%% är %2$s</string>
+  <string name="yir_2026_rarity">Endast %1$d% är %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Litegrann %s</string>
   <string name="yir_2026_reel_and_name_is">Och %s är</string>
   <string name="yir_2026_reel_and_name_leans">Och %s lutar åt</string>
