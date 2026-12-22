@@ -1,6 +1,6 @@
 [versions]
-versionCode = "460"
-versionName = "3.34.1"
+versionCode = "461"
+versionName = "3.34.2"
 
 minSdk = "30"
 compileSdk = "37"
