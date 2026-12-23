@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Trakt Webで、視聴中の番組や映画を追跡しましょう。話題の作品を見つけ、パーソナライズされたおすすめを受け取り、次に観るべき作品を見逃すことはありません。</string>
   <string name="page_description_media">Trakt Webで、話題の、人気の、そして待望の映画やテレビ番組をブラウズしましょう。次に観る作品を見つけて、観た作品をすべて記録しましょう。</string>
   <string name="page_description_movies">Trakt Webで、話題の、人気の、そして待望の映画をブラウズしましょう。次に観る作品を見つけて、観た作品をすべて記録しましょう。</string>
+  <string name="page_description_person">Traktで%sの映画やテレビ番組を見つけよう。</string>
   <string name="page_description_releases">流行中、おすすめ、または期待の作品からの、今後の映画やエピソード。</string>
   <string name="page_description_shows">Trakt Webで、話題の、人気の、そして待望のテレビ番組を発見しましょう。次に一気見する価値のあるシリーズを見つけて、すべてのエピソードを追跡しましょう。</string>
   <string name="page_title_about">Traktについて</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">シーズンのおさらい</string>
   <string name="preview_feature_title_social_hub">ソーシャルハブ</string>
   <string name="preview_feature_title_vip_veteran">VIPベテランステータス</string>
+  <string name="review_delayed_body">再生履歴を集計中です。このページを離れて、後で戻ってくることもできます。</string>
+  <string name="review_delayed_title">通常より少し時間がかかっています</string>
+  <string name="review_preparing_body">再生履歴を集計中です。通常は数分で完了し、準備ができ次第ここに表示されます。</string>
+  <string name="review_preparing_title">レビューを準備中です</string>
   <string name="row_label_loading_title">名前を読み込み中</string>
   <string name="screen_account_settings_language_system_message_tvos">TraktはApple TVの言語設定を使用します。更新するには、以下に移動してください:\n\nApple TV 設定 &gt; 一般 &gt; Apple TVの言語</string>
   <string name="search_report_description">探していたものを教えてください。表示された検索結果もレポートとともに、チームへプライベートに送信されます。</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">作成者: <a>%s</a></string>
   <string name="text_created_by_plain">作成者: %s</string>
   <string name="text_created_by_short">作成者</string>
+  <string name="text_credited_as_character">%s 役</string>
+  <string name="text_credited_episodes">クレジットされたエピソード</string>
   <string name="text_cta_activity">私たちのチームからもっと追加し続けましょう。</string>
   <string name="text_cta_activity_list">Traktチームをフォローして、彼らが何を観ているか探索し、すぐに友達を作りましょう。</string>
   <string name="text_cta_collab_lists">キュレーションを手伝っているリスト。他のユーザーと協力して、映画や番組を一緒に追跡しましょう。</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">%sの視聴時間</string>
   <string name="yir_2026_hybrid">%sの傾向も持つ</string>
   <string name="yir_2026_networks_watched">視聴したネットワーク</string>
+  <string name="yir_2026_no_plays_body">%s年に視聴した作品を履歴に追加すると、ここにYear in Reviewが表示されます。</string>
   <string name="yir_2026_peak_hour">ピーク時間</string>
   <string name="yir_2026_peak_week">最も活動した週</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">初回放送の信奉者</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">ネタバレはあなたを捕らえられない。</string>
   <string name="yir_2026_persona_delayed">通常より少し時間がかかっています</string>
-  <string name="yir_2026_persona_delayed_body">現在もウォッチャータイプを分析中です。しばらくしてからもう一度ご確認ください。準備ができ次第、ここに表示されます。</string>
+  <string name="yir_2026_persona_delayed_body">現在も1年の記録をまとめています。処理は継続されますので、このページを離れて後で戻ってきても問題ありません。</string>
   <string name="yir_2026_persona_loyalist_basis">1つの番組や同じジャンルを何度も繰り返し視聴。</string>
   <string name="yir_2026_persona_loyalist_name">熱心なファン</string>
   <string name="yir_2026_persona_loyalist_tagline">一つの世界に、完全に没頭する。</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">公開初日</string>
   <string name="yir_2026_persona_opening_night_tagline">一番乗りで、予告編が終わる前にチェックイン。</string>
   <string name="yir_2026_persona_preparing">あなたの1年を振り返り中</string>
-  <string name="yir_2026_persona_preparing_body">ウォッチャータイプを分析するため、この1年の記録を確認しています。通常は数分で完了し、準備ができ次第ここに表示されます。</string>
+  <string name="yir_2026_persona_preparing_body">あなたの1年の記録をまとめています。通常は数分で完了し、準備ができ次第ここに表示されます。</string>
   <string name="yir_2026_persona_preparing_title">%s年のウォッチャータイプを分析中</string>
   <string name="yir_2026_persona_scene_kicker">ウォッチャータイプ</string>
   <string name="yir_2026_persona_scene_lead_close">接戦でしたが、あなたは%sです。</string>

@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Trakt Web ile dizilerinizi ve filmlerinizi takip edin — trend olanları keşfedin, kişiselleştirilmiş öneriler alın ve sıradaki hiçbir şeyi kaçırmayın.</string>
   <string name="page_description_media">Trakt Web\'de trend olan, popüler ve merakla beklenen film ve dizilere göz atın. İzleyeceğiniz bir sonraki içeriği bulun ve izlediğiniz her şeyi takip edin.</string>
   <string name="page_description_movies">Trakt Web\'de trend olan, popüler ve merakla beklenen filmlere göz atın. İzleyeceğiniz bir sonraki filmi bulun ve izlediğiniz her şeyi takip edin.</string>
+  <string name="page_description_person">Trakt\'ta %s ile film ve dizileri keşfedin.</string>
   <string name="page_description_releases">Trend olan, önerilen veya beklenen başlıklardan yaklaşan filmler ve bölümler.</string>
   <string name="page_description_shows">Trakt Web\'de trend olan, popüler ve merakla beklenen dizileri keşfedin. Bir sonraki soluksuz izleyeceğiniz diziyi bulun ve her bölümünü takip edin.</string>
   <string name="page_title_about">Hakkında</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Sezon özeti</string>
   <string name="preview_feature_title_social_hub">Sosyal merkez</string>
   <string name="preview_feature_title_vip_veteran">VIP kıdemli durumu</string>
+  <string name="review_delayed_body">İzlemeler toplanmaya devam ediyor. Bu sayfadan ayrılıp daha sonra geri dönebilirsin.</string>
+  <string name="review_delayed_title">Normalden biraz daha uzun sürüyor</string>
+  <string name="review_preparing_body">İzlemeler toplanmaya devam ediyor. Bu işlem genellikle birkaç dakika sürer ve özet hazır olduğunda tam burada açılır.</string>
+  <string name="review_preparing_title">Bu özet yolda</string>
   <string name="row_label_loading_title">İsim yükleniyor</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt, Apple TV dil ayarlarınızı kullanır. Güncellemek için şu adrese gidin:\n\nApple TV Ayarları &gt; Genel &gt; Apple TV Dilleri</string>
   <string name="search_report_description">Ne aradığınızı bize anlatın. Gördüğünüz sonuçları raporunuzla birlikte ekibe özel olarak göndereceğiz.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Yaratan: <a>%s</a></string>
   <string name="text_created_by_plain">Yaratan: %s</string>
   <string name="text_created_by_short">Yaratan</string>
+  <string name="text_credited_as_character">%s rolünde</string>
+  <string name="text_credited_episodes">Yer aldığı bölümler</string>
   <string name="text_cta_activity">Ekibimizden daha fazlasını eklemeye devam edin.</string>
   <string name="text_cta_activity_list">Trakt Ekibini takip ederek hızla arkadaş edinmeye başlayın ve ne izlediklerini keşfedin.</string>
   <string name="text_cta_collab_lists">Küratörlüğüne yardım ettiğiniz listeler. Başkalarıyla çalışın ve filmleri ve dizileri birlikte takip edin.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">%s saati</string>
   <string name="yir_2026_hybrid">%s serisiyle</string>
   <string name="yir_2026_networks_watched">İzlenen Kanallar</string>
+  <string name="yir_2026_no_plays_body">%s yılında izlediklerini geçmişine ekle, Yıl Özetin burada görünecektir.</string>
   <string name="yir_2026_peak_hour">En yoğun saat</string>
   <string name="yir_2026_peak_week">En aktif hafta</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">İlk Günden Hayran</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Spoiler\'lar sizi yakalayamaz.</string>
   <string name="yir_2026_persona_delayed">Normalden biraz daha uzun sürüyor</string>
-  <string name="yir_2026_persona_delayed_body">Hâlâ izleyici tipin üzerinde çalışıyoruz. Birazdan tekrar kontrol et, burada seni bekliyor olacak.</string>
+  <string name="yir_2026_persona_delayed_body">Yılını bir araya getirmeye devam ediyoruz. Bu sayfadan ayrılıp daha sonra geri dönebilirsin, biz üzerinde çalışmaya devam edeceğiz.</string>
   <string name="yir_2026_persona_loyalist_basis">Tek bir diziye ve tek bir türe tekrar tekrar geri dönmek.</string>
   <string name="yir_2026_persona_loyalist_name">Sadık İzleyici</string>
   <string name="yir_2026_persona_loyalist_tagline">Tek bir dünya, tamamen bağlı.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Açılış Gecesi</string>
   <string name="yir_2026_persona_opening_night_tagline">İlk sırada, fragmanlar bitmeden giriş yapmış.</string>
   <string name="yir_2026_persona_preparing">Yılın başa sarılıyor</string>
-  <string name="yir_2026_persona_preparing_body">İzleyici tipini bulmak için yılını inceliyoruz. Bu işlem genellikle birkaç dakika sürer ve hazır olduğunda tam burada açılır.</string>
+  <string name="yir_2026_persona_preparing_body">Yılını bir araya getiriyoruz. Bu işlem genellikle birkaç dakika sürer ve hazır olduğunda tam burada açılır.</string>
   <string name="yir_2026_persona_preparing_title">%s izleyici tipin bulunuyor</string>
   <string name="yir_2026_persona_scene_kicker">İzleyici tipi</string>
   <string name="yir_2026_persona_scene_lead_close">Kıl payı bir fark ama siz %s oldunuz.</string>

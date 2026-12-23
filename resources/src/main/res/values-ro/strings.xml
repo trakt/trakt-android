@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Urmărește-ți serialele și filmele cu Trakt Web — descoperă ce e în trend, primește recomandări personalizate și nu rata niciodată ce urmează.</string>
   <string name="page_description_media">Răsfoiește filme și seriale TV în trend, populare și mult așteptate pe Trakt Web. Găsește următorul tău film sau serial de vizionat și ține evidența a tot ce ai văzut.</string>
   <string name="page_description_movies">Răsfoiește filme în trend, populare și mult așteptate pe Trakt Web. Găsește următorul tău film de vizionat și ține evidența a tot ce ai văzut.</string>
+  <string name="page_description_person">Descoperă filme și seriale TV cu %s pe Trakt.</string>
   <string name="page_description_releases">Filme și episoade viitoare din titluri în tendințe, recomandate sau anticipate.</string>
   <string name="page_description_shows">Descoperă seriale TV în trend, populare și mult așteptate pe Trakt Web. Găsește următorul tău serial pentru maraton și urmărește fiecare episod.</string>
   <string name="page_title_about">Despre</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Recapitulare sezon</string>
   <string name="preview_feature_title_social_hub">Hub social</string>
   <string name="preview_feature_title_vip_veteran">Statut VIP veteran</string>
+  <string name="review_delayed_body">Vizionările încă se calculează. Poți părăsi această pagină și reveni mai târziu.</string>
+  <string name="review_delayed_title">Durează puțin mai mult decât de obicei</string>
+  <string name="review_preparing_body">Vizionările încă se calculează. De obicei durează câteva minute și retrospectiva se va deschide chiar aici când este gata.</string>
+  <string name="review_preparing_title">Această retrospectivă este pe drum</string>
   <string name="row_label_loading_title">Se încarcă numele</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt folosește setările de limbă ale Apple TV-ului tău. Pentru a le actualiza, mergi la:\n\nSetări Apple TV &gt; General &gt; Limbi Apple TV</string>
   <string name="search_report_description">Spune-ne ce căutai. Vom trimite rezultatele pe care le-ai văzut împreună cu raportul tău, privat echipei.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Creat de <a>%s</a></string>
   <string name="text_created_by_plain">Creat de %s</string>
   <string name="text_created_by_short">Creat de</string>
+  <string name="text_credited_as_character">ca %s</string>
+  <string name="text_credited_episodes">Episoade creditate</string>
   <string name="text_cta_activity">Continuă să adaugi mai multe de la echipa noastră.</string>
   <string name="text_cta_activity_list">Începe să-ți faci prieteni rapid urmărind Echipa Trakt și explorează ce vizionează ei.</string>
   <string name="text_cta_collab_lists">Liste pe care le ajuți să le gestionezi. Lucrează cu alții și urmărește filme și seriale împreună.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">ore din %s</string>
   <string name="yir_2026_hybrid">cu o serie de %s</string>
   <string name="yir_2026_networks_watched">Rețele vizionate</string>
+  <string name="yir_2026_no_plays_body">Adaugă ce ai vizionat în %s în istoricul tău, iar Retrospectiva anului tău va apărea aici.</string>
   <string name="yir_2026_peak_hour">Ora de vârf</string>
   <string name="yir_2026_peak_week">Săptămâna cea mai activă</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Devotat de la prima zi</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Spoilerele nu te pot prinde.</string>
   <string name="yir_2026_persona_delayed">Durează puțin mai mult decât de obicei</string>
-  <string name="yir_2026_persona_delayed_body">Încă lucrăm la tipul tău de spectator. Revino puțin mai târziu, te va aștepta chiar aici.</string>
+  <string name="yir_2026_persona_delayed_body">Încă îți punem anul cap la cap. Poți părăsi această pagină și reveni mai târziu, noi vom continua să lucrăm la el.</string>
   <string name="yir_2026_persona_loyalist_basis">Revenirea la un singur serial și un singur gen, din nou și din nou.</string>
   <string name="yir_2026_persona_loyalist_name">Loialistul</string>
   <string name="yir_2026_persona_loyalist_tagline">O singură lume, dedicat complet.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Noaptea premierei</string>
   <string name="yir_2026_persona_opening_night_tagline">Primul la rând, înregistrat înainte de finalul trailerelor.</string>
   <string name="yir_2026_persona_preparing">Derulăm anul tău</string>
-  <string name="yir_2026_persona_preparing_body">Trecem în revistă anul tău pentru a-ți găsi tipul de spectator. De obicei durează câteva minute și se va deschide chiar aici când este gata.</string>
+  <string name="yir_2026_persona_preparing_body">Îți punem anul cap la cap. De obicei durează câteva minute și se va deschide chiar aici când este gata.</string>
   <string name="yir_2026_persona_preparing_title">Găsim tipul tău de spectator din %s</string>
   <string name="yir_2026_persona_scene_kicker">Tip de spectator</string>
   <string name="yir_2026_persona_scene_lead_close">O alegere strânsă, dar ești %s.</string>

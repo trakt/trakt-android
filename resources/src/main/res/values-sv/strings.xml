@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Håll koll på dina serier och filmer med Trakt Web — upptäck vad som trendar, få personliga rekommendationer och missa aldrig vad som kommer härnäst.</string>
   <string name="page_description_media">Bläddra bland trendiga, populära och mycket efterlängtade filmer och TV-serier på Trakt Web. Hitta nästa att se och håll koll på allt du har sett.</string>
   <string name="page_description_movies">Bläddra bland trendiga, populära och mycket efterlängtade filmer på Trakt Web. Hitta nästa att se och håll koll på allt du har sett.</string>
+  <string name="page_description_person">Upptäck filmer och tv-serier med %s på Trakt.</string>
   <string name="page_description_releases">Kommande filmer och avsnitt från trendande, rekommenderade eller efterlängtade titlar.</string>
   <string name="page_description_shows">Upptäck trendiga, populära och mycket efterlängtade TV-serier på Trakt Web. Hitta din nästa serie att sträcktitta på och håll koll på varje avsnitt.</string>
   <string name="page_title_about">Om</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Säsongssammanfattning</string>
   <string name="preview_feature_title_social_hub">Social hubb</string>
   <string name="preview_feature_title_vip_veteran">VIP-veteranstatus</string>
+  <string name="review_delayed_body">Spelningarna räknas fortfarande ihop. Du kan lämna den här sidan och komma tillbaka senare.</string>
+  <string name="review_delayed_title">Det tar lite längre tid än vanligt</string>
+  <string name="review_preparing_body">Spelningarna räknas fortfarande ihop. Det tar vanligtvis några minuter och sammanfattningen öppnas här så fort den är klar.</string>
+  <string name="review_preparing_title">Den här sammanfattningen är på väg</string>
   <string name="row_label_loading_title">Laddar namn</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt använder dina Apple TV-språkinställningar. För att uppdatera dem, gå till:\n\nApple TV Inställningar &gt; Allmänt &gt; Apple TV-språk</string>
   <string name="search_report_description">Berätta vad du letade efter. Vi skickar resultaten du såg tillsammans med din rapport privat till teamet.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Skapad av <a>%s</a></string>
   <string name="text_created_by_plain">Skapad av %s</string>
   <string name="text_created_by_short">Skapad av</string>
+  <string name="text_credited_as_character">som %s</string>
+  <string name="text_credited_episodes">Krediterade avsnitt</string>
   <string name="text_cta_activity">Fortsätt att lägga till fler från vårt team.</string>
   <string name="text_cta_activity_list">Börja skaffa vänner snabbt genom att följa Trakt-teamet och utforska vad de tittar på.</string>
   <string name="text_cta_collab_lists">Listor du hjälper till att kurera. Samarbeta med andra och spåra filmer och serier tillsammans.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">timmar av %s</string>
   <string name="yir_2026_hybrid">med en svit av %s</string>
   <string name="yir_2026_networks_watched">Sedda nätverk</string>
+  <string name="yir_2026_no_plays_body">Lägg till det du tittade på under %s i din historik, så visas din årssammanfattning här.</string>
   <string name="yir_2026_peak_hour">Topptimme</string>
   <string name="yir_2026_peak_week">Mest aktiva vecka</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Hängiven från dag ett</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Spoilers kan inte hinna ikapp dig.</string>
   <string name="yir_2026_persona_delayed">Det tar lite längre tid än vanligt</string>
-  <string name="yir_2026_persona_delayed_body">Vi jobbar fortfarande på att ta fram din tittartyp. Titta tillbaka om en stund så väntar den på dig här.</string>
+  <string name="yir_2026_persona_delayed_body">Vi sammanställer fortfarande ditt år. Du kan lämna den här sidan och komma tillbaka senare, vi fortsätter att arbeta på det.</string>
   <string name="yir_2026_persona_loyalist_basis">Återvänder till en serie, och en genre, om och om igen.</string>
   <string name="yir_2026_persona_loyalist_name">Loyalisten</string>
   <string name="yir_2026_persona_loyalist_tagline">En värld, fullt engagerad.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Premiärkväll</string>
   <string name="yir_2026_persona_opening_night_tagline">Först i kön, incheckad innan trailers slutat.</string>
   <string name="yir_2026_persona_preparing">Spolar tillbaka ditt år</string>
-  <string name="yir_2026_persona_preparing_body">Vi går igenom ditt år för att hitta din tittartyp. Det tar vanligtvis några minuter och öppnas här så fort det är klart.</string>
+  <string name="yir_2026_persona_preparing_body">Vi sammanställer ditt år. Det tar vanligtvis några minuter och öppnas här så fort det är klart.</string>
   <string name="yir_2026_persona_preparing_title">Hittar din tittartyp för %s</string>
   <string name="yir_2026_persona_scene_kicker">Tittartyp</string>
   <string name="yir_2026_persona_scene_lead_close">Det var jämnt, men du är %s.</string>

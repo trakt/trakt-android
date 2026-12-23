@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Track your shows and movies with Trakt Web — discover what\'s trending, get personalized recommendations, and never miss what\'s next.</string>
   <string name="page_description_media">Browse trending, popular, and highly anticipated movies and TV shows on Trakt Web. Find your next watch and keep track of everything you\'ve seen.</string>
   <string name="page_description_movies">Browse trending, popular, and highly anticipated movies on Trakt Web. Find your next watch and keep track of everything you\'ve seen.</string>
+  <string name="page_description_person">Discover movies and TV shows with %s on Trakt.</string>
   <string name="page_description_releases">Upcoming movies and episodes from trending, recommended, or anticipated titles.</string>
   <string name="page_description_shows">Discover trending, popular, and highly anticipated TV shows on Trakt Web. Find your next binge-worthy series and track every episode.</string>
   <string name="page_title_about">About</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Season recap</string>
   <string name="preview_feature_title_social_hub">Social hub</string>
   <string name="preview_feature_title_vip_veteran">VIP veteran status</string>
+  <string name="review_delayed_body">The plays are still being added up. You can leave this page and come back later.</string>
+  <string name="review_delayed_title">Taking a little longer than usual</string>
+  <string name="review_preparing_body">The plays are still being added up. This usually takes a few minutes, and the review opens right here when it\'s ready.</string>
+  <string name="review_preparing_title">This review is on its way</string>
   <string name="row_label_loading_title">Loading name</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt uses your Apple TV language settings. To update it, go to:\n\nApple TV Settings &gt; General &gt; Apple TV Languages</string>
   <string name="search_report_description">Tell us what you were looking for. We\'ll send the results you saw along with your report, privately to the team.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Created by <a>%s</a></string>
   <string name="text_created_by_plain">Created by %s</string>
   <string name="text_created_by_short">Created by</string>
+  <string name="text_credited_as_character">as %s</string>
+  <string name="text_credited_episodes">Credited episodes</string>
   <string name="text_cta_activity">Keep adding more from our team.</string>
   <string name="text_cta_activity_list">Start making friends quickly by following the Trakt Team and explore what they are watching.</string>
   <string name="text_cta_collab_lists">Lists you help curate. Work with others and track movies and shows together.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">hours of %s</string>
   <string name="yir_2026_hybrid">with a streak of %s</string>
   <string name="yir_2026_networks_watched">Networks Watched</string>
+  <string name="yir_2026_no_plays_body">Add what you watched in %s to your history, and your Year in Review will show up here.</string>
   <string name="yir_2026_peak_hour">Peak hour</string>
   <string name="yir_2026_peak_week">Most active week</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Day-One Devotee</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Spoilers can\'t catch you.</string>
   <string name="yir_2026_persona_delayed">Taking a little longer than usual</string>
-  <string name="yir_2026_persona_delayed_body">We\'re still working out your watcher type. Check back in a bit, it will be waiting for you here.</string>
+  <string name="yir_2026_persona_delayed_body">We\'re still putting your year together. You can leave this page and come back later, we\'ll keep working on it.</string>
   <string name="yir_2026_persona_loyalist_basis">Coming back to one show, and one genre, again and again.</string>
   <string name="yir_2026_persona_loyalist_name">The Loyalist</string>
   <string name="yir_2026_persona_loyalist_tagline">One world, fully committed.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Opening Night</string>
   <string name="yir_2026_persona_opening_night_tagline">First in line, checked in before the trailers end.</string>
   <string name="yir_2026_persona_preparing">Rewinding your year</string>
-  <string name="yir_2026_persona_preparing_body">We\'re going through your year to find your watcher type. This usually takes a few minutes, and it opens right here when it\'s ready.</string>
+  <string name="yir_2026_persona_preparing_body">We\'re putting your year together. This usually takes a few minutes, and it opens right here when it\'s ready.</string>
   <string name="yir_2026_persona_preparing_title">Finding your %s watcher type</string>
   <string name="yir_2026_persona_scene_kicker">Watcher type</string>
   <string name="yir_2026_persona_scene_lead_close">A close call, but you\'re %s.</string>

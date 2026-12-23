@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Kövesd nyomon műsoraidat és filmjeidet a Trakt Web segítségével — fedezd fel, mi a felkapott, kapj személyre szabott ajánlásokat, és soha ne maradj le a a közelgő műsorokról.</string>
   <string name="page_description_media">Böngéssz a felkapott, a népszerű és a legjobban várt filmek és TV műsorok között a Trakt Weben. Találd meg a következő néznivalód, és kövesd nyomon mindazt, amit már láttál.</string>
   <string name="page_description_movies">Böngéssz a felkapott, a népszerű és a legjobban várt filmek között a Trakt Weben. Találd meg a következő néznivalód, és kövesd nyomon mindazt, amit már láttál.</string>
+  <string name="page_description_person">Fedezz fel filmeket és sorozatokat %s közreműködésével a Trakton.</string>
   <string name="page_description_releases">Közelgő filmek és epizódok felkapott, ajánlott vagy várható címek közül.</string>
   <string name="page_description_shows">Fedezd a legfelkapottabb, a legnépszerűbb és a legjobban várt TV műsorokat a Trakt Weben. Találd meg új kedvencedet, és kövess minden egyes epizódot.</string>
   <string name="page_title_about">Névjegy</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Évadösszefoglaló</string>
   <string name="preview_feature_title_social_hub">Közösségi központ</string>
   <string name="preview_feature_title_vip_veteran">VIP veterán státusz</string>
+  <string name="review_delayed_body">A megtekintések összesítése még folyamatban van. Nyugodtan elhagyhatod ezt az oldalt, és később visszatérhetsz.</string>
+  <string name="review_delayed_title">A szokásosnál kicsit tovább tart</string>
+  <string name="review_preparing_body">A megtekintések összesítése még folyamatban van. Ez általában néhány percet vesz igénybe, és amint elkészül, az összefoglaló itt azonnal megnyílik.</string>
+  <string name="review_preparing_title">Ez az összefoglaló már készül</string>
   <string name="row_label_loading_title">Név betöltése</string>
   <string name="screen_account_settings_language_system_message_tvos">A Trakt az Apple TV nyelvi beállításait használja. A frissítéshez lépjen ide:\n\nApple TV Beállítások &gt; Általános &gt; Apple TV Nyelvek</string>
   <string name="search_report_description">Mondd el, mit kerestél. A látott eredményeket a jelentéseddel együtt elküldjük, privát módon a csapatnak.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Készítette: <a>%s</a></string>
   <string name="text_created_by_plain">Készítette: %s</string>
   <string name="text_created_by_short">Készítette</string>
+  <string name="text_credited_as_character">mint %s</string>
+  <string name="text_credited_episodes">Feltüntetett epizódok</string>
   <string name="text_cta_activity">Kövesd a csapatunk többi tagját is.</string>
   <string name="text_cta_activity_list">Szerezz gyorsan barátokat: kövesd a Trakt csapatát, és nézd meg, ők mit néznek éppen!</string>
   <string name="text_cta_collab_lists">Listák, amelyeknek kurátora vagy. Dolgozz együtt másokkal, és kövessétek nyomon a filmeket és sorozatokat együtt.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">%s órányi</string>
   <string name="yir_2026_hybrid">egy %s sorozattal</string>
   <string name="yir_2026_networks_watched">Megnézett csatorna</string>
+  <string name="yir_2026_no_plays_body">Add hozzá az előzményeidhez, amit a(z) %s során néztél, és az Éves összefoglalód itt fog megjelenni.</string>
   <string name="yir_2026_peak_hour">Csúcsóra</string>
   <string name="yir_2026_peak_week">Legaktívabb hét</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Első Napi Rajongó</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">A spoilerek nem érhetnek utol.</string>
   <string name="yir_2026_persona_delayed">A szokásosnál kicsit tovább tart</string>
-  <string name="yir_2026_persona_delayed_body">Még dolgozunk a nézőtípusodon. Nézz vissza kicsit később, itt fog várni rád.</string>
+  <string name="yir_2026_persona_delayed_body">Még mindig összeállítjuk az évedet. Nyugodtan elhagyhatod ezt az oldalt, és később visszatérhetsz, mi addig is dolgozunk rajta.</string>
   <string name="yir_2026_persona_loyalist_basis">Újra és újra visszatérés ugyanahhoz a sorozathoz és műfajhoz.</string>
   <string name="yir_2026_persona_loyalist_name">A Hűséges</string>
   <string name="yir_2026_persona_loyalist_tagline">Egy világ, teljes elkötelezettséggel.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Premier Este</string>
   <string name="yir_2026_persona_opening_night_tagline">Első a sorban, bejelentkezve még a trailerek vége előtt.</string>
   <string name="yir_2026_persona_preparing">Visszatekerjük az évedet</string>
-  <string name="yir_2026_persona_preparing_body">Átnézzük az évedet, hogy megtaláljuk a nézőtípusodat. Ez általában néhány percet vesz igénybe, és amint elkészül, itt azonnal megnyílik.</string>
+  <string name="yir_2026_persona_preparing_body">Éppen összeállítjuk az évedet. Ez általában néhány percet vesz igénybe, és amint elkészül, itt azonnal megnyílik.</string>
   <string name="yir_2026_persona_preparing_title">Keressük a(z) %s-es nézőtípusodat</string>
   <string name="yir_2026_persona_scene_kicker">Nézőtípus</string>
   <string name="yir_2026_persona_scene_lead_close">Szoros volt, de te vagy a(z) %s.</string>

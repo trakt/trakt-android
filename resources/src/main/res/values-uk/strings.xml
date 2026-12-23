@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Відстежуйте свої серіали та фільми за допомогою Trakt Web — дізнавайтеся, що популярно, отримуйте персоналізовані рекомендації та ніколи не пропускайте наступного.</string>
   <string name="page_description_media">Переглядайте популярні, затребувані та очікувані фільми та серіали на Trakt Web. Знайдіть, що подивитись далі, і відстежуйте все, що ви переглянули.</string>
   <string name="page_description_movies">Переглядайте популярні, затребувані та очікувані фільми на Trakt Web. Знайдіть, що подивитись далі, і відстежуйте все, що ви переглянули.</string>
+  <string name="page_description_person">Відкривайте фільми та серіали з %s на Trakt.</string>
   <string name="page_description_releases">Майбутні фільми та епізоди з трендових, рекомендованих або очікуваних творів</string>
   <string name="page_description_shows">Відкривайте популярні, затребувані та очікувані серіали на Trakt Web. Знайдіть свій наступний серіал для перегляду запоєм і відстежуйте кожен епізод.</string>
   <string name="page_title_about">Про нас</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Підсумок сезону</string>
   <string name="preview_feature_title_social_hub">Соціальний хаб</string>
   <string name="preview_feature_title_vip_veteran">Статус VIP-ветерана</string>
+  <string name="review_delayed_body">Перегляди все ще підраховуються. Ви можете залишити цю сторінку й повернутися пізніше.</string>
+  <string name="review_delayed_title">Це займає трохи більше часу, ніж зазвичай</string>
+  <string name="review_preparing_body">Перегляди все ще підраховуються. Зазвичай це займає кілька хвилин, і підсумок відкриється просто тут, коли буде готовий.</string>
+  <string name="review_preparing_title">Цей підсумок уже готується</string>
   <string name="row_label_loading_title">Завантаження назви</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt використовує мовні налаштування вашого Apple TV. Щоб оновити їх, перейдіть до:\n\nНалаштування Apple TV &gt; Загальні &gt; Мови Apple TV</string>
   <string name="search_report_description">Розкажіть нам, що ви шукали. Ми надішлемо результати, які ви бачили, разом із вашим звітом приватно команді.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Створено <a>%s</a></string>
   <string name="text_created_by_plain">Створено %s</string>
   <string name="text_created_by_short">Створено</string>
+  <string name="text_credited_as_character">у ролі %s</string>
+  <string name="text_credited_episodes">Епізоди в титрах</string>
   <string name="text_cta_activity">Продовжуйте додавати більше від нашої команди.</string>
   <string name="text_cta_activity_list">Почніть швидко заводити друзів, стежачи за командою Trakt та дізнаючись, що вони дивляться.</string>
   <string name="text_cta_collab_lists">Списки, які ви допомагаєте створювати. Працюйте з іншими та відстежуйте фільми й серіали разом.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">годин %s</string>
   <string name="yir_2026_hybrid">із серією %s</string>
   <string name="yir_2026_networks_watched">Переглянуті телемережі</string>
+  <string name="yir_2026_no_plays_body">Додайте те, що ви переглянули у %s році, до своєї історії, і ваші Підсумки року з\'являться тут.</string>
   <string name="yir_2026_peak_hour">Пікова година</string>
   <string name="yir_2026_peak_week">Найактивніший тиждень</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Відданий з першого дня</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Спойлери вас не наздоженуть.</string>
   <string name="yir_2026_persona_delayed">Це займає трохи більше часу, ніж зазвичай</string>
-  <string name="yir_2026_persona_delayed_body">Ми все ще визначаємо ваш тип глядача. Зазирніть трохи згодом, він чекатиме на вас тут.</string>
+  <string name="yir_2026_persona_delayed_body">Ми все ще формуємо ваш рік. Ви можете залишити цю сторінку й повернутися пізніше, ми продовжимо працювати над цим.</string>
   <string name="yir_2026_persona_loyalist_basis">Повернення до одного серіалу та одного жанру знову й знову.</string>
   <string name="yir_2026_persona_loyalist_name">Лояліст</string>
   <string name="yir_2026_persona_loyalist_tagline">Один світ, повна відданість.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Прем\'єра</string>
   <string name="yir_2026_persona_opening_night_tagline">Перший у черзі, зареєструвався до закінчення трейлерів.</string>
   <string name="yir_2026_persona_preparing">Перемотуємо ваш рік</string>
-  <string name="yir_2026_persona_preparing_body">Ми аналізуємо ваш рік, щоб визначити ваш тип глядача. Зазвичай це займає кілька хвилин, і він відкриється просто тут, коли буде готовий.</string>
+  <string name="yir_2026_persona_preparing_body">Ми формуємо ваш рік. Зазвичай це займає кілька хвилин, і він відкриється просто тут, коли буде готовий.</string>
   <string name="yir_2026_persona_preparing_title">Визначаємо ваш тип глядача за %s рік</string>
   <string name="yir_2026_persona_scene_kicker">Тип глядача</string>
   <string name="yir_2026_persona_scene_lead_close">Мінімальний відрив, але ви — %s.</string>

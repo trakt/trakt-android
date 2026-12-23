@@ -1813,6 +1813,7 @@
   <string name="page_description_home">تتبع برامجك وأفلامك باستخدام Trakt Web - اكتشف ما هو رائج، واحصل على توصيات مخصصة، ولا تفوت أبدًا ما هو التالي.</string>
   <string name="page_description_media">تصفح الأفلام والبرامج التلفزيونية الشائعة والشائعة والمرتقبة على Trakt Web. ابحث عن ساعتك التالية وتتبع كل ما رأيته.</string>
   <string name="page_description_movies">تصفح الأفلام الشائعة والشائعة والمرتقبة على Trakt Web. ابحث عن ساعتك التالية وتتبع كل ما رأيته.</string>
+  <string name="page_description_person">اكتشف الأفلام والمسلسلات التلفزيونية مع %s على Trakt.</string>
   <string name="page_description_releases">الأفلام والحلقات القادمة من العناوين الشائعة أو الموصى بها أو المتوقعة.</string>
   <string name="page_description_shows">اكتشف البرامج التليفزيونية الشائعة والشائعة والمرتقبة على Trakt Web. ابحث عن مسلسلك التالي الذي يستحق المشاهدة وتتبع كل حلقة.</string>
   <string name="page_title_about">حول</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">ملخص الموسم</string>
   <string name="preview_feature_title_social_hub">المركز الاجتماعي</string>
   <string name="preview_feature_title_vip_veteran">حالة VIP المخضرم</string>
+  <string name="review_delayed_body">ما زالت المشاهدات قيد الاحتساب. يمكنك مغادرة هذه الصفحة والعودة لاحقاً.</string>
+  <string name="review_delayed_title">يستغرق وقتاً أطول قليلاً من المعتاد</string>
+  <string name="review_preparing_body">ما زالت المشاهدات قيد الاحتساب. يستغرق هذا عادةً بضع دقائق، وستُعرض المراجعة هنا مباشرةً عندما تصبح جاهزة.</string>
+  <string name="review_preparing_title">هذه المراجعة في طريقها إليك</string>
   <string name="row_label_loading_title">جاري تحميل الاسم</string>
   <string name="screen_account_settings_language_system_message_tvos">يستخدم Trakt إعدادات لغة Apple TV الخاصة بك. لتحديثها، انتقل إلى:\n\nإعدادات Apple TV &gt; عام &gt; لغات Apple TV</string>
   <string name="search_report_description">أخبرنا عما كنت تبحث عنه. سنرسل النتائج التي رأيتها مع تقريرك بشكل خاص إلى الفريق.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">إنشاء <a>%s</a></string>
   <string name="text_created_by_plain">تم إنشاؤها بواسطة %s</string>
   <string name="text_created_by_short">تم إنشاؤها بواسطة</string>
+  <string name="text_credited_as_character">بدور %s</string>
+  <string name="text_credited_episodes">الحلقات المشارك بها</string>
   <string name="text_cta_activity">استمر في إضافة المزيد من فريقنا.</string>
   <string name="text_cta_activity_list">ابدأ بتكوين صداقات بسرعة من خلال متابعة فريق Trakt واستكشف ما يشاهدونه.</string>
   <string name="text_cta_collab_lists">القوائم التي تساعد في تنظيمها. اعمل مع الآخرين وتتبع الأفلام والعروض معًا.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">ساعات من %s</string>
   <string name="yir_2026_hybrid">مع سلسلة من %s</string>
   <string name="yir_2026_networks_watched">شبكات تمت مشاهدتها</string>
+  <string name="yir_2026_no_plays_body">أضف ما شاهدته في %s إلى سجلك، وستظهر مراجعة العام الخاصة بك هنا.</string>
   <string name="yir_2026_peak_hour">ساعة الذروة</string>
   <string name="yir_2026_peak_week">الأسبوع الأكثر نشاطًا</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">المُخلص من اليوم الأول</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">لا يمكن للمفسدين اللحاق بك.</string>
   <string name="yir_2026_persona_delayed">يستغرق وقتاً أطول قليلاً من المعتاد</string>
-  <string name="yir_2026_persona_delayed_body">ما زلنا نعمل على تحديد نمط المشاهد الخاص بك. عُد مجدداً بعد قليل، وسيكون بانتظارك هنا.</string>
+  <string name="yir_2026_persona_delayed_body">ما زلنا نجمع تفاصيل عامك. يمكنك مغادرة هذه الصفحة والعودة لاحقاً، وسنواصل العمل عليه.</string>
   <string name="yir_2026_persona_loyalist_basis">العودة إلى مسلسل واحد ونوع واحد مراراً وتكراراً.</string>
   <string name="yir_2026_persona_loyalist_name">الوفي</string>
   <string name="yir_2026_persona_loyalist_tagline">عالم واحد، ملتزم بالكامل.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">ليلة الافتتاح</string>
   <string name="yir_2026_persona_opening_night_tagline">الأول في الصف، سجل الدخول قبل انتهاء العروض الدعائية.</string>
   <string name="yir_2026_persona_preparing">استرجاع عامك</string>
-  <string name="yir_2026_persona_preparing_body">نحن نراجع عامك لتحديد نمط المشاهد الخاص بك. يستغرق هذا عادةً بضع دقائق، وسيُعرض هنا مباشرةً عندما يصبح جاهزاً.</string>
+  <string name="yir_2026_persona_preparing_body">نحن نجمع تفاصيل عامك. يستغرق هذا عادةً بضع دقائق، وسيُعرض هنا مباشرةً عندما يصبح جاهزاً.</string>
   <string name="yir_2026_persona_preparing_title">تحديد نمط المشاهد الخاص بك لعام %s</string>
   <string name="yir_2026_persona_scene_kicker">نمط المشاهد</string>
   <string name="yir_2026_persona_scene_lead_close">منافسة متقاربة، لكنك %s.</string>

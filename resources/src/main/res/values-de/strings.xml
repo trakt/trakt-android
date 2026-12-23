@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Verfolge deine Sendungen und Filme mit Trakt Web — entdecke, was angesagt ist, erhalte personalisierte Empfehlungen und verpasse nie, was als Nächstes kommt.</string>
   <string name="page_description_media">Entdecke angesagte, beliebte und mit Spannung erwartete Filme und Sendungen auf Trakt Web. Finde, was du als Nächstes sehen möchtest, und behalte den Überblick über alles, was du gesehen hast.</string>
   <string name="page_description_movies">Entdecke angesagte, beliebte und mit Spannung erwartete Filme auf Trakt Web. Finde deinen nächsten Film und behalte den Überblick über alles, was du gesehen hast.</string>
+  <string name="page_description_person">Entdecke Filme und Serien mit %s auf Trakt.</string>
   <string name="page_description_releases">Bevorstehende Filme und Episoden von angesagten, empfohlenen oder erwarteten Titeln.</string>
   <string name="page_description_shows">Entdecke angesagte, beliebte und mit Spannung erwartete TV-Sendungen auf Trakt Web. Finde deine nächste Binge-Watching-Serie und verfolge jede Episode.</string>
   <string name="page_title_about">Über uns</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Staffelrückblick</string>
   <string name="preview_feature_title_social_hub">Social Hub</string>
   <string name="preview_feature_title_vip_veteran">VIP-Veteranenstatus</string>
+  <string name="review_delayed_body">Die Wiedergaben werden noch zusammengezählt. Du kannst diese Seite verlassen und später wiederkommen.</string>
+  <string name="review_delayed_title">Dauert etwas länger als gewöhnlich</string>
+  <string name="review_preparing_body">Die Wiedergaben werden noch zusammengezählt. Das dauert normalerweise ein paar Minuten und der Rückblick öffnet sich direkt hier, sobald er fertig ist.</string>
+  <string name="review_preparing_title">Dieser Rückblick ist unterwegs</string>
   <string name="row_label_loading_title">Name wird geladen</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt verwendet die Spracheinstellungen deines Apple TV. Um diese zu aktualisieren, gehe zu:\n\nApple TV-Einstellungen &gt; Allgemein &gt; Apple TV-Sprachen</string>
   <string name="search_report_description">Teile uns mit, wonach du gesucht hast. Wir senden die Ergebnisse, die du gesehen hast, zusammen mit deinem Bericht vertraulich an das Team.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Erstellt von <a>%s</a></string>
   <string name="text_created_by_plain">Erstellt von %s</string>
   <string name="text_created_by_short">Erstellt von</string>
+  <string name="text_credited_as_character">als %s</string>
+  <string name="text_credited_episodes">Beteiligte Episoden</string>
   <string name="text_cta_activity">Fügen Sie weiterhin mehr von unserem Team hinzu.</string>
   <string name="text_cta_activity_list">Fangen Sie schnell an, Freunde zu finden, indem Sie dem Trakt-Team folgen und entdecken, was sie ansehen.</string>
   <string name="text_cta_collab_lists">Listen, die Sie mitkurieren. Arbeiten Sie mit anderen zusammen und verfolgen Sie gemeinsam Filme und Serien.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">Stunden bei %s</string>
   <string name="yir_2026_hybrid">mit einer Serie von %s</string>
   <string name="yir_2026_networks_watched">Gesehene Sender</string>
+  <string name="yir_2026_no_plays_body">Füge das, was du in %s gesehen hast, deinem Verlauf hinzu, und dein Jahresrückblick wird hier angezeigt.</string>
   <string name="yir_2026_peak_hour">Stoßzeit</string>
   <string name="yir_2026_peak_week">Aktivste Woche</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Fan der ersten Stunde</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Spoiler können dich nicht erwischen.</string>
   <string name="yir_2026_persona_delayed">Dauert etwas länger als gewöhnlich</string>
-  <string name="yir_2026_persona_delayed_body">Wir arbeiten noch an deinem Zuschauertyp. Schau bald wieder vorbei, er wartet hier auf dich.</string>
+  <string name="yir_2026_persona_delayed_body">Wir stellen dein Jahr immer noch zusammen. Du kannst diese Seite verlassen und später wiederkommen, wir arbeiten weiter daran.</string>
   <string name="yir_2026_persona_loyalist_basis">Immer wieder zu einer Serie und einem Genre zurückkehren.</string>
   <string name="yir_2026_persona_loyalist_name">Der Loyalist</string>
   <string name="yir_2026_persona_loyalist_tagline">Eine Welt, voll engagiert.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Premieren-Besucher</string>
   <string name="yir_2026_persona_opening_night_tagline">Als Erster da, eingecheckt, bevor die Trailer enden.</string>
   <string name="yir_2026_persona_preparing">Wir spulen dein Jahr zurück</string>
-  <string name="yir_2026_persona_preparing_body">Wir gehen dein Jahr durch, um deinen Zuschauertyp zu ermitteln. Das dauert normalerweise ein paar Minuten und öffnet sich direkt hier, sobald alles fertig ist.</string>
+  <string name="yir_2026_persona_preparing_body">Wir stellen dein Jahr zusammen. Das dauert normalerweise ein paar Minuten und es öffnet sich direkt hier, sobald alles fertig ist.</string>
   <string name="yir_2026_persona_preparing_title">Dein Zuschauertyp für %s wird ermittelt</string>
   <string name="yir_2026_persona_scene_kicker">Zuschauertyp</string>
   <string name="yir_2026_persona_scene_lead_close">Eine knappe Entscheidung, aber du bist %s.</string>

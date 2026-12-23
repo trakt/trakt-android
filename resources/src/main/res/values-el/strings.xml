@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Παρακολουθήστε τις σειρές και τις ταινίες σας με το Trakt Web — ανακαλύψτε τι είναι δημοφιλές, λάβετε εξατομικευμένες προτάσεις και μην χάσετε ποτέ τι έρχεται.</string>
   <string name="page_description_media">Περιηγηθείτε σε δημοφιλείς, ανερχόμενες και πολυαναμενόμενες ταινίες και τηλεοπτικές σειρές στο Trakt Web. Βρείτε την επόμενη παρακολούθησή σας και παρακολουθήστε όλα όσα έχετε δει.</string>
   <string name="page_description_movies">Περιηγηθείτε σε δημοφιλείς, ανερχόμενες και πολυαναμενόμενες ταινίες στο Trakt Web. Βρείτε την επόμενη παρακολούθησή σας και παρακολουθήστε όλα όσα έχετε δει.</string>
+  <string name="page_description_person">Ανακαλύψτε ταινίες και τηλεοπτικές σειρές με %s στο Trakt.</string>
   <string name="page_description_releases">Επερχόμενες ταινίες και επεισόδια από δημοφιλείς, προτεινόμενους ή αναμενόμενους τίτλους.</string>
   <string name="page_description_shows">Ανακαλύψτε δημοφιλείς, ανερχόμενες και πολυαναμενόμενες τηλεοπτικές σειρές στο Trakt Web. Βρείτε την επόμενη σειρά που αξίζει να δείτε και παρακολουθήστε κάθε επεισόδιο.</string>
   <string name="page_title_about">Σχετικά</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Ανακεφαλαίωση σεζόν</string>
   <string name="preview_feature_title_social_hub">Κοινωνικός κόμβος</string>
   <string name="preview_feature_title_vip_veteran">Κατάσταση βετεράνου VIP</string>
+  <string name="review_delayed_body">Οι προβολές καταμετρώνται ακόμα. Μπορείτε να αποχωρήσετε από αυτήν τη σελίδα και να επιστρέψετε αργότερα.</string>
+  <string name="review_delayed_title">Χρειάζεται λίγο περισσότερο χρόνο από το συνηθισμένο</string>
+  <string name="review_preparing_body">Οι προβολές καταμετρώνται ακόμα. Αυτό συνήθως διαρκεί λίγα λεπτά και η ανασκόπηση θα ανοίξει εδώ μόλις είναι έτοιμη.</string>
+  <string name="review_preparing_title">Αυτή η ανασκόπηση ετοιμάζεται</string>
   <string name="row_label_loading_title">Φόρτωση ονόματος</string>
   <string name="screen_account_settings_language_system_message_tvos">Το Trakt χρησιμοποιεί τις ρυθμίσεις γλώσσας του Apple TV σας. Για να την ενημερώσετε, μεταβείτε σε:\n\nΡυθμίσεις Apple TV &gt; Γενικά &gt; Γλώσσες Apple TV</string>
   <string name="search_report_description">Πείτε μας τι ψάχνατε. Θα στείλουμε τα αποτελέσματα που είδατε μαζί με την αναφορά σας, ιδιωτικά στην ομάδα.</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Δημιουργήθηκε από <a>%s</a></string>
   <string name="text_created_by_plain">Δημιουργήθηκε από %s</string>
   <string name="text_created_by_short">Δημιουργήθηκε από</string>
+  <string name="text_credited_as_character">ως %s</string>
+  <string name="text_credited_episodes">Επεισόδια με συμμετοχή</string>
   <string name="text_cta_activity">Συνεχίστε να προσθέτετε περισσότερα από την ομάδα μας.</string>
   <string name="text_cta_activity_list">Ξεκινήστε να κάνετε φίλους γρήγορα ακολουθώντας την ομάδα Trakt και εξερευνήστε τι παρακολουθούν.</string>
   <string name="text_cta_collab_lists">Λίστες που βοηθάτε να επιμεληθείτε. Συνεργαστείτε με άλλους και παρακολουθήστε ταινίες και σειρές μαζί.</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">ώρες %s</string>
   <string name="yir_2026_hybrid">με σερί %s</string>
   <string name="yir_2026_networks_watched">Δίκτυα που παρακολουθήθηκαν</string>
+  <string name="yir_2026_no_plays_body">Προσθέστε ό,τι παρακολουθήσατε το %s στο ιστορικό σας και η Ετήσια ανασκόπησή σας θα εμφανιστεί εδώ.</string>
   <string name="yir_2026_peak_hour">Ώρα αιχμής</string>
   <string name="yir_2026_peak_week">Πιο ενεργή εβδομάδα</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Αφιερωμένος Από Την Πρώτη Μέρα</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Οι spoilers δεν μπορούν να σας πιάσουν.</string>
   <string name="yir_2026_persona_delayed">Χρειάζεται λίγο περισσότερο χρόνο από το συνηθισμένο</string>
-  <string name="yir_2026_persona_delayed_body">Επεξεργαζόμαστε ακόμα τον τύπο θεατή σας. Ελέγξτε ξανά σε λίγο, θα σας περιμένει εδώ.</string>
+  <string name="yir_2026_persona_delayed_body">Συνθέτουμε ακόμα τη χρονιά σας. Μπορείτε να αποχωρήσετε από αυτήν τη σελίδα και να επιστρέψετε αργότερα, εμείς θα συνεχίσουμε να εργαζόμαστε πάνω σε αυτό.</string>
   <string name="yir_2026_persona_loyalist_basis">Επιστροφή σε μία σειρά και ένα είδος, ξανά και ξανά.</string>
   <string name="yir_2026_persona_loyalist_name">Ο Πιστός</string>
   <string name="yir_2026_persona_loyalist_tagline">Ένας κόσμος, πλήρως αφοσιωμένος.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Βραδιά Πρεμιέρας</string>
   <string name="yir_2026_persona_opening_night_tagline">Πρώτος στην ουρά, check-in πριν τελειώσουν τα τρέιλερ.</string>
   <string name="yir_2026_persona_preparing">Αναδρομή στη χρονιά σας</string>
-  <string name="yir_2026_persona_preparing_body">Εξετάζουμε τη χρονιά σας για να βρούμε τον τύπο θεατή σας. Αυτό συνήθως διαρκεί λίγα λεπτά και θα ανοίξει εδώ μόλις είναι έτοιμο.</string>
+  <string name="yir_2026_persona_preparing_body">Συνθέτουμε τη χρονιά σας. Αυτό συνήθως διαρκεί λίγα λεπτά και θα ανοίξει εδώ μόλις είναι έτοιμο.</string>
   <string name="yir_2026_persona_preparing_title">Εύρεση του τύπου θεατή σας για το %s</string>
   <string name="yir_2026_persona_scene_kicker">Τύπος θεατή</string>
   <string name="yir_2026_persona_scene_lead_close">Ήταν οριακό, αλλά είστε %s.</string>
