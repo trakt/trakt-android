@@ -14,6 +14,10 @@ import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
+import tv.trakt.trakt.core.summary.people.helpers.POSITION_ACTING
+import tv.trakt.trakt.core.summary.people.helpers.POSITION_NARRATOR
+import tv.trakt.trakt.core.summary.people.helpers.POSITION_SELF
+import tv.trakt.trakt.core.summary.people.helpers.toCharacterPosition
 import tv.trakt.trakt.core.summary.people.model.PersonCreditItem
 
 internal class GetPersonCreditsUseCase(
@@ -41,31 +45,28 @@ internal class GetPersonCreditsUseCase(
                     episodesCount = it.episodeCount ?: 0,
                 )
 
-                val isSelf = it.character.contains("self", ignoreCase = true)
-                val isNarrator = it.character.contains("narrator", ignoreCase = true)
-
-                when {
-                    isNarrator -> narratorResults.add(show)
-                    isSelf -> selfResults.add(show)
-                    !isSelf -> actingResults.add(show)
+                when (toCharacterPosition(it.character)) {
+                    POSITION_NARRATOR -> narratorResults.add(show)
+                    POSITION_SELF -> selfResults.add(show)
+                    else -> actingResults.add(show)
                 }
             }
         }
 
         if (actingResults.isNotEmpty()) {
-            results["acting"] = actingResults
+            results[POSITION_ACTING] = actingResults
                 .sortedByDescending { it.released }
                 .toImmutableList()
         }
 
         if (selfResults.isNotEmpty()) {
-            results["self"] = selfResults
+            results[POSITION_SELF] = selfResults
                 .sortedByDescending { it.released }
                 .toImmutableList()
         }
 
         if (narratorResults.isNotEmpty()) {
-            results["narrator"] = narratorResults
+            results[POSITION_NARRATOR] = narratorResults
                 .sortedByDescending { it.released }
                 .toImmutableList()
         }
