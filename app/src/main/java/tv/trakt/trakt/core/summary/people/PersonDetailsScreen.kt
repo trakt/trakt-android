@@ -95,6 +95,8 @@ import tv.trakt.trakt.core.summary.awards.ui.PersonAwardsTimelineView
 import tv.trakt.trakt.core.summary.awards.ui.awardsBadgeTitle
 import tv.trakt.trakt.core.summary.awards.ui.personAwardsBadgeLabel
 import tv.trakt.trakt.core.summary.people.all.AllPersonCreditsDestination
+import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesSheet
+import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesTarget
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
 import tv.trakt.trakt.core.summary.people.ui.HistoryCreditsList
@@ -126,6 +128,7 @@ internal fun PersonDetailsScreen(
     val awardsState by awardsViewModel.state.collectAsStateWithLifecycle()
 
     var contextShowSheet by remember { mutableStateOf<Show?>(null) }
+    var episodesTarget by remember { mutableStateOf<PersonEpisodesTarget?>(null) }
     var contextMovieSheet by remember { mutableStateOf<Movie?>(null) }
     var filtersSheet by remember { mutableStateOf(false) }
     var awardsSheet by remember { mutableStateOf(false) }
@@ -179,6 +182,11 @@ internal fun PersonDetailsScreen(
         onShowLongClick = {
             contextShowSheet = it
         },
+        onShowEpisodesClick = { show, position ->
+            state.personDetails?.let {
+                episodesTarget = PersonEpisodesTarget(it.ids.trakt, show, position)
+            }
+        },
         onMovieLongClick = {
             contextMovieSheet = it
         },
@@ -207,9 +215,19 @@ internal fun PersonDetailsScreen(
         onListClick = onNavigateToList,
         shareSource = "credits-menu",
         show = contextShowSheet,
+        onListEpisodesClick = { show ->
+            state.personDetails?.let {
+                episodesTarget = PersonEpisodesTarget(it.ids.trakt, show)
+            }
+        },
         onDismiss = {
             contextShowSheet = null
         },
+    )
+
+    PersonEpisodesSheet(
+        target = episodesTarget,
+        onDismiss = { episodesTarget = null },
     )
 
     MovieContextSheet(
@@ -257,6 +275,7 @@ internal fun PersonDetailsContent(
     onAwardMediaClick: ((AwardMedia) -> Unit)? = null,
     onShowClick: ((Show) -> Unit)? = null,
     onShowLongClick: ((Show) -> Unit)? = null,
+    onShowEpisodesClick: ((Show, String?) -> Unit)? = null,
     onMovieClick: ((Movie) -> Unit)? = null,
     onMovieLongClick: ((Movie) -> Unit)? = null,
     onShowLinkClick: ((SlugId) -> Unit)? = null,
@@ -401,6 +420,7 @@ internal fun PersonDetailsContent(
                             onEpisodeCountReveal = { onEpisodeCountReveal?.invoke() },
                             onClick = onShowClick,
                             onLongClick = onShowLongClick,
+                            onEpisodesClick = onShowEpisodesClick,
                             onMoreClick = { onMoreClick?.invoke(PersonCreditsSection.Shows, it) },
                             modifier = Modifier
                                 .fillMaxWidth()

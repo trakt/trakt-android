@@ -67,6 +67,7 @@ internal fun ShowContextView(
     onWhyThis: () -> Unit,
     onListsClick: () -> Unit,
     onMixtapeClick: (() -> Unit)? = null,
+    onListEpisodesClick: (() -> Unit)? = null,
     onError: (Exception) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -123,6 +124,7 @@ internal fun ShowContextView(
         onWhyThisClick = onWhyThis,
         onListsClick = onListsClick,
         onMixtapeClick = onMixtapeClick,
+        onListEpisodesClick = onListEpisodesClick,
         modifier = modifier,
     )
 
@@ -216,6 +218,7 @@ private fun ShowContextViewContent(
     onWhyThisClick: () -> Unit = {},
     onListsClick: () -> Unit = {},
     onMixtapeClick: (() -> Unit)? = null,
+    onListEpisodesClick: (() -> Unit)? = null,
 ) {
     Column(
         verticalArrangement = spacedBy(0.dp),
@@ -264,6 +267,7 @@ private fun ShowContextViewContent(
                 onWhyThisClick = onWhyThisClick,
                 onListsClick = onListsClick,
                 onMixtapeClick = onMixtapeClick,
+                onListEpisodesClick = onListEpisodesClick,
                 modifier = Modifier
                     .padding(top = 14.dp),
             )
@@ -295,6 +299,7 @@ private fun ShowActionButtons(
     onWhyThisClick: () -> Unit,
     onListsClick: () -> Unit,
     onMixtapeClick: (() -> Unit)?,
+    onListEpisodesClick: (() -> Unit)?,
 ) {
     val isReleased = show.rememberReleased()
 
@@ -383,6 +388,21 @@ private fun ShowActionButtons(
                     translationX = -6.dp.toPx()
                 },
         )
+
+        onListEpisodesClick?.let {
+            GhostButton(
+                enabled = !isLoadingOrDone,
+                text = stringResource(R.string.button_text_list_episodes),
+                onClick = it,
+                iconSize = 22.dp,
+                iconSpace = 16.dp,
+                icon = painterResource(R.drawable.ic_format_bullet_list),
+                modifier = Modifier
+                    .graphicsLayer {
+                        translationX = -6.dp.toPx()
+                    },
+            )
+        }
 
         onMixtapeClick?.let {
             GhostButton(

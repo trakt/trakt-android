@@ -68,6 +68,7 @@ internal fun ShowsCreditsList(
     onClick: ((Show) -> Unit)? = null,
     onLongClick: ((Show) -> Unit)? = null,
     onMoreClick: ((String?) -> Unit)? = null,
+    onEpisodesClick: ((Show, String?) -> Unit)? = null,
     onEpisodeCountReveal: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
@@ -189,9 +190,17 @@ internal fun ShowsCreditsList(
                                                             Text(
                                                                 text = episodesCount,
                                                                 style = TraktTheme.typography.cardTitle,
-                                                                color = TraktTheme.colors.textPrimary,
+                                                                color = when (onEpisodesClick) {
+                                                                    null -> TraktTheme.colors.textPrimary
+                                                                    else -> TraktTheme.colors.accent
+                                                                },
                                                                 maxLines = 1,
                                                                 overflow = TextOverflow.Ellipsis,
+                                                                modifier = Modifier.onClick(
+                                                                    enabled = !isSpoilerHidden,
+                                                                ) {
+                                                                    onEpisodesClick?.invoke(item.show, selectedFilter)
+                                                                },
                                                             )
                                                         }
                                                     }

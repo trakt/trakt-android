@@ -422,6 +422,11 @@ interface Analytics {
     )
 
     /**
+     * Logs opening the episodes a person is credited on in a show.
+     */
+    fun logPersonEpisodes()
+
+    /**
      * Logs switching the related titles mode on a details screen.
      * @param source The details screen name (movie_details, show_details, episode_details).
      * @param mode The selected mode (personal, standard).

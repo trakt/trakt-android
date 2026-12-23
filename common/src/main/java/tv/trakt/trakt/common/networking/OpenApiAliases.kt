@@ -37,6 +37,7 @@ import org.openapitools.client.models.GetMoviesWatchnow200ResponseValueCableInne
 import org.openapitools.client.models.GetPeopleAwards200ResponseInnerOneOf1Show
 import org.openapitools.client.models.GetPeopleAwards200ResponseInnerOneOfMovie
 import org.openapitools.client.models.GetPeopleMovies200Response
+import org.openapitools.client.models.GetPeopleShowEpisodes200ResponseInner
 import org.openapitools.client.models.GetPeopleShows200Response
 import org.openapitools.client.models.GetRecommendationsMoviesRecommend200ResponseInner
 import org.openapitools.client.models.GetRecommendationsShowsRecommend200ResponseInner
@@ -138,6 +139,7 @@ typealias MovieDto = GetCalendarsMedia200ResponseInnerMovie
 typealias MovieIdsDto = GetCalendarsMovies200ResponseInnerMovieIds
 typealias MovieStatsDto = GetMoviesStats200Response
 typealias PersonDto = GetMoviesPeople200ResponseCastInnerPerson
+typealias PersonShowEpisodeCreditDto = GetPeopleShowEpisodes200ResponseInner
 typealias PersonMoviesDto = GetPeopleMovies200Response
 typealias PersonShowsDto = GetPeopleShows200Response
 typealias PersonSearchDto = GetUsersNotes200ResponseInnerPerson

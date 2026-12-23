@@ -101,6 +101,7 @@ internal object HalContract {
     const val EVENT_EPISODE_TAB = "episode.tab"
     const val EVENT_EPISODE_SWITCH = "episode.switch"
     const val EVENT_AWARDS = "media-action.awards"
+    const val EVENT_PERSON_EPISODES = "media-action.person-episodes"
     const val EVENT_RELATED_MODE = "recommendations.related-mode"
     const val EVENT_MIXTAPE_OPEN = "mixtape.open"
     const val EVENT_MIXTAPE_PICK = "mixtape.pick"

@@ -303,6 +303,10 @@ internal class CompositeAnalytics(
         targets.forEach { it.logRecapChapter() }
     }
 
+    override fun logPersonEpisodes() {
+        targets.forEach { it.logPersonEpisodes() }
+    }
+
     override fun logAwardsOpen(
         source: String,
         type: String,
