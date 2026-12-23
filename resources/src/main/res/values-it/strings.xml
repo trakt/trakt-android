@@ -1237,10 +1237,10 @@
   <string name="hype_tier_cant_wait">Non vedo l\'ora</string>
   <string name="hype_tier_looking_good">Promette bene</string>
   <string name="image_alt_comment_gif">GIF allegata al commento</string>
-  <string name="image_alt_hype_score">%d%% di hype per te</string>
+  <string name="image_alt_hype_score">%d% di hype per te</string>
   <string name="image_alt_hype_unknown">Ancora nessun punteggio di hype per te</string>
   <string name="image_alt_list_preview_poster">Locandina per una voce in %s</string>
-  <string name="image_alt_match_score">%d%% di affinità per te</string>
+  <string name="image_alt_match_score">%d% di affinità per te</string>
   <string name="image_alt_match_unknown">Ancora nessun punteggio di affinità per te</string>
   <string name="image_alt_media_poster">Locandina di \"%s\"</string>
   <string name="image_alt_person_headshot">Primo piano di %s</string>
@@ -1657,7 +1657,7 @@
   <string name="match_label_soulmates">Anime gemelle</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Corrispondenza:</string>
-  <string name="match_pill_aria_label">%1$d%% di corrispondenza, %2$s. Apri dettagli corrispondenza.</string>
+  <string name="match_pill_aria_label">%1$d% di corrispondenza, %2$s. Apri dettagli corrispondenza.</string>
   <string name="match_pill_loading_aria_label">Calcolo del punteggio di corrispondenza</string>
   <string name="match_tier_good_fit">Adatto a te</string>
   <string name="match_tier_maybe">Forse</string>
@@ -1813,6 +1813,7 @@
   <string name="page_description_home">Tieni traccia delle tue serie e dei tuoi film con Trakt Web — scopri cosa è di tendenza, ottieni raccomandazioni personalizzate e non perdere mai ciò che arriva.</string>
   <string name="page_description_media">Sfoglia film e serie TV di tendenza, popolari e molto attesi su Trakt Web. Trova il tuo prossimo titolo da guardare e tieni traccia di tutto ciò che hai visto.</string>
   <string name="page_description_movies">Sfoglia film di tendenza, popolari e molto attesi su Trakt Web. Trova il tuo prossimo titolo da guardare e tieni traccia di tutto ciò che hai visto.</string>
+  <string name="page_description_person">Scopri film e serie TV con %s su Trakt.</string>
   <string name="page_description_releases">Film ed episodi in uscita da titoli di tendenza, consigliati o attesi.</string>
   <string name="page_description_shows">Scopri serie TV di tendenza, popolari e molto attese su Trakt Web. Trova la tua prossima serie da \"binge-watching\" e tieni traccia di ogni episodio.</string>
   <string name="page_title_about">Informazioni</string>
@@ -1890,6 +1891,10 @@
   <string name="preview_feature_title_season_recap">Riepilogo della stagione</string>
   <string name="preview_feature_title_social_hub">Hub social</string>
   <string name="preview_feature_title_vip_veteran">Stato veterano VIP</string>
+  <string name="review_delayed_body">Il conteggio delle riproduzioni è ancora in corso. Puoi lasciare questa pagina e tornare più tardi.</string>
+  <string name="review_delayed_title">Ci vuole un po\' più del solito</string>
+  <string name="review_preparing_body">Il conteggio delle riproduzioni è ancora in corso. Di solito ci vogliono pochi minuti e il riepilogo si aprirà proprio qui non appena pronto.</string>
+  <string name="review_preparing_title">Questo riepilogo è in arrivo</string>
   <string name="row_label_loading_title">Caricamento nome</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt utilizza le impostazioni della lingua della tua Apple TV. Per aggiornarle, vai su:\n\nImpostazioni Apple TV &gt; Generali &gt; Lingue Apple TV</string>
   <string name="search_report_description">Dicci cosa stavi cercando. Invieremo i risultati che hai visto insieme alla tua segnalazione, privatamente al team.</string>
@@ -2015,7 +2020,7 @@
   <string name="tag_media_sync_webhook_only">Solo Webhook</string>
   <string name="tag_mixtape_different_mood">Atmosfera diversa</string>
   <string name="tag_mixtape_kept">Conservato</string>
-  <string name="tag_mixtape_match">%s%% di corrispondenza</string>
+  <string name="tag_mixtape_match">%s% di corrispondenza</string>
   <string name="tag_mixtape_tap_details">Tocca per i dettagli</string>
   <string name="tag_text_award_nominee">Candidato</string>
   <string name="tag_text_award_pending">In lizza</string>
@@ -2237,6 +2242,8 @@
   <string name="text_created_by">Creato da <a>%s</a></string>
   <string name="text_created_by_plain">Creato da %s</string>
   <string name="text_created_by_short">Creato da</string>
+  <string name="text_credited_as_character">nel ruolo di %s</string>
+  <string name="text_credited_episodes">Episodi accreditati</string>
   <string name="text_cta_activity">Continua ad aggiungere altri membri del nostro team.</string>
   <string name="text_cta_activity_list">Inizia a fare amicizia velocemente seguendo il Team Trakt ed esplora cosa stanno guardando.</string>
   <string name="text_cta_collab_lists">Liste che aiuti a curare. Collabora con altri e tieni traccia di film e serie TV insieme.</string>
@@ -2364,7 +2371,7 @@
   <string name="text_hoard_to_go_years_months">%1$d a %2$d m</string>
   <string name="text_hoard_to_go_years_other">%d anni</string>
   <string name="text_hype_lists">Uno dei titoli in uscita più aggiunti alle liste</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">Gli utenti continuano ad aggiungerlo alle loro liste</string>
   <string name="text_hype_out_on">In uscita il %s</string>
   <string name="text_hype_series_about">In linea con il tuo solito</string>
@@ -3492,6 +3499,7 @@
   <string name="yir_2026_hours_of">ore di %s</string>
   <string name="yir_2026_hybrid">con una serie di %s</string>
   <string name="yir_2026_networks_watched">Network guardati</string>
+  <string name="yir_2026_no_plays_body">Aggiungi ciò che hai guardato nel %s alla tua cronologia e il tuo Year in Review apparirà qui.</string>
   <string name="yir_2026_peak_hour">Ora di punta</string>
   <string name="yir_2026_peak_week">Settimana più attiva</string>
   <string name="yir_2026_people_movies_and_shows">%1$s + %2$s</string>
@@ -3517,7 +3525,7 @@
   <string name="yir_2026_persona_day_one_devotee_name">Devoto del Primo Giorno</string>
   <string name="yir_2026_persona_day_one_devotee_tagline">Gli spoiler non possono prenderti.</string>
   <string name="yir_2026_persona_delayed">Ci vuole un po\' più del solito</string>
-  <string name="yir_2026_persona_delayed_body">Stiamo ancora elaborando il tuo tipo di spettatore. Ricontrolla tra poco, ti aspetterà qui.</string>
+  <string name="yir_2026_persona_delayed_body">Stiamo ancora mettendo insieme il tuo anno. Puoi lasciare questa pagina e tornare più tardi, continueremo a lavorarci.</string>
   <string name="yir_2026_persona_loyalist_basis">Tornare più e più volte sulla stessa serie e sullo stesso genere.</string>
   <string name="yir_2026_persona_loyalist_name">Il Leale</string>
   <string name="yir_2026_persona_loyalist_tagline">Un mondo, pienamente impegnato.</string>
@@ -3534,7 +3542,7 @@
   <string name="yir_2026_persona_opening_night_name">Serata di Anteprima</string>
   <string name="yir_2026_persona_opening_night_tagline">Primo in fila, check-in effettuato prima che finiscano i trailer.</string>
   <string name="yir_2026_persona_preparing">Riavvolgendo il tuo anno</string>
-  <string name="yir_2026_persona_preparing_body">Stiamo analizzando il tuo anno per trovare il tuo tipo di spettatore. Di solito ci vogliono pochi minuti e si aprirà proprio qui non appena pronto.</string>
+  <string name="yir_2026_persona_preparing_body">Stiamo mettendo insieme il tuo anno. Di solito ci vogliono pochi minuti e si aprirà proprio qui non appena pronto.</string>
   <string name="yir_2026_persona_preparing_title">Alla ricerca del tuo tipo di spettatore del %s</string>
   <string name="yir_2026_persona_scene_kicker">Tipo di spettatore</string>
   <string name="yir_2026_persona_scene_lead_close">Sfida serrata, ma sei %s.</string>
@@ -3557,7 +3565,7 @@
   <string name="yir_2026_persona_wildcard_name">Il Jolly</string>
   <string name="yir_2026_persona_wildcard_tagline">Nessuna scatola ti contiene. Questo è il punto.</string>
   <string name="yir_2026_persona_year_so_far">Vedi il tuo anno finora</string>
-  <string name="yir_2026_rarity">Solo il %1$d%% sono %2$s</string>
+  <string name="yir_2026_rarity">Solo il %1$d% sono %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Un po\' %s</string>
   <string name="yir_2026_reel_and_name_is">E %s è</string>
   <string name="yir_2026_reel_and_name_leans">E %s propende per</string>
