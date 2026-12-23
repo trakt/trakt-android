@@ -196,9 +196,7 @@ internal fun ShowsCreditsList(
                                                                 },
                                                                 maxLines = 1,
                                                                 overflow = TextOverflow.Ellipsis,
-                                                                modifier = Modifier.onClick(
-                                                                    enabled = !isSpoilerHidden,
-                                                                ) {
+                                                                modifier = Modifier.onClick {
                                                                     onEpisodesClick?.invoke(item.show, selectedFilter)
                                                                 },
                                                             )
