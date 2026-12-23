@@ -25,7 +25,7 @@ import tv.trakt.trakt.core.summary.people.model.PersonEpisodeCredit
 internal class PersonEpisodesViewModel(
     private val target: PersonEpisodesTarget,
     private val getPersonShowEpisodesUseCase: GetPersonShowEpisodesUseCase,
-    private val collectionStateProvider: CollectionStateProvider,
+    collectionStateProvider: CollectionStateProvider,
     analytics: Analytics,
 ) : ViewModel() {
     private val initialState = PersonEpisodesState()
