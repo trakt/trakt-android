@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -76,7 +77,15 @@ private fun PersonEpisodesContent(
             )
         }
 
-        if (episodes == null || (state.loading.isLoading && episodes.isEmpty())) {
+        if (state.error != null) {
+            item(key = "error") {
+                Text(
+                    text = stringResource(R.string.error_text_unexpected_error_short),
+                    style = TraktTheme.typography.paragraphSmaller,
+                    color = TraktTheme.colors.textSecondary,
+                )
+            }
+        } else if (episodes == null || (state.loading.isLoading && episodes.isEmpty())) {
             item(key = "loading") {
                 Box(
                     contentAlignment = Alignment.Center,
@@ -172,6 +181,21 @@ private fun PersonEpisodesContentPreview() {
                     ),
                 ),
                 loading = LoadingState.Done,
+            ),
+            modifier = Modifier.padding(horizontal = 24.dp),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PersonEpisodesErrorPreview() {
+    TraktThemePreview {
+        PersonEpisodesContent(
+            show = PreviewData.show1,
+            state = PersonEpisodesState(
+                loading = LoadingState.Done,
+                error = Exception(),
             ),
             modifier = Modifier.padding(horizontal = 24.dp),
         )

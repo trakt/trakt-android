@@ -3,7 +3,6 @@ package tv.trakt.trakt.core.summary.people.episodes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -30,6 +29,7 @@ internal class PersonEpisodesViewModel(
 
     private val episodesState = MutableStateFlow(initialState.episodes)
     private val loadingState = MutableStateFlow(initialState.loading)
+    private val errorState = MutableStateFlow(initialState.error)
 
     init {
         loadData()
@@ -49,7 +49,7 @@ internal class PersonEpisodesViewModel(
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
-                    episodesState.update { persistentListOf() }
+                    errorState.update { error }
                     Timber.recordError(error)
                 }
             } finally {
@@ -61,10 +61,12 @@ internal class PersonEpisodesViewModel(
     val state = combine(
         episodesState,
         loadingState,
+        errorState,
     ) { state ->
         PersonEpisodesState(
             episodes = state[0] as ImmutableList<PersonEpisodeCredit>?,
             loading = state[1] as LoadingState,
+            error = state[2] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

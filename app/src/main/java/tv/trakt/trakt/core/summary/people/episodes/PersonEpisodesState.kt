@@ -9,4 +9,5 @@ import tv.trakt.trakt.core.summary.people.model.PersonEpisodeCredit
 internal data class PersonEpisodesState(
     val episodes: ImmutableList<PersonEpisodeCredit>? = null,
     val loading: LoadingState = LoadingState.Idle,
+    val error: Exception? = null,
 )
