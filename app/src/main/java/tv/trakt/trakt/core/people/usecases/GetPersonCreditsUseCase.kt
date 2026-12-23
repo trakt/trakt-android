@@ -77,8 +77,8 @@ internal class GetPersonCreditsUseCase(
                     .map {
                         PersonCreditItem.ShowItem(
                             show = Show.fromDto(it.show),
-                            credit = entry.value.firstOrNull()?.job ?: entry.key,
-                            episodesCount = entry.value.firstOrNull()?.episodeCount ?: 0,
+                            credit = it.job,
+                            episodesCount = it.episodeCount ?: 0,
                         )
                     }
                     .sortedByDescending { it.released }
@@ -143,7 +143,7 @@ internal class GetPersonCreditsUseCase(
                     .map {
                         PersonCreditItem.MovieItem(
                             movie = Movie.fromDto(it.movie),
-                            credit = entry.value.firstOrNull()?.job ?: entry.key,
+                            credit = it.job,
                         )
                     }
                     .sortedByDescending { it.released }
