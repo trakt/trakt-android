@@ -302,6 +302,10 @@ internal class DebugAnalytics(
         Timber.d("logRecapChapter")
     }
 
+    override fun logPersonEpisodes() {
+        Timber.d("logPersonEpisodes")
+    }
+
     override fun logAwardsOpen(
         source: String,
         type: String,

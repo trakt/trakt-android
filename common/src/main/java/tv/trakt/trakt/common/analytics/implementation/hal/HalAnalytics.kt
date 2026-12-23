@@ -56,6 +56,7 @@ import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_MOVI
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_OFFLINE_QUEUED
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_OFFLINE_REPLAYED
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_PAGE_VIEW
+import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_PERSON_EPISODES
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_RECAP_CHAPTER
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_RECAP_OPEN
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_RECAP_TAB
@@ -462,6 +463,10 @@ internal class HalAnalytics(
 
     override fun logRecapChapter() {
         events.track(EVENT_RECAP_CHAPTER)
+    }
+
+    override fun logPersonEpisodes() {
+        events.track(EVENT_PERSON_EPISODES)
     }
 
     override fun logAwardsOpen(

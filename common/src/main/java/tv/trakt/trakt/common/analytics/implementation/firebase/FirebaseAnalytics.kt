@@ -143,6 +143,7 @@ internal class FirebaseAnalytics(
         const val EPISODE_SWITCH = "episode_switch"
         const val RECAP_CHAPTER = "recap_chapter"
         const val AWARDS_OPEN = "awards_open"
+        const val PERSON_EPISODES = "person_episodes"
         const val RELATED_MODE = "related_mode"
     }
 
@@ -200,6 +201,7 @@ internal class FirebaseAnalytics(
             EPISODE_TAB,
             EPISODE_SWITCH,
             AWARDS_OPEN,
+            PERSON_EPISODES,
             RELATED_MODE,
         )
     }
@@ -616,6 +618,10 @@ internal class FirebaseAnalytics(
 
     override fun logRecapChapter() {
         firebaseAnalytics.logEvent(eventName(RECAP_CHAPTER), null)
+    }
+
+    override fun logPersonEpisodes() {
+        firebaseAnalytics.logEvent(eventName(PERSON_EPISODES), null)
     }
 
     override fun logAwardsOpen(

@@ -8,4 +8,6 @@
   <string name="text_no_internet_connection">No internet connection</string>
   <string name="text_player_source_url">Source URL: %s</string>
   <string name="page_title_up_next_scrollable">Continue Watching (Scrollable)</string>
+  <string name="text_credited_as_character">as %s</string>
+  <string name="text_credited_episodes">Credited episodes</string>
 </resources>

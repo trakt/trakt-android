@@ -54,6 +54,9 @@ import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
 import tv.trakt.trakt.core.summary.people.all.views.AllPersonCreditView
+import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesSheet
+import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesTarget
+import tv.trakt.trakt.core.summary.people.helpers.showEpisodesCount
 import tv.trakt.trakt.core.summary.people.model.PersonCreditItem
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.ui.CreditsPositionFilters
@@ -80,6 +83,7 @@ internal fun AllPersonCreditsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     var contextShowSheet by remember { mutableStateOf<Show?>(null) }
+    var episodesTarget by remember { mutableStateOf<PersonEpisodesTarget?>(null) }
     var contextMovieSheet by remember { mutableStateOf<Movie?>(null) }
     var filtersSheet by remember { mutableStateOf(false) }
 
@@ -122,10 +126,24 @@ internal fun AllPersonCreditsScreen(
         },
     )
 
+    PersonEpisodesSheet(
+        target = episodesTarget,
+        onDismiss = { episodesTarget = null },
+    )
+
     ShowContextSheet(
         onListClick = onNavigateToList,
         shareSource = "credits-menu",
         show = contextShowSheet,
+        onListEpisodesClick = { show ->
+            state.person?.let {
+                episodesTarget = PersonEpisodesTarget(
+                    personId = it.ids.trakt,
+                    show = show,
+                    episodesCount = state.items.showEpisodesCount(show.ids.trakt),
+                )
+            }
+        },
         onDismiss = { contextShowSheet = null },
     )
 
