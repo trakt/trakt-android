@@ -40,14 +40,14 @@ internal fun PersonEpisodesSheet(
             onDismiss = onDismiss,
         ) {
             PersonEpisodesView(
-                show = target.show,
+                target = target,
                 viewModel = koinViewModel(
                     key = viewModelKey,
                     parameters = { parametersOf(target) },
                 ),
                 modifier = Modifier
                     .height(sheetHeight)
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = 16.dp)
                     .padding(top = 8.dp),
             )
         }

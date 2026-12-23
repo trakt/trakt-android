@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
+import tv.trakt.trakt.common.core.user.CollectionStateProvider
+import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -23,6 +25,7 @@ import tv.trakt.trakt.core.summary.people.model.PersonEpisodeCredit
 internal class PersonEpisodesViewModel(
     private val target: PersonEpisodesTarget,
     private val getPersonShowEpisodesUseCase: GetPersonShowEpisodesUseCase,
+    private val collectionStateProvider: CollectionStateProvider,
     analytics: Analytics,
 ) : ViewModel() {
     private val initialState = PersonEpisodesState()
@@ -33,6 +36,7 @@ internal class PersonEpisodesViewModel(
 
     init {
         loadData()
+        collectionStateProvider.launchIn(viewModelScope)
         analytics.logPersonEpisodes()
     }
 
@@ -62,11 +66,13 @@ internal class PersonEpisodesViewModel(
         episodesState,
         loadingState,
         errorState,
+        collectionStateProvider.stateFlow,
     ) { state ->
         PersonEpisodesState(
             episodes = state[0] as ImmutableList<PersonEpisodeCredit>?,
             loading = state[1] as LoadingState,
             error = state[2] as Exception?,
+            collection = state[3] as UserCollectionState,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -389,21 +389,6 @@ private fun ShowActionButtons(
                 },
         )
 
-        onListEpisodesClick?.let {
-            GhostButton(
-                enabled = !isLoadingOrDone,
-                text = stringResource(R.string.button_text_list_episodes),
-                onClick = it,
-                iconSize = 22.dp,
-                iconSpace = 16.dp,
-                icon = painterResource(R.drawable.ic_format_bullet_list),
-                modifier = Modifier
-                    .graphicsLayer {
-                        translationX = -6.dp.toPx()
-                    },
-            )
-        }
-
         onMixtapeClick?.let {
             GhostButton(
                 enabled = !isLoadingOrDone,
@@ -412,6 +397,21 @@ private fun ShowActionButtons(
                 iconSize = 22.dp,
                 iconSpace = 16.dp,
                 icon = painterResource(R.drawable.ic_mixtape),
+                modifier = Modifier
+                    .graphicsLayer {
+                        translationX = -6.dp.toPx()
+                    },
+            )
+        }
+
+        onListEpisodesClick?.let {
+            GhostButton(
+                enabled = !isLoadingOrDone,
+                text = stringResource(R.string.text_credited_episodes),
+                onClick = it,
+                iconSize = 22.dp,
+                iconSpace = 16.dp,
+                icon = painterResource(R.drawable.ic_person_list),
                 modifier = Modifier
                     .graphicsLayer {
                         translationX = -6.dp.toPx()
@@ -458,6 +458,8 @@ private fun Preview() {
                 shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
                 showWatched = true,
                 showRecommended = true,
+                onMixtapeClick = {},
+                onListEpisodesClick = {},
             )
         }
     }

@@ -18,6 +18,7 @@ internal val personDetailsModule = module {
         PersonEpisodesViewModel(
             target = target,
             getPersonShowEpisodesUseCase = get(),
+            collectionStateProvider = get(),
             analytics = get(),
         )
     }

@@ -97,6 +97,7 @@ import tv.trakt.trakt.core.summary.awards.ui.personAwardsBadgeLabel
 import tv.trakt.trakt.core.summary.people.all.AllPersonCreditsDestination
 import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesSheet
 import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesTarget
+import tv.trakt.trakt.core.summary.people.helpers.showEpisodesCount
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
 import tv.trakt.trakt.core.summary.people.ui.HistoryCreditsList
@@ -184,7 +185,13 @@ internal fun PersonDetailsScreen(
         },
         onShowEpisodesClick = { show, position ->
             state.personDetails?.let {
-                episodesTarget = PersonEpisodesTarget(it.ids.trakt, show, position)
+                episodesTarget = PersonEpisodesTarget(
+                    personId = it.ids.trakt,
+                    show = show,
+                    position = position,
+                    episodesCount = state.personShowCredits?.get(position)
+                        ?.showEpisodesCount(show.ids.trakt),
+                )
             }
         },
         onMovieLongClick = {
@@ -217,7 +224,12 @@ internal fun PersonDetailsScreen(
         show = contextShowSheet,
         onListEpisodesClick = { show ->
             state.personDetails?.let {
-                episodesTarget = PersonEpisodesTarget(it.ids.trakt, show)
+                episodesTarget = PersonEpisodesTarget(
+                    personId = it.ids.trakt,
+                    show = show,
+                    episodesCount = state.personShowCredits?.values?.flatten()
+                        ?.showEpisodesCount(show.ids.trakt),
+                )
             }
         },
         onDismiss = {

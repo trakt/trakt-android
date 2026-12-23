@@ -190,10 +190,7 @@ internal fun ShowsCreditsList(
                                                             Text(
                                                                 text = episodesCount,
                                                                 style = TraktTheme.typography.cardTitle,
-                                                                color = when (onEpisodesClick) {
-                                                                    null -> TraktTheme.colors.textPrimary
-                                                                    else -> TraktTheme.colors.accent
-                                                                },
+                                                                color = TraktTheme.colors.textPrimary,
                                                                 maxLines = 1,
                                                                 overflow = TextOverflow.Ellipsis,
                                                                 modifier = Modifier.onClick {

@@ -56,6 +56,7 @@ import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
 import tv.trakt.trakt.core.summary.people.all.views.AllPersonCreditView
 import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesSheet
 import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesTarget
+import tv.trakt.trakt.core.summary.people.helpers.showEpisodesCount
 import tv.trakt.trakt.core.summary.people.model.PersonCreditItem
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.ui.CreditsPositionFilters
@@ -136,7 +137,11 @@ internal fun AllPersonCreditsScreen(
         show = contextShowSheet,
         onListEpisodesClick = { show ->
             state.person?.let {
-                episodesTarget = PersonEpisodesTarget(it.ids.trakt, show)
+                episodesTarget = PersonEpisodesTarget(
+                    personId = it.ids.trakt,
+                    show = show,
+                    episodesCount = state.items.showEpisodesCount(show.ids.trakt),
+                )
             }
         },
         onDismiss = { contextShowSheet = null },

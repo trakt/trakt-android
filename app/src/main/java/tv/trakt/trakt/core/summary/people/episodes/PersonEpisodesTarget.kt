@@ -9,4 +9,5 @@ internal data class PersonEpisodesTarget(
     val personId: TraktId,
     val show: Show,
     val position: String? = null,
+    val episodesCount: Int? = null,
 )
