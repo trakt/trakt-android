@@ -9,6 +9,8 @@ import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.sync.model.ProgressItem
 import tv.trakt.trakt.common.data.local.UserProgressLocalSource
 import tv.trakt.trakt.common.data.remote.UserRemoteSource
+import tv.trakt.trakt.common.data.remote.WATCHED_MOVIES_LIMIT
+import tv.trakt.trakt.common.helpers.extensions.isValidTraktDate
 import tv.trakt.trakt.common.helpers.extensions.toInstant
 import tv.trakt.trakt.common.model.Ids
 import tv.trakt.trakt.common.model.MovieProgress
@@ -48,7 +50,7 @@ class LoadUserProgressUseCase(
         var page = 1
 
         while (true) {
-            val pageResponse = remoteSource.getWatchedMovies(Pagination(page = page, limit = 1000))
+            val pageResponse = remoteSource.getWatchedMovies(Pagination(page = page, limit = WATCHED_MOVIES_LIMIT))
             if (pageResponse.isEmpty()) {
                 break
             }
@@ -57,23 +59,21 @@ class LoadUserProgressUseCase(
         }
 
         val response = progress
-            .map { (movieId, plays) ->
+            .mapNotNull { (movieId, plays) ->
                 val allPlays = plays
-                    .filter {
-                        // Filter out invalid dates like "0000-00-00T00:00:00Z"
-                        // (leftovers from older bugged Trakt users)
-                        !it.startsWith("0000")
-                    }
+                    .filter { it.isValidTraktDate() }
+                    .map { it.toInstant() }
+                val lastWatchedAt = allPlays.maxOrNull() ?: return@mapNotNull null
 
                 ProgressItem.MovieItem(
-                    plays = allPlays.map { it.toInstant() }.toImmutableList(),
+                    plays = allPlays.toImmutableList(),
                     movie = MovieProgress(
                         Ids(
                             trakt = movieId.toInt().toTraktId(),
                             slug = "".toSlugId(),
                         ),
                     ),
-                    lastWatchedAt = allPlays.maxOf { it.toInstant() },
+                    lastWatchedAt = lastWatchedAt,
                 )
             }
 

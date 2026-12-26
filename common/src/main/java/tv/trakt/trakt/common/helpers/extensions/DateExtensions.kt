@@ -197,6 +197,11 @@ fun LocalDate.isTodayOrBefore(): Boolean {
 
 // Strings functions
 
+// Older accounts may contain plays dated "0000-00-00T00:00:00Z", which cannot be parsed.
+fun String.isValidTraktDate(): Boolean {
+    return !startsWith("0000")
+}
+
 fun String.toInstant(): Instant {
     return Instant.parse(this)
 }
