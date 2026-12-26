@@ -102,21 +102,27 @@ class LoadUserProgressUseCase(
         }
 
         val response = progress
-            .map { entry ->
+            .mapNotNull { entry ->
                 val showId = entry.key.toInt().toTraktId()
-                val seasons = entry.value.map { seasonKey ->
+                val seasons = entry.value.mapNotNull { seasonKey ->
                     val (seasonId, seasonNumber) = seasonKey.key.split("|")
 
-                    val episodes = seasonKey.value.map { episodeKey ->
+                    val episodes = seasonKey.value.mapNotNull { episodeKey ->
                         val episodePlays = episodeKey.value
+                            .filter { it.isValidTraktDate() }
+                            .map { it.toInstant() }
+                        val lastWatchedAt = episodePlays.maxOrNull() ?: return@mapNotNull null
+
                         ProgressItem.ShowItem.Episode(
                             id = episodeKey.key.toInt().toTraktId(),
-                            plays = episodeKey.value.map { it.toInstant() }.toImmutableList(),
-                            playsDistinct = if (episodePlays.isEmpty()) 0 else 1,
+                            plays = episodePlays.toImmutableList(),
+                            playsDistinct = 1,
                             special = seasonNumber == "0",
-                            lastWatchedAt = episodePlays.maxOf { it.toInstant() },
+                            lastWatchedAt = lastWatchedAt,
                         )
                     }
+
+                    if (episodes.isEmpty()) return@mapNotNull null
 
                     ProgressItem.ShowItem.Season(
                         id = seasonId.toInt().toTraktId(),
@@ -124,6 +130,8 @@ class LoadUserProgressUseCase(
                         episodes = episodes.toImmutableList(),
                     )
                 }
+
+                if (seasons.isEmpty()) return@mapNotNull null
 
                 ProgressItem.ShowItem(
                     showId = showId,
