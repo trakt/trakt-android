@@ -8,8 +8,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
@@ -85,6 +90,7 @@ internal fun TodayFriendFooter(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+            var isLabelWrapped by remember { mutableStateOf(false) }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = spacedBy(4.dp),
@@ -95,8 +101,11 @@ internal fun TodayFriendFooter(
                         fontSize = 14.sp,
                     ),
                     color = TraktTheme.colors.textPrimary,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
+                    onTextLayout = {
+                        isLabelWrapped = it.lineCount > 1
+                    },
                     modifier = Modifier.weight(1F, fill = false),
                 )
 
@@ -106,6 +115,7 @@ internal fun TodayFriendFooter(
                             text = "•",
                             style = TraktTheme.typography.cardTitle,
                             color = TraktTheme.colors.textSecondary,
+                            modifier = Modifier.alpha(if (isLabelWrapped) 0F else 1F),
                         )
                     }
                     TodayInlineRating(rating10 = it.toFloat())
@@ -413,6 +423,32 @@ private fun MilestonePreview() {
             action = previewAction(
                 target = Target.EpisodeTarget(PreviewData.show1, PreviewData.episode1),
                 episodeCount = 8,
+                milestone = TodayMilestone(TodayMilestone.Type.SeasonEnd, season = 2),
+            ),
+        )
+    }
+}
+
+@Preview(
+    showBackground = true,
+    backgroundColor = 0xFF131517,
+    widthDp = 350,
+)
+@Composable
+private fun LongLabelMilestonePreview() {
+    PreviewColumn {
+        TodayFriendFooter(
+            action = previewAction(
+                target = Target.EpisodeTarget(PreviewData.show1, PreviewData.episode1),
+                episodeCount = 1,
+                watchRating = 8,
+                milestone = TodayMilestone(TodayMilestone.Type.SeasonEnd, season = 2),
+            ),
+        )
+        TodayFriendFooter(
+            action = previewAction(
+                target = Target.EpisodeTarget(PreviewData.show1, PreviewData.episode1),
+                detail = previewComment,
                 milestone = TodayMilestone(TodayMilestone.Type.SeasonEnd, season = 2),
             ),
         )
