@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.PointMode
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -41,10 +42,11 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.ui.theme.colors.Shade930
 import tv.trakt.trakt.helpers.extensions.rememberAnimationsDisabled
+import tv.trakt.trakt.ui.theme.TraktTheme
 import kotlin.math.ceil
 import tv.trakt.trakt.R as AppR
 
-private val BackgroundTop = Color(0xFF1C1730)
+private const val BACKGROUND_ACCENT_TINT = 0.15F
 private val BackgroundBottom = Shade930
 private val PosterShape = RoundedCornerShape(12.dp)
 private val DotColor = Color.White.copy(alpha = 0.07F)
@@ -74,9 +76,12 @@ private val BottomRibbon = persistentListOf(
     Poster(AppR.drawable.yir_comfort_rewatcher, rotation = -2F),
 )
 
-internal fun Modifier.yearInReviewBackground(): Modifier =
-    background(Brush.verticalGradient(listOf(BackgroundTop, BackgroundBottom)))
+@Composable
+internal fun Modifier.yearInReviewBackground(): Modifier {
+    val top = lerp(BackgroundBottom, TraktTheme.colors.accent, BACKGROUND_ACCENT_TINT)
+    return background(Brush.verticalGradient(listOf(top, BackgroundBottom)))
         .dotGrid()
+}
 
 private fun Modifier.dotGrid(): Modifier =
     drawWithCache {

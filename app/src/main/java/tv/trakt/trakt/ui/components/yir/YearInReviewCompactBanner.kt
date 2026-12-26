@@ -1,5 +1,6 @@
 package tv.trakt.trakt.ui.components.yir
 
+import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -20,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.toUpperCase
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,6 +31,7 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
+import tv.trakt.trakt.ui.theme.model.SeasonalTheme
 
 private const val FADE_WIDTH = 0.5F
 private const val FADE_SLOPE = 0.33F
@@ -108,5 +111,39 @@ private fun Preview() {
                 .padding(16.dp)
                 .fillMaxWidth(),
         )
+    }
+}
+
+@Preview(widthDp = 400)
+@Composable
+private fun SeasonalPreview() {
+    Column(
+        verticalArrangement = spacedBy(16.dp),
+        modifier = Modifier.padding(16.dp),
+    ) {
+        SeasonalTheme.entries.forEach { season ->
+            TraktTheme(colors = season.darkColors) {
+                YearInReviewCompactBanner(
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
+@Preview(widthDp = 400)
+@Composable
+private fun SeasonalLightPreview() {
+    Column(
+        verticalArrangement = spacedBy(16.dp),
+        modifier = Modifier.padding(16.dp),
+    ) {
+        SeasonalTheme.entries.forEach { season ->
+            TraktTheme(colors = season.lightColors) {
+                YearInReviewCompactBanner(
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
     }
 }
