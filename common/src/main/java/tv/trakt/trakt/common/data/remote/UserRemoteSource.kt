@@ -35,6 +35,10 @@ import tv.trakt.trakt.common.networking.api.v3.model.V3UserMatchResponse
 import tv.trakt.trakt.common.networking.helpers.CacheMarkerProvider
 import java.time.YearMonth
 
+// Order is not guaranteed to be stable between pages, so smaller pages can repeat some movies and
+// skip others. The limit is high enough to fit nearly every history in a single page.
+internal const val WATCHED_MOVIES_LIMIT = 10_000
+
 class UserRemoteSource(
     private val usersApi: UsersApi,
     private val v3UserApi: V3UserApi,

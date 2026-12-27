@@ -4,6 +4,7 @@ import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.app.core.sync.data.local.shows.ShowsSyncLocalSource
 import tv.trakt.trakt.common.data.remote.ShowsSyncRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.asyncMap
+import tv.trakt.trakt.common.helpers.extensions.orTraktUnknownDate
 import tv.trakt.trakt.common.helpers.extensions.toZonedDateTime
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
@@ -20,19 +21,24 @@ internal class GetCollectionUseCase(
         if (localWatched == null) {
             val remoteWatched = remoteSource
                 .getWatched()
-                .map { entry ->
+                .mapNotNull { entry ->
                     val showId = entry.key.toInt().toTraktId()
 
-                    val seasons = entry.value.map { seasonKey ->
-                        val episodes = seasonKey.value.map { episodeKey ->
+                    val seasons = entry.value.mapNotNull { seasonKey ->
+                        val episodes = seasonKey.value.mapNotNull { episodeKey ->
                             val episodePlays = episodeKey.value
+                                .map { it.orTraktUnknownDate().toZonedDateTime() }
+                            val lastWatchedAt = episodePlays.maxOrNull() ?: return@mapNotNull null
+
                             WatchedShow.Episode(
                                 id = episodeKey.key.toInt().toTraktId(),
                                 plays = episodePlays.size,
-                                playsDistinct = if (episodePlays.isEmpty()) 0 else 1,
-                                lastWatchedAt = episodePlays.maxOf { it.toZonedDateTime() },
+                                playsDistinct = 1,
+                                lastWatchedAt = lastWatchedAt,
                             )
                         }
+
+                        if (episodes.isEmpty()) return@mapNotNull null
 
                         val (seasonId, seasonNumber) = seasonKey.key.split("|")
                         WatchedShow.Season(
@@ -41,6 +47,8 @@ internal class GetCollectionUseCase(
                             episodes = episodes.toImmutableList(),
                         )
                     }
+
+                    if (seasons.isEmpty()) return@mapNotNull null
 
                     WatchedShow(
                         showId = showId,
