@@ -23,6 +23,8 @@ import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
 
+private const val TRAKT_UNKNOWN_DATE = "1970-01-01T00:00:00Z"
+
 @Composable
 fun rememberAppLocale(): Locale {
     val configuration = LocalConfiguration.current
@@ -198,8 +200,9 @@ fun LocalDate.isTodayOrBefore(): Boolean {
 // Strings functions
 
 // Older accounts may contain plays dated "0000-00-00T00:00:00Z", which cannot be parsed.
-fun String.isValidTraktDate(): Boolean {
-    return !startsWith("0000")
+// They are real plays, so they get the date Trakt uses for an unknown watch date.
+fun String.orTraktUnknownDate(): String {
+    return if (startsWith("0000")) TRAKT_UNKNOWN_DATE else this
 }
 
 fun String.toInstant(): Instant {

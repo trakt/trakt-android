@@ -10,7 +10,7 @@ import tv.trakt.trakt.common.core.sync.model.ProgressItem
 import tv.trakt.trakt.common.data.local.UserProgressLocalSource
 import tv.trakt.trakt.common.data.remote.UserRemoteSource
 import tv.trakt.trakt.common.data.remote.WATCHED_MOVIES_LIMIT
-import tv.trakt.trakt.common.helpers.extensions.isValidTraktDate
+import tv.trakt.trakt.common.helpers.extensions.orTraktUnknownDate
 import tv.trakt.trakt.common.helpers.extensions.toInstant
 import tv.trakt.trakt.common.model.Ids
 import tv.trakt.trakt.common.model.MovieProgress
@@ -59,10 +59,9 @@ class LoadUserProgressUseCase(
         }
 
         val response = progress
-            .mapNotNull { (movieId, plays) ->
+            .mapNotNull { [movieId, plays] ->
                 val allPlays = plays
-                    .filter { it.isValidTraktDate() }
-                    .map { it.toInstant() }
+                    .map { it.orTraktUnknownDate().toInstant() }
                 val lastWatchedAt = allPlays.maxOrNull() ?: return@mapNotNull null
 
                 ProgressItem.MovieItem(
@@ -105,12 +104,11 @@ class LoadUserProgressUseCase(
             .mapNotNull { entry ->
                 val showId = entry.key.toInt().toTraktId()
                 val seasons = entry.value.mapNotNull { seasonKey ->
-                    val (seasonId, seasonNumber) = seasonKey.key.split("|")
+                    val [seasonId, seasonNumber] = seasonKey.key.split("|")
 
                     val episodes = seasonKey.value.mapNotNull { episodeKey ->
                         val episodePlays = episodeKey.value
-                            .filter { it.isValidTraktDate() }
-                            .map { it.toInstant() }
+                            .map { it.orTraktUnknownDate().toInstant() }
                         val lastWatchedAt = episodePlays.maxOrNull() ?: return@mapNotNull null
 
                         ProgressItem.ShowItem.Episode(

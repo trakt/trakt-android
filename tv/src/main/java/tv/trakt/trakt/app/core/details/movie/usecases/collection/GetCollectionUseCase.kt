@@ -3,7 +3,7 @@ package tv.trakt.trakt.app.core.details.movie.usecases.collection
 import tv.trakt.trakt.app.core.sync.data.local.movies.MoviesSyncLocalSource
 import tv.trakt.trakt.common.data.remote.MoviesSyncRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.asyncMap
-import tv.trakt.trakt.common.helpers.extensions.isValidTraktDate
+import tv.trakt.trakt.common.helpers.extensions.orTraktUnknownDate
 import tv.trakt.trakt.common.helpers.extensions.toZonedDateTime
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.sorting.Sorting
@@ -24,8 +24,7 @@ internal class GetCollectionUseCase(
                 .getWatched()
                 .mapNotNull { (movieId, plays) ->
                     val allPlays = plays
-                        .filter { it.isValidTraktDate() }
-                        .map { it.toZonedDateTime() }
+                        .map { it.orTraktUnknownDate().toZonedDateTime() }
                     val lastWatchedAt = allPlays.maxOrNull() ?: return@mapNotNull null
 
                     WatchedMovie(

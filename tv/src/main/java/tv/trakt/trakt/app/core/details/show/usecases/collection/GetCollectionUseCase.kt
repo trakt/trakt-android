@@ -4,7 +4,7 @@ import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.app.core.sync.data.local.shows.ShowsSyncLocalSource
 import tv.trakt.trakt.common.data.remote.ShowsSyncRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.asyncMap
-import tv.trakt.trakt.common.helpers.extensions.isValidTraktDate
+import tv.trakt.trakt.common.helpers.extensions.orTraktUnknownDate
 import tv.trakt.trakt.common.helpers.extensions.toZonedDateTime
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
@@ -27,8 +27,7 @@ internal class GetCollectionUseCase(
                     val seasons = entry.value.mapNotNull { seasonKey ->
                         val episodes = seasonKey.value.mapNotNull { episodeKey ->
                             val episodePlays = episodeKey.value
-                                .filter { it.isValidTraktDate() }
-                                .map { it.toZonedDateTime() }
+                                .map { it.orTraktUnknownDate().toZonedDateTime() }
                             val lastWatchedAt = episodePlays.maxOrNull() ?: return@mapNotNull null
 
                             WatchedShow.Episode(
