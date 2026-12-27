@@ -199,7 +199,9 @@ internal class MediaHistoryViewModel(
 
                     val merged = currentItems.toMutableMap()
                     newItems.forEach { (date, list) ->
-                        merged[date] = ((merged[date] ?: emptyList()) + list).toImmutableList()
+                        merged[date] = ((merged[date] ?: emptyList()) + list)
+                            .distinctBy { it.id }
+                            .toImmutableList()
                     }
                     merged.toImmutableMap()
                 }
