@@ -49,6 +49,7 @@ private val MULTILINE_SPOILER = Regex(
     options = setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL),
 )
 private val LINE_BREAK = Regex("\\s*\\n\\s*")
+private val REPEATED_BLANK_LINES = Regex("\\n(?:[^\\S\\n]*\\n){2,}")
 
 private const val INLINE_PATTERN =
     "\\\\(?<esc>[\\\\`*_~\\[\\]()#>+.!-])" +
@@ -95,7 +96,7 @@ fun String.toMarkdownText(
     )
     val source = if (spoilers == null) this else replace(MULTILINE_SPOILER) { it.value.replace(LINE_BREAK, " ") }
     return buildAnnotatedString {
-        source.lines().forEachIndexed { index, line ->
+        source.replace(REPEATED_BLANK_LINES, "\n\n").lines().forEachIndexed { index, line ->
             if (index > 0) append('\n')
             appendBlock(line.trimEnd(), style)
         }
