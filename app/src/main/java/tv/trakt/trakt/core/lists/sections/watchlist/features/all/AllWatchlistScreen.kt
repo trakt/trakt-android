@@ -72,12 +72,12 @@ import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.lists.SmartListFilters
 import tv.trakt.trakt.common.model.lists.SmartListSource
-import tv.trakt.trakt.common.model.sorting.SortType
 import tv.trakt.trakt.common.model.sorting.SortType.Added
 import tv.trakt.trakt.common.model.sorting.SortType.Released
 import tv.trakt.trakt.common.model.sorting.SortType.Title
 import tv.trakt.trakt.common.model.sorting.Sorting
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
+import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.lists.sections.watchlist.features.all.sharedby.WatchlistSharedBySheet
@@ -94,7 +94,7 @@ import tv.trakt.trakt.ui.components.dateselection.DateSelectionSheet
 import tv.trakt.trakt.ui.components.lists.ListItemCount
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.components.sorting.SortingSplitButton
-import tv.trakt.trakt.ui.components.sorting.sheets.SortSelectionSheet
+import tv.trakt.trakt.ui.components.sorting.sheets.ForYouSortSelectionSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
@@ -106,6 +106,7 @@ internal fun AllWatchlistScreen(
     onMovieClick: (TraktId) -> Unit,
     onListClick: (CustomList) -> Unit,
     onReorderClick: () -> Unit,
+    onVipClick: (VipUpsellSource) -> Unit,
     onCreateSmartListClick: (SmartListFilters) -> Unit,
     onUserClick: (User) -> Unit,
 ) {
@@ -252,18 +253,11 @@ internal fun AllWatchlistScreen(
         },
     )
 
-    SortSelectionSheet(
+    ForYouSortSelectionSheet(
         active = sortSheet != null,
         selectedSorting = sortSheet,
-        typeOptions = remember(state.user?.isAnyVip) {
-            if (state.user?.isAnyVip == true) {
-                (SortType.Standard + SortType.ForYou).toImmutableList()
-            } else {
-                SortType.Standard
-            }
-        },
-        descriptionsVisible = true,
         onResult = viewModel::setSorting,
+        onVipClick = { onVipClick(VipUpsellSource.ForYouSort) },
         onDismiss = {
             sortSheet = null
         },

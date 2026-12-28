@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
@@ -44,14 +45,17 @@ import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.model.sorting.SortType.ForYou
 import tv.trakt.trakt.common.model.sorting.Sorting
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
+import tv.trakt.trakt.core.profile.sections.favorites.usecases.GetForYouFavoritesUseCase
 import tv.trakt.trakt.helpers.navigation.MediaNavigationDelegate
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(FlowPreview::class)
 internal class AllFavoritesViewModel(
     private val loadFavoritesUseCase: LoadUserFavoritesUseCase,
+    private val getForYouFavoritesUseCase: GetForYouFavoritesUseCase,
     private val loadRatingsUseCase: LoadUserRatingsUseCase,
     private val dataChanges: DataChanges,
     private val sessionManager: SessionManager,
@@ -115,6 +119,22 @@ internal class AllFavoritesViewModel(
 
                 val (showsRatings, moviesRatings) = loadRatingsUseCase.loadAllIfNeeded()
 
+                if (sorting.type == ForYou) {
+                    if (!ignoreErrors) {
+                        loadingState.update { Loading }
+                    }
+                    itemsState.update {
+                        getForYouFavoritesUseCase.getFavorites(mode = filter)
+                            .map {
+                                when (it) {
+                                    is ShowItem -> it.copy(userRating = showsRatings[it.id])
+                                    is MovieItem -> it.copy(userRating = moviesRatings[it.id])
+                                }
+                            }.toImmutableList()
+                    }
+                    return@launch
+                }
+
                 val localItems = when (filter) {
                     Media -> loadFavoritesUseCase.loadLocalAll()
                     Shows -> loadFavoritesUseCase.loadLocalShows()
@@ -158,7 +178,9 @@ internal class AllFavoritesViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingState.update { Done }
+                if (isActive) {
+                    loadingState.update { Done }
+                }
             }
         }
     }

@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.profile.sections.favorites.all.AllFavoritesScreen
 
 @Serializable
@@ -16,6 +17,7 @@ internal data class AllFavoritesDestination(
 internal fun NavGraphBuilder.allFavoritesScreen(
     onNavigateToShow: (TraktId) -> Unit,
     onNavigateToMovie: (TraktId) -> Unit,
+    onNavigateToVip: (VipUpsellSource) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
     composable<AllFavoritesDestination> {
@@ -23,6 +25,7 @@ internal fun NavGraphBuilder.allFavoritesScreen(
             viewModel = koinViewModel(),
             onShowClick = onNavigateToShow,
             onMovieClick = onNavigateToMovie,
+            onVipClick = onNavigateToVip,
             onNavigateBack = onNavigateBack,
         )
     }

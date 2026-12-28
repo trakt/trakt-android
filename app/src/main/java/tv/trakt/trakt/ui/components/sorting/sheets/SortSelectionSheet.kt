@@ -17,10 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
+import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.model.sorting.SortOption
 import tv.trakt.trakt.common.model.sorting.SortOrder
 import tv.trakt.trakt.common.model.sorting.SortType
 import tv.trakt.trakt.common.model.sorting.Sorting
+import tv.trakt.trakt.ui.components.LocalSheetDismiss
 import tv.trakt.trakt.ui.components.TraktBottomSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -61,8 +63,11 @@ internal fun <T : SortOption> SortSelectionSheet(
     selectedType: T?,
     selectedOrder: SortOrder?,
     typeOptions: ImmutableList<T>,
+    lockedOptions: ImmutableList<T> = EmptyImmutableList,
     descriptionsVisible: Boolean = false,
     onResult: (type: T, order: SortOrder) -> Unit,
+    onLockedClick: () -> Unit = {},
+    onLockedSeen: () -> Unit = {},
     onDismiss: () -> Unit,
 ) {
     var currentType by remember(selectedType) {
@@ -84,10 +89,13 @@ internal fun <T : SortOption> SortSelectionSheet(
                 onDismiss()
             },
         ) {
+            val dismissSheet = LocalSheetDismiss.current
+
             SortSelectionView(
                 selectedType = currentType,
                 selectedOrder = currentOrder,
                 typeOptions = typeOptions,
+                lockedOptions = lockedOptions,
                 descriptionsVisible = descriptionsVisible,
                 onSortClick = { type ->
                     if (currentType != null) {
@@ -99,6 +107,8 @@ internal fun <T : SortOption> SortSelectionSheet(
                         currentOrder = order
                     }
                 },
+                onLockedClick = { dismissSheet(onLockedClick) },
+                onLockedSeen = onLockedSeen,
                 modifier = Modifier
                     .padding(bottom = 24.dp)
                     .padding(horizontal = 24.dp),

@@ -15,6 +15,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.lists.SmartList
 import tv.trakt.trakt.common.model.toTraktId
+import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.lists.features.details.ListDetailsScreen
 
 @Serializable
@@ -45,6 +46,7 @@ internal fun NavGraphBuilder.listDetailsScreen(
     onNavigateToConvertSmartList: (CustomList) -> Unit,
     onNavigateToCreateSmartList: () -> Unit,
     onNavigateToSmartListRedirect: (SmartList) -> Unit,
+    onNavigateToVip: (VipUpsellSource) -> Unit,
     onNavigateToList: (CustomList) -> Unit,
 ) {
     composable<ListsDetailsDestination> {
@@ -59,6 +61,7 @@ internal fun NavGraphBuilder.listDetailsScreen(
             onConvertToSmartListClick = onNavigateToConvertSmartList,
             onCreateSmartListClick = onNavigateToCreateSmartList,
             onSmartListRedirect = onNavigateToSmartListRedirect,
+            onVipClick = onNavigateToVip,
             onListClick = onNavigateToList,
         )
     }
