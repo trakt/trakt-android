@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="input_placeholder_people_search">Search friends and cast</string>
+  <string name="text_no_matching_people">No matching friends or cast</string>
   <string name="tag_text_user_tier_elite">Elite</string>
   <string name="tag_text_user_tier_legend">Legend</string>
   <string name="tag_text_user_tier_pro">Pro</string>

@@ -408,20 +408,27 @@ private class CompositeComments(
     override fun logCommentAdd(
         mediaType: String,
         content: Analytics.CommentContent,
+        hasUserTag: Boolean,
     ) {
-        targets.forEach { it.logCommentAdd(mediaType, content) }
+        targets.forEach { it.logCommentAdd(mediaType, content, hasUserTag) }
     }
 
     override fun logCommentRemove() {
         targets.forEach { it.logCommentRemove() }
     }
 
-    override fun logReplyAdd(content: Analytics.CommentContent) {
-        targets.forEach { it.logReplyAdd(content) }
+    override fun logReplyAdd(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
+        targets.forEach { it.logReplyAdd(content, hasUserTag) }
     }
 
-    override fun logCommentEdit(content: Analytics.CommentContent) {
-        targets.forEach { it.logCommentEdit(content) }
+    override fun logCommentEdit(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
+        targets.forEach { it.logCommentEdit(content, hasUserTag) }
     }
 
     override fun logReplyRemove() {

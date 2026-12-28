@@ -20,6 +20,7 @@ import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.CommentGif
 import tv.trakt.trakt.core.comments.helpers.commentAnalyticsContent
+import tv.trakt.trakt.core.comments.helpers.hasUserTag
 import tv.trakt.trakt.core.comments.model.CommentMention
 import tv.trakt.trakt.core.comments.model.MentionSource
 import tv.trakt.trakt.core.comments.usecases.EditCommentUseCase
@@ -47,11 +48,10 @@ internal class EditCommentViewModel(
     }
 
     private fun loadMentions() {
-        val source = mentionSource ?: return
         viewModelScope.launch {
             try {
                 mentionsState.update {
-                    getCommentMentionsUseCase.getMentions(source)
+                    getCommentMentionsUseCase.getMentions(mentionSource)
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -82,6 +82,7 @@ internal class EditCommentViewModel(
                 }
                 analytics.comments.logCommentEdit(
                     content = commentAnalyticsContent(text, gif),
+                    hasUserTag = hasUserTag(text),
                 )
             } catch (error: Exception) {
                 error.rethrowCancellation {

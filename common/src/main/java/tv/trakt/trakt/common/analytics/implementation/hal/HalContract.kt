@@ -118,6 +118,7 @@ internal object HalContract {
     const val DIM_MODE = "mode"
     const val DIM_FEATURE = "feature"
     const val DIM_TYPE = "type"
+    const val DIM_MENTIONS = "mentions"
     const val DIM_OUTCOME = "outcome"
     const val DIM_ACTION = "action"
     const val DIM_PLAN = "plan"

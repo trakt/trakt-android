@@ -811,6 +811,7 @@ internal class FirebaseAnalyticsComments(
     override fun logCommentAdd(
         mediaType: String,
         content: Analytics.CommentContent,
+        hasUserTag: Boolean,
     ) {
         firebase.logEvent(eventName(COMMENTS_ADD)) {
             param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
@@ -818,13 +819,19 @@ internal class FirebaseAnalyticsComments(
         }
     }
 
-    override fun logReplyAdd(content: Analytics.CommentContent) {
+    override fun logReplyAdd(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
         firebase.logEvent(eventName(COMMENTS_ADD)) {
             param(PARAMETER_CONTENT, content.parameterValue())
         }
     }
 
-    override fun logCommentEdit(content: Analytics.CommentContent) {
+    override fun logCommentEdit(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
         firebase.logEvent(eventName(COMMENTS_EDIT)) {
             param(PARAMETER_CONTENT, content.parameterValue())
         }

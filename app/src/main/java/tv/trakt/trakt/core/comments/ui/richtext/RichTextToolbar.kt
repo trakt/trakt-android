@@ -184,7 +184,7 @@ private fun MentionPicker(
     ) {
         InputField(
             state = searchState,
-            placeholder = stringResource(R.string.input_placeholder_mention_search),
+            placeholder = stringResource(R.string.input_placeholder_people_search),
             height = 40.dp,
             modifier = Modifier
                 .weight(1F)
@@ -200,7 +200,7 @@ private fun MentionPicker(
 
     if (matches.isEmpty()) {
         Text(
-            text = stringResource(R.string.text_no_matching_cast),
+            text = stringResource(R.string.text_no_matching_people),
             color = TraktTheme.colors.textSecondary,
             style = TraktTheme.typography.meta,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
