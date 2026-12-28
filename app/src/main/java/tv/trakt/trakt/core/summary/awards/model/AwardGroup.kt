@@ -11,23 +11,23 @@ internal data class AwardGroup(
     val id: String,
     val key: AwardCeremonyKey,
     val name: String,
-    val entries: ImmutableList<AwardEntry>,
+    val entries: ImmutableList<AwardNomination>,
     val decade: Int? = null,
 ) {
     val wins: Int
-        get() = entries.count { it.won == true }
+        get() = entries.count { it.entry.won == true }
 
     val nominations: Int
         get() = entries.size
 
     val years: List<Int>
-        get() = entries.map { it.year }.distinct().sortedDescending()
+        get() = entries.map { it.entry.year }.distinct().sortedDescending()
 
     val edition: Int?
-        get() = entries.firstOrNull()?.edition
+        get() = entries.firstOrNull()?.entry?.edition
 
     val isPending: Boolean
-        get() = entries.all { it.won == null }
+        get() = entries.all { it.entry.won == null }
 
     companion object {
         fun fromEntries(entries: List<AwardEntry>): List<AwardGroup> {
@@ -38,7 +38,7 @@ internal data class AwardGroup(
                         id = slug,
                         key = items.first().ceremony,
                         name = items.first().ceremonyName,
-                        entries = items.toImmutableList(),
+                        entries = AwardNomination.fromEntries(items).toImmutableList(),
                     )
                 }
                 .sortedBy { it.key.ordinal }
@@ -53,7 +53,7 @@ internal data class AwardGroup(
                         id = "decade-$decade",
                         key = AwardCeremonyKey.Other,
                         name = decade.toString(),
-                        entries = items.toImmutableList(),
+                        entries = AwardNomination.fromEntries(items).toImmutableList(),
                         decade = decade,
                     )
                 }
