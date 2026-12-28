@@ -153,6 +153,24 @@ interface Analytics {
     fun logFollow(action: String)
 
     /**
+     * Logs following or unfollowing a cast or crew member.
+     * @param action The follow action (follow, unfollow).
+     */
+    fun logFollowPerson(
+        action: String,
+        source: String,
+    )
+
+    /**
+     * Logs hiding a suggested cast or crew member.
+     * @param action The hide action (hide, undo).
+     */
+    fun logHidePerson(
+        action: String,
+        source: String,
+    )
+
+    /**
      * Logs the getting started walkthrough being started for an account.
      * @param done Steps already complete when the set started.
      */

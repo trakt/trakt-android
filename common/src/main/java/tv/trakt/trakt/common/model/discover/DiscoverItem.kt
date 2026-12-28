@@ -9,6 +9,7 @@ import tv.trakt.trakt.common.helpers.serializers.ImmutableListSerializer
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Movie
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.fromDto
@@ -23,6 +24,7 @@ import tv.trakt.trakt.resources.R
 sealed class DiscoverItem {
     abstract val count: Int
     abstract val sources: ImmutableList<RecommendedSource>
+    abstract val followedPeople: ImmutableList<Person>
 
     @Immutable
     @Serializable
@@ -32,6 +34,8 @@ sealed class DiscoverItem {
         override val count: Int = 0,
         @Serializable(ImmutableListSerializer::class)
         override val sources: ImmutableList<RecommendedSource> = persistentListOf(),
+        @Serializable(ImmutableListSerializer::class)
+        override val followedPeople: ImmutableList<Person> = persistentListOf(),
     ) : DiscoverItem()
 
     @Immutable
@@ -42,6 +46,8 @@ sealed class DiscoverItem {
         override val count: Int = 0,
         @Serializable(ImmutableListSerializer::class)
         override val sources: ImmutableList<RecommendedSource> = persistentListOf(),
+        @Serializable(ImmutableListSerializer::class)
+        override val followedPeople: ImmutableList<Person> = persistentListOf(),
     ) : DiscoverItem()
 
     val type: MediaType

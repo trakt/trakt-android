@@ -1,0 +1,45 @@
+package tv.trakt.trakt.core.people.follow.helpers
+
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.launch
+import tv.trakt.trakt.common.model.Person
+import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.core.people.follow.model.FollowPersonMessage
+import tv.trakt.trakt.core.people.follow.usecases.FollowPersonUseCase
+import tv.trakt.trakt.core.people.follow.usecases.FollowPersonUseCase.Result
+
+internal class PersonFollowDelegate(
+    private val followPersonUseCase: FollowPersonUseCase,
+    private val scope: CoroutineScope,
+    private val source: String,
+) {
+    val followedIds: Flow<ImmutableSet<TraktId>> = followPersonUseCase.observeFollowedIds()
+
+    val messages: Flow<FollowPersonMessage>
+        field = MutableSharedFlow<FollowPersonMessage>(replay = 0)
+
+    fun setFollowed(
+        person: Person,
+        followed: Boolean,
+    ) {
+        scope.launch {
+            val result = followPersonUseCase.setFollowed(
+                person = person,
+                followed = followed,
+                source = source,
+            )
+            when (result) {
+                Result.Saved, Result.Replaced -> Unit
+                Result.LimitReached -> messages.emit(FollowPersonMessage.LimitReached(person.name))
+                Result.Failed -> messages.emit(FollowPersonMessage.FollowFailed(person.name))
+            }
+        }
+    }
+
+    suspend fun show(message: FollowPersonMessage) {
+        messages.emit(message)
+    }
+}

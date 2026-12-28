@@ -24,6 +24,7 @@ import tv.trakt.trakt.common.data.remote.MoviesRemoteSource
 import tv.trakt.trakt.common.data.remote.MoviesSyncRemoteSource
 import tv.trakt.trakt.common.data.remote.NotesRemoteSource
 import tv.trakt.trakt.common.data.remote.ParentalGuideRemoteSource
+import tv.trakt.trakt.common.data.remote.PeopleFollowRemoteSource
 import tv.trakt.trakt.common.data.remote.PeopleRemoteSource
 import tv.trakt.trakt.common.data.remote.PlexRemoteSource
 import tv.trakt.trakt.common.data.remote.PortraitsRemoteSource
@@ -118,6 +119,7 @@ val remoteSourcesModule = module {
         )
     }
     singleOf(::PeopleRemoteSource)
+    singleOf(::PeopleFollowRemoteSource)
     single {
         CommentsRemoteSource(
             api = get(),

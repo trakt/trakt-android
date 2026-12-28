@@ -5,10 +5,13 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
+import tv.trakt.trakt.core.people.follow.model.FollowedPeopleSurface
 import tv.trakt.trakt.core.profile.ProfileScreen
 
 @Serializable
@@ -27,12 +30,17 @@ internal fun NavGraphBuilder.profileScreen(
     onNavigateToSettings: () -> Unit,
     onNavigateToUser: (User) -> Unit,
     onNavigateToSocial: () -> Unit,
+    onNavigateToPerson: (Person) -> Unit,
+    onNavigateToCastCrew: () -> Unit,
     onNavigateToLeaderboard: (followingCount: Int?) -> Unit,
     onNavigateToVip: (VipUpsellSource) -> Unit,
 ) {
     composable<ProfileDestination> {
         ProfileScreen(
             viewModel = koinViewModel(),
+            peopleViewModel = koinViewModel(
+                parameters = { parametersOf(FollowedPeopleSurface.Profile) },
+            ),
             onNavigateToShow = onNavigateToShow,
             onNavigateToMovie = onNavigateToMovie,
             onNavigateToEpisode = onNavigateToEpisode,
@@ -45,6 +53,8 @@ internal fun NavGraphBuilder.profileScreen(
             onNavigateToSettings = onNavigateToSettings,
             onNavigateToUser = onNavigateToUser,
             onNavigateToSocial = onNavigateToSocial,
+            onNavigateToPerson = onNavigateToPerson,
+            onNavigateToCastCrew = onNavigateToCastCrew,
             onNavigateToLeaderboard = onNavigateToLeaderboard,
             onNavigateToVip = onNavigateToVip,
         )

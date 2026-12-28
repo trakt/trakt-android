@@ -3,6 +3,7 @@ package tv.trakt.trakt.core.home.sections.recommended
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import tv.trakt.trakt.common.helpers.LoadingState
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
@@ -15,6 +16,9 @@ internal data class HomeRecommendedState(
     val loading: LoadingState = LoadingState.Idle,
     val error: Exception? = null,
     val recommendedMode: RecommendedMode? = null,
+    val hasFollowCard: Boolean = false,
+    val followedPeople: ImmutableList<Person>? = null,
+    val suggestedPeople: ImmutableList<Person>? = null,
 )
 
 internal sealed interface HomeRecommendedEvent {

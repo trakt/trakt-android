@@ -65,6 +65,7 @@ import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.MediaMode.Media
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
@@ -76,6 +77,9 @@ import tv.trakt.trakt.core.home.sections.recommended.ui.RecommendedModeChips
 import tv.trakt.trakt.core.home.sections.recommended.whythis.WhyThisSheet
 import tv.trakt.trakt.core.home.views.HomeEmptyView
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.people.follow.ui.FollowPeopleCard
+import tv.trakt.trakt.core.people.follow.ui.LocalOpenCastCrew
+import tv.trakt.trakt.core.people.follow.ui.namesLabel
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
@@ -101,6 +105,7 @@ internal fun HomeRecommendedView(
 
     val resources = LocalResources.current
     val snackbar = LocalSnackbarState.current
+    val openCastCrew = LocalOpenCastCrew.current
 
     var contextShowSheet by remember { mutableStateOf<ShowItem?>(null) }
     var contextMovieSheet by remember { mutableStateOf<MovieItem?>(null) }
@@ -148,6 +153,10 @@ internal fun HomeRecommendedView(
                 is MovieItem -> contextMovieSheet = it
             }
         },
+        onFollowCardClick = {
+            viewModel.logFollowCardClick()
+            openCastCrew()
+        },
     )
 
     ShowContextSheet(
@@ -173,6 +182,10 @@ internal fun HomeRecommendedView(
     WhyThisSheet(
         item = whyThisItem,
         onVipClick = onVipClick,
+        onFollowError = {
+            contextShowSheet = null
+            contextMovieSheet = null
+        },
         onDismiss = { whyThisItem = null },
     )
 }
@@ -190,6 +203,7 @@ internal fun HomeRecommendedContent(
     onEmptyClick: () -> Unit = {},
     onCollapse: (collapsed: Boolean) -> Unit = {},
     onRecommendedModeClick: (RecommendedMode) -> Unit = {},
+    onFollowCardClick: () -> Unit = {},
 ) {
     var animateCollapse by rememberSaveable { mutableStateOf(false) }
 
@@ -258,7 +272,7 @@ internal fun HomeRecommendedContent(
                                 )
                             }
 
-                            state.items?.isEmpty() == true -> {
+                            state.items?.isEmpty() == true && !state.hasFollowCard -> {
                                 val inspection = LocalInspectionMode.current
                                 val imageUrl = remember(inspection) {
                                     when {
@@ -291,6 +305,10 @@ internal fun HomeRecommendedContent(
                                     contentPadding = contentPadding,
                                     onClick = onClick,
                                     onLongClick = onLongClick,
+                                    hasFollowCard = state.hasFollowCard,
+                                    followedPeople = state.followedPeople,
+                                    suggestedPeople = state.suggestedPeople,
+                                    onFollowCardClick = onFollowCardClick,
                                 )
                             }
                         }
@@ -332,7 +350,14 @@ private fun ContentList(
     contentPadding: PaddingValues,
     onClick: (RecommendedItem) -> Unit,
     onLongClick: (RecommendedItem) -> Unit,
+    hasFollowCard: Boolean,
+    followedPeople: ImmutableList<Person>?,
+    suggestedPeople: ImmutableList<Person>?,
+    onFollowCardClick: () -> Unit,
 ) {
+    val emptyNames = remember(listItems) {
+        if (listItems.any { it.followedPeople.isNotEmpty() }) "" else null
+    }
     val currentList = remember { mutableIntStateOf(listItems.hashCode()) }
 
     LaunchedEffect(listItems) {
@@ -349,6 +374,19 @@ private fun ContentList(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainRowSpace),
         contentPadding = contentPadding,
     ) {
+        if (hasFollowCard) {
+            item(key = "follow_people") {
+                FollowPeopleCard(
+                    followed = followedPeople,
+                    suggested = suggestedPeople,
+                    onClick = onFollowCardClick,
+                    modifier = Modifier.animateItem(
+                        fadeInSpec = null,
+                        fadeOutSpec = null,
+                    ),
+                )
+            }
+        }
         items(
             items = listItems,
             key = { it.key },
@@ -356,6 +394,7 @@ private fun ContentList(
             ContentListItem(
                 item = item,
                 mode = mode,
+                peopleNames = item.followedPeople.takeIf { it.isNotEmpty() }?.namesLabel() ?: emptyNames,
                 watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
                 watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
                 watchlist = collection.isWatchlist(item.id, item.type),
@@ -378,6 +417,7 @@ private fun ContentListItem(
     watching: Boolean,
     watchlist: Boolean,
     modifier: Modifier = Modifier,
+    peopleNames: String? = null,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = {},
 ) {
@@ -432,32 +472,47 @@ private fun ContentListItem(
                 }
             }
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(4.dp),
-                modifier = chipModifier.height(14.dp),
+            Column(
+                verticalArrangement = spacedBy(4.dp),
+                modifier = chipModifier,
             ) {
-                if (mode == Media) {
-                    Icon(
-                        painter = painterResource(item.icon),
-                        contentDescription = null,
-                        tint = TraktTheme.colors.chipContent,
-                        modifier = Modifier
-                            .size(13.dp)
-                            .graphicsLayer {
-                                translationY = (-0.25).dp.toPx()
-                            },
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = spacedBy(4.dp),
+                    modifier = Modifier.height(14.dp),
+                ) {
+                    if (mode == Media) {
+                        Icon(
+                            painter = painterResource(item.icon),
+                            contentDescription = null,
+                            tint = TraktTheme.colors.chipContent,
+                            modifier = Modifier
+                                .size(13.dp)
+                                .graphicsLayer {
+                                    translationY = (-0.25).dp.toPx()
+                                },
+                        )
+                    }
+
+                    Text(
+                        text = footerText,
+                        style = TraktTheme.typography.cardTitle,
+                        color = TraktTheme.colors.textPrimary,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
 
-                Text(
-                    text = footerText,
-                    style = TraktTheme.typography.cardTitle,
-                    color = TraktTheme.colors.textPrimary,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (peopleNames != null) {
+                    Text(
+                        text = peopleNames,
+                        style = TraktTheme.typography.cardSubtitle,
+                        color = TraktTheme.colors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         },
     )

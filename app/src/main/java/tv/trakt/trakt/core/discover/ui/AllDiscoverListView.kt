@@ -34,6 +34,7 @@ import tv.trakt.trakt.common.model.discover.DiscoverItem.MovieItem
 import tv.trakt.trakt.common.model.discover.DiscoverItem.ShowItem
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.movies.ui.MovieMetaFooter
+import tv.trakt.trakt.core.people.follow.ui.namesLabel
 import tv.trakt.trakt.core.shows.ui.ShowMetaFooter
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
@@ -211,7 +212,7 @@ private fun ShowListItem(
         enabled = enabled,
         title = item.show.title,
         titleOriginal = item.show.titleOriginal,
-        subtitle = genresText,
+        subtitle = item.followedPeople.takeIf { it.isNotEmpty() }?.namesLabel() ?: genresText,
         contentImageUrl = item.images?.getPosterUrl(),
         containerImageUrl = item.images?.getFanartUrl(Thumb),
         watched = watched,
@@ -249,7 +250,7 @@ private fun MovieListItem(
         enabled = enabled,
         title = item.movie.title,
         titleOriginal = item.movie.titleOriginal,
-        subtitle = genresText,
+        subtitle = item.followedPeople.takeIf { it.isNotEmpty() }?.namesLabel() ?: genresText,
         contentImageUrl = item.images?.getPosterUrl(),
         containerImageUrl = item.images?.getFanartUrl(Thumb),
         watched = watched,

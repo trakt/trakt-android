@@ -17,5 +17,6 @@ data class DataChange(
         Comments,
         Reactions,
         Social,
+        SuggestedPeople,
     }
 }

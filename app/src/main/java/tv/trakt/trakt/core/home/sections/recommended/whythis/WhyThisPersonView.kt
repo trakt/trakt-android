@@ -25,6 +25,7 @@ import tv.trakt.trakt.common.model.recommended.RecommendedPerson
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role.Acting
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role.Directing
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role.Making
+import tv.trakt.trakt.core.people.follow.ui.FollowPersonTag
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -35,6 +36,8 @@ private val HEADSHOT_SIZE = 56.dp
 internal fun WhyThisPersonView(
     reason: RecommendedPerson,
     modifier: Modifier = Modifier,
+    followed: Boolean? = null,
+    onFollowClick: (followed: Boolean) -> Unit = {},
 ) {
     Column(
         verticalArrangement = spacedBy(15.dp),
@@ -55,7 +58,10 @@ internal fun WhyThisPersonView(
                     .background(TraktTheme.colors.placeholderContainer),
             )
 
-            Column(verticalArrangement = spacedBy(1.dp)) {
+            Column(
+                verticalArrangement = spacedBy(1.dp),
+                modifier = Modifier.weight(1F),
+            ) {
                 Text(
                     text = reason.person.name,
                     style = TraktTheme.typography.paragraph,
@@ -67,6 +73,13 @@ internal fun WhyThisPersonView(
                     text = stringResource(reason.roleLineRes(), reason.watchedCount),
                     style = TraktTheme.typography.paragraphSmaller,
                     color = TraktTheme.colors.textSecondary,
+                )
+            }
+
+            followed?.let {
+                FollowPersonTag(
+                    followed = it,
+                    onFollowClick = onFollowClick,
                 )
             }
         }
@@ -129,6 +142,7 @@ private fun RecommendedPerson.roleLineRes(): Int {
 private fun Preview() {
     TraktThemePreview {
         WhyThisPersonView(
+            followed = false,
             reason = RecommendedPerson(
                 person = PreviewData.person1,
                 watchedRoles = persistentListOf(Directing, Acting),

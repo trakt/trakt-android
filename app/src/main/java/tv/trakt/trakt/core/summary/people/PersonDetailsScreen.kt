@@ -84,6 +84,8 @@ import tv.trakt.trakt.core.applinks.rememberAppLinkUriHandler
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
+import tv.trakt.trakt.core.people.follow.ui.FollowPersonTag
 import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
@@ -154,10 +156,13 @@ internal fun PersonDetailsScreen(
         }
     }
 
+    FollowPersonMessages(viewModel.followMessages)
+
     PersonDetailsContent(
         state = state,
         awardsState = awardsState,
         modifier = modifier,
+        onFollowClick = viewModel::setFollowed,
         onAwardsClick = { source ->
             awardsViewModel.onOpen(source)
             awardsSheet = true
@@ -297,6 +302,7 @@ internal fun PersonDetailsContent(
     onEpisodeCountReveal: (() -> Unit)? = null,
     onFiltersClick: (() -> Unit)? = null,
     onMoreClick: ((PersonCreditsSection, String?) -> Unit)? = null,
+    onFollowClick: (followed: Boolean) -> Unit = {},
 ) {
     val openShare = LocalOpenShare.current
 
@@ -352,6 +358,21 @@ internal fun PersonDetailsContent(
                             }
                         },
                         onBackClick = onBackClick ?: {},
+                        followContent = when {
+                            state.followEnabled -> {
+                                @Composable {
+                                    if (person.followable == true) {
+                                        FollowPersonTag(
+                                            followed = state.isFollowed,
+                                            onFollowClick = onFollowClick,
+                                        )
+                                    }
+                                }
+                            }
+                            else -> {
+                                null
+                            }
+                        },
                     )
                 }
 

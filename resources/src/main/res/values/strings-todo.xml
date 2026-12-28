@@ -10,4 +10,22 @@
   <string name="text_no_internet_connection">No internet connection</string>
   <string name="text_player_source_url">Source URL: %s</string>
   <string name="page_title_up_next_scrollable">Continue Watching (Scrollable)</string>
+  <string name="error_text_follow_person_failed">Couldn\'t update %s. Try again.</string>
+  <string name="error_text_follow_person_limit">You follow 500 people, which is the most you can. Unfollow someone to add %s.</string>
+  <string name="error_text_hide_person_failed">Couldn\'t hide %s. Try again.</string>
+  <string name="button_text_follow_person_limit">See who you follow</string>
+  <string name="list_placeholder_cast_crew_failed">We could not load your cast &amp; crew.</string>
+  <string name="list_placeholder_cast_crew_following">Follow someone to see when their next titles come out.</string>
+  <string name="list_placeholder_cast_crew_suggestions_failed">We could not load suggestions.</string>
+  <string name="list_title_cast_crew">Cast &amp; crew</string>
+  <string name="list_title_cast_crew_popular">Popular cast &amp; crew</string>
+  <string name="list_title_cast_crew_suggested">Suggested for you</string>
+  <string name="preview_feature_description_follow_cast_crew">Follow actors, directors, writers and creators, and see when their next titles come out.</string>
+  <string name="preview_feature_title_follow_cast_crew">Follow cast &amp; crew</string>
+  <string name="text_cast_crew_popular_hint">Mark a few titles as watched and this list becomes yours.</string>
+  <string name="text_person_hidden">Hidden</string>
+  <string name="text_person_no_date_yet">No date yet</string>
+  <string name="text_person_not_interested">Not interested</string>
+  <string name="text_person_watched_titles_one">%d title watched</string>
+  <string name="text_person_watched_titles_other">%d titles watched</string>
 </resources>

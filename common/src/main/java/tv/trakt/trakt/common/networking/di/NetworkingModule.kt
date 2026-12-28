@@ -42,6 +42,7 @@ import tv.trakt.trakt.common.Config.KLIPY_BASE_URL
 import tv.trakt.trakt.common.Config.WEB_AUTH_URL
 import tv.trakt.trakt.common.networking.api.klipy.KlipyApi
 import tv.trakt.trakt.common.networking.api.people.PeopleExtrasApi
+import tv.trakt.trakt.common.networking.api.people.PeopleFollowApi
 import tv.trakt.trakt.common.networking.api.plex.PlexStreamApi
 import tv.trakt.trakt.common.networking.api.portraits.PortraitsApi
 import tv.trakt.trakt.common.networking.api.scrobble.ScrobbleExtrasApi
@@ -120,6 +121,7 @@ val networkingApiModule = module {
             get<MoviesApi>(),
             get<OauthApi>(),
             get<PeopleApi>(),
+            get<PeopleFollowApi>(),
             get<RatingsApi>(),
             get<ReactionsApi>(),
             get<RecommendationsApi>(),
@@ -357,6 +359,14 @@ val networkingApiModule = module {
 
     single<PlexStreamApi> {
         PlexStreamApi(
+            baseUrl = API_BASE_URL,
+            httpClientEngine = get(),
+            httpClientConfig = get<(HttpClientConfig<*>) -> Unit>(named("authorizedClientConfig")),
+        )
+    }
+
+    single<PeopleFollowApi> {
+        PeopleFollowApi(
             baseUrl = API_BASE_URL,
             httpClientEngine = get(),
             httpClientConfig = get<(HttpClientConfig<*>) -> Unit>(named("authorizedClientConfig")),
