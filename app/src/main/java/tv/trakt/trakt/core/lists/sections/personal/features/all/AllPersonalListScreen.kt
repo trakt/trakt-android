@@ -64,6 +64,7 @@ import tv.trakt.trakt.common.model.sorting.SortType.Released
 import tv.trakt.trakt.common.model.sorting.SortType.Title
 import tv.trakt.trakt.common.model.sorting.Sorting
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
+import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.lists.features.addfrom.components.ADD_FROM_LISTS_EMPTY_HEIGHT_FRACTION
@@ -97,7 +98,7 @@ import tv.trakt.trakt.ui.components.lists.ListItemCount
 import tv.trakt.trakt.ui.components.mediacards.list.PersonalListDropdown
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.components.sorting.SortingSplitButton
-import tv.trakt.trakt.ui.components.sorting.sheets.SortSelectionSheet
+import tv.trakt.trakt.ui.components.sorting.sheets.ForYouSortSelectionSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
@@ -114,6 +115,7 @@ internal fun AllPersonalListScreen(
     onConvertToSmartListClick: (CustomList) -> Unit,
     onCreateSmartListClick: () -> Unit,
     onSmartListRedirect: (SmartList) -> Unit,
+    onVipClick: (VipUpsellSource) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
     val openShare = LocalOpenShare.current
@@ -300,17 +302,11 @@ internal fun AllPersonalListScreen(
         onDismiss = { collaboratorsSheet = null },
     )
 
-    SortSelectionSheet(
+    ForYouSortSelectionSheet(
         active = sortSheet != null,
         selectedSorting = sortSheet,
-        onResult = {
-            viewModel.setSorting(
-                state.sorting.copy(
-                    type = it.type,
-                    order = it.order,
-                ),
-            )
-        },
+        onResult = viewModel::setSorting,
+        onVipClick = { onVipClick(VipUpsellSource.ForYouSort) },
         onDismiss = {
             sortSheet = null
         },
@@ -555,6 +551,7 @@ private fun ContentFilters(
         SortingSplitButton(
             text = stringResource(watchlistSort.type.displayStringRes),
             order = watchlistSort.order,
+            orderEnabled = watchlistSort.type.orderable,
             height = 32.dp,
             onLeadingClick = onSortTypeClick,
             onTrailingClick = onSortOrderClick,

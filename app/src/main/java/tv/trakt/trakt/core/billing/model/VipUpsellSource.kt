@@ -22,4 +22,5 @@ internal enum class VipUpsellSource(
     PreviewFeatures("preview-features"),
     HomeNudge("home-nudge"),
     RecommendationReasons("recommendation-reasons"),
+    ForYouSort("for-you-sort"),
 }
