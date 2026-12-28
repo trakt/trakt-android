@@ -32,6 +32,7 @@ import org.koin.android.ext.android.inject
 import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.helpers.extensions.HTTP_ERROR_NOT_FOUND
+import tv.trakt.trakt.common.helpers.extensions.durationFormat
 import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
 import tv.trakt.trakt.common.helpers.extensions.recordError
@@ -174,6 +175,8 @@ internal class CheckInService : Service() {
         val progress = ((now - startedAt).toFloat() / (expiresAt - startedAt).toFloat()) * 100f
         val normalizedProgress = progress.toInt().coerceIn(1, 100)
 
+        val remainingMinutes = (expiresAt - now).seconds.inWholeMinutes.coerceAtLeast(1)
+
         val creditsText = if (afterCredits > 0) {
             "  •  $afterCredits ${getString(R.string.header_post_credits)}"
         } else {
@@ -191,11 +194,15 @@ internal class CheckInService : Service() {
             .setContentText("$endsAtText$creditsText")
             .setShowWhen(false)
             .setAutoCancel(false)
-            .setProgress(100, normalizedProgress, false)
+            .setOngoing(true)
+            .setRequestPromotedOngoing(true)
+            .setShortCriticalText(remainingMinutes.durationFormat(locale))
+            .setStyle(NotificationCompat.ProgressStyle().setProgress(normalizedProgress))
             .setSilent(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setColor(Purple500.toArgb())
-            .setColorized(true)
+            // Android 16+ never promotes a colorized notification to a Live Update.
+            .setColorized(Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA)
             .setContentIntent(createNotificationIntent(data))
 
         if (hasTrivia) {
