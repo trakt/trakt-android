@@ -29,6 +29,7 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.core.comments.model.CommentMention
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.usertier.AvatarVariant
 import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -60,11 +61,11 @@ internal fun MentionListItem(
     mention: CommentMention,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    avatarSize: Dp = 24.dp,
+    avatarSize: Dp = 32.dp,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = spacedBy(8.dp),
+        horizontalArrangement = spacedBy(10.dp),
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
@@ -76,8 +77,12 @@ internal fun MentionListItem(
             modifier = Modifier.size(avatarSize),
         )
 
+        val isUser = mention.user != null
+        val title = if (isUser) mention.detail ?: mention.name else mention.name
+        val secondary = if (isUser) mention.detail?.let { mention.name } else mention.detail
+
         Text(
-            text = mention.name,
+            text = title,
             color = TraktTheme.colors.textPrimary,
             style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
             maxLines = 1,
@@ -85,7 +90,7 @@ internal fun MentionListItem(
             modifier = Modifier.weight(1F, fill = false),
         )
 
-        mention.detail?.let {
+        secondary?.let {
             Text(
                 text = it,
                 color = TraktTheme.colors.textSecondary,
@@ -107,6 +112,7 @@ private fun MentionAvatar(
             user = mention.user,
             borderColor = Color.Transparent,
             ringEnabled = false,
+            variant = AvatarVariant.Thumb,
             modifier = modifier,
         )
         return
