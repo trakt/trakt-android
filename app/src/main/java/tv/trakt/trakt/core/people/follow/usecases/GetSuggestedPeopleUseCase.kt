@@ -6,7 +6,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.data.local.FollowedPeopleLocalSource
-import tv.trakt.trakt.common.data.local.PeopleLocalSource
 import tv.trakt.trakt.common.data.remote.PeopleFollowRemoteSource
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.people.SuggestedPeople
@@ -14,7 +13,6 @@ import tv.trakt.trakt.common.model.people.SuggestedPeople
 internal class GetSuggestedPeopleUseCase(
     private val remoteSource: PeopleFollowRemoteSource,
     private val localSource: FollowedPeopleLocalSource,
-    private val peopleLocalSource: PeopleLocalSource,
     private val analytics: Analytics,
 ) {
     private val mutex = Mutex()
@@ -24,9 +22,7 @@ internal class GetSuggestedPeopleUseCase(
      */
     suspend fun getPeople(): SuggestedPeople {
         mutex.withLock { }
-        return SuggestedPeople.fromDto(remoteSource.getSuggestedPeople()).also { suggested ->
-            peopleLocalSource.upsertPeople(suggested.people.map { it.person })
-        }
+        return SuggestedPeople.fromDto(remoteSource.getSuggestedPeople())
     }
 
     /**
