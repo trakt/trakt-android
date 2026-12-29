@@ -46,8 +46,8 @@ internal fun RichTextEditor(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     borderColor: Color = TraktTheme.colors.accent,
-    minLines: Int = 6,
-    maxLines: Int = 15,
+    minLines: Int = 8,
+    maxLines: Int = 20,
     toolbarTrailing: @Composable () -> Unit = {},
 ) {
     val suggestions = remember(mentions, state.mentionQuery) {

@@ -550,6 +550,7 @@ interface Analytics {
         fun logCommentAdd(
             mediaType: String,
             content: CommentContent,
+            hasUserTag: Boolean,
         )
 
         /**
@@ -560,12 +561,18 @@ interface Analytics {
         /**
          * Logs the addition of a reply to a comment.
          */
-        fun logReplyAdd(content: CommentContent)
+        fun logReplyAdd(
+            content: CommentContent,
+            hasUserTag: Boolean,
+        )
 
         /**
          * Logs editing an existing comment or reply.
          */
-        fun logCommentEdit(content: CommentContent)
+        fun logCommentEdit(
+            content: CommentContent,
+            hasUserTag: Boolean,
+        )
 
         /**
          * Logs the removal of a reply to a comment.

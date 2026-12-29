@@ -24,6 +24,7 @@ import tv.trakt.trakt.common.model.CommentGif
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.comments.helpers.commentAnalyticsContent
+import tv.trakt.trakt.core.comments.helpers.hasUserTag
 import tv.trakt.trakt.core.comments.model.CommentMention
 import tv.trakt.trakt.core.comments.model.MentionSource
 import tv.trakt.trakt.core.comments.usecases.GetCommentMentionsUseCase
@@ -55,11 +56,10 @@ internal class PostReplyViewModel(
     }
 
     private fun loadMentions() {
-        val source = mentionSource ?: return
         viewModelScope.launch {
             try {
                 mentionsState.update {
-                    getCommentMentionsUseCase.getMentions(source)
+                    getCommentMentionsUseCase.getMentions(mentionSource, thread = comment)
                 }
             } catch (error: Exception) {
                 error.rethrowCancellation {
@@ -92,6 +92,7 @@ internal class PostReplyViewModel(
 
                 analytics.comments.logReplyAdd(
                     content = commentAnalyticsContent(reply, gif),
+                    hasUserTag = hasUserTag(reply),
                 )
             } catch (error: Exception) {
                 error.rethrowCancellation {

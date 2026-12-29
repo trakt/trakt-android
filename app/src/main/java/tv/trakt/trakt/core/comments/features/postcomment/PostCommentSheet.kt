@@ -93,7 +93,7 @@ internal fun PostCommentSheet(
                 },
                 modifier = Modifier
                     .padding(horizontal = 24.dp)
-                    .padding(bottom = 24.dp),
+                    .padding(bottom = 16.dp),
             )
         }
 

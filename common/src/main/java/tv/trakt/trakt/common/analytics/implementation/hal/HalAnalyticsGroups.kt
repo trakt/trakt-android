@@ -8,6 +8,7 @@ import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_FLOW
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_FRAME
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_GROUPING
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_MATCHED_ON
+import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_MENTIONS
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_PLAN
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_POSITION
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_REASON
@@ -172,11 +173,18 @@ internal class HalAnalyticsComments(
     override fun logCommentAdd(
         mediaType: String,
         content: Analytics.CommentContent,
-    ) = trackComment("post", content)
+        hasUserTag: Boolean,
+    ) = trackComment("post", content, hasUserTag)
 
-    override fun logReplyAdd(content: Analytics.CommentContent) = trackComment("reply", content)
+    override fun logReplyAdd(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) = trackComment("reply", content, hasUserTag)
 
-    override fun logCommentEdit(content: Analytics.CommentContent) = trackComment("edit", content)
+    override fun logCommentEdit(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) = trackComment("edit", content, hasUserTag)
 
     override fun logCommentRemove() = deleteComment()
 
@@ -201,10 +209,15 @@ internal class HalAnalyticsComments(
     private fun trackComment(
         action: String,
         content: Analytics.CommentContent,
+        hasUserTag: Boolean,
     ) {
         events.track(
             EVENT_ADD_COMMENT,
-            dims = mapOf(DIM_ACTION to action, DIM_TYPE to halCommentType(content)),
+            dims = mapOf(
+                DIM_ACTION to action,
+                DIM_TYPE to halCommentType(content),
+                DIM_MENTIONS to if (hasUserTag) "user" else "none",
+            ),
         )
     }
 
