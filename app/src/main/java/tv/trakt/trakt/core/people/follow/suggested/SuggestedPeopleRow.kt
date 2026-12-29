@@ -34,6 +34,7 @@ import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.people.SuggestedPeople
 import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role
+import tv.trakt.trakt.core.people.follow.ui.PeopleErrorView
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCard
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCardSkeleton
@@ -55,7 +56,7 @@ internal fun SuggestedPeopleRow(
     onPersonClick: (Person) -> Unit = {},
     onFollowClick: (Person, followed: Boolean) -> Unit = { _, _ -> },
     onHideClick: (Person, hidden: Boolean) -> Unit = { _, _ -> },
-    onRetryClick: () -> Unit = {},
+    onRetryClick: (() -> Unit)? = null,
     onCollapse: (collapsed: Boolean) -> Unit = {},
     onMoreClick: (() -> Unit)? = null,
 ) {
@@ -89,14 +90,7 @@ internal fun SuggestedPeopleRow(
                     loading -> {
                         PeopleSkeletonRow(contentPadding = contentPadding)
                     }
-                    state.suggested == null -> {
-                        PeopleLoadFailureView(
-                            message = stringResource(R.string.list_placeholder_cast_crew_suggestions_failed),
-                            onRetryClick = onRetryClick,
-                            modifier = Modifier.padding(contentPadding),
-                        )
-                    }
-                    else -> {
+                    state.suggested != null -> {
                         SuggestedList(
                             state = state,
                             suggested = state.suggested,
@@ -104,6 +98,19 @@ internal fun SuggestedPeopleRow(
                             onPersonClick = onPersonClick,
                             onFollowClick = onFollowClick,
                             onHideClick = onHideClick,
+                        )
+                    }
+                    onRetryClick != null -> {
+                        PeopleLoadFailureView(
+                            message = stringResource(R.string.list_placeholder_cast_crew_suggestions_failed),
+                            onRetryClick = onRetryClick,
+                            modifier = Modifier.padding(contentPadding),
+                        )
+                    }
+                    else -> {
+                        PeopleErrorView(
+                            error = state.error,
+                            modifier = Modifier.padding(contentPadding),
                         )
                     }
                 }

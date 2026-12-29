@@ -48,7 +48,7 @@ import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
 import tv.trakt.trakt.core.people.follow.ui.FollowedPersonPhotoSize
 import tv.trakt.trakt.core.people.follow.ui.FollowedPersonView
 import tv.trakt.trakt.core.people.follow.ui.FollowedPersonWidth
-import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
+import tv.trakt.trakt.core.people.follow.ui.PeopleErrorView
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
@@ -111,7 +111,6 @@ internal fun ProfileCastCrewView(
             headerPadding = headerPadding,
             contentPadding = contentPadding,
             onPersonClick = onPersonClick,
-            onRetryClick = viewModel::loadData,
             onCollapse = viewModel::setCollapsed,
             onMoreClick = onMoreClick,
             modifier = modifier,
@@ -147,7 +146,6 @@ private fun ProfileSuggestedPeopleView(
         onPersonClick = onPersonClick,
         onFollowClick = viewModel::setFollowed,
         onHideClick = viewModel::setHidden,
-        onRetryClick = viewModel::loadData,
         onCollapse = viewModel::setCollapsed,
         onMoreClick = onMoreClick,
         modifier = modifier,
@@ -161,7 +159,6 @@ private fun FollowedPeopleRow(
     headerPadding: PaddingValues = PaddingValues(),
     contentPadding: PaddingValues = PaddingValues(),
     onPersonClick: (Person) -> Unit = {},
-    onRetryClick: () -> Unit = {},
     onCollapse: (collapsed: Boolean) -> Unit = {},
     onMoreClick: () -> Unit = {},
 ) {
@@ -197,9 +194,8 @@ private fun FollowedPeopleRow(
                         FollowedPeopleSkeleton(contentPadding = contentPadding)
                     }
                     state.error != null -> {
-                        PeopleLoadFailureView(
-                            message = stringResource(R.string.list_placeholder_cast_crew_failed),
-                            onRetryClick = onRetryClick,
+                        PeopleErrorView(
+                            error = state.error,
                             modifier = Modifier.padding(contentPadding),
                         )
                     }
