@@ -4,6 +4,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.StateFlow
 import tv.trakt.trakt.common.data.local.FollowedPeopleLocalSource
+import tv.trakt.trakt.common.data.local.PeopleLocalSource
 import tv.trakt.trakt.common.data.remote.PeopleFollowRemoteSource
 import tv.trakt.trakt.common.model.people.FollowedPerson
 import tv.trakt.trakt.common.model.people.FollowedPersonTitle
@@ -12,6 +13,7 @@ private const val TITLES_LIMIT = 100
 
 internal class GetFollowedPeopleUseCase(
     private val localSource: FollowedPeopleLocalSource,
+    private val peopleLocalSource: PeopleLocalSource,
     private val remoteSource: PeopleFollowRemoteSource,
     private val followPersonUseCase: FollowPersonUseCase,
 ) {
@@ -34,10 +36,12 @@ internal class GetFollowedPeopleUseCase(
         do {
             followPersonUseCase.awaitSent()
             val previous = localSource.people.value
+            val people = remoteSource.getFollowedPeople().map(FollowedPerson::fromDto)
+            peopleLocalSource.upsertPeople(people.map { it.person })
             val isWritten = localSource.replace(
                 session = session,
                 previous = previous,
-                people = remoteSource.getFollowedPeople().map(FollowedPerson::fromDto),
+                people = people,
             )
         } while (!isWritten && session == localSource.session)
     }
