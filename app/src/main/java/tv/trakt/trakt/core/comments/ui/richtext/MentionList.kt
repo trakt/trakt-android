@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -46,39 +47,52 @@ internal fun MentionList(
             .verticalScroll(rememberScrollState(), overscrollEffect = null),
     ) {
         mentions.forEach { mention ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(8.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .onClick(throttle = false, indication = true) { onPick(mention) }
-                    .padding(horizontal = 8.dp, vertical = 6.dp),
-            ) {
-                MentionAvatar(
-                    mention = mention,
-                    modifier = Modifier.size(24.dp),
-                )
+            MentionListItem(
+                mention = mention,
+                onClick = { onPick(mention) },
+            )
+        }
+    }
+}
 
-                Text(
-                    text = mention.name,
-                    color = TraktTheme.colors.textPrimary,
-                    style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
-                    maxLines = 1,
-                    overflow = Ellipsis,
-                    modifier = Modifier.weight(1F, fill = false),
-                )
+@Composable
+internal fun MentionListItem(
+    mention: CommentMention,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    avatarSize: Dp = 24.dp,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = spacedBy(8.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .onClick(throttle = false, indication = true, onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+    ) {
+        MentionAvatar(
+            mention = mention,
+            modifier = Modifier.size(avatarSize),
+        )
 
-                mention.detail?.let {
-                    Text(
-                        text = it,
-                        color = TraktTheme.colors.textSecondary,
-                        style = TraktTheme.typography.meta,
-                        maxLines = 1,
-                        overflow = Ellipsis,
-                    )
-                }
-            }
+        Text(
+            text = mention.name,
+            color = TraktTheme.colors.textPrimary,
+            style = TraktTheme.typography.paragraphSmall.copy(fontWeight = W600),
+            maxLines = 1,
+            overflow = Ellipsis,
+            modifier = Modifier.weight(1F, fill = false),
+        )
+
+        mention.detail?.let {
+            Text(
+                text = it,
+                color = TraktTheme.colors.textSecondary,
+                style = TraktTheme.typography.meta,
+                maxLines = 1,
+                overflow = Ellipsis,
+            )
         }
     }
 }

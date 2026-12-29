@@ -5,7 +5,7 @@ import tv.trakt.trakt.core.comments.model.CommentMention
 
 internal fun List<CommentMention>.toMentionMatches(
     query: String,
-    limit: Int,
+    limit: Int = size,
 ): List<CommentMention> {
     val normalizedQuery = query.trim().lowercase()
 
