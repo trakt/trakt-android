@@ -16,11 +16,16 @@ paths:
 
 ## Web parity (HAL)
 
-HAL is shared with trakt-web (local checkout: `~/Documents/Android/trakt/trakt-web`). Android and
-web events must land in the same HAL rows, so **any HAL work starts by checking the web repo**:
+HAL is shared with trakt-web. Android and web events must land in the same HAL rows, so **any HAL
+work starts by checking the web repo**:
 
+- **Locate the checkout**, `<web>` below:
+  `sed -n 's/^trakt\.web\.dir *= *//p' "$(git rev-parse --path-format=absolute --git-common-dir)/../local.properties"`.
+  `local.properties` also holds secrets: read only this line, never print the whole file.
+  Path empty or not an existing folder: ask the user to add `trakt.web.dir=<path to trakt-web>`
+  to `local.properties`.
 - **Pull latest web `main` first.** Before any comparison or sync, update the checkout:
-  `git -C ~/Documents/Android/trakt/trakt-web checkout main && git -C ~/Documents/Android/trakt/trakt-web pull --ff-only`.
+  `git -C <web> checkout main && git -C <web> pull --ff-only`.
   A stale checkout hides new or renamed events. If the checkout has local changes or is on another
   branch, stop and ask the user instead of discarding work.
 

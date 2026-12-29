@@ -16,8 +16,8 @@ Proposes a Size for every trakt-android issue in the Backlog column of the org P
 | Size field ID | `PVTSSF_lADOAE01zc4BTaq0zhBtZqU` |
 | Size option IDs | XS `00353ce8`, S `a4ea46fe`, M `7e093684`, L `6b54fab6` (XL `c60556e2` exists but is not used) |
 | Repo filter | `https://github.com/trakt/trakt-android` |
-| Android code | `/Users/michal/Documents/Android/trakt/trakt-android-2025` |
-| Web code | `/Users/michal/Documents/Android/trakt/trakt-web` (read only, never modify) |
+| Android code | this repo, `git rev-parse --show-toplevel` |
+| Web code | the path printed by `sed -n 's/^trakt\.web\.dir *= *//p' "$(git rev-parse --path-format=absolute --git-common-dir)/../local.properties"` (read only, never modify). `local.properties` also holds secrets: read only this line, never print the whole file. Path empty or not an existing folder: ask the user to add `trakt.web.dir=<path to trakt-web>` to `local.properties` |
 | Review artifact | `https://claude.ai/artifact/F3ETPGkfYGjc7q8SWpnFKR` |
 | Page template | `review-template.html` next to this file |
 

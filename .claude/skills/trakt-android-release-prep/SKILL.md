@@ -8,7 +8,7 @@ description: Prepare a trakt-android release - read the current production versi
 Prepares the repo for the next release. Releases are tagged in git with lightweight tags named
 after the plain version (`3.24.0`, no `v` prefix).
 
-- Repo: `/Users/michal/Documents/Android/trakt/trakt-android-2025`
+- Repo: this repo, `git rev-parse --show-toplevel`
 - Schema: `remote-config/whats_new_schema.json`
 - Play Store access: fastlane with `fastlane/Appfile` (`json_key_file "fastlane/service-account-supply.json"`, gitignored)
 

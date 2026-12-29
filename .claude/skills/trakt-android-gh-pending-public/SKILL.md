@@ -14,7 +14,7 @@ Applies label changes without asking: labels are cheap to revert and the run is 
 | Repo | `trakt/trakt-android` |
 | Label | `pending-public` |
 | Scope | open issues with label `web-parity`, plus closed issues still labelled `pending-public`, excluding the `parent` tracker |
-| Web code | `/Users/michal/Documents/Android/trakt/trakt-web` (read only, never modify, never checkout) |
+| Web code | `<web>`: the path printed by `sed -n 's/^trakt\.web\.dir *= *//p' "$(git rev-parse --path-format=absolute --git-common-dir)/../local.properties"` (read only, never modify, never checkout). `local.properties` also holds secrets: read only this line, never print the whole file. Path empty or not an existing folder: stop and report that `trakt.web.dir=<path to trakt-web>` is missing from `local.properties` |
 | Flag enum | `projects/client/src/lib/features/feature-flag/models/FeatureFlag.ts` |
 | Flag metadata | `projects/client/src/lib/features/feature-flag/models/featureFlagDefinitions.ts` (`addedAt`, `audience`) |
 
