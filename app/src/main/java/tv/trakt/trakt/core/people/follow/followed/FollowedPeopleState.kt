@@ -16,6 +16,7 @@ internal data class FollowedPeopleState(
     val people: ImmutableList<FollowedPersonItem> = persistentListOf(),
     val titles: ImmutableList<FollowedPersonTitle> = persistentListOf(),
     val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
+    val followPendingIds: ImmutableSet<TraktId> = persistentSetOf(),
     val collapsed: Boolean = false,
     val loading: LoadingState = LoadingState.Idle,
     val error: Exception? = null,

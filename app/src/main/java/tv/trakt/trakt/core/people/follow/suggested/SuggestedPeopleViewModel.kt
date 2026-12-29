@@ -215,6 +215,7 @@ internal class SuggestedPeopleViewModel(
         collapse.state,
         loadingState,
         errorState,
+        follow.pendingIds,
     ) { state ->
         SuggestedPeopleState(
             enabled = state[0] as Boolean,
@@ -224,6 +225,7 @@ internal class SuggestedPeopleViewModel(
             collapsed = state[4] as Boolean,
             loading = state[5] as LoadingState,
             error = state[6] as Exception?,
+            followPendingIds = state[7] as ImmutableSet<TraktId>,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -2,7 +2,6 @@ package tv.trakt.trakt.core.people.follow.helpers
 
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
@@ -18,6 +17,7 @@ internal class PersonFollowDelegate(
     private val source: String,
 ) {
     val followedIds: Flow<ImmutableSet<TraktId>> = followPersonUseCase.observeFollowedIds()
+    val pendingIds: Flow<ImmutableSet<TraktId>> = followPersonUseCase.observePendingIds()
 
     val messages: Flow<FollowPersonMessage>
         field = MutableSharedFlow<FollowPersonMessage>(replay = 0)
@@ -25,8 +25,12 @@ internal class PersonFollowDelegate(
     fun setFollowed(
         person: Person,
         followed: Boolean,
-    ): Job {
-        return scope.launch {
+    ) {
+        if (followPersonUseCase.isPending(person.ids.trakt)) {
+            return
+        }
+
+        scope.launch {
             val result = followPersonUseCase.setFollowed(
                 person = person,
                 followed = followed,

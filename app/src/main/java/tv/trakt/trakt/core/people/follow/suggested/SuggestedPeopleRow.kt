@@ -196,16 +196,18 @@ internal fun SuggestedPersonCard(
     onMoreClick: (Suggestion) -> Unit,
 ) {
     val followed = suggestion.id in state.followedIds
+    val followLoading = suggestion.id in state.followPendingIds
 
     PersonFollowCard(
         person = suggestion.person,
         subtitle = suggestion.subtitle(),
         followed = followed,
         hidden = suggestion.id in state.hiddenIds,
+        followLoading = followLoading,
         onClick = { onPersonClick(suggestion.person) },
         onFollowClick = { onFollowClick(suggestion.person, it) },
         onMoreClick = when {
-            followed -> {
+            followed || followLoading -> {
                 null
             }
 

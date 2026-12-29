@@ -26,6 +26,7 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Person
+import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
@@ -33,6 +34,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 
 private val FollowButtonSize = 32.dp
+private val FollowIconSize = 16.dp
 private const val HIDDEN_COVER_ALPHA = 0.06F
 
 @Composable
@@ -42,6 +44,7 @@ internal fun PersonFollowCard(
     followed: Boolean,
     modifier: Modifier = Modifier,
     hidden: Boolean = false,
+    followLoading: Boolean = false,
     onClick: () -> Unit = {},
     onFollowClick: ((followed: Boolean) -> Unit)? = null,
     onMoreClick: (() -> Unit)? = null,
@@ -96,10 +99,11 @@ internal fun PersonFollowCard(
                 )
             }
 
-            if (!hidden && onFollowClick != null) {
+            if (!hidden && (followLoading || onFollowClick != null)) {
                 FollowButton(
                     followed = followed,
-                    onClick = { onFollowClick(!followed) },
+                    loading = followLoading,
+                    onClick = { onFollowClick?.invoke(!followed) },
                 )
             }
         }
@@ -109,6 +113,7 @@ internal fun PersonFollowCard(
 @Composable
 private fun FollowButton(
     followed: Boolean,
+    loading: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
@@ -116,19 +121,23 @@ private fun FollowButton(
         contentAlignment = Alignment.CenterEnd,
         modifier = modifier
             .size(FollowButtonSize)
-            .onClick(onClick = onClick),
+            .onClick(enabled = !loading, onClick = onClick),
     ) {
-        Icon(
-            painter = painterResource(
-                when {
-                    followed -> R.drawable.ic_check
-                    else -> R.drawable.ic_plus
-                },
-            ),
-            contentDescription = null,
-            tint = TraktTheme.colors.textPrimary,
-            modifier = Modifier.size(16.dp),
-        )
+        if (loading) {
+            FilmProgressIndicator(size = FollowIconSize)
+        } else {
+            Icon(
+                painter = painterResource(
+                    when {
+                        followed -> R.drawable.ic_check
+                        else -> R.drawable.ic_plus
+                    },
+                ),
+                contentDescription = null,
+                tint = TraktTheme.colors.textPrimary,
+                modifier = Modifier.size(FollowIconSize),
+            )
+        }
     }
 }
 
@@ -184,6 +193,20 @@ private fun PreviewFollowed() {
             subtitle = "Acting",
             followed = true,
             onFollowClick = {},
+            modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewLoading() {
+    TraktThemePreview {
+        PersonFollowCard(
+            person = PreviewData.person1,
+            subtitle = "Acting",
+            followed = false,
+            followLoading = true,
             modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
         )
     }

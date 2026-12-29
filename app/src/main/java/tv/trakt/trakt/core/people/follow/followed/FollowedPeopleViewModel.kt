@@ -210,6 +210,7 @@ internal class FollowedPeopleViewModel(
         collapse.state,
         loadingState,
         errorState,
+        follow.pendingIds,
     ) { state ->
         FollowedPeopleState(
             enabled = state[0] as Boolean,
@@ -219,6 +220,7 @@ internal class FollowedPeopleViewModel(
             collapsed = state[4] as Boolean,
             loading = state[5] as LoadingState,
             error = state[6] as Exception?,
+            followPendingIds = state[7] as ImmutableSet<TraktId>,
         )
     }.stateIn(
         scope = viewModelScope,

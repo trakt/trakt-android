@@ -37,6 +37,7 @@ internal fun WhyThisPersonView(
     reason: RecommendedPerson,
     modifier: Modifier = Modifier,
     followed: Boolean? = null,
+    followLoading: Boolean = false,
     onFollowClick: (followed: Boolean) -> Unit = {},
 ) {
     Column(
@@ -79,6 +80,7 @@ internal fun WhyThisPersonView(
             followed?.let {
                 FollowPersonTag(
                     followed = it,
+                    loading = followLoading,
                     onFollowClick = onFollowClick,
                 )
             }

@@ -97,7 +97,6 @@ internal class PersonDetailsViewModel(
     private val errorState = MutableStateFlow(initialState.error)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
     private val followEnabledState = MutableStateFlow(initialState.followEnabled)
-    private val pendingFollowState = MutableStateFlow(initialState.pendingFollow)
 
     private var mediaLinkJob: Job? = null
     private var creditsJob: Job? = null
@@ -163,18 +162,8 @@ internal class PersonDetailsViewModel(
     }
 
     fun setFollowed(followed: Boolean) {
-        val person = personDetailsState.value
-        if (person == null || pendingFollowState.value != null) {
-            return
-        }
-
-        pendingFollowState.update { followed }
-        viewModelScope.launch {
-            try {
-                follow.setFollowed(person = person, followed = followed).join()
-            } finally {
-                pendingFollowState.update { null }
-            }
+        personDetailsState.value?.let {
+            follow.setFollowed(person = it, followed = followed)
         }
     }
 
@@ -362,7 +351,7 @@ internal class PersonDetailsViewModel(
         spoilersHiddenState,
         followEnabledState,
         follow.followedIds,
-        pendingFollowState,
+        follow.pendingIds,
     ) { state ->
         PersonDetailsState(
             user = state[0] as User?,
@@ -381,7 +370,7 @@ internal class PersonDetailsViewModel(
             spoilersHidden = state[13] as Boolean,
             followEnabled = state[14] as Boolean,
             followedIds = state[15] as ImmutableSet<TraktId>,
-            pendingFollow = state[16] as Boolean?,
+            followPendingIds = state[16] as ImmutableSet<TraktId>,
         )
     }.stateIn(
         scope = viewModelScope,

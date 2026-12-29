@@ -335,11 +335,13 @@ private fun FollowingGridRow(
         modifier = modifier,
     ) { item, itemModifier ->
         val followed = item.id in state.followedIds
+        val followLoading = item.id in state.followPendingIds
 
         PersonFollowCard(
             person = item.person,
             subtitle = item.person.roleName(),
             followed = followed,
+            followLoading = followLoading,
             onClick = { onPersonClick(item.person) },
             onFollowClick = when {
                 followed -> {
@@ -351,7 +353,7 @@ private fun FollowingGridRow(
                 }
             },
             onMoreClick = when {
-                followed -> {
+                followed && !followLoading -> {
                     { onMoreClick(item.person) }
                 }
 
