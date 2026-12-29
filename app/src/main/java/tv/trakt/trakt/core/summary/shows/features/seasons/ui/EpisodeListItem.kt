@@ -124,6 +124,7 @@ internal fun EpisodeListItem(
                         episode.isWatched && onRateClick != null -> {
                             ActivityRateButton(
                                 rating = rating,
+                                starSize = 17.dp,
                                 onRateClick = { onRateClick(episode, it) },
                                 modifier = Modifier
                                     .wrapContentSize(Alignment.BottomEnd, unbounded = true)
