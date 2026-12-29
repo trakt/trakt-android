@@ -134,8 +134,9 @@ internal class AllDiscoverViewModel(
         }
         recommendedModeUseCase.observeMode()
             .drop(1)
-            .onEach { mode ->
+            .onEach { savedMode ->
                 val previous = recommendedModeState.value
+                val mode = savedMode?.let { previous ?: it }
                 recommendedModeState.update { mode }
                 if ((previous ?: OutNow) != (mode ?: OutNow)) {
                     loadData()
@@ -399,9 +400,8 @@ internal class AllDiscoverViewModel(
             return
         }
         analytics.logRecommendedMode(source = "all_discover_recommended", mode = mode.value)
-        viewModelScope.launch {
-            recommendedModeUseCase.setMode(mode)
-        }
+        recommendedModeState.update { mode }
+        loadData()
     }
 
     fun setFilter(filter: GlobalFilter) {
