@@ -731,30 +731,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -1596,30 +1572,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -2443,30 +2395,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -3304,30 +3232,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -4158,30 +4062,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -4673,30 +4553,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -5202,30 +5058,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -5717,30 +5549,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -6799,30 +6607,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -7874,30 +7658,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -8688,30 +8448,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -9495,30 +9231,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -16114,30 +15826,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -19698,6 +19386,10 @@
                           },
                           "updated_at": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "followable": {
+                            "type": "boolean",
                             "nullable": true
                           },
                           "images": {
@@ -41593,30 +41285,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -42577,30 +42245,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -43101,30 +42745,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -43813,30 +43433,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -46856,30 +46452,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -47479,30 +47051,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -48144,30 +47692,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -49137,30 +48661,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -61749,30 +61249,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -62351,30 +61827,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -62995,30 +62447,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -63948,30 +63376,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -65827,30 +65231,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -82164,6 +81544,980 @@
         "operationId": "deleteUsersRequestsDeny"
       }
     },
+    "/users/me/following/people/": {
+      "get": {
+        "description": "#### 🔥 VIP Only 🔒 OAuth Required\nReturns the actors, directors, writers and creators the user follows, newest first. For followed users, use `/users/:id/following`.",
+        "summary": "Get followed people",
+        "tags": [
+          "users",
+          "followedPeople"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "followed_at": {
+                        "type": "string"
+                      },
+                      "person": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "ids": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "trakt": {
+                                "type": "integer"
+                              },
+                              "tvdb": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "imdb": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "tmdb": {
+                                "type": "integer",
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "trakt"
+                            ]
+                          },
+                          "social_ids": {
+                            "type": "object",
+                            "properties": {
+                              "twitter": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "facebook": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "instagram": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "wikipedia": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "tiktok": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "youtube": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "wikidata": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "wikipedia_language": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "nullable": true
+                          },
+                          "biography": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "summary": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "birthday": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "height": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true
+                          },
+                          "death": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "birthplace": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "homepage": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "gender": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "known_for_department": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "followable": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
+                          "images": {
+                            "type": "object",
+                            "properties": {
+                              "headshot": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "fanart": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "headshot",
+                              "fanart"
+                            ],
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "ids"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "followed_at",
+                      "person"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "vip_required"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "traktAPI": [],
+            "traktOAuth": []
+          }
+        ],
+        "operationId": "getUsersFollowedPeopleAll"
+      }
+    },
+    "/users/me/following/people/titles": {
+      "get": {
+        "description": "#### 🔥 VIP Only 🔒 OAuth Required 📄 Pagination\nReturns movies and shows that are not out yet and have a followed person acting, directing, writing or creating. Soonest first, titles with no date last. `people` holds everyone the user follows on that title and what they do on it.",
+        "summary": "Get upcoming titles from followed people",
+        "tags": [
+          "users",
+          "followedPeople"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page number to retrieve",
+            "schema": {
+              "type": "integer",
+              "nullable": true
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The number of items per page. Defaults and maximums vary by endpoint. When pagination parameters are omitted, a low default limit is applied (often 10). When a limit is provided, it is capped at the endpoint maximum (often 250); higher values are clamped rather than rejected.",
+            "schema": {
+              "type": "integer",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "movie": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "year": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "ids": {
+                            "type": "object",
+                            "properties": {
+                              "trakt": {
+                                "type": "integer"
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "imdb": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "tmdb": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "plex": {
+                                "type": "object",
+                                "properties": {
+                                  "guid": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "slug": {
+                                    "type": "string",
+                                    "nullable": true
+                                  }
+                                },
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "trakt",
+                              "slug"
+                            ]
+                          },
+                          "images": {
+                            "type": "object",
+                            "properties": {
+                              "fanart": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "poster": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "logo": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "clearart": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "banner": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "thumb": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "fanart",
+                              "poster",
+                              "logo",
+                              "clearart",
+                              "banner",
+                              "thumb"
+                            ],
+                            "nullable": true
+                          },
+                          "tagline": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "overview": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "released": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "runtime": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "country": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "status": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "rating": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true
+                          },
+                          "votes": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "comment_count": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "trailer": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "homepage": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "language": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "languages": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "available_translations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "subgenres": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "certification": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "original_title": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "after_credits": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
+                          "during_credits": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
+                          "colors": {
+                            "type": "object",
+                            "properties": {
+                              "poster": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              }
+                            },
+                            "nullable": true
+                          },
+                          "social_ids": {
+                            "type": "object",
+                            "properties": {
+                              "twitter": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "facebook": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "instagram": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "wikipedia": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "ids"
+                        ],
+                        "nullable": true
+                      },
+                      "show": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "year": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "ids": {
+                            "type": "object",
+                            "properties": {
+                              "trakt": {
+                                "type": "integer"
+                              },
+                              "tvdb": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "imdb": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "tmdb": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "plex": {
+                                "type": "object",
+                                "properties": {
+                                  "guid": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "slug": {
+                                    "type": "string",
+                                    "nullable": true
+                                  }
+                                },
+                                "nullable": true
+                              },
+                              "slug": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "trakt",
+                              "slug"
+                            ]
+                          },
+                          "images": {
+                            "type": "object",
+                            "properties": {
+                              "fanart": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "poster": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "logo": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "clearart": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "banner": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "thumb": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "fanart",
+                              "poster",
+                              "logo",
+                              "clearart",
+                              "banner",
+                              "thumb"
+                            ],
+                            "nullable": true
+                          },
+                          "aired_episodes": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "tagline": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "overview": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "first_aired": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "last_aired": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "airs": {
+                            "type": "object",
+                            "properties": {
+                              "day": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "time": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "timezone": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "nullable": true
+                          },
+                          "runtime": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "total_runtime": {
+                            "type": "integer",
+                            "nullable": true,
+                            "description": "Total runtime in minutes. When exact runtime data is unavailable, this value may include estimated fallback runtimes and should be treated as an approximation."
+                          },
+                          "certification": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "network": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "country": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "status": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "ending": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "rating": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true
+                          },
+                          "votes": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "comment_count": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "trailer": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "homepage": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "updated_at": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "language": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "languages": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "available_translations": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "subgenres": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "nullable": true
+                          },
+                          "original_title": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "colors": {
+                            "type": "object",
+                            "properties": {
+                              "poster": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "nullable": true
+                              }
+                            },
+                            "nullable": true
+                          },
+                          "social_ids": {
+                            "type": "object",
+                            "properties": {
+                              "twitter": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "facebook": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "instagram": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "wikipedia": {
+                                "type": "string",
+                                "nullable": true
+                              }
+                            },
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "ids"
+                        ],
+                        "nullable": true
+                      },
+                      "people": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "person": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "ids": {
+                                  "type": "object",
+                                  "properties": {
+                                    "slug": {
+                                      "type": "string"
+                                    },
+                                    "trakt": {
+                                      "type": "integer"
+                                    },
+                                    "tvdb": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "imdb": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "tmdb": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "slug",
+                                    "trakt"
+                                  ]
+                                },
+                                "social_ids": {
+                                  "type": "object",
+                                  "properties": {
+                                    "twitter": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "facebook": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "instagram": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "wikipedia": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "tiktok": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "youtube": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "wikidata": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "wikipedia_language": {
+                                      "type": "string",
+                                      "nullable": true
+                                    }
+                                  },
+                                  "nullable": true
+                                },
+                                "biography": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "summary": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "birthday": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "height": {
+                                  "type": "number",
+                                  "format": "float",
+                                  "nullable": true
+                                },
+                                "death": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "birthplace": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "homepage": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "gender": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "known_for_department": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "updated_at": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "followable": {
+                                  "type": "boolean",
+                                  "nullable": true
+                                },
+                                "images": {
+                                  "type": "object",
+                                  "properties": {
+                                    "headshot": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "fanart": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "headshot",
+                                    "fanart"
+                                  ],
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "ids"
+                              ]
+                            },
+                            "roles": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "person",
+                            "roles"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "people"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "vip_required"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "traktAPI": [],
+            "traktOAuth": []
+          }
+        ],
+        "operationId": "getUsersFollowedPeopleTitles"
+      }
+    },
     "/sync/last_activities": {
       "get": {
         "description": "#### 🔒 OAuth Required\nReturns the latest activity timestamps for the authenticated user. Cache these dates locally and compare them before syncing to avoid fetching data that has not changed.",
@@ -82349,6 +82703,21 @@
                         "commented_at"
                       ]
                     },
+                    "people": {
+                      "type": "object",
+                      "properties": {
+                        "followed_at": {
+                          "type": "string"
+                        },
+                        "hidden_at": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "followed_at",
+                        "hidden_at"
+                      ]
+                    },
                     "watchlist": {
                       "type": "object",
                       "properties": {
@@ -82440,6 +82809,7 @@
                     "seasons",
                     "comments",
                     "lists",
+                    "people",
                     "watchlist",
                     "favorites",
                     "collaborations",
@@ -86259,30 +86629,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -105527,30 +105873,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -106333,30 +106655,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -107061,6 +107359,941 @@
         "operationId": "deleteRecommendationsShowsHide"
       }
     },
+    "/recommendations/people/": {
+      "get": {
+        "description": "#### 🔥 VIP Only 🔒 OAuth Required\nUp to 24 actors, directors, writers and creators the user may want to follow. People they already follow or hid are left out.\n\n`source` is `taste` when the list is based on what the user watched, and `popular` when there is too little history.",
+        "summary": "Get people to follow",
+        "tags": [
+          "recommendations",
+          "people"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "people": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "person": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "ids": {
+                                "type": "object",
+                                "properties": {
+                                  "slug": {
+                                    "type": "string"
+                                  },
+                                  "trakt": {
+                                    "type": "integer"
+                                  },
+                                  "tvdb": {
+                                    "type": "integer",
+                                    "nullable": true
+                                  },
+                                  "imdb": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "tmdb": {
+                                    "type": "integer",
+                                    "nullable": true
+                                  }
+                                },
+                                "required": [
+                                  "slug",
+                                  "trakt"
+                                ]
+                              },
+                              "social_ids": {
+                                "type": "object",
+                                "properties": {
+                                  "twitter": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "facebook": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "instagram": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "wikipedia": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "tiktok": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "youtube": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "wikidata": {
+                                    "type": "string",
+                                    "nullable": true
+                                  },
+                                  "wikipedia_language": {
+                                    "type": "string",
+                                    "nullable": true
+                                  }
+                                },
+                                "nullable": true
+                              },
+                              "biography": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "summary": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "birthday": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "height": {
+                                "type": "number",
+                                "format": "float",
+                                "nullable": true
+                              },
+                              "death": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "birthplace": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "homepage": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "gender": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "known_for_department": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "updated_at": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
+                              "images": {
+                                "type": "object",
+                                "properties": {
+                                  "headshot": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "fanart": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "headshot",
+                                  "fanart"
+                                ],
+                                "nullable": true
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "ids"
+                            ]
+                          },
+                          "role": {
+                            "type": "string"
+                          },
+                          "watched_count": {
+                            "type": "integer"
+                          },
+                          "titles": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "movie": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "year": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "ids": {
+                                      "type": "object",
+                                      "properties": {
+                                        "trakt": {
+                                          "type": "integer"
+                                        },
+                                        "slug": {
+                                          "type": "string"
+                                        },
+                                        "imdb": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "tmdb": {
+                                          "type": "integer",
+                                          "nullable": true
+                                        },
+                                        "plex": {
+                                          "type": "object",
+                                          "properties": {
+                                            "guid": {
+                                              "type": "string",
+                                              "nullable": true
+                                            },
+                                            "slug": {
+                                              "type": "string",
+                                              "nullable": true
+                                            }
+                                          },
+                                          "nullable": true
+                                        }
+                                      },
+                                      "required": [
+                                        "trakt",
+                                        "slug"
+                                      ]
+                                    },
+                                    "images": {
+                                      "type": "object",
+                                      "properties": {
+                                        "fanart": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "poster": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "logo": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "clearart": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "banner": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "thumb": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "fanart",
+                                        "poster",
+                                        "logo",
+                                        "clearart",
+                                        "banner",
+                                        "thumb"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "tagline": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "overview": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "released": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "runtime": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "status": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "rating": {
+                                      "type": "number",
+                                      "format": "float",
+                                      "nullable": true
+                                    },
+                                    "votes": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "comment_count": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "trailer": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "homepage": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "updated_at": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "language": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "languages": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "nullable": true
+                                    },
+                                    "available_translations": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "nullable": true
+                                    },
+                                    "genres": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "nullable": true
+                                    },
+                                    "subgenres": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "nullable": true
+                                    },
+                                    "certification": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "original_title": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "after_credits": {
+                                      "type": "boolean",
+                                      "nullable": true
+                                    },
+                                    "during_credits": {
+                                      "type": "boolean",
+                                      "nullable": true
+                                    },
+                                    "colors": {
+                                      "type": "object",
+                                      "properties": {
+                                        "poster": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          },
+                                          "nullable": true
+                                        }
+                                      },
+                                      "nullable": true
+                                    },
+                                    "social_ids": {
+                                      "type": "object",
+                                      "properties": {
+                                        "twitter": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "facebook": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "instagram": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "wikipedia": {
+                                          "type": "string",
+                                          "nullable": true
+                                        }
+                                      },
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "title",
+                                    "ids"
+                                  ],
+                                  "nullable": true
+                                },
+                                "show": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "year": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "ids": {
+                                      "type": "object",
+                                      "properties": {
+                                        "trakt": {
+                                          "type": "integer"
+                                        },
+                                        "tvdb": {
+                                          "type": "integer",
+                                          "nullable": true
+                                        },
+                                        "imdb": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "tmdb": {
+                                          "type": "integer",
+                                          "nullable": true
+                                        },
+                                        "plex": {
+                                          "type": "object",
+                                          "properties": {
+                                            "guid": {
+                                              "type": "string",
+                                              "nullable": true
+                                            },
+                                            "slug": {
+                                              "type": "string",
+                                              "nullable": true
+                                            }
+                                          },
+                                          "nullable": true
+                                        },
+                                        "slug": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "trakt",
+                                        "slug"
+                                      ]
+                                    },
+                                    "images": {
+                                      "type": "object",
+                                      "properties": {
+                                        "fanart": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "poster": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "logo": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "clearart": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "banner": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "thumb": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "fanart",
+                                        "poster",
+                                        "logo",
+                                        "clearart",
+                                        "banner",
+                                        "thumb"
+                                      ],
+                                      "nullable": true
+                                    },
+                                    "aired_episodes": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "tagline": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "overview": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "first_aired": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "last_aired": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "airs": {
+                                      "type": "object",
+                                      "properties": {
+                                        "day": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "time": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "timezone": {
+                                          "type": "string",
+                                          "nullable": true
+                                        }
+                                      },
+                                      "nullable": true
+                                    },
+                                    "runtime": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "total_runtime": {
+                                      "type": "integer",
+                                      "nullable": true,
+                                      "description": "Total runtime in minutes. When exact runtime data is unavailable, this value may include estimated fallback runtimes and should be treated as an approximation."
+                                    },
+                                    "certification": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "network": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "status": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "ending": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "rating": {
+                                      "type": "number",
+                                      "format": "float",
+                                      "nullable": true
+                                    },
+                                    "votes": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "comment_count": {
+                                      "type": "integer",
+                                      "nullable": true
+                                    },
+                                    "trailer": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "homepage": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "updated_at": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "language": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "languages": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "nullable": true
+                                    },
+                                    "available_translations": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "nullable": true
+                                    },
+                                    "genres": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "nullable": true
+                                    },
+                                    "subgenres": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "nullable": true
+                                    },
+                                    "original_title": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "colors": {
+                                      "type": "object",
+                                      "properties": {
+                                        "poster": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          },
+                                          "nullable": true
+                                        }
+                                      },
+                                      "nullable": true
+                                    },
+                                    "social_ids": {
+                                      "type": "object",
+                                      "properties": {
+                                        "twitter": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "facebook": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "instagram": {
+                                          "type": "string",
+                                          "nullable": true
+                                        },
+                                        "wikipedia": {
+                                          "type": "string",
+                                          "nullable": true
+                                        }
+                                      },
+                                      "nullable": true
+                                    }
+                                  },
+                                  "required": [
+                                    "title",
+                                    "ids"
+                                  ],
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "type"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "person",
+                          "role",
+                          "watched_count",
+                          "titles"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "people"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "vip_required"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "traktAPI": [],
+            "traktOAuth": []
+          }
+        ],
+        "operationId": "getRecommendationsPeopleRecommend"
+      }
+    },
+    "/recommendations/people/{id}/hide": {
+      "post": {
+        "description": "#### 🔥 VIP Only 🔒 OAuth Required\nHide a person from getting recommended anymore.",
+        "summary": "Hide a recommended person",
+        "tags": [
+          "recommendations",
+          "people"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The id/slug of the resource."
+          }
+        ],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "vip_required"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "person_not_found"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "traktAPI": [],
+            "traktOAuth": []
+          }
+        ],
+        "operationId": "postRecommendationsPeopleHide"
+      },
+      "delete": {
+        "description": "#### 🔥 VIP Only 🔒 OAuth Required\nLet a hidden person get recommended again.",
+        "summary": "Unhide a recommended person",
+        "tags": [
+          "recommendations",
+          "people"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The id/slug of the resource."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "vip_required"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "person_not_found"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "traktAPI": [],
+            "traktOAuth": []
+          }
+        ],
+        "operationId": "deleteRecommendationsPeopleUnhide"
+      }
+    },
     "/media/trending": {
       "get": {
         "description": "#### 📄 Pagination ✨ Extended Info 🎚 Filters\nReturns trending movies and shows. Results are ordered by current watcher activity and can be filtered by media fields or ignored user state.",
@@ -107121,30 +108354,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -107910,30 +109119,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -109288,30 +110473,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -112416,6 +113577,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -112598,6 +113763,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -112776,6 +113945,10 @@
                                 },
                                 "updated_at": {
                                   "type": "string",
+                                  "nullable": true
+                                },
+                                "followable": {
+                                  "type": "boolean",
                                   "nullable": true
                                 },
                                 "images": {
@@ -114186,30 +115359,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -116792,30 +117941,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -117303,30 +118428,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -122234,6 +123335,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -122416,6 +123521,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -122594,6 +123703,10 @@
                                 },
                                 "updated_at": {
                                   "type": "string",
+                                  "nullable": true
+                                },
+                                "followable": {
+                                  "type": "boolean",
                                   "nullable": true
                                 },
                                 "images": {
@@ -124131,6 +125244,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -124313,6 +125430,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -124491,6 +125612,10 @@
                                 },
                                 "updated_at": {
                                   "type": "string",
+                                  "nullable": true
+                                },
+                                "followable": {
+                                  "type": "boolean",
                                   "nullable": true
                                 },
                                 "images": {
@@ -127857,6 +128982,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -128039,6 +129168,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -128217,6 +129350,10 @@
                                 },
                                 "updated_at": {
                                   "type": "string",
+                                  "nullable": true
+                                },
+                                "followable": {
+                                  "type": "boolean",
                                   "nullable": true
                                 },
                                 "images": {
@@ -129825,30 +130962,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -130386,30 +131499,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -130964,30 +132053,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -131516,30 +132581,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -132087,30 +133128,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -133063,30 +134080,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -133609,30 +134602,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -134939,6 +135908,10 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "followable": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
                           "images": {
                             "type": "object",
                             "properties": {
@@ -136103,6 +137076,10 @@
                           },
                           "updated_at": {
                             "type": "string",
+                            "nullable": true
+                          },
+                          "followable": {
+                            "type": "boolean",
                             "nullable": true
                           },
                           "images": {
@@ -137275,6 +138252,10 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "followable": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
                           "images": {
                             "type": "object",
                             "properties": {
@@ -138343,6 +139324,10 @@
                                 "type": "string",
                                 "nullable": true
                               },
+                              "followable": {
+                                "type": "boolean",
+                                "nullable": true
+                              },
                               "images": {
                                 "type": "object",
                                 "properties": {
@@ -138630,6 +139615,10 @@
                             "type": "string",
                             "nullable": true
                           },
+                          "followable": {
+                            "type": "boolean",
+                            "nullable": true
+                          },
                           "images": {
                             "type": "object",
                             "properties": {
@@ -138894,6 +139883,10 @@
                     },
                     "updated_at": {
                       "type": "string",
+                      "nullable": true
+                    },
+                    "followable": {
+                      "type": "boolean",
                       "nullable": true
                     },
                     "images": {
@@ -141078,6 +142071,525 @@
         "operationId": "getPeopleAwards"
       }
     },
+    "/people/{id}/follow": {
+      "post": {
+        "description": "#### 🔥 VIP Only 🔒 OAuth Required\nFollow an actor, director, writer or creator. Returns `201` for a new follow and `200` with the original `followed_at` if the user already follows this person.\n\nCheck `followable` on the person first: anyone else returns a `409`. Returns a `420` when the user already follows the most people allowed.",
+        "summary": "Follow a person",
+        "tags": [
+          "people"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The id/slug of the resource."
+          }
+        ],
+        "requestBody": {
+          "description": "Body",
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "followed_at": {
+                      "type": "string"
+                    },
+                    "person": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "ids": {
+                          "type": "object",
+                          "properties": {
+                            "slug": {
+                              "type": "string"
+                            },
+                            "trakt": {
+                              "type": "integer"
+                            },
+                            "tvdb": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "imdb": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "tmdb": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "slug",
+                            "trakt"
+                          ]
+                        },
+                        "social_ids": {
+                          "type": "object",
+                          "properties": {
+                            "twitter": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "facebook": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "instagram": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "wikipedia": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "tiktok": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "youtube": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "wikidata": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "wikipedia_language": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "nullable": true
+                        },
+                        "biography": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "summary": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "birthday": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "height": {
+                          "type": "number",
+                          "format": "float",
+                          "nullable": true
+                        },
+                        "death": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "birthplace": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "homepage": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "gender": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "known_for_department": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "followable": {
+                          "type": "boolean",
+                          "nullable": true
+                        },
+                        "images": {
+                          "type": "object",
+                          "properties": {
+                            "headshot": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "fanart": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "headshot",
+                            "fanart"
+                          ],
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "ids"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "followed_at",
+                    "person"
+                  ]
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "201",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "followed_at": {
+                      "type": "string"
+                    },
+                    "person": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "ids": {
+                          "type": "object",
+                          "properties": {
+                            "slug": {
+                              "type": "string"
+                            },
+                            "trakt": {
+                              "type": "integer"
+                            },
+                            "tvdb": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "imdb": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "tmdb": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "slug",
+                            "trakt"
+                          ]
+                        },
+                        "social_ids": {
+                          "type": "object",
+                          "properties": {
+                            "twitter": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "facebook": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "instagram": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "wikipedia": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "tiktok": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "youtube": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "wikidata": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "wikipedia_language": {
+                              "type": "string",
+                              "nullable": true
+                            }
+                          },
+                          "nullable": true
+                        },
+                        "biography": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "summary": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "birthday": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "height": {
+                          "type": "number",
+                          "format": "float",
+                          "nullable": true
+                        },
+                        "death": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "birthplace": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "homepage": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "gender": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "known_for_department": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "followable": {
+                          "type": "boolean",
+                          "nullable": true
+                        },
+                        "images": {
+                          "type": "object",
+                          "properties": {
+                            "headshot": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "fanart": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "headshot",
+                            "fanart"
+                          ],
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "ids"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "followed_at",
+                    "person"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "403",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "vip_required"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "person_not_found"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "person_not_followable"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "420": {
+            "description": "420",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "followed_people_limit_reached"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "traktAPI": [],
+            "traktOAuth": []
+          }
+        ],
+        "operationId": "postPeopleFollow"
+      },
+      "delete": {
+        "description": "#### 🔒 OAuth Required\nStop following a person. Also returns `204` if the user did not follow them.",
+        "summary": "Unfollow a person",
+        "tags": [
+          "people"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The id/slug of the resource."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "401",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "person_not_found"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "traktAPI": [],
+            "traktOAuth": []
+          }
+        ],
+        "operationId": "deletePeopleUnfollow"
+      }
+    },
     "/people/{id}/report": {
       "post": {
         "description": "#### 🔒 OAuth Required\nReport a person for moderator review. Send a `reason` and optional `message` with additional context. A user can only have one `pending` report per person.\n\n| reason | description |\n|---|---|\n| `duplicate` | Duplicate of another person on Trakt |\n| `remove` | Should be removed from Trakt |\n| `data_refresh` | Request a full metadata refresh |\n| `metadata` | Metadata is wrong (name, biography, etc) |\n| `adult` | Marked as adult when it shouldn't be (or vice versa) |\n| `language` | Not in English |\n| `spam` | Spam or fake person |\n| `tmdb` | Should use TMDB as the datasource |\n| `other` | Anything else (add details in `message`) |",
@@ -142125,30 +143637,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -142652,30 +144140,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -143163,30 +144627,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -143697,30 +145137,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "start_date",
             "in": "query",
             "schema": {
@@ -144199,30 +145615,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -144739,30 +146131,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -145338,30 +146706,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -145972,30 +147316,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -146915,30 +148235,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -148784,30 +150080,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -151689,30 +152961,6 @@
             }
           },
           {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
             "name": "runtimes",
             "in": "query",
             "schema": {
@@ -153460,30 +154708,6 @@
           },
           {
             "name": "ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "imdb_ratings",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_meters",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "rt_user_meters",
             "in": "query",
             "schema": {
               "type": "string",
@@ -155415,6 +156639,10 @@
                         },
                         "updated_at": {
                           "type": "string",
+                          "nullable": true
+                        },
+                        "followable": {
+                          "type": "boolean",
                           "nullable": true
                         },
                         "images": {
