@@ -38,14 +38,26 @@ data class SuggestedPeople(
                 },
                 people = dto.people
                     .map {
+                        val person = Person.fromDto(it.person)
+                        val role = RecommendedPerson.Role.fromValue(it.role)
                         Suggestion(
-                            person = Person.fromDto(it.person),
-                            role = RecommendedPerson.Role.fromValue(it.role),
+                            person = person.copy(
+                                knownForDepartment = person.knownForDepartment ?: role?.toDepartment(),
+                            ),
+                            role = role,
                             watchedCount = it.watchedCount,
                         )
                     }
                     .toImmutableList(),
             )
+        }
+
+        private fun RecommendedPerson.Role.toDepartment(): String {
+            return when (this) {
+                RecommendedPerson.Role.Acting -> "acting"
+                RecommendedPerson.Role.Directing -> "directing"
+                RecommendedPerson.Role.Making -> "creator"
+            }
         }
     }
 }
