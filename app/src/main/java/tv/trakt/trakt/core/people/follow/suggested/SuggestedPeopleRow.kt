@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package tv.trakt.trakt.core.people.follow.suggested
 
 import androidx.compose.animation.Crossfade
@@ -13,10 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -30,6 +34,7 @@ import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.people.SuggestedPeople
 import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role
+import tv.trakt.trakt.core.people.follow.suggested.context.SuggestedPersonContextSheet
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCard
 import tv.trakt.trakt.core.people.follow.ui.roleName
@@ -130,6 +135,8 @@ private fun SuggestedList(
     onFollowClick: (Person, Boolean) -> Unit,
     onHideClick: (Person, Boolean) -> Unit,
 ) {
+    var contextPerson by remember { mutableStateOf<Person?>(null) }
+
     LazyRow(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainRowSpace),
         contentPadding = contentPadding,
@@ -139,18 +146,35 @@ private fun SuggestedList(
             items = suggested.people,
             key = { it.id.value },
         ) { suggestion ->
+            val followed = suggestion.id in state.followedIds
+
             PersonFollowCard(
                 person = suggestion.person,
                 subtitle = suggestion.subtitle(),
-                followed = suggestion.id in state.followedIds,
+                followed = followed,
                 hidden = suggestion.id in state.hiddenIds,
                 onClick = { onPersonClick(suggestion.person) },
                 onFollowClick = { onFollowClick(suggestion.person, it) },
-                onHideClick = { onHideClick(suggestion.person, it) },
+                onMoreClick = when {
+                    followed -> {
+                        null
+                    }
+
+                    else -> {
+                        { contextPerson = suggestion.person }
+                    }
+                },
+                onUndoHideClick = { onHideClick(suggestion.person, false) },
                 modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
             )
         }
     }
+
+    SuggestedPersonContextSheet(
+        person = contextPerson,
+        onHideClick = { onHideClick(it, true) },
+        onDismiss = { contextPerson = null },
+    )
 }
 
 @Composable

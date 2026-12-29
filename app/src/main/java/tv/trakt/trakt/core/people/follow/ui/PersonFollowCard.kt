@@ -1,22 +1,21 @@
 package tv.trakt.trakt.core.people.follow.ui
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement.SpaceBetween
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -26,16 +25,13 @@ import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Person
-import tv.trakt.trakt.common.ui.theme.colors.Purple300
-import tv.trakt.trakt.common.ui.theme.colors.Shade940
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 
-private val CoverButtonTapSize = 44.dp
-private const val COVER_BUTTON_ALPHA = 0.76F
+private val FollowButtonSize = 32.dp
 private const val HIDDEN_COVER_ALPHA = 0.06F
 
 @Composable
@@ -47,100 +43,92 @@ internal fun PersonFollowCard(
     hidden: Boolean = false,
     onClick: () -> Unit = {},
     onFollowClick: (followed: Boolean) -> Unit = {},
-    onHideClick: ((hidden: Boolean) -> Unit)? = null,
+    onMoreClick: (() -> Unit)? = null,
+    onUndoHideClick: () -> Unit = {},
 ) {
     Column(
         verticalArrangement = spacedBy(8.dp),
         modifier = modifier,
     ) {
-        Box {
-            if (hidden) {
-                HiddenCover(
-                    onUndoClick = { onHideClick?.invoke(false) },
-                )
-            } else {
-                VerticalMediaCard(
-                    title = person.name,
-                    imageUrl = person.images?.getHeadshotUrl(),
-                    width = Dp.Infinity,
-                    more = false,
-                    onClick = onClick,
-                )
-
-                if (onHideClick != null && !followed) {
-                    CoverButton(
-                        iconRes = R.drawable.ic_close,
-                        iconSize = 12.dp,
-                        size = 28.dp,
-                        onClick = { onHideClick(true) },
-                        modifier = Modifier.align(Alignment.TopEnd),
-                    )
-                }
-
-                CoverButton(
-                    iconRes = when {
-                        followed -> R.drawable.ic_check
-                        else -> R.drawable.ic_person_add
-                    },
-                    iconSize = if (followed) 14.dp else 18.dp,
-                    iconTint = if (followed) Purple300 else Color.White,
-                    size = 30.dp,
-                    onClick = { onFollowClick(!followed) },
-                    modifier = Modifier.align(Alignment.BottomEnd),
-                )
-            }
+        if (hidden) {
+            HiddenCover(
+                onUndoClick = onUndoHideClick,
+            )
+        } else {
+            VerticalMediaCard(
+                title = person.name,
+                imageUrl = person.images?.getHeadshotUrl(),
+                width = Dp.Infinity,
+                more = onMoreClick != null,
+                onClick = onClick,
+                onLongClick = { onMoreClick?.invoke() },
+            )
         }
 
-        Column(verticalArrangement = spacedBy(1.dp)) {
-            Text(
-                text = person.name,
-                style = TraktTheme.typography.cardTitle,
-                color = TraktTheme.colors.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = when {
-                    hidden -> stringResource(R.string.text_person_not_interested)
-                    else -> subtitle
-                },
-                style = TraktTheme.typography.cardSubtitle,
-                color = TraktTheme.colors.textSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        Row(
+            horizontalArrangement = SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(
+                verticalArrangement = spacedBy(1.dp),
+                modifier = Modifier.weight(1F, fill = false),
+            ) {
+                Text(
+                    text = person.name,
+                    style = TraktTheme.typography.cardTitle,
+                    color = TraktTheme.colors.textPrimary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = when {
+                        hidden -> stringResource(R.string.text_person_not_interested)
+                        else -> subtitle
+                    },
+                    style = TraktTheme.typography.cardSubtitle,
+                    color = TraktTheme.colors.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+
+            if (!hidden) {
+                FollowButton(
+                    followed = followed,
+                    onClick = { onFollowClick(!followed) },
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun CoverButton(
-    @DrawableRes iconRes: Int,
-    iconSize: Dp,
-    size: Dp,
+private fun FollowButton(
+    followed: Boolean,
     modifier: Modifier = Modifier,
-    iconTint: Color = Color.White,
     onClick: () -> Unit,
 ) {
     Box(
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.CenterEnd,
         modifier = modifier
-            .size(CoverButtonTapSize)
+            .size(FollowButtonSize)
             .onClick(onClick = onClick),
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(size)
-                .background(Shade940.copy(alpha = COVER_BUTTON_ALPHA), CircleShape),
-        ) {
-            Icon(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(iconSize),
-            )
-        }
+        Icon(
+            painter = painterResource(
+                when {
+                    followed -> R.drawable.ic_check
+                    else -> R.drawable.ic_person_add
+                },
+            ),
+            contentDescription = null,
+            tint = when {
+                followed -> TraktTheme.colors.accent
+                else -> TraktTheme.colors.textPrimary
+            },
+            modifier = Modifier.size(if (followed) 14.dp else 18.dp),
+        )
     }
 }
 
@@ -180,7 +168,20 @@ private fun Preview() {
             person = PreviewData.person1,
             subtitle = "Acting",
             followed = false,
-            onHideClick = {},
+            onMoreClick = {},
+            modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewFollowed() {
+    TraktThemePreview {
+        PersonFollowCard(
+            person = PreviewData.person1,
+            subtitle = "Acting",
+            followed = true,
             modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
         )
     }
@@ -195,7 +196,7 @@ private fun PreviewHidden() {
             subtitle = "Acting",
             followed = false,
             hidden = true,
-            onHideClick = {},
+            onMoreClick = {},
             modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
         )
     }
