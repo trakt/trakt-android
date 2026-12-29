@@ -387,7 +387,7 @@ internal fun PersonDetailsContent(
                             .padding(
                                 start = 24.dp,
                                 end = 24.dp,
-                                top = 10.dp,
+                                top = 12.dp,
                                 bottom = 18.dp,
                             ),
                     )
