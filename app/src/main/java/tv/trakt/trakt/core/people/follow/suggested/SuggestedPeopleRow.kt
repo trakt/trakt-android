@@ -169,8 +169,7 @@ internal fun SuggestedPeopleHeader(
                 state.isPopular -> stringResource(R.string.list_title_cast_crew_popular)
                 else -> title
             },
-            subtitle = subtitle,
-            maxSubtitleLines = 2,
+            subtitle = subtitle.takeIf { !state.isPopular },
             chevron = onMoreClick != null,
             collapsed = state.collapsed,
             onCollapseClick = onCollapseClick,
@@ -287,7 +286,7 @@ private fun Preview() {
     TraktThemePreview {
         SuggestedPeopleRow(
             title = stringResource(R.string.list_title_cast_crew),
-            subtitle = stringResource(R.string.list_placeholder_cast_crew_following),
+            subtitle = stringResource(R.string.list_title_cast_crew_suggested),
             state = SuggestedPeopleState(
                 enabled = true,
                 suggested = SuggestedPeople(

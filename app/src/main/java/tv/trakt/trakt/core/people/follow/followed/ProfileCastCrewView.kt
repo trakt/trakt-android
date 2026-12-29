@@ -125,7 +125,7 @@ private fun ProfileSuggestedPeopleView(
 
     SuggestedPeopleRow(
         title = stringResource(R.string.list_title_cast_crew),
-        subtitle = stringResource(R.string.list_placeholder_cast_crew_following),
+        subtitle = stringResource(R.string.list_title_cast_crew_suggested),
         state = state,
         headerPadding = headerPadding,
         contentPadding = contentPadding,
