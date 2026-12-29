@@ -22,7 +22,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -185,16 +184,7 @@ private fun CastCrewContent(
                     }
                 }
                 state.people.isEmpty() -> {
-                    item(key = "empty") {
-                        Text(
-                            text = stringResource(R.string.list_placeholder_cast_crew_following),
-                            style = TraktTheme.typography.paragraphSmaller,
-                            color = TraktTheme.colors.textSecondary,
-                            modifier = Modifier
-                                .padding(sectionPadding)
-                                .padding(bottom = sectionSpace),
-                        )
-                    }
+                    Unit
                 }
                 else -> {
                     item(key = "following_header") {
@@ -304,7 +294,7 @@ private fun TitleBar(modifier: Modifier = Modifier) {
         )
         TraktHeader(
             title = stringResource(R.string.list_title_cast_crew),
-            subtitle = stringResource(R.string.preview_feature_description_follow_cast_crew),
+            subtitle = stringResource(R.string.list_placeholder_cast_crew_following),
             maxSubtitleLines = 2,
         )
     }
