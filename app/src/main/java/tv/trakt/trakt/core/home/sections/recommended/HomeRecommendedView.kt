@@ -114,6 +114,7 @@ internal fun HomeRecommendedView(
     onShowClick: (TraktId) -> Unit = {},
     onMovieClick: (TraktId) -> Unit = {},
     onListClick: (CustomList) -> Unit,
+    onPersonClick: (Person) -> Unit = {},
     onMoreClick: () -> Unit = {},
     onEmptyClick: () -> Unit = {},
     onVipClick: () -> Unit = {},
@@ -170,6 +171,7 @@ internal fun HomeRecommendedView(
                 is MovieItem -> contextMovieSheet = it
             }
         },
+        onPersonClick = onPersonClick,
         onFollowCardClick = {
             viewModel.logFollowCardClick()
             openCastCrew()
@@ -220,6 +222,7 @@ internal fun HomeRecommendedContent(
     onEmptyClick: () -> Unit = {},
     onCollapse: (collapsed: Boolean) -> Unit = {},
     onRecommendedModeClick: (RecommendedMode) -> Unit = {},
+    onPersonClick: (Person) -> Unit = {},
     onFollowCardClick: () -> Unit = {},
 ) {
     var animateCollapse by rememberSaveable { mutableStateOf(false) }
@@ -334,6 +337,7 @@ internal fun HomeRecommendedContent(
                                     onLongClick = onLongClick,
                                     followed = state.followed,
                                     suggestedPeople = state.suggestedPeople,
+                                    onPersonClick = onPersonClick,
                                     onFollowCardClick = onFollowCardClick,
                                 )
                             }
@@ -379,6 +383,7 @@ private fun ContentList(
     onLongClick: (RecommendedItem) -> Unit,
     followed: FollowedComingSoon,
     suggestedPeople: ImmutableList<Person>?,
+    onPersonClick: (Person) -> Unit,
     onFollowCardClick: () -> Unit,
 ) {
     val followCardIndex = remember(listItems, followed) {
@@ -405,10 +410,11 @@ private fun ContentList(
                 items = mediaItems,
                 key = { it.key },
             ) { item ->
+                val people = followed.people[item.key].orEmpty()
                 ContentListItem(
                     item = item,
                     mode = mode,
-                    peopleNames = followed.people[item.key]?.namesLabel(),
+                    peopleNames = people.namesLabel(),
                     watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
                     watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
                     watchlist = collection.isWatchlist(item.id, item.type),
@@ -418,6 +424,7 @@ private fun ContentList(
                     ),
                     onClick = { onClick(item) },
                     onLongClick = { onLongClick(item) },
+                    onPeopleClick = { people.firstOrNull()?.let(onPersonClick) },
                 )
             }
         }
@@ -449,9 +456,10 @@ private fun ContentListItem(
     watching: Boolean,
     watchlist: Boolean,
     modifier: Modifier = Modifier,
-    peopleNames: String? = null,
+    peopleNames: String = "",
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = {},
+    onPeopleClick: () -> Unit = {},
 ) {
     VerticalMediaCard(
         modifier = modifier,
@@ -537,11 +545,15 @@ private fun ContentListItem(
                 }
 
                 Text(
-                    text = peopleNames.orEmpty(),
+                    text = peopleNames,
                     style = TraktTheme.typography.cardSubtitle,
                     color = TraktTheme.colors.textSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.onClick(
+                        enabled = peopleNames.isNotEmpty(),
+                        onClick = onPeopleClick,
+                    ),
                 )
             }
         },

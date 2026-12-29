@@ -161,6 +161,13 @@ internal fun NavGraphBuilder.homeScreens(
             onNavigateToTodayOverview = ::navigateToTodayOverview,
             onNavigateToAllWatchlist = ::navigateToAllHomeWatchlist,
             onNavigateToAllRecommended = { navigateToDiscoverAll(DiscoverSection.Recommended) },
+            onNavigateToPerson = { person ->
+                navigateToPerson(
+                    personId = person.ids.trakt,
+                    sourceMediaId = null,
+                    backdropUrl = null,
+                )
+            },
             onNavigateToVip = { navigateToBilling(source = it) },
             onNavigateToToday = ::navigateToTodayStories,
             onNavigateToList = { navigateToListDetails(it) },
