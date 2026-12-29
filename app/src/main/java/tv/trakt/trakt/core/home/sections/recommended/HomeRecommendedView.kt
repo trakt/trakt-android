@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -65,17 +66,22 @@ import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.MediaMode.Media
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.MovieItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.ShowItem
 import tv.trakt.trakt.core.home.sections.recommended.HomeRecommendedEvent.HideError
+import tv.trakt.trakt.core.home.sections.recommended.model.FollowedComingSoon
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
 import tv.trakt.trakt.core.home.sections.recommended.ui.RecommendedModeChips
 import tv.trakt.trakt.core.home.sections.recommended.whythis.WhyThisSheet
 import tv.trakt.trakt.core.home.views.HomeEmptyView
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.people.follow.ui.FollowPeopleCard
+import tv.trakt.trakt.core.people.follow.ui.LocalOpenCastCrew
+import tv.trakt.trakt.core.people.follow.ui.namesLabel
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
@@ -101,6 +107,7 @@ internal fun HomeRecommendedView(
 
     val resources = LocalResources.current
     val snackbar = LocalSnackbarState.current
+    val openCastCrew = LocalOpenCastCrew.current
 
     var contextShowSheet by remember { mutableStateOf<ShowItem?>(null) }
     var contextMovieSheet by remember { mutableStateOf<MovieItem?>(null) }
@@ -148,13 +155,17 @@ internal fun HomeRecommendedView(
                 is MovieItem -> contextMovieSheet = it
             }
         },
+        onFollowCardClick = {
+            viewModel.logFollowCardClick()
+            openCastCrew()
+        },
     )
 
     ShowContextSheet(
         onListClick = onListClick,
         shareSource = "recommended-menu",
         show = contextShowSheet?.show,
-        showRecommended = true,
+        showRecommended = contextShowSheet?.key !in state.followed.people,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
         onWhyThis = { whyThisItem = contextShowSheet },
         onDismiss = { contextShowSheet = null },
@@ -164,7 +175,7 @@ internal fun HomeRecommendedView(
         onListClick = onListClick,
         shareSource = "recommended-menu",
         movie = contextMovieSheet?.movie,
-        showRecommended = true,
+        showRecommended = contextMovieSheet?.key !in state.followed.people,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
         onWhyThis = { whyThisItem = contextMovieSheet },
         onDismiss = { contextMovieSheet = null },
@@ -194,6 +205,7 @@ internal fun HomeRecommendedContent(
     onEmptyClick: () -> Unit = {},
     onCollapse: (collapsed: Boolean) -> Unit = {},
     onRecommendedModeClick: (RecommendedMode) -> Unit = {},
+    onFollowCardClick: () -> Unit = {},
 ) {
     var animateCollapse by rememberSaveable { mutableStateOf(false) }
 
@@ -262,7 +274,7 @@ internal fun HomeRecommendedContent(
                                 )
                             }
 
-                            state.items?.isEmpty() == true -> {
+                            state.items?.isEmpty() == true && !state.followed.hasFollowCard -> {
                                 val inspection = LocalInspectionMode.current
                                 val imageUrl = remember(inspection) {
                                     when {
@@ -295,6 +307,9 @@ internal fun HomeRecommendedContent(
                                     contentPadding = contentPadding,
                                     onClick = onClick,
                                     onLongClick = onLongClick,
+                                    followed = state.followed,
+                                    suggestedPeople = state.suggestedPeople,
+                                    onFollowCardClick = onFollowCardClick,
                                 )
                             }
                         }
@@ -336,7 +351,14 @@ private fun ContentList(
     contentPadding: PaddingValues,
     onClick: (RecommendedItem) -> Unit,
     onLongClick: (RecommendedItem) -> Unit,
+    followed: FollowedComingSoon,
+    suggestedPeople: ImmutableList<Person>?,
+    onFollowCardClick: () -> Unit,
 ) {
+    val (followedItems, recommendedItems) = remember(listItems, followed) {
+        listItems.partition { it.key in followed.people }
+    }
+    val emptyNames = if (followedItems.isEmpty()) null else ""
     val currentList = remember { mutableIntStateOf(listItems.hashCode()) }
 
     LaunchedEffect(listItems) {
@@ -353,24 +375,42 @@ private fun ContentList(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainRowSpace),
         contentPadding = contentPadding,
     ) {
-        items(
-            items = listItems,
-            key = { it.key },
-        ) { item ->
-            ContentListItem(
-                item = item,
-                mode = mode,
-                watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
-                watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
-                watchlist = collection.isWatchlist(item.id, item.type),
-                modifier = Modifier.animateItem(
-                    fadeInSpec = null,
-                    fadeOutSpec = null,
-                ),
-                onClick = { onClick(item) },
-                onLongClick = { onLongClick(item) },
-            )
+        val contentItems: LazyListScope.(List<RecommendedItem>) -> Unit = { mediaItems ->
+            items(
+                items = mediaItems,
+                key = { it.key },
+            ) { item ->
+                ContentListItem(
+                    item = item,
+                    mode = mode,
+                    peopleNames = followed.people[item.key]?.namesLabel() ?: emptyNames,
+                    watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
+                    watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
+                    watchlist = collection.isWatchlist(item.id, item.type),
+                    modifier = Modifier.animateItem(
+                        fadeInSpec = null,
+                        fadeOutSpec = null,
+                    ),
+                    onClick = { onClick(item) },
+                    onLongClick = { onLongClick(item) },
+                )
+            }
         }
+
+        contentItems(followedItems)
+        if (followed.hasFollowCard) {
+            item(key = "follow_people") {
+                FollowPeopleCard(
+                    people = suggestedPeople,
+                    onClick = onFollowCardClick,
+                    modifier = Modifier.animateItem(
+                        fadeInSpec = null,
+                        fadeOutSpec = null,
+                    ),
+                )
+            }
+        }
+        contentItems(recommendedItems)
     }
 }
 
@@ -382,6 +422,7 @@ private fun ContentListItem(
     watching: Boolean,
     watchlist: Boolean,
     modifier: Modifier = Modifier,
+    peopleNames: String? = null,
     onClick: () -> Unit = {},
     onLongClick: () -> Unit = {},
 ) {
@@ -436,32 +477,47 @@ private fun ContentListItem(
                 }
             }
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = spacedBy(4.dp),
-                modifier = chipModifier.height(14.dp),
+            Column(
+                verticalArrangement = spacedBy(4.dp),
+                modifier = chipModifier,
             ) {
-                if (mode == Media) {
-                    Icon(
-                        painter = painterResource(item.icon),
-                        contentDescription = null,
-                        tint = TraktTheme.colors.chipContent,
-                        modifier = Modifier
-                            .size(13.dp)
-                            .graphicsLayer {
-                                translationY = (-0.25).dp.toPx()
-                            },
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = spacedBy(4.dp),
+                    modifier = Modifier.height(14.dp),
+                ) {
+                    if (mode == Media) {
+                        Icon(
+                            painter = painterResource(item.icon),
+                            contentDescription = null,
+                            tint = TraktTheme.colors.chipContent,
+                            modifier = Modifier
+                                .size(13.dp)
+                                .graphicsLayer {
+                                    translationY = (-0.25).dp.toPx()
+                                },
+                        )
+                    }
+
+                    Text(
+                        text = footerText,
+                        style = TraktTheme.typography.cardTitle,
+                        color = TraktTheme.colors.textPrimary,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
 
-                Text(
-                    text = footerText,
-                    style = TraktTheme.typography.cardTitle,
-                    color = TraktTheme.colors.textPrimary,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (peopleNames != null) {
+                    Text(
+                        text = peopleNames,
+                        style = TraktTheme.typography.cardSubtitle,
+                        color = TraktTheme.colors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         },
     )

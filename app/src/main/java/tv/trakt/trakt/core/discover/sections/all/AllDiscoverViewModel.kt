@@ -5,8 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,6 +37,7 @@ import tv.trakt.trakt.common.model.MediaMode.Media
 import tv.trakt.trakt.common.model.MediaMode.Movies
 import tv.trakt.trakt.common.model.MediaMode.Shows
 import tv.trakt.trakt.common.model.Movie
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.discover.DiscoverItem
@@ -49,10 +53,12 @@ import tv.trakt.trakt.core.discover.sections.all.usecases.GetAllDiscoverMoviesUs
 import tv.trakt.trakt.core.discover.sections.all.usecases.GetAllDiscoverShowsUseCase
 import tv.trakt.trakt.core.discover.usecases.GetDiscoverMediaUseCase
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
+import tv.trakt.trakt.core.home.sections.recommended.model.FollowedComingSoon
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.ComingSoon
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.OutNow
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetAnticipatedRecommendationsUseCase
+import tv.trakt.trakt.core.home.sections.recommended.usecase.GetFollowedComingSoonUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedMovieUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedShowUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.RecommendedModeUseCase
@@ -70,6 +76,7 @@ internal class AllDiscoverViewModel(
     private val hideRecommendedShowUseCase: HideRecommendedShowUseCase,
     private val hideRecommendedMovieUseCase: HideRecommendedMovieUseCase,
     private val getAnticipatedRecommendationsUseCase: GetAnticipatedRecommendationsUseCase,
+    private val getFollowedComingSoonUseCase: GetFollowedComingSoonUseCase,
     private val recommendedModeUseCase: RecommendedModeUseCase,
     private val collectionStateProvider: CollectionStateProvider,
     private val seasonalThemeUseCase: SeasonalThemeUseCase,
@@ -80,6 +87,7 @@ internal class AllDiscoverViewModel(
     private val filterState = MutableStateFlow(filterManager.getFilter())
     private val typeState = MutableStateFlow(destination.source)
     private val itemsState = MutableStateFlow(initialState.items)
+    private val followedPeopleState = MutableStateFlow(initialState.followedPeople)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val loadingMoreState = MutableStateFlow(initialState.loadingMore)
     private val errorState = MutableStateFlow(initialState.error)
@@ -96,6 +104,7 @@ internal class AllDiscoverViewModel(
         observeSeasonalTheme()
         observeData()
         observeRecommendedMode()
+        observeFollowedOutdated()
 
         analytics.logScreenView(
             screenName = "all_discover_${destination.source.name.lowercase()}",
@@ -135,6 +144,19 @@ internal class AllDiscoverViewModel(
             .launchIn(viewModelScope)
     }
 
+    private fun observeFollowedOutdated() {
+        if (destination.source != Recommended) {
+            return
+        }
+        getFollowedComingSoonUseCase.observeOutdated()
+            .onEach {
+                if (recommendedModeState.value == ComingSoon) {
+                    loadData()
+                }
+            }
+            .launchIn(viewModelScope)
+    }
+
     private fun observeData() {
         collectionStateProvider
             .launchIn(viewModelScope)
@@ -148,7 +170,7 @@ internal class AllDiscoverViewModel(
                 }
                 loadLocalData()
 
-                val initialData = fetchItems()
+                val initialData = fetchInitialItems()
                 itemsState.update { initialData.toImmutableList() }
                 hasMoreData = initialData.isNotEmpty()
             } catch (error: Exception) {
@@ -173,6 +195,7 @@ internal class AllDiscoverViewModel(
 
                 val data = fetchItems()
                 itemsState.update { data.toImmutableList() }
+                hasMoreData = data.isNotEmpty()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
@@ -228,9 +251,9 @@ internal class AllDiscoverViewModel(
 
     private suspend fun fetchLocalItems(): List<DiscoverItem> {
         if (recommendedModeState.value == ComingSoon) {
-            return getAnticipatedRecommendationsUseCase
-                .getLocalItems(filterState.value.mode)
-                .map(::toDiscoverItem)
+            val followed = getFollowedComingSoonUseCase.getLocalTitles(filterState.value)
+                ?: return emptyList()
+            return fetchLocalComingSoon(followed)
         }
         val source = destination.source
         return when (filterState.value.mode) {
@@ -240,17 +263,34 @@ internal class AllDiscoverViewModel(
         }
     }
 
+    private suspend fun fetchLocalComingSoon(followed: FollowedComingSoon): List<DiscoverItem> {
+        followedPeopleState.update { followed.people }
+        return followed
+            .withRecommended(getAnticipatedRecommendationsUseCase.getLocalItems(filterState.value.mode))
+            .map(::toDiscoverItem)
+    }
+
+    private suspend fun fetchInitialItems(): List<DiscoverItem> {
+        return try {
+            fetchItems()
+        } catch (error: Exception) {
+            error.rethrowCancellation()
+            if (recommendedModeState.value == ComingSoon) {
+                // Held back while loading so titles from followed people do not make the list jump.
+                val followed = getFollowedComingSoonUseCase.getLocalTitles(filterState.value) ?: FollowedComingSoon()
+                val cached = fetchLocalComingSoon(followed)
+                itemsState.update { cached.toImmutableList() }
+            }
+            throw error
+        }
+    }
+
     private suspend fun fetchItems(page: Int = 1): List<DiscoverItem> {
         val filter = filterState.value
         if (recommendedModeState.value == ComingSoon) {
-            return getAnticipatedRecommendationsUseCase.getItems(
-                mode = filter.mode,
-                limit = DEFAULT_ALL_LIMIT,
-                page = page,
-                skipLocal = true,
-                filters = filter,
-            ).map(::toDiscoverItem)
+            return fetchComingSoon(page = page, filter = filter)
         }
+        followedPeopleState.update { initialState.followedPeople }
         return when (filter.mode) {
             Media -> {
                 getDiscoverMediaUseCase.getMedia(
@@ -267,6 +307,28 @@ internal class AllDiscoverViewModel(
             Movies -> {
                 fetchMovies(page = page, filter = filter)
             }
+        }
+    }
+
+    private suspend fun fetchComingSoon(
+        page: Int,
+        filter: GlobalFilter,
+    ): List<DiscoverItem> {
+        return coroutineScope {
+            val followedAsync = async {
+                if (page == 1) getFollowedComingSoonUseCase.getTitles(filter) else null
+            }
+            val recommended = getAnticipatedRecommendationsUseCase.getItems(
+                mode = filter.mode,
+                limit = DEFAULT_ALL_LIMIT,
+                page = page,
+                skipLocal = true,
+                filters = filter,
+            )
+            val followed = followedAsync.await()
+            followed?.let { followedPeopleState.update { _ -> it.people } }
+
+            (followed?.withRecommended(recommended) ?: recommended).map(::toDiscoverItem)
         }
     }
 
@@ -357,6 +419,7 @@ internal class AllDiscoverViewModel(
         sessionManager.observeProfile(),
         errorState,
         recommendedModeState,
+        followedPeopleState,
     ) { state ->
         AllDiscoverState(
             type = state[0] as DiscoverSection,
@@ -368,6 +431,7 @@ internal class AllDiscoverViewModel(
             user = state[6] as? User,
             error = state[7] as Exception?,
             recommendedMode = state[8] as RecommendedMode?,
+            followedPeople = state[9] as ImmutableMap<String, ImmutableList<Person>>,
         )
     }.stateIn(
         scope = viewModelScope,

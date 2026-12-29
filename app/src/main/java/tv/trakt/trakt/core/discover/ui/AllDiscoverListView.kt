@@ -23,17 +23,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Images.Size.Thumb
 import tv.trakt.trakt.common.model.MediaMode
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.discover.DiscoverItem
 import tv.trakt.trakt.common.model.discover.DiscoverItem.MovieItem
 import tv.trakt.trakt.common.model.discover.DiscoverItem.ShowItem
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.movies.ui.MovieMetaFooter
+import tv.trakt.trakt.core.people.follow.ui.namesLabel
 import tv.trakt.trakt.core.shows.ui.ShowMetaFooter
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
@@ -48,6 +52,7 @@ internal fun AllDiscoverListView(
     filter: MediaMode,
     items: ImmutableList<DiscoverItem>,
     modifier: Modifier = Modifier,
+    followedPeople: ImmutableMap<String, ImmutableList<Person>> = persistentMapOf(),
     title: @Composable (() -> Unit)? = null,
     loading: Boolean,
     loadingMore: Boolean,
@@ -92,6 +97,7 @@ internal fun AllDiscoverListView(
 
         listItems(
             items = items,
+            followedPeople = followedPeople,
             loading = loading,
             collectionState = collectionState,
             mediaIcon = (filter == MediaMode.Media),
@@ -140,6 +146,7 @@ internal fun AllDiscoverListView(
 
 private fun LazyListScope.listItems(
     items: ImmutableList<DiscoverItem>,
+    followedPeople: ImmutableMap<String, ImmutableList<Person>>,
     collectionState: UserCollectionState,
     mediaIcon: Boolean,
     loading: Boolean,
@@ -154,6 +161,7 @@ private fun LazyListScope.listItems(
             is ShowItem -> {
                 ShowListItem(
                     item = item,
+                    people = followedPeople[item.key],
                     enabled = !loading,
                     watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
                     watching = collectionState.isWatching(item.id, item.type, item.airedEpisodes),
@@ -173,6 +181,7 @@ private fun LazyListScope.listItems(
             is MovieItem -> {
                 MovieListItem(
                     item = item,
+                    people = followedPeople[item.key],
                     enabled = !loading,
                     watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
                     watchlist = collectionState.isWatchlist(item.id, item.type),
@@ -194,6 +203,7 @@ private fun LazyListScope.listItems(
 @Composable
 private fun ShowListItem(
     item: ShowItem,
+    people: ImmutableList<Person>?,
     enabled: Boolean,
     watched: Boolean,
     watching: Boolean,
@@ -211,7 +221,7 @@ private fun ShowListItem(
         enabled = enabled,
         title = item.show.title,
         titleOriginal = item.show.titleOriginal,
-        subtitle = genresText,
+        subtitle = people?.namesLabel() ?: genresText,
         contentImageUrl = item.images?.getPosterUrl(),
         containerImageUrl = item.images?.getFanartUrl(Thumb),
         watched = watched,
@@ -233,6 +243,7 @@ private fun ShowListItem(
 @Composable
 private fun MovieListItem(
     item: MovieItem,
+    people: ImmutableList<Person>?,
     enabled: Boolean,
     modifier: Modifier = Modifier,
     mediaIcon: Boolean,
@@ -249,7 +260,7 @@ private fun MovieListItem(
         enabled = enabled,
         title = item.movie.title,
         titleOriginal = item.movie.titleOriginal,
-        subtitle = genresText,
+        subtitle = people?.namesLabel() ?: genresText,
         contentImageUrl = item.images?.getPosterUrl(),
         containerImageUrl = item.images?.getFanartUrl(Thumb),
         watched = watched,
