@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -42,6 +43,7 @@ import tv.trakt.trakt.common.model.awards.AwardCeremonyKey
 import tv.trakt.trakt.common.model.awards.AwardEntry
 import tv.trakt.trakt.common.model.awards.AwardMedia
 import tv.trakt.trakt.core.summary.awards.model.AwardGroup
+import tv.trakt.trakt.core.summary.awards.model.AwardNomination
 import tv.trakt.trakt.core.summary.recap.ui.RecapCard
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -104,9 +106,9 @@ internal fun AwardsView(
                         modifier = Modifier.padding(top = 10.dp),
                     ) {
                         Column(verticalArrangement = spacedBy(16.dp)) {
-                            group.entries.forEach { entry ->
+                            group.entries.forEach { nomination ->
                                 AwardRow(
-                                    entry = entry,
+                                    nomination = nomination,
                                     onPersonClick = onPersonClick,
                                     onMediaClick = onMediaClick,
                                 )
@@ -155,20 +157,23 @@ private fun groupTally(group: AwardGroup): AnnotatedString {
 
 @Composable
 private fun AwardRow(
-    entry: AwardEntry,
+    nomination: AwardNomination,
     onPersonClick: (SlugId) -> Unit,
     onMediaClick: (AwardMedia) -> Unit,
 ) {
+    val entry = nomination.entry
+    val personSlug = entry.personSlug.takeUnless { nomination.isShared }
+
     Row(
         verticalAlignment = CenterVertically,
         horizontalArrangement = spacedBy(10.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
         AwardImage(
-            imageUrl = entry.personImageUrl,
+            imageUrl = entry.personImageUrl.takeUnless { nomination.isShared },
             won = entry.won,
-            modifier = Modifier.onClick(enabled = entry.personSlug != null) {
-                entry.personSlug?.let(onPersonClick)
+            modifier = Modifier.onClick(enabled = personSlug != null) {
+                personSlug?.let(onPersonClick)
             },
         )
 
@@ -196,13 +201,9 @@ private fun AwardRow(
                 )
             }
             if (entry.personName != null) {
-                Text(
-                    text = entry.personName.orEmpty(),
-                    color = TraktTheme.colors.textSecondary,
-                    style = TraktTheme.typography.paragraphSmaller,
-                    modifier = Modifier.onClick(enabled = entry.personSlug != null) {
-                        entry.personSlug?.let(onPersonClick)
-                    },
+                AwardRecipients(
+                    recipients = nomination.recipients,
+                    onPersonClick = onPersonClick,
                 )
             }
             if (media == null) {
@@ -215,6 +216,26 @@ private fun AwardRow(
         }
 
         AwardTag(won = entry.won)
+    }
+}
+
+@Composable
+private fun AwardRecipients(
+    recipients: ImmutableList<AwardEntry>,
+    onPersonClick: (SlugId) -> Unit,
+) {
+    FlowRow(horizontalArrangement = spacedBy(4.dp)) {
+        recipients.forEachIndexed { index, recipient ->
+            val separator = if (index < recipients.lastIndex) "," else ""
+            Text(
+                text = recipient.personName.orEmpty() + separator,
+                color = TraktTheme.colors.textSecondary,
+                style = TraktTheme.typography.paragraphSmaller,
+                modifier = Modifier.onClick(enabled = recipient.personSlug != null) {
+                    recipient.personSlug?.let(onPersonClick)
+                },
+            )
+        }
     }
 }
 
@@ -327,6 +348,24 @@ private val PreviewGroups = AwardGroup.fromEntries(
             won = false,
             edition = 74,
             personName = "Peter Jackson",
+        ),
+        previewEntry(
+            AwardCeremonyKey.Oscars,
+            "Academy Awards",
+            "Best Visual Effects",
+            2002,
+            won = true,
+            edition = 74,
+            personName = "Jim Rygiel",
+        ),
+        previewEntry(
+            AwardCeremonyKey.Oscars,
+            "Academy Awards",
+            "Best Visual Effects",
+            2002,
+            won = true,
+            edition = 74,
+            personName = "Randall William Cook",
         ),
         previewEntry(AwardCeremonyKey.Cannes, "Cannes Film Festival", "Palme d'Or", 1998, won = false),
         previewEntry(AwardCeremonyKey.Cannes, "Cannes Film Festival", "Grand Prix", 2002, won = false),
