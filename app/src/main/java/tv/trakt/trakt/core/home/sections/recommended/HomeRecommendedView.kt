@@ -37,20 +37,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.common.core.user.UserCollectionState
@@ -59,11 +64,13 @@ import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.relativeDateString
 import tv.trakt.trakt.common.helpers.extensions.relativeDateTimeString
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
+import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.MediaMode.Media
 import tv.trakt.trakt.common.model.Person
@@ -83,11 +90,19 @@ import tv.trakt.trakt.core.people.follow.ui.FollowPeopleCard
 import tv.trakt.trakt.core.people.follow.ui.LocalOpenCastCrew
 import tv.trakt.trakt.core.people.follow.ui.namesLabel
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
+
+private val CardFooterSpace = 10.dp
+private val CardInfoHeight = 14.dp
+private val CardInfoMinHeight = 16.dp
+private val CardNamesSpace = 4.dp
+private val SkeletonFooterHeight = 22.dp
+private val MinSectionSpace = 8.dp
 
 @Composable
 internal fun HomeRecommendedView(
@@ -209,12 +224,19 @@ internal fun HomeRecommendedContent(
 ) {
     var animateCollapse by rememberSaveable { mutableStateOf(false) }
 
+    val footerHeight = CardFooterSpace + CardInfoHeight + CardNamesSpace + rememberNamesHeight()
+    val namesExtraHeight = footerHeight - CardFooterSpace - CardInfoMinHeight
+    val sectionOverlap = namesExtraHeight
+        .coerceAtMost(TraktTheme.spacing.mainSectionVerticalSpace - MinSectionSpace)
+
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.mainRowHeaderSpace),
         modifier = modifier
+            .overlapNextSection(sectionOverlap)
             .animateContentSize(
                 animationSpec = if (animateCollapse) spring() else snap(),
-            ),
+            )
+            .padding(bottom = if (state.collapsed == true) sectionOverlap else 0.dp),
     ) {
         TraktSectionHeader(
             title = stringResource(R.string.list_title_recommended),
@@ -254,7 +276,7 @@ internal fun HomeRecommendedContent(
                             contentPadding = contentPadding,
                             modifier = Modifier
                                 .onSizeChanged { loadingHeight = with(density) { it.height.toDp() } }
-                                .padding(bottom = 3.75.dp),
+                                .padding(bottom = footerHeight - SkeletonFooterHeight),
                         )
                     }
 
@@ -270,7 +292,9 @@ internal fun HomeRecommendedContent(
                                     color = TraktTheme.colors.textSecondary,
                                     style = TraktTheme.typography.meta,
                                     maxLines = 10,
-                                    modifier = Modifier.padding(contentPadding),
+                                    modifier = Modifier
+                                        .padding(contentPadding)
+                                        .padding(bottom = namesExtraHeight),
                                 )
                             }
 
@@ -295,7 +319,7 @@ internal fun HomeRecommendedContent(
                                     modifier = Modifier
                                         .heightIn(min = loadingHeight)
                                         .padding(contentPadding)
-                                        .padding(bottom = 6.dp),
+                                        .padding(bottom = 6.dp + namesExtraHeight),
                                 )
                             }
 
@@ -304,6 +328,7 @@ internal fun HomeRecommendedContent(
                                     mode = state.filter?.mode,
                                     collection = collectionState,
                                     listItems = (state.items ?: emptyList()).toImmutableList(),
+                                    footerHeight = footerHeight,
                                     contentPadding = contentPadding,
                                     onClick = onClick,
                                     onLongClick = onLongClick,
@@ -348,6 +373,7 @@ private fun ContentList(
     collection: UserCollectionState,
     listState: LazyListState = rememberLazyListState(),
     listItems: ImmutableList<RecommendedItem>,
+    footerHeight: Dp,
     contentPadding: PaddingValues,
     onClick: (RecommendedItem) -> Unit,
     onLongClick: (RecommendedItem) -> Unit,
@@ -358,7 +384,6 @@ private fun ContentList(
     val (followedItems, recommendedItems) = remember(listItems, followed) {
         listItems.partition { it.key in followed.people }
     }
-    val emptyNames = if (followedItems.isEmpty()) null else ""
     val currentList = remember { mutableIntStateOf(listItems.hashCode()) }
 
     LaunchedEffect(listItems) {
@@ -383,7 +408,7 @@ private fun ContentList(
                 ContentListItem(
                     item = item,
                     mode = mode,
-                    peopleNames = followed.people[item.key]?.namesLabel() ?: emptyNames,
+                    peopleNames = followed.people[item.key]?.namesLabel(),
                     watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
                     watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
                     watchlist = collection.isWatchlist(item.id, item.type),
@@ -403,10 +428,12 @@ private fun ContentList(
                 FollowPeopleCard(
                     people = suggestedPeople,
                     onClick = onFollowCardClick,
-                    modifier = Modifier.animateItem(
-                        fadeInSpec = null,
-                        fadeOutSpec = null,
-                    ),
+                    modifier = Modifier
+                        .animateItem(
+                            fadeInSpec = null,
+                            fadeOutSpec = null,
+                        )
+                        .padding(bottom = footerHeight),
                 )
             }
         }
@@ -435,7 +462,7 @@ private fun ContentListItem(
         watchlist = watchlist,
         onClick = onClick,
         onLongClick = onLongClick,
-        chipSpacing = 10.dp,
+        chipSpacing = CardFooterSpace,
         chipContent = { chipModifier ->
             val footerText = when (item) {
                 is MovieItem -> {
@@ -478,13 +505,13 @@ private fun ContentListItem(
             }
 
             Column(
-                verticalArrangement = spacedBy(4.dp),
+                verticalArrangement = spacedBy(CardNamesSpace),
                 modifier = chipModifier,
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = spacedBy(4.dp),
-                    modifier = Modifier.height(14.dp),
+                    modifier = Modifier.height(CardInfoHeight),
                 ) {
                     if (mode == Media) {
                         Icon(
@@ -509,18 +536,37 @@ private fun ContentListItem(
                     )
                 }
 
-                if (peopleNames != null) {
-                    Text(
-                        text = peopleNames,
-                        style = TraktTheme.typography.cardSubtitle,
-                        color = TraktTheme.colors.textSecondary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                Text(
+                    text = peopleNames.orEmpty(),
+                    style = TraktTheme.typography.cardSubtitle,
+                    color = TraktTheme.colors.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         },
     )
+}
+
+@Composable
+private fun rememberNamesHeight(): Dp {
+    val textMeasurer = rememberTextMeasurer()
+    val style = TraktTheme.typography.cardSubtitle
+    val density = LocalDensity.current
+
+    return remember(textMeasurer, style, density) {
+        val height = textMeasurer.measure(text = "", style = style, maxLines = 1).size.height
+        with(density) { height.toDp() }
+    }
+}
+
+private fun Modifier.overlapNextSection(height: Dp): Modifier {
+    return layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        layout(placeable.width, (placeable.height - height.roundToPx()).coerceAtLeast(0)) {
+            placeable.place(0, 0)
+        }
+    }
 }
 
 @Preview(
@@ -536,6 +582,26 @@ private fun Preview() {
                 loading = Done,
                 items = EmptyImmutableList,
                 recommendedMode = RecommendedMode.ComingSoon,
+            ),
+            collectionState = UserCollectionState.Default,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewFollowedPeople() {
+    val movies = listOf(PreviewData.movie1, PreviewData.movie2).map { MovieItem(it) }
+
+    TraktThemePreview {
+        HomeRecommendedContent(
+            state = HomeRecommendedState(
+                loading = Done,
+                items = movies.toImmutableList(),
+                recommendedMode = RecommendedMode.ComingSoon,
+                followed = FollowedComingSoon(
+                    people = persistentMapOf(movies.first().key to persistentListOf(PreviewData.person1)),
+                ),
             ),
             collectionState = UserCollectionState.Default,
         )
