@@ -29,7 +29,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun SocialUserViewSkeleton(
     modifier: Modifier = Modifier,
-    size: Dp = 56.dp,
+    size: Dp = 64.dp,
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "infiniteTransition")
     val shimmerTransition by infiniteTransition
