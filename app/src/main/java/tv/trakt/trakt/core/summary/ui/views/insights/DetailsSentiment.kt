@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -201,41 +202,43 @@ internal fun DetailsMatchOnly(
 ) {
     val radialGradient = rememberInsightsGradient()
 
-    Column(
-        verticalArrangement = spacedBy(12.dp),
-        modifier = modifier.insightsCard(
-            brush = radialGradient,
-            elevation = TraktTheme.colors.shadowDefault,
-        ),
+    Row(
+        horizontalArrangement = spacedBy(12.dp),
+        verticalAlignment = CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .insightsCard(
+                brush = radialGradient,
+                elevation = TraktTheme.colors.shadowDefault,
+                contentPadding = PaddingValues(
+                    start = CardPadding,
+                    top = MatchCornerPadding,
+                    end = MatchCornerPadding,
+                    bottom = MatchCornerPadding,
+                ),
+            ),
     ) {
+        MatchTierHeading(
+            score = match.score,
+            kind = match.kind,
+            modifier = Modifier.weight(1F),
+        )
+
         MatchRing(
             score = match.score,
             kind = match.kind,
             avatarUrl = match.avatarUrl,
-            size = MatchRingSize.Drawer,
         )
 
-        Row(
-            horizontalArrangement = spacedBy(12.dp),
-            verticalAlignment = Alignment.Bottom,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            MatchTierHeading(
-                score = match.score,
-                kind = match.kind,
-                modifier = Modifier.weight(1F),
+        if (match.score != null) {
+            Icon(
+                painter = painterResource(R.drawable.ic_back_arrow),
+                contentDescription = null,
+                tint = TraktTheme.colors.textPrimary,
+                modifier = Modifier
+                    .size(20.dp)
+                    .rotate(180F),
             )
-
-            if (match.score != null) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_back_arrow),
-                    contentDescription = null,
-                    tint = TraktTheme.colors.textPrimary,
-                    modifier = Modifier
-                        .size(20.dp)
-                        .rotate(180F),
-                )
-            }
         }
     }
 }
@@ -261,11 +264,13 @@ private fun rememberInsightsGradient(): ShaderBrush {
     }
 }
 
+private val CardPadding = 20.dp
 private val MatchCornerPadding = 12.dp
 
 private fun Modifier.insightsCard(
     brush: ShaderBrush,
     elevation: Dp,
+    contentPadding: PaddingValues = PaddingValues(CardPadding),
 ): Modifier {
     return this
         .shadow(
@@ -278,7 +283,7 @@ private fun Modifier.insightsCard(
             brush = brush,
             shape = DefaultCardShape,
         )
-        .padding(20.dp)
+        .padding(contentPadding)
 }
 
 @Composable
@@ -704,12 +709,28 @@ private fun PreviewMatchOnly() {
             verticalArrangement = spacedBy(16.dp),
             modifier = Modifier.padding(16.dp),
         ) {
-            DetailsMatchOnly(
-                match = InsightsMatch(score = 74, kind = MediaMatch.Kind.Hype, avatarUrl = null),
-            )
-            DetailsMatchOnly(
-                match = InsightsMatch(score = null, kind = MediaMatch.Kind.Match, avatarUrl = null),
-            )
+            listOf(95, 75, 50, 20, 5, null).forEach { score ->
+                DetailsMatchOnly(
+                    match = InsightsMatch(score = score, kind = MediaMatch.Kind.Match, avatarUrl = null),
+                )
+            }
+        }
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewHypeOnly() {
+    TraktThemePreview {
+        Column(
+            verticalArrangement = spacedBy(16.dp),
+            modifier = Modifier.padding(16.dp),
+        ) {
+            listOf(90, 75, 50, 20, null).forEach { score ->
+                DetailsMatchOnly(
+                    match = InsightsMatch(score = score, kind = MediaMatch.Kind.Hype, avatarUrl = null),
+                )
+            }
         }
     }
 }
