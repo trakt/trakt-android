@@ -17,9 +17,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 internal val OutlinePillHeight = 28.dp
+private val OutlinePillIconSize = 12.dp
 internal const val OUTLINE_ALPHA = 0.24F
 
 @Composable
@@ -27,6 +29,7 @@ internal fun OutlinePillButton(
     text: String,
     modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int? = null,
+    loading: Boolean = false,
     onClick: () -> Unit = {},
 ) {
     Row(
@@ -36,15 +39,17 @@ internal fun OutlinePillButton(
             .height(OutlinePillHeight)
             .clip(CircleShape)
             .border(1.dp, TraktTheme.colors.textPrimary.copy(alpha = OUTLINE_ALPHA), CircleShape)
-            .onClick(indication = true, onClick = onClick)
+            .onClick(enabled = !loading, indication = true, onClick = onClick)
             .padding(horizontal = 12.dp),
     ) {
-        iconRes?.let {
+        if (loading) {
+            FilmProgressIndicator(size = OutlinePillIconSize)
+        } else if (iconRes != null) {
             Icon(
-                painter = painterResource(it),
+                painter = painterResource(iconRes),
                 contentDescription = null,
                 tint = TraktTheme.colors.textPrimary,
-                modifier = Modifier.size(12.dp),
+                modifier = Modifier.size(OutlinePillIconSize),
             )
         }
         Text(

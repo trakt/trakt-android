@@ -32,9 +32,13 @@ internal data class PersonDetailsState(
     val spoilersHidden: Boolean = true,
     val followEnabled: Boolean = false,
     val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
+    val pendingFollow: Boolean? = null,
 ) {
     val isFollowed: Boolean
-        get() = personDetails?.ids?.trakt in followedIds
+        get() = pendingFollow?.not() ?: (personDetails?.ids?.trakt in followedIds)
+
+    val isFollowLoading: Boolean
+        get() = pendingFollow != null
 
     val careerStart: Int?
         get() = listOfNotNull(personShowCredits, personMovieCredits)

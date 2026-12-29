@@ -364,6 +364,7 @@ internal fun PersonDetailsContent(
                                     if (person.followable == true) {
                                         FollowPersonTag(
                                             followed = state.isFollowed,
+                                            loading = state.isFollowLoading,
                                             onFollowClick = onFollowClick,
                                         )
                                     }

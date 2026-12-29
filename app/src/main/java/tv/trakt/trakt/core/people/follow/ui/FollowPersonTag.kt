@@ -14,6 +14,7 @@ import tv.trakt.trakt.resources.R
 internal fun FollowPersonTag(
     followed: Boolean,
     modifier: Modifier = Modifier,
+    loading: Boolean = false,
     onFollowClick: (followed: Boolean) -> Unit = {},
 ) {
     OutlinePillButton(
@@ -27,6 +28,7 @@ internal fun FollowPersonTag(
             followed -> R.drawable.ic_check
             else -> R.drawable.ic_plus
         },
+        loading = loading,
         onClick = { onFollowClick(!followed) },
         modifier = modifier,
     )
@@ -39,6 +41,7 @@ private fun Preview() {
         Row(horizontalArrangement = spacedBy(12.dp)) {
             FollowPersonTag(followed = false)
             FollowPersonTag(followed = true)
+            FollowPersonTag(followed = false, loading = true)
         }
     }
 }

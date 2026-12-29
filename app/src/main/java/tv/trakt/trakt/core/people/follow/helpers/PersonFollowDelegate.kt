@@ -2,6 +2,7 @@ package tv.trakt.trakt.core.people.follow.helpers
 
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
@@ -24,8 +25,8 @@ internal class PersonFollowDelegate(
     fun setFollowed(
         person: Person,
         followed: Boolean,
-    ) {
-        scope.launch {
+    ): Job {
+        return scope.launch {
             val result = followPersonUseCase.setFollowed(
                 person = person,
                 followed = followed,
