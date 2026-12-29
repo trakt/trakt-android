@@ -67,34 +67,18 @@ internal fun SuggestedPeopleRow(
                 animationSpec = if (animateCollapse) spring() else snap(),
             ),
     ) {
-        TraktSectionHeader(
-            title = when {
-                state.isPopular -> stringResource(R.string.list_title_cast_crew_popular)
-                else -> title
-            },
-            chevron = onMoreClick != null,
-            collapsed = state.collapsed,
+        SuggestedPeopleHeader(
+            title = title,
+            state = state,
             onCollapseClick = {
                 animateCollapse = true
                 onCollapse(!state.collapsed)
             },
-            modifier = Modifier
-                .padding(headerPadding)
-                .onClick(enabled = onMoreClick != null) {
-                    onMoreClick?.invoke()
-                },
+            onMoreClick = onMoreClick,
+            modifier = Modifier.padding(headerPadding),
         )
 
         if (!state.collapsed) {
-            if (state.isPopular) {
-                Text(
-                    text = stringResource(R.string.text_cast_crew_popular_hint),
-                    style = TraktTheme.typography.paragraphSmaller,
-                    color = TraktTheme.colors.textSecondary,
-                    modifier = Modifier.padding(headerPadding),
-                )
-            }
-
             Crossfade(
                 targetState = state.suggested == null && state.error == null,
                 animationSpec = tween(200),
@@ -146,36 +130,106 @@ private fun SuggestedList(
             items = suggested.people,
             key = { it.id.value },
         ) { suggestion ->
-            val followed = suggestion.id in state.followedIds
-
-            PersonFollowCard(
-                person = suggestion.person,
-                subtitle = suggestion.subtitle(),
-                followed = followed,
-                hidden = suggestion.id in state.hiddenIds,
-                onClick = { onPersonClick(suggestion.person) },
-                onFollowClick = { onFollowClick(suggestion.person, it) },
-                onMoreClick = when {
-                    followed -> {
-                        null
-                    }
-
-                    else -> {
-                        { contextPerson = suggestion.person }
-                    }
-                },
-                onUndoHideClick = { onHideClick(suggestion.person, false) },
+            SuggestedPersonCard(
+                suggestion = suggestion,
+                state = state,
+                onPersonClick = onPersonClick,
+                onFollowClick = onFollowClick,
+                onHideClick = onHideClick,
+                onMoreClick = { contextPerson = it },
                 modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
             )
         }
     }
 
-    PersonContextSheet(
+    HidePersonSheet(
         person = contextPerson,
+        onHideClick = { onHideClick(it, true) },
+        onDismiss = { contextPerson = null },
+    )
+}
+
+@Composable
+internal fun SuggestedPeopleHeader(
+    title: String,
+    state: SuggestedPeopleState,
+    modifier: Modifier = Modifier,
+    onCollapseClick: () -> Unit = {},
+    onMoreClick: (() -> Unit)? = null,
+) {
+    Column(
+        verticalArrangement = spacedBy(TraktTheme.spacing.mainRowHeaderSpace),
+        modifier = modifier,
+    ) {
+        TraktSectionHeader(
+            title = when {
+                state.isPopular -> stringResource(R.string.list_title_cast_crew_popular)
+                else -> title
+            },
+            chevron = onMoreClick != null,
+            collapsed = state.collapsed,
+            onCollapseClick = onCollapseClick,
+            modifier = Modifier
+                .onClick(enabled = onMoreClick != null) {
+                    onMoreClick?.invoke()
+                },
+        )
+
+        if (state.isPopular && !state.collapsed) {
+            Text(
+                text = stringResource(R.string.text_cast_crew_popular_hint),
+                style = TraktTheme.typography.paragraphSmaller,
+                color = TraktTheme.colors.textSecondary,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun SuggestedPersonCard(
+    suggestion: Suggestion,
+    state: SuggestedPeopleState,
+    modifier: Modifier = Modifier,
+    onPersonClick: (Person) -> Unit,
+    onFollowClick: (Person, followed: Boolean) -> Unit,
+    onHideClick: (Person, hidden: Boolean) -> Unit,
+    onMoreClick: (Person) -> Unit,
+) {
+    val followed = suggestion.id in state.followedIds
+
+    PersonFollowCard(
+        person = suggestion.person,
+        subtitle = suggestion.subtitle(),
+        followed = followed,
+        hidden = suggestion.id in state.hiddenIds,
+        onClick = { onPersonClick(suggestion.person) },
+        onFollowClick = { onFollowClick(suggestion.person, it) },
+        onMoreClick = when {
+            followed -> {
+                null
+            }
+
+            else -> {
+                { onMoreClick(suggestion.person) }
+            }
+        },
+        onUndoHideClick = { onHideClick(suggestion.person, false) },
+        modifier = modifier,
+    )
+}
+
+@Composable
+internal fun HidePersonSheet(
+    person: Person?,
+    onHideClick: (Person) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    PersonContextSheet(
+        person = person,
         actionText = stringResource(R.string.button_text_hide_recommendation),
         actionIconRes = R.drawable.ic_eye_off,
-        onActionClick = { onHideClick(it, true) },
-        onDismiss = { contextPerson = null },
+        onActionClick = onHideClick,
+        onDismiss = onDismiss,
     )
 }
 
