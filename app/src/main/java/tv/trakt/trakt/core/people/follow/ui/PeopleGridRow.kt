@@ -32,9 +32,10 @@ internal fun <T> PeopleGridRow(
 internal fun PeopleGridSkeletonRow(
     columns: Int,
     modifier: Modifier = Modifier,
+    count: Int = columns,
 ) {
     PeopleGridRow(
-        items = List(columns) { it },
+        items = List(count) { it },
         columns = columns,
         modifier = modifier,
     ) { _, itemModifier ->

@@ -191,7 +191,10 @@ private fun FollowedPeopleRow(
             ) { loading ->
                 when {
                     loading -> {
-                        FollowedPeopleSkeleton(contentPadding = contentPadding)
+                        FollowedPeopleSkeleton(
+                            count = state.skeletonCount,
+                            contentPadding = contentPadding,
+                        )
                     }
                     state.error != null -> {
                         PeopleErrorView(
@@ -224,6 +227,7 @@ private fun FollowedPeopleRow(
 
 @Composable
 private fun FollowedPeopleSkeleton(
+    count: Int,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -233,7 +237,7 @@ private fun FollowedPeopleSkeleton(
         userScrollEnabled = false,
         modifier = modifier.fillMaxWidth(),
     ) {
-        items(count = 10) {
+        items(count = count) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = spacedBy(SkeletonNameTopSpace),
@@ -280,6 +284,7 @@ private fun PreviewLoading() {
         FollowedPeopleRow(
             state = FollowedPeopleState(
                 enabled = true,
+                followedCountBefore = 4,
                 loading = Loading,
             ),
         )

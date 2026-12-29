@@ -164,10 +164,16 @@ private fun CastCrewContent(
                         FollowingHeader(modifier = Modifier.padding(sectionPadding))
                     }
 
-                    item(key = "following_skeleton") {
+                    items(
+                        items = List(state.skeletonCount) { it }.chunked(gridColumns),
+                        key = { row -> "following_skeleton_${row.first()}" },
+                    ) { row ->
                         PeopleGridSkeletonRow(
                             columns = gridColumns,
-                            modifier = Modifier.padding(sectionPadding),
+                            count = row.size,
+                            modifier = Modifier
+                                .padding(sectionPadding)
+                                .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace),
                         )
                     }
                 }
@@ -418,7 +424,7 @@ private fun PreviewLoadingFollowing() {
         CastCrewContent(
             state = FollowedPeopleState(
                 enabled = true,
-                followedAnyoneBefore = true,
+                followedCountBefore = 4,
             ),
             suggestedState = SuggestedPeopleState(enabled = true),
         )

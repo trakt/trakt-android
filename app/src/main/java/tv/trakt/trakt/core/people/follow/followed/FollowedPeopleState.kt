@@ -10,6 +10,8 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.people.FollowedPersonTitle
 import tv.trakt.trakt.core.people.follow.model.FollowedPersonItem
 
+private const val MAX_SKELETONS = 12
+
 @Immutable
 internal data class FollowedPeopleState(
     val enabled: Boolean = false,
@@ -17,7 +19,7 @@ internal data class FollowedPeopleState(
     val titles: ImmutableList<FollowedPersonTitle> = persistentListOf(),
     val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
     val followPendingIds: ImmutableSet<TraktId> = persistentSetOf(),
-    val followedAnyoneBefore: Boolean = false,
+    val followedCountBefore: Int = 0,
     val collapsed: Boolean = false,
     val loading: LoadingState = LoadingState.Idle,
     val error: Exception? = null,
@@ -26,5 +28,8 @@ internal data class FollowedPeopleState(
         get() = loading.isDone && error == null && people.isEmpty()
 
     val isExpectingSuggestions: Boolean
-        get() = !loading.isDone && people.isEmpty() && !followedAnyoneBefore
+        get() = !loading.isDone && people.isEmpty() && followedCountBefore == 0
+
+    val skeletonCount: Int
+        get() = (if (people.isEmpty()) followedCountBefore else people.size).coerceIn(1, MAX_SKELETONS)
 }

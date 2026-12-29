@@ -10,8 +10,8 @@ import tv.trakt.trakt.core.people.follow.model.FollowedPeopleSurface
 import tv.trakt.trakt.core.people.follow.model.SuggestedPeopleSource
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleViewModel
 import tv.trakt.trakt.core.people.follow.usecases.FollowPersonUseCase
+import tv.trakt.trakt.core.people.follow.usecases.GetFollowedPeopleCountUseCase
 import tv.trakt.trakt.core.people.follow.usecases.GetFollowedPeopleUseCase
-import tv.trakt.trakt.core.people.follow.usecases.GetFollowingAnyoneUseCase
 import tv.trakt.trakt.core.people.follow.usecases.GetSuggestedPeopleUseCase
 import tv.trakt.trakt.core.people.follow.usecases.ObserveFollowPeopleEnabledUseCase
 import tv.trakt.trakt.core.profile.di.PROFILE_PREFERENCES
@@ -22,7 +22,7 @@ internal val peopleFollowModule = module {
     singleOf(::GetSuggestedPeopleUseCase)
     factoryOf(::ObserveFollowPeopleEnabledUseCase)
     factory {
-        GetFollowingAnyoneUseCase(
+        GetFollowedPeopleCountUseCase(
             dataStore = get(named(PROFILE_PREFERENCES)),
         )
     }
@@ -31,7 +31,7 @@ internal val peopleFollowModule = module {
         FollowedPeopleViewModel(
             surface = surface,
             getFollowedPeopleUseCase = get(),
-            getFollowingAnyoneUseCase = get(),
+            getFollowedPeopleCountUseCase = get(),
             observeEnabledUseCase = get(),
             appLifecycleProvider = get(),
             analytics = get(),
