@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
@@ -289,7 +290,7 @@ private fun TitleBar(modifier: Modifier = Modifier) {
         verticalAlignment = CenterVertically,
         horizontalArrangement = spacedBy(12.dp),
         modifier = modifier
-            .height(TraktTheme.size.titleBarHeight)
+            .heightIn(min = TraktTheme.size.titleBarHeight)
             .graphicsLayer {
                 translationX = -2.dp.toPx()
             },
@@ -301,6 +302,8 @@ private fun TitleBar(modifier: Modifier = Modifier) {
         )
         TraktHeader(
             title = stringResource(R.string.list_title_cast_crew),
+            subtitle = stringResource(R.string.preview_feature_description_follow_cast_crew),
+            maxSubtitleLines = 2,
         )
     }
 }
