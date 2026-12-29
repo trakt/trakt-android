@@ -69,6 +69,7 @@ import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtape
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtapeResults
 import tv.trakt.trakt.core.mixtape.navigation.restartMixtape
 import tv.trakt.trakt.core.people.follow.castcrew.navigation.castCrewScreen
+import tv.trakt.trakt.core.people.follow.castcrew.navigation.navigateToCastCrew
 import tv.trakt.trakt.core.profile.navigation.navigateToProfile
 import tv.trakt.trakt.core.profile.navigation.profileScreen
 import tv.trakt.trakt.core.profile.sections.activity.all.navigation.navigateToProfileActivity
@@ -797,6 +798,14 @@ internal fun NavGraphBuilder.profileScreens(
 ) {
     with(controller) {
         profileScreen(
+            onNavigateToPerson = { person ->
+                navigateToPerson(
+                    personId = person.ids.trakt,
+                    sourceMediaId = null,
+                    backdropUrl = null,
+                )
+            },
+            onNavigateToCastCrew = { navigateToCastCrew() },
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateToEpisode = { showId, episode ->

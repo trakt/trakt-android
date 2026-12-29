@@ -56,12 +56,15 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.extensions.toMarkdownText
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeaderIcon
 import tv.trakt.trakt.core.gettingstarted.ui.LocalGettingStartedHeader
+import tv.trakt.trakt.core.people.follow.followed.FollowedPeopleViewModel
+import tv.trakt.trakt.core.people.follow.followed.ProfileCastCrewView
 import tv.trakt.trakt.core.profile.sections.activity.ProfileActivityView
 import tv.trakt.trakt.core.profile.sections.favorites.ProfileFavoritesView
 import tv.trakt.trakt.core.profile.sections.history.ProfileHistoryView
@@ -88,6 +91,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 @Composable
 internal fun ProfileScreen(
     viewModel: ProfileViewModel,
+    peopleViewModel: FollowedPeopleViewModel,
     onNavigateToShow: (TraktId) -> Unit,
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToEpisode: (showId: TraktId, episode: Episode) -> Unit,
@@ -100,6 +104,8 @@ internal fun ProfileScreen(
     onNavigateToSettings: () -> Unit,
     onNavigateToUser: (User) -> Unit,
     onNavigateToSocial: () -> Unit,
+    onNavigateToPerson: (Person) -> Unit,
+    onNavigateToCastCrew: () -> Unit,
     onNavigateToLeaderboard: (followingCount: Int?) -> Unit,
     onNavigateToVip: (VipUpsellSource) -> Unit,
 ) {
@@ -124,6 +130,17 @@ internal fun ProfileScreen(
         onSettingsClick = onNavigateToSettings,
         onNavigateToUser = onNavigateToUser,
         onNavigateToSocial = onNavigateToSocial,
+        castCrewContent = {
+            ProfileCastCrewView(
+                viewModel = peopleViewModel,
+                headerPadding = it,
+                contentPadding = it,
+                onPersonClick = onNavigateToPerson,
+                onMoreClick = onNavigateToCastCrew,
+                modifier = Modifier
+                    .padding(bottom = TraktTheme.spacing.mainSectionVerticalSpace),
+            )
+        },
         onLeaderboardClick = { onNavigateToLeaderboard(state.followingCount) },
         onVipClick = onNavigateToVip,
         onVipSeen = viewModel::onVipUpsellSeen,
@@ -176,6 +193,7 @@ private fun ProfileScreen(
     onAllTimeStatsClick: () -> Unit = {},
     onShareClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
+    castCrewContent: @Composable (padding: PaddingValues) -> Unit = {},
 ) {
     val preview = LocalInspectionMode.current
     val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
@@ -390,6 +408,10 @@ private fun ProfileScreen(
                             modifier = Modifier
                                 .padding(bottom = TraktTheme.spacing.mainSectionVerticalSpace),
                         )
+                    }
+
+                    item {
+                        castCrewContent(sectionPadding)
                     }
 
                     item {
