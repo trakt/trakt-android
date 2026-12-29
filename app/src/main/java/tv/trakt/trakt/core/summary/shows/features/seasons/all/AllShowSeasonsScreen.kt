@@ -86,6 +86,7 @@ internal fun AllShowSeasonsScreen(
             haptic.performHapticFeedback(Confirm)
         },
         onEpisodeClick = { viewModel.navigateToEpisode(it.episode) },
+        onEpisodeRateClick = { item, rating -> viewModel.setEpisodeRating(item.episode, rating) },
         onSeasonClick = {
             viewModel.loadSeason(it)
             viewModel.loadSeasonPeople(it.season, clear = true)

@@ -47,6 +47,7 @@ import tv.trakt.trakt.common.model.Season
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.model.reactions.Reaction
 import tv.trakt.trakt.common.model.reactions.ReactionsSummary
 import tv.trakt.trakt.common.model.toTraktId
@@ -59,6 +60,7 @@ import tv.trakt.trakt.core.comments.usecases.GetCommentsLanguageUseCase
 import tv.trakt.trakt.core.ratings.usecases.ScheduleRatingUseCase
 import tv.trakt.trakt.core.reactions.usecases.ScheduleCommentReactionUseCase
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonCommentsController
+import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonEpisodeRatingController
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonHistoryController
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonRatingController
 import tv.trakt.trakt.core.summary.shows.features.seasons.all.controllers.SeasonReactionsController
@@ -133,6 +135,14 @@ internal class AllShowSeasonsViewModel(
         sessionManager = sessionManager,
         dataChanges = dataChanges,
         currentSeason = { itemsState.value.selectedSeason },
+    )
+
+    private val episodeRating = SeasonEpisodeRatingController(
+        scope = viewModelScope,
+        scheduleRatingUseCase = scheduleRatingUseCase,
+        loadUserRatingsUseCase = loadUserRatingsUseCase,
+        sessionManager = sessionManager,
+        dataChanges = dataChanges,
     )
 
     private val history = SeasonHistoryController(
@@ -482,6 +492,11 @@ internal class AllShowSeasonsViewModel(
 
     fun removeSeasonRating() = rating.removeSeasonRating()
 
+    fun setEpisodeRating(
+        episode: Episode,
+        newRating: Int?,
+    ) = episodeRating.setRating(episodeId = episode.ids.trakt, newRating = newRating)
+
     fun clearInfo() {
         infoState.update { null }
     }
@@ -515,6 +530,7 @@ internal class AllShowSeasonsViewModel(
         comments.language,
         translationsStore.translations,
         watchedUntilPromptState,
+        episodeRating.ratings,
     ) { state ->
         AllShowSeasonsState(
             show = state[0] as Show?,
@@ -536,6 +552,7 @@ internal class AllShowSeasonsViewModel(
             commentsLanguage = state[16] as String?,
             translations = state[17] as CommentTranslations,
             watchedUntilPrompt = state[18] as Episode?,
+            episodeRatings = state[19] as ImmutableMap<TraktId, UserRating>,
         )
     }.stateIn(
         scope = viewModelScope,

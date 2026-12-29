@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.ratings.UserRating
+import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.share.model.ShareTarget
 import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.share.panel.ShareMenuButton
@@ -41,6 +43,8 @@ internal fun EpisodeContextView(
     onWatchedUntilClick: () -> Unit = {},
     onRemoveClick: () -> Unit = {},
     onListsClick: (() -> Unit)? = null,
+    userRating: UserRating? = null,
+    onRateClick: ((Int?) -> Unit)? = null,
 ) {
     val released = episode.rememberReleased()
 
@@ -82,6 +86,16 @@ internal fun EpisodeContextView(
                 .fillMaxWidth()
                 .height(1.dp),
         )
+
+        if (watched && onRateClick != null) {
+            UserRatingBar(
+                rating = userRating?.rating,
+                favoriteVisible = false,
+                onRatingClick = onRateClick,
+                onRatingRemoveClick = { onRateClick(null) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
 
         Column(
             verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace),
