@@ -86,6 +86,7 @@ import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
 import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
 import tv.trakt.trakt.core.people.follow.ui.FollowPersonTag
+import tv.trakt.trakt.core.people.follow.ui.FollowPersonTagSkeleton
 import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
@@ -361,7 +362,9 @@ internal fun PersonDetailsContent(
                         followContent = when {
                             state.followEnabled -> {
                                 @Composable {
-                                    if (person.followable == true) {
+                                    if (state.isFollowSkeletonVisible) {
+                                        FollowPersonTagSkeleton(followed = state.isFollowed)
+                                    } else if (person.followable == true) {
                                         FollowPersonTag(
                                             followed = state.isFollowed,
                                             loading = state.isFollowLoading,

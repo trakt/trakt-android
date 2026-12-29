@@ -97,6 +97,7 @@ internal class PersonDetailsViewModel(
     private val errorState = MutableStateFlow(initialState.error)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
     private val followEnabledState = MutableStateFlow(initialState.followEnabled)
+    private val loadingFollowedState = MutableStateFlow(initialState.loadingFollowed)
 
     private var mediaLinkJob: Job? = null
     private var creditsJob: Job? = null
@@ -143,15 +144,16 @@ internal class PersonDetailsViewModel(
     private fun observeFollowEnabled() {
         observeFollowEnabledUseCase.observeEnabled()
             .onEach { enabled ->
+                followEnabledState.update { enabled }
                 if (enabled) {
                     loadFollowedPeople()
                 }
-                followEnabledState.update { enabled }
             }
             .launchIn(viewModelScope)
     }
 
     private suspend fun loadFollowedPeople() {
+        loadingFollowedState.update { LoadingState.Loading }
         try {
             getFollowedPeopleUseCase.loadPeopleIfMissing()
         } catch (error: Exception) {
@@ -159,6 +161,7 @@ internal class PersonDetailsViewModel(
                 Timber.recordError(error)
             }
         }
+        loadingFollowedState.update { LoadingState.Done }
     }
 
     fun setFollowed(followed: Boolean) {
@@ -352,6 +355,7 @@ internal class PersonDetailsViewModel(
         followEnabledState,
         follow.followedIds,
         follow.pendingIds,
+        loadingFollowedState,
     ) { state ->
         PersonDetailsState(
             user = state[0] as User?,
@@ -371,6 +375,7 @@ internal class PersonDetailsViewModel(
             followEnabled = state[14] as Boolean,
             followedIds = state[15] as ImmutableSet<TraktId>,
             followPendingIds = state[16] as ImmutableSet<TraktId>,
+            loadingFollowed = state[17] as LoadingState,
         )
     }.stateIn(
         scope = viewModelScope,
