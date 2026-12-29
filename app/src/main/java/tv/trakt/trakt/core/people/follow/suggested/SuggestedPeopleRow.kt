@@ -241,7 +241,7 @@ internal fun HidePersonSheet(
 }
 
 @Composable
-internal fun PeopleSkeletonRow(
+private fun PeopleSkeletonRow(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {

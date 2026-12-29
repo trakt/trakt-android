@@ -9,8 +9,8 @@ import androidx.compose.ui.res.stringResource
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
 import tv.trakt.trakt.core.people.follow.ui.PeopleGridRow
+import tv.trakt.trakt.core.people.follow.ui.PeopleGridSkeletonRow
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
-import tv.trakt.trakt.core.people.follow.ui.PersonFollowCardSkeleton
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -84,15 +84,12 @@ internal fun LazyListScope.suggestedPeopleGrid(
                 count = SKELETON_ROWS,
                 key = { "suggested_skeleton_$it" },
             ) {
-                PeopleGridRow(
-                    items = List(columns) { it },
+                PeopleGridSkeletonRow(
                     columns = columns,
                     modifier = Modifier
                         .padding(contentPadding)
                         .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace),
-                ) { _, itemModifier ->
-                    PersonFollowCardSkeleton(modifier = itemModifier)
-                }
+                )
             }
         }
     }

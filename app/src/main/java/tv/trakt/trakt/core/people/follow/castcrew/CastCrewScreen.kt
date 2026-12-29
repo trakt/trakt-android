@@ -5,7 +5,6 @@ package tv.trakt.trakt.core.people.follow.castcrew
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,13 +49,13 @@ import tv.trakt.trakt.core.people.follow.followed.FollowedPeopleState
 import tv.trakt.trakt.core.people.follow.followed.FollowedPeopleViewModel
 import tv.trakt.trakt.core.people.follow.model.FollowedPersonItem
 import tv.trakt.trakt.core.people.follow.suggested.HidePersonSheet
-import tv.trakt.trakt.core.people.follow.suggested.PeopleSkeletonRow
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleRow
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleState
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleViewModel
 import tv.trakt.trakt.core.people.follow.suggested.suggestedPeopleGrid
 import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
 import tv.trakt.trakt.core.people.follow.ui.PeopleGridRow
+import tv.trakt.trakt.core.people.follow.ui.PeopleGridSkeletonRow
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCard
 import tv.trakt.trakt.core.people.follow.ui.context.PersonContextSheet
@@ -165,14 +164,15 @@ private fun CastCrewContent(
                     Unit
                 }
                 !state.loading.isDone -> {
-                    item(key = "loading") {
-                        Section(
-                            title = stringResource(R.string.button_text_following),
-                            headerPadding = sectionPadding,
-                            modifier = Modifier.padding(bottom = sectionSpace),
-                        ) {
-                            PeopleSkeletonRow(contentPadding = sectionPadding)
-                        }
+                    item(key = "following_header") {
+                        FollowingHeader(modifier = Modifier.padding(sectionPadding))
+                    }
+
+                    item(key = "following_skeleton") {
+                        PeopleGridSkeletonRow(
+                            columns = gridColumns,
+                            modifier = Modifier.padding(sectionPadding),
+                        )
                     }
                 }
                 state.error != null -> {
@@ -191,12 +191,7 @@ private fun CastCrewContent(
                 }
                 else -> {
                     item(key = "following_header") {
-                        TraktHeader(
-                            title = stringResource(R.string.button_text_following),
-                            modifier = Modifier
-                                .padding(sectionPadding)
-                                .padding(bottom = TraktTheme.spacing.mainRowHeaderSpace),
-                        )
+                        FollowingHeader(modifier = Modifier.padding(sectionPadding))
                     }
 
                     items(
@@ -311,22 +306,11 @@ private fun TitleBar(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Section(
-    title: String,
-    headerPadding: PaddingValues,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    Column(
-        verticalArrangement = spacedBy(TraktTheme.spacing.mainRowHeaderSpace),
-        modifier = modifier,
-    ) {
-        TraktHeader(
-            title = title,
-            modifier = Modifier.padding(headerPadding),
-        )
-        content()
-    }
+private fun FollowingHeader(modifier: Modifier = Modifier) {
+    TraktHeader(
+        title = stringResource(R.string.button_text_following),
+        modifier = modifier.padding(bottom = TraktTheme.spacing.mainRowHeaderSpace),
+    )
 }
 
 @Composable
@@ -425,6 +409,20 @@ private fun PreviewLoadingSuggestions() {
     TraktThemePreview {
         CastCrewContent(
             state = FollowedPeopleState(enabled = true),
+            suggestedState = SuggestedPeopleState(enabled = true),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewLoadingFollowing() {
+    TraktThemePreview {
+        CastCrewContent(
+            state = FollowedPeopleState(
+                enabled = true,
+                followedAnyoneBefore = true,
+            ),
             suggestedState = SuggestedPeopleState(enabled = true),
         )
     }

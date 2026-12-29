@@ -27,3 +27,17 @@ internal fun <T> PeopleGridRow(
         }
     }
 }
+
+@Composable
+internal fun PeopleGridSkeletonRow(
+    columns: Int,
+    modifier: Modifier = Modifier,
+) {
+    PeopleGridRow(
+        items = List(columns) { it },
+        columns = columns,
+        modifier = modifier,
+    ) { _, itemModifier ->
+        PersonFollowCardSkeleton(modifier = itemModifier)
+    }
+}
