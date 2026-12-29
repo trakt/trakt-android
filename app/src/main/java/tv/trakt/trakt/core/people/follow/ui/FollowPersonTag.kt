@@ -9,7 +9,6 @@ import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
 internal fun FollowPersonTag(
@@ -27,10 +26,6 @@ internal fun FollowPersonTag(
         iconRes = when {
             followed -> R.drawable.ic_check
             else -> R.drawable.ic_plus
-        },
-        iconTint = when {
-            followed -> TraktTheme.colors.accent
-            else -> TraktTheme.colors.textPrimary
         },
         onClick = { onFollowClick(!followed) },
         modifier = modifier,

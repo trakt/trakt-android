@@ -119,15 +119,12 @@ private fun FollowButton(
             painter = painterResource(
                 when {
                     followed -> R.drawable.ic_check
-                    else -> R.drawable.ic_person_add
+                    else -> R.drawable.ic_plus
                 },
             ),
             contentDescription = null,
-            tint = when {
-                followed -> TraktTheme.colors.accent
-                else -> TraktTheme.colors.textPrimary
-            },
-            modifier = Modifier.size(if (followed) 14.dp else 18.dp),
+            tint = TraktTheme.colors.textPrimary,
+            modifier = Modifier.size(16.dp),
         )
     }
 }

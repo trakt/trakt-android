@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -28,7 +27,6 @@ internal fun OutlinePillButton(
     text: String,
     modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int? = null,
-    iconTint: Color = TraktTheme.colors.textPrimary,
     onClick: () -> Unit = {},
 ) {
     Row(
@@ -45,7 +43,7 @@ internal fun OutlinePillButton(
             Icon(
                 painter = painterResource(it),
                 contentDescription = null,
-                tint = iconTint,
+                tint = TraktTheme.colors.textPrimary,
                 modifier = Modifier.size(12.dp),
             )
         }
