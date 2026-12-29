@@ -161,6 +161,9 @@ private fun CastCrewContent(
             }
 
             when {
+                !state.enabled || state.isExpectingSuggestions -> {
+                    Unit
+                }
                 !state.loading.isDone -> {
                     item(key = "loading") {
                         Section(
@@ -222,14 +225,21 @@ private fun CastCrewContent(
             }
 
             when {
-                !suggestedState.enabled || !state.loading.isDone -> {
+                !state.enabled || !suggestedState.enabled -> {
                     Unit
                 }
 
-                showSuggestedGrid -> {
+                !state.loading.isDone && !state.isExpectingSuggestions -> {
+                    Unit
+                }
+
+                showSuggestedGrid || state.isExpectingSuggestions -> {
                     suggestedPeopleGrid(
                         title = suggestedTitle,
-                        state = suggestedState,
+                        state = when {
+                            state.loading.isDone -> suggestedState
+                            else -> SuggestedPeopleState(collapsed = suggestedState.collapsed)
+                        },
                         columns = gridColumns,
                         contentPadding = sectionPadding,
                         onPersonClick = onPersonClick,
@@ -405,6 +415,17 @@ private fun PreviewFollowingNobody() {
                 ),
                 loading = Done,
             ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewLoadingSuggestions() {
+    TraktThemePreview {
+        CastCrewContent(
+            state = FollowedPeopleState(enabled = true),
+            suggestedState = SuggestedPeopleState(enabled = true),
         )
     }
 }
