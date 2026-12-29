@@ -51,17 +51,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.serialization.json.Json
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
 import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
@@ -108,6 +109,7 @@ import tv.trakt.trakt.core.summary.people.ui.MoviesCreditsList
 import tv.trakt.trakt.core.summary.people.ui.ShowsCreditsList
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.header.PersonDetailsHeader
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
@@ -802,43 +804,74 @@ internal fun ListEmptyView(contentPadding: PaddingValues) {
     )
 }
 
-@Preview(
-    device = "id:pixel_5",
-    showBackground = true,
-    backgroundColor = 0xFF131517,
+private val PreviewFollowState = PersonDetailsState(
+    personDetails = PreviewData.person1.copy(
+        followable = true,
+        biography = "Known for **The Matrix** and [John Wick](https://app.trakt.tv/movies/john-wick-2014).",
+        socialIds = SocialIds(
+            twitter = "johndoe",
+            facebook = "johndoe",
+            instagram = "johndoe",
+            wikipedia = "John_Doe",
+            tiktok = "johndoe",
+            youtube = "UC1234567890",
+            wikidata = "Q1234567",
+            wikipediaLanguage = "de",
+        ),
+    ),
+    loadingDetails = Done,
+    followEnabled = true,
+    loadingFollowed = Done,
 )
+
+@PreviewTraktLightDark
 @Composable
 private fun Preview() {
-    TraktTheme {
+    TraktThemePreview {
+        PersonDetailsContent(state = PreviewFollowState)
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewFollowing() {
+    TraktThemePreview {
         PersonDetailsContent(
-            state = PersonDetailsState(
-                personDetails = PreviewData.person1.copy(
-                    biography = "Known for **The Matrix** and [John Wick](https://app.trakt.tv/movies/john-wick-2014).",
-                    socialIds = SocialIds(
-                        twitter = "johndoe",
-                        facebook = "johndoe",
-                        instagram = "johndoe",
-                        wikipedia = "John_Doe",
-                        tiktok = "johndoe",
-                        youtube = "UC1234567890",
-                        wikidata = "Q1234567",
-                        wikipediaLanguage = "de",
-                    ),
-                ),
-                loadingDetails = Done,
+            state = PreviewFollowState.copy(
+                followedIds = persistentSetOf(PreviewData.person1.ids.trakt),
             ),
         )
     }
 }
 
-@Preview(
-    device = "id:pixel_5",
-    showBackground = true,
-    backgroundColor = 0xFF131517,
-)
+@PreviewTraktLightDark
 @Composable
-private fun DeceasedPreview() {
-    TraktTheme {
+private fun PreviewFollowSending() {
+    TraktThemePreview {
+        PersonDetailsContent(
+            state = PreviewFollowState.copy(
+                followPendingIds = persistentSetOf(PreviewData.person1.ids.trakt),
+            ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewFollowSkeleton() {
+    TraktThemePreview {
+        PersonDetailsContent(
+            state = PreviewFollowState.copy(
+                loadingFollowed = LoadingState.Loading,
+            ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewDeceased() {
+    TraktThemePreview {
         PersonDetailsContent(
             state = PersonDetailsState(
                 personDetails = PreviewData.deceasedPerson,
