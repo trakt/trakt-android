@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.core.ratings.ui.ratingbar.UserRatingBar
 import tv.trakt.trakt.core.share.model.ShareTarget
@@ -189,6 +190,29 @@ private fun PreviewWatched() {
             episode = PreviewData.episode1,
             shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
             watched = true,
+            onRateClick = {},
+        )
+    }
+}
+
+@Preview(
+    device = "id:pixel_5",
+    showBackground = true,
+    backgroundColor = 0xFF131517,
+)
+@Composable
+private fun PreviewWatchedRated() {
+    TraktTheme {
+        EpisodeContextView(
+            episode = PreviewData.episode1,
+            shareTarget = PreviewData.show1.toShareTarget(source = "preview"),
+            watched = true,
+            userRating = UserRating(
+                mediaId = PreviewData.episode1.ids.trakt,
+                mediaType = MediaType.Episode,
+                rating = 8,
+            ),
+            onRateClick = {},
         )
     }
 }

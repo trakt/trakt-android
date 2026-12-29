@@ -21,6 +21,7 @@ import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.ratings.UserRating
@@ -187,6 +188,14 @@ private fun PreviewSeasonEpisodesSection() {
                 onCheckEpisodeLongClick = null,
                 onMoreClick = null,
                 selectedEpisodeId = 2.toTraktId(),
+                ratings = persistentMapOf(
+                    1.toTraktId() to UserRating(
+                        mediaId = 1.toTraktId(),
+                        mediaType = MediaType.Episode,
+                        rating = 8,
+                    ),
+                ),
+                onRateClick = { _, _ -> },
             )
         }
     }

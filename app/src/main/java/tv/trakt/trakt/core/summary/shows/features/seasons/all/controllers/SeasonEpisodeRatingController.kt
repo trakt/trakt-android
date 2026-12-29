@@ -5,6 +5,7 @@ import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -44,6 +45,8 @@ internal class SeasonEpisodeRatingController(
 
     private val origin = ChangeOrigin.unique()
 
+    private var loadJob: Job? = null
+
     init {
         loadRatings()
         dataChanges.observe(Kind.Ratings, exclude = origin)
@@ -53,7 +56,9 @@ internal class SeasonEpisodeRatingController(
     }
 
     private fun loadRatings() {
-        scope.launch {
+        val initial = ratingsState.value
+        loadJob?.cancel()
+        loadJob = scope.launch {
             if (!sessionManager.isAuthenticated()) {
                 return@launch
             }
@@ -61,8 +66,14 @@ internal class SeasonEpisodeRatingController(
                 if (!loadUserRatingsUseCase.isEpisodesLoaded()) {
                     loadUserRatingsUseCase.loadEpisodes()
                 }
-                val ratings = loadUserRatingsUseCase.loadLocalEpisodes()
-                ratingsState.update { ratings }
+                val loaded = loadUserRatingsUseCase.loadLocalEpisodes()
+                ratingsState.update { current ->
+                    val editedIds = (initial.keys + current.keys)
+                        .filter { initial[it] != current[it] }
+                        .toSet()
+                    val edited = current.filterKeys { it in editedIds }
+                    (loaded - editedIds + edited).toImmutableMap()
+                }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     Timber.recordError(error)
