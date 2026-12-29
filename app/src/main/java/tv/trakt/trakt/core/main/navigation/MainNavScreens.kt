@@ -68,6 +68,7 @@ import tv.trakt.trakt.core.mixtape.navigation.mixtapeScreen
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtape
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtapeResults
 import tv.trakt.trakt.core.mixtape.navigation.restartMixtape
+import tv.trakt.trakt.core.people.follow.castcrew.navigation.castCrewScreen
 import tv.trakt.trakt.core.profile.navigation.navigateToProfile
 import tv.trakt.trakt.core.profile.navigation.profileScreen
 import tv.trakt.trakt.core.profile.sections.activity.all.navigation.navigateToProfileActivity
@@ -647,6 +648,16 @@ internal fun NavGraphBuilder.listsScreens(
                 navigateToUserProfile(
                     user = it,
                     currentUserId = userId,
+                )
+            },
+        )
+        castCrewScreen(
+            onNavigateBack = { popBackStack() },
+            onNavigateToPerson = { person ->
+                navigateToPerson(
+                    personId = person.ids.trakt,
+                    sourceMediaId = null,
+                    backdropUrl = null,
                 )
             },
         )

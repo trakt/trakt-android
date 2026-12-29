@@ -80,6 +80,8 @@ import tv.trakt.trakt.core.main.ui.yir.MainYearInReviewView
 import tv.trakt.trakt.core.mixtape.navigation.LocalStartMixtape
 import tv.trakt.trakt.core.mixtape.navigation.MIXTAPE_SOURCE_POSTER_MENU
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtape
+import tv.trakt.trakt.core.people.follow.castcrew.navigation.navigateToCastCrew
+import tv.trakt.trakt.core.people.follow.ui.LocalOpenCastCrew
 import tv.trakt.trakt.core.profile.navigation.ProfileDestination
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia
 import tv.trakt.trakt.core.ratings.rateprompt.model.RatePromptMedia.MovieMedia
@@ -210,6 +212,7 @@ internal fun MainScreen(
 
     var shareTarget by remember { mutableStateOf<ShareTarget?>(null) }
     val openShare = remember { { target: ShareTarget -> shareTarget = target } }
+    val openCastCrew = remember(navController) { { navController.navigateToCastCrew() } }
 
     CompositionLocalProvider(LocalUriHandler provides inReviewUriHandler) {
         LaunchedIntentHandler(
@@ -227,6 +230,7 @@ internal fun MainScreen(
             LocalUserTierState provides state.userTiers,
             LocalStartMixtape provides startMixtape.takeIf { state.user != null },
             LocalOpenShare provides openShare,
+            LocalOpenCastCrew provides openCastCrew,
         ) {
             MainScreenContent(
                 modifier = modifier,
