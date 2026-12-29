@@ -33,7 +33,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -186,6 +185,7 @@ private fun MentionPicker(
             state = searchState,
             placeholder = stringResource(R.string.input_placeholder_people_search),
             height = 40.dp,
+            containerColor = Color.Transparent,
             modifier = Modifier
                 .weight(1F)
                 .focusRequester(focusRequester),
