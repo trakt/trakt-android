@@ -107,7 +107,6 @@ internal fun MentionPickerView(
                 ) { mention ->
                     MentionListItem(
                         mention = mention,
-                        avatarSize = 32.dp,
                         onClick = {
                             focusManager.clearFocus()
                             onPick(mention)
