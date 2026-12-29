@@ -211,9 +211,11 @@ internal class CheckInService : Service() {
 
         val endsAtText = getString(R.string.text_ends_at, endsAt)
         val isLiveUpdate = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
-        val subText = seasonEpisodeText
-            ?.takeIf { isLiveUpdate }
-            ?.let { listOfNotNull(it, data.episodeTitle).joinToString(" - ") }
+        val subText = when {
+            seasonEpisodeText == null -> getString(R.string.button_text_checkin)
+            isLiveUpdate -> listOfNotNull(seasonEpisodeText, data.episodeTitle).joinToString(" - ")
+            else -> null
+        }
         val contentText = listOfNotNull(
             seasonEpisodeText.takeUnless { isLiveUpdate },
             endsAtText,
