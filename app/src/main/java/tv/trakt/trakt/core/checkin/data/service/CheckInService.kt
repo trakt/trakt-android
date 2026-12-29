@@ -103,9 +103,11 @@ internal class CheckInService : Service() {
         )
 
         if (isForeground) {
-            NotificationManagerCompat
-                .from(applicationContext)
-                .notify(SERVICE_ID, notification)
+            if (checkNotificationPermission(this)) {
+                NotificationManagerCompat
+                    .from(applicationContext)
+                    .notify(SERVICE_ID, notification)
+            }
         } else {
             try {
                 @SuppressLint("InlinedApi")
@@ -219,7 +221,7 @@ internal class CheckInService : Service() {
     }
 
     private suspend fun updateProgress(serviceData: CheckInServiceData) {
-        if (!checkPermission()) {
+        if (!checkNotificationPermission(this)) {
             // Missing notification permission, stop the service
             Timber.w("Missing POST_NOTIFICATIONS permission for check-in service")
             stopSelf()
@@ -291,16 +293,6 @@ internal class CheckInService : Service() {
         if (hasTrivia) {
             updateProgress(serviceData)
         }
-    }
-
-    private fun checkPermission(): Boolean {
-        val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-        } else {
-            true
-        }
-
-        return permission == PackageManager.PERMISSION_GRANTED
     }
 
     private fun createNotificationIntent(data: CheckInServiceData): PendingIntent {
@@ -378,19 +370,7 @@ internal class CheckInService : Service() {
             context: Context,
             data: CheckInServiceData,
         ) {
-            val permission = when {
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
-                    ActivityCompat.checkSelfPermission(
-                        context,
-                        Manifest.permission.POST_NOTIFICATIONS,
-                    )
-                }
-                else -> {
-                    true
-                }
-            }
-
-            if (permission != PackageManager.PERMISSION_GRANTED) {
+            if (!checkNotificationPermission(context)) {
                 Timber.w("Missing POST_NOTIFICATIONS permission, cannot start check-in service")
                 return
             }
@@ -414,6 +394,15 @@ internal class CheckInService : Service() {
         fun stop(context: Context) {
             val intent = Intent(context, CheckInService::class.java)
             context.stopService(intent)
+        }
+
+        private fun checkNotificationPermission(context: Context): Boolean {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                return true
+            }
+
+            val permission = ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+            return permission == PackageManager.PERMISSION_GRANTED
         }
     }
 }
