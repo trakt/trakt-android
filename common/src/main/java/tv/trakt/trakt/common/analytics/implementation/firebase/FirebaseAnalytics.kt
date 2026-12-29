@@ -106,6 +106,8 @@ internal class FirebaseAnalytics(
         const val SHARE_OPEN = "share_open"
         const val SHARE_PROMPT = "share_prompt"
         const val SOCIAL_FOLLOW = "social_follow"
+        const val PERSON_FOLLOW = "person_follow"
+        const val PERSON_HIDE = "person_hide"
         const val SOCIAL_BLOCK = "social_block"
         const val GETTING_STARTED_START = "getting_started_start"
         const val GETTING_STARTED_OPEN = "getting_started_open"
@@ -164,6 +166,8 @@ internal class FirebaseAnalytics(
             SHARE_OPEN,
             SHARE_PROMPT,
             SOCIAL_FOLLOW,
+            PERSON_FOLLOW,
+            PERSON_HIDE,
             SOCIAL_BLOCK,
             GETTING_STARTED_START,
             GETTING_STARTED_OPEN,
@@ -351,6 +355,26 @@ internal class FirebaseAnalytics(
     override fun logFollow(action: String) {
         firebaseAnalytics.logEvent(eventName(SOCIAL_FOLLOW)) {
             param(PARAMETER_ACTION, action)
+        }
+    }
+
+    override fun logFollowPerson(
+        action: String,
+        source: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(PERSON_FOLLOW)) {
+            param(PARAMETER_ACTION, action)
+            param(PARAMETER_SOURCE, source)
+        }
+    }
+
+    override fun logHidePerson(
+        action: String,
+        source: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(PERSON_HIDE)) {
+            param(PARAMETER_ACTION, action)
+            param(PARAMETER_SOURCE, source)
         }
     }
 

@@ -52,6 +52,8 @@ internal object HalContract {
     const val EVENT_THEME = "action.theme"
     const val EVENT_FILTER = "action.filter"
     const val EVENT_FOLLOW = "follow-action.follow"
+    const val EVENT_FOLLOW_PERSON = "follow-action.person"
+    const val EVENT_HIDE_PERSON = "follow-action.hide-person"
     const val EVENT_GETTING_STARTED_START = "getting-started.start"
     const val EVENT_GETTING_STARTED_OPEN = "getting-started.open"
     const val EVENT_GETTING_STARTED_SKIP = "getting-started.skip"

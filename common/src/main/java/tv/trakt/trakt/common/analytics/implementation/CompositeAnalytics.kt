@@ -117,6 +117,20 @@ internal class CompositeAnalytics(
         targets.forEach { it.logFollow(action) }
     }
 
+    override fun logFollowPerson(
+        action: String,
+        source: String,
+    ) {
+        targets.forEach { it.logFollowPerson(action, source) }
+    }
+
+    override fun logHidePerson(
+        action: String,
+        source: String,
+    ) {
+        targets.forEach { it.logHidePerson(action, source) }
+    }
+
     override fun logGettingStartedStart(done: Int) {
         targets.forEach { it.logGettingStartedStart(done) }
     }

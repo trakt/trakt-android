@@ -116,6 +116,20 @@ internal class DebugAnalytics(
         Timber.d("logFollow: action=%s", action)
     }
 
+    override fun logFollowPerson(
+        action: String,
+        source: String,
+    ) {
+        Timber.d("logFollowPerson: action=%s, source=%s", action, source)
+    }
+
+    override fun logHidePerson(
+        action: String,
+        source: String,
+    ) {
+        Timber.d("logHidePerson: action=%s, source=%s", action, source)
+    }
+
     override fun logGettingStartedStart(done: Int) {
         Timber.d("logGettingStartedStart: done=%d", done)
     }
