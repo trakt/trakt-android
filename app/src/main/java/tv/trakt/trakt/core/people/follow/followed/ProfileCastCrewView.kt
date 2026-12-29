@@ -54,7 +54,7 @@ import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 // Sized so the row keeps its height when the loaded cards replace the skeleton.
-private val SkeletonNameTopSpace = 10.dp
+private val SkeletonNameTopSpace = 8.dp
 private val SkeletonNameBottomSpace = 17.dp
 private val SkeletonNameWidth = 56.dp
 private val SkeletonNameHeight = 12.dp
@@ -220,7 +220,7 @@ private fun FollowedPeopleSkeleton(
         userScrollEnabled = false,
         modifier = modifier.fillMaxWidth(),
     ) {
-        items(count = 6) {
+        items(count = 10) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = spacedBy(SkeletonNameTopSpace),

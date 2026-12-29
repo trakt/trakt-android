@@ -32,8 +32,8 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 import java.time.LocalDate
 
-internal val FollowedPersonWidth = 88.dp
-internal val FollowedPersonPhotoSize = 72.dp
+internal val FollowedPersonWidth = 64.dp
+internal val FollowedPersonPhotoSize = 56.dp
 
 @Composable
 internal fun FollowedPersonView(
@@ -43,7 +43,7 @@ internal fun FollowedPersonView(
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = spacedBy(8.dp),
+        verticalArrangement = spacedBy(6.dp),
         modifier = modifier
             .width(FollowedPersonWidth)
             .onClick(onClick = onClick),
