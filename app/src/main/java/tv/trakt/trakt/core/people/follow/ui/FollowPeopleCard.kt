@@ -39,7 +39,7 @@ import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 
 private const val FACE_COUNT = 3
 private val FaceSize = 40.dp
-private val FaceOverlap = 12.dp
+private val FaceOverlap = 18.dp
 private val CardCorner = RoundedCornerShape(15.dp)
 
 /**
