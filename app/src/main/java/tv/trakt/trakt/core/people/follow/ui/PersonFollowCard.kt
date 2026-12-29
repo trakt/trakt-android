@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -30,9 +31,11 @@ import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
+import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 
+private val CardFooterSpace = 8.dp
 private val FollowButtonSize = 32.dp
 private val FollowIconSize = 16.dp
 private const val HIDDEN_COVER_ALPHA = 0.06F
@@ -51,7 +54,7 @@ internal fun PersonFollowCard(
     onUndoHideClick: () -> Unit = {},
 ) {
     Column(
-        verticalArrangement = spacedBy(8.dp),
+        verticalArrangement = spacedBy(CardFooterSpace),
         modifier = modifier,
     ) {
         if (hidden) {
@@ -69,36 +72,13 @@ internal fun PersonFollowCard(
             )
         }
 
-        Row(
-            horizontalArrangement = SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = FollowButtonSize),
+        CardFooter(
+            title = person.name,
+            subtitle = when {
+                hidden -> stringResource(R.string.text_person_not_interested)
+                else -> subtitle
+            },
         ) {
-            Column(
-                verticalArrangement = spacedBy(1.dp),
-                modifier = Modifier.weight(1F, fill = false),
-            ) {
-                Text(
-                    text = person.name,
-                    style = TraktTheme.typography.cardTitle,
-                    color = TraktTheme.colors.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = when {
-                        hidden -> stringResource(R.string.text_person_not_interested)
-                        else -> subtitle
-                    },
-                    style = TraktTheme.typography.cardSubtitle,
-                    color = TraktTheme.colors.textSecondary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-
             if (!hidden && (followLoading || onFollowClick != null)) {
                 FollowButton(
                     followed = followed,
@@ -107,6 +87,71 @@ internal fun PersonFollowCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+internal fun PersonFollowCardSkeleton(modifier: Modifier = Modifier) {
+    Box(modifier = modifier) {
+        VerticalMediaSkeletonCard(
+            width = Dp.Infinity,
+            chipRatio = 0.66F,
+            chipSpacing = CardFooterSpace,
+            secondaryChip = true,
+        )
+
+        // Empty copy of the card, so the skeleton is as tall as the card at every font size.
+        Column(
+            verticalArrangement = spacedBy(CardFooterSpace),
+        ) {
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(VerticalImageAspectRatio),
+            )
+            CardFooter(
+                title = "",
+                subtitle = "",
+            )
+        }
+    }
+}
+
+@Composable
+private fun CardFooter(
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier,
+    action: @Composable () -> Unit = {},
+) {
+    Row(
+        horizontalArrangement = SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = FollowButtonSize),
+    ) {
+        Column(
+            verticalArrangement = spacedBy(1.dp),
+            modifier = Modifier.weight(1F, fill = false),
+        ) {
+            Text(
+                text = title,
+                style = TraktTheme.typography.cardTitle,
+                color = TraktTheme.colors.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = subtitle,
+                style = TraktTheme.typography.cardSubtitle,
+                color = TraktTheme.colors.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+
+        action()
     }
 }
 
@@ -222,6 +267,16 @@ private fun PreviewHidden() {
             followed = false,
             hidden = true,
             onMoreClick = {},
+            modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewSkeleton() {
+    TraktThemePreview {
+        PersonFollowCardSkeleton(
             modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
         )
     }

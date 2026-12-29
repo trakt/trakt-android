@@ -42,6 +42,7 @@ import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.core.people.follow.model.FollowedPersonItem
 import tv.trakt.trakt.core.people.follow.model.SuggestedPeopleSource
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleRow
+import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleState
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleViewModel
 import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
 import tv.trakt.trakt.core.people.follow.ui.FollowedPersonPhotoSize
@@ -82,11 +83,25 @@ internal fun ProfileCastCrewView(
         }
     }
 
-    if (suggestionsVisible) {
+    if (suggestionsVisible || state.isFollowingNobody) {
         ProfileSuggestedPeopleView(
             headerPadding = headerPadding,
             contentPadding = contentPadding,
             onPersonClick = onPersonClick,
+            onMoreClick = onMoreClick,
+            modifier = modifier,
+        )
+    } else if (state.isExpectingSuggestions) {
+        SuggestedPeopleRow(
+            title = stringResource(R.string.list_title_cast_crew),
+            subtitle = stringResource(R.string.list_title_cast_crew_suggested),
+            state = SuggestedPeopleState(
+                enabled = true,
+                collapsed = state.collapsed,
+            ),
+            headerPadding = headerPadding,
+            contentPadding = contentPadding,
+            onCollapse = viewModel::setCollapsed,
             onMoreClick = onMoreClick,
             modifier = modifier,
         )
@@ -178,7 +193,7 @@ private fun FollowedPeopleRow(
                 animationSpec = tween(200),
             ) { loading ->
                 when {
-                    loading || state.isFollowingNobody -> {
+                    loading -> {
                         FollowedPeopleSkeleton(contentPadding = contentPadding)
                     }
                     state.error != null -> {

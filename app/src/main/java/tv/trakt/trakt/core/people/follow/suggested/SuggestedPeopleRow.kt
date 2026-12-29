@@ -36,12 +36,12 @@ import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCard
+import tv.trakt.trakt.core.people.follow.ui.PersonFollowCardSkeleton
 import tv.trakt.trakt.core.people.follow.ui.context.PersonContextSheet
 import tv.trakt.trakt.core.people.follow.ui.roleName
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
-import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
@@ -252,9 +252,8 @@ internal fun PeopleSkeletonRow(
         modifier = modifier.fillMaxWidth(),
     ) {
         items(count = 6) {
-            VerticalMediaSkeletonCard(
-                chipRatio = 0.66F,
-                secondaryChip = true,
+            PersonFollowCardSkeleton(
+                modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
             )
         }
     }

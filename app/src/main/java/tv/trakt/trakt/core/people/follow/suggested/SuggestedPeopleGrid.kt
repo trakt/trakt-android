@@ -6,13 +6,12 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
 import tv.trakt.trakt.core.people.follow.ui.PeopleGridRow
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
+import tv.trakt.trakt.core.people.follow.ui.PersonFollowCardSkeleton
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val SKELETON_ROWS = 3
@@ -92,12 +91,7 @@ internal fun LazyListScope.suggestedPeopleGrid(
                         .padding(contentPadding)
                         .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace),
                 ) { _, itemModifier ->
-                    VerticalMediaSkeletonCard(
-                        width = Dp.Infinity,
-                        chipRatio = 0.66F,
-                        secondaryChip = true,
-                        modifier = itemModifier,
-                    )
+                    PersonFollowCardSkeleton(modifier = itemModifier)
                 }
             }
         }

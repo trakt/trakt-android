@@ -17,10 +17,14 @@ internal data class FollowedPeopleState(
     val titles: ImmutableList<FollowedPersonTitle> = persistentListOf(),
     val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
     val followPendingIds: ImmutableSet<TraktId> = persistentSetOf(),
+    val followedAnyoneBefore: Boolean = false,
     val collapsed: Boolean = false,
     val loading: LoadingState = LoadingState.Idle,
     val error: Exception? = null,
 ) {
     val isFollowingNobody: Boolean
         get() = loading.isDone && error == null && people.isEmpty()
+
+    val isExpectingSuggestions: Boolean
+        get() = !loading.isDone && people.isEmpty() && !followedAnyoneBefore
 }
