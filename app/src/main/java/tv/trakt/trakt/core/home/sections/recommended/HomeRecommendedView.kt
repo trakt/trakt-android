@@ -381,8 +381,8 @@ private fun ContentList(
     suggestedPeople: ImmutableList<Person>?,
     onFollowCardClick: () -> Unit,
 ) {
-    val (followedItems, recommendedItems) = remember(listItems, followed) {
-        listItems.partition { it.key in followed.people }
+    val followCardIndex = remember(listItems, followed) {
+        followed.followCardIndex(listItems)
     }
     val currentList = remember { mutableIntStateOf(listItems.hashCode()) }
 
@@ -422,7 +422,7 @@ private fun ContentList(
             }
         }
 
-        contentItems(followedItems)
+        contentItems(listItems.take(followCardIndex))
         if (followed.hasFollowCard) {
             item(key = "follow_people") {
                 FollowPeopleCard(
@@ -437,7 +437,7 @@ private fun ContentList(
                 )
             }
         }
-        contentItems(recommendedItems)
+        contentItems(listItems.drop(followCardIndex))
     }
 }
 
@@ -601,6 +601,7 @@ private fun PreviewFollowedPeople() {
                 recommendedMode = RecommendedMode.ComingSoon,
                 followed = FollowedComingSoon(
                     people = persistentMapOf(movies.first().key to persistentListOf(PreviewData.person1)),
+                    hasFollowCard = true,
                 ),
             ),
             collectionState = UserCollectionState.Default,
