@@ -100,7 +100,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 private val CardFooterSpace = 10.dp
 private val CardInfoHeight = 14.dp
 private val CardInfoMinHeight = 16.dp
-private val CardNamesSpace = 4.dp
+private val CardNamesSpace = 2.dp
 private val SkeletonFooterHeight = 22.dp
 private val MinSectionSpace = 8.dp
 
