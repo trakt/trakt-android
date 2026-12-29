@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.core.share.panel.episodeShareTarget
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.EpisodeItem
 import tv.trakt.trakt.ui.components.TraktBottomSheet
@@ -30,6 +31,8 @@ internal fun EpisodeContextSheet(
     onWatchedUntilClick: (EpisodeItem) -> Unit,
     onRemoveClick: (EpisodeItem) -> Unit,
     onListsClick: ((EpisodeItem) -> Unit)? = null,
+    userRating: UserRating? = null,
+    onRateClick: ((EpisodeItem, Int?) -> Unit)? = null,
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -71,6 +74,10 @@ internal fun EpisodeContextSheet(
                             onDismiss()
                         }
                     }
+                },
+                userRating = userRating,
+                onRateClick = onRateClick?.let { onClick ->
+                    { rating -> onClick(episodeItem, rating) }
                 },
                 modifier = Modifier
                     .padding(bottom = 24.dp)

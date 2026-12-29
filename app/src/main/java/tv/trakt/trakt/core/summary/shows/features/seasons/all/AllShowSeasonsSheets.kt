@@ -92,6 +92,10 @@ internal fun AllShowSeasonsSheets(
                 }
             }
         },
+        userRating = sheetState.episodeContext?.let { state.episodeRatings[it.episode.ids.trakt] },
+        onRateClick = { item: EpisodeItem, rating: Int? ->
+            viewModel.setEpisodeRating(item.episode, rating)
+        }.takeIf { state.user != null },
         onDismiss = {
             sheetState.episodeContext = null
         },
