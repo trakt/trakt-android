@@ -34,9 +34,9 @@ import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.people.SuggestedPeople
 import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role
-import tv.trakt.trakt.core.people.follow.suggested.context.SuggestedPersonContextSheet
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCard
+import tv.trakt.trakt.core.people.follow.ui.context.PersonContextSheet
 import tv.trakt.trakt.core.people.follow.ui.roleName
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -170,9 +170,11 @@ private fun SuggestedList(
         }
     }
 
-    SuggestedPersonContextSheet(
+    PersonContextSheet(
         person = contextPerson,
-        onHideClick = { onHideClick(it, true) },
+        actionText = stringResource(R.string.button_text_hide_recommendation),
+        actionIconRes = R.drawable.ic_eye_off,
+        onActionClick = { onHideClick(it, true) },
         onDismiss = { contextPerson = null },
     )
 }

@@ -42,7 +42,7 @@ internal fun PersonFollowCard(
     modifier: Modifier = Modifier,
     hidden: Boolean = false,
     onClick: () -> Unit = {},
-    onFollowClick: (followed: Boolean) -> Unit = {},
+    onFollowClick: ((followed: Boolean) -> Unit)? = null,
     onMoreClick: (() -> Unit)? = null,
     onUndoHideClick: () -> Unit = {},
 ) {
@@ -93,7 +93,7 @@ internal fun PersonFollowCard(
                 )
             }
 
-            if (!hidden) {
+            if (!hidden && onFollowClick != null) {
                 FollowButton(
                     followed = followed,
                     onClick = { onFollowClick(!followed) },
@@ -168,6 +168,7 @@ private fun Preview() {
             person = PreviewData.person1,
             subtitle = "Acting",
             followed = false,
+            onFollowClick = {},
             onMoreClick = {},
             modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
         )
@@ -182,6 +183,7 @@ private fun PreviewFollowed() {
             person = PreviewData.person1,
             subtitle = "Acting",
             followed = true,
+            onFollowClick = {},
             modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
         )
     }

@@ -1,5 +1,6 @@
-package tv.trakt.trakt.core.people.follow.suggested.context
+package tv.trakt.trakt.core.people.follow.ui.context
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
@@ -27,10 +28,12 @@ import tv.trakt.trakt.ui.components.buttons.GhostButton
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
-internal fun SuggestedPersonContextView(
+internal fun PersonContextView(
     person: Person,
+    actionText: String,
+    @DrawableRes actionIconRes: Int,
     modifier: Modifier = Modifier,
-    onHideClick: () -> Unit = {},
+    onActionClick: () -> Unit = {},
 ) {
     Column(modifier = modifier) {
         Column(
@@ -64,11 +67,11 @@ internal fun SuggestedPersonContextView(
         )
 
         GhostButton(
-            text = stringResource(R.string.button_text_hide_recommendation),
-            onClick = onHideClick,
+            text = actionText,
+            onClick = onActionClick,
             iconSize = 22.dp,
             iconSpace = 16.dp,
-            icon = painterResource(R.drawable.ic_eye_off),
+            icon = painterResource(actionIconRes),
             modifier = Modifier
                 .padding(top = 14.dp)
                 .graphicsLayer {
@@ -82,8 +85,10 @@ internal fun SuggestedPersonContextView(
 @Composable
 private fun Preview() {
     TraktThemePreview {
-        SuggestedPersonContextView(
+        PersonContextView(
             person = PreviewData.person1,
+            actionText = stringResource(R.string.button_text_unfollow),
+            actionIconRes = R.drawable.ic_person_remove,
         )
     }
 }

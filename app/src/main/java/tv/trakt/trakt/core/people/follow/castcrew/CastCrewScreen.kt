@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package tv.trakt.trakt.core.people.follow.castcrew
 
 import androidx.compose.foundation.background
@@ -18,11 +20,15 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -31,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentSetOf
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
@@ -46,6 +53,7 @@ import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleViewModel
 import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCard
+import tv.trakt.trakt.core.people.follow.ui.context.PersonContextSheet
 import tv.trakt.trakt.core.people.follow.ui.roleName
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -102,6 +110,7 @@ private fun CastCrewContent(
     onSuggestedCollapse: (collapsed: Boolean) -> Unit = {},
 ) {
     val listState = rememberLazyListState()
+    var contextPerson by remember { mutableStateOf<Person?>(null) }
     val gridColumns = TraktTheme.size.mainGridColumns
     val sectionSpace = TraktTheme.spacing.mainSectionVerticalSpace
     val sectionPadding = PaddingValues(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
@@ -189,6 +198,7 @@ private fun CastCrewContent(
                             state = state,
                             onPersonClick = onPersonClick,
                             onFollowClick = onFollowClick,
+                            onMoreClick = { contextPerson = it },
                             modifier = Modifier
                                 .padding(sectionPadding)
                                 .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace),
@@ -220,6 +230,14 @@ private fun CastCrewContent(
             }
         }
     }
+
+    PersonContextSheet(
+        person = contextPerson,
+        actionText = stringResource(R.string.button_text_unfollow),
+        actionIconRes = R.drawable.ic_person_remove,
+        onActionClick = { onFollowClick(it, false) },
+        onDismiss = { contextPerson = null },
+    )
 }
 
 @Composable
@@ -271,18 +289,38 @@ private fun FollowingGridRow(
     modifier: Modifier = Modifier,
     onPersonClick: (Person) -> Unit,
     onFollowClick: (Person, Boolean) -> Unit,
+    onMoreClick: (Person) -> Unit,
 ) {
     Row(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainGridHorizontalSpace),
         modifier = modifier.fillMaxWidth(),
     ) {
         people.forEach { item ->
+            val followed = item.id in state.followedIds
+
             PersonFollowCard(
                 person = item.person,
                 subtitle = item.person.roleName(),
-                followed = item.id in state.followedIds,
+                followed = followed,
                 onClick = { onPersonClick(item.person) },
-                onFollowClick = { onFollowClick(item.person, it) },
+                onFollowClick = when {
+                    followed -> {
+                        null
+                    }
+
+                    else -> {
+                        { onFollowClick(item.person, it) }
+                    }
+                },
+                onMoreClick = when {
+                    followed -> {
+                        { onMoreClick(item.person) }
+                    }
+
+                    else -> {
+                        null
+                    }
+                },
                 modifier = Modifier.weight(1F),
             )
         }
@@ -299,6 +337,7 @@ private fun Preview() {
         CastCrewContent(
             state = FollowedPeopleState(
                 enabled = true,
+                followedIds = persistentSetOf(PreviewData.person1.ids.trakt),
                 people = persistentListOf(
                     FollowedPersonItem(person = PreviewData.person1, nextTitle = null),
                     FollowedPersonItem(person = PreviewData.person2, nextTitle = null),
