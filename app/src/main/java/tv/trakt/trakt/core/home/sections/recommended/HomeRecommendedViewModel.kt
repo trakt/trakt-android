@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
@@ -157,8 +158,9 @@ internal class HomeRecommendedViewModel(
                     Timber.recordError(error)
                 }
             } finally {
-                loadingState.update { Done }
-                dataJob = null
+                if (isActive) {
+                    loadingState.update { Done }
+                }
             }
         }
     }
