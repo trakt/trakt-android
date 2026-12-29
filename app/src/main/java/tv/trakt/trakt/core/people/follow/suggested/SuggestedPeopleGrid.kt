@@ -5,13 +5,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
+import tv.trakt.trakt.core.people.follow.ui.PeopleErrorView
 import tv.trakt.trakt.core.people.follow.ui.PeopleGridRow
 import tv.trakt.trakt.core.people.follow.ui.PeopleGridSkeletonRow
-import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
-import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private const val SKELETON_ROWS = 3
@@ -25,7 +23,6 @@ internal fun LazyListScope.suggestedPeopleGrid(
     onFollowClick: (Person, followed: Boolean) -> Unit,
     onHideClick: (Person, hidden: Boolean) -> Unit,
     onMoreClick: (Suggestion) -> Unit,
-    onRetryClick: () -> Unit,
     onCollapse: (collapsed: Boolean) -> Unit,
 ) {
     item(key = "suggested_header") {
@@ -71,9 +68,8 @@ internal fun LazyListScope.suggestedPeopleGrid(
 
         state.error != null -> {
             item(key = "suggested_error") {
-                PeopleLoadFailureView(
-                    message = stringResource(R.string.list_placeholder_cast_crew_suggestions_failed),
-                    onRetryClick = onRetryClick,
+                PeopleErrorView(
+                    error = state.error,
                     modifier = Modifier.padding(contentPadding),
                 )
             }

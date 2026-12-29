@@ -54,9 +54,9 @@ import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleState
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleViewModel
 import tv.trakt.trakt.core.people.follow.suggested.suggestedPeopleGrid
 import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
+import tv.trakt.trakt.core.people.follow.ui.PeopleErrorView
 import tv.trakt.trakt.core.people.follow.ui.PeopleGridRow
 import tv.trakt.trakt.core.people.follow.ui.PeopleGridSkeletonRow
-import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCard
 import tv.trakt.trakt.core.people.follow.ui.context.PersonContextSheet
 import tv.trakt.trakt.core.people.follow.ui.roleName
@@ -92,10 +92,8 @@ internal fun CastCrewScreen(
         onBackClick = onNavigateBack,
         onPersonClick = onNavigateToPerson,
         onFollowClick = viewModel::setFollowed,
-        onRetryClick = viewModel::loadData,
         onSuggestedFollowClick = suggestedViewModel::setFollowed,
         onSuggestedHideClick = suggestedViewModel::setHidden,
-        onSuggestedRetryClick = suggestedViewModel::loadData,
         onSuggestedCollapse = suggestedViewModel::setCollapsed,
     )
 }
@@ -108,10 +106,8 @@ private fun CastCrewContent(
     onBackClick: () -> Unit = {},
     onPersonClick: (Person) -> Unit = {},
     onFollowClick: (Person, followed: Boolean) -> Unit = { _, _ -> },
-    onRetryClick: () -> Unit = {},
     onSuggestedFollowClick: (Person, followed: Boolean) -> Unit = { _, _ -> },
     onSuggestedHideClick: (Person, hidden: Boolean) -> Unit = { _, _ -> },
-    onSuggestedRetryClick: () -> Unit = {},
     onSuggestedCollapse: (collapsed: Boolean) -> Unit = {},
 ) {
     val listState = rememberLazyListState()
@@ -177,9 +173,8 @@ private fun CastCrewContent(
                 }
                 state.error != null -> {
                     item(key = "error") {
-                        PeopleLoadFailureView(
-                            message = stringResource(R.string.list_placeholder_cast_crew_failed),
-                            onRetryClick = onRetryClick,
+                        PeopleErrorView(
+                            error = state.error,
                             modifier = Modifier
                                 .padding(sectionPadding)
                                 .padding(bottom = sectionSpace),
@@ -228,6 +223,10 @@ private fun CastCrewContent(
                     Unit
                 }
 
+                state.error != null && suggestedState.error != null && suggestedState.suggested == null -> {
+                    Unit
+                }
+
                 showSuggestedGrid || state.isExpectingSuggestions -> {
                     suggestedPeopleGrid(
                         title = suggestedTitle,
@@ -241,7 +240,6 @@ private fun CastCrewContent(
                         onFollowClick = onSuggestedFollowClick,
                         onHideClick = onSuggestedHideClick,
                         onMoreClick = { hideSuggestion = it },
-                        onRetryClick = onSuggestedRetryClick,
                         onCollapse = onSuggestedCollapse,
                     )
                 }
@@ -256,7 +254,6 @@ private fun CastCrewContent(
                             onPersonClick = onPersonClick,
                             onFollowClick = onSuggestedFollowClick,
                             onHideClick = onSuggestedHideClick,
-                            onRetryClick = onSuggestedRetryClick,
                             onCollapse = onSuggestedCollapse,
                         )
                     }

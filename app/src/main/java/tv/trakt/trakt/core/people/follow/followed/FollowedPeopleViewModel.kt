@@ -155,7 +155,7 @@ internal class FollowedPeopleViewModel(
             .launchIn(viewModelScope)
     }
 
-    fun loadData() {
+    private fun loadData() {
         if (!enabledState.value) {
             return
         }

@@ -14,9 +14,7 @@
   <string name="error_text_follow_person_limit">You follow 500 people, which is the most you can. Unfollow someone to add %s.</string>
   <string name="error_text_hide_person_failed">Couldn\'t hide %s. Try again.</string>
   <string name="button_text_follow_person_limit">See who you follow</string>
-  <string name="list_placeholder_cast_crew_failed">We could not load your cast &amp; crew.</string>
   <string name="list_placeholder_cast_crew_following">Follow someone to see when their next titles come out.</string>
-  <string name="list_placeholder_cast_crew_suggestions_failed">We could not load suggestions.</string>
   <string name="list_title_cast_crew">Cast &amp; crew</string>
   <string name="list_title_cast_crew_popular">Popular cast &amp; crew</string>
   <string name="list_title_cast_crew_suggested">Suggested for you</string>

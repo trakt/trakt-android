@@ -104,7 +104,7 @@ internal class SuggestedPeopleViewModel(
         }
     }
 
-    fun loadData() {
+    private fun loadData() {
         if (!enabledState.value) {
             return
         }
