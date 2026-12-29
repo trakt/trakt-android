@@ -156,6 +156,7 @@ private fun CastCrewContent(
                 TitleBar(
                     modifier = Modifier
                         .padding(sectionPadding)
+                        .padding(bottom = TraktTheme.spacing.mainRowHeaderSpace)
                         .onClick { onBackClick() },
                 )
             }
