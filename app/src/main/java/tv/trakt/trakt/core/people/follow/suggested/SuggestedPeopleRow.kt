@@ -49,6 +49,7 @@ internal fun SuggestedPeopleRow(
     title: String,
     state: SuggestedPeopleState,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
     headerPadding: PaddingValues = PaddingValues(),
     contentPadding: PaddingValues = PaddingValues(),
     onPersonClick: (Person) -> Unit = {},
@@ -69,6 +70,7 @@ internal fun SuggestedPeopleRow(
     ) {
         SuggestedPeopleHeader(
             title = title,
+            subtitle = subtitle,
             state = state,
             onCollapseClick = {
                 animateCollapse = true
@@ -154,6 +156,7 @@ internal fun SuggestedPeopleHeader(
     title: String,
     state: SuggestedPeopleState,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
     onCollapseClick: () -> Unit = {},
     onMoreClick: (() -> Unit)? = null,
 ) {
@@ -166,6 +169,8 @@ internal fun SuggestedPeopleHeader(
                 state.isPopular -> stringResource(R.string.list_title_cast_crew_popular)
                 else -> title
             },
+            subtitle = subtitle,
+            maxSubtitleLines = 2,
             chevron = onMoreClick != null,
             collapsed = state.collapsed,
             onCollapseClick = onCollapseClick,
@@ -281,7 +286,8 @@ private fun Suggestion.subtitle(): String {
 private fun Preview() {
     TraktThemePreview {
         SuggestedPeopleRow(
-            title = stringResource(R.string.list_title_cast_crew_suggested),
+            title = stringResource(R.string.list_title_cast_crew),
+            subtitle = stringResource(R.string.list_placeholder_cast_crew_following),
             state = SuggestedPeopleState(
                 enabled = true,
                 suggested = SuggestedPeople(

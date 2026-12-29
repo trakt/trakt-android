@@ -125,6 +125,7 @@ private fun ProfileSuggestedPeopleView(
 
     SuggestedPeopleRow(
         title = stringResource(R.string.list_title_cast_crew),
+        subtitle = stringResource(R.string.list_placeholder_cast_crew_following),
         state = state,
         headerPadding = headerPadding,
         contentPadding = contentPadding,
@@ -160,6 +161,7 @@ private fun FollowedPeopleRow(
     ) {
         TraktSectionHeader(
             title = stringResource(R.string.list_title_cast_crew),
+            subtitle = stringResource(R.string.button_text_following),
             collapsed = state.collapsed,
             onCollapseClick = {
                 animateCollapse = true

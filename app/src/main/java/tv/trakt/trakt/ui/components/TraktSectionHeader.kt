@@ -27,6 +27,7 @@ internal fun TraktSectionHeader(
     title: String,
     subtitle: String? = null,
     maxSubtitleLength: Int = Int.MAX_VALUE,
+    maxSubtitleLines: Int = 1,
     chevron: Boolean = true,
     collapsed: Boolean = false,
     collapsable: Boolean = true,
@@ -56,6 +57,7 @@ internal fun TraktSectionHeader(
                     else -> null
                 },
                 maxSubtitleLength = maxSubtitleLength,
+                maxSubtitleLines = maxSubtitleLines,
                 modifier = Modifier.weight(1F, false),
             )
 
