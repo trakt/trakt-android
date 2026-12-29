@@ -9,6 +9,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -22,8 +23,10 @@ import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.core.user.usecases.lists.LoadUserWatchlistUseCase
 import tv.trakt.trakt.common.core.user.usecases.progress.LoadUserProgressUseCase
+import tv.trakt.trakt.common.core.user.usecases.spoilers.GetSpoilerStateUseCase
 import tv.trakt.trakt.common.data.remote.CheckInRemoteSource
 import tv.trakt.trakt.common.data.remote.UserRemoteSource
+import tv.trakt.trakt.common.helpers.coil.withFallback
 import tv.trakt.trakt.common.helpers.extensions.HTTP_ERROR_UNPROCESSABLE
 import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.nowUtcInstant
@@ -31,6 +34,7 @@ import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.helpers.extensions.toInstant
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.SeasonEpisode
 import tv.trakt.trakt.common.model.Show
@@ -50,7 +54,6 @@ import tv.trakt.trakt.core.checkin.model.expiresAt
 import tv.trakt.trakt.core.checkin.model.id
 import tv.trakt.trakt.core.checkin.model.startedAt
 import tv.trakt.trakt.core.checkin.model.type
-import tv.trakt.trakt.resources.R
 import kotlin.time.Clock.System.now
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -74,6 +77,7 @@ internal class DefaultCheckInManager(
     private val loadUserWatchlistMinUseCase: LoadUserWatchlistUseCase,
     private val analytics: Analytics,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
+    private val getSpoilerStateUseCase: GetSpoilerStateUseCase,
 ) : CheckInManager {
     private val state = MutableStateFlow<CheckInState>(CheckInState.Idle)
     private var lastCheckAt: Instant? = null
@@ -481,7 +485,7 @@ internal class DefaultCheckInManager(
         }
     }
 
-    private fun startForegroundService(state: CheckInState) {
+    private suspend fun startForegroundService(state: CheckInState) {
         val type = state.type
         val startedAt = state.startedAt
         val expiresAt = state.expiresAt
@@ -497,30 +501,19 @@ internal class DefaultCheckInManager(
             mediaId = state.id ?: -1,
             mediaType = type,
             title = when (state) {
-                is ActiveMovie -> {
-                    state.movie.title
-                }
-                is ActiveEpisode -> {
-                    val seasonEpisode =
-                        appContext.getString(
-                            R.string.episode_footer_season_episode,
-                            state.episode.season,
-                            state.episode.number,
-                        )
-                    "${state.show.title} - $seasonEpisode"
-                }
-                else -> {
-                    ""
-                }
-            },
-            mediaTitle = when (state) {
                 is ActiveMovie -> state.movie.title
                 is ActiveEpisode -> state.show.title
-                else -> null
+                else -> ""
             },
+            episodeTitle = episodeState?.episode?.visibleTitle(),
             mediaImage = when (state) {
                 is ActiveMovie -> state.movie.images?.getFanartUrl()
                 is ActiveEpisode -> state.show.images?.getFanartUrl()
+                else -> null
+            },
+            mediaThumbnail = when (state) {
+                is ActiveMovie -> state.movie.images?.getThumbnailUrl()
+                is ActiveEpisode -> state.show.images?.getThumbnailUrl()
                 else -> null
             },
             startedAt = startedAt,
@@ -536,6 +529,15 @@ internal class DefaultCheckInManager(
             context = appContext,
             data = data,
         )
+    }
+
+    private suspend fun Episode.visibleTitle(): String? {
+        val isSpoilerHidden = getSpoilerStateUseCase.observe().first().isEpisodeHidden(ids.trakt)
+        return title.takeUnless { it.isBlank() || isSpoilerHidden }
+    }
+
+    private fun Images.getThumbnailUrl(): String? {
+        return getFanartUrl(Images.Size.Thumb).withFallback(getPosterUrl())
     }
 
     private fun CustomKeysAndValues.Builder.putCheckIn(
