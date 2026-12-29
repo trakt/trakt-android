@@ -44,13 +44,13 @@ internal fun AllFavoritesMovieView(
             MovieMetaFooter(
                 movie = item.movie,
                 mediaIcon = mediaIcon,
-                rating = sorting.type != UserRating && sorting.type != Runtime,
+                rating = !loading && sorting.type != UserRating && sorting.type != Runtime,
                 userRating = when {
-                    sorting.type == UserRating -> item.userRating
+                    sorting.type == UserRating && !loading -> item.userRating
                     else -> null
                 },
                 duration = when {
-                    sorting.type == Runtime -> item.movie.runtime
+                    sorting.type == Runtime && !loading -> item.movie.runtime
                     else -> null
                 },
             )

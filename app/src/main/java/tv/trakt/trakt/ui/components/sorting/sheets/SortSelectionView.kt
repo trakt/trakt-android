@@ -30,8 +30,10 @@ import androidx.compose.ui.text.font.FontWeight.Companion.W400
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.DeviceSheetPreview
+import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.sorting.ListsSortType
 import tv.trakt.trakt.common.model.sorting.SortOption
@@ -41,17 +43,22 @@ import tv.trakt.trakt.core.home.sections.upnext.model.UpNextSortType
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.buttons.GhostButton
+import tv.trakt.trakt.ui.components.vip.VipChip
+import tv.trakt.trakt.ui.components.vip.onUpsellSeen
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
 internal fun <T : SortOption> SortSelectionView(
     typeOptions: ImmutableList<T>,
     modifier: Modifier = Modifier,
+    lockedOptions: ImmutableList<T> = EmptyImmutableList,
     selectedType: T? = null,
     selectedOrder: SortOrder? = null,
     descriptionsVisible: Boolean = false,
     onSortClick: (T) -> Unit = {},
     onOrderClick: (SortOrder) -> Unit = {},
+    onLockedClick: () -> Unit = {},
+    onLockedSeen: () -> Unit = {},
 ) {
     Column(
         verticalArrangement = spacedBy(0.dp),
@@ -62,8 +69,11 @@ internal fun <T : SortOption> SortSelectionView(
             selectedOrder = selectedOrder,
             descriptionsVisible = descriptionsVisible,
             options = typeOptions,
+            lockedOptions = lockedOptions,
             onSortClick = onSortClick,
             onOrderClick = onOrderClick,
+            onLockedClick = onLockedClick,
+            onLockedSeen = onLockedSeen,
         )
     }
 }
@@ -75,8 +85,11 @@ private fun <T : SortOption> ActionButtons(
     selectedOrder: SortOrder?,
     descriptionsVisible: Boolean,
     options: ImmutableList<T>,
+    lockedOptions: ImmutableList<T>,
     onSortClick: (T) -> Unit = {},
     onOrderClick: (SortOrder) -> Unit = {},
+    onLockedClick: () -> Unit = {},
+    onLockedSeen: () -> Unit = {},
 ) {
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.contextItemsSpace / 1.5F),
@@ -87,15 +100,7 @@ private fun <T : SortOption> ActionButtons(
     ) {
         for (sort in options) {
             if (sort == SortType.ForYou && sort != options.first()) {
-                HorizontalDivider(
-                    thickness = 1.dp,
-                    color = TraktTheme.colors.separator,
-                    modifier = Modifier.padding(
-                        start = 10.dp,
-                        end = 6.dp,
-                        bottom = 5.dp,
-                    ),
-                )
+                SortDivider()
             }
 
             Box {
@@ -177,7 +182,38 @@ private fun <T : SortOption> ActionButtons(
                 }
             }
         }
+
+        for (sort in lockedOptions) {
+            SortDivider()
+
+            DescribedSortButton(
+                text = stringResource(sort.displayStringRes),
+                description = sort.descriptionRes(SortOrder.Desc)?.let { stringResource(it) }.orEmpty(),
+                contentColor = TraktTheme.colors.textSecondary.copy(alpha = 0.7F),
+                icon = sort.displayIconRes?.let { painterResource(it) },
+                onClick = onLockedClick,
+                modifier = Modifier.onUpsellSeen(onLockedSeen),
+                trailingContent = {
+                    VipChip(
+                        onClick = onLockedClick,
+                    )
+                },
+            )
+        }
     }
+}
+
+@Composable
+private fun SortDivider() {
+    HorizontalDivider(
+        thickness = 1.dp,
+        color = TraktTheme.colors.separator,
+        modifier = Modifier.padding(
+            start = 10.dp,
+            end = 6.dp,
+            bottom = 5.dp,
+        ),
+    )
 }
 
 @Composable
@@ -187,11 +223,13 @@ private fun DescribedSortButton(
     contentColor: Color,
     icon: Painter?,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    trailingContent: @Composable () -> Unit = {},
 ) {
     Row(
         horizontalArrangement = spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
             .onClick(onClick = onClick)
@@ -207,7 +245,9 @@ private fun DescribedSortButton(
             )
         }
 
-        Column {
+        Column(
+            modifier = Modifier.weight(1F),
+        ) {
             Text(
                 text = text.uppercase(),
                 color = contentColor,
@@ -225,6 +265,8 @@ private fun DescribedSortButton(
                 overflow = TextOverflow.Ellipsis,
             )
         }
+
+        trailingContent()
     }
 }
 
@@ -272,6 +314,20 @@ private fun UnorderedPreview() {
         SortSelectionView(
             typeOptions = SortType.entries.toImmutableList(),
             selectedType = SortType.ForYou,
+            selectedOrder = SortOrder.Desc,
+            descriptionsVisible = true,
+        )
+    }
+}
+
+@DeviceSheetPreview
+@Composable
+private fun LockedPreview() {
+    TraktThemeLightDark {
+        SortSelectionView(
+            typeOptions = SortType.Standard,
+            lockedOptions = persistentListOf(SortType.ForYou),
+            selectedType = SortType.Added,
             selectedOrder = SortOrder.Desc,
             descriptionsVisible = true,
         )

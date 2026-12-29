@@ -9,6 +9,7 @@ import tv.trakt.trakt.core.billing.analytics.VipUpsellImpressions
 import tv.trakt.trakt.core.billing.usecases.CreateBillingClientUseCase
 import tv.trakt.trakt.core.billing.usecases.GetVipUsageLimitsUseCase
 import tv.trakt.trakt.core.billing.usecases.VerifyPurchaseUseCase
+import tv.trakt.trakt.ui.components.sorting.sheets.ForYouSortViewModel
 
 internal val billingModule = module {
     singleOf(::VipUpsellImpressions)
@@ -18,4 +19,5 @@ internal val billingModule = module {
     factoryOf(::CreateBillingClientUseCase)
 
     viewModelOf(::BillingViewModel)
+    viewModelOf(::ForYouSortViewModel)
 }

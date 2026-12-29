@@ -663,6 +663,7 @@ internal fun NavGraphBuilder.listsScreens(
                     currentUserId = userId,
                 )
             },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
         allPersonalListScreen(
             onNavigateToShow = { navigateToShow(it) },
@@ -691,6 +692,7 @@ internal fun NavGraphBuilder.listsScreens(
             },
             onNavigateBack = { popBackStack() },
             onNavigateToList = { navigateToListDetails(it) },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
         listDetailsScreen(
             onNavigateBack = { popBackStack() },
@@ -714,6 +716,7 @@ internal fun NavGraphBuilder.listsScreens(
                 navigateToSmartListDetails(it)
             },
             onNavigateToList = { navigateToListDetails(it) },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
         smartListConvertScreen(
             onNavigateBack = { popBackStack() },
@@ -812,6 +815,7 @@ internal fun NavGraphBuilder.profileScreens(
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateBack = { popBackStack() },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
 
         allLibraryScreen(
@@ -1118,6 +1122,7 @@ internal fun NavGraphBuilder.userProfileScreens(
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateBack = { popBackStack() },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
 
         allUserProfileListsScreen(
