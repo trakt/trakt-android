@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -16,13 +17,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight.Companion.W600
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.core.comments.model.CommentMention
+import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -50,14 +55,10 @@ internal fun MentionList(
                     .onClick(throttle = false, indication = true) { onPick(mention) }
                     .padding(horizontal = 8.dp, vertical = 6.dp),
             ) {
-                mention.user?.let {
-                    UserAvatar(
-                        user = it,
-                        borderColor = Color.Transparent,
-                        ringEnabled = false,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
+                MentionAvatar(
+                    mention = mention,
+                    modifier = Modifier.size(24.dp),
+                )
 
                 Text(
                     text = mention.name,
@@ -80,6 +81,33 @@ internal fun MentionList(
             }
         }
     }
+}
+
+@Composable
+private fun MentionAvatar(
+    mention: CommentMention,
+    modifier: Modifier = Modifier,
+) {
+    if (mention.user != null) {
+        UserAvatar(
+            user = mention.user,
+            borderColor = Color.Transparent,
+            ringEnabled = false,
+            modifier = modifier,
+        )
+        return
+    }
+
+    val placeholder = painterResource(R.drawable.ic_person_placeholder)
+    AsyncImage(
+        model = mention.imageUrl,
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        alignment = Alignment.TopCenter,
+        error = placeholder,
+        fallback = placeholder,
+        modifier = modifier.clip(CircleShape),
+    )
 }
 
 @Preview(showBackground = true, backgroundColor = 0xFF212427)

@@ -10,6 +10,7 @@ internal data class CommentMention(
     val detail: String? = null,
     val group: Group = Group.Cast,
     val user: User? = null,
+    val imageUrl: String? = null,
 ) {
     enum class Group {
         Thread,

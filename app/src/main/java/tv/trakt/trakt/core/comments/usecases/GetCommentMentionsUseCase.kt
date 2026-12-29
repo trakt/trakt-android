@@ -15,6 +15,7 @@ import tv.trakt.trakt.common.data.remote.UserSocialRemoteSource
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.Comment
+import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.toTraktId
@@ -105,6 +106,9 @@ internal class GetCommentMentionsUseCase(
                     name = member.person.name,
                     href = "${WEB_V3_BASE_URL}people/${member.person.ids.slug}",
                     detail = member.characters.firstOrNull { it.isNotBlank() },
+                    imageUrl = Images
+                        .forPerson(member.person.ids.trakt.toTraktId())
+                        .getHeadshotUrl(Images.Size.Thumb),
                 )
             }
     }
