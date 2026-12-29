@@ -70,6 +70,7 @@ import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaModeFilters
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
+import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.components.sorting.SortingSplitButton
 import tv.trakt.trakt.ui.components.sorting.sheets.ForYouSortSelectionSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -312,6 +313,7 @@ private fun ContentList(
                             item = item,
                             sorting = listSorting,
                             mediaIcon = listFilter == MediaMode.Media,
+                            loading = listLoading.isLoading,
                             watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
                             watching = collectionState.isWatching(item.id, item.type, item.airedEpisodes),
                             watchlist = collectionState.isWatchlist(item.id, item.type),
@@ -331,6 +333,7 @@ private fun ContentList(
                             item = item,
                             sorting = listSorting,
                             mediaIcon = listFilter == MediaMode.Media,
+                            loading = listLoading.isLoading,
                             watched = collectionState.isWatched(item.id, item.type, item.airedEpisodes),
                             watchlist = collectionState.isWatchlist(item.id, item.type),
                             onClick = { onClick(item) },
@@ -347,7 +350,18 @@ private fun ContentList(
             }
         }
 
-        if (listItems.isEmpty() && listLoading.isDone) {
+        if (listLoading.isLoading && listItems.isEmpty()) {
+            items(5) {
+                PanelMediaSkeletonCard(
+                    modifier = Modifier
+                        .padding(bottom = TraktTheme.spacing.mainListVerticalSpace)
+                        .animateItem(
+                            fadeInSpec = null,
+                            fadeOutSpec = null,
+                        ),
+                )
+            }
+        } else if (listItems.isEmpty() && listLoading.isDone) {
             item {
                 ContentEmptyView(
                     modifier = Modifier
@@ -427,7 +441,9 @@ private fun Preview() {
 private fun Preview2() {
     TraktTheme {
         AllFavoritesContent(
-            state = AllFavoritesState(),
+            state = AllFavoritesState(
+                loading = LoadingState.Loading,
+            ),
         )
     }
 }

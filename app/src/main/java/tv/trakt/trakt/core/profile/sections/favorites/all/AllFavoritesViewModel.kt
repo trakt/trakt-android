@@ -4,8 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -78,6 +80,7 @@ internal class AllFavoritesViewModel(
 
     private var loadDataJob: Job? = null
     private var processingJob: Job? = null
+    private var loadingJob: Job? = null
 
     init {
         loadData()
@@ -113,6 +116,7 @@ internal class AllFavoritesViewModel(
                 if (loadEmptyIfNeeded()) {
                     return@launch
                 }
+                loadingIfNeeded()
 
                 val filter = filterState.value ?: Media
                 val sorting = sortingState.value
@@ -120,9 +124,6 @@ internal class AllFavoritesViewModel(
                 val (showsRatings, moviesRatings) = loadRatingsUseCase.loadAllIfNeeded()
 
                 if (sorting.type == ForYou) {
-                    if (!ignoreErrors) {
-                        loadingState.update { Loading }
-                    }
                     itemsState.update {
                         getForYouFavoritesUseCase.getFavorites(mode = filter)
                             .map {
@@ -150,12 +151,10 @@ internal class AllFavoritesViewModel(
 
                 if (localItems.isNotEmpty()) {
                     itemsState.update { localItems.toImmutableList() }
-                    loadingState.update { Done }
+                    finishLoading()
                     if (localOnly) {
                         return@launch
                     }
-                } else {
-                    loadingState.update { Loading }
                 }
 
                 itemsState.update {
@@ -179,7 +178,7 @@ internal class AllFavoritesViewModel(
                 }
             } finally {
                 if (isActive) {
-                    loadingState.update { Done }
+                    finishLoading()
                 }
             }
         }
@@ -197,8 +196,24 @@ internal class AllFavoritesViewModel(
         return false
     }
 
+    private fun CoroutineScope.loadingIfNeeded() {
+        loadingJob = launch {
+            if (itemsState.value?.isNotEmpty() == true) {
+                // Avoid blinking loading but still show it if loading takes too long
+                delay(100.milliseconds)
+            }
+            loadingState.update { Loading }
+        }
+    }
+
+    private fun finishLoading() {
+        loadingJob?.cancel()
+        loadingJob = null
+        loadingState.update { Done }
+    }
+
     fun setFilter(newFilter: MediaMode) {
-        if (newFilter == filterState.value || loadingState.value.isLoading) {
+        if (newFilter == filterState.value) {
             return
         }
         viewModelScope.launch {
