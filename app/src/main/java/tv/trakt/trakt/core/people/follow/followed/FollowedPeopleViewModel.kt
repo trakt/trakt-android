@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -106,9 +107,8 @@ internal class FollowedPeopleViewModel(
     }
 
     private fun observePeople() {
-        getFollowedPeopleUseCase.observePeople()
-            .filterNotNull()
-            .onEach(::showPeople)
+        merge(getFollowedPeopleUseCase.observePeople(), follow.pendingIds)
+            .onEach { showConfirmedPeople() }
             .launchIn(viewModelScope)
 
         getFollowedPeopleUseCase.observePeople()
@@ -119,16 +119,15 @@ internal class FollowedPeopleViewModel(
             .launchIn(viewModelScope)
     }
 
-    private fun showPeople(people: List<FollowedPerson>) {
+    private fun showConfirmedPeople() {
+        val people = getFollowedPeopleUseCase.observePeople().value ?: return
+
         followedState.update { shown ->
+            val shownIds = shown.map { it.id }.toSet()
+            val confirmed = people.filter { it.id in shownIds || !follow.isPending(it.id) }
             when {
-                surface.keepUnfollowed -> {
-                    val shownIds = shown.map { it.id }.toSet()
-                    people.filterNot { it.id in shownIds } + shown
-                }
-                else -> {
-                    people
-                }
+                surface.keepUnfollowed -> confirmed.filterNot { it.id in shownIds } + shown
+                else -> confirmed
             }
         }
     }

@@ -22,11 +22,15 @@ internal class PersonFollowDelegate(
     val messages: Flow<FollowPersonMessage>
         field = MutableSharedFlow<FollowPersonMessage>(replay = 0)
 
+    fun isPending(personId: TraktId): Boolean {
+        return followPersonUseCase.isPending(personId)
+    }
+
     fun setFollowed(
         person: Person,
         followed: Boolean,
     ) {
-        if (followPersonUseCase.isPending(person.ids.trakt)) {
+        if (isPending(person.ids.trakt)) {
             return
         }
 
