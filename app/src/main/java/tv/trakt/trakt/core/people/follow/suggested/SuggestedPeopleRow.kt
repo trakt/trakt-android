@@ -119,7 +119,7 @@ private fun SuggestedList(
     onFollowClick: (Person, Boolean) -> Unit,
     onHideClick: (Person, Boolean) -> Unit,
 ) {
-    var contextPerson by remember { mutableStateOf<Person?>(null) }
+    var contextSuggestion by remember { mutableStateOf<Suggestion?>(null) }
 
     LazyRow(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainRowSpace),
@@ -136,16 +136,16 @@ private fun SuggestedList(
                 onPersonClick = onPersonClick,
                 onFollowClick = onFollowClick,
                 onHideClick = onHideClick,
-                onMoreClick = { contextPerson = it },
+                onMoreClick = { contextSuggestion = it },
                 modifier = Modifier.width(TraktTheme.size.verticalMediaCardSize),
             )
         }
     }
 
     HidePersonSheet(
-        person = contextPerson,
+        suggestion = contextSuggestion,
         onHideClick = { onHideClick(it, true) },
-        onDismiss = { contextPerson = null },
+        onDismiss = { contextSuggestion = null },
     )
 }
 
@@ -193,7 +193,7 @@ internal fun SuggestedPersonCard(
     onPersonClick: (Person) -> Unit,
     onFollowClick: (Person, followed: Boolean) -> Unit,
     onHideClick: (Person, hidden: Boolean) -> Unit,
-    onMoreClick: (Person) -> Unit,
+    onMoreClick: (Suggestion) -> Unit,
 ) {
     val followed = suggestion.id in state.followedIds
 
@@ -210,7 +210,7 @@ internal fun SuggestedPersonCard(
             }
 
             else -> {
-                { onMoreClick(suggestion.person) }
+                { onMoreClick(suggestion) }
             }
         },
         onUndoHideClick = { onHideClick(suggestion.person, false) },
@@ -220,12 +220,13 @@ internal fun SuggestedPersonCard(
 
 @Composable
 internal fun HidePersonSheet(
-    person: Person?,
+    suggestion: Suggestion?,
     onHideClick: (Person) -> Unit,
     onDismiss: () -> Unit,
 ) {
     PersonContextSheet(
-        person = person,
+        person = suggestion?.person,
+        subtitle = suggestion?.subtitle().orEmpty(),
         actionText = stringResource(R.string.button_text_hide_recommendation),
         actionIconRes = R.drawable.ic_eye_off,
         onActionClick = onHideClick,

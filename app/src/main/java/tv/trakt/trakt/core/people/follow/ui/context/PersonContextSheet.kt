@@ -20,6 +20,7 @@ import tv.trakt.trakt.ui.components.TraktBottomSheet
 @Composable
 internal fun PersonContextSheet(
     person: Person?,
+    subtitle: String,
     actionText: String,
     @DrawableRes actionIconRes: Int,
     state: SheetState = rememberBottomSheetState(
@@ -38,6 +39,7 @@ internal fun PersonContextSheet(
         ) {
             PersonContextView(
                 person = person,
+                subtitle = subtitle,
                 actionText = actionText,
                 actionIconRes = actionIconRes,
                 onActionClick = {

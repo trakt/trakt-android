@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import tv.trakt.trakt.common.model.Person
+import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
 import tv.trakt.trakt.core.people.follow.ui.PeopleGridRow
 import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
 import tv.trakt.trakt.resources.R
@@ -24,7 +25,7 @@ internal fun LazyListScope.suggestedPeopleGrid(
     onPersonClick: (Person) -> Unit,
     onFollowClick: (Person, followed: Boolean) -> Unit,
     onHideClick: (Person, hidden: Boolean) -> Unit,
-    onMoreClick: (Person) -> Unit,
+    onMoreClick: (Suggestion) -> Unit,
     onRetryClick: () -> Unit,
     onCollapse: (collapsed: Boolean) -> Unit,
 ) {

@@ -118,7 +118,7 @@ private fun CastCrewContent(
 ) {
     val listState = rememberLazyListState()
     var contextPerson by remember { mutableStateOf<Person?>(null) }
-    var hidePerson by remember { mutableStateOf<Person?>(null) }
+    var hideSuggestion by remember { mutableStateOf<Suggestion?>(null) }
 
     // Following somebody from the grid must not turn it into a row under the user's finger.
     var keepSuggestedGrid by rememberSaveable { mutableStateOf(false) }
@@ -245,7 +245,7 @@ private fun CastCrewContent(
                         onPersonClick = onPersonClick,
                         onFollowClick = onSuggestedFollowClick,
                         onHideClick = onSuggestedHideClick,
-                        onMoreClick = { hidePerson = it },
+                        onMoreClick = { hideSuggestion = it },
                         onRetryClick = onSuggestedRetryClick,
                         onCollapse = onSuggestedCollapse,
                     )
@@ -272,6 +272,7 @@ private fun CastCrewContent(
 
     PersonContextSheet(
         person = contextPerson,
+        subtitle = contextPerson?.roleName().orEmpty(),
         actionText = stringResource(R.string.button_text_unfollow),
         actionIconRes = R.drawable.ic_person_remove,
         onActionClick = { onFollowClick(it, false) },
@@ -279,9 +280,9 @@ private fun CastCrewContent(
     )
 
     HidePersonSheet(
-        person = hidePerson,
+        suggestion = hideSuggestion,
         onHideClick = { onSuggestedHideClick(it, true) },
-        onDismiss = { hidePerson = null },
+        onDismiss = { hideSuggestion = null },
     )
 }
 
