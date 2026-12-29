@@ -157,6 +157,10 @@ internal fun AllDiscoverScreen(
     WhyThisSheet(
         item = whyThisItem,
         onVipClick = onNavigateToVip,
+        onFollowError = {
+            contextShowSheet = null
+            contextMovieSheet = null
+        },
         onDismiss = { whyThisItem = null },
     )
 

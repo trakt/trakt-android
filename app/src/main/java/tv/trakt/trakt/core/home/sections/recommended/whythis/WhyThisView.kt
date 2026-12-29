@@ -27,6 +27,7 @@ import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson
 import tv.trakt.trakt.common.model.recommended.RecommendedSource
 import tv.trakt.trakt.common.model.recommended.RecommendedSource.Companion.mergedSubgenres
@@ -47,6 +48,7 @@ internal fun WhyThisView(
     modifier: Modifier = Modifier,
     onVipClick: () -> Unit = {},
     onVipSeen: () -> Unit = {},
+    onFollowClick: (Person, followed: Boolean) -> Unit = { _, _ -> },
 ) {
     Column(
         verticalArrangement = spacedBy(24.dp),
@@ -92,7 +94,18 @@ internal fun WhyThisView(
                     title = stringResource(R.string.list_title_recommendation_sources_people),
                 )
                 state.people.forEach {
-                    WhyThisPersonView(reason = it)
+                    WhyThisPersonView(
+                        reason = it,
+                        followed = when {
+                            state.followEnabled && it.person.followable != false -> {
+                                it.person.ids.trakt in state.followedIds
+                            }
+                            else -> {
+                                null
+                            }
+                        },
+                        onFollowClick = { followed -> onFollowClick(it.person, followed) },
+                    )
                 }
             }
         }
