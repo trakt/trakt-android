@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.first
 import tv.trakt.trakt.common.core.translations.usecase.GetLocalizedTitlesUseCase
 import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
 import tv.trakt.trakt.common.data.local.MovieLocalSource
+import tv.trakt.trakt.common.data.local.PeopleLocalSource
 import tv.trakt.trakt.common.data.local.ShowLocalSource
 import tv.trakt.trakt.common.data.remote.MediaRemoteSource
 import tv.trakt.trakt.common.data.remote.MoviesRemoteSource
@@ -34,6 +35,7 @@ internal class GetAnticipatedRecommendationsUseCase(
     private val localAnticipatedSource: AnticipatedRecommendationsLocalSource,
     private val localMovieSource: MovieLocalSource,
     private val localShowSource: ShowLocalSource,
+    private val localPeopleSource: PeopleLocalSource,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
     private val followPersonUseCase: FollowPersonUseCase,
     private val observeFollowPeopleEnabledUseCase: ObserveFollowPeopleEnabledUseCase,
@@ -41,7 +43,7 @@ internal class GetAnticipatedRecommendationsUseCase(
     suspend fun getLocalItems(mode: MediaMode): ImmutableList<RecommendedItem> {
         return localAnticipatedSource.getItems(mode)
             .toImmutableList()
-            .also { upsertMedia(it) }
+            .also { upsertItems(it) }
     }
 
     suspend fun getItems(
@@ -84,7 +86,7 @@ internal class GetAnticipatedRecommendationsUseCase(
                         items = it.take(DEFAULT_SECTION_LIMIT),
                     )
                 }
-                upsertMedia(it)
+                upsertItems(it)
             }
     }
 
@@ -96,13 +98,14 @@ internal class GetAnticipatedRecommendationsUseCase(
         return map(titles::recommendedItem)
     }
 
-    private suspend fun upsertMedia(items: List<RecommendedItem>) {
+    private suspend fun upsertItems(items: List<RecommendedItem>) {
         localShowSource.upsertShows(
             items.filterIsInstance<RecommendedItem.ShowItem>().map { it.show },
         )
         localMovieSource.upsertMovies(
             items.filterIsInstance<RecommendedItem.MovieItem>().map { it.movie },
         )
+        localPeopleSource.upsertPeople(items.flatMap { it.followedPeople })
     }
 }
 

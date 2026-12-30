@@ -8,20 +8,17 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.supervisorScope
 import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.auth.session.SessionManager
@@ -83,7 +80,8 @@ internal class PersonDetailsViewModel(
     )
 
     private val loadingDetailsState = MutableStateFlow(initialState.loadingDetails)
-    private val loadingCreditsState = MutableStateFlow(initialState.loadingCredits)
+    private val loadingShowCreditsState = MutableStateFlow(initialState.loadingShowCredits)
+    private val loadingMovieCreditsState = MutableStateFlow(initialState.loadingMovieCredits)
 
     private val personDetailsState = MutableStateFlow(initialState.personDetails)
     private val personBackdropState = MutableStateFlow(destination.backdropUrl)
@@ -95,6 +93,8 @@ internal class PersonDetailsViewModel(
     private val navigateShowState = MutableStateFlow(initialState.navigateShow)
     private val navigateMovieState = MutableStateFlow(initialState.navigateMovie)
     private val errorState = MutableStateFlow(initialState.error)
+    private val showCreditsErrorState = MutableStateFlow(initialState.showCreditsError)
+    private val movieCreditsErrorState = MutableStateFlow(initialState.movieCreditsError)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
     private val followEnabledState = MutableStateFlow(initialState.followEnabled)
     private val loadingFollowedState = MutableStateFlow(initialState.loadingFollowed)
@@ -130,7 +130,7 @@ internal class PersonDetailsViewModel(
 
     fun setFilter(filter: GlobalFilter) {
         filterState.update { filter }
-        personDetailsState.value?.let { loadPersonCredits(it.ids.trakt) }
+        loadCredits()
     }
 
     private fun observeSpoilers() {
@@ -171,30 +171,37 @@ internal class PersonDetailsViewModel(
     }
 
     private fun loadData() {
+        loadCredits()
         viewModelScope.launch {
+            // Set before the loading state, so the skeleton does not flash over a known person.
+            destination.personId?.let { personId ->
+                personDetailsState.update { getPersonUseCase.getLocalPerson(personId.toTraktId()) }
+            }
             loadingDetailsState.update { LoadingState.Loading }
 
-            val person = try {
-                loadPerson()
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    errorState.update { error }
-                    Timber.recordError(error)
-                }
-                loadingDetailsState.update { LoadingState.Done }
-                return@launch
-            }
-
-            personDetailsState.update { person }
-
-            loadPersonDetails(person.ids.trakt)
+            loadPersonDetails()
             loadingDetailsState.update { LoadingState.Done }
-
-            loadPersonCredits(person.ids.trakt)
         }
     }
 
-    private suspend fun loadPerson(): Person {
+    private suspend fun loadPersonDetails() {
+        try {
+            val person = fetchPerson()
+            personDetailsState.update { person }
+            if (destination.personId == null) {
+                loadCredits()
+            }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                if (personDetailsState.value == null) {
+                    errorState.update { error }
+                }
+                Timber.recordError(error)
+            }
+        }
+    }
+
+    private suspend fun fetchPerson(): Person {
         destination.personSlug?.let {
             return getPersonUseCase.getPersonDetails(it.toSlugId())
         }
@@ -202,65 +209,58 @@ internal class PersonDetailsViewModel(
         val personId = checkNotNull(destination.personId) {
             "PersonDestination requires a personId or personSlug"
         }
-        return getPersonUseCase.getPerson(personId.toTraktId())
+        return getPersonUseCase.getPersonDetails(personId.toTraktId())
     }
 
-    private suspend fun loadPersonDetails(personId: TraktId) {
-        val person = personDetailsState.value
-        if (person?.biography != null && (person.followable != null || !isFollowEnabled())) {
-            return
-        }
-        try {
-            personDetailsState.update {
-                getPersonUseCase.getPersonDetails(personId)
-            }
-        } catch (error: Exception) {
-            error.rethrowCancellation {
-                errorState.update { error }
-                Timber.recordError(error)
-            }
-        }
-    }
+    private fun loadCredits() {
+        val personId = destination.personId?.toTraktId()
+            ?: personDetailsState.value?.ids?.trakt
+            ?: return
+        val filter = filterState.value
 
-    private suspend fun isFollowEnabled(): Boolean {
-        return observeFollowEnabledUseCase.observeEnabled().first()
-    }
-
-    private fun loadPersonCredits(personId: TraktId) {
         creditsJob?.cancel()
         creditsJob = viewModelScope.launch {
-            loadingCreditsState.update { LoadingState.Loading }
-            loadCredits(personId, filterState.value)
-            loadingCreditsState.update { LoadingState.Done }
+            launch { loadShowCredits(personId, filter) }
+            launch { loadMovieCredits(personId, filter) }
         }
     }
 
-    private suspend fun loadCredits(
+    private suspend fun loadShowCredits(
         personId: TraktId,
         filter: GlobalFilter,
     ) {
-        supervisorScope {
-            val showCreditsAsync = async { getPersonCreditsUseCase.getShowCredits(personId, filter) }
-            val movieCreditsAsync = async { getPersonCreditsUseCase.getMovieCredits(personId, filter) }
-
-            try {
-                personShowCreditsState.update { showCreditsAsync.await() }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    errorState.update { error }
-                    Timber.recordError(error)
-                }
-            }
-
-            try {
-                personMovieCreditsState.update { movieCreditsAsync.await() }
-            } catch (error: Exception) {
-                error.rethrowCancellation {
-                    errorState.update { error }
-                    Timber.recordError(error)
-                }
+        loadingShowCreditsState.update { LoadingState.Loading }
+        showCreditsErrorState.update { null }
+        try {
+            val credits = getPersonCreditsUseCase.getShowCredits(personId, filter)
+            personShowCreditsState.update { credits }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                personShowCreditsState.update { null }
+                showCreditsErrorState.update { error }
+                Timber.recordError(error)
             }
         }
+        loadingShowCreditsState.update { LoadingState.Done }
+    }
+
+    private suspend fun loadMovieCredits(
+        personId: TraktId,
+        filter: GlobalFilter,
+    ) {
+        loadingMovieCreditsState.update { LoadingState.Loading }
+        movieCreditsErrorState.update { null }
+        try {
+            val credits = getPersonCreditsUseCase.getMovieCredits(personId, filter)
+            personMovieCreditsState.update { credits }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                personMovieCreditsState.update { null }
+                movieCreditsErrorState.update { error }
+                Timber.recordError(error)
+            }
+        }
+        loadingMovieCreditsState.update { LoadingState.Done }
     }
 
     fun navigateToShow(show: Show) {
@@ -340,7 +340,7 @@ internal class PersonDetailsViewModel(
     val state = combine(
         sessionManager.observeProfile(),
         loadingDetailsState,
-        loadingCreditsState,
+        loadingShowCreditsState,
         personDetailsState,
         personBackdropState,
         personShowCreditsState,
@@ -356,11 +356,14 @@ internal class PersonDetailsViewModel(
         follow.followedIds,
         follow.pendingIds,
         loadingFollowedState,
+        loadingMovieCreditsState,
+        showCreditsErrorState,
+        movieCreditsErrorState,
     ) { state ->
         PersonDetailsState(
             user = state[0] as User?,
             loadingDetails = state[1] as LoadingState,
-            loadingCredits = state[2] as LoadingState,
+            loadingShowCredits = state[2] as LoadingState,
             personDetails = state[3] as Person?,
             personBackdropUrl = state[4] as String?,
             personShowCredits = state[5] as ImmutableMap<String, ImmutableList<PersonCreditItem.ShowItem>>?,
@@ -376,6 +379,9 @@ internal class PersonDetailsViewModel(
             followedIds = state[15] as ImmutableSet<TraktId>,
             followPendingIds = state[16] as ImmutableSet<TraktId>,
             loadingFollowed = state[17] as LoadingState,
+            loadingMovieCredits = state[18] as LoadingState,
+            showCreditsError = state[19] as Exception?,
+            movieCreditsError = state[20] as Exception?,
         )
     }.stateIn(
         scope = viewModelScope,

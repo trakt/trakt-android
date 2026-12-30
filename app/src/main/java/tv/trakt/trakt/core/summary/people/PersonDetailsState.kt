@@ -25,16 +25,26 @@ internal data class PersonDetailsState(
     val collection: UserCollectionState = UserCollectionState.Default,
     val filter: GlobalFilter = GlobalFilter.Default,
     val loadingDetails: LoadingState = LoadingState.Idle,
-    val loadingCredits: LoadingState = LoadingState.Idle,
+    val loadingShowCredits: LoadingState = LoadingState.Idle,
+    val loadingMovieCredits: LoadingState = LoadingState.Idle,
     val navigateShow: TraktId? = null,
     val navigateMovie: TraktId? = null,
     val error: Exception? = null,
+    val showCreditsError: Exception? = null,
+    val movieCreditsError: Exception? = null,
     val spoilersHidden: Boolean = true,
     val followEnabled: Boolean = false,
     val loadingFollowed: LoadingState = LoadingState.Idle,
     val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
     val followPendingIds: ImmutableSet<TraktId> = persistentSetOf(),
 ) {
+    val loadingCredits: LoadingState
+        get() = when {
+            loadingShowCredits.isDone && loadingMovieCredits.isDone -> LoadingState.Done
+            loadingShowCredits.isIdle && loadingMovieCredits.isIdle -> LoadingState.Idle
+            else -> LoadingState.Loading
+        }
+
     val isFollowed: Boolean
         get() = personDetails?.ids?.trakt in followedIds
 

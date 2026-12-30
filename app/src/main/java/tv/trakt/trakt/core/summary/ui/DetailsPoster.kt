@@ -1,5 +1,13 @@
 package tv.trakt.trakt.core.summary.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.animateColor
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -46,6 +54,9 @@ import tv.trakt.trakt.ui.theme.VerticalImageAspectRatio
 
 private val cardShape = RoundedCornerShape(24.dp)
 
+// Outlasts the image fade in, so the background never shows through a half transparent image.
+private const val SKELETON_EXIT_DELAY = 500
+
 @Composable
 internal fun DetailsPoster(
     modifier: Modifier = Modifier,
@@ -54,8 +65,10 @@ internal fun DetailsPoster(
     imageAlpha: Float = 1F,
     imageOffsetY: Dp = 0.dp,
     color: Color? = null,
+    skeleton: Boolean = false,
 ) {
     var isError by remember(imageUrl) { mutableStateOf(false) }
+    var isLoaded by remember(imageUrl) { mutableStateOf(false) }
 
     val imageLoader = LocalContext.current.imageLoader
     val placeholderKey = remember(imagePlaceholderUrl) {
@@ -66,6 +79,14 @@ internal fun DetailsPoster(
         modifier = modifier
             .aspectRatio(VerticalImageAspectRatio),
     ) {
+        AnimatedVisibility(
+            visible = skeleton && !isLoaded && !isError,
+            enter = EnterTransition.None,
+            exit = fadeOut(tween(durationMillis = 150, delayMillis = SKELETON_EXIT_DELAY)),
+        ) {
+            PosterSkeleton()
+        }
+
         if (imageUrl != null && !isError) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
@@ -75,6 +96,7 @@ internal fun DetailsPoster(
                     .build(),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
+                onSuccess = { isLoaded = true },
                 onError = { isError = true },
                 modifier = Modifier
                     .dropShadow(
@@ -93,7 +115,7 @@ internal fun DetailsPoster(
                     .fillMaxSize()
                     .clip(cardShape),
             )
-        } else {
+        } else if (!skeleton || isError) {
             Box(
                 modifier = Modifier
                     .shadow(
@@ -121,6 +143,26 @@ internal fun DetailsPoster(
             }
         }
     }
+}
+
+@Composable
+private fun PosterSkeleton() {
+    val color by rememberInfiniteTransition(label = "posterSkeleton")
+        .animateColor(
+            initialValue = TraktTheme.colors.skeletonContainer,
+            targetValue = TraktTheme.colors.skeletonShimmer,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1000),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "posterSkeletonColor",
+        )
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(color, cardShape),
+    )
 }
 
 @OptIn(ExperimentalCoilApi::class)
