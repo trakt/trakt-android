@@ -61,7 +61,7 @@ internal fun PersonDetailsSkeleton(
                     imageUrl = null,
                     imagePlaceholderUrl = null,
                     accentColor = null,
-                    skeletonColor = shimmerColor,
+                    skeleton = true,
                     loading = true,
                     creditsCount = null,
                     playsCount = null,

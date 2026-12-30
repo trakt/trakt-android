@@ -77,6 +77,7 @@ internal fun PersonDetailsHeader(
             DetailsHeaderPoster(
                 imageUrl = person.images?.getHeadshotUrl(Size.Full),
                 imagePlaceholderUrl = placeholderUrl,
+                skeleton = person.images?.getHeadshotUrl() != null,
                 accentColor = Shade700,
                 loading = loading,
                 creditsCount = null,

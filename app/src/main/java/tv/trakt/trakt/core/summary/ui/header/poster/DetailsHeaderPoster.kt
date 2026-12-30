@@ -65,7 +65,7 @@ fun DetailsHeaderPoster(
     extraRightColumn: @Composable () -> Unit = {},
     extraRightColumnAtBottom: Boolean = false,
     posterOverlay: (@Composable (onReady: (Boolean) -> Unit) -> Unit)? = null,
-    skeletonColor: Color? = null,
+    skeleton: Boolean = false,
 ) {
     val windowClass = currentWindowAdaptiveInfoV2().windowSizeClass
 
@@ -160,7 +160,7 @@ fun DetailsHeaderPoster(
                     imageAlpha = if (overlayReady && overlayAlpha.value == 1F) 0F else animatedAlpha.value,
                     imageOffsetY = animatedTranslation,
                     color = accentColor,
-                    skeletonColor = skeletonColor,
+                    skeleton = skeleton,
                     modifier = posterModifier,
                 )
 
