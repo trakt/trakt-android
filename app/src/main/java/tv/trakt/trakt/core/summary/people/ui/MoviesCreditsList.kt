@@ -72,11 +72,11 @@ internal fun MoviesCreditsList(
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
-    var selectedFilter by rememberSaveable(listItems.keys) {
-        mutableStateOf(
-            resolveSelectedCreditsFilter(listItems, person.knownForDepartment, preferredFilter),
-        )
+    var userFilter by rememberSaveable(listItems.keys) { mutableStateOf<String?>(null) }
+    val defaultFilter = remember(listItems, person.knownForDepartment, preferredFilter) {
+        resolveSelectedCreditsFilter(listItems, person.knownForDepartment, preferredFilter)
     }
+    val selectedFilter = userFilter ?: defaultFilter
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.mainRowHeaderSpace),
@@ -126,7 +126,7 @@ internal fun MoviesCreditsList(
                                     filters = listItems.keys,
                                     selected = selectedFilter,
                                     onSelected = {
-                                        selectedFilter = it
+                                        userFilter = it
                                         scope.launch {
                                             listState.animateScrollToItem(0)
                                         }
