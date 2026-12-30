@@ -3,6 +3,8 @@ package tv.trakt.trakt.core.summary.people
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.persistentSetOf
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.model.Person
@@ -28,7 +30,12 @@ internal data class PersonDetailsState(
     val navigateMovie: TraktId? = null,
     val error: Exception? = null,
     val spoilersHidden: Boolean = true,
+    val followEnabled: Boolean = false,
+    val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
 ) {
+    val isFollowed: Boolean
+        get() = personDetails?.ids?.trakt in followedIds
+
     val careerStart: Int?
         get() = listOfNotNull(personShowCredits, personMovieCredits)
             .flatMap { it.values.flatten() }

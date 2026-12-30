@@ -3,6 +3,7 @@ package tv.trakt.trakt.core.home.sections.recommended.whythis
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -19,6 +20,8 @@ import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.Person
+import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.common.model.recommended.RecommendedPerson
@@ -26,6 +29,10 @@ import tv.trakt.trakt.common.model.recommended.RecommendedSource
 import tv.trakt.trakt.core.billing.analytics.VipUpsellImpressions
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetRecommendationReasonsUseCase
+import tv.trakt.trakt.core.people.follow.helpers.PersonFollowDelegate
+import tv.trakt.trakt.core.people.follow.usecases.FollowPersonUseCase
+import tv.trakt.trakt.core.people.follow.usecases.GetFollowedPeopleUseCase
+import tv.trakt.trakt.core.people.follow.usecases.ObserveFollowPeopleEnabledUseCase
 
 @Suppress("UNCHECKED_CAST")
 internal class WhyThisViewModel(
@@ -33,16 +40,29 @@ internal class WhyThisViewModel(
     private val getRecommendationReasonsUseCase: GetRecommendationReasonsUseCase,
     private val sessionManager: SessionManager,
     private val upsellImpressions: VipUpsellImpressions,
+    private val observeFollowEnabledUseCase: ObserveFollowPeopleEnabledUseCase,
+    private val getFollowedPeopleUseCase: GetFollowedPeopleUseCase,
+    followPersonUseCase: FollowPersonUseCase,
 ) : ViewModel() {
     private val initialState = WhyThisState(sources = item.sources)
+
+    private val follow = PersonFollowDelegate(
+        followPersonUseCase = followPersonUseCase,
+        scope = viewModelScope,
+        source = "recommendation-reasons",
+    )
 
     private val sourcesState = MutableStateFlow(initialState.sources)
     private val peopleState = MutableStateFlow(initialState.people)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val userState = MutableStateFlow(initialState.user)
+    private val followEnabledState = MutableStateFlow(initialState.followEnabled)
+
+    val followMessages = follow.messages
 
     init {
         observeUser()
+        observeFollowEnabled()
         if (item.sources.isEmpty()) {
             loadReasons()
         }
@@ -52,6 +72,34 @@ internal class WhyThisViewModel(
         sessionManager.observeProfile()
             .onEach { user -> userState.update { user } }
             .launchIn(viewModelScope)
+    }
+
+    private fun observeFollowEnabled() {
+        observeFollowEnabledUseCase.observeEnabled()
+            .onEach { enabled ->
+                if (enabled) {
+                    loadFollowedPeople()
+                }
+                followEnabledState.update { enabled }
+            }
+            .launchIn(viewModelScope)
+    }
+
+    private suspend fun loadFollowedPeople() {
+        try {
+            getFollowedPeopleUseCase.loadPeopleIfMissing()
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+        }
+    }
+
+    fun setFollowed(
+        person: Person,
+        followed: Boolean,
+    ) {
+        follow.setFollowed(person, followed)
     }
 
     private fun loadReasons() {
@@ -93,12 +141,16 @@ internal class WhyThisViewModel(
         peopleState,
         loadingState,
         userState,
+        followEnabledState,
+        follow.followedIds,
     ) { state ->
         WhyThisState(
             sources = state[0] as ImmutableList<RecommendedSource>,
             people = state[1] as ImmutableList<RecommendedPerson>,
             loading = state[2] as LoadingState,
             user = state[3] as User?,
+            followEnabled = state[4] as Boolean,
+            followedIds = state[5] as ImmutableSet<TraktId>,
         )
     }.stateIn(
         scope = viewModelScope,

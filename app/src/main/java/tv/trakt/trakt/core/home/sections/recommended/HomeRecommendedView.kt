@@ -173,6 +173,10 @@ internal fun HomeRecommendedView(
     WhyThisSheet(
         item = whyThisItem,
         onVipClick = onVipClick,
+        onFollowError = {
+            contextShowSheet = null
+            contextMovieSheet = null
+        },
         onDismiss = { whyThisItem = null },
     )
 }

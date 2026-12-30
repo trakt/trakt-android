@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -42,6 +44,10 @@ import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.toSlugId
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
+import tv.trakt.trakt.core.people.follow.helpers.PersonFollowDelegate
+import tv.trakt.trakt.core.people.follow.usecases.FollowPersonUseCase
+import tv.trakt.trakt.core.people.follow.usecases.GetFollowedPeopleUseCase
+import tv.trakt.trakt.core.people.follow.usecases.ObserveFollowPeopleEnabledUseCase
 import tv.trakt.trakt.core.people.usecases.GetPersonCreditsUseCase
 import tv.trakt.trakt.core.people.usecases.GetPersonUseCase
 import tv.trakt.trakt.core.summary.movies.usecases.GetMovieDetailsUseCase
@@ -63,9 +69,18 @@ internal class PersonDetailsViewModel(
     private val movieLocalSource: MovieLocalSource,
     private val collectionStateProvider: CollectionStateProvider,
     private val filterManager: GlobalFilterManager,
+    private val observeFollowEnabledUseCase: ObserveFollowPeopleEnabledUseCase,
+    private val getFollowedPeopleUseCase: GetFollowedPeopleUseCase,
+    followPersonUseCase: FollowPersonUseCase,
 ) : ViewModel() {
     private val destination = savedStateHandle.toRoute<PersonDestination>()
     private val initialState = PersonDetailsState()
+
+    private val follow = PersonFollowDelegate(
+        followPersonUseCase = followPersonUseCase,
+        scope = viewModelScope,
+        source = "person",
+    )
 
     private val loadingDetailsState = MutableStateFlow(initialState.loadingDetails)
     private val loadingCreditsState = MutableStateFlow(initialState.loadingCredits)
@@ -81,15 +96,19 @@ internal class PersonDetailsViewModel(
     private val navigateMovieState = MutableStateFlow(initialState.navigateMovie)
     private val errorState = MutableStateFlow(initialState.error)
     private val spoilersHiddenState = MutableStateFlow(initialState.spoilersHidden)
+    private val followEnabledState = MutableStateFlow(initialState.followEnabled)
 
     private var mediaLinkJob: Job? = null
     private var creditsJob: Job? = null
+
+    val followMessages = follow.messages
 
     init {
         loadData()
         observeSpoilers()
         observeCollection()
         observeFilter()
+        observeFollowEnabled()
 
         analytics.logScreenView(
             screenName = "person_details",
@@ -119,6 +138,33 @@ internal class PersonDetailsViewModel(
             .distinctUntilChanged()
             .onEach { enabled -> spoilersHiddenState.update { enabled } }
             .launchIn(viewModelScope)
+    }
+
+    private fun observeFollowEnabled() {
+        observeFollowEnabledUseCase.observeEnabled()
+            .onEach { enabled ->
+                if (enabled) {
+                    loadFollowedPeople()
+                }
+                followEnabledState.update { enabled }
+            }
+            .launchIn(viewModelScope)
+    }
+
+    private suspend fun loadFollowedPeople() {
+        try {
+            getFollowedPeopleUseCase.loadPeopleIfMissing()
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.recordError(error)
+            }
+        }
+    }
+
+    fun setFollowed(followed: Boolean) {
+        personDetailsState.value?.let {
+            follow.setFollowed(person = it, followed = followed)
+        }
     }
 
     private fun loadData() {
@@ -157,7 +203,8 @@ internal class PersonDetailsViewModel(
     }
 
     private suspend fun loadPersonDetails(personId: TraktId) {
-        if (personDetailsState.value?.biography != null) {
+        val person = personDetailsState.value
+        if (person?.biography != null && (person.followable != null || !isFollowEnabled())) {
             return
         }
         try {
@@ -170,6 +217,10 @@ internal class PersonDetailsViewModel(
                 Timber.recordError(error)
             }
         }
+    }
+
+    private suspend fun isFollowEnabled(): Boolean {
+        return observeFollowEnabledUseCase.observeEnabled().first()
     }
 
     private fun loadPersonCredits(personId: TraktId) {
@@ -298,6 +349,8 @@ internal class PersonDetailsViewModel(
         preferredCreditsFilterState,
         filterState,
         spoilersHiddenState,
+        followEnabledState,
+        follow.followedIds,
     ) { state ->
         PersonDetailsState(
             user = state[0] as User?,
@@ -314,6 +367,8 @@ internal class PersonDetailsViewModel(
             preferredCreditsFilter = state[11] as String?,
             filter = state[12] as GlobalFilter,
             spoilersHidden = state[13] as Boolean,
+            followEnabled = state[14] as Boolean,
+            followedIds = state[15] as ImmutableSet<TraktId>,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -4,7 +4,9 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,6 +31,7 @@ import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Images.Size
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.ui.theme.colors.Shade700
+import tv.trakt.trakt.core.people.follow.ui.OutlinePillHeight
 import tv.trakt.trakt.core.summary.people.model.PersonLink
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
 import tv.trakt.trakt.core.summary.people.model.PersonLinks
@@ -47,6 +50,7 @@ internal fun PersonDetailsHeader(
     modifier: Modifier = Modifier,
     onLinkClick: ((PersonLinkType) -> Unit)? = null,
     topRightContent: (@Composable () -> Unit)? = null,
+    followContent: (@Composable () -> Unit)? = null,
 ) {
     val uriHandler = LocalUriHandler.current
     val links = remember(person.socialIds) {
@@ -88,14 +92,22 @@ internal fun PersonDetailsHeader(
                 title = person.name,
                 translation = null,
             )
-            Text(
-                text = person.knownForDepartment
-                    ?.replaceFirstChar { it.uppercaseChar() }
-                    ?: "-",
-                color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.paragraphSmaller,
-                modifier = Modifier.padding(top = 1.dp),
-            )
+            Row(
+                horizontalArrangement = spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .padding(top = if (followContent == null) 1.dp else 4.dp)
+                    .heightIn(min = if (followContent == null) 0.dp else OutlinePillHeight),
+            ) {
+                Text(
+                    text = person.knownForDepartment
+                        ?.replaceFirstChar { it.uppercaseChar() }
+                        ?: "-",
+                    color = TraktTheme.colors.textSecondary,
+                    style = TraktTheme.typography.paragraphSmaller,
+                )
+                followContent?.invoke()
+            }
         },
         modifier = modifier,
     )
