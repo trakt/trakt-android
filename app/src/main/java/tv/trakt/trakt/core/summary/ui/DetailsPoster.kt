@@ -54,6 +54,7 @@ internal fun DetailsPoster(
     imageAlpha: Float = 1F,
     imageOffsetY: Dp = 0.dp,
     color: Color? = null,
+    skeletonColor: Color? = null,
 ) {
     var isError by remember(imageUrl) { mutableStateOf(false) }
 
@@ -66,7 +67,13 @@ internal fun DetailsPoster(
         modifier = modifier
             .aspectRatio(VerticalImageAspectRatio),
     ) {
-        if (imageUrl != null && !isError) {
+        if (skeletonColor != null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(skeletonColor, cardShape),
+            )
+        } else if (imageUrl != null && !isError) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
                     .data(imageUrl)

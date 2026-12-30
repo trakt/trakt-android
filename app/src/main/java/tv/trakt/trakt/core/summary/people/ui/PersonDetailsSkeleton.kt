@@ -26,7 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
-import tv.trakt.trakt.common.ui.theme.colors.Shade700
 import tv.trakt.trakt.core.summary.people.ListLoadingView
 import tv.trakt.trakt.core.summary.people.OVERVIEW_COLLAPSED_LINES
 import tv.trakt.trakt.core.summary.ui.header.DetailsHeader
@@ -61,7 +60,8 @@ internal fun PersonDetailsSkeleton(
                 DetailsHeaderPoster(
                     imageUrl = null,
                     imagePlaceholderUrl = null,
-                    accentColor = Shade700,
+                    accentColor = null,
+                    skeletonColor = shimmerColor,
                     loading = true,
                     creditsCount = null,
                     playsCount = null,
