@@ -87,6 +87,7 @@ internal val discoverModule = module {
             getDiscoverMediaUseCase = get(),
             hideRecommendedShowUseCase = get(),
             getAnticipatedRecommendationsUseCase = get(),
+            getFollowedComingSoonUseCase = get(),
             recommendedModeUseCase = get(),
             hideRecommendedMovieUseCase = get(),
             collectionStateProvider = get(),

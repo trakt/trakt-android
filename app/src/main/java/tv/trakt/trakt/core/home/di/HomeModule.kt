@@ -34,6 +34,7 @@ import tv.trakt.trakt.core.home.sections.nudge.usecases.VipNudgeDismissalUseCase
 import tv.trakt.trakt.core.home.sections.recommended.HomeRecommendedViewModel
 import tv.trakt.trakt.core.home.sections.recommended.data.media.RecommendedMediaLocalSource
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetAnticipatedRecommendationsUseCase
+import tv.trakt.trakt.core.home.sections.recommended.usecase.GetFollowedComingSoonUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetRecommendationReasonsUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.RecommendedModeUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.media.GetRecommendedMediaUseCase
@@ -88,11 +89,13 @@ internal val homeModule = module {
     factoryOf(::GetUserUsageUseCase)
     factoryOf(::GetRecommendedMediaUseCase)
     factoryOf(::GetAnticipatedRecommendationsUseCase)
+    factoryOf(::GetFollowedComingSoonUseCase)
 
     factory {
         RecommendedModeUseCase(
             dataStore = get(named(HOME_PREFERENCES)),
             featureFlagsUseCase = get(),
+            observeFollowPeopleEnabledUseCase = get(),
         )
     }
 
@@ -156,6 +159,8 @@ internal val homeModule = module {
             getRecommendedMoviesUseCase = get(named("defaultRecommendedMoviesUseCase")),
             getRecommendedMediaUseCase = get(),
             getAnticipatedRecommendationsUseCase = get(),
+            getFollowedComingSoonUseCase = get(),
+            getSuggestedPeopleUseCase = get(),
             recommendedModeUseCase = get(),
             hideRecommendedShowUseCase = get(),
             hideRecommendedMovieUseCase = get(),

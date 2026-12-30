@@ -20,6 +20,13 @@ internal class GetFollowedPeopleUseCase(
     }
 
     /**
+     * False when [observePeople] has nothing yet, or only people tapped before the first load.
+     */
+    fun isLoaded(): Boolean {
+        return localSource.isLoaded
+    }
+
+    /**
      * Fetches again when a tap changed the list meanwhile, so the result has both.
      */
     suspend fun loadPeople() {
