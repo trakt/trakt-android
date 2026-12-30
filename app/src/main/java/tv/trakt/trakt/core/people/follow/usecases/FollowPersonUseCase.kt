@@ -104,7 +104,7 @@ internal class FollowPersonUseCase(
     private suspend fun send(change: Change): Result {
         val personId = change.key.personId
         if (isSignedOut(change) || localSource.contains(personId) != change.followed) {
-            return Result.Saved
+            return Result.Replaced
         }
 
         return try {

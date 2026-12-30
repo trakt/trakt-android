@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -53,7 +54,7 @@ internal fun WhyThisSheet(
             val viewState by viewModel.state.collectAsStateWithLifecycle()
 
             LaunchedEffect(viewModel) {
-                viewModel.followMessages.collect { message ->
+                viewModel.followMessages.filter { it.isError }.collect { message ->
                     sheetScope.launch {
                         state.hide()
                         onDismiss()

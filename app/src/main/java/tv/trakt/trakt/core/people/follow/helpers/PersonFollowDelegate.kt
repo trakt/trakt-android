@@ -41,9 +41,23 @@ internal class PersonFollowDelegate(
                 source = source,
             )
             when (result) {
-                Result.Saved, Result.Replaced -> Unit
-                Result.LimitReached -> messages.emit(FollowPersonMessage.LimitReached(person.name))
-                Result.Failed -> messages.emit(FollowPersonMessage.FollowFailed(person.name))
+                Result.Saved -> {
+                    messages.emit(
+                        when {
+                            followed -> FollowPersonMessage.Followed(person.name)
+                            else -> FollowPersonMessage.Unfollowed(person.name)
+                        },
+                    )
+                }
+                Result.Replaced -> {
+                    Unit
+                }
+                Result.LimitReached -> {
+                    messages.emit(FollowPersonMessage.LimitReached(person.name))
+                }
+                Result.Failed -> {
+                    messages.emit(FollowPersonMessage.FollowFailed(person.name))
+                }
             }
         }
     }
