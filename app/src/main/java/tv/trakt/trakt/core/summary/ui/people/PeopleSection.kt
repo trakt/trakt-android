@@ -60,6 +60,9 @@ internal fun LazyListScope.PeopleSection(
     onPersonClick: (person: Person, role: PersonCreditsRole?) -> Unit,
     onSpoilerReveal: () -> Unit = {},
 ) {
+    val hasOnlyCrew = !loading && cast.isEmpty() && supporting.isEmpty() && crew.isNotEmpty()
+    val shownMode = if (hasOnlyCrew) PeopleMode.Crew else mode
+
     item(
         key = "people",
     ) {
@@ -81,11 +84,15 @@ internal fun LazyListScope.PeopleSection(
                 paddingVertical = PaddingValues(bottom = 1.dp),
             ) {
                 val options = PeopleMode.entries.filter {
-                    it != PeopleMode.Supporting || supporting.isNotEmpty()
+                    when (it) {
+                        PeopleMode.Cast -> !hasOnlyCrew
+                        PeopleMode.Supporting -> supporting.isNotEmpty()
+                        PeopleMode.Crew -> true
+                    }
                 }
                 for (option in options) {
                     FilterChip(
-                        selected = mode == option,
+                        selected = shownMode == option,
                         text = stringResource(
                             when {
                                 option == PeopleMode.Cast && supporting.isNotEmpty() -> R.string.header_main_cast
@@ -107,7 +114,7 @@ internal fun LazyListScope.PeopleSection(
                 }
             }
 
-            val hasPeople = when (mode) {
+            val hasPeople = when (shownMode) {
                 PeopleMode.Cast -> cast.isNotEmpty()
                 PeopleMode.Supporting -> supporting.isNotEmpty()
                 PeopleMode.Crew -> crew.isNotEmpty()
@@ -163,9 +170,9 @@ internal fun LazyListScope.PeopleSection(
         }
 
         val query = searchState.text.toString().trim()
-        when (mode) {
+        when (shownMode) {
             PeopleMode.Cast, PeopleMode.Supporting -> {
-                val castList = if (mode == PeopleMode.Supporting) supporting else cast
+                val castList = if (shownMode == PeopleMode.Supporting) supporting else cast
                 val filteredCast = castList.filter { it.matchesQuery(query) }
                 if (filteredCast.isNotEmpty()) {
                     items(
