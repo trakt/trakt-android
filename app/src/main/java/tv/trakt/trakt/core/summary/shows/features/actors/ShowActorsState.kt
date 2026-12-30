@@ -1,13 +1,12 @@
 package tv.trakt.trakt.core.summary.shows.features.actors
 
 import androidx.compose.runtime.Immutable
-import kotlinx.collections.immutable.ImmutableList
 import tv.trakt.trakt.common.helpers.LoadingState
-import tv.trakt.trakt.common.model.CastPerson
+import tv.trakt.trakt.core.summary.credits.model.CastOrCrew
 
 @Immutable
 internal data class ShowActorsState(
-    val items: ImmutableList<CastPerson>? = null,
+    val people: CastOrCrew? = null,
     val loading: LoadingState = LoadingState.Idle,
     val error: Exception? = null,
     val collapsed: Boolean? = null,

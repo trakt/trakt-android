@@ -927,7 +927,7 @@ internal fun ShowDetailsContent(
                             ),
                             headerPadding = sectionPadding,
                             contentPadding = sectionPadding,
-                            onPersonClick = { onPersonClick?.invoke(it, PersonCreditsRole.Acting) },
+                            onPersonClick = { person, role -> onPersonClick?.invoke(person, role) },
                             onMoreClick = { onAllCreditsClick?.invoke() },
                             modifier = Modifier
                                 .alpha(ratingAlphaMask)
