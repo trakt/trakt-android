@@ -45,6 +45,10 @@ internal class GetFollowedComingSoonUseCase(
     private val localMovieSource: MovieLocalSource,
     private val localShowSource: ShowLocalSource,
 ) {
+    suspend fun hasFollowCard(filter: GlobalFilter): Boolean {
+        return !isLeftOut(filter)
+    }
+
     /**
      * Null when the titles belong in the list but were not loaded yet.
      */

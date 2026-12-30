@@ -8,6 +8,7 @@ import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.core.home.sections.recommended.model.FollowedComingSoon
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
+import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.ComingSoon
 
 @Immutable
 internal data class HomeRecommendedState(
@@ -18,8 +19,11 @@ internal data class HomeRecommendedState(
     val error: Exception? = null,
     val recommendedMode: RecommendedMode? = null,
     val followed: FollowedComingSoon = FollowedComingSoon(),
-    val suggestedPeople: ImmutableList<Person>? = null,
-)
+    val followCardPeople: ImmutableList<Person>? = null,
+) {
+    val isEmpty: Boolean
+        get() = items?.isEmpty() == true && !(recommendedMode == ComingSoon && followed.hasFollowCard)
+}
 
 internal sealed interface HomeRecommendedEvent {
     data object HideError : HomeRecommendedEvent

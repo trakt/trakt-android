@@ -43,11 +43,18 @@ class FollowedPeopleLocalSource {
         previous: List<FollowedPerson>?,
         people: List<FollowedPerson>,
     ): Boolean {
-        if (session != this.session || !storage.compareAndSet(previous, people)) {
+        if (session != this.session) {
             return false
         }
+
+        // Set before the list changes, because observers read it as soon as they get the new list.
+        val wasLoaded = isLoaded
         isLoaded = true
-        return true
+        val isWritten = storage.compareAndSet(previous, people)
+        if (!isWritten) {
+            isLoaded = wasLoaded
+        }
+        return isWritten
     }
 
     @Synchronized

@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -301,7 +300,7 @@ internal fun HomeRecommendedContent(
                                 )
                             }
 
-                            state.items?.isEmpty() == true && !state.followed.hasFollowCard -> {
+                            state.isEmpty -> {
                                 val inspection = LocalInspectionMode.current
                                 val imageUrl = remember(inspection) {
                                     when {
@@ -336,7 +335,7 @@ internal fun HomeRecommendedContent(
                                     onClick = onClick,
                                     onLongClick = onLongClick,
                                     followed = state.followed,
-                                    suggestedPeople = state.suggestedPeople,
+                                    followCardPeople = state.followCardPeople,
                                     onPersonClick = onPersonClick,
                                     onFollowCardClick = onFollowCardClick,
                                 )
@@ -382,17 +381,14 @@ private fun ContentList(
     onClick: (RecommendedItem) -> Unit,
     onLongClick: (RecommendedItem) -> Unit,
     followed: FollowedComingSoon,
-    suggestedPeople: ImmutableList<Person>?,
+    followCardPeople: ImmutableList<Person>?,
     onPersonClick: (Person) -> Unit,
     onFollowCardClick: () -> Unit,
 ) {
-    val followCardIndex = remember(listItems, followed) {
-        followed.followCardIndex(listItems)
-    }
-    val currentList = remember { mutableIntStateOf(listItems.hashCode()) }
+    val currentList = remember { mutableIntStateOf(listContentHash(listItems, followed)) }
 
-    LaunchedEffect(listItems) {
-        val hashCode = listItems.hashCode()
+    LaunchedEffect(listItems, followed.hasFollowCard) {
+        val hashCode = listContentHash(listItems, followed)
         if (currentList.intValue != hashCode) {
             currentList.intValue = hashCode
             listState.animateScrollToItem(0)
@@ -405,35 +401,10 @@ private fun ContentList(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainRowSpace),
         contentPadding = contentPadding,
     ) {
-        val contentItems: LazyListScope.(List<RecommendedItem>) -> Unit = { mediaItems ->
-            items(
-                items = mediaItems,
-                key = { it.key },
-            ) { item ->
-                val people = followed.people[item.key].orEmpty()
-                ContentListItem(
-                    item = item,
-                    mode = mode,
-                    peopleNames = people.namesLabel(),
-                    watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
-                    watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
-                    watchlist = collection.isWatchlist(item.id, item.type),
-                    modifier = Modifier.animateItem(
-                        fadeInSpec = null,
-                        fadeOutSpec = null,
-                    ),
-                    onClick = { onClick(item) },
-                    onLongClick = { onLongClick(item) },
-                    onPeopleClick = { people.firstOrNull()?.let(onPersonClick) },
-                )
-            }
-        }
-
-        contentItems(listItems.take(followCardIndex))
         if (followed.hasFollowCard) {
             item(key = "follow_people") {
                 FollowPeopleCard(
-                    people = suggestedPeople,
+                    people = followCardPeople,
                     onClick = onFollowCardClick,
                     modifier = Modifier
                         .animateItem(
@@ -444,8 +415,36 @@ private fun ContentList(
                 )
             }
         }
-        contentItems(listItems.drop(followCardIndex))
+
+        items(
+            items = listItems,
+            key = { it.key },
+        ) { item ->
+            val people = followed.people[item.key].orEmpty()
+            ContentListItem(
+                item = item,
+                mode = mode,
+                peopleNames = people.namesLabel(),
+                watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
+                watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
+                watchlist = collection.isWatchlist(item.id, item.type),
+                modifier = Modifier.animateItem(
+                    fadeInSpec = null,
+                    fadeOutSpec = null,
+                ),
+                onClick = { onClick(item) },
+                onLongClick = { onLongClick(item) },
+                onPeopleClick = { people.firstOrNull()?.let(onPersonClick) },
+            )
+        }
     }
+}
+
+private fun listContentHash(
+    items: ImmutableList<RecommendedItem>,
+    followed: FollowedComingSoon,
+): Int {
+    return 31 * items.hashCode() + followed.hasFollowCard.hashCode()
 }
 
 @Composable
@@ -615,6 +614,24 @@ private fun PreviewFollowedPeople() {
                     people = persistentMapOf(movies.first().key to persistentListOf(PreviewData.person1)),
                     hasFollowCard = true,
                 ),
+                followCardPeople = persistentListOf(PreviewData.person1, PreviewData.person2),
+            ),
+            collectionState = UserCollectionState.Default,
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewFollowCardOutNow() {
+    TraktThemePreview {
+        HomeRecommendedContent(
+            state = HomeRecommendedState(
+                loading = Done,
+                items = persistentListOf(MovieItem(PreviewData.movie1), MovieItem(PreviewData.movie2)),
+                recommendedMode = RecommendedMode.OutNow,
+                followed = FollowedComingSoon(hasFollowCard = true),
+                followCardPeople = persistentListOf(PreviewData.person1, PreviewData.person2),
             ),
             collectionState = UserCollectionState.Default,
         )

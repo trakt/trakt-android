@@ -160,6 +160,7 @@ internal val homeModule = module {
             getRecommendedMediaUseCase = get(),
             getAnticipatedRecommendationsUseCase = get(),
             getFollowedComingSoonUseCase = get(),
+            getFollowedPeopleUseCase = get(),
             getSuggestedPeopleUseCase = get(),
             recommendedModeUseCase = get(),
             hideRecommendedShowUseCase = get(),
