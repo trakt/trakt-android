@@ -7,4 +7,5 @@ internal enum class LoginSource(
     OnboardingJoin("landing-get-started"),
     HeaderBar("navbar"),
     Gated("redirect"),
+    Reviews("reviews"),
 }

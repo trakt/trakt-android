@@ -456,6 +456,10 @@ internal class DebugAnalyticsComments : Analytics.Comments {
         Timber.d("logCommentTranslate: characters=%d", characters)
     }
 
+    override fun logFirstReviewCta() {
+        Timber.d("logFirstReviewCta")
+    }
+
     override fun logSpoilerReveal() {
         Timber.d("logSpoilerReveal")
     }

@@ -261,6 +261,10 @@ internal fun EpisodeDetailsScreen(
                     onRequestReactions = { vm.loadReactions(it.id) },
                     onReactionClick = { reaction, comment -> vm.setReaction(reaction, comment.id) },
                     onNewCommentClick = { reviewsSheetState.postComment = true },
+                    onFirstReviewClick = {
+                        vm.logFirstReviewCta()
+                        reviewsSheetState.postComment = true
+                    },
                     onReplyClick = { reviewsSheetState.postReply = it to null },
                     onReplyUserClick = { comment, user -> reviewsSheetState.postReply = comment to user },
                     onEditCommentClick = { reviewsSheetState.editComment = it },
