@@ -48,16 +48,10 @@ internal class GetFollowedPeopleUseCase(
         }
     }
 
-    fun getLocalTitles(): List<FollowedPersonTitle>? {
-        return localSource.titles
-    }
-
     suspend fun getTitles(): ImmutableList<FollowedPersonTitle> {
-        val session = localSource.session
         followPersonUseCase.awaitSent()
         return remoteSource.getFollowedPeopleTitles(limit = TITLES_LIMIT)
             .mapNotNull(FollowedPersonTitle::fromDto)
             .toImmutableList()
-            .also { localSource.replaceTitles(session = session, titles = it) }
     }
 }

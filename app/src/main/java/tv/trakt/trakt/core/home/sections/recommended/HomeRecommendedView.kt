@@ -54,7 +54,6 @@ import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.common.core.user.UserCollectionState
@@ -79,7 +78,6 @@ import tv.trakt.trakt.common.model.recommended.RecommendedItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.MovieItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.ShowItem
 import tv.trakt.trakt.core.home.sections.recommended.HomeRecommendedEvent.HideError
-import tv.trakt.trakt.core.home.sections.recommended.model.FollowedComingSoon
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
 import tv.trakt.trakt.core.home.sections.recommended.ui.RecommendedModeChips
 import tv.trakt.trakt.core.home.sections.recommended.whythis.WhyThisSheet
@@ -181,7 +179,7 @@ internal fun HomeRecommendedView(
         onListClick = onListClick,
         shareSource = "recommended-menu",
         show = contextShowSheet?.show,
-        showRecommended = contextShowSheet?.key !in state.followed.people,
+        showRecommended = true,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
         onWhyThis = { whyThisItem = contextShowSheet },
         onDismiss = { contextShowSheet = null },
@@ -191,7 +189,7 @@ internal fun HomeRecommendedView(
         onListClick = onListClick,
         shareSource = "recommended-menu",
         movie = contextMovieSheet?.movie,
-        showRecommended = contextMovieSheet?.key !in state.followed.people,
+        showRecommended = true,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
         onWhyThis = { whyThisItem = contextMovieSheet },
         onDismiss = { contextMovieSheet = null },
@@ -334,7 +332,7 @@ internal fun HomeRecommendedContent(
                                     contentPadding = contentPadding,
                                     onClick = onClick,
                                     onLongClick = onLongClick,
-                                    followed = state.followed,
+                                    hasFollowCard = state.hasFollowCard,
                                     followCardPeople = state.followCardPeople,
                                     onPersonClick = onPersonClick,
                                     onFollowCardClick = onFollowCardClick,
@@ -380,15 +378,15 @@ private fun ContentList(
     contentPadding: PaddingValues,
     onClick: (RecommendedItem) -> Unit,
     onLongClick: (RecommendedItem) -> Unit,
-    followed: FollowedComingSoon,
+    hasFollowCard: Boolean,
     followCardPeople: ImmutableList<Person>?,
     onPersonClick: (Person) -> Unit,
     onFollowCardClick: () -> Unit,
 ) {
-    val currentList = remember { mutableIntStateOf(listContentHash(listItems, followed)) }
+    val currentList = remember { mutableIntStateOf(listContentHash(listItems, hasFollowCard)) }
 
-    LaunchedEffect(listItems, followed.hasFollowCard) {
-        val hashCode = listContentHash(listItems, followed)
+    LaunchedEffect(listItems, hasFollowCard) {
+        val hashCode = listContentHash(listItems, hasFollowCard)
         if (currentList.intValue != hashCode) {
             currentList.intValue = hashCode
             listState.animateScrollToItem(0)
@@ -401,7 +399,7 @@ private fun ContentList(
         horizontalArrangement = spacedBy(TraktTheme.spacing.mainRowSpace),
         contentPadding = contentPadding,
     ) {
-        if (followed.hasFollowCard) {
+        if (hasFollowCard) {
             item(key = "follow_people") {
                 FollowPeopleCard(
                     people = followCardPeople,
@@ -420,11 +418,10 @@ private fun ContentList(
             items = listItems,
             key = { it.key },
         ) { item ->
-            val people = followed.people[item.key].orEmpty()
             ContentListItem(
                 item = item,
                 mode = mode,
-                peopleNames = people.namesLabel(),
+                peopleNames = item.followedPeople.namesLabel(),
                 watched = collection.isWatched(item.id, item.type, item.airedEpisodes),
                 watching = collection.isWatching(item.id, item.type, item.airedEpisodes),
                 watchlist = collection.isWatchlist(item.id, item.type),
@@ -434,7 +431,7 @@ private fun ContentList(
                 ),
                 onClick = { onClick(item) },
                 onLongClick = { onLongClick(item) },
-                onPeopleClick = { people.firstOrNull()?.let(onPersonClick) },
+                onPeopleClick = { item.followedPeople.firstOrNull()?.let(onPersonClick) },
             )
         }
     }
@@ -442,9 +439,9 @@ private fun ContentList(
 
 private fun listContentHash(
     items: ImmutableList<RecommendedItem>,
-    followed: FollowedComingSoon,
+    hasFollowCard: Boolean,
 ): Int {
-    return 31 * items.hashCode() + followed.hasFollowCard.hashCode()
+    return 31 * items.hashCode() + hasFollowCard.hashCode()
 }
 
 @Composable
@@ -602,18 +599,19 @@ private fun Preview() {
 @PreviewTraktLightDark
 @Composable
 private fun PreviewFollowedPeople() {
-    val movies = listOf(PreviewData.movie1, PreviewData.movie2).map { MovieItem(it) }
-
     TraktThemePreview {
         HomeRecommendedContent(
             state = HomeRecommendedState(
                 loading = Done,
-                items = movies.toImmutableList(),
-                recommendedMode = RecommendedMode.ComingSoon,
-                followed = FollowedComingSoon(
-                    people = persistentMapOf(movies.first().key to persistentListOf(PreviewData.person1)),
-                    hasFollowCard = true,
+                items = persistentListOf(
+                    MovieItem(
+                        movie = PreviewData.movie1,
+                        followedPeople = persistentListOf(PreviewData.person1),
+                    ),
+                    MovieItem(PreviewData.movie2),
                 ),
+                recommendedMode = RecommendedMode.ComingSoon,
+                hasFollowCard = true,
                 followCardPeople = persistentListOf(PreviewData.person1, PreviewData.person2),
             ),
             collectionState = UserCollectionState.Default,
@@ -630,7 +628,7 @@ private fun PreviewFollowCardOutNow() {
                 loading = Done,
                 items = persistentListOf(MovieItem(PreviewData.movie1), MovieItem(PreviewData.movie2)),
                 recommendedMode = RecommendedMode.OutNow,
-                followed = FollowedComingSoon(hasFollowCard = true),
+                hasFollowCard = true,
                 followCardPeople = persistentListOf(PreviewData.person1, PreviewData.person2),
             ),
             collectionState = UserCollectionState.Default,

@@ -7,8 +7,6 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,16 +40,15 @@ import tv.trakt.trakt.common.model.recommended.RecommendedItem.MovieItem
 import tv.trakt.trakt.common.model.recommended.RecommendedItem.ShowItem
 import tv.trakt.trakt.core.discover.DiscoverConfig.DEFAULT_SECTION_LIMIT
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
-import tv.trakt.trakt.core.home.sections.recommended.model.FollowedComingSoon
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.ComingSoon
 import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.OutNow
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetAnticipatedRecommendationsUseCase
-import tv.trakt.trakt.core.home.sections.recommended.usecase.GetFollowedComingSoonUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetRecommendedMoviesUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetRecommendedShowsUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedMovieUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedShowUseCase
+import tv.trakt.trakt.core.home.sections.recommended.usecase.RecommendedFollowPeopleUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.RecommendedModeUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.media.GetRecommendedMediaUseCase
 import tv.trakt.trakt.core.people.follow.usecases.GetFollowedPeopleUseCase
@@ -67,7 +64,7 @@ internal class HomeRecommendedViewModel(
     private val getRecommendedMoviesUseCase: GetRecommendedMoviesUseCase,
     private val getRecommendedMediaUseCase: GetRecommendedMediaUseCase,
     private val getAnticipatedRecommendationsUseCase: GetAnticipatedRecommendationsUseCase,
-    private val getFollowedComingSoonUseCase: GetFollowedComingSoonUseCase,
+    private val recommendedFollowPeopleUseCase: RecommendedFollowPeopleUseCase,
     private val getFollowedPeopleUseCase: GetFollowedPeopleUseCase,
     private val getSuggestedPeopleUseCase: GetSuggestedPeopleUseCase,
     private val recommendedModeUseCase: RecommendedModeUseCase,
@@ -92,7 +89,7 @@ internal class HomeRecommendedViewModel(
     )
     private val recommendedModeState = MutableStateFlow(initialState.recommendedMode)
     private val itemsState = MutableStateFlow(initialState.items)
-    private val followedState = MutableStateFlow(initialState.followed)
+    private val hasFollowCardState = MutableStateFlow(initialState.hasFollowCard)
     private val suggestedPeopleState = MutableStateFlow(initialState.followCardPeople)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
@@ -137,7 +134,7 @@ internal class HomeRecommendedViewModel(
     }
 
     private fun observeFollowedOutdated() {
-        getFollowedComingSoonUseCase.observeOutdated()
+        recommendedFollowPeopleUseCase.observeOutdated()
             .onEach { loadData(ignoreErrors = true) }
             .launchIn(viewModelScope)
     }
@@ -165,25 +162,22 @@ internal class HomeRecommendedViewModel(
 
     private suspend fun loadLocalData() {
         val filter = filterState.value
-        val followed = when (recommendedModeState.value) {
-            ComingSoon -> getFollowedComingSoonUseCase.getLocalTitles(filter)
-            else -> getOutNowFollowCard(filter)
-        }
-        val localItems = if (followed == null) {
-            EmptyImmutableList
-        } else if (recommendedModeState.value == ComingSoon) {
-            followed.withRecommended(getAnticipatedRecommendationsUseCase.getLocalItems(filter.mode))
-        } else {
-            when (filter.mode) {
-                Media -> getRecommendedMediaUseCase.getLocalMedia()
-                Shows -> getRecommendedShowsUseCase.getLocalShows()
-                Movies -> getRecommendedMoviesUseCase.getLocalMovies()
+        val localItems = when (recommendedModeState.value) {
+            ComingSoon -> {
+                getAnticipatedRecommendationsUseCase.getLocalItems(filter.mode)
+            }
+
+            else -> {
+                when (filter.mode) {
+                    Media -> getRecommendedMediaUseCase.getLocalMedia()
+                    Shows -> getRecommendedShowsUseCase.getLocalShows()
+                    Movies -> getRecommendedMoviesUseCase.getLocalMovies()
+                }
             }
         }
 
-        if (followed != null && localItems.isNotEmpty()) {
-            showFollowed(followed)
-            itemsState.update { localItems }
+        if (localItems.isNotEmpty()) {
+            showItems(localItems, filter)
             loadingState.update { Done }
         } else {
             loadingState.update { Loading }
@@ -192,29 +186,8 @@ internal class HomeRecommendedViewModel(
 
     private suspend fun loadRemoteData() {
         val filter = filterState.value
-        if (recommendedModeState.value == ComingSoon) {
-            loadRemoteComingSoon(filter)
-            return
-        }
-
-        val items = when (filter.mode) {
-            Media -> getRecommendedMediaUseCase.getMedia(filters = filter)
-            Shows -> getRecommendedShowsUseCase.getShows(filters = filter)
-            Movies -> getRecommendedMoviesUseCase.getMovies(filters = filter)
-        }
-
-        showFollowed(getOutNowFollowCard(filter))
-        itemsState.update { items }
-    }
-
-    private suspend fun getOutNowFollowCard(filter: GlobalFilter): FollowedComingSoon {
-        return FollowedComingSoon(hasFollowCard = getFollowedComingSoonUseCase.hasFollowCard(filter))
-    }
-
-    private suspend fun loadRemoteComingSoon(filter: GlobalFilter) {
-        coroutineScope {
-            val followedAsync = async { getFollowedComingSoonUseCase.getTitles(filter) }
-            val recommendedAsync = async {
+        val items = when (recommendedModeState.value) {
+            ComingSoon -> {
                 getAnticipatedRecommendationsUseCase.getItems(
                     mode = filter.mode,
                     limit = DEFAULT_SECTION_LIMIT,
@@ -222,16 +195,27 @@ internal class HomeRecommendedViewModel(
                 )
             }
 
-            val followed = followedAsync.await()
-            val recommended = recommendedAsync.await()
-            showFollowed(followed)
-            itemsState.update { followed.withRecommended(recommended) }
+            else -> {
+                when (filter.mode) {
+                    Media -> getRecommendedMediaUseCase.getMedia(filters = filter)
+                    Shows -> getRecommendedShowsUseCase.getShows(filters = filter)
+                    Movies -> getRecommendedMoviesUseCase.getMovies(filters = filter)
+                }
+            }
         }
+
+        showItems(items, filter)
     }
 
-    private fun showFollowed(followed: FollowedComingSoon) {
-        followedState.update { followed }
-        if (followed.hasFollowCard) {
+    private suspend fun showItems(
+        items: ImmutableList<RecommendedItem>,
+        filter: GlobalFilter,
+    ) {
+        val hasFollowCard = recommendedFollowPeopleUseCase.hasFollowCard(filter)
+        hasFollowCardState.update { hasFollowCard }
+        itemsState.update { items }
+
+        if (hasFollowCard) {
             loadFollowCardPeople()
         }
     }
@@ -335,7 +319,7 @@ internal class HomeRecommendedViewModel(
         loadingState,
         errorState,
         recommendedModeState,
-        followedState,
+        hasFollowCardState,
         followCardPeopleState,
     ) { state ->
         HomeRecommendedState(
@@ -345,7 +329,7 @@ internal class HomeRecommendedViewModel(
             loading = state[3] as LoadingState,
             error = state[4] as Exception?,
             recommendedMode = state[5] as RecommendedMode?,
-            followed = state[6] as FollowedComingSoon,
+            hasFollowCard = state[6] as Boolean,
             followCardPeople = state[7] as ImmutableList<Person>?,
         )
     }.stateIn(

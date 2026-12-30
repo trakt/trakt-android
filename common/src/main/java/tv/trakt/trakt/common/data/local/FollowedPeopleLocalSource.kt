@@ -6,14 +6,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.people.FollowedPerson
-import tv.trakt.trakt.common.model.people.FollowedPersonTitle
 
 class FollowedPeopleLocalSource {
     private val storage = MutableStateFlow<List<FollowedPerson>?>(null)
-
-    @Volatile
-    var titles: List<FollowedPersonTitle>? = null
-        private set
 
     /**
      * Changes on every [clear], so work started before signing out can be told apart.
@@ -57,15 +52,6 @@ class FollowedPeopleLocalSource {
         return isWritten
     }
 
-    @Synchronized
-    fun replaceTitles(
-        session: Int,
-        titles: List<FollowedPersonTitle>,
-    ) {
-        if (session != this.session) return
-        this.titles = titles
-    }
-
     fun add(person: FollowedPerson) {
         storage.update { people ->
             listOf(person) + people.orEmpty().filterNot { it.id == person.id }
@@ -87,6 +73,5 @@ class FollowedPeopleLocalSource {
         session++
         isLoaded = false
         storage.value = null
-        titles = null
     }
 }
