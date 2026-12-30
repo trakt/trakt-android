@@ -10,9 +10,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -35,6 +38,7 @@ import tv.trakt.trakt.core.people.follow.model.FollowedPeopleSurface
 import tv.trakt.trakt.core.people.follow.model.FollowedPersonItem
 import tv.trakt.trakt.core.people.follow.model.sortedByNextTitle
 import tv.trakt.trakt.core.people.follow.usecases.FollowPersonUseCase
+import tv.trakt.trakt.core.people.follow.usecases.GetFollowedPeopleCountUseCase
 import tv.trakt.trakt.core.people.follow.usecases.GetFollowedPeopleUseCase
 import tv.trakt.trakt.core.people.follow.usecases.ObserveFollowPeopleEnabledUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
@@ -48,6 +52,7 @@ private val TITLES_RELOAD_DELAY = 750.milliseconds
 internal class FollowedPeopleViewModel(
     private val surface: FollowedPeopleSurface,
     private val getFollowedPeopleUseCase: GetFollowedPeopleUseCase,
+    private val getFollowedPeopleCountUseCase: GetFollowedPeopleCountUseCase,
     private val observeEnabledUseCase: ObserveFollowPeopleEnabledUseCase,
     private val appLifecycleProvider: AppLifecycleProvider,
     private val analytics: Analytics,
@@ -70,6 +75,7 @@ internal class FollowedPeopleViewModel(
     private val enabledState = MutableStateFlow(initialState.enabled)
     private val followedState = MutableStateFlow<List<FollowedPerson>>(emptyList())
     private val titlesState = MutableStateFlow(initialState.titles)
+    private val followedCountBeforeState = MutableStateFlow(initialState.followedCountBefore)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
 
@@ -87,6 +93,7 @@ internal class FollowedPeopleViewModel(
     private fun observeEnabled() {
         observeEnabledUseCase.observeEnabled()
             .onEach { enabled ->
+                followedCountBeforeState.update { getFollowedPeopleCountUseCase.getCount() }
                 enabledState.update { enabled }
                 if (enabled) {
                     loadData()
@@ -100,22 +107,27 @@ internal class FollowedPeopleViewModel(
     }
 
     private fun observePeople() {
+        merge(getFollowedPeopleUseCase.observePeople(), follow.pendingIds)
+            .onEach { showConfirmedPeople() }
+            .launchIn(viewModelScope)
+
         getFollowedPeopleUseCase.observePeople()
             .filterNotNull()
-            .onEach(::showPeople)
+            .map { it.size }
+            .distinctUntilChanged()
+            .onEach(getFollowedPeopleCountUseCase::setCount)
             .launchIn(viewModelScope)
     }
 
-    private fun showPeople(people: List<FollowedPerson>) {
+    private fun showConfirmedPeople() {
+        val people = getFollowedPeopleUseCase.observePeople().value ?: return
+
         followedState.update { shown ->
+            val shownIds = shown.map { it.id }.toSet()
+            val confirmed = people.filter { it.id in shownIds || !follow.isPending(it.id) }
             when {
-                surface.keepUnfollowed -> {
-                    val shownIds = shown.map { it.id }.toSet()
-                    people.filterNot { it.id in shownIds } + shown
-                }
-                else -> {
-                    people
-                }
+                surface.keepUnfollowed -> confirmed.filterNot { it.id in shownIds } + shown
+                else -> confirmed
             }
         }
     }
@@ -143,7 +155,7 @@ internal class FollowedPeopleViewModel(
             .launchIn(viewModelScope)
     }
 
-    fun loadData() {
+    private fun loadData() {
         if (!enabledState.value) {
             return
         }
@@ -210,6 +222,8 @@ internal class FollowedPeopleViewModel(
         collapse.state,
         loadingState,
         errorState,
+        follow.pendingIds,
+        followedCountBeforeState,
     ) { state ->
         FollowedPeopleState(
             enabled = state[0] as Boolean,
@@ -219,6 +233,8 @@ internal class FollowedPeopleViewModel(
             collapsed = state[4] as Boolean,
             loading = state[5] as LoadingState,
             error = state[6] as Exception?,
+            followPendingIds = state[7] as ImmutableSet<TraktId>,
+            followedCountBefore = state[8] as Int,
         )
     }.stateIn(
         scope = viewModelScope,

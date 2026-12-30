@@ -31,10 +31,22 @@ internal data class PersonDetailsState(
     val error: Exception? = null,
     val spoilersHidden: Boolean = true,
     val followEnabled: Boolean = false,
+    val loadingFollowed: LoadingState = LoadingState.Idle,
     val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
+    val followPendingIds: ImmutableSet<TraktId> = persistentSetOf(),
 ) {
     val isFollowed: Boolean
         get() = personDetails?.ids?.trakt in followedIds
+
+    val isFollowLoading: Boolean
+        get() = personDetails?.ids?.trakt in followPendingIds
+
+    val isFollowSkeletonVisible: Boolean
+        get() = when (personDetails?.followable) {
+            true -> !loadingFollowed.isDone
+            null -> loadingDetails.isLoading
+            false -> false
+        }
 
     val careerStart: Int?
         get() = listOfNotNull(personShowCredits, personMovieCredits)

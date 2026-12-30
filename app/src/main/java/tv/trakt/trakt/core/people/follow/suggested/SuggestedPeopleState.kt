@@ -13,6 +13,7 @@ internal data class SuggestedPeopleState(
     val enabled: Boolean = false,
     val suggested: SuggestedPeople? = null,
     val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
+    val followPendingIds: ImmutableSet<TraktId> = persistentSetOf(),
     val hiddenIds: ImmutableSet<TraktId> = persistentSetOf(),
     val collapsed: Boolean = false,
     val loading: LoadingState = LoadingState.Idle,

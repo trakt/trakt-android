@@ -132,7 +132,7 @@ internal fun AllDiscoverScreen(
         onListClick = onNavigateToList,
         shareSource = "${state.type?.name?.lowercase()}-menu",
         show = contextShowSheet?.show,
-        showRecommended = state.type == Recommended && contextShowSheet?.key !in state.followedPeople,
+        showRecommended = state.type == Recommended,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
         onWhyThis = {
             whyThisItem = contextShowSheet
@@ -145,7 +145,7 @@ internal fun AllDiscoverScreen(
         onListClick = onNavigateToList,
         shareSource = "${state.type?.name?.lowercase()}-menu",
         movie = contextMovieSheet?.movie,
-        showRecommended = state.type == Recommended && contextMovieSheet?.key !in state.followedPeople,
+        showRecommended = state.type == Recommended,
         onHideRecommendation = { viewModel.hideRecommendation(it) },
         onWhyThis = {
             whyThisItem = contextMovieSheet
@@ -218,7 +218,6 @@ private fun AllDiscoverScreenContent(
             collectionState = state.collection,
             filter = state.filter?.mode ?: MediaMode.Media,
             items = state.items ?: EmptyImmutableList,
-            followedPeople = state.followedPeople,
             loading = state.loading.isLoading,
             loadingMore = state.loadingMore.isLoading,
             filtered = state.filter?.isActive == true,

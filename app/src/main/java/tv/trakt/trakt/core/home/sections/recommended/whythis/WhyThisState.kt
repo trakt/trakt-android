@@ -19,6 +19,7 @@ internal data class WhyThisState(
     val user: User? = null,
     val followEnabled: Boolean = false,
     val followedIds: ImmutableSet<TraktId> = persistentSetOf(),
+    val followPendingIds: ImmutableSet<TraktId> = persistentSetOf(),
 ) {
     val isFreeUser: Boolean
         get() = user != null && !user.isAnyVip

@@ -104,6 +104,7 @@ internal fun WhyThisView(
                                 null
                             }
                         },
+                        followLoading = it.person.ids.trakt in state.followPendingIds,
                         onFollowClick = { followed -> onFollowClick(it.person, followed) },
                     )
                 }

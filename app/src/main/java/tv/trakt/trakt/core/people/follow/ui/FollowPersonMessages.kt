@@ -9,11 +9,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalResources
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.core.people.follow.model.FollowPersonMessage
 import tv.trakt.trakt.core.people.follow.model.FollowPersonMessage.FollowFailed
+import tv.trakt.trakt.core.people.follow.model.FollowPersonMessage.Followed
 import tv.trakt.trakt.core.people.follow.model.FollowPersonMessage.HideFailed
 import tv.trakt.trakt.core.people.follow.model.FollowPersonMessage.LimitReached
+import tv.trakt.trakt.core.people.follow.model.FollowPersonMessage.Unfollowed
 import tv.trakt.trakt.resources.R
 
 internal val LocalOpenCastCrew = staticCompositionLocalOf<() -> Unit> { {} }
@@ -25,7 +28,7 @@ internal fun FollowPersonMessages(messages: Flow<FollowPersonMessage>) {
     val openCastCrew = LocalOpenCastCrew.current
 
     LaunchedEffect(messages) {
-        messages.collect { message ->
+        messages.collectLatest { message ->
             snackbar.showFollowPersonMessage(
                 message = message,
                 resources = resources,
@@ -41,6 +44,8 @@ internal suspend fun SnackbarHostState.showFollowPersonMessage(
     onOpenCastCrew: () -> Unit,
 ) {
     val textRes = when (message) {
+        is Followed -> R.string.text_info_following
+        is Unfollowed -> R.string.text_info_not_following
         is LimitReached -> R.string.error_text_follow_person_limit
         is FollowFailed -> R.string.error_text_follow_person_failed
         is HideFailed -> R.string.error_text_hide_person_failed
@@ -50,9 +55,9 @@ internal suspend fun SnackbarHostState.showFollowPersonMessage(
         message = resources.getString(textRes, message.name.removeSuffix(".")),
         actionLabel = when (message) {
             is LimitReached -> resources.getString(R.string.button_text_follow_person_limit)
-            is FollowFailed, is HideFailed -> null
+            is Followed, is Unfollowed, is FollowFailed, is HideFailed -> null
         },
-        duration = SnackbarDuration.Long,
+        duration = if (message.isError) SnackbarDuration.Long else SnackbarDuration.Short,
     )
 
     if (result == SnackbarResult.ActionPerformed) {

@@ -42,20 +42,21 @@ import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.core.people.follow.model.FollowedPersonItem
 import tv.trakt.trakt.core.people.follow.model.SuggestedPeopleSource
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleRow
+import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleState
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleViewModel
 import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
 import tv.trakt.trakt.core.people.follow.ui.FollowedPersonPhotoSize
 import tv.trakt.trakt.core.people.follow.ui.FollowedPersonView
 import tv.trakt.trakt.core.people.follow.ui.FollowedPersonWidth
-import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
+import tv.trakt.trakt.core.people.follow.ui.PeopleErrorView
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 // Sized so the row keeps its height when the loaded cards replace the skeleton.
-private val SkeletonNameTopSpace = 10.dp
-private val SkeletonNameBottomSpace = 17.dp
+private val SkeletonNameTopSpace = 8.dp
+private val SkeletonNameBottomSpace = 16.dp
 private val SkeletonNameWidth = 56.dp
 private val SkeletonNameHeight = 12.dp
 
@@ -82,11 +83,25 @@ internal fun ProfileCastCrewView(
         }
     }
 
-    if (suggestionsVisible) {
+    if (suggestionsVisible || state.isFollowingNobody) {
         ProfileSuggestedPeopleView(
             headerPadding = headerPadding,
             contentPadding = contentPadding,
             onPersonClick = onPersonClick,
+            onMoreClick = onMoreClick,
+            modifier = modifier,
+        )
+    } else if (state.isExpectingSuggestions) {
+        SuggestedPeopleRow(
+            title = stringResource(R.string.list_title_cast_crew),
+            subtitle = stringResource(R.string.list_title_cast_crew_suggested),
+            state = SuggestedPeopleState(
+                enabled = true,
+                collapsed = state.collapsed,
+            ),
+            headerPadding = headerPadding,
+            contentPadding = contentPadding,
+            onCollapse = viewModel::setCollapsed,
             onMoreClick = onMoreClick,
             modifier = modifier,
         )
@@ -96,7 +111,6 @@ internal fun ProfileCastCrewView(
             headerPadding = headerPadding,
             contentPadding = contentPadding,
             onPersonClick = onPersonClick,
-            onRetryClick = viewModel::loadData,
             onCollapse = viewModel::setCollapsed,
             onMoreClick = onMoreClick,
             modifier = modifier,
@@ -125,13 +139,13 @@ private fun ProfileSuggestedPeopleView(
 
     SuggestedPeopleRow(
         title = stringResource(R.string.list_title_cast_crew),
+        subtitle = stringResource(R.string.list_title_cast_crew_suggested),
         state = state,
         headerPadding = headerPadding,
         contentPadding = contentPadding,
         onPersonClick = onPersonClick,
         onFollowClick = viewModel::setFollowed,
         onHideClick = viewModel::setHidden,
-        onRetryClick = viewModel::loadData,
         onCollapse = viewModel::setCollapsed,
         onMoreClick = onMoreClick,
         modifier = modifier,
@@ -145,7 +159,6 @@ private fun FollowedPeopleRow(
     headerPadding: PaddingValues = PaddingValues(),
     contentPadding: PaddingValues = PaddingValues(),
     onPersonClick: (Person) -> Unit = {},
-    onRetryClick: () -> Unit = {},
     onCollapse: (collapsed: Boolean) -> Unit = {},
     onMoreClick: () -> Unit = {},
 ) {
@@ -160,6 +173,7 @@ private fun FollowedPeopleRow(
     ) {
         TraktSectionHeader(
             title = stringResource(R.string.list_title_cast_crew),
+            subtitle = stringResource(R.string.button_text_following),
             collapsed = state.collapsed,
             onCollapseClick = {
                 animateCollapse = true
@@ -176,13 +190,15 @@ private fun FollowedPeopleRow(
                 animationSpec = tween(200),
             ) { loading ->
                 when {
-                    loading || state.isFollowingNobody -> {
-                        FollowedPeopleSkeleton(contentPadding = contentPadding)
+                    loading -> {
+                        FollowedPeopleSkeleton(
+                            count = state.skeletonCount,
+                            contentPadding = contentPadding,
+                        )
                     }
                     state.error != null -> {
-                        PeopleLoadFailureView(
-                            message = stringResource(R.string.list_placeholder_cast_crew_failed),
-                            onRetryClick = onRetryClick,
+                        PeopleErrorView(
+                            error = state.error,
                             modifier = Modifier.padding(contentPadding),
                         )
                     }
@@ -211,6 +227,7 @@ private fun FollowedPeopleRow(
 
 @Composable
 private fun FollowedPeopleSkeleton(
+    count: Int,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
@@ -220,7 +237,7 @@ private fun FollowedPeopleSkeleton(
         userScrollEnabled = false,
         modifier = modifier.fillMaxWidth(),
     ) {
-        items(count = 6) {
+        items(count = count) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = spacedBy(SkeletonNameTopSpace),
@@ -267,6 +284,7 @@ private fun PreviewLoading() {
         FollowedPeopleRow(
             state = FollowedPeopleState(
                 enabled = true,
+                followedCountBefore = 4,
                 loading = Loading,
             ),
         )

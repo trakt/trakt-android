@@ -17,14 +17,23 @@ internal class PersonFollowDelegate(
     private val source: String,
 ) {
     val followedIds: Flow<ImmutableSet<TraktId>> = followPersonUseCase.observeFollowedIds()
+    val pendingIds: Flow<ImmutableSet<TraktId>> = followPersonUseCase.observePendingIds()
 
     val messages: Flow<FollowPersonMessage>
         field = MutableSharedFlow<FollowPersonMessage>(replay = 0)
+
+    fun isPending(personId: TraktId): Boolean {
+        return followPersonUseCase.isPending(personId)
+    }
 
     fun setFollowed(
         person: Person,
         followed: Boolean,
     ) {
+        if (isPending(person.ids.trakt)) {
+            return
+        }
+
         scope.launch {
             val result = followPersonUseCase.setFollowed(
                 person = person,
@@ -32,9 +41,23 @@ internal class PersonFollowDelegate(
                 source = source,
             )
             when (result) {
-                Result.Saved, Result.Replaced -> Unit
-                Result.LimitReached -> messages.emit(FollowPersonMessage.LimitReached(person.name))
-                Result.Failed -> messages.emit(FollowPersonMessage.FollowFailed(person.name))
+                Result.Saved -> {
+                    messages.emit(
+                        when {
+                            followed -> FollowPersonMessage.Followed(person.name)
+                            else -> FollowPersonMessage.Unfollowed(person.name)
+                        },
+                    )
+                }
+                Result.Replaced -> {
+                    Unit
+                }
+                Result.LimitReached -> {
+                    messages.emit(FollowPersonMessage.LimitReached(person.name))
+                }
+                Result.Failed -> {
+                    messages.emit(FollowPersonMessage.FollowFailed(person.name))
+                }
             }
         }
     }

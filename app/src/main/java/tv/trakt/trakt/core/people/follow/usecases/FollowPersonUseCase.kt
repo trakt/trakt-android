@@ -4,8 +4,11 @@ import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -30,11 +33,26 @@ internal class FollowPersonUseCase(
     private val mutex = Mutex()
     private val latestChanges = mutableMapOf<ChangeKey, Change>()
     private val confirmedFollows = mutableMapOf<ChangeKey, Boolean>()
+    private val pendingFollows = MutableStateFlow<Map<TraktId, Boolean>>(emptyMap())
 
+    /**
+     * A person whose change is still being sent keeps the state from before the tap.
+     */
     fun observeFollowedIds(): Flow<ImmutableSet<TraktId>> {
-        return localSource.people
-            .map { people -> people.orEmpty().map { it.id }.toImmutableSet() }
+        return combine(localSource.people, pendingFollows) { people, pending ->
+            val settledIds = people.orEmpty().map { it.id }.filter { it !in pending }
+            (settledIds + pending.filterValues { it }.keys).toImmutableSet()
+        }.distinctUntilChanged()
+    }
+
+    fun observePendingIds(): Flow<ImmutableSet<TraktId>> {
+        return pendingFollows
+            .map { it.keys.toImmutableSet() }
             .distinctUntilChanged()
+    }
+
+    fun isPending(personId: TraktId): Boolean {
+        return personId in pendingFollows.value
     }
 
     /**
@@ -58,6 +76,7 @@ internal class FollowPersonUseCase(
         if (change.key !in confirmedFollows) {
             confirmedFollows[change.key] = localSource.contains(change.key.personId)
         }
+        pendingFollows.update { it + (change.key.personId to confirmedFollows.getValue(change.key)) }
         updateLocal(person, followed)
 
         return withContext(NonCancellable) {
@@ -68,6 +87,7 @@ internal class FollowPersonUseCase(
                     if (isLatest(change)) {
                         latestChanges.remove(change.key)
                         confirmedFollows.remove(change.key)
+                        pendingFollows.update { it - change.key.personId }
                     }
                 }
             }
@@ -84,7 +104,7 @@ internal class FollowPersonUseCase(
     private suspend fun send(change: Change): Result {
         val personId = change.key.personId
         if (isSignedOut(change) || localSource.contains(personId) != change.followed) {
-            return Result.Saved
+            return Result.Replaced
         }
 
         return try {

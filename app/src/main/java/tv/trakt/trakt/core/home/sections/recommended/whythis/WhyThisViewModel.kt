@@ -143,6 +143,7 @@ internal class WhyThisViewModel(
         userState,
         followEnabledState,
         follow.followedIds,
+        follow.pendingIds,
     ) { state ->
         WhyThisState(
             sources = state[0] as ImmutableList<RecommendedSource>,
@@ -151,6 +152,7 @@ internal class WhyThisViewModel(
             user = state[3] as User?,
             followEnabled = state[4] as Boolean,
             followedIds = state[5] as ImmutableSet<TraktId>,
+            followPendingIds = state[6] as ImmutableSet<TraktId>,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -96,7 +96,7 @@ internal fun PersonDetailsHeader(
                 horizontalArrangement = spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .padding(top = if (followContent == null) 1.dp else 4.dp)
+                    .padding(top = if (followContent == null) 1.dp else 8.dp)
                     .heightIn(min = if (followContent == null) 0.dp else OutlinePillHeight),
             ) {
                 Text(

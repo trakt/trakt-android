@@ -42,6 +42,7 @@ import tv.trakt.trakt.common.Config.WEB_DATA_IMPORT_URL
 import tv.trakt.trakt.common.Config.webMonthReviewUrl
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.WhatsNew
 import tv.trakt.trakt.common.model.lists.CustomList
@@ -90,6 +91,7 @@ internal fun HomeScreen(
     onNavigateToAllPersonal: () -> Unit,
     onNavigateToTodayOverview: () -> Unit,
     onNavigateToAllRecommended: () -> Unit,
+    onNavigateToPerson: (Person) -> Unit,
     onNavigateToVip: (VipUpsellSource) -> Unit,
     onNavigateToCalendar: (CalendarView) -> Unit,
     onNavigateToToday: (groupKey: String) -> Unit,
@@ -136,6 +138,7 @@ internal fun HomeScreen(
         onMorePersonalClick = onNavigateToAllPersonal,
         onTodayViewAllClick = onNavigateToTodayOverview,
         onMoreRecommendedClick = onNavigateToAllRecommended,
+        onPersonClick = onNavigateToPerson,
         onCalendarClick = { onNavigateToCalendar(state.calendarView) },
         onVipClick = onNavigateToVip,
         onVipSeen = viewModel::onVipUpsellSeen,
@@ -194,6 +197,7 @@ private fun HomeScreenContent(
     onMorePersonalClick: () -> Unit = {},
     onTodayViewAllClick: () -> Unit = {},
     onMoreRecommendedClick: () -> Unit = {},
+    onPersonClick: (Person) -> Unit = {},
     onShowClick: (TraktId) -> Unit = {},
     onShowsClick: () -> Unit = {},
     onMoviesClick: () -> Unit = {},
@@ -414,6 +418,7 @@ private fun HomeScreenContent(
                         onShowClick = onShowClick,
                         onMovieClick = onMovieClick,
                         onListClick = onListClick,
+                        onPersonClick = onPersonClick,
                         onMoreClick = onMoreRecommendedClick,
                         onEmptyClick = onShowsClick,
                         onVipClick = { onVipClick(VipUpsellSource.RecommendationReasons) },

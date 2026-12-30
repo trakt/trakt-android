@@ -1,28 +1,33 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package tv.trakt.trakt.core.people.follow.castcrew
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -31,21 +36,29 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentSetOf
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.Person
+import tv.trakt.trakt.common.model.people.SuggestedPeople
+import tv.trakt.trakt.common.model.people.SuggestedPeople.Suggestion
+import tv.trakt.trakt.common.model.recommended.RecommendedPerson.Role
 import tv.trakt.trakt.core.people.follow.followed.FollowedPeopleState
 import tv.trakt.trakt.core.people.follow.followed.FollowedPeopleViewModel
 import tv.trakt.trakt.core.people.follow.model.FollowedPersonItem
-import tv.trakt.trakt.core.people.follow.suggested.PeopleSkeletonRow
+import tv.trakt.trakt.core.people.follow.suggested.HidePersonSheet
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleRow
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleState
 import tv.trakt.trakt.core.people.follow.suggested.SuggestedPeopleViewModel
+import tv.trakt.trakt.core.people.follow.suggested.suggestedPeopleGrid
 import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
-import tv.trakt.trakt.core.people.follow.ui.PeopleLoadFailureView
+import tv.trakt.trakt.core.people.follow.ui.PeopleErrorView
+import tv.trakt.trakt.core.people.follow.ui.PeopleGridRow
+import tv.trakt.trakt.core.people.follow.ui.PeopleGridSkeletonRow
 import tv.trakt.trakt.core.people.follow.ui.PersonFollowCard
+import tv.trakt.trakt.core.people.follow.ui.context.PersonContextSheet
 import tv.trakt.trakt.core.people.follow.ui.roleName
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
@@ -79,10 +92,8 @@ internal fun CastCrewScreen(
         onBackClick = onNavigateBack,
         onPersonClick = onNavigateToPerson,
         onFollowClick = viewModel::setFollowed,
-        onRetryClick = viewModel::loadData,
         onSuggestedFollowClick = suggestedViewModel::setFollowed,
         onSuggestedHideClick = suggestedViewModel::setHidden,
-        onSuggestedRetryClick = suggestedViewModel::loadData,
         onSuggestedCollapse = suggestedViewModel::setCollapsed,
     )
 }
@@ -95,13 +106,22 @@ private fun CastCrewContent(
     onBackClick: () -> Unit = {},
     onPersonClick: (Person) -> Unit = {},
     onFollowClick: (Person, followed: Boolean) -> Unit = { _, _ -> },
-    onRetryClick: () -> Unit = {},
     onSuggestedFollowClick: (Person, followed: Boolean) -> Unit = { _, _ -> },
     onSuggestedHideClick: (Person, hidden: Boolean) -> Unit = { _, _ -> },
-    onSuggestedRetryClick: () -> Unit = {},
     onSuggestedCollapse: (collapsed: Boolean) -> Unit = {},
 ) {
     val listState = rememberLazyListState()
+    var contextPerson by remember { mutableStateOf<Person?>(null) }
+    var hideSuggestion by remember { mutableStateOf<Suggestion?>(null) }
+
+    // Following somebody from the grid must not turn it into a row under the user's finger.
+    var keepSuggestedGrid by rememberSaveable { mutableStateOf(false) }
+    val showSuggestedGrid = keepSuggestedGrid || state.isFollowingNobody
+    LaunchedEffect(showSuggestedGrid) {
+        keepSuggestedGrid = showSuggestedGrid
+    }
+
+    val suggestedTitle = stringResource(R.string.list_title_cast_crew_suggested)
     val gridColumns = TraktTheme.size.mainGridColumns
     val sectionSpace = TraktTheme.spacing.mainSectionVerticalSpace
     val sectionPadding = PaddingValues(horizontal = TraktTheme.spacing.mainPageHorizontalSpace)
@@ -130,27 +150,37 @@ private fun CastCrewContent(
                 TitleBar(
                     modifier = Modifier
                         .padding(sectionPadding)
+                        .padding(bottom = TraktTheme.spacing.mainRowHeaderSpace)
                         .onClick { onBackClick() },
                 )
             }
 
             when {
+                !state.enabled || state.isExpectingSuggestions -> {
+                    Unit
+                }
                 !state.loading.isDone -> {
-                    item(key = "loading") {
-                        Section(
-                            title = stringResource(R.string.button_text_following),
-                            headerPadding = sectionPadding,
-                            modifier = Modifier.padding(bottom = sectionSpace),
-                        ) {
-                            PeopleSkeletonRow(contentPadding = sectionPadding)
-                        }
+                    item(key = "following_header") {
+                        FollowingHeader(modifier = Modifier.padding(sectionPadding))
+                    }
+
+                    items(
+                        items = List(state.skeletonCount) { it }.chunked(gridColumns),
+                        key = { row -> "following_skeleton_${row.first()}" },
+                    ) { row ->
+                        PeopleGridSkeletonRow(
+                            columns = gridColumns,
+                            count = row.size,
+                            modifier = Modifier
+                                .padding(sectionPadding)
+                                .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace),
+                        )
                     }
                 }
                 state.error != null -> {
                     item(key = "error") {
-                        PeopleLoadFailureView(
-                            message = stringResource(R.string.list_placeholder_cast_crew_failed),
-                            onRetryClick = onRetryClick,
+                        PeopleErrorView(
+                            error = state.error,
                             modifier = Modifier
                                 .padding(sectionPadding)
                                 .padding(bottom = sectionSpace),
@@ -158,25 +188,11 @@ private fun CastCrewContent(
                     }
                 }
                 state.people.isEmpty() -> {
-                    item(key = "empty") {
-                        Text(
-                            text = stringResource(R.string.list_placeholder_cast_crew_following),
-                            style = TraktTheme.typography.paragraphSmaller,
-                            color = TraktTheme.colors.textSecondary,
-                            modifier = Modifier
-                                .padding(sectionPadding)
-                                .padding(bottom = sectionSpace),
-                        )
-                    }
+                    Unit
                 }
                 else -> {
                     item(key = "following_header") {
-                        TraktHeader(
-                            title = stringResource(R.string.button_text_following),
-                            modifier = Modifier
-                                .padding(sectionPadding)
-                                .padding(bottom = TraktTheme.spacing.mainRowHeaderSpace),
-                        )
+                        FollowingHeader(modifier = Modifier.padding(sectionPadding))
                     }
 
                     items(
@@ -189,6 +205,7 @@ private fun CastCrewContent(
                             state = state,
                             onPersonClick = onPersonClick,
                             onFollowClick = onFollowClick,
+                            onMoreClick = { contextPerson = it },
                             modifier = Modifier
                                 .padding(sectionPadding)
                                 .padding(bottom = TraktTheme.spacing.mainGridVerticalSpace),
@@ -203,23 +220,68 @@ private fun CastCrewContent(
                 }
             }
 
-            if (suggestedState.enabled && state.loading.isDone) {
-                item(key = "suggested") {
-                    SuggestedPeopleRow(
-                        title = stringResource(R.string.list_title_cast_crew_suggested),
-                        state = suggestedState,
-                        headerPadding = sectionPadding,
+            when {
+                !state.enabled || !suggestedState.enabled -> {
+                    Unit
+                }
+
+                !state.loading.isDone && !state.isExpectingSuggestions -> {
+                    Unit
+                }
+
+                state.error != null && suggestedState.error != null && suggestedState.suggested == null -> {
+                    Unit
+                }
+
+                showSuggestedGrid || state.isExpectingSuggestions -> {
+                    suggestedPeopleGrid(
+                        title = suggestedTitle,
+                        state = when {
+                            state.loading.isDone -> suggestedState
+                            else -> SuggestedPeopleState(collapsed = suggestedState.collapsed)
+                        },
+                        columns = gridColumns,
                         contentPadding = sectionPadding,
                         onPersonClick = onPersonClick,
                         onFollowClick = onSuggestedFollowClick,
                         onHideClick = onSuggestedHideClick,
-                        onRetryClick = onSuggestedRetryClick,
+                        onMoreClick = { hideSuggestion = it },
                         onCollapse = onSuggestedCollapse,
                     )
+                }
+
+                else -> {
+                    item(key = "suggested") {
+                        SuggestedPeopleRow(
+                            title = suggestedTitle,
+                            state = suggestedState,
+                            headerPadding = sectionPadding,
+                            contentPadding = sectionPadding,
+                            onPersonClick = onPersonClick,
+                            onFollowClick = onSuggestedFollowClick,
+                            onHideClick = onSuggestedHideClick,
+                            onCollapse = onSuggestedCollapse,
+                        )
+                    }
                 }
             }
         }
     }
+
+    PersonContextSheet(
+        person = contextPerson,
+        subtitle = contextPerson?.roleName().orEmpty(),
+        actionText = stringResource(R.string.button_text_unfollow),
+        actionIconRes = R.drawable.ic_person_remove,
+        onActionClick = { onFollowClick(it, false) },
+        onDismiss = { contextPerson = null },
+    )
+
+    HidePersonSheet(
+        suggestion = hideSuggestion,
+        onHideClick = { onSuggestedHideClick(it, true) },
+        onDismiss = { hideSuggestion = null },
+    )
 }
 
 @Composable
@@ -228,7 +290,7 @@ private fun TitleBar(modifier: Modifier = Modifier) {
         verticalAlignment = CenterVertically,
         horizontalArrangement = spacedBy(12.dp),
         modifier = modifier
-            .height(TraktTheme.size.titleBarHeight)
+            .heightIn(min = TraktTheme.size.titleBarHeight)
             .graphicsLayer {
                 translationX = -2.dp.toPx()
             },
@@ -240,27 +302,18 @@ private fun TitleBar(modifier: Modifier = Modifier) {
         )
         TraktHeader(
             title = stringResource(R.string.list_title_cast_crew),
+            subtitle = stringResource(R.string.list_placeholder_cast_crew_following),
+            maxSubtitleLines = 2,
         )
     }
 }
 
 @Composable
-private fun Section(
-    title: String,
-    headerPadding: PaddingValues,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    Column(
-        verticalArrangement = spacedBy(TraktTheme.spacing.mainRowHeaderSpace),
-        modifier = modifier,
-    ) {
-        TraktHeader(
-            title = title,
-            modifier = Modifier.padding(headerPadding),
-        )
-        content()
-    }
+private fun FollowingHeader(modifier: Modifier = Modifier) {
+    TraktHeader(
+        title = stringResource(R.string.button_text_following),
+        modifier = modifier.padding(bottom = TraktTheme.spacing.mainRowHeaderSpace),
+    )
 }
 
 @Composable
@@ -271,24 +324,42 @@ private fun FollowingGridRow(
     modifier: Modifier = Modifier,
     onPersonClick: (Person) -> Unit,
     onFollowClick: (Person, Boolean) -> Unit,
+    onMoreClick: (Person) -> Unit,
 ) {
-    Row(
-        horizontalArrangement = spacedBy(TraktTheme.spacing.mainGridHorizontalSpace),
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        people.forEach { item ->
-            PersonFollowCard(
-                person = item.person,
-                subtitle = item.person.roleName(),
-                followed = item.id in state.followedIds,
-                onClick = { onPersonClick(item.person) },
-                onFollowClick = { onFollowClick(item.person, it) },
-                modifier = Modifier.weight(1F),
-            )
-        }
-        repeat(columns - people.size) {
-            Spacer(modifier = Modifier.weight(1F))
-        }
+    PeopleGridRow(
+        items = people,
+        columns = columns,
+        modifier = modifier,
+    ) { item, itemModifier ->
+        val followed = item.id in state.followedIds
+        val followLoading = item.id in state.followPendingIds
+
+        PersonFollowCard(
+            person = item.person,
+            subtitle = item.person.roleName(),
+            followed = followed,
+            followLoading = followLoading,
+            onClick = { onPersonClick(item.person) },
+            onFollowClick = when {
+                followed -> {
+                    null
+                }
+
+                else -> {
+                    { onFollowClick(item.person, it) }
+                }
+            },
+            onMoreClick = when {
+                followed && !followLoading -> {
+                    { onMoreClick(item.person) }
+                }
+
+                else -> {
+                    null
+                }
+            },
+            modifier = itemModifier,
+        )
     }
 }
 
@@ -299,6 +370,7 @@ private fun Preview() {
         CastCrewContent(
             state = FollowedPeopleState(
                 enabled = true,
+                followedIds = persistentSetOf(PreviewData.person1.ids.trakt),
                 people = persistentListOf(
                     FollowedPersonItem(person = PreviewData.person1, nextTitle = null),
                     FollowedPersonItem(person = PreviewData.person2, nextTitle = null),
@@ -306,6 +378,55 @@ private fun Preview() {
                 loading = Done,
             ),
             suggestedState = SuggestedPeopleState(),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewFollowingNobody() {
+    TraktThemePreview {
+        CastCrewContent(
+            state = FollowedPeopleState(
+                enabled = true,
+                loading = Done,
+            ),
+            suggestedState = SuggestedPeopleState(
+                enabled = true,
+                suggested = SuggestedPeople(
+                    source = SuggestedPeople.Source.Taste,
+                    people = persistentListOf(
+                        Suggestion(person = PreviewData.person1, role = Role.Acting, watchedCount = 7),
+                        Suggestion(person = PreviewData.person2, role = Role.Directing, watchedCount = 1),
+                    ),
+                ),
+                loading = Done,
+            ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewLoadingSuggestions() {
+    TraktThemePreview {
+        CastCrewContent(
+            state = FollowedPeopleState(enabled = true),
+            suggestedState = SuggestedPeopleState(enabled = true),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewLoadingFollowing() {
+    TraktThemePreview {
+        CastCrewContent(
+            state = FollowedPeopleState(
+                enabled = true,
+                followedCountBefore = 4,
+            ),
+            suggestedState = SuggestedPeopleState(enabled = true),
         )
     }
 }
