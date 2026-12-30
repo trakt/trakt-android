@@ -60,6 +60,10 @@ internal enum class CollapsingKey(
 
     ListsSmartTemplates("key_lists_smart_templates"),
 
+    // Cast & Crew Screen
+    ProfileCastCrew("key_profile_cast_crew"),
+    CastCrewSuggested("key_cast_crew_suggested"),
+
     // Movie Details Screen
     MovieWhereToWatch("key_movie_where_to_watch"),
     MovieSentiment("key_movie_sentiment"),
