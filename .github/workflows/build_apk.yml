@@ -24,12 +24,6 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3'
-          bundler-cache: true
-
       - name: Prepare build secrets
         env:
           TRAKT_API_KEY: ${{ secrets.TRAKT_API_KEY }}
@@ -55,16 +49,27 @@ jobs:
           KEYSTORE_KEY_PASSWORD=$KEYSTORE_KEY_PASSWORD
           EOF
 
-      - name: Build APK
-        run: bundle exec fastlane build_apk
+      - name: Generate API client
+        run: ./gradlew openApiGenerate -q
 
-      - name: Upload APK
+      - name: Build phone and watch APKs
+        run: ./gradlew :app:assembleInternalRelease :wear:assembleInternalRelease --parallel
+
+      - name: Encrypt APKs
+        run: |
+          mkdir out
+          cp app/build/outputs/apk/internal/release/*.apk out/
+          cp wear/build/outputs/apk/internal/release/*.apk out/
+          tar -cf apks.tar -C out .
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in apks.tar -out apks.enc .github/test-build-cert.pem
+
+      - name: Upload encrypted APKs
         uses: actions/upload-artifact@v4
         with:
-          name: trakt-github-arm64-${{ github.sha }}
-          path: app/build/outputs/apk/internal/release/*.apk
+          name: wear-test-build
+          path: apks.enc
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
 
       - name: Clean up secrets
         if: always()
