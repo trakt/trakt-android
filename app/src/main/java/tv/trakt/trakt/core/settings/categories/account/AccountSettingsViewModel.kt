@@ -2,6 +2,7 @@ package tv.trakt.trakt.core.settings.categories.account
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,23 +16,30 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.auth.session.SessionManager
+import tv.trakt.trakt.common.core.user.usecases.LoadUserProfileUseCase
 import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.StringResource
+import tv.trakt.trakt.common.helpers.extensions.getHttpCode
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.core.settings.data.observeSettingsProfile
+import tv.trakt.trakt.core.settings.model.EmailUpdateResult
 import tv.trakt.trakt.core.settings.usecases.UpdateUserSettingsUseCase
 import tv.trakt.trakt.core.user.usecases.LogoutUserUseCase
 import tv.trakt.trakt.resources.R
+
+private const val HTTP_ERROR_BAD_REQUEST = 400
+private const val HTTP_ERROR_RATE_LIMITED = 420
 
 @Suppress("UNCHECKED_CAST")
 internal class AccountSettingsViewModel(
     private val sessionManager: SessionManager,
     private val updateSettingsUseCase: UpdateUserSettingsUseCase,
+    private val loadProfileUseCase: LoadUserProfileUseCase,
     private val logoutUseCase: LogoutUserUseCase,
     private val analytics: Analytics,
 ) : ViewModel() {
@@ -40,6 +48,8 @@ internal class AccountSettingsViewModel(
     private val userState = MutableStateFlow(initialState.user)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val logoutLoadingState = MutableStateFlow(initialState.logoutLoading)
+
+    private var refreshJob: Job? = null
 
     init {
         loadUser()
@@ -57,6 +67,21 @@ internal class AccountSettingsViewModel(
             .launchIn(viewModelScope)
     }
 
+    fun refreshUser() {
+        if (loadingState.value.isLoading || logoutLoadingState.value.isLoading) return
+
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            try {
+                loadProfileUseCase.loadUserProfile()
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.w(error, "Unable to refresh user profile")
+                }
+            }
+        }
+    }
+
     fun updateUserDisplayName(displayName: String?) {
         updateSettings {
             updateSettingsUseCase.updateDisplayName(displayName)
@@ -64,6 +89,7 @@ internal class AccountSettingsViewModel(
     }
 
     fun updateUsername(username: String) {
+        refreshJob?.cancel()
         viewModelScope.launch {
             try {
                 loadingState.update { Loading }
@@ -74,6 +100,27 @@ internal class AccountSettingsViewModel(
                     Timber.w(error, "Unable to update username")
                 }
                 info.emit(DynamicStringResource(R.string.error_text_username))
+            } finally {
+                loadingState.update { Done }
+            }
+        }
+    }
+
+    fun updateUserEmail(email: String) {
+        refreshJob?.cancel()
+        viewModelScope.launch {
+            try {
+                loadingState.update { Loading }
+                val result = updateSettingsUseCase.updateEmail(email)
+                analytics.logSettings("email")
+                result.toMessage()?.let {
+                    info.emit(DynamicStringResource(it))
+                }
+            } catch (error: Exception) {
+                error.rethrowCancellation {
+                    Timber.w(error, "Unable to update email")
+                }
+                info.emit(DynamicStringResource(error.toEmailErrorMessage()))
             } finally {
                 loadingState.update { Done }
             }
@@ -109,6 +156,7 @@ internal class AccountSettingsViewModel(
     }
 
     fun logout() {
+        refreshJob?.cancel()
         viewModelScope.launch {
             try {
                 logoutLoadingState.update { Loading }
@@ -126,7 +174,24 @@ internal class AccountSettingsViewModel(
         }
     }
 
+    private fun EmailUpdateResult.toMessage(): Int? {
+        return when (this) {
+            EmailUpdateResult.Updated -> null
+            EmailUpdateResult.PendingApproval -> R.string.text_info_email_check_inbox
+            EmailUpdateResult.Unverified -> R.string.text_info_email_unverified
+        }
+    }
+
+    private fun Exception.toEmailErrorMessage(): Int {
+        return when (getHttpCode()) {
+            HTTP_ERROR_BAD_REQUEST -> R.string.error_text_email
+            HTTP_ERROR_RATE_LIMITED -> R.string.error_text_email_rate_limited
+            else -> R.string.error_text_failed_update
+        }
+    }
+
     private fun updateSettings(update: suspend () -> Unit) {
+        refreshJob?.cancel()
         viewModelScope.launch {
             try {
                 loadingState.update { Loading }

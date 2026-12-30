@@ -3,7 +3,7 @@
 package tv.trakt.trakt.core.settings.categories.account
 
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SnackbarDuration.Short
+import androidx.compose.material3.SnackbarDuration.Long
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -15,7 +15,10 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType.Companion.Confirm
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle.Event.ON_RESUME
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import tv.trakt.trakt.LocalSnackbarState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
@@ -59,15 +62,20 @@ internal fun AccountSettingsScreen(
             haptic.performHapticFeedback(Confirm)
             snackbar.showSnackbar(
                 message = info.get(context),
-                duration = Short,
+                duration = Long,
             )
         }
+    }
+
+    LifecycleEventEffect(ON_RESUME) {
+        viewModel.refreshUser()
     }
 
     AccountSettingsContent(
         state = state,
         onSetDisplayName = viewModel::updateUserDisplayName,
         onSetUsername = viewModel::updateUsername,
+        onSetEmail = viewModel::updateUserEmail,
         onSetLocation = viewModel::updateUserLocation,
         onSetAbout = viewModel::updateUserAbout,
         onEnablePrivateAccount = viewModel::enablePrivateAccount,
@@ -99,6 +107,7 @@ private fun AccountSettingsContent(
     modifier: Modifier = Modifier,
     onSetDisplayName: (String?) -> Unit = { },
     onSetUsername: (String) -> Unit = { },
+    onSetEmail: (String) -> Unit = { },
     onSetLocation: (String?) -> Unit = { },
     onSetAbout: (String?) -> Unit = { },
     onEnablePrivateAccount: (Boolean) -> Unit = { },
@@ -108,6 +117,7 @@ private fun AccountSettingsContent(
 ) {
     var displayNameSheet by remember { mutableStateOf<String?>(null) }
     var usernameSheet by remember { mutableStateOf<String?>(null) }
+    var emailSheet by remember { mutableStateOf<String?>(null) }
     var locationSheet by remember { mutableStateOf<String?>(null) }
     var aboutSheet by remember { mutableStateOf<String?>(null) }
 
@@ -153,7 +163,10 @@ private fun AccountSettingsContent(
                 SettingsValueField(
                     text = stringResource(R.string.text_display_email),
                     value = state.user?.email,
-                    enabled = false,
+                    enabled = enabled,
+                    onClick = {
+                        emailSheet = state.user?.email.orEmpty()
+                    },
                 )
             }
 
@@ -251,6 +264,23 @@ private fun AccountSettingsContent(
         },
         onDismiss = {
             usernameSheet = null
+        },
+    )
+
+    SingleInputSheet(
+        active = emailSheet != null,
+        title = stringResource(R.string.text_display_email),
+        description = stringResource(R.string.input_prompt_email),
+        initialInput = emailSheet,
+        type = KeyboardType.Email,
+        onApply = {
+            val email = it?.trim()
+            if (!email.isNullOrBlank() && !email.equals(emailSheet, ignoreCase = true)) {
+                onSetEmail(email)
+            }
+        },
+        onDismiss = {
+            emailSheet = null
         },
     )
 

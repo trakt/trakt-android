@@ -1,10 +1,13 @@
 package tv.trakt.trakt.core.settings.usecases
 
+import timber.log.Timber
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.data.remote.UserRemoteSource
+import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.MediaGenre
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.core.settings.model.EmailUpdateResult
 
 internal class UpdateUserSettingsUseCase(
     private val remoteSource: UserRemoteSource,
@@ -28,6 +31,24 @@ internal class UpdateUserSettingsUseCase(
         remoteSource.updateProfileUsername(username)
         remoteSource.getProfile().let {
             sessionManager.saveProfile(it)
+        }
+    }
+
+    suspend fun updateEmail(email: String): EmailUpdateResult {
+        remoteSource.updateProfileEmail(email)
+
+        return try {
+            val profile = remoteSource.getProfile()
+            sessionManager.saveProfile(profile)
+            when {
+                profile.email.equals(email, ignoreCase = true) -> EmailUpdateResult.Updated
+                else -> EmailUpdateResult.PendingApproval
+            }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.w(error, "Unable to refresh profile after email update")
+            }
+            EmailUpdateResult.Unverified
         }
     }
 

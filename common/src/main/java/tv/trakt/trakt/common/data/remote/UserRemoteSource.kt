@@ -140,6 +140,11 @@ class UserRemoteSource(
         cacheMarkerProvider.invalidate()
     }
 
+    suspend fun updateProfileEmail(email: String) {
+        v3UserApi.putEmail(email)
+        cacheMarkerProvider.invalidate()
+    }
+
     suspend fun updateProfileAbout(about: String?) {
         usersApi.putUsersSaveSettings(
             putUsersSaveSettingsRequest = PutUsersSaveSettingsRequest(
