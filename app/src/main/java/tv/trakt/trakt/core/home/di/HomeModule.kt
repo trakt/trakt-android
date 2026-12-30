@@ -166,6 +166,7 @@ internal val homeModule = module {
             hideRecommendedShowUseCase = get(),
             hideRecommendedMovieUseCase = get(),
             appLifecycleProvider = get(),
+            dataChanges = get(),
             analytics = get(),
         )
     }

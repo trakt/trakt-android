@@ -46,6 +46,7 @@ internal val peopleFollowModule = module {
             getFollowedPeopleUseCase = get(),
             observeEnabledUseCase = get(),
             appLifecycleProvider = get(),
+            dataChanges = get(),
             followPersonUseCase = get(),
             collapsingManager = get(),
         )

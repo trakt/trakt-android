@@ -6,12 +6,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -20,6 +22,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
+import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
+import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
@@ -56,7 +60,9 @@ import tv.trakt.trakt.core.people.follow.usecases.GetSuggestedPeopleUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
 import tv.trakt.trakt.helpers.collapsing.model.CollapsingKey
+import kotlin.time.Duration.Companion.milliseconds
 
+@OptIn(FlowPreview::class)
 internal class HomeRecommendedViewModel(
     collapsingManager: CollapsingManager,
     private val filterManager: GlobalFilterManager,
@@ -71,6 +77,7 @@ internal class HomeRecommendedViewModel(
     private val hideRecommendedShowUseCase: HideRecommendedShowUseCase,
     private val hideRecommendedMovieUseCase: HideRecommendedMovieUseCase,
     private val appLifecycleProvider: AppLifecycleProvider,
+    private val dataChanges: DataChanges,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val initialState = HomeRecommendedState()
@@ -102,6 +109,7 @@ internal class HomeRecommendedViewModel(
         observeMode()
         observeRecommendedMode()
         observeFollowedOutdated()
+        observeSuggestedPeople()
         observeForeground()
     }
 
@@ -136,6 +144,19 @@ internal class HomeRecommendedViewModel(
     private fun observeFollowedOutdated() {
         recommendedFollowPeopleUseCase.observeOutdated()
             .onEach { loadData(ignoreErrors = true) }
+            .launchIn(viewModelScope)
+    }
+
+    private fun observeSuggestedPeople() {
+        dataChanges.observe(Kind.SuggestedPeople)
+            .debounce(200.milliseconds)
+            .onEach {
+                followCardPeopleJob?.cancel()
+                suggestedPeopleState.update { null }
+                if (hasFollowCardState.value) {
+                    loadFollowCardPeople()
+                }
+            }
             .launchIn(viewModelScope)
     }
 

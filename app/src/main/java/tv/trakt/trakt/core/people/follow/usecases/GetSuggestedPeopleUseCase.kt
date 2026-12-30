@@ -5,6 +5,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import tv.trakt.trakt.common.analytics.Analytics
+import tv.trakt.trakt.common.core.sync.changes.ChangeOrigin
+import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
+import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.data.local.FollowedPeopleLocalSource
 import tv.trakt.trakt.common.data.remote.PeopleFollowRemoteSource
 import tv.trakt.trakt.common.model.TraktId
@@ -14,6 +17,7 @@ internal class GetSuggestedPeopleUseCase(
     private val remoteSource: PeopleFollowRemoteSource,
     private val localSource: FollowedPeopleLocalSource,
     private val analytics: Analytics,
+    private val dataChanges: DataChanges,
 ) {
     private val mutex = Mutex()
 
@@ -32,6 +36,7 @@ internal class GetSuggestedPeopleUseCase(
         personId: TraktId,
         hidden: Boolean,
         source: String,
+        origin: ChangeOrigin,
     ) {
         val session = localSource.session
         withContext(NonCancellable) {
@@ -42,6 +47,7 @@ internal class GetSuggestedPeopleUseCase(
                     else -> remoteSource.unhideSuggestedPerson(personId)
                 }
             }
+            dataChanges.notify(Kind.SuggestedPeople, origin = origin)
             analytics.logHidePerson(
                 action = if (hidden) "hide" else "undo",
                 source = source,
