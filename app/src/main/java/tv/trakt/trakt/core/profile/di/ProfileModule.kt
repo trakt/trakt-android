@@ -165,6 +165,7 @@ internal val profileModule = module {
             localUserLists = get(),
             localUserLikedLists = get(),
             localUserFavorites = get(),
+            localFollowedPeople = get(),
             localUserLibrary = get(),
             localUserReactions = get(),
             localUserMediaReactions = get(),

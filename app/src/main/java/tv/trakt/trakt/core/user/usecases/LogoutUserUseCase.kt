@@ -13,6 +13,7 @@ import tv.trakt.trakt.common.auth.TokenProvider
 import tv.trakt.trakt.common.auth.session.SessionManager
 import tv.trakt.trakt.common.auth.work.RevokeTokenWorker
 import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
+import tv.trakt.trakt.common.data.local.FollowedPeopleLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpcomingLocalSource
 import tv.trakt.trakt.common.data.local.HomeWatchlistLocalSource
@@ -84,6 +85,7 @@ internal class LogoutUserUseCase(
     private val localUserWatchlist: UserWatchlistLocalSource,
     private val localUserWatchlistMin: UserWatchlistMinimalLocalSource,
     private val localUserFavorites: UserFavoritesLocalSource,
+    private val localFollowedPeople: FollowedPeopleLocalSource,
     private val localUserLibrary: UserLibraryLocalSource,
     private val localUserRatings: UserRatingsLocalSource,
     private val localUserLists: UserListsLocalSource,
@@ -141,6 +143,7 @@ internal class LogoutUserUseCase(
         localUserLists.clear()
         localUserLikedLists.clear()
         localUserFavorites.clear()
+        localFollowedPeople.clear()
         localUserLibrary.clear()
         localUserReactions.clear()
         localUserMediaReactions.clear()

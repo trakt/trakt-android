@@ -71,6 +71,7 @@ import tv.trakt.trakt.core.notifications.TraktNotificationChannelGroup.Social
 import tv.trakt.trakt.core.notifications.di.notificationsModule
 import tv.trakt.trakt.core.offline.di.offlineModule
 import tv.trakt.trakt.core.people.di.peopleModule
+import tv.trakt.trakt.core.people.follow.di.peopleFollowModule
 import tv.trakt.trakt.core.profile.di.profileDataModule
 import tv.trakt.trakt.core.profile.di.profileModule
 import tv.trakt.trakt.core.ratings.di.ratingsDataModule
@@ -181,6 +182,7 @@ internal class TraktApplication : Application() {
                 remoteSourcesModule,
                 localSourcesModule,
                 peopleModule,
+                peopleFollowModule,
                 personDetailsModule,
                 searchModule,
                 streamingsDataModule,
