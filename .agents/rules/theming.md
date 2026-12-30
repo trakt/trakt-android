@@ -94,6 +94,20 @@ When content is hosted in a sheet, check every container colour against `dialogC
 
 Example: `core/lists/features/details/info/ListInfoView.kt`.
 
+### Pinned search bar over a list
+
+When a list scrolls under a pinned rounded search bar, items must disappear behind the bar. If the
+list starts below the bar, items get cut off in a straight line next to its rounded corners.
+
+- Use a `Box`: list first, `InputField` last, so the bar draws on top.
+- Clip the list at the middle of the bar: `Modifier.padding(top = barHeight / 2)` on the list, and
+  `barHeight / 2` plus the gap as its top `contentPadding`.
+- Give the bar an opaque `containerColor` that matches the background (`dialogContainer` in a
+  sheet). The `InputField` default is translucent, so items show through it.
+- Keep item content within the bar's width, or it stays visible at the sides.
+
+Examples: `core/comments/ui/richtext/MentionPickerView.kt`, `core/klipy/GifPickerView.kt`.
+
 ## Theme switching
 
 - Light/dark palette picked at app root in `MainActivity` (`DarkColors` / `LightColors`).
@@ -229,6 +243,7 @@ spacing — use tokens, don't hard-code `64.dp`.
 - [ ] New previews use `@PreviewTraktLightDark` + `TraktThemePreview { }`
 - [ ] Animations honour reduced-motion
 - [ ] Sheet content: panels, cards and skeletons use sheet tokens, not `panelCardContainer`
+- [ ] Lists under a pinned search bar scroll behind it, with an opaque bar
 
 Lint covers the rest: the preview theme wrapper (`PreviewThemeWrapper`), overscroll, content
 descriptions and banned image libraries. `InlineTextStyle` is switched off for now, so check

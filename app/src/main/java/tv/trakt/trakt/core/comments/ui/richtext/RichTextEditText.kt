@@ -12,7 +12,9 @@ import android.text.style.BulletSpan
 import android.text.style.QuoteSpan
 import android.text.style.StyleSpan
 import android.view.Gravity
+import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.widget.AppCompatEditText
+import androidx.core.content.getSystemService
 import tv.trakt.trakt.core.comments.model.CommentMention
 import tv.trakt.trakt.core.comments.ui.richtext.RichBlockType.Bullet
 import tv.trakt.trakt.core.comments.ui.richtext.RichBlockType.Paragraph
@@ -58,6 +60,7 @@ internal class RichTextEditText(
     private var blockTypes: List<RichBlockType> = listOf(Paragraph)
     private var pendingStyle: RichStyle? = null
     private var pendingAt = -1
+    private var isKeyboardPending = false
 
     var decorations: RichTextDecorations? = null
     var onSnapshot: (RichTextSnapshot) -> Unit = {}
@@ -205,8 +208,14 @@ internal class RichTextEditText(
 
         pendingStyle = null
         setSelection(start + inserted.length)
-        requestFocus()
+        focusWithKeyboard()
         publish()
+    }
+
+    fun focusWithKeyboard() {
+        requestFocus()
+        isKeyboardPending = !hasWindowFocus()
+        if (!isKeyboardPending) showKeyboard()
     }
 
     fun removeMention() {
@@ -249,6 +258,14 @@ internal class RichTextEditText(
         publish()
     }
 
+    // The keyboard cannot open while another window, such as a sheet, still holds the focus.
+    override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
+        super.onWindowFocusChanged(hasWindowFocus)
+        if (!hasWindowFocus || !isKeyboardPending) return
+        isKeyboardPending = false
+        post { showKeyboard() }
+    }
+
     // TextView scrolls to the cursor before the parent shrinks it, so the cursor ends up hidden
     // once the sheet reaches its max height. Re-scroll after every resize.
     override fun onSizeChanged(
@@ -265,6 +282,10 @@ internal class RichTextEditText(
     override fun onTextContextMenuItem(id: Int): Boolean {
         val plainId = if (id == android.R.id.paste) android.R.id.pasteAsPlainText else id
         return super.onTextContextMenuItem(plainId)
+    }
+
+    private fun showKeyboard() {
+        context.getSystemService<InputMethodManager>()?.showSoftInput(this, 0)
     }
 
     private fun applyEdit(

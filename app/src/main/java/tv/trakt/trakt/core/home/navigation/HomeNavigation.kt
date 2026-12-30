@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.helpers.extensions.popUpToTop
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.core.billing.model.VipUpsellSource
@@ -27,6 +28,7 @@ internal fun NavGraphBuilder.homeScreen(
     onNavigateToAllPersonal: () -> Unit,
     onNavigateToTodayOverview: () -> Unit,
     onNavigateToAllRecommended: () -> Unit,
+    onNavigateToPerson: (Person) -> Unit,
     onNavigateToVip: (VipUpsellSource) -> Unit,
     onNavigateToCalendar: (CalendarView) -> Unit,
     onNavigateToToday: (groupKey: String) -> Unit,
@@ -46,6 +48,7 @@ internal fun NavGraphBuilder.homeScreen(
             onNavigateToAllPersonal = onNavigateToAllPersonal,
             onNavigateToTodayOverview = onNavigateToTodayOverview,
             onNavigateToAllRecommended = onNavigateToAllRecommended,
+            onNavigateToPerson = onNavigateToPerson,
             onNavigateToVip = onNavigateToVip,
             onNavigateToCalendar = onNavigateToCalendar,
             onNavigateToToday = onNavigateToToday,

@@ -57,7 +57,7 @@ internal class RichTextEditorState {
     }
 
     fun focus() {
-        view?.requestFocus()
+        view?.focusWithKeyboard()
     }
 
     internal fun attach(editText: RichTextEditText) {

@@ -9,6 +9,8 @@ import tv.trakt.trakt.common.core.sync.changes.DataChanges
 import tv.trakt.trakt.common.core.sync.model.ProgressItem
 import tv.trakt.trakt.common.data.local.UserProgressLocalSource
 import tv.trakt.trakt.common.data.remote.UserRemoteSource
+import tv.trakt.trakt.common.data.remote.WATCHED_MOVIES_LIMIT
+import tv.trakt.trakt.common.helpers.extensions.orTraktUnknownDate
 import tv.trakt.trakt.common.helpers.extensions.toInstant
 import tv.trakt.trakt.common.model.Ids
 import tv.trakt.trakt.common.model.MovieProgress
@@ -48,7 +50,7 @@ class LoadUserProgressUseCase(
         var page = 1
 
         while (true) {
-            val pageResponse = remoteSource.getWatchedMovies(Pagination(page = page, limit = 1000))
+            val pageResponse = remoteSource.getWatchedMovies(Pagination(page = page, limit = WATCHED_MOVIES_LIMIT))
             if (pageResponse.isEmpty()) {
                 break
             }
@@ -57,23 +59,20 @@ class LoadUserProgressUseCase(
         }
 
         val response = progress
-            .map { (movieId, plays) ->
+            .mapNotNull { [movieId, plays] ->
                 val allPlays = plays
-                    .filter {
-                        // Filter out invalid dates like "0000-00-00T00:00:00Z"
-                        // (leftovers from older bugged Trakt users)
-                        !it.startsWith("0000")
-                    }
+                    .map { it.orTraktUnknownDate().toInstant() }
+                val lastWatchedAt = allPlays.maxOrNull() ?: return@mapNotNull null
 
                 ProgressItem.MovieItem(
-                    plays = allPlays.map { it.toInstant() }.toImmutableList(),
+                    plays = allPlays.toImmutableList(),
                     movie = MovieProgress(
                         Ids(
                             trakt = movieId.toInt().toTraktId(),
                             slug = "".toSlugId(),
                         ),
                     ),
-                    lastWatchedAt = allPlays.maxOf { it.toInstant() },
+                    lastWatchedAt = lastWatchedAt,
                 )
             }
 
@@ -102,21 +101,26 @@ class LoadUserProgressUseCase(
         }
 
         val response = progress
-            .map { entry ->
+            .mapNotNull { entry ->
                 val showId = entry.key.toInt().toTraktId()
-                val seasons = entry.value.map { seasonKey ->
-                    val (seasonId, seasonNumber) = seasonKey.key.split("|")
+                val seasons = entry.value.mapNotNull { seasonKey ->
+                    val [seasonId, seasonNumber] = seasonKey.key.split("|")
 
-                    val episodes = seasonKey.value.map { episodeKey ->
+                    val episodes = seasonKey.value.mapNotNull { episodeKey ->
                         val episodePlays = episodeKey.value
+                            .map { it.orTraktUnknownDate().toInstant() }
+                        val lastWatchedAt = episodePlays.maxOrNull() ?: return@mapNotNull null
+
                         ProgressItem.ShowItem.Episode(
                             id = episodeKey.key.toInt().toTraktId(),
-                            plays = episodeKey.value.map { it.toInstant() }.toImmutableList(),
-                            playsDistinct = if (episodePlays.isEmpty()) 0 else 1,
+                            plays = episodePlays.toImmutableList(),
+                            playsDistinct = 1,
                             special = seasonNumber == "0",
-                            lastWatchedAt = episodePlays.maxOf { it.toInstant() },
+                            lastWatchedAt = lastWatchedAt,
                         )
                     }
+
+                    if (episodes.isEmpty()) return@mapNotNull null
 
                     ProgressItem.ShowItem.Season(
                         id = seasonId.toInt().toTraktId(),
@@ -124,6 +128,8 @@ class LoadUserProgressUseCase(
                         episodes = episodes.toImmutableList(),
                     )
                 }
+
+                if (seasons.isEmpty()) return@mapNotNull null
 
                 ProgressItem.ShowItem(
                     showId = showId,

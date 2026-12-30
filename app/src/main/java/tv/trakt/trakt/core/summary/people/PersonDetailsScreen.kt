@@ -4,6 +4,8 @@ package tv.trakt.trakt.core.summary.people
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -51,17 +53,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.serialization.json.Json
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
+import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
 import tv.trakt.trakt.common.helpers.extensions.capitalize
 import tv.trakt.trakt.common.helpers.extensions.mediumDateFormat
 import tv.trakt.trakt.common.helpers.extensions.nowLocalDay
@@ -84,6 +87,9 @@ import tv.trakt.trakt.core.applinks.rememberAppLinkUriHandler
 import tv.trakt.trakt.core.filters.GlobalFiltersSheet
 import tv.trakt.trakt.core.filters.navigation.GlobalFiltersOptions
 import tv.trakt.trakt.core.movies.ui.context.sheet.MovieContextSheet
+import tv.trakt.trakt.core.people.follow.ui.FollowPersonMessages
+import tv.trakt.trakt.core.people.follow.ui.FollowPersonTag
+import tv.trakt.trakt.core.people.follow.ui.FollowPersonTagSkeleton
 import tv.trakt.trakt.core.share.model.toShareTarget
 import tv.trakt.trakt.core.share.panel.LocalOpenShare
 import tv.trakt.trakt.core.shows.ui.context.sheet.ShowContextSheet
@@ -95,13 +101,20 @@ import tv.trakt.trakt.core.summary.awards.ui.PersonAwardsTimelineView
 import tv.trakt.trakt.core.summary.awards.ui.awardsBadgeTitle
 import tv.trakt.trakt.core.summary.awards.ui.personAwardsBadgeLabel
 import tv.trakt.trakt.core.summary.people.all.AllPersonCreditsDestination
+import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesSheet
+import tv.trakt.trakt.core.summary.people.episodes.PersonEpisodesTarget
+import tv.trakt.trakt.core.summary.people.helpers.showEpisodesCount
 import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
 import tv.trakt.trakt.core.summary.people.ui.HistoryCreditsList
 import tv.trakt.trakt.core.summary.people.ui.MoviesCreditsList
+import tv.trakt.trakt.core.summary.people.ui.PersonDetailsErrorView
+import tv.trakt.trakt.core.summary.people.ui.PersonDetailsSkeleton
+import tv.trakt.trakt.core.summary.people.ui.PersonOverviewSkeleton
 import tv.trakt.trakt.core.summary.people.ui.ShowsCreditsList
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.header.PersonDetailsHeader
+import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.mediacards.skeletons.VerticalMediaSkeletonCard
@@ -109,6 +122,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import java.util.Locale
 
 private val FactsLineSpacing = 16.dp
+internal const val OVERVIEW_COLLAPSED_LINES = 6
 private val FactIconSize = 14.dp
 
 @Composable
@@ -126,6 +140,7 @@ internal fun PersonDetailsScreen(
     val awardsState by awardsViewModel.state.collectAsStateWithLifecycle()
 
     var contextShowSheet by remember { mutableStateOf<Show?>(null) }
+    var episodesTarget by remember { mutableStateOf<PersonEpisodesTarget?>(null) }
     var contextMovieSheet by remember { mutableStateOf<Movie?>(null) }
     var filtersSheet by remember { mutableStateOf(false) }
     var awardsSheet by remember { mutableStateOf(false) }
@@ -150,10 +165,13 @@ internal fun PersonDetailsScreen(
         }
     }
 
+    FollowPersonMessages(viewModel.followMessages)
+
     PersonDetailsContent(
         state = state,
         awardsState = awardsState,
         modifier = modifier,
+        onFollowClick = viewModel::setFollowed,
         onAwardsClick = { source ->
             awardsViewModel.onOpen(source)
             awardsSheet = true
@@ -178,6 +196,17 @@ internal fun PersonDetailsScreen(
         },
         onShowLongClick = {
             contextShowSheet = it
+        },
+        onShowEpisodesClick = { show, position ->
+            state.personDetails?.let {
+                episodesTarget = PersonEpisodesTarget(
+                    personId = it.ids.trakt,
+                    show = show,
+                    position = position,
+                    episodesCount = state.personShowCredits?.get(position)
+                        ?.showEpisodesCount(show.ids.trakt),
+                )
+            }
         },
         onMovieLongClick = {
             contextMovieSheet = it
@@ -207,9 +236,24 @@ internal fun PersonDetailsScreen(
         onListClick = onNavigateToList,
         shareSource = "credits-menu",
         show = contextShowSheet,
+        onListEpisodesClick = { show ->
+            state.personDetails?.let {
+                episodesTarget = PersonEpisodesTarget(
+                    personId = it.ids.trakt,
+                    show = show,
+                    episodesCount = state.personShowCredits?.values?.flatten()
+                        ?.showEpisodesCount(show.ids.trakt),
+                )
+            }
+        },
         onDismiss = {
             contextShowSheet = null
         },
+    )
+
+    PersonEpisodesSheet(
+        target = episodesTarget,
+        onDismiss = { episodesTarget = null },
     )
 
     MovieContextSheet(
@@ -257,6 +301,7 @@ internal fun PersonDetailsContent(
     onAwardMediaClick: ((AwardMedia) -> Unit)? = null,
     onShowClick: ((Show) -> Unit)? = null,
     onShowLongClick: ((Show) -> Unit)? = null,
+    onShowEpisodesClick: ((Show, String?) -> Unit)? = null,
     onMovieClick: ((Movie) -> Unit)? = null,
     onMovieLongClick: ((Movie) -> Unit)? = null,
     onShowLinkClick: ((SlugId) -> Unit)? = null,
@@ -266,6 +311,7 @@ internal fun PersonDetailsContent(
     onEpisodeCountReveal: (() -> Unit)? = null,
     onFiltersClick: (() -> Unit)? = null,
     onMoreClick: ((PersonCreditsSection, String?) -> Unit)? = null,
+    onFollowClick: (followed: Boolean) -> Unit = {},
 ) {
     val openShare = LocalOpenShare.current
 
@@ -296,6 +342,26 @@ internal fun PersonDetailsContent(
             color = TraktTheme.colors.backgroundPrimary,
         )
 
+        if (state.personDetails == null) {
+            when {
+                state.error != null -> {
+                    PersonDetailsErrorView(
+                        error = state.error,
+                        onBackClick = onBackClick ?: {},
+                        modifier = Modifier.padding(contentPadding),
+                    )
+                }
+
+                state.loadingDetails.isLoading -> {
+                    PersonDetailsSkeleton(
+                        onBackClick = onBackClick ?: {},
+                        sectionPadding = sectionPadding,
+                        contentPadding = contentPadding,
+                    )
+                }
+            }
+        }
+
         state.personDetails?.let { person ->
             LazyColumn(
                 state = listState,
@@ -307,7 +373,7 @@ internal fun PersonDetailsContent(
                 item {
                     PersonDetailsHeader(
                         person = person,
-                        loading = state.loadingDetails.isLoading,
+                        loading = state.loadingDetails.isLoading && person.ids.imdb == null,
                         onShareClick = {
                             openShare(person.toShareTarget(source = "person"))
                         },
@@ -321,6 +387,24 @@ internal fun PersonDetailsContent(
                             }
                         },
                         onBackClick = onBackClick ?: {},
+                        followContent = when {
+                            state.followEnabled -> {
+                                @Composable {
+                                    if (state.isFollowSkeletonVisible) {
+                                        FollowPersonTagSkeleton(followed = state.isFollowed)
+                                    } else if (person.followable == true) {
+                                        FollowPersonTag(
+                                            followed = state.isFollowed,
+                                            loading = state.isFollowLoading,
+                                            onFollowClick = onFollowClick,
+                                        )
+                                    }
+                                }
+                            }
+                            else -> {
+                                null
+                            }
+                        },
                     )
                 }
 
@@ -334,27 +418,33 @@ internal fun PersonDetailsContent(
                             .padding(
                                 start = 24.dp,
                                 end = 24.dp,
-                                top = 10.dp,
+                                top = 12.dp,
                                 bottom = 18.dp,
                             ),
                     )
                 }
 
                 item {
-                    AnimatedVisibility(
-                        visible = state.loadingDetails == Done,
-                        enter = fadeIn(),
-                        exit = fadeOut(),
-                    ) {
-                        DetailsOverview(
-                            loading = state.loadingDetails,
-                            overview = person.biography,
-                            onShowLinkClick = onShowLinkClick,
-                            onMovieLinkClick = onMovieLinkClick,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
-                        )
+                    Crossfade(
+                        targetState = state.loadingDetails.isLoading && person.biography.isNullOrBlank(),
+                        animationSpec = tween(200),
+                    ) { isLoading ->
+                        if (isLoading) {
+                            PersonOverviewSkeleton(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(sectionPadding),
+                            )
+                        } else {
+                            DetailsOverview(
+                                overview = person.biography,
+                                onShowLinkClick = onShowLinkClick,
+                                onMovieLinkClick = onMovieLinkClick,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(sectionPadding),
+                            )
+                        }
                     }
                 }
 
@@ -385,12 +475,13 @@ internal fun PersonDetailsContent(
 
                 item {
                     AnimatedVisibility(
-                        visible = state.loadingCredits != Idle && state.filter.mode != MediaMode.Movies,
+                        visible = state.loadingShowCredits != Idle && state.filter.mode != MediaMode.Movies,
                         enter = fadeIn(),
                         exit = fadeOut(),
                     ) {
                         ShowsCreditsList(
-                            loading = state.loadingCredits,
+                            loading = state.loadingShowCredits,
+                            error = state.showCreditsError,
                             person = state.personDetails,
                             preferredFilter = state.preferredCreditsFilter,
                             listItems = (state.personShowCredits ?: emptyMap()).toImmutableMap(),
@@ -401,6 +492,7 @@ internal fun PersonDetailsContent(
                             onEpisodeCountReveal = { onEpisodeCountReveal?.invoke() },
                             onClick = onShowClick,
                             onLongClick = onShowLongClick,
+                            onEpisodesClick = onShowEpisodesClick,
                             onMoreClick = { onMoreClick?.invoke(PersonCreditsSection.Shows, it) },
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -411,12 +503,13 @@ internal fun PersonDetailsContent(
 
                 item {
                     AnimatedVisibility(
-                        visible = state.loadingCredits != Idle && state.filter.mode != MediaMode.Shows,
+                        visible = state.loadingMovieCredits != Idle && state.filter.mode != MediaMode.Shows,
                         enter = fadeIn(),
                         exit = fadeOut(),
                     ) {
                         MoviesCreditsList(
-                            loading = state.loadingCredits,
+                            loading = state.loadingMovieCredits,
+                            error = state.movieCreditsError,
                             person = state.personDetails,
                             preferredFilter = state.preferredCreditsFilter,
                             listItems = (state.personMovieCredits ?: emptyMap()).toImmutableMap(),
@@ -671,7 +764,6 @@ private data class PersonFact(
 
 @Composable
 private fun DetailsOverview(
-    loading: LoadingState,
     modifier: Modifier = Modifier,
     overview: String? = null,
     onShowLinkClick: ((SlugId) -> Unit)? = null,
@@ -688,9 +780,8 @@ private fun DetailsOverview(
 
     CompositionLocalProvider(LocalUriHandler provides linkUriHandler) {
         Text(
-            text = remember(loading.isLoading, overview, placeholder, linkColor) {
+            text = remember(overview, placeholder, linkColor) {
                 when {
-                    loading.isLoading -> AnnotatedString("")
                     overview.isNullOrBlank() -> AnnotatedString(placeholder)
                     else -> overview.toMarkdownText(linkColor)
                 }
@@ -699,7 +790,7 @@ private fun DetailsOverview(
                 lineHeight = 1.3.em,
             ),
             color = TraktTheme.colors.textSecondary,
-            maxLines = if (isCollapsed) 6 else Int.MAX_VALUE,
+            maxLines = if (isCollapsed) OVERVIEW_COLLAPSED_LINES else Int.MAX_VALUE,
             textAlign = TextAlign.Start,
             overflow = Ellipsis,
             modifier = modifier
@@ -745,43 +836,74 @@ internal fun ListEmptyView(contentPadding: PaddingValues) {
     )
 }
 
-@Preview(
-    device = "id:pixel_5",
-    showBackground = true,
-    backgroundColor = 0xFF131517,
+private val PreviewFollowState = PersonDetailsState(
+    personDetails = PreviewData.person1.copy(
+        followable = true,
+        biography = "Known for **The Matrix** and [John Wick](https://app.trakt.tv/movies/john-wick-2014).",
+        socialIds = SocialIds(
+            twitter = "johndoe",
+            facebook = "johndoe",
+            instagram = "johndoe",
+            wikipedia = "John_Doe",
+            tiktok = "johndoe",
+            youtube = "UC1234567890",
+            wikidata = "Q1234567",
+            wikipediaLanguage = "de",
+        ),
+    ),
+    loadingDetails = Done,
+    followEnabled = true,
+    loadingFollowed = Done,
 )
+
+@PreviewTraktLightDark
 @Composable
 private fun Preview() {
-    TraktTheme {
+    TraktThemePreview {
+        PersonDetailsContent(state = PreviewFollowState)
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewFollowing() {
+    TraktThemePreview {
         PersonDetailsContent(
-            state = PersonDetailsState(
-                personDetails = PreviewData.person1.copy(
-                    biography = "Known for **The Matrix** and [John Wick](https://app.trakt.tv/movies/john-wick-2014).",
-                    socialIds = SocialIds(
-                        twitter = "johndoe",
-                        facebook = "johndoe",
-                        instagram = "johndoe",
-                        wikipedia = "John_Doe",
-                        tiktok = "johndoe",
-                        youtube = "UC1234567890",
-                        wikidata = "Q1234567",
-                        wikipediaLanguage = "de",
-                    ),
-                ),
-                loadingDetails = Done,
+            state = PreviewFollowState.copy(
+                followedIds = persistentSetOf(PreviewData.person1.ids.trakt),
             ),
         )
     }
 }
 
-@Preview(
-    device = "id:pixel_5",
-    showBackground = true,
-    backgroundColor = 0xFF131517,
-)
+@PreviewTraktLightDark
 @Composable
-private fun DeceasedPreview() {
-    TraktTheme {
+private fun PreviewFollowSending() {
+    TraktThemePreview {
+        PersonDetailsContent(
+            state = PreviewFollowState.copy(
+                followPendingIds = persistentSetOf(PreviewData.person1.ids.trakt),
+            ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewFollowSkeleton() {
+    TraktThemePreview {
+        PersonDetailsContent(
+            state = PreviewFollowState.copy(
+                loadingFollowed = LoadingState.Loading,
+            ),
+        )
+    }
+}
+
+@PreviewTraktLightDark
+@Composable
+private fun PreviewDeceased() {
+    TraktThemePreview {
         PersonDetailsContent(
             state = PersonDetailsState(
                 personDetails = PreviewData.deceasedPerson,

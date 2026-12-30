@@ -12,7 +12,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -23,6 +22,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import tv.trakt.trakt.app.ui.theme.TraktTheme
 import tv.trakt.trakt.common.model.CommentGif
+import tv.trakt.trakt.common.ui.composables.spoilerBlur
 
 private const val GIF_ASPECT_RATIO = 16F / 9F
 private val SpoilerBlurRadius = 24.dp
@@ -74,7 +74,7 @@ internal fun CommentGifView(
                 .gifBounds(imageRatio)
                 .clip(shape)
                 .then(
-                    if (blurred) Modifier.blur(SpoilerBlurRadius) else Modifier,
+                    if (blurred) Modifier.spoilerBlur(SpoilerBlurRadius) else Modifier,
                 ),
         )
     }

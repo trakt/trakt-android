@@ -1,7 +1,66 @@
-<?xml version="1.0" ?>
+<?xml version='1.0' encoding='UTF-8'?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
+    <ID>ConstructorPropertyAsParameter:AllDiscoverViewModel.kt:AllDiscoverViewModel$private val sessionManager: SessionManager</ID>
+    <ID>ConstructorPropertyAsParameter:AllFavoritesViewModel.kt:AllFavoritesViewModel$private val filterManager: GlobalFilterManager</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val getCommentReactionsUseCase: GetCommentReactionsUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val getCommentRepliesUseCase: GetCommentRepliesUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val getCommentsLanguageUseCase: GetCommentsLanguageUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val getSeasonCommentsUseCase: GetSeasonCommentsUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val loadUserRatingsUseCase: LoadUserRatingsUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val loadUserReactionsUseCase: LoadUserReactionsUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val scheduleRatingUseCase: ScheduleRatingUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val scheduleReactionUseCase: ScheduleCommentReactionUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:AllShowSeasonsViewModel.kt:AllShowSeasonsViewModel$private val updateEpisodeHistoryUseCase: UpdateEpisodeHistoryUseCase</ID>
+    <ID>ConstructorPropertyAsParameter:BillingViewModel.kt:BillingViewModel$private val sessionManager: SessionManager</ID>
+    <ID>ConstructorPropertyAsParameter:CoverImageViewModel.kt:CoverImageViewModel$private val sessionManager: SessionManager</ID>
+    <ID>ConstructorPropertyAsParameter:DiscoverMediaViewAllViewModel.kt:DiscoverMediaViewAllViewModel$private val analytics: Analytics</ID>
+    <ID>ConstructorPropertyAsParameter:DiscoverMediaViewAllViewModel.kt:DiscoverMediaViewAllViewModel$private val collectionStateProvider: CollectionStateProvider</ID>
+    <ID>ConstructorPropertyAsParameter:DiscoverReleasesViewAllViewModel.kt:DiscoverReleasesViewAllViewModel$private val analytics: Analytics</ID>
+    <ID>ConstructorPropertyAsParameter:DiscoverReleasesViewModel.kt:DiscoverReleasesViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:DiscoverViewModel.kt:DiscoverViewModel$private val analytics: Analytics</ID>
+    <ID>ConstructorPropertyAsParameter:HomeHistoryViewModel.kt:HomeHistoryViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:HomeUpNextViewModel.kt:HomeUpNextViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:HomeUpcomingViewModel.kt:HomeUpcomingViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:HomeWatchlistViewModel.kt:HomeWatchlistViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ListsViewModel.kt:ListsViewModel$private val collectionStateProvider: CollectionStateProvider</ID>
+    <ID>ConstructorPropertyAsParameter:ListsWatchlistViewModel.kt:ListsWatchlistViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:MediaLoreViewModel.kt:MediaLoreViewModel$private val collectionStateProvider: CollectionStateProvider</ID>
+    <ID>ConstructorPropertyAsParameter:MediaWatchlistViewModel.kt:MediaWatchlistViewModel$private val collectionStateProvider: CollectionStateProvider</ID>
+    <ID>ConstructorPropertyAsParameter:MovieActorsViewModel.kt:MovieActorsViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:MovieDetailsViewModel.kt:MovieDetailsViewModel$private val sessionManager: SessionManager</ID>
+    <ID>ConstructorPropertyAsParameter:MovieExtrasViewModel.kt:MovieExtrasViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:MovieListsViewModel.kt:MovieListsViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:MovieRelatedViewModel.kt:MovieRelatedViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:MovieStreamingsViewModel.kt:MovieStreamingsViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:PostCommentViewModel.kt:PostCommentViewModel$private val sessionManager: SessionManager</ID>
+    <ID>ConstructorPropertyAsParameter:PostReplyViewModel.kt:PostReplyViewModel$private val commentUser: User?</ID>
+    <ID>ConstructorPropertyAsParameter:PostReplyViewModel.kt:PostReplyViewModel$private val sessionManager: SessionManager</ID>
+    <ID>ConstructorPropertyAsParameter:ProfileActivityViewModel.kt:ProfileActivityViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ProfileFavoritesViewModel.kt:ProfileFavoritesViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ProfileHistoryViewModel.kt:ProfileHistoryViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ProfileLibraryViewModel.kt:ProfileLibraryViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ProfileProgressViewModel.kt:ProfileProgressViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ProfileScreenTimeViewModel.kt:ProfileScreenTimeViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ProfileSocialViewModel.kt:ProfileSocialViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:SentimentViewModel.kt:SentimentViewModel$private val collectionStateProvider: CollectionStateProvider</ID>
+    <ID>ConstructorPropertyAsParameter:ShowActorsViewModel.kt:ShowActorsViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ShowDetailsViewModel.kt:ShowDetailsViewModel$private val sessionManager: SessionManager</ID>
+    <ID>ConstructorPropertyAsParameter:ShowExtrasViewModel.kt:ShowExtrasViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ShowListsViewModel.kt:ShowListsViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ShowRelatedViewModel.kt:ShowRelatedViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ShowSeasonsViewModel.kt:ShowSeasonsViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:ShowStreamingsViewModel.kt:ShowStreamingsViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:SmartListViewModel.kt:SmartListViewModel$private val collectionStateProvider: CollectionStateProvider</ID>
+    <ID>ConstructorPropertyAsParameter:SoundtrackViewModel.kt:SoundtrackViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:StreaksViewModel.kt:StreaksViewModel$private val analytics: Analytics</ID>
+    <ID>ConstructorPropertyAsParameter:UserProfileFavoritesViewModel.kt:UserProfileFavoritesViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:UserProfileHistoryViewModel.kt:UserProfileHistoryViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:UserProfileListsViewModel.kt:UserProfileListsViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:UserProfileSocialViewModel.kt:UserProfileSocialViewModel$private val collapsingManager: CollapsingManager</ID>
+    <ID>ConstructorPropertyAsParameter:WatchlistMovieContextViewModel.kt:WatchlistMovieContextViewModel$private val sessionManager: SessionManager</ID>
+    <ID>ConstructorPropertyAsParameter:WatchlistShowContextViewModel.kt:WatchlistShowContextViewModel$private val sessionManager: SessionManager</ID>
     <ID>ForbiddenImport:DefaultCollapsingManager.kt:import kotlinx.coroutines.runBlocking</ID>
   </CurrentIssues>
 </SmellBaseline>

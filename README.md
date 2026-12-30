@@ -63,6 +63,10 @@ Built with Kotlin, Jetpack Compose, Koin, Ktor and Coil.
    KEYSTORE_ALIAS = PUT_YOUR_VALUE_HERE
    KEYSTORE_PASSWORD = PUT_YOUR_VALUE_HERE
    KEYSTORE_KEY_PASSWORD = PUT_YOUR_VALUE_HERE
+
+   # Optional. Absolute paths to local checkouts, used by the agent skills.
+   trakt.api.dir=/path/to/trakt-api
+   trakt.web.dir=/path/to/trakt-web
    ```
    API key values are injected into `BuildConfig` as-is, so keep the quotes.
 4. Download `google-services.json` from your Firebase console project settings and put it in `/app/google-services.json`.

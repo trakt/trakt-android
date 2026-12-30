@@ -213,7 +213,7 @@ class MoviesSyncRemoteSource(
                 id = "me",
                 extended = "min",
                 page = page,
-                limit = 100,
+                limit = WATCHED_MOVIES_LIMIT,
             ).body()
 
             if (pageResponse.isEmpty()) {

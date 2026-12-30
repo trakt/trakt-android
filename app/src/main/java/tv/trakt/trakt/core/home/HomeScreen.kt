@@ -28,9 +28,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastRoundToInt
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,6 +42,7 @@ import tv.trakt.trakt.common.Config.WEB_DATA_IMPORT_URL
 import tv.trakt.trakt.common.Config.webMonthReviewUrl
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.model.Episode
+import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.WhatsNew
 import tv.trakt.trakt.common.model.lists.CustomList
@@ -71,6 +74,8 @@ import tv.trakt.trakt.ui.components.whatsnew.WhatsNewSheet
 import tv.trakt.trakt.ui.components.yir.YearInReviewCompactBanner
 import tv.trakt.trakt.ui.theme.TraktTheme
 
+private val YearInReviewBottomOverlap = 12.dp
+
 @Composable
 internal fun HomeScreen(
     viewModel: HomeViewModel,
@@ -86,6 +91,7 @@ internal fun HomeScreen(
     onNavigateToAllPersonal: () -> Unit,
     onNavigateToTodayOverview: () -> Unit,
     onNavigateToAllRecommended: () -> Unit,
+    onNavigateToPerson: (Person) -> Unit,
     onNavigateToVip: (VipUpsellSource) -> Unit,
     onNavigateToCalendar: (CalendarView) -> Unit,
     onNavigateToToday: (groupKey: String) -> Unit,
@@ -132,6 +138,7 @@ internal fun HomeScreen(
         onMorePersonalClick = onNavigateToAllPersonal,
         onTodayViewAllClick = onNavigateToTodayOverview,
         onMoreRecommendedClick = onNavigateToAllRecommended,
+        onPersonClick = onNavigateToPerson,
         onCalendarClick = { onNavigateToCalendar(state.calendarView) },
         onVipClick = onNavigateToVip,
         onVipSeen = viewModel::onVipUpsellSeen,
@@ -150,7 +157,6 @@ internal fun HomeScreen(
         },
         onDismissWelcomeClick = viewModel::dismissWelcomeBanner,
         onYearInReviewClick = viewModel::openYearInReview,
-        onDismissYearInReviewClick = viewModel::dismissYearInReview,
         onMonthReviewClick = viewModel::openMonthReview,
         onDismissMonthReviewClick = viewModel::dismissMonthReview,
         onDismissNudgeClick = nudgeViewModel::dismissNudge,
@@ -191,6 +197,7 @@ private fun HomeScreenContent(
     onMorePersonalClick: () -> Unit = {},
     onTodayViewAllClick: () -> Unit = {},
     onMoreRecommendedClick: () -> Unit = {},
+    onPersonClick: (Person) -> Unit = {},
     onShowClick: (TraktId) -> Unit = {},
     onShowsClick: () -> Unit = {},
     onMoviesClick: () -> Unit = {},
@@ -206,7 +213,6 @@ private fun HomeScreenContent(
     onTodayClick: (groupKey: String) -> Unit = {},
     onDismissWelcomeClick: () -> Unit = {},
     onYearInReviewClick: () -> Unit = {},
-    onDismissYearInReviewClick: () -> Unit = {},
     onMonthReviewClick: (target: String) -> Unit = {},
     onDismissMonthReviewClick: () -> Unit = {},
     onDismissNudgeClick: () -> Unit = {},
@@ -275,11 +281,18 @@ private fun HomeScreenContent(
                             uriHandler.openUri(yearInReviewUrl)
                             onYearInReviewClick()
                         },
-                        onCloseClick = onDismissYearInReviewClick,
                         modifier = Modifier
                             .padding(sectionPadding)
                             .fillMaxWidth()
-                            .animateItem(),
+                            .layout { measurable, constraints ->
+                                val placeable = measurable.measure(constraints)
+                                val height = placeable.height - YearInReviewBottomOverlap.roundToPx()
+                                layout(placeable.width, height.coerceAtLeast(0)) {
+                                    placeable.place(0, 0)
+                                }
+                            }
+                            // A fade-in renders the item offscreen at its bounds, cutting off the overlap until it ends.
+                            .animateItem(fadeInSpec = null),
                     )
                 }
             }
@@ -405,6 +418,7 @@ private fun HomeScreenContent(
                         onShowClick = onShowClick,
                         onMovieClick = onMovieClick,
                         onListClick = onListClick,
+                        onPersonClick = onPersonClick,
                         onMoreClick = onMoreRecommendedClick,
                         onEmptyClick = onShowsClick,
                         onVipClick = { onVipClick(VipUpsellSource.RecommendationReasons) },
@@ -454,7 +468,7 @@ private fun HomeScreenHeader(
     onTodayClick: (groupKey: String) -> Unit,
     onTodayViewAllClick: () -> Unit,
 ) {
-    val (userLoaded, userLoggedIn) = remember(state.user) {
+    val [userLoaded, userLoggedIn] = remember(state.user) {
         val userLoaded = state.user.loading == Done
         val userLoggedIn = state.user.user != null
         userLoaded to userLoggedIn

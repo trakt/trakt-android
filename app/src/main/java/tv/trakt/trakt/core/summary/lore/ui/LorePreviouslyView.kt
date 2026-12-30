@@ -47,13 +47,13 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.lore.LoreTitle
 import tv.trakt.trakt.common.model.lore.MediaLore
 import tv.trakt.trakt.common.ui.composables.LocalSpoilerState
+import tv.trakt.trakt.common.ui.composables.spoilerBlur
 import tv.trakt.trakt.core.summary.lore.model.LoreWatched
 import tv.trakt.trakt.core.summary.lore.model.isMustWatch
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
-import tv.trakt.trakt.ui.components.spoilerBlur
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val TimelineWidth = 56.dp

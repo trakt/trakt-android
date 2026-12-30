@@ -89,6 +89,7 @@ internal fun TodayStoryFrameContent(
     onMediaClick: (TodayMedia) -> Unit,
     onConfirmVisibleChange: (Boolean) -> Unit,
     onRevealSpoiler: () -> Unit,
+    onCommentClick: (FollowingActivity.Detail.Comment) -> Unit,
 ) {
     Layout(
         content = {
@@ -109,6 +110,7 @@ internal fun TodayStoryFrameContent(
                     frame.action.comment?.let {
                         TodayCommentBubble(
                             comment = it,
+                            onClick = { onCommentClick(it) },
                             onRevealSpoiler = onRevealSpoiler,
                         )
                     }
@@ -451,6 +453,7 @@ private fun Preview() {
             onMediaClick = {},
             onConfirmVisibleChange = {},
             onRevealSpoiler = {},
+            onCommentClick = {},
             modifier = Modifier
                 .background(TraktTheme.colors.backgroundPrimary),
         )

@@ -145,7 +145,7 @@ internal fun HorizontalMediaCard(
                                 contentScale = ContentScale.Fit,
                                 colorFilter = ColorFilter.tint(TraktTheme.colors.placeholderContent),
                                 modifier = Modifier
-                                    .padding(bottom = 20.dp)
+                                    .padding(bottom = if (title.isBlank()) 0.dp else 20.dp)
                                     .size(42.dp)
                                     .align(Alignment.Center),
                             )

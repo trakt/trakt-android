@@ -43,6 +43,7 @@ import tv.trakt.trakt.core.profile.sections.favorites.ProfileFavoritesViewModel
 import tv.trakt.trakt.core.profile.sections.favorites.all.AllFavoritesViewModel
 import tv.trakt.trakt.core.profile.sections.favorites.context.movie.FavoriteMovieContextViewModel
 import tv.trakt.trakt.core.profile.sections.favorites.context.show.FavoriteShowContextViewModel
+import tv.trakt.trakt.core.profile.sections.favorites.usecases.GetForYouFavoritesUseCase
 import tv.trakt.trakt.core.profile.sections.history.ProfileHistoryViewModel
 import tv.trakt.trakt.core.profile.sections.leaderboard.LeaderboardViewModel
 import tv.trakt.trakt.core.profile.sections.leaderboard.usecases.GetLeaderboardUseCase
@@ -106,6 +107,7 @@ internal val profileModule = module {
     factoryOf(::LoadUserSocialUseCase)
     factoryOf(::LoadUserSocialRequestsUseCase)
     factoryOf(::LoadUserFavoritesUseCase)
+    factoryOf(::GetForYouFavoritesUseCase)
     factoryOf(::LoadUserLibraryUseCase)
     factoryOf(::LoadUserLikedListsUseCase)
     factoryOf(::LoadUserProgressUseCase)
@@ -163,6 +165,7 @@ internal val profileModule = module {
             localUserLists = get(),
             localUserLikedLists = get(),
             localUserFavorites = get(),
+            localFollowedPeople = get(),
             localUserLibrary = get(),
             localUserReactions = get(),
             localUserMediaReactions = get(),

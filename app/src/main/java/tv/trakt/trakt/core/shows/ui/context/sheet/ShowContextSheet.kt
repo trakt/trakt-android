@@ -51,6 +51,7 @@ internal fun ShowContextSheet(
     showRecommended: Boolean = false,
     onHideRecommendation: (Show) -> Unit = {},
     onWhyThis: () -> Unit = {},
+    onListEpisodesClick: ((Show) -> Unit)? = null,
     onListClick: (CustomList) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -127,6 +128,17 @@ internal fun ShowContextSheet(
                     )
                 },
                 onWhyThis = { onWhyThis() },
+                onListEpisodesClick = onListEpisodesClick?.let { listEpisodes ->
+                    {
+                        sheetScope.launch { state.hide() }
+                            .invokeOnCompletion {
+                                if (!state.isVisible) {
+                                    onDismiss()
+                                    listEpisodes(show)
+                                }
+                            }
+                    }
+                },
                 onListsClick = {
                     listsTarget = ManageListsTarget.ShowTarget(show)
                     sheetScope.dismissWithMessage(

@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.core.user.UserCollectionState
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
@@ -34,6 +35,7 @@ import tv.trakt.trakt.common.model.discover.DiscoverItem.MovieItem
 import tv.trakt.trakt.common.model.discover.DiscoverItem.ShowItem
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
 import tv.trakt.trakt.core.movies.ui.MovieMetaFooter
+import tv.trakt.trakt.core.people.follow.ui.namesLabel
 import tv.trakt.trakt.core.shows.ui.ShowMetaFooter
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelMediaCard
@@ -211,7 +213,7 @@ private fun ShowListItem(
         enabled = enabled,
         title = item.show.title,
         titleOriginal = item.show.titleOriginal,
-        subtitle = genresText,
+        subtitle = item.followedPeople.namesLabel().ifEmpty { genresText },
         contentImageUrl = item.images?.getPosterUrl(),
         containerImageUrl = item.images?.getFanartUrl(Thumb),
         watched = watched,
@@ -249,7 +251,7 @@ private fun MovieListItem(
         enabled = enabled,
         title = item.movie.title,
         titleOriginal = item.movie.titleOriginal,
-        subtitle = genresText,
+        subtitle = item.followedPeople.namesLabel().ifEmpty { genresText },
         contentImageUrl = item.images?.getPosterUrl(),
         containerImageUrl = item.images?.getFanartUrl(Thumb),
         watched = watched,
@@ -302,6 +304,7 @@ private fun AllDiscoverListViewPreview() {
                 ),
                 MovieItem(
                     movie = PreviewData.movie1,
+                    followedPeople = persistentListOf(PreviewData.person1, PreviewData.person2),
                 ),
             ).toImmutableList(),
         )

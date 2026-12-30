@@ -117,6 +117,20 @@ internal class CompositeAnalytics(
         targets.forEach { it.logFollow(action) }
     }
 
+    override fun logFollowPerson(
+        action: String,
+        source: String,
+    ) {
+        targets.forEach { it.logFollowPerson(action, source) }
+    }
+
+    override fun logHidePerson(
+        action: String,
+        source: String,
+    ) {
+        targets.forEach { it.logHidePerson(action, source) }
+    }
+
     override fun logGettingStartedStart(done: Int) {
         targets.forEach { it.logGettingStartedStart(done) }
     }
@@ -303,6 +317,10 @@ internal class CompositeAnalytics(
         targets.forEach { it.logRecapChapter() }
     }
 
+    override fun logPersonEpisodes() {
+        targets.forEach { it.logPersonEpisodes() }
+    }
+
     override fun logAwardsOpen(
         source: String,
         type: String,
@@ -404,20 +422,27 @@ private class CompositeComments(
     override fun logCommentAdd(
         mediaType: String,
         content: Analytics.CommentContent,
+        hasUserTag: Boolean,
     ) {
-        targets.forEach { it.logCommentAdd(mediaType, content) }
+        targets.forEach { it.logCommentAdd(mediaType, content, hasUserTag) }
     }
 
     override fun logCommentRemove() {
         targets.forEach { it.logCommentRemove() }
     }
 
-    override fun logReplyAdd(content: Analytics.CommentContent) {
-        targets.forEach { it.logReplyAdd(content) }
+    override fun logReplyAdd(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
+        targets.forEach { it.logReplyAdd(content, hasUserTag) }
     }
 
-    override fun logCommentEdit(content: Analytics.CommentContent) {
-        targets.forEach { it.logCommentEdit(content) }
+    override fun logCommentEdit(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
+        targets.forEach { it.logCommentEdit(content, hasUserTag) }
     }
 
     override fun logReplyRemove() {

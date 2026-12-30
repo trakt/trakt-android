@@ -16,10 +16,13 @@ import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.fromDto
+import tv.trakt.trakt.common.model.sorting.SortType
 import tv.trakt.trakt.common.model.sorting.Sorting
+import tv.trakt.trakt.core.profile.sections.favorites.usecases.GetForYouFavoritesUseCase
 
 internal class GetUserProfileFavoritesUseCase(
     private val remoteSource: UserFavoritesRemoteSource,
+    private val getForYouFavoritesUseCase: GetForYouFavoritesUseCase,
     private val loadUserRatingsUseCase: LoadUserRatingsUseCase,
     private val getLocalizedTitlesUseCase: GetLocalizedTitlesUseCase,
 ) {
@@ -28,6 +31,10 @@ internal class GetUserProfileFavoritesUseCase(
         mode: MediaMode? = null,
         sorting: Sorting? = null,
     ): ImmutableList<FavoriteItem> {
+        if (sorting?.type == SortType.ForYou) {
+            return getForYouFavorites(userId, mode ?: MediaMode.Media)
+        }
+
         return coroutineScope {
             val showsAsync = if (mode == null || mode.isMediaOrShows) {
                 async {
@@ -90,5 +97,22 @@ internal class GetUserProfileFavoritesUseCase(
                 .sortedWith(getFavoriteSorting(sorting))
                 .toImmutableList()
         }
+    }
+
+    private suspend fun getForYouFavorites(
+        userId: TraktId,
+        mode: MediaMode,
+    ): ImmutableList<FavoriteItem> {
+        val (showsRatings, moviesRatings) = loadUserRatingsUseCase.loadAllIfNeeded()
+
+        return getForYouFavoritesUseCase.getFavorites(
+            mode = mode,
+            userId = userId.value.toString(),
+        ).map {
+            when (it) {
+                is FavoriteItem.ShowItem -> it.copy(userRating = showsRatings[it.id])
+                is FavoriteItem.MovieItem -> it.copy(userRating = moviesRatings[it.id])
+            }
+        }.toImmutableList()
     }
 }

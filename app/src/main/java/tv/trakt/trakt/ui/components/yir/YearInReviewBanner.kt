@@ -100,14 +100,14 @@ internal fun YearInReviewBanner(
                 Text(
                     text = stringResource(R.string.header_year_in_review_banner, YEAR_IN_REVIEW_YEAR),
                     style = TraktTheme.typography.heading2,
-                    color = TraktTheme.colors.textPrimary,
+                    color = Color.White,
                     textAlign = TextAlign.Center,
                 )
 
                 Text(
                     text = stringResource(R.string.text_year_in_review_banner_tagline),
                     style = TraktTheme.typography.paragraphSmall,
-                    color = TraktTheme.colors.textSecondary,
+                    color = Color.White.copy(alpha = 0.6F),
                     textAlign = TextAlign.Center,
                 )
             }

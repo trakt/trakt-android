@@ -1,6 +1,8 @@
 package tv.trakt.trakt.common.data.remote
 
+import io.ktor.util.reflect.typeInfo
 import org.openapitools.client.apis.UsersApi
+import tv.trakt.trakt.common.data.dto.FavoriteMediaItemDto
 import tv.trakt.trakt.common.model.pagination.Pagination
 import tv.trakt.trakt.common.model.sorting.SortType.Rank
 import tv.trakt.trakt.common.model.sorting.Sorting
@@ -52,5 +54,24 @@ class UserFavoritesRemoteSource(
         )
 
         return response.body()
+    }
+
+    suspend fun getFavoriteMedia(
+        extended: String? = null,
+        sorting: Sorting,
+        userId: String = "me",
+        pagination: Pagination,
+    ): List<FavoriteMediaItemDto> {
+        val response = usersApi.getUsersFavoritesMedia(
+            id = userId,
+            extended = extended,
+            sort = "",
+            page = pagination.page,
+            limit = pagination.limit,
+            sortBy = sorting.type.value,
+            sortHow = sorting.order.value,
+        )
+
+        return response.typedBody(typeInfo<List<FavoriteMediaItemDto>>())
     }
 }

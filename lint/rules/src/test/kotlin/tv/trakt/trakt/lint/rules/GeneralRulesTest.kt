@@ -164,4 +164,72 @@ class GeneralRulesTest {
             fileName = "HomeState.kt",
         )
     }
+
+    @Test
+    fun `private constructor property read only during init is reported`() {
+        ConstructorPropertyAsParameter(defaults).assertFindings(
+            3,
+            """
+            class HomeViewModel(
+                private val provider: Provider,
+                private val analytics: Analytics,
+                private val scope: Scope,
+            ) : Base(scope) {
+                init {
+                    val name = analytics.name
+                    provider.launchIn(name)
+                }
+
+                val state = combine(provider.stateFlow) { state -> HomeState(state[0]) }
+            }
+            """,
+        )
+    }
+
+    @Test
+    fun `constructor property read after init is not reported`() {
+        ConstructorPropertyAsParameter(defaults).assertFindings(
+            0,
+            """
+            class HomeViewModel(
+                private val inFunction: Provider,
+                private val inLambda: Provider,
+                private val inGetter: Provider,
+                private val inObject: Provider,
+                private val throughThis: Provider,
+            ) {
+                private val lazyValue by lazy { inLambda.value }
+                private val getterValue get() = inGetter.value
+                private val listener = object : Listener { val value = inObject.value }
+                private val direct = this.throughThis
+
+                init { inFunction.start() }
+
+                fun load() = inFunction.load()
+            }
+            """,
+        )
+    }
+
+    @Test
+    fun `constructor properties that must stay properties are not reported`() {
+        ConstructorPropertyAsParameter(defaults).assertFindings(
+            0,
+            """
+            data class Item(private val id: Int) { val key = id }
+
+            @JvmInline
+            value class Id(private val raw: Int) { init { check(raw > 0) } }
+
+            class Holder(
+                val visible: Int,
+                parameter: Int,
+                private val unused: Int,
+                @Keep private val annotated: Int,
+            ) {
+                val sum = visible + parameter + annotated
+            }
+            """,
+        )
+    }
 }

@@ -9,6 +9,7 @@ import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.lists.CustomList
 import tv.trakt.trakt.common.model.lists.SmartListFilters
+import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.lists.sections.watchlist.features.all.AllWatchlistScreen
 
 @Serializable
@@ -18,6 +19,7 @@ internal fun NavGraphBuilder.allWatchlistScreen(
     onNavigateToShow: (TraktId) -> Unit,
     onNavigateToMovie: (TraktId) -> Unit,
     onNavigateToReorder: () -> Unit,
+    onNavigateToVip: (VipUpsellSource) -> Unit,
     onNavigateToCreateSmartList: (SmartListFilters) -> Unit,
     onNavigateBack: () -> Unit,
     onNavigateToList: (CustomList) -> Unit,
@@ -29,6 +31,7 @@ internal fun NavGraphBuilder.allWatchlistScreen(
             onShowClick = onNavigateToShow,
             onMovieClick = onNavigateToMovie,
             onReorderClick = onNavigateToReorder,
+            onVipClick = onNavigateToVip,
             onCreateSmartListClick = onNavigateToCreateSmartList,
             onNavigateBack = onNavigateBack,
             onListClick = onNavigateToList,

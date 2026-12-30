@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import tv.trakt.trakt.common.model.UserTier
+import tv.trakt.trakt.common.ui.theme.colors.Purple500
 
 private const val RING_BASE_LIFT = 0.3F
 private const val RING_LIGHT_SHEEN = 0.65F
@@ -67,6 +68,13 @@ internal fun UserTier.sheenColor(): Color {
         UserTier.Veteran -> VeteranSheen
         UserTier.Elite -> EliteSheen
         UserTier.Legend -> LegendSheen
+    }
+}
+
+internal fun UserTier?.accentColor(isLight: Boolean): Color {
+    return when (this) {
+        null, UserTier.Free -> Purple500
+        else -> ringStops(isLight).first().second
     }
 }
 

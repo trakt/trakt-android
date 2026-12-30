@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -50,6 +49,7 @@ import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.CommentGif
 import tv.trakt.trakt.common.model.CommentUserProgress
 import tv.trakt.trakt.common.model.User
+import tv.trakt.trakt.common.ui.composables.spoilerBlur
 import tv.trakt.trakt.resources.R
 
 @Composable
@@ -134,7 +134,7 @@ private fun CommentCardContent(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.then(
                     if (comment.hasSpoilers && spoilersHidden) {
-                        Modifier.blur(4.dp)
+                        Modifier.spoilerBlur(4.dp)
                     } else {
                         Modifier
                     },

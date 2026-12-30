@@ -22,6 +22,7 @@ import tv.trakt.trakt.common.data.local.AnticipatedRecommendationsLocalSource
 import tv.trakt.trakt.common.data.local.AnticipatedShowsLocalSource
 import tv.trakt.trakt.common.data.local.DiscoverFreshnessLocalSource
 import tv.trakt.trakt.common.data.local.EpisodeLocalSource
+import tv.trakt.trakt.common.data.local.FollowedPeopleLocalSource
 import tv.trakt.trakt.common.data.local.GettingStartedLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpNextLocalSource
 import tv.trakt.trakt.common.data.local.HomeUpcomingLocalSource
@@ -97,6 +98,7 @@ val localSourcesModule = module {
     singleOf(::ListsCollaborationsLocalSource)
     singleOf(::ListsLikedLocalSource)
     singleOf(::ListsPersonalLocalSource)
+    singleOf(::FollowedPeopleLocalSource)
     singleOf(::MixtapeLocalSource)
     singleOf(::ListsSmartLocalSource)
     singleOf(::MovieLocalSource)

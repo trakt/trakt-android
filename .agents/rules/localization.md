@@ -20,6 +20,9 @@ paths:
   `.github/workflows/i18n_sync.yml`. Never hand-edit translation files.
 - `buildSrc/.../ValidateStringPlaceholdersTask` validates placeholder
   parity across locales — run before merging strings PRs.
+- Crowdin exports a bare `%` after a placeholder (`%s% match`).
+  `.github/scripts/escape_string_percents.py` rewrites it to `%%` in
+  the i18n sync workflows. Never "fix" percent signs by hand.
 
 ## New strings (agents)
 

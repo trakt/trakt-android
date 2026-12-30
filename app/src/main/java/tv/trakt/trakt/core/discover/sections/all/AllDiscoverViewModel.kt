@@ -55,6 +55,7 @@ import tv.trakt.trakt.core.home.sections.recommended.model.RecommendedMode.OutNo
 import tv.trakt.trakt.core.home.sections.recommended.usecase.GetAnticipatedRecommendationsUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedMovieUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.HideRecommendedShowUseCase
+import tv.trakt.trakt.core.home.sections.recommended.usecase.RecommendedFollowPeopleUseCase
 import tv.trakt.trakt.core.home.sections.recommended.usecase.RecommendedModeUseCase
 import tv.trakt.trakt.core.settings.usecases.SeasonalThemeUseCase
 
@@ -70,6 +71,7 @@ internal class AllDiscoverViewModel(
     private val hideRecommendedShowUseCase: HideRecommendedShowUseCase,
     private val hideRecommendedMovieUseCase: HideRecommendedMovieUseCase,
     private val getAnticipatedRecommendationsUseCase: GetAnticipatedRecommendationsUseCase,
+    private val recommendedFollowPeopleUseCase: RecommendedFollowPeopleUseCase,
     private val recommendedModeUseCase: RecommendedModeUseCase,
     private val collectionStateProvider: CollectionStateProvider,
     private val seasonalThemeUseCase: SeasonalThemeUseCase,
@@ -96,6 +98,7 @@ internal class AllDiscoverViewModel(
         observeSeasonalTheme()
         observeData()
         observeRecommendedMode()
+        observeFollowedOutdated()
 
         analytics.logScreenView(
             screenName = "all_discover_${destination.source.name.lowercase()}",
@@ -125,10 +128,24 @@ internal class AllDiscoverViewModel(
         }
         recommendedModeUseCase.observeMode()
             .drop(1)
-            .onEach { mode ->
+            .onEach { savedMode ->
                 val previous = recommendedModeState.value
+                val mode = savedMode?.let { previous ?: it }
                 recommendedModeState.update { mode }
                 if ((previous ?: OutNow) != (mode ?: OutNow)) {
+                    loadData()
+                }
+            }
+            .launchIn(viewModelScope)
+    }
+
+    private fun observeFollowedOutdated() {
+        if (destination.source != Recommended) {
+            return
+        }
+        recommendedFollowPeopleUseCase.observeOutdated()
+            .onEach {
+                if (recommendedModeState.value == ComingSoon) {
                     loadData()
                 }
             }
@@ -173,6 +190,7 @@ internal class AllDiscoverViewModel(
 
                 val data = fetchItems()
                 itemsState.update { data.toImmutableList() }
+                hasMoreData = data.isNotEmpty()
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
@@ -228,8 +246,7 @@ internal class AllDiscoverViewModel(
 
     private suspend fun fetchLocalItems(): List<DiscoverItem> {
         if (recommendedModeState.value == ComingSoon) {
-            return getAnticipatedRecommendationsUseCase
-                .getLocalItems(filterState.value.mode)
+            return getAnticipatedRecommendationsUseCase.getLocalItems(filterState.value.mode)
                 .map(::toDiscoverItem)
         }
         val source = destination.source
@@ -243,13 +260,7 @@ internal class AllDiscoverViewModel(
     private suspend fun fetchItems(page: Int = 1): List<DiscoverItem> {
         val filter = filterState.value
         if (recommendedModeState.value == ComingSoon) {
-            return getAnticipatedRecommendationsUseCase.getItems(
-                mode = filter.mode,
-                limit = DEFAULT_ALL_LIMIT,
-                page = page,
-                skipLocal = true,
-                filters = filter,
-            ).map(::toDiscoverItem)
+            return fetchComingSoon(page = page, filter = filter)
         }
         return when (filter.mode) {
             Media -> {
@@ -268,6 +279,19 @@ internal class AllDiscoverViewModel(
                 fetchMovies(page = page, filter = filter)
             }
         }
+    }
+
+    private suspend fun fetchComingSoon(
+        page: Int,
+        filter: GlobalFilter,
+    ): List<DiscoverItem> {
+        return getAnticipatedRecommendationsUseCase.getItems(
+            mode = filter.mode,
+            limit = DEFAULT_ALL_LIMIT,
+            page = page,
+            skipLocal = true,
+            filters = filter,
+        ).map(::toDiscoverItem)
     }
 
     private suspend fun fetchShows(
@@ -337,9 +361,8 @@ internal class AllDiscoverViewModel(
             return
         }
         analytics.logRecommendedMode(source = "all_discover_recommended", mode = mode.value)
-        viewModelScope.launch {
-            recommendedModeUseCase.setMode(mode)
-        }
+        recommendedModeState.update { mode }
+        loadData()
     }
 
     fun setFilter(filter: GlobalFilter) {
@@ -381,7 +404,20 @@ internal class AllDiscoverViewModel(
 
 private fun toDiscoverItem(item: RecommendedItem): DiscoverItem {
     return when (item) {
-        is RecommendedItem.ShowItem -> DiscoverItem.ShowItem(show = item.show, sources = item.sources)
-        is RecommendedItem.MovieItem -> DiscoverItem.MovieItem(movie = item.movie, sources = item.sources)
+        is RecommendedItem.ShowItem -> {
+            DiscoverItem.ShowItem(
+                show = item.show,
+                sources = item.sources,
+                followedPeople = item.followedPeople,
+            )
+        }
+
+        is RecommendedItem.MovieItem -> {
+            DiscoverItem.MovieItem(
+                movie = item.movie,
+                sources = item.sources,
+                followedPeople = item.followedPeople,
+            )
+        }
     }
 }

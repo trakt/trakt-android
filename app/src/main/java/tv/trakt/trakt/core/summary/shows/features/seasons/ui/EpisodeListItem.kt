@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +24,9 @@ import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.extensions.toLocal
 import tv.trakt.trakt.common.model.Images
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.ui.composables.FilmProgressIndicator
+import tv.trakt.trakt.core.home.sections.activity.views.ActivityRateButton
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.EpisodeItem
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.mediacards.PanelHorizontalMediaCard
@@ -39,6 +43,8 @@ internal fun EpisodeListItem(
     onMoreClick: ((EpisodeItem) -> Unit)?,
     modifier: Modifier = Modifier,
     highlighted: Boolean = false,
+    rating: UserRating? = null,
+    onRateClick: ((EpisodeItem, Int?) -> Unit)? = null,
 ) {
     val isReleased = episode.episode.rememberReleased()
 
@@ -114,6 +120,16 @@ internal fun EpisodeListItem(
                     when {
                         episode.isLoading -> {
                             FilmProgressIndicator(size = 17.dp)
+                        }
+                        episode.isWatched && onRateClick != null -> {
+                            ActivityRateButton(
+                                rating = rating,
+                                starSize = 17.dp,
+                                onRateClick = { onRateClick(episode, it) },
+                                modifier = Modifier
+                                    .wrapContentSize(Alignment.BottomEnd, unbounded = true)
+                                    .offset(x = 4.dp, y = 4.dp),
+                            )
                         }
                         isReleased && !episode.isWatched && episode.isCheckable -> {
                             Icon(

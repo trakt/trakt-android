@@ -106,6 +106,8 @@ internal class FirebaseAnalytics(
         const val SHARE_OPEN = "share_open"
         const val SHARE_PROMPT = "share_prompt"
         const val SOCIAL_FOLLOW = "social_follow"
+        const val PERSON_FOLLOW = "person_follow"
+        const val PERSON_HIDE = "person_hide"
         const val SOCIAL_BLOCK = "social_block"
         const val GETTING_STARTED_START = "getting_started_start"
         const val GETTING_STARTED_OPEN = "getting_started_open"
@@ -143,6 +145,7 @@ internal class FirebaseAnalytics(
         const val EPISODE_SWITCH = "episode_switch"
         const val RECAP_CHAPTER = "recap_chapter"
         const val AWARDS_OPEN = "awards_open"
+        const val PERSON_EPISODES = "person_episodes"
         const val RELATED_MODE = "related_mode"
     }
 
@@ -163,6 +166,8 @@ internal class FirebaseAnalytics(
             SHARE_OPEN,
             SHARE_PROMPT,
             SOCIAL_FOLLOW,
+            PERSON_FOLLOW,
+            PERSON_HIDE,
             SOCIAL_BLOCK,
             GETTING_STARTED_START,
             GETTING_STARTED_OPEN,
@@ -200,6 +205,7 @@ internal class FirebaseAnalytics(
             EPISODE_TAB,
             EPISODE_SWITCH,
             AWARDS_OPEN,
+            PERSON_EPISODES,
             RELATED_MODE,
         )
     }
@@ -349,6 +355,26 @@ internal class FirebaseAnalytics(
     override fun logFollow(action: String) {
         firebaseAnalytics.logEvent(eventName(SOCIAL_FOLLOW)) {
             param(PARAMETER_ACTION, action)
+        }
+    }
+
+    override fun logFollowPerson(
+        action: String,
+        source: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(PERSON_FOLLOW)) {
+            param(PARAMETER_ACTION, action)
+            param(PARAMETER_SOURCE, source)
+        }
+    }
+
+    override fun logHidePerson(
+        action: String,
+        source: String,
+    ) {
+        firebaseAnalytics.logEvent(eventName(PERSON_HIDE)) {
+            param(PARAMETER_ACTION, action)
+            param(PARAMETER_SOURCE, source)
         }
     }
 
@@ -618,6 +644,10 @@ internal class FirebaseAnalytics(
         firebaseAnalytics.logEvent(eventName(RECAP_CHAPTER), null)
     }
 
+    override fun logPersonEpisodes() {
+        firebaseAnalytics.logEvent(eventName(PERSON_EPISODES), null)
+    }
+
     override fun logAwardsOpen(
         source: String,
         type: String,
@@ -805,6 +835,7 @@ internal class FirebaseAnalyticsComments(
     override fun logCommentAdd(
         mediaType: String,
         content: Analytics.CommentContent,
+        hasUserTag: Boolean,
     ) {
         firebase.logEvent(eventName(COMMENTS_ADD)) {
             param(PARAMETER_MEDIA_TYPE, mediaType.lowercase())
@@ -812,13 +843,19 @@ internal class FirebaseAnalyticsComments(
         }
     }
 
-    override fun logReplyAdd(content: Analytics.CommentContent) {
+    override fun logReplyAdd(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
         firebase.logEvent(eventName(COMMENTS_ADD)) {
             param(PARAMETER_CONTENT, content.parameterValue())
         }
     }
 
-    override fun logCommentEdit(content: Analytics.CommentContent) {
+    override fun logCommentEdit(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
         firebase.logEvent(eventName(COMMENTS_EDIT)) {
             param(PARAMETER_CONTENT, content.parameterValue())
         }

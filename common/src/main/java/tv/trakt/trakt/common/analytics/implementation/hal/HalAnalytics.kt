@@ -38,11 +38,13 @@ import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_EPIS
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_EPISODE_TAB
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_FILTER
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_FOLLOW
+import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_FOLLOW_PERSON
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_END
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_OPEN
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_SKIP
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_START
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_GETTING_STARTED_STEP
+import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_HIDE_PERSON
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_INSIGHTS_OPEN
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_INSIGHTS_TAB
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_LINK
@@ -56,6 +58,7 @@ import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_MOVI
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_OFFLINE_QUEUED
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_OFFLINE_REPLAYED
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_PAGE_VIEW
+import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_PERSON_EPISODES
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_RECAP_CHAPTER
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_RECAP_OPEN
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_RECAP_TAB
@@ -224,6 +227,20 @@ internal class HalAnalytics(
 
     override fun logFollow(action: String) {
         events.track(EVENT_FOLLOW, dims = mapOf(DIM_ACTION to action))
+    }
+
+    override fun logFollowPerson(
+        action: String,
+        source: String,
+    ) {
+        events.track(EVENT_FOLLOW_PERSON, dims = mapOf(DIM_ACTION to action, DIM_SOURCE to source))
+    }
+
+    override fun logHidePerson(
+        action: String,
+        source: String,
+    ) {
+        events.track(EVENT_HIDE_PERSON, dims = mapOf(DIM_ACTION to action, DIM_SOURCE to source))
     }
 
     override fun logGettingStartedStart(done: Int) {
@@ -462,6 +479,10 @@ internal class HalAnalytics(
 
     override fun logRecapChapter() {
         events.track(EVENT_RECAP_CHAPTER)
+    }
+
+    override fun logPersonEpisodes() {
+        events.track(EVENT_PERSON_EPISODES)
     }
 
     override fun logAwardsOpen(

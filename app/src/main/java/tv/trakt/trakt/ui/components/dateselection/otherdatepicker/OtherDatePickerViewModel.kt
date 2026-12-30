@@ -85,7 +85,9 @@ internal class OtherDatePickerViewModel(
                 )
 
                 itemsState.update { items ->
-                    (items.orEmpty() + nextItems).toImmutableList()
+                    (items.orEmpty() + nextItems)
+                        .distinctBy { it.id }
+                        .toImmutableList()
                 }
 
                 pages += 1

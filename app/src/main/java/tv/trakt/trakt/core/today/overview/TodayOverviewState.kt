@@ -6,6 +6,7 @@ import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentSetOf
 import tv.trakt.trakt.common.helpers.LoadingState
 import tv.trakt.trakt.common.helpers.extensions.nowLocal
+import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.today.overview.model.TodayDayKind
@@ -28,6 +29,7 @@ internal data class TodayOverviewState(
     val navigateShow: TraktId? = null,
     val navigateMovie: TraktId? = null,
     val navigateEpisode: Pair<TraktId, Episode>? = null,
+    val comment: Comment? = null,
 ) {
     val range: TodayRange = TodayRange.forDay(day, now)
 

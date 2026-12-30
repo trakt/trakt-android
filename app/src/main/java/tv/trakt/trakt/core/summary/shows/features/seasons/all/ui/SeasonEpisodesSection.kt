@@ -16,11 +16,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.helpers.extensions.rememberDurationFormat
 import tv.trakt.trakt.common.helpers.preview.PreviewData
+import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.ratings.UserRating
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.summary.shows.features.seasons.model.EpisodeItem
 import tv.trakt.trakt.core.summary.shows.features.seasons.ui.EpisodeListItem
@@ -41,6 +45,8 @@ internal fun LazyListScope.SeasonEpisodesSection(
     onMoreClick: ((EpisodeItem) -> Unit)?,
     selectedEpisodeId: TraktId? = null,
     progressInPanel: Boolean = false,
+    ratings: ImmutableMap<TraktId, UserRating> = persistentMapOf(),
+    onRateClick: ((EpisodeItem, Int?) -> Unit)? = null,
 ) {
     when {
         loading -> {
@@ -128,6 +134,8 @@ internal fun LazyListScope.SeasonEpisodesSection(
                     onCheckClick = onCheckEpisodeClick,
                     onCheckLongClick = onCheckEpisodeLongClick,
                     onMoreClick = onMoreClick,
+                    rating = ratings[item.episode.ids.trakt],
+                    onRateClick = onRateClick,
                     highlighted = item.episode.ids.trakt == selectedEpisodeId,
                     modifier = Modifier
                         .padding(contentPadding)
@@ -180,6 +188,14 @@ private fun PreviewSeasonEpisodesSection() {
                 onCheckEpisodeLongClick = null,
                 onMoreClick = null,
                 selectedEpisodeId = 2.toTraktId(),
+                ratings = persistentMapOf(
+                    1.toTraktId() to UserRating(
+                        mediaId = 1.toTraktId(),
+                        mediaType = MediaType.Episode,
+                        rating = 8,
+                    ),
+                ),
+                onRateClick = { _, _ -> },
             )
         }
     }

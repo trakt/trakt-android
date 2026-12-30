@@ -89,8 +89,8 @@ internal fun MatchTier.labelRes(kind: Kind): Int {
 @Composable
 internal fun MatchTier.color(kind: Kind): Color {
     return when (this) {
-        MatchTier.NotForYou -> TraktTheme.colors.textSecondary.copy(alpha = 0.5F)
-        MatchTier.NotYourUsual -> TraktTheme.colors.textSecondary.copy(alpha = 0.7F)
+        MatchTier.NotForYou -> TraktTheme.colors.textSecondary.copy(alpha = 0.7F)
+        MatchTier.NotYourUsual -> TraktTheme.colors.textSecondary.copy(alpha = 0.9F)
         MatchTier.Maybe -> if (kind == Kind.Hype) Orange200 else Blue300
         MatchTier.GoodFit -> if (kind == Kind.Hype) Orange300 else Green400
         MatchTier.TopPick -> if (kind == Kind.Hype) Orange400 else Yellow300

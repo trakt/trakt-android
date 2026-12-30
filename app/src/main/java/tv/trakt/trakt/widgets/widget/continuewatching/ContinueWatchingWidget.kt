@@ -1,6 +1,7 @@
 package tv.trakt.trakt.widgets.widget.continuewatching
 
 import android.content.Context
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceIn
@@ -139,7 +140,13 @@ private fun WidgetBody(
                     },
                 )
                 .appWidgetBackground()
-                .cornerRadius(android.R.dimen.system_app_widget_background_radius)
+                .cornerRadius(
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        android.R.dimen.system_app_widget_background_radius
+                    } else {
+                        R.dimen.default_widget_corner_radius
+                    },
+                )
                 .padding(horizontal = WidgetDimensions.spacingLarge)
                 .padding(
                     top = CONTENT_PADDING_TOP,

@@ -30,7 +30,7 @@ public intent functions, and **`state` last**, with only the events block below 
 internal class AllDiscoverViewModel(
     savedStateHandle: SavedStateHandle,
     private val filterManager: GlobalFilterManager,
-    private val collectionStateProvider: CollectionStateProvider,
+    collectionStateProvider: CollectionStateProvider,
 ) : ViewModel() {
     private val destination = savedStateHandle.toRoute<DiscoverDestination>()
     private val initialState = AllDiscoverState()

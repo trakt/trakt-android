@@ -4,7 +4,9 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,15 +22,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import coil3.imageLoader
+import coil3.memory.MemoryCache
 import kotlinx.collections.immutable.ImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Images.Size
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.ui.theme.colors.Shade700
+import tv.trakt.trakt.core.people.follow.ui.OutlinePillHeight
 import tv.trakt.trakt.core.summary.people.model.PersonLink
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
 import tv.trakt.trakt.core.summary.people.model.PersonLinks
@@ -47,6 +53,7 @@ internal fun PersonDetailsHeader(
     modifier: Modifier = Modifier,
     onLinkClick: ((PersonLinkType) -> Unit)? = null,
     topRightContent: (@Composable () -> Unit)? = null,
+    followContent: (@Composable () -> Unit)? = null,
 ) {
     val uriHandler = LocalUriHandler.current
     val links = remember(person.socialIds) {
@@ -58,11 +65,19 @@ internal fun PersonDetailsHeader(
         onLinkClick?.invoke(link.type)
     }
 
+    val imageLoader = LocalContext.current.imageLoader
+    val placeholderUrl = remember(person.images) {
+        person.images?.getHeadshotUrl(Size.Medium)
+            ?.takeIf { imageLoader.memoryCache?.get(MemoryCache.Key(it)) != null }
+            ?: person.images?.getHeadshotUrl(Size.Thumb)
+    }
+
     DetailsHeader(
         poster = {
             DetailsHeaderPoster(
-                imageUrl = person.images?.getHeadshotUrl(),
-                imagePlaceholderUrl = person.images?.getPosterUrl(Size.Thumb),
+                imageUrl = person.images?.getHeadshotUrl(Size.Full),
+                imagePlaceholderUrl = placeholderUrl,
+                skeleton = person.images?.getHeadshotUrl() != null,
                 accentColor = Shade700,
                 loading = loading,
                 creditsCount = null,
@@ -88,14 +103,22 @@ internal fun PersonDetailsHeader(
                 title = person.name,
                 translation = null,
             )
-            Text(
-                text = person.knownForDepartment
-                    ?.replaceFirstChar { it.uppercaseChar() }
-                    ?: "-",
-                color = TraktTheme.colors.textSecondary,
-                style = TraktTheme.typography.paragraphSmaller,
-                modifier = Modifier.padding(top = 1.dp),
-            )
+            Row(
+                horizontalArrangement = spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .padding(top = if (followContent == null) 1.dp else 8.dp)
+                    .heightIn(min = if (followContent == null) 0.dp else OutlinePillHeight),
+            ) {
+                Text(
+                    text = person.knownForDepartment
+                        ?.replaceFirstChar { it.uppercaseChar() }
+                        ?: "-",
+                    color = TraktTheme.colors.textSecondary,
+                    style = TraktTheme.typography.paragraphSmaller,
+                )
+                followContent?.invoke()
+            }
         },
         modifier = modifier,
     )

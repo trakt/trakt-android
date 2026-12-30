@@ -97,6 +97,20 @@ class UserSocialRemoteSource(
             }
     }
 
+    suspend fun getFriends(
+        userId: String,
+        extended: String?,
+    ): List<UserCommentsDto> {
+        val response = usersApi.getUsersFriends(
+            id = userId,
+            extended = extended,
+        ).body()
+
+        return response
+            .sortedByDescending { it.friendsAt }
+            .map { it.user }
+    }
+
     suspend fun getRequests(extended: String?): List<UserFollowRequestDto> {
         val response = usersApi.getUsersRequestsFollow(
             extended = extended,

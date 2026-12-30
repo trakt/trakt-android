@@ -7,14 +7,25 @@ description: Refresh the Android OpenAPI spec from the trakt-api repo - fast-for
 
 Pulls the latest API contract from the `trakt-api` repo and drops it into `openapi/openapi.json`.
 
-- API repo: `/Users/michal/Documents/Android/trakt/trakt-api` (default branch is `master`, not `main`)
+- API repo: local `trakt-api` checkout, located below as `$API` (default branch is `master`, not `main`)
 - Generator: `projects/openapi/generate.ts`, run via `bun run generate` in `projects/openapi` (repo uses Bun, install with `brew install oven-sh/bun/bun`)
 - Output: `projects/openapi/openapi.json`
-- Destination: `/Users/michal/Documents/Android/trakt/trakt-android-2025/openapi/openapi.json`
+- Destination: `openapi/openapi.json` in this repo, located below as `$ANDROID`
 
 ## Steps
 
-Set `API=/Users/michal/Documents/Android/trakt/trakt-api` and run every git command with `git -C "$API"`.
+Locate both repos first, from inside this repo:
+
+```bash
+ANDROID="$(git rev-parse --show-toplevel)"
+API="$(sed -n 's/^trakt\.api\.dir *= *//p' "$(git rev-parse --path-format=absolute --git-common-dir)/../local.properties")"
+printf 'ANDROID=%s\nAPI=%s\n' "$ANDROID" "$API"
+```
+
+- `API` is empty or not an existing folder: stop and ask the user to add `trakt.api.dir=<path to trakt-api>` to `local.properties`.
+- `local.properties` also holds secrets: read only this line, never print the whole file.
+- Shell variables do not persist between tool calls. Set both to the printed paths at the start of every command below.
+- Run every API repo git command with `git -C "$API"`.
 
 1. **Check state.**
    ```bash
@@ -45,8 +56,8 @@ Set `API=/Users/michal/Documents/Android/trakt/trakt-api` and run every git comm
 
 4. **Copy into Android repo.**
    ```bash
-   cp "$API/projects/openapi/openapi.json" /Users/michal/Documents/Android/trakt/trakt-android-2025/openapi/openapi.json
-   git -C /Users/michal/Documents/Android/trakt/trakt-android-2025 diff --stat -- openapi/openapi.json
+   cp "$API/projects/openapi/openapi.json" "$ANDROID/openapi/openapi.json"
+   git -C "$ANDROID" diff --stat -- openapi/openapi.json
    ```
 
 5. **Restore stash** (only if step 1 created one).
@@ -57,7 +68,7 @@ Set `API=/Users/michal/Documents/Android/trakt/trakt-api` and run every git comm
 
 6. **Regenerate Kotlin client** (skip when step 4 shows no spec changes).
    ```bash
-   cd /Users/michal/Documents/Android/trakt/trakt-android-2025 && ./gradlew openApiGenerate
+   cd "$ANDROID" && ./gradlew openApiGenerate
    ```
    Output lands in `build/generate-resources/`, which is gitignored. Only `openapi/openapi.json` shows up in `git status`.
    On failure: quote the shortest decisive error line and stop.

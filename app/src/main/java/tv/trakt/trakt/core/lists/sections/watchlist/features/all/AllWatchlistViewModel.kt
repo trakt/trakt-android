@@ -53,8 +53,6 @@ import tv.trakt.trakt.common.model.Show
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.common.model.User
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
-import tv.trakt.trakt.common.model.sorting.SortOrder.Desc
-import tv.trakt.trakt.common.model.sorting.SortType.ForYou
 import tv.trakt.trakt.common.model.sorting.Sorting
 import tv.trakt.trakt.core.applinks.ShareArrivalEvents
 import tv.trakt.trakt.core.filters.data.GlobalFilterManager
@@ -408,19 +406,18 @@ internal class AllWatchlistViewModel(
     }
 
     fun setSorting(newSorting: Sorting) {
-        val sorting = if (newSorting.type == ForYou) newSorting.copy(order = Desc) else newSorting
-        if (sorting == sortingState.value) {
+        if (newSorting == sortingState.value) {
             return
         }
 
         loadingState.update { Loading }
         sortingState.update {
             it.copy(
-                type = sorting.type,
-                order = sorting.order,
+                type = newSorting.type,
+                order = newSorting.order,
             )
         }
-        analytics.lists.logListSort(sorting)
+        analytics.lists.logListSort(newSorting)
 
         loadData()
     }

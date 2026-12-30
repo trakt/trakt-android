@@ -44,6 +44,7 @@ import tv.trakt.trakt.common.model.MediaType.Movie
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
+import tv.trakt.trakt.core.people.follow.ui.PeopleErrorView
 import tv.trakt.trakt.core.summary.people.ListEmptyView
 import tv.trakt.trakt.core.summary.people.ListLoadingView
 import tv.trakt.trakt.core.summary.people.helpers.resolveSelectedCreditsFilter
@@ -60,6 +61,7 @@ internal fun MoviesCreditsList(
     userCollection: UserCollectionState,
     person: Person,
     modifier: Modifier = Modifier,
+    error: Exception? = null,
     preferredFilter: String? = null,
     sectionPadding: PaddingValues = PaddingValues(),
     contentPadding: PaddingValues = PaddingValues(),
@@ -70,11 +72,11 @@ internal fun MoviesCreditsList(
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
-    var selectedFilter by rememberSaveable(listItems.keys) {
-        mutableStateOf(
-            resolveSelectedCreditsFilter(listItems, person.knownForDepartment, preferredFilter),
-        )
+    var userFilter by rememberSaveable(listItems.keys) { mutableStateOf<String?>(null) }
+    val defaultFilter = remember(listItems, person.knownForDepartment, preferredFilter) {
+        resolveSelectedCreditsFilter(listItems, person.knownForDepartment, preferredFilter)
     }
+    val selectedFilter = userFilter ?: defaultFilter
 
     Column(
         verticalArrangement = spacedBy(TraktTheme.spacing.mainRowHeaderSpace),
@@ -108,7 +110,12 @@ internal fun MoviesCreditsList(
                 }
 
                 Done -> {
-                    if (listItems.isEmpty()) {
+                    if (error != null) {
+                        PeopleErrorView(
+                            error = error,
+                            modifier = Modifier.padding(sectionPadding),
+                        )
+                    } else if (listItems.isEmpty()) {
                         ListEmptyView(
                             contentPadding = sectionPadding,
                         )
@@ -119,7 +126,7 @@ internal fun MoviesCreditsList(
                                     filters = listItems.keys,
                                     selected = selectedFilter,
                                     onSelected = {
-                                        selectedFilter = it
+                                        userFilter = it
                                         scope.launch {
                                             listState.animateScrollToItem(0)
                                         }

@@ -12,6 +12,7 @@ class TraktRuleSetProvider : RuleSetProvider {
             ruleSetId,
             listOf(
                 ::AccessibilitySemantics,
+                ::ConstructorPropertyAsParameter,
                 ::DashCharacter,
                 ::ForbiddenCall,
                 ::FromDtoPurity,

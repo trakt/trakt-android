@@ -74,6 +74,8 @@ fun fetch(options: FetchOptions): Response
 ## Dependency Injection
 
 - **Constructor injection** for ViewModels, use-cases, repositories, clients.
+- **Plain constructor parameter, not `private val`**, when a collaborator is only read in property
+  initialisers or `init` (lint: `ConstructorPropertyAsParameter`).
 - Wire deps in Koin modules in the owning area's `di/` folder: `common/.../<area>/di/` or `<feature>/di/<Feature>Module.kt`.
 - Scope:
   - **`single { }`** — clients, repositories, caches, expensive/stateful things.

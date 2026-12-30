@@ -188,6 +188,10 @@ plain hyphens.
   `screen_<name>_*`, `error_*`. Add `_tv` suffix for TV-only variants.
 - Use `<plurals>` + `pluralStringResource` for counts. No `+`
   concatenation.
+- Do not flag `%` or `%%` in `values*/strings.xml`. Crowdin imports
+  carry a bare `%` that `.github/scripts/escape_string_percents.py`
+  converts to `%%` in the i18n sync workflows, so intermediate commits
+  on a sync PR can look broken and the final one is correct.
 
 ## Testing
 

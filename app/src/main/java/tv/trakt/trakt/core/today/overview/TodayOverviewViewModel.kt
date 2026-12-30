@@ -21,6 +21,7 @@ import timber.log.Timber
 import tv.trakt.trakt.common.analytics.Analytics
 import tv.trakt.trakt.common.core.sync.changes.DataChange.Kind
 import tv.trakt.trakt.common.core.sync.changes.DataChanges
+import tv.trakt.trakt.common.core.today.model.FollowingActivity
 import tv.trakt.trakt.common.core.today.model.TodayForYouItem
 import tv.trakt.trakt.common.core.today.model.TodayMedia
 import tv.trakt.trakt.common.helpers.LoadingState
@@ -29,8 +30,11 @@ import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.nowLocal
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
+import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.Episode
 import tv.trakt.trakt.common.model.TraktId
+import tv.trakt.trakt.common.model.toTraktId
+import tv.trakt.trakt.core.comments.features.details.CommentDetailsDelegate
 import tv.trakt.trakt.core.today.overview.model.TodayDayKind
 import tv.trakt.trakt.core.today.overview.model.TodayGrouping
 import tv.trakt.trakt.core.today.overview.model.TodayOverview
@@ -46,6 +50,7 @@ internal class TodayOverviewViewModel(
     private val analytics: Analytics,
     private val dataChanges: DataChanges,
     navigationFactory: MediaNavigationDelegate.Factory,
+    commentDetailsFactory: CommentDetailsDelegate.Factory,
 ) : ViewModel() {
     private val now = nowLocal()
     private val initialState = TodayOverviewState(now = now)
@@ -57,6 +62,7 @@ internal class TodayOverviewViewModel(
     private val dayCountsState = MutableStateFlow(initialState.dayCounts)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val navigation = navigationFactory.create(viewModelScope)
+    private val commentDetails = commentDetailsFactory.create(viewModelScope)
 
     private var loadJob: Job? = null
     private var refreshJob: Job? = null
@@ -187,6 +193,14 @@ internal class TodayOverviewViewModel(
         navigation.clear()
     }
 
+    fun openComment(comment: FollowingActivity.Detail.Comment) {
+        commentDetails.open(comment.id.toInt().toTraktId())
+    }
+
+    fun clearComment() {
+        commentDetails.clear()
+    }
+
     val state = combine(
         dayState,
         groupingState,
@@ -197,6 +211,7 @@ internal class TodayOverviewViewModel(
         navigation.show,
         navigation.movie,
         navigation.episode,
+        commentDetails.comment,
     ) { state ->
         TodayOverviewState(
             now = now,
@@ -209,6 +224,7 @@ internal class TodayOverviewViewModel(
             navigateShow = state[6] as TraktId?,
             navigateMovie = state[7] as TraktId?,
             navigateEpisode = state[8] as Pair<TraktId, Episode>?,
+            comment = state[9] as Comment?,
         )
     }.stateIn(
         scope = viewModelScope,

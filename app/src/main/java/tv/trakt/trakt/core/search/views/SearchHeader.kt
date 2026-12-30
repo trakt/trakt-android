@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -84,6 +85,7 @@ internal fun SearchHeader(
                 icon = painterResource(R.drawable.ic_search_off),
                 shape = CircleShape,
                 border = 1.dp,
+                containerColor = Color.Transparent,
                 endSlot = {
                     if (queryState.text.isNotBlank()) {
                         Icon(

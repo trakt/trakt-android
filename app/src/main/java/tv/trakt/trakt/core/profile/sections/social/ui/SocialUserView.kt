@@ -34,7 +34,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 internal fun SocialUserView(
     user: User,
     modifier: Modifier = Modifier,
-    size: Dp = 56.dp,
+    size: Dp = 64.dp,
     showName: Boolean = true,
     onUserClick: () -> Unit = {},
 ) {

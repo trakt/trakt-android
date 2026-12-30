@@ -112,6 +112,7 @@ private fun MediaSocialActivityContent(
                         )
                     }",
                     modifier = Modifier
+                        .weight(1f, fill = false)
                         .padding(
                             bottom = 4.dp,
                             end = 16.dp,

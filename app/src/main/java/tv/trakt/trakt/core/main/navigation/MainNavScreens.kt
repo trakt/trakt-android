@@ -68,6 +68,8 @@ import tv.trakt.trakt.core.mixtape.navigation.mixtapeScreen
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtape
 import tv.trakt.trakt.core.mixtape.navigation.navigateToMixtapeResults
 import tv.trakt.trakt.core.mixtape.navigation.restartMixtape
+import tv.trakt.trakt.core.people.follow.castcrew.navigation.castCrewScreen
+import tv.trakt.trakt.core.people.follow.castcrew.navigation.navigateToCastCrew
 import tv.trakt.trakt.core.profile.navigation.navigateToProfile
 import tv.trakt.trakt.core.profile.navigation.profileScreen
 import tv.trakt.trakt.core.profile.sections.activity.all.navigation.navigateToProfileActivity
@@ -159,6 +161,13 @@ internal fun NavGraphBuilder.homeScreens(
             onNavigateToTodayOverview = ::navigateToTodayOverview,
             onNavigateToAllWatchlist = ::navigateToAllHomeWatchlist,
             onNavigateToAllRecommended = { navigateToDiscoverAll(DiscoverSection.Recommended) },
+            onNavigateToPerson = { person ->
+                navigateToPerson(
+                    personId = person.ids.trakt,
+                    sourceMediaId = null,
+                    backdropUrl = null,
+                )
+            },
             onNavigateToVip = { navigateToBilling(source = it) },
             onNavigateToToday = ::navigateToTodayStories,
             onNavigateToList = { navigateToListDetails(it) },
@@ -650,6 +659,16 @@ internal fun NavGraphBuilder.listsScreens(
                 )
             },
         )
+        castCrewScreen(
+            onNavigateBack = { popBackStack() },
+            onNavigateToPerson = { person ->
+                navigateToPerson(
+                    personId = person.ids.trakt,
+                    sourceMediaId = null,
+                    backdropUrl = null,
+                )
+            },
+        )
         allWatchlistScreen(
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToMovie = { navigateToMovie(it) },
@@ -663,6 +682,7 @@ internal fun NavGraphBuilder.listsScreens(
                     currentUserId = userId,
                 )
             },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
         allPersonalListScreen(
             onNavigateToShow = { navigateToShow(it) },
@@ -691,6 +711,7 @@ internal fun NavGraphBuilder.listsScreens(
             },
             onNavigateBack = { popBackStack() },
             onNavigateToList = { navigateToListDetails(it) },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
         listDetailsScreen(
             onNavigateBack = { popBackStack() },
@@ -714,6 +735,7 @@ internal fun NavGraphBuilder.listsScreens(
                 navigateToSmartListDetails(it)
             },
             onNavigateToList = { navigateToListDetails(it) },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
         smartListConvertScreen(
             onNavigateBack = { popBackStack() },
@@ -783,6 +805,14 @@ internal fun NavGraphBuilder.profileScreens(
 ) {
     with(controller) {
         profileScreen(
+            onNavigateToPerson = { person ->
+                navigateToPerson(
+                    personId = person.ids.trakt,
+                    sourceMediaId = null,
+                    backdropUrl = null,
+                )
+            },
+            onNavigateToCastCrew = { navigateToCastCrew() },
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateToEpisode = { showId, episode ->
@@ -812,6 +842,7 @@ internal fun NavGraphBuilder.profileScreens(
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateBack = { popBackStack() },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
 
         allLibraryScreen(
@@ -1118,6 +1149,7 @@ internal fun NavGraphBuilder.userProfileScreens(
             onNavigateToShow = { navigateToShow(it) },
             onNavigateToMovie = { navigateToMovie(it) },
             onNavigateBack = { popBackStack() },
+            onNavigateToVip = { navigateToBilling(source = it) },
         )
 
         allUserProfileListsScreen(

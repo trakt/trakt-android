@@ -116,6 +116,20 @@ internal class DebugAnalytics(
         Timber.d("logFollow: action=%s", action)
     }
 
+    override fun logFollowPerson(
+        action: String,
+        source: String,
+    ) {
+        Timber.d("logFollowPerson: action=%s, source=%s", action, source)
+    }
+
+    override fun logHidePerson(
+        action: String,
+        source: String,
+    ) {
+        Timber.d("logHidePerson: action=%s, source=%s", action, source)
+    }
+
     override fun logGettingStartedStart(done: Int) {
         Timber.d("logGettingStartedStart: done=%d", done)
     }
@@ -302,6 +316,10 @@ internal class DebugAnalytics(
         Timber.d("logRecapChapter")
     }
 
+    override fun logPersonEpisodes() {
+        Timber.d("logPersonEpisodes")
+    }
+
     override fun logAwardsOpen(
         source: String,
         type: String,
@@ -407,20 +425,27 @@ internal class DebugAnalyticsComments : Analytics.Comments {
     override fun logCommentAdd(
         mediaType: String,
         content: Analytics.CommentContent,
+        hasUserTag: Boolean,
     ) {
-        Timber.d("logCommentAdd: mediaType=%s, content=%s", mediaType.lowercase(), content)
+        Timber.d("logCommentAdd: mediaType=%s, content=%s, hasUserTag=%s", mediaType.lowercase(), content, hasUserTag)
     }
 
     override fun logCommentRemove() {
         Timber.d("logCommentRemove")
     }
 
-    override fun logReplyAdd(content: Analytics.CommentContent) {
-        Timber.d("logReplyAdd: content=%s", content)
+    override fun logReplyAdd(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
+        Timber.d("logReplyAdd: content=%s, hasUserTag=%s", content, hasUserTag)
     }
 
-    override fun logCommentEdit(content: Analytics.CommentContent) {
-        Timber.d("logCommentEdit: content=%s", content)
+    override fun logCommentEdit(
+        content: Analytics.CommentContent,
+        hasUserTag: Boolean,
+    ) {
+        Timber.d("logCommentEdit: content=%s, hasUserTag=%s", content, hasUserTag)
     }
 
     override fun logReplyRemove() {

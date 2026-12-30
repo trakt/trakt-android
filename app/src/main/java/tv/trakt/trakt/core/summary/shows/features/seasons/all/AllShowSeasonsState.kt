@@ -30,6 +30,7 @@ internal data class AllShowSeasonsState(
     val userReactions: ImmutableMap<Int, Reaction?> = persistentMapOf(),
     val translations: CommentTranslations = CommentTranslations(),
     val seasonUserRating: UserRatingState = UserRatingState(),
+    val episodeRatings: ImmutableMap<TraktId, UserRating> = persistentMapOf(),
     val backgroundUrl: String? = null,
     val items: ShowSeasons = ShowSeasons(),
     val loading: LoadingState = LoadingState.Idle,

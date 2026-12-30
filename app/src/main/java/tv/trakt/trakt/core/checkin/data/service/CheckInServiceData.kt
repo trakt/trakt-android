@@ -8,8 +8,9 @@ internal data class CheckInServiceData(
     val mediaId: Int,
     val mediaType: MediaType,
     val title: String,
-    val mediaTitle: String?,
+    val episodeTitle: String?,
     val mediaImage: String?,
+    val mediaThumbnail: String?,
     val startedAt: Instant,
     val expiresAt: Instant,
     val endsAt: Instant,
@@ -20,8 +21,9 @@ internal data class CheckInServiceData(
 ) {
     companion object Key {
         const val TITLE = "title"
-        const val MEDIA_TITLE = "mediaTitle"
+        const val EPISODE_TITLE = "episodeTitle"
         const val MEDIA_IMAGE = "mediaImage"
+        const val MEDIA_THUMBNAIL = "mediaThumbnail"
         const val MEDIA_ID = "mediaId"
         const val MEDIA_TYPE = "mediaType"
         const val STARTED_AT = "startedAt"
@@ -35,8 +37,9 @@ internal data class CheckInServiceData(
         fun fromBundle(bundle: Bundle): CheckInServiceData {
             return CheckInServiceData(
                 title = bundle.getString(TITLE).orEmpty(),
-                mediaTitle = bundle.getString(MEDIA_TITLE),
+                episodeTitle = bundle.getString(EPISODE_TITLE),
                 mediaImage = bundle.getString(MEDIA_IMAGE),
+                mediaThumbnail = bundle.getString(MEDIA_THUMBNAIL),
                 mediaId = bundle.getInt(MEDIA_ID, -1),
                 mediaType = MediaType.valueOf(requireNotNull(bundle.getString(MEDIA_TYPE))),
                 startedAt = Instant.ofEpochMilli(bundle.getLong(STARTED_AT)),
@@ -53,8 +56,9 @@ internal data class CheckInServiceData(
     fun toBundle(): Bundle {
         return Bundle().apply {
             putString(TITLE, title)
-            mediaTitle?.let { putString(MEDIA_TITLE, it) }
+            episodeTitle?.let { putString(EPISODE_TITLE, it) }
             mediaImage?.let { putString(MEDIA_IMAGE, it) }
+            mediaThumbnail?.let { putString(MEDIA_THUMBNAIL, it) }
             putInt(MEDIA_ID, mediaId)
             putString(MEDIA_TYPE, mediaType.name)
             putLong(STARTED_AT, startedAt.toEpochMilli())

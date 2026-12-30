@@ -42,12 +42,14 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 internal fun PanelHorizontalMediaSkeletonCard(
     modifier: Modifier = Modifier,
     corner: Dp = 16.dp,
+    containerColor: Color = TraktTheme.colors.skeletonContainer,
+    shimmerColor: Color = TraktTheme.colors.skeletonShimmer,
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "infiniteTransition")
     val shimmerTransition by infiniteTransition
         .animateColor(
-            initialValue = TraktTheme.colors.skeletonContainer,
-            targetValue = TraktTheme.colors.skeletonShimmer,
+            initialValue = containerColor,
+            targetValue = shimmerColor,
             animationSpec = infiniteRepeatable(
                 animation = tween(durationMillis = 1000),
                 repeatMode = RepeatMode.Reverse,
@@ -71,7 +73,7 @@ internal fun PanelHorizontalMediaSkeletonCard(
                 .aspectRatio(HorizontalEpisodeImageAspectRatio)
                 .width(TraktTheme.size.horizontalMediumMediaCardSize)
                 .clip(RoundedCornerShape(corner - 2.dp))
-                .background(TraktTheme.colors.skeletonShimmer),
+                .background(shimmerColor),
         )
 
         Column(
@@ -91,7 +93,7 @@ internal fun PanelHorizontalMediaSkeletonCard(
                     modifier = Modifier
                         .fillMaxWidth(0.25f)
                         .clip(RoundedCornerShape(100))
-                        .background(TraktTheme.colors.skeletonShimmer),
+                        .background(shimmerColor),
                 )
 
                 Text(
@@ -100,7 +102,7 @@ internal fun PanelHorizontalMediaSkeletonCard(
                     modifier = Modifier
                         .fillMaxWidth(0.5f)
                         .clip(RoundedCornerShape(100))
-                        .background(TraktTheme.colors.skeletonShimmer),
+                        .background(shimmerColor),
                 )
             }
         }

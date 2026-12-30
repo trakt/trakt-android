@@ -58,6 +58,7 @@ import tv.trakt.trakt.common.model.sorting.SortType.Released
 import tv.trakt.trakt.common.model.sorting.SortType.Title
 import tv.trakt.trakt.common.model.sorting.Sorting
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
+import tv.trakt.trakt.core.billing.model.VipUpsellSource
 import tv.trakt.trakt.core.profile.sections.favorites.all.views.AllFavoritesMovieView
 import tv.trakt.trakt.core.profile.sections.favorites.all.views.AllFavoritesShowView
 import tv.trakt.trakt.resources.R
@@ -66,7 +67,7 @@ import tv.trakt.trakt.ui.components.TraktHeader
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.mediacards.skeletons.PanelMediaSkeletonCard
 import tv.trakt.trakt.ui.components.sorting.SortingSplitButton
-import tv.trakt.trakt.ui.components.sorting.sheets.SortSelectionSheet
+import tv.trakt.trakt.ui.components.sorting.sheets.ForYouSortSelectionSheet
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 @Composable
@@ -76,6 +77,7 @@ internal fun AllUserProfileFavoritesScreen(
     onNavigateBack: () -> Unit,
     onNavigateToShow: (TraktId) -> Unit,
     onNavigateToMovie: (TraktId) -> Unit,
+    onVipClick: (VipUpsellSource) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -109,18 +111,14 @@ internal fun AllUserProfileFavoritesScreen(
         },
     )
 
-    SortSelectionSheet(
+    ForYouSortSelectionSheet(
         active = sortSheet != null,
         selectedSorting = sortSheet,
-        onResult = {
-            viewModel.setSorting(
-                state.sorting.copy(
-                    type = it.type,
-                    order = it.order,
-                ),
-            )
+        onResult = viewModel::setSorting,
+        onVipClick = { onVipClick(VipUpsellSource.ForYouSort) },
+        onDismiss = {
+            sortSheet = null
         },
-        onDismiss = { sortSheet = null },
     )
 }
 
@@ -358,6 +356,7 @@ private fun ContentFilters(
         SortingSplitButton(
             text = stringResource(sorting.type.displayStringRes),
             order = sorting.order,
+            orderEnabled = sorting.type.orderable,
             height = 32.dp,
             onLeadingClick = onSortTypeClick,
             onTrailingClick = onSortOrderClick,

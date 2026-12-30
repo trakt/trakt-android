@@ -24,6 +24,7 @@ data class Person(
     @Serializable(LocalDateSerializer::class)
     val death: LocalDate? = null,
     val heightCm: Float? = null,
+    val followable: Boolean? = null,
 ) {
     fun ageInYears(today: LocalDate): Int? {
         val birth = birthday ?: return null
@@ -63,6 +64,7 @@ fun Companion.fromDto(dto: PersonDto): Person {
         birthday = dto.birthday?.let { LocalDate.parse(it) },
         death = dto.death?.let { LocalDate.parse(it) },
         heightCm = dto.height?.takeIf { it > 0 },
+        followable = dto.followable,
         birthplace = dto.birthplace,
         knownForDepartment = dto.knownForDepartment,
         images = Images.forPerson(dto.ids.trakt.toTraktId()),

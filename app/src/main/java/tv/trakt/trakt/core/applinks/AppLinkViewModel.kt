@@ -23,10 +23,10 @@ import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import tv.trakt.trakt.common.model.Comment
 import tv.trakt.trakt.common.model.TraktId
 import tv.trakt.trakt.core.applinks.model.AppLink
-import tv.trakt.trakt.core.applinks.usecases.GetLinkedCommentUseCase
 import tv.trakt.trakt.core.applinks.usecases.GetLinkedListUseCase
 import tv.trakt.trakt.core.applinks.usecases.RecordShareArrivalUseCase
 import tv.trakt.trakt.core.applinks.usecases.ResolveImdbLinkUseCase
+import tv.trakt.trakt.core.comments.usecases.GetCommentUseCase
 import tv.trakt.trakt.core.people.usecases.GetPersonUseCase
 import tv.trakt.trakt.core.summary.movies.usecases.GetMovieDetailsUseCase
 import tv.trakt.trakt.core.summary.shows.usecases.GetShowDetailsUseCase
@@ -37,7 +37,7 @@ internal class AppLinkViewModel(
     private val getShowDetailsUseCase: GetShowDetailsUseCase,
     private val getMovieDetailsUseCase: GetMovieDetailsUseCase,
     private val getPersonUseCase: GetPersonUseCase,
-    private val getLinkedCommentUseCase: GetLinkedCommentUseCase,
+    private val getCommentUseCase: GetCommentUseCase,
     private val getLinkedListUseCase: GetLinkedListUseCase,
     private val getUserProfileUseCase: GetUserProfileDetailsUseCase,
     private val resolveImdbLinkUseCase: ResolveImdbLinkUseCase,
@@ -53,7 +53,7 @@ internal class AppLinkViewModel(
         if (commentId == null) return null
 
         return try {
-            getLinkedCommentUseCase.getComment(commentId)
+            getCommentUseCase.getComment(commentId)
         } catch (error: Exception) {
             error.rethrowCancellation {
                 if (error.getHttpCode() != HTTP_NOT_FOUND) {
@@ -97,7 +97,7 @@ internal class AppLinkViewModel(
                     }
                     is AppLink.Comment -> {
                         AppLinkEvent.OpenComment(
-                            comment = getLinkedCommentUseCase.getComment(link.id),
+                            comment = getCommentUseCase.getComment(link.id),
                         )
                     }
                     is AppLink.Imdb -> {

@@ -26,7 +26,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.CommentGif
-import tv.trakt.trakt.ui.components.spoilerBlur
+import tv.trakt.trakt.common.ui.composables.spoilerBlur
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 // Fixed ratio reserves space before the GIF loads, so the layout never jumps.

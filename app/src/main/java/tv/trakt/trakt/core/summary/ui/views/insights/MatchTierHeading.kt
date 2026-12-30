@@ -74,7 +74,7 @@ internal fun MatchTierHeading(
                 color = tier.color(kind),
                 style = when (size) {
                     MatchTierHeadingSize.Small -> TraktTheme.typography.heading6.copy(fontSize = 13.sp)
-                    MatchTierHeadingSize.Card -> TraktTheme.typography.heading5
+                    MatchTierHeadingSize.Card -> TraktTheme.typography.heading5.copy(fontSize = 15.sp)
                     MatchTierHeadingSize.Drawer -> TraktTheme.typography.heading3
                 },
             )

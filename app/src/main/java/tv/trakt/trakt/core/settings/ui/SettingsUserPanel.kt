@@ -31,6 +31,7 @@ import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.UserHeaderRow
 import tv.trakt.trakt.ui.components.vip.VipChip
+import tv.trakt.trakt.ui.components.vipBadgeColor
 import tv.trakt.trakt.ui.theme.DefaultCardShape
 import tv.trakt.trakt.ui.theme.TraktTheme
 
@@ -95,6 +96,7 @@ internal fun SettingsUserPanel(
                     VipChip(
                         text = stringResource(it).uppercase(),
                         icon = painterResource(R.drawable.ic_stars),
+                        color = vipBadgeColor(user),
                         onClick = { onClick?.invoke() },
                     )
                 }

@@ -46,13 +46,13 @@ internal fun AllFavoritesShowView(
             ShowMetaFooter(
                 show = item.show,
                 mediaIcon = mediaIcon,
-                rating = sorting.type != UserRating && sorting.type != Runtime,
+                rating = !loading && sorting.type != UserRating && sorting.type != Runtime,
                 userRating = when {
-                    sorting.type == UserRating -> item.userRating
+                    sorting.type == UserRating && !loading -> item.userRating
                     else -> null
                 },
                 duration = when {
-                    sorting.type == Runtime -> item.show.totalRuntime
+                    sorting.type == Runtime && !loading -> item.show.totalRuntime
                     else -> null
                 },
             )

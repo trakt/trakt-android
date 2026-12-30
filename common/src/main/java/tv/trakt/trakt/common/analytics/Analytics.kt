@@ -153,6 +153,24 @@ interface Analytics {
     fun logFollow(action: String)
 
     /**
+     * Logs following or unfollowing a cast or crew member.
+     * @param action The follow action (follow, unfollow).
+     */
+    fun logFollowPerson(
+        action: String,
+        source: String,
+    )
+
+    /**
+     * Logs hiding a suggested cast or crew member.
+     * @param action The hide action (hide, undo).
+     */
+    fun logHidePerson(
+        action: String,
+        source: String,
+    )
+
+    /**
      * Logs the getting started walkthrough being started for an account.
      * @param done Steps already complete when the set started.
      */
@@ -422,6 +440,11 @@ interface Analytics {
     )
 
     /**
+     * Logs opening the episodes a person is credited on in a show.
+     */
+    fun logPersonEpisodes()
+
+    /**
      * Logs switching the related titles mode on a details screen.
      * @param source The details screen name (movie_details, show_details, episode_details).
      * @param mode The selected mode (personal, standard).
@@ -545,6 +568,7 @@ interface Analytics {
         fun logCommentAdd(
             mediaType: String,
             content: CommentContent,
+            hasUserTag: Boolean,
         )
 
         /**
@@ -555,12 +579,18 @@ interface Analytics {
         /**
          * Logs the addition of a reply to a comment.
          */
-        fun logReplyAdd(content: CommentContent)
+        fun logReplyAdd(
+            content: CommentContent,
+            hasUserTag: Boolean,
+        )
 
         /**
          * Logs editing an existing comment or reply.
          */
-        fun logCommentEdit(content: CommentContent)
+        fun logCommentEdit(
+            content: CommentContent,
+            hasUserTag: Boolean,
+        )
 
         /**
          * Logs the removal of a reply to a comment.

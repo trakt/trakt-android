@@ -16,6 +16,7 @@ private val WEB_ROUTES = mapOf(
     "all_library" to "/users/[user]/library",
     "lists" to "/users/[user]/lists",
     "all_lists" to "/users/[user]/lists",
+    "cast_and_crew" to "/users/[user]/cast-and-crew",
     "all_personal_list" to "/users/[user]/lists/[list]",
     "smart_list_convert" to "/lists/smart/convert/[list]",
     "all_activity_personal" to "/history",

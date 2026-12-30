@@ -25,7 +25,6 @@ import org.openapitools.client.models.GetMoviesAwards200ResponseInnerAward
 import org.openapitools.client.models.GetMoviesAwards200ResponseInnerCeremony
 import org.openapitools.client.models.GetMoviesPeople200Response
 import org.openapitools.client.models.GetMoviesPeople200ResponseCastInner
-import org.openapitools.client.models.GetMoviesPeople200ResponseCastInnerPerson
 import org.openapitools.client.models.GetMoviesPeople200ResponseCrewValueInner
 import org.openapitools.client.models.GetMoviesRatings200Response
 import org.openapitools.client.models.GetMoviesRatings200ResponseTrakt
@@ -37,6 +36,7 @@ import org.openapitools.client.models.GetMoviesWatchnow200ResponseValueCableInne
 import org.openapitools.client.models.GetPeopleAwards200ResponseInnerOneOf1Show
 import org.openapitools.client.models.GetPeopleAwards200ResponseInnerOneOfMovie
 import org.openapitools.client.models.GetPeopleMovies200Response
+import org.openapitools.client.models.GetPeopleShowEpisodes200ResponseInner
 import org.openapitools.client.models.GetPeopleShows200Response
 import org.openapitools.client.models.GetRecommendationsMoviesRecommend200ResponseInner
 import org.openapitools.client.models.GetRecommendationsShowsRecommend200ResponseInner
@@ -60,6 +60,7 @@ import org.openapitools.client.models.GetUsersComments200ResponseInner
 import org.openapitools.client.models.GetUsersComments200ResponseInnerComment
 import org.openapitools.client.models.GetUsersFavoritesMedia200ResponseInnerOneOf
 import org.openapitools.client.models.GetUsersFavoritesMedia200ResponseInnerOneOf1
+import org.openapitools.client.models.GetUsersFollowedPeopleAll200ResponseInnerPerson
 import org.openapitools.client.models.GetUsersHiddenGet200ResponseInner
 import org.openapitools.client.models.GetUsersHistoryAll200ResponseInner
 import org.openapitools.client.models.GetUsersHistoryMovies200ResponseInner
@@ -137,7 +138,8 @@ typealias MovieCalendarDto = GetCalendarsMovies200ResponseInnerMovie
 typealias MovieDto = GetCalendarsMedia200ResponseInnerMovie
 typealias MovieIdsDto = GetCalendarsMovies200ResponseInnerMovieIds
 typealias MovieStatsDto = GetMoviesStats200Response
-typealias PersonDto = GetMoviesPeople200ResponseCastInnerPerson
+typealias PersonDto = GetUsersFollowedPeopleAll200ResponseInnerPerson
+typealias PersonShowEpisodeCreditDto = GetPeopleShowEpisodes200ResponseInner
 typealias PersonMoviesDto = GetPeopleMovies200Response
 typealias PersonShowsDto = GetPeopleShows200Response
 typealias PersonSearchDto = GetUsersNotes200ResponseInnerPerson

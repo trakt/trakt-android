@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,18 +33,20 @@ import androidx.compose.ui.graphics.PointMode
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.ui.theme.colors.Shade930
 import tv.trakt.trakt.helpers.extensions.rememberAnimationsDisabled
+import tv.trakt.trakt.ui.theme.TraktTheme
 import kotlin.math.ceil
 import tv.trakt.trakt.R as AppR
 
-private val BackgroundTop = Color(0xFF1C1730)
+private const val BACKGROUND_ACCENT_TINT = 0.15F
 private val BackgroundBottom = Shade930
 private val PosterShape = RoundedCornerShape(12.dp)
 private val DotColor = Color.White.copy(alpha = 0.07F)
@@ -75,9 +76,12 @@ private val BottomRibbon = persistentListOf(
     Poster(AppR.drawable.yir_comfort_rewatcher, rotation = -2F),
 )
 
-internal fun Modifier.yearInReviewBackground(): Modifier =
-    background(Brush.verticalGradient(listOf(BackgroundTop, BackgroundBottom)))
+@Composable
+internal fun Modifier.yearInReviewBackground(): Modifier {
+    val top = lerp(BackgroundBottom, TraktTheme.colors.accent, BACKGROUND_ACCENT_TINT)
+    return background(Brush.verticalGradient(listOf(top, BackgroundBottom)))
         .dotGrid()
+}
 
 private fun Modifier.dotGrid(): Modifier =
     drawWithCache {
@@ -120,6 +124,8 @@ internal fun Modifier.alphaMask(brush: DrawScope.() -> Brush): Modifier =
 internal fun YearInReviewPosterRibbons(
     posterWidth: BoxWithConstraintsScope.() -> Dp,
     modifier: Modifier = Modifier,
+    animated: Boolean = true,
+    posterShape: RoundedCornerShape = PosterShape,
 ) {
     BoxWithConstraints(
         contentAlignment = Alignment.Center,
@@ -132,7 +138,7 @@ internal fun YearInReviewPosterRibbons(
         // Each ribbon must overhang both screen edges by one full cycle so the loop never shows a gap.
         val copies = ceil(maxWidth * 1.3F / cycleWidth).toInt() + 2
 
-        val progress = rememberRibbonProgress()
+        val progress = rememberRibbonProgress(animated)
 
         Column(
             verticalArrangement = spacedBy(posterSpacing * 1.5F),
@@ -144,6 +150,7 @@ internal fun YearInReviewPosterRibbons(
                 posters = TopRibbon,
                 copies = copies,
                 posterWidth = posterWidth,
+                posterShape = posterShape,
                 spacing = posterSpacing,
                 modifier = Modifier
                     .offset(x = posterWidth * 0.1F)
@@ -155,6 +162,7 @@ internal fun YearInReviewPosterRibbons(
                 posters = BottomRibbon,
                 copies = copies,
                 posterWidth = posterWidth,
+                posterShape = posterShape,
                 spacing = posterSpacing,
                 modifier = Modifier
                     .offset(x = -posterWidth * 0.25F)
@@ -167,8 +175,8 @@ internal fun YearInReviewPosterRibbons(
 }
 
 @Composable
-private fun rememberRibbonProgress(): () -> Float {
-    if (rememberAnimationsDisabled()) {
+private fun rememberRibbonProgress(animated: Boolean): () -> Float {
+    if (!animated || rememberAnimationsDisabled()) {
         return { 0.5F }
     }
 
@@ -191,6 +199,7 @@ private fun PosterRibbon(
     posters: ImmutableList<Poster>,
     copies: Int,
     posterWidth: Dp,
+    posterShape: RoundedCornerShape,
     spacing: Dp,
     modifier: Modifier = Modifier,
 ) {
@@ -201,16 +210,16 @@ private fun PosterRibbon(
     ) {
         repeat(copies) {
             posters.forEach { poster ->
-                Image(
-                    painter = painterResource(poster.drawable),
+                AsyncImage(
+                    model = poster.drawable,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .width(posterWidth)
                         .aspectRatio(POSTER_RATIO)
                         .graphicsLayer { rotationZ = poster.rotation }
-                        .shadow(8.dp, PosterShape)
-                        .clip(PosterShape),
+                        .shadow(8.dp, posterShape)
+                        .clip(posterShape),
                 )
             }
         }
