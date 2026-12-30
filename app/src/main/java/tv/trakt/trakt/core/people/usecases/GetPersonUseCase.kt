@@ -14,6 +14,10 @@ internal class GetPersonUseCase(
     private val peopleLocalSource: PeopleLocalSource,
     private val peopleRemoteSource: PeopleRemoteSource,
 ) {
+    suspend fun getLocalPerson(personId: TraktId): Person? {
+        return peopleLocalSource.getPerson(personId)
+    }
+
     suspend fun getPerson(personId: TraktId): Person {
         val person = peopleLocalSource.getPerson(personId)
 

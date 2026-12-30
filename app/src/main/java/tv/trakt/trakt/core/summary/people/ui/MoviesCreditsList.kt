@@ -44,6 +44,7 @@ import tv.trakt.trakt.common.model.MediaType.Movie
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
+import tv.trakt.trakt.core.people.follow.ui.PeopleErrorView
 import tv.trakt.trakt.core.summary.people.ListEmptyView
 import tv.trakt.trakt.core.summary.people.ListLoadingView
 import tv.trakt.trakt.core.summary.people.helpers.resolveSelectedCreditsFilter
@@ -60,6 +61,7 @@ internal fun MoviesCreditsList(
     userCollection: UserCollectionState,
     person: Person,
     modifier: Modifier = Modifier,
+    error: Exception? = null,
     preferredFilter: String? = null,
     sectionPadding: PaddingValues = PaddingValues(),
     contentPadding: PaddingValues = PaddingValues(),
@@ -108,7 +110,12 @@ internal fun MoviesCreditsList(
                 }
 
                 Done -> {
-                    if (listItems.isEmpty()) {
+                    if (error != null) {
+                        PeopleErrorView(
+                            error = error,
+                            modifier = Modifier.padding(sectionPadding),
+                        )
+                    } else if (listItems.isEmpty()) {
                         ListEmptyView(
                             contentPadding = sectionPadding,
                         )

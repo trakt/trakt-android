@@ -4,6 +4,8 @@ package tv.trakt.trakt.core.summary.people
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -106,6 +108,9 @@ import tv.trakt.trakt.core.summary.people.model.PersonCreditsSection
 import tv.trakt.trakt.core.summary.people.model.PersonLinkType
 import tv.trakt.trakt.core.summary.people.ui.HistoryCreditsList
 import tv.trakt.trakt.core.summary.people.ui.MoviesCreditsList
+import tv.trakt.trakt.core.summary.people.ui.PersonDetailsErrorView
+import tv.trakt.trakt.core.summary.people.ui.PersonDetailsSkeleton
+import tv.trakt.trakt.core.summary.people.ui.PersonOverviewSkeleton
 import tv.trakt.trakt.core.summary.people.ui.ShowsCreditsList
 import tv.trakt.trakt.core.summary.ui.DetailsBackground
 import tv.trakt.trakt.core.summary.ui.header.PersonDetailsHeader
@@ -117,6 +122,7 @@ import tv.trakt.trakt.ui.theme.TraktTheme
 import java.util.Locale
 
 private val FactsLineSpacing = 16.dp
+internal const val OVERVIEW_COLLAPSED_LINES = 6
 private val FactIconSize = 14.dp
 
 @Composable
@@ -336,6 +342,26 @@ internal fun PersonDetailsContent(
             color = TraktTheme.colors.backgroundPrimary,
         )
 
+        if (state.personDetails == null) {
+            when {
+                state.error != null -> {
+                    PersonDetailsErrorView(
+                        error = state.error,
+                        onBackClick = onBackClick ?: {},
+                        modifier = Modifier.padding(contentPadding),
+                    )
+                }
+
+                state.loadingDetails.isLoading -> {
+                    PersonDetailsSkeleton(
+                        onBackClick = onBackClick ?: {},
+                        sectionPadding = sectionPadding,
+                        contentPadding = contentPadding,
+                    )
+                }
+            }
+        }
+
         state.personDetails?.let { person ->
             LazyColumn(
                 state = listState,
@@ -347,7 +373,7 @@ internal fun PersonDetailsContent(
                 item {
                     PersonDetailsHeader(
                         person = person,
-                        loading = state.loadingDetails.isLoading,
+                        loading = state.loadingDetails.isLoading && person.ids.imdb == null,
                         onShareClick = {
                             openShare(person.toShareTarget(source = "person"))
                         },
@@ -399,20 +425,26 @@ internal fun PersonDetailsContent(
                 }
 
                 item {
-                    AnimatedVisibility(
-                        visible = state.loadingDetails == Done,
-                        enter = fadeIn(),
-                        exit = fadeOut(),
-                    ) {
-                        DetailsOverview(
-                            loading = state.loadingDetails,
-                            overview = person.biography,
-                            onShowLinkClick = onShowLinkClick,
-                            onMovieLinkClick = onMovieLinkClick,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = TraktTheme.spacing.mainPageHorizontalSpace),
-                        )
+                    Crossfade(
+                        targetState = state.loadingDetails.isLoading && person.biography.isNullOrBlank(),
+                        animationSpec = tween(200),
+                    ) { isLoading ->
+                        if (isLoading) {
+                            PersonOverviewSkeleton(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(sectionPadding),
+                            )
+                        } else {
+                            DetailsOverview(
+                                overview = person.biography,
+                                onShowLinkClick = onShowLinkClick,
+                                onMovieLinkClick = onMovieLinkClick,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(sectionPadding),
+                            )
+                        }
                     }
                 }
 
@@ -443,12 +475,13 @@ internal fun PersonDetailsContent(
 
                 item {
                     AnimatedVisibility(
-                        visible = state.loadingCredits != Idle && state.filter.mode != MediaMode.Movies,
+                        visible = state.loadingShowCredits != Idle && state.filter.mode != MediaMode.Movies,
                         enter = fadeIn(),
                         exit = fadeOut(),
                     ) {
                         ShowsCreditsList(
-                            loading = state.loadingCredits,
+                            loading = state.loadingShowCredits,
+                            error = state.showCreditsError,
                             person = state.personDetails,
                             preferredFilter = state.preferredCreditsFilter,
                             listItems = (state.personShowCredits ?: emptyMap()).toImmutableMap(),
@@ -470,12 +503,13 @@ internal fun PersonDetailsContent(
 
                 item {
                     AnimatedVisibility(
-                        visible = state.loadingCredits != Idle && state.filter.mode != MediaMode.Shows,
+                        visible = state.loadingMovieCredits != Idle && state.filter.mode != MediaMode.Shows,
                         enter = fadeIn(),
                         exit = fadeOut(),
                     ) {
                         MoviesCreditsList(
-                            loading = state.loadingCredits,
+                            loading = state.loadingMovieCredits,
+                            error = state.movieCreditsError,
                             person = state.personDetails,
                             preferredFilter = state.preferredCreditsFilter,
                             listItems = (state.personMovieCredits ?: emptyMap()).toImmutableMap(),
@@ -730,7 +764,6 @@ private data class PersonFact(
 
 @Composable
 private fun DetailsOverview(
-    loading: LoadingState,
     modifier: Modifier = Modifier,
     overview: String? = null,
     onShowLinkClick: ((SlugId) -> Unit)? = null,
@@ -747,9 +780,8 @@ private fun DetailsOverview(
 
     CompositionLocalProvider(LocalUriHandler provides linkUriHandler) {
         Text(
-            text = remember(loading.isLoading, overview, placeholder, linkColor) {
+            text = remember(overview, placeholder, linkColor) {
                 when {
-                    loading.isLoading -> AnnotatedString("")
                     overview.isNullOrBlank() -> AnnotatedString(placeholder)
                     else -> overview.toMarkdownText(linkColor)
                 }
@@ -758,7 +790,7 @@ private fun DetailsOverview(
                 lineHeight = 1.3.em,
             ),
             color = TraktTheme.colors.textSecondary,
-            maxLines = if (isCollapsed) 6 else Int.MAX_VALUE,
+            maxLines = if (isCollapsed) OVERVIEW_COLLAPSED_LINES else Int.MAX_VALUE,
             textAlign = TextAlign.Start,
             overflow = Ellipsis,
             modifier = modifier

@@ -22,10 +22,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import coil3.imageLoader
+import coil3.memory.MemoryCache
 import kotlinx.collections.immutable.ImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.Images.Size
@@ -62,11 +65,18 @@ internal fun PersonDetailsHeader(
         onLinkClick?.invoke(link.type)
     }
 
+    val imageLoader = LocalContext.current.imageLoader
+    val placeholderUrl = remember(person.images) {
+        person.images?.getHeadshotUrl(Size.Medium)
+            ?.takeIf { imageLoader.memoryCache?.get(MemoryCache.Key(it)) != null }
+            ?: person.images?.getHeadshotUrl(Size.Thumb)
+    }
+
     DetailsHeader(
         poster = {
             DetailsHeaderPoster(
-                imageUrl = person.images?.getHeadshotUrl(),
-                imagePlaceholderUrl = person.images?.getPosterUrl(Size.Thumb),
+                imageUrl = person.images?.getHeadshotUrl(Size.Full),
+                imagePlaceholderUrl = placeholderUrl,
                 accentColor = Shade700,
                 loading = loading,
                 creditsCount = null,

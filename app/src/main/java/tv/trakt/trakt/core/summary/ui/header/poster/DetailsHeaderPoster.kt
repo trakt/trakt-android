@@ -182,7 +182,8 @@ fun DetailsHeaderPoster(
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .graphicsLayer {
-                            translationY = 8.5.dp.toPx()
+                            alpha = animatedAlpha.value
+                            translationY = (8.5.dp + animatedTranslation).toPx()
                         },
                 ) {
                     PosterChipsGroup(
