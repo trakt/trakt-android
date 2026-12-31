@@ -9,6 +9,7 @@ import tv.trakt.trakt.common.analytics.Analytics
  */
 internal object HalContract {
     const val EVENT_PAGE_VIEW = "page_view"
+    const val EVENT_CTA = "cta"
     const val EVENT_DISCOVER_MODE = "discover-mode"
     const val EVENT_SHARE_ARRIVAL = "share.arrival"
     const val EVENT_SEARCH = "action.search"

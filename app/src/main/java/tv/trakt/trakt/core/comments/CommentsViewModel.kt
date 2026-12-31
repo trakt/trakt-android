@@ -355,6 +355,10 @@ internal class CommentsViewModel(
         reactions.set(reaction, commentId)
     }
 
+    fun logFirstReviewCta() {
+        analytics.comments.logFirstReviewCta()
+    }
+
     fun logSpoilerReveal() {
         analytics.comments.logSpoilerReveal()
     }

@@ -821,6 +821,7 @@ internal class FirebaseAnalyticsComments(
         const val COMMENTS_REMOVE = "comments_remove"
         const val COMMENTS_TRANSLATE = "comments_translate"
         const val COMMENTS_EDIT = "comments_edit"
+        const val COMMENTS_FIRST_REVIEW_CTA = "comments_first_review_cta"
         const val COMMENTS_SPOILER_REVEAL = "comments_spoiler_reveal"
         const val COMMENTS_GIF_PICKER = "comments_gif_picker"
     }
@@ -829,7 +830,12 @@ internal class FirebaseAnalyticsComments(
         require(eventName(COMMENTS_ADD).length <= EVENT_NAME_LIMIT) { EVENT_NAME_ERROR }
         require(eventName(COMMENTS_REMOVE).length <= EVENT_NAME_LIMIT) { EVENT_NAME_ERROR }
         require(eventName(COMMENTS_TRANSLATE).length <= EVENT_NAME_LIMIT) { EVENT_NAME_ERROR }
-        requireEventNames(COMMENTS_EDIT, COMMENTS_SPOILER_REVEAL, COMMENTS_GIF_PICKER)
+        requireEventNames(
+            COMMENTS_EDIT,
+            COMMENTS_FIRST_REVIEW_CTA,
+            COMMENTS_SPOILER_REVEAL,
+            COMMENTS_GIF_PICKER,
+        )
     }
 
     override fun logCommentAdd(
@@ -879,6 +885,13 @@ internal class FirebaseAnalyticsComments(
         firebase.logEvent(eventName(COMMENTS_TRANSLATE)) {
             param(PARAMETER_COUNT, characters.toLong())
         }
+    }
+
+    override fun logFirstReviewCta() {
+        firebase.logEvent(
+            eventName(COMMENTS_FIRST_REVIEW_CTA),
+            null,
+        )
     }
 
     override fun logSpoilerReveal() {

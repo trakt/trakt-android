@@ -604,6 +604,11 @@ interface Analytics {
         fun logCommentTranslate(characters: Int)
 
         /**
+         * Logs the empty reviews banner being used to write the first review.
+         */
+        fun logFirstReviewCta()
+
+        /**
          * Logs revealing a blurred spoiler comment.
          */
         fun logSpoilerReveal()

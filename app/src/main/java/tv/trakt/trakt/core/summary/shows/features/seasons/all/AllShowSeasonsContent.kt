@@ -74,6 +74,7 @@ internal fun AllShowSeasonsContent(
     onCommentReactionsRequest: ((Comment) -> Unit)? = null,
     onCommentReactionClick: ((Reaction, Comment) -> Unit)? = null,
     onNewCommentClick: (() -> Unit)? = null,
+    onFirstReviewClick: (() -> Unit)? = null,
     onCommentReplyClick: ((Comment) -> Unit)? = null,
     onCommentReplyUserClick: ((Comment, User) -> Unit)? = null,
     onCommentEditClick: ((Comment) -> Unit)? = null,
@@ -246,6 +247,7 @@ internal fun AllShowSeasonsContent(
                             translations = state.translations,
                             progressTotal = state.items.selectedSeason?.episodeCount,
                             mediaWatched = state.items.isSelectedSeasonWatched,
+                            coverUrl = state.show?.images?.getFanartUrl(),
                         ),
                         contentPadding = contentPadding,
                         onFilterClick = { onCommentsFilterClick?.invoke(it) },
@@ -256,6 +258,7 @@ internal fun AllShowSeasonsContent(
                             onCommentReactionClick?.invoke(reaction, comment)
                         },
                         onNewCommentClick = onNewCommentClick,
+                        onFirstReviewClick = onFirstReviewClick,
                         onReplyClick = { onCommentReplyClick?.invoke(it) },
                         onReplyUserClick = { comment, user ->
                             onCommentReplyUserClick?.invoke(comment, user)

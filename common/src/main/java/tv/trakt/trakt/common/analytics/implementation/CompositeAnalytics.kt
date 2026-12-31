@@ -453,6 +453,10 @@ private class CompositeComments(
         targets.forEach { it.logCommentTranslate(characters) }
     }
 
+    override fun logFirstReviewCta() {
+        targets.forEach { it.logFirstReviewCta() }
+    }
+
     override fun logSpoilerReveal() {
         targets.forEach { it.logSpoilerReveal() }
     }

@@ -20,6 +20,7 @@ import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_STATE
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.DIM_TYPE
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_ADD_COMMENT
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_CHECK_IN
+import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_CTA
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_DELETE_COMMENT
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_DROP
 import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.EVENT_EXTRAS
@@ -72,6 +73,7 @@ import tv.trakt.trakt.common.analytics.implementation.hal.HalContract.METRIC_RAT
 private const val ACTION_ADD = "add"
 private const val ACTION_REMOVE = "remove"
 private const val COMMENT = "comment"
+private const val REVIEW = "review"
 
 internal class HalAnalyticsReactions(
     private val events: HalEvents,
@@ -191,6 +193,10 @@ internal class HalAnalyticsComments(
     override fun logReplyRemove() = deleteComment()
 
     override fun logCommentTranslate(characters: Int) = Unit
+
+    override fun logFirstReviewCta() {
+        events.track(EVENT_CTA, dims = mapOf(DIM_TYPE to REVIEW))
+    }
 
     override fun logSpoilerReveal() {
         events.track(EVENT_SPOILER_REVEAL, dims = mapOf(DIM_TYPE to COMMENT))

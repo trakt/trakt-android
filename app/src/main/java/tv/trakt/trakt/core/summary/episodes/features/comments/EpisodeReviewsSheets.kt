@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.toGifQuery
 import tv.trakt.trakt.common.model.Comment
@@ -48,13 +49,14 @@ internal fun MediaCommentsState.toReviewsState(mediaWatched: Boolean): ReviewsSt
         comments = items ?: EmptyImmutableList,
         replies = replies,
         repliesLoading = repliesLoading,
-        loading = loading.isLoading,
+        loading = loading != Done,
         filter = filter,
         language = language,
         reactions = reactions ?: ReviewsState().reactions,
         userReactions = userReactions ?: ReviewsState().userReactions,
         translations = translations,
         mediaWatched = mediaWatched,
+        coverUrl = show?.images?.getFanartUrl(),
     )
 }
 

@@ -408,6 +408,10 @@ internal class AllShowSeasonsViewModel(
         history.removeFromWatched(season)
     }
 
+    fun logFirstReviewCta() {
+        analytics.comments.logFirstReviewCta()
+    }
+
     fun logSpoilerReveal() {
         analytics.comments.logSpoilerReveal()
     }

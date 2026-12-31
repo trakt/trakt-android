@@ -68,6 +68,10 @@ internal fun AllShowSeasonsScreen(
             viewModel.setSeasonCommentReaction(reaction, comment.id)
         },
         onNewCommentClick = { sheetState.postComment = true },
+        onFirstReviewClick = {
+            viewModel.logFirstReviewCta()
+            sheetState.postComment = true
+        },
         onCommentReplyClick = { sheetState.postReply = it to null },
         onCommentReplyUserClick = { comment, user -> sheetState.postReply = comment to user },
         onCommentEditClick = { sheetState.editComment = it },

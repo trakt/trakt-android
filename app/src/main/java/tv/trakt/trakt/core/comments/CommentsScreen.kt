@@ -71,12 +71,11 @@ import tv.trakt.trakt.core.comments.features.translation.external.rememberExtern
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslationEvent
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
 import tv.trakt.trakt.core.comments.model.CommentsFilter
-import tv.trakt.trakt.core.comments.model.commentsLanguageDisplayName
 import tv.trakt.trakt.core.comments.ui.CommentCard
 import tv.trakt.trakt.core.comments.ui.CommentSkeletonCard
 import tv.trakt.trakt.core.comments.ui.CommentsLanguageDropdown
+import tv.trakt.trakt.core.comments.ui.FirstReviewBanner
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.EmptyListCard
 import tv.trakt.trakt.ui.components.backdropimage.ScrollableBackdropImage
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
@@ -122,6 +121,10 @@ internal fun CommentsScreen(
             viewModel.setReaction(reaction, comment.id)
         },
         onNewCommentClick = {
+            postCommentSheet = true
+        },
+        onFirstReviewClick = {
+            viewModel.logFirstReviewCta()
             postCommentSheet = true
         },
         onEditCommentClick = {
@@ -221,6 +224,7 @@ internal fun CommentsContent(
     onReplyUserClick: ((Comment, User) -> Unit)? = null,
     onRepliesClick: ((Comment) -> Unit)? = null,
     onNewCommentClick: (() -> Unit)? = null,
+    onFirstReviewClick: (() -> Unit)? = null,
     onEditCommentClick: ((Comment) -> Unit)? = null,
     onDeleteCommentClick: ((Comment) -> Unit)? = null,
     onDeleteReplyClick: ((Comment) -> Unit)? = null,
@@ -252,6 +256,7 @@ internal fun CommentsContent(
         )
 
         ContentList(
+            coverUrl = state.backgroundUrl,
             listState = listState,
             listFilter = state.filter,
             listLanguage = state.language,
@@ -262,11 +267,12 @@ internal fun CommentsContent(
             userReactions = (state.userReactions ?: emptyMap()).toImmutableMap(),
             translations = state.translations,
             contentPadding = contentPadding,
-            loading = state.loading.isLoading,
+            loading = state.loading != Done,
             progressTotal = state.media?.episodes,
             mediaWatched = state.media?.watched == true,
             user = state.user,
             onRequestReactions = onRequestReactions,
+            onFirstReviewClick = onFirstReviewClick,
             onFilterClick = onFilterClick,
             onLanguageClick = onLanguageClick,
             onReactionClick = onReactionClick,
@@ -325,6 +331,7 @@ internal fun CommentsContent(
 private fun ContentList(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues,
+    coverUrl: String?,
     listItems: ImmutableList<Comment>,
     listReactions: ImmutableMap<Int, ReactionsSummary>,
     listReplies: ImmutableMap<Int, ImmutableList<Comment>>,
@@ -339,6 +346,7 @@ private fun ContentList(
     userReactions: ImmutableMap<Int, Reaction?>,
     translations: CommentTranslations,
     onRequestReactions: ((Comment) -> Unit)? = null,
+    onFirstReviewClick: (() -> Unit)? = null,
     onEditCommentClick: ((Comment) -> Unit)? = null,
     onDeleteCommentClick: ((Comment) -> Unit)? = null,
     onDeleteReplyClick: ((Comment) -> Unit)? = null,
@@ -440,22 +448,10 @@ private fun ContentList(
 
         if (!loading && listItems.isEmpty()) {
             item {
-                val languageName = remember(listLanguage) {
-                    commentsLanguageDisplayName(listLanguage)
-                }
-
-                EmptyListCard(
-                    text = when (languageName) {
-                        null -> {
-                            stringResource(R.string.list_placeholder_comments)
-                        }
-                        else -> {
-                            stringResource(
-                                R.string.list_placeholder_comments_language,
-                                languageName,
-                            )
-                        }
-                    },
+                FirstReviewBanner(
+                    language = listLanguage,
+                    coverUrl = coverUrl,
+                    onAddReviewClick = { onFirstReviewClick?.invoke() },
                 )
             }
         }

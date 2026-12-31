@@ -21,7 +21,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -50,13 +49,11 @@ import tv.trakt.trakt.common.model.reactions.Reaction
 import tv.trakt.trakt.common.model.reactions.ReactionsSummary
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
 import tv.trakt.trakt.core.comments.model.CommentsFilter
-import tv.trakt.trakt.core.comments.model.commentsLanguageDisplayName
 import tv.trakt.trakt.core.comments.ui.CommentCard
 import tv.trakt.trakt.core.comments.ui.CommentSkeletonCard
 import tv.trakt.trakt.core.comments.ui.CommentsLanguageDropdown
+import tv.trakt.trakt.core.comments.ui.FirstReviewBanner
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.EmptyListCard
-import tv.trakt.trakt.ui.components.EmptyVerticalPanelHeight
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
@@ -76,6 +73,7 @@ internal data class ReviewsState(
     val translations: CommentTranslations = CommentTranslations(),
     val progressTotal: Int? = null,
     val mediaWatched: Boolean = false,
+    val coverUrl: String? = null,
 )
 
 internal fun LazyListScope.ReviewsSection(
@@ -87,6 +85,7 @@ internal fun LazyListScope.ReviewsSection(
     onRequestReactions: ((Comment) -> Unit),
     onReactionClick: ((Reaction, Comment) -> Unit),
     onNewCommentClick: (() -> Unit)? = null,
+    onFirstReviewClick: (() -> Unit)? = null,
     onReplyClick: ((Comment) -> Unit)? = null,
     onReplyUserClick: ((Comment, User) -> Unit)? = null,
     onEditCommentClick: ((Comment) -> Unit)? = null,
@@ -229,24 +228,11 @@ internal fun LazyListScope.ReviewsSection(
             }
         } else {
             item {
-                val languageName = remember(state.language) {
-                    commentsLanguageDisplayName(state.language)
-                }
-
-                EmptyListCard(
-                    text = when (languageName) {
-                        null -> {
-                            stringResource(R.string.list_placeholder_comments)
-                        }
-                        else -> {
-                            stringResource(
-                                R.string.list_placeholder_comments_language,
-                                languageName,
-                            )
-                        }
-                    },
+                FirstReviewBanner(
+                    language = state.language,
+                    coverUrl = state.coverUrl,
+                    onAddReviewClick = { onFirstReviewClick?.invoke() },
                     modifier = Modifier
-                        .height(EmptyVerticalPanelHeight)
                         .padding(contentPadding)
                         .padding(bottom = 12.dp)
                         .animateItem(

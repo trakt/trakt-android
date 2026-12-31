@@ -76,13 +76,12 @@ import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslatio
 import tv.trakt.trakt.core.comments.features.translation.model.CommentTranslations
 import tv.trakt.trakt.core.comments.model.CommentsFilter
 import tv.trakt.trakt.core.comments.model.MentionSource
-import tv.trakt.trakt.core.comments.model.commentsLanguageDisplayName
 import tv.trakt.trakt.core.comments.ui.CommentCard
 import tv.trakt.trakt.core.comments.ui.CommentGifLayout
 import tv.trakt.trakt.core.comments.ui.CommentSkeletonCard
 import tv.trakt.trakt.core.comments.ui.CommentsLanguageDropdown
+import tv.trakt.trakt.core.comments.ui.FirstReviewBanner
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.EmptyListCard
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.chips.FilterChip
 import tv.trakt.trakt.ui.components.chips.FilterChipGroup
@@ -137,6 +136,10 @@ internal fun ShowCommentsView(
             commentSheet = it
         },
         onAddCommentClick = {
+            postCommentSheet = true
+        },
+        onFirstReviewClick = {
+            viewModel.logFirstReviewCta()
             postCommentSheet = true
         },
         onEditCommentClick = {
@@ -219,6 +222,7 @@ private fun ShowCommentsContent(
     onFilterClick: ((CommentsFilter) -> Unit)? = null,
     onLanguageClick: ((String?) -> Unit)? = null,
     onAddCommentClick: (() -> Unit)? = null,
+    onFirstReviewClick: (() -> Unit)? = null,
     onEditCommentClick: ((Comment) -> Unit)? = null,
     onDeleteCommentClick: ((Comment) -> Unit)? = null,
     onMoreClick: (() -> Unit)? = null,
@@ -316,26 +320,11 @@ private fun ShowCommentsContent(
                                 .padding(bottom = TraktTheme.spacing.shadowClipSpace),
                         ) {
                             if (state.items?.isEmpty() == true) {
-                                val languageName = remember(state.language) {
-                                    commentsLanguageDisplayName(state.language)
-                                }
-
-                                EmptyListCard(
-                                    text = when (languageName) {
-                                        null -> {
-                                            stringResource(R.string.list_placeholder_comments)
-                                        }
-                                        else -> {
-                                            stringResource(
-                                                R.string.list_placeholder_comments_language,
-                                                languageName,
-                                            )
-                                        }
-                                    },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(TraktTheme.size.commentCardSize)
-                                        .padding(contentPadding),
+                                FirstReviewBanner(
+                                    language = state.language,
+                                    coverUrl = state.show?.images?.getFanartUrl(),
+                                    onAddReviewClick = { onFirstReviewClick?.invoke() },
+                                    modifier = Modifier.padding(contentPadding),
                                 )
                             } else {
                                 ContentList(
