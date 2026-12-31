@@ -1065,6 +1065,7 @@
   <string name="header_export">Exportă</string>
   <string name="header_exporting_data">Exportarea datelor tale</string>
   <string name="header_filters">Filtre</string>
+  <string name="header_first_review">Fii primul care își spune părerea</string>
   <string name="header_follows_leaderboard">Clasament</string>
   <string name="header_game_rated_higher">Mai bine cotat?</string>
   <string name="header_genre">Gen</string>
@@ -1284,10 +1285,10 @@
   <string name="hype_tier_cant_wait">Abia aștept</string>
   <string name="hype_tier_looking_good">Arată bine</string>
   <string name="image_alt_comment_gif">GIF atașat comentariului</string>
-  <string name="image_alt_hype_score">%d%% hype pentru tine</string>
+  <string name="image_alt_hype_score">%d% hype pentru tine</string>
   <string name="image_alt_hype_unknown">Niciun scor de hype pentru tine încă</string>
   <string name="image_alt_list_preview_poster">Afiș pentru o intrare în %s</string>
-  <string name="image_alt_match_score">%d%% potrivire pentru tine</string>
+  <string name="image_alt_match_score">%d% potrivire pentru tine</string>
   <string name="image_alt_match_unknown">Niciun scor de potrivire pentru tine încă</string>
   <string name="image_alt_media_poster">Afișul \"%s\"</string>
   <string name="image_alt_person_headshot">Fotografie tip portret cu %s</string>
@@ -1716,7 +1717,7 @@
   <string name="match_label_soulmates">Suflete pereche</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Potrivire:</string>
-  <string name="match_pill_aria_label">%1$d%% potrivire, %2$s. Deschide detaliile potrivirii.</string>
+  <string name="match_pill_aria_label">%1$d% potrivire, %2$s. Deschide detaliile potrivirii.</string>
   <string name="match_pill_loading_aria_label">Se calculează scorul de potrivire</string>
   <string name="match_tier_good_fit">Potrivire bună</string>
   <string name="match_tier_maybe">Poate</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Durează puțin mai mult decât de obicei</string>
   <string name="review_preparing_body">Vizionările încă se calculează. De obicei durează câteva minute și retrospectiva se va deschide chiar aici când este gata.</string>
   <string name="review_preparing_title">Această retrospectivă este pe drum</string>
-  <string name="row_label_loading_title">Se încarcă numele</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt folosește setările de limbă ale Apple TV-ului tău. Pentru a le actualiza, mergi la:\n\nSetări Apple TV &gt; General &gt; Limbi Apple TV</string>
   <string name="search_report_description">Spune-ne ce căutai. Vom trimite rezultatele pe care le-ai văzut împreună cu raportul tău, privat echipei.</string>
   <string name="search_report_expected_placeholder">Ce te așteptai să găsești? Un titlu și anul ajută.</string>
@@ -2085,7 +2085,7 @@
   <string name="tag_media_sync_webhook_only">Doar webhook</string>
   <string name="tag_mixtape_different_mood">Atmosferă diferită</string>
   <string name="tag_mixtape_kept">Păstrat</string>
-  <string name="tag_mixtape_match">%s%% potrivire</string>
+  <string name="tag_mixtape_match">%s% potrivire</string>
   <string name="tag_mixtape_tap_details">Atinge pentru detalii</string>
   <string name="tag_text_award_nominee">Nominalizare</string>
   <string name="tag_text_award_pending">Nominalizat</string>
@@ -2439,7 +2439,7 @@
   <string name="text_hoard_to_go_years_months">%1$d ani %2$d luni</string>
   <string name="text_hoard_to_go_years_other">%d ani</string>
   <string name="text_hype_lists">Unul dintre cele mai adăugate titluri viitoare în liste</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">Oamenii continuă să-l adauge în listele lor</string>
   <string name="text_hype_out_on">Lansare pe %s</string>
   <string name="text_hype_series_about">Aproape de evaluarea ta obișnuită</string>
@@ -3688,7 +3688,7 @@
   <string name="yir_2026_persona_wildcard_name">Wildcard</string>
   <string name="yir_2026_persona_wildcard_tagline">Niciun șablon nu ți se potrivește. Asta e ideea.</string>
   <string name="yir_2026_persona_year_so_far">Vezi anul tău de până acum</string>
-  <string name="yir_2026_rarity">Doar %1$d%% sunt %2$s</string>
+  <string name="yir_2026_rarity">Doar %1$d% sunt %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Puțin %s</string>
   <string name="yir_2026_reel_and_name_is">Iar %s este</string>
   <string name="yir_2026_reel_and_name_leans">Iar %s înclină spre</string>

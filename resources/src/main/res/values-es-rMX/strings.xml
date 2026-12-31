@@ -1065,6 +1065,7 @@
   <string name="header_export">Exportar</string>
   <string name="header_exporting_data">Exportando tus datos</string>
   <string name="header_filters">Filtros</string>
+  <string name="header_first_review">Sé el primero en compartir tu opinión</string>
   <string name="header_follows_leaderboard">Clasificación</string>
   <string name="header_game_rated_higher">¿Calificado más alto?</string>
   <string name="header_genre">Género</string>
@@ -1284,10 +1285,10 @@
   <string name="hype_tier_cant_wait">No puedo esperar</string>
   <string name="hype_tier_looking_good">Pinta bien</string>
   <string name="image_alt_comment_gif">GIF adjunto al comentario</string>
-  <string name="image_alt_hype_score">%d%% de expectativa para ti</string>
+  <string name="image_alt_hype_score">%d% de expectativa para ti</string>
   <string name="image_alt_hype_unknown">Aún no hay puntuación de expectativa para ti</string>
   <string name="image_alt_list_preview_poster">Póster de una entrada en %s</string>
-  <string name="image_alt_match_score">%d%% de coincidencia para ti</string>
+  <string name="image_alt_match_score">%d% de coincidencia para ti</string>
   <string name="image_alt_match_unknown">Aún no hay puntuación de coincidencia para ti</string>
   <string name="image_alt_media_poster">Póster de \"%s\"</string>
   <string name="image_alt_person_headshot">Retrato de %s</string>
@@ -1716,7 +1717,7 @@
   <string name="match_label_soulmates">Almas gemelas</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Compatibilidad:</string>
-  <string name="match_pill_aria_label">%1$d%% de coincidencia, %2$s. Abrir detalles de la coincidencia.</string>
+  <string name="match_pill_aria_label">%1$d% de coincidencia, %2$s. Abrir detalles de la coincidencia.</string>
   <string name="match_pill_loading_aria_label">Calculando puntuación de coincidencia</string>
   <string name="match_tier_good_fit">Buena opción</string>
   <string name="match_tier_maybe">Tal vez</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Está tardando un poco más de lo normal</string>
   <string name="review_preparing_body">Aún se están sumando las reproducciones. Esto suele tardar unos minutos y el resumen se abrirá aquí mismo en cuanto esté listo.</string>
   <string name="review_preparing_title">Este resumen está en camino</string>
-  <string name="row_label_loading_title">Cargando nombre</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt usa la configuración de idioma de tu Apple TV. Para actualizarla, ve a:\n\nAjustes de Apple TV &gt; General &gt; Idiomas de Apple TV</string>
   <string name="search_report_description">Cuéntanos qué estabas buscando. Enviaremos los resultados que viste junto con tu reporte, de forma privada al equipo.</string>
   <string name="search_report_expected_placeholder">¿Qué esperabas encontrar? El título y el año ayudan.</string>
@@ -2085,7 +2085,7 @@
   <string name="tag_media_sync_webhook_only">Solo Webhook</string>
   <string name="tag_mixtape_different_mood">Estado de ánimo diferente</string>
   <string name="tag_mixtape_kept">Conservado</string>
-  <string name="tag_mixtape_match">%s%% de coincidencia</string>
+  <string name="tag_mixtape_match">%s% de coincidencia</string>
   <string name="tag_mixtape_tap_details">Toca para ver detalles</string>
   <string name="tag_text_award_nominee">Nominado</string>
   <string name="tag_text_award_pending">Nominado</string>
@@ -2439,7 +2439,7 @@
   <string name="text_hoard_to_go_years_months">%1$d a %2$d m</string>
   <string name="text_hoard_to_go_years_other">%d años</string>
   <string name="text_hype_lists">Uno de los próximos títulos más agregados a listas</string>
-  <string name="text_hype_lists_badge">Top %s%%</string>
+  <string name="text_hype_lists_badge">Top %s%</string>
   <string name="text_hype_lists_detail">La gente sigue agregándolo a sus listas</string>
   <string name="text_hype_out_on">Estreno: %s</string>
   <string name="text_hype_series_about">Cerca de tu promedio habitual</string>
@@ -3688,7 +3688,7 @@
   <string name="yir_2026_persona_wildcard_name">El Comodín</string>
   <string name="yir_2026_persona_wildcard_tagline">Ninguna categoría te define. Ese es el punto.</string>
   <string name="yir_2026_persona_year_so_far">Ver tu año hasta ahora</string>
-  <string name="yir_2026_rarity">Solo el %1$d%% son %2$s</string>
+  <string name="yir_2026_rarity">Solo el %1$d% son %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Un poco %s</string>
   <string name="yir_2026_reel_and_name_is">Y %s es</string>
   <string name="yir_2026_reel_and_name_leans">Y %s se inclina por</string>

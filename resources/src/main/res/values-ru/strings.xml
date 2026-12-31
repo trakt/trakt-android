@@ -1065,6 +1065,7 @@
   <string name="header_export">Экспорт</string>
   <string name="header_exporting_data">Экспорт ваших данных</string>
   <string name="header_filters">Фильтры</string>
+  <string name="header_first_review">Будьте первым, кто поделится мнением</string>
   <string name="header_follows_leaderboard">Таблица лидеров</string>
   <string name="header_game_rated_higher">Рейтинг выше?</string>
   <string name="header_genre">Жанр</string>
@@ -1284,10 +1285,10 @@
   <string name="hype_tier_cant_wait">Жду с нетерпением</string>
   <string name="hype_tier_looking_good">Многообещающе</string>
   <string name="image_alt_comment_gif">GIF прикреплен к комментарию</string>
-  <string name="image_alt_hype_score">Уровень ожидания для вас: %d%%</string>
+  <string name="image_alt_hype_score">Уровень ожидания для вас: %d%</string>
   <string name="image_alt_hype_unknown">Для вас пока нет оценки ожидания</string>
   <string name="image_alt_list_preview_poster">Постер для записи в %s</string>
-  <string name="image_alt_match_score">Совпадение для вас: %d%%</string>
+  <string name="image_alt_match_score">Совпадение для вас: %d%</string>
   <string name="image_alt_match_unknown">Пока нет оценки совпадения</string>
   <string name="image_alt_media_poster">Постер \"%s\"</string>
   <string name="image_alt_person_headshot">Портрет %s</string>
@@ -1637,7 +1638,7 @@
   <string name="list_title_awards">Награды</string>
   <string name="list_title_birthdays_this_month">Дни рождения в этом месяце</string>
   <string name="list_title_cast_crew">Актёры и съёмочная группа</string>
-  <string name="list_title_cast_crew_popular">Популярные актеры и создатели</string>
+  <string name="list_title_cast_crew_popular">Популярные актёры и создатели</string>
   <string name="list_title_cast_crew_suggested">Рекомендации для вас</string>
   <string name="list_title_collaborative_lists">Совместные списки</string>
   <string name="list_title_collaborators">Соавторы</string>
@@ -1716,7 +1717,7 @@
   <string name="match_label_soulmates">Родственные души</string>
   <string name="match_label_spin_off">Спин-офф</string>
   <string name="match_pill_anchor">Совпадение:</string>
-  <string name="match_pill_aria_label">%1$d%% совпадения, %2$s. Открыть подробности совпадения.</string>
+  <string name="match_pill_aria_label">%1$d% совпадения, %2$s. Открыть подробности совпадения.</string>
   <string name="match_pill_loading_aria_label">Вычисляется оценка соответствия</string>
   <string name="match_tier_good_fit">Хороший выбор</string>
   <string name="match_tier_maybe">Возможно</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Это займёт чуть больше времени, чем обычно</string>
   <string name="review_preparing_body">Просмотры всё ещё подсчитываются. Обычно это занимает несколько минут, и итоги появятся прямо здесь, как только всё будет готово.</string>
   <string name="review_preparing_title">Итоги скоро будут готовы</string>
-  <string name="row_label_loading_title">Загрузка названия</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt использует языковые настройки вашего Apple TV. Чтобы обновить их, перейдите:\n\nНастройки Apple TV &gt; Основные &gt; Языки Apple TV</string>
   <string name="search_report_description">Расскажите, что вы искали. Мы конфиденциально отправим команде показанные вам результаты вместе с вашим отчетом.</string>
   <string name="search_report_expected_placeholder">Что вы ожидали найти? Название и год помогут.</string>
@@ -2085,7 +2085,7 @@
   <string name="tag_media_sync_webhook_only">Только вебхук</string>
   <string name="tag_mixtape_different_mood">Другое настроение</string>
   <string name="tag_mixtape_kept">Сохранено</string>
-  <string name="tag_mixtape_match">Совпадение: %s%%</string>
+  <string name="tag_mixtape_match">Совпадение: %s%</string>
   <string name="tag_mixtape_tap_details">Нажмите для подробностей</string>
   <string name="tag_text_award_nominee">Номинация</string>
   <string name="tag_text_award_pending">Номинирован</string>
@@ -2439,7 +2439,7 @@
   <string name="text_hoard_to_go_years_months">%1$d г. %2$d мес.</string>
   <string name="text_hoard_to_go_years_other">%d лет</string>
   <string name="text_hype_lists">Один из самых добавляемых в списки будущих релизов</string>
-  <string name="text_hype_lists_badge">Топ %s%%</string>
+  <string name="text_hype_lists_badge">Топ %s%</string>
   <string name="text_hype_lists_detail">Пользователи продолжают добавлять его в списки</string>
   <string name="text_hype_out_on">Выходит %s</string>
   <string name="text_hype_series_about">На уровне вашей обычной оценки</string>
@@ -3688,7 +3688,7 @@
   <string name="yir_2026_persona_wildcard_name">Непредсказуемый</string>
   <string name="yir_2026_persona_wildcard_tagline">Вас невозможно втиснуть в рамки. В этом вся суть.</string>
   <string name="yir_2026_persona_year_so_far">Посмотреть статистику за этот год</string>
-  <string name="yir_2026_rarity">Только %1$d%% являются %2$s</string>
+  <string name="yir_2026_rarity">Только %1$d% являются %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Немного %s</string>
   <string name="yir_2026_reel_and_name_is">И %s —</string>
   <string name="yir_2026_reel_and_name_leans">И %s скорее</string>

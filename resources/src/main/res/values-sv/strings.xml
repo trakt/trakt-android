@@ -1065,6 +1065,7 @@
   <string name="header_export">Exportera</string>
   <string name="header_exporting_data">Exporterar dina data</string>
   <string name="header_filters">Filter</string>
+  <string name="header_first_review">Bli först med att dela din åsikt</string>
   <string name="header_follows_leaderboard">Topplista</string>
   <string name="header_game_rated_higher">Betygsatt högre?</string>
   <string name="header_genre">Genre</string>
@@ -1284,10 +1285,10 @@
   <string name="hype_tier_cant_wait">Kan inte vänta</string>
   <string name="hype_tier_looking_good">Ser lovande ut</string>
   <string name="image_alt_comment_gif">GIF bifogad till kommentaren</string>
-  <string name="image_alt_hype_score">%d %% hype för dig</string>
+  <string name="image_alt_hype_score">%d % hype för dig</string>
   <string name="image_alt_hype_unknown">Ingen hype-poäng för dig än</string>
   <string name="image_alt_list_preview_poster">Affisch för ett objekt i %s</string>
-  <string name="image_alt_match_score">%d %% matchning för dig</string>
+  <string name="image_alt_match_score">%d % matchning för dig</string>
   <string name="image_alt_match_unknown">Ingen matchningspoäng för dig än</string>
   <string name="image_alt_media_poster">\"%s\" affisch</string>
   <string name="image_alt_person_headshot">Porträtt av %s</string>
@@ -1716,7 +1717,7 @@
   <string name="match_label_soulmates">Själsfränder</string>
   <string name="match_label_spin_off">Spin-off</string>
   <string name="match_pill_anchor">Matchning:</string>
-  <string name="match_pill_aria_label">%1$d%% match, %2$s. Öppna matchningsdetaljer.</string>
+  <string name="match_pill_aria_label">%1$d% match, %2$s. Öppna matchningsdetaljer.</string>
   <string name="match_pill_loading_aria_label">Beräknar kompatibilitetspoäng</string>
   <string name="match_tier_good_fit">Bra match</string>
   <string name="match_tier_maybe">Kanske</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Det tar lite längre tid än vanligt</string>
   <string name="review_preparing_body">Spelningarna räknas fortfarande ihop. Det tar vanligtvis några minuter och sammanfattningen öppnas här så fort den är klar.</string>
   <string name="review_preparing_title">Den här sammanfattningen är på väg</string>
-  <string name="row_label_loading_title">Laddar namn</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt använder dina Apple TV-språkinställningar. För att uppdatera dem, gå till:\n\nApple TV Inställningar &gt; Allmänt &gt; Apple TV-språk</string>
   <string name="search_report_description">Berätta vad du letade efter. Vi skickar resultaten du såg tillsammans med din rapport privat till teamet.</string>
   <string name="search_report_expected_placeholder">Vad förväntade du dig att hitta? Titel och årtal underlättar.</string>
@@ -2085,7 +2085,7 @@
   <string name="tag_media_sync_webhook_only">Endast Webhook</string>
   <string name="tag_mixtape_different_mood">Annan känsla</string>
   <string name="tag_mixtape_kept">Behållen</string>
-  <string name="tag_mixtape_match">%s%% matchning</string>
+  <string name="tag_mixtape_match">%s% matchning</string>
   <string name="tag_mixtape_tap_details">Tryck för detaljer</string>
   <string name="tag_text_award_nominee">Nominerad</string>
   <string name="tag_text_award_pending">Nominerad</string>
@@ -2439,7 +2439,7 @@
   <string name="text_hoard_to_go_years_months">%1$d år %2$d mån</string>
   <string name="text_hoard_to_go_years_other">%d år</string>
   <string name="text_hype_lists">En av de mest listade kommande titlarna</string>
-  <string name="text_hype_lists_badge">Topp %s%%</string>
+  <string name="text_hype_lists_badge">Topp %s%</string>
   <string name="text_hype_lists_detail">Folk fortsätter lägga till den på sina listor</string>
   <string name="text_hype_out_on">Släpps %s</string>
   <string name="text_hype_series_about">Ungefär som du brukar</string>
@@ -3688,7 +3688,7 @@
   <string name="yir_2026_persona_wildcard_name">Wildcardet</string>
   <string name="yir_2026_persona_wildcard_tagline">Ingen kategori passar dig. Det är hela poängen.</string>
   <string name="yir_2026_persona_year_so_far">Se ditt år hittills</string>
-  <string name="yir_2026_rarity">Endast %1$d%% är %2$s</string>
+  <string name="yir_2026_rarity">Endast %1$d% är %2$s</string>
   <string name="yir_2026_reel_a_little_bit">Litegrann %s</string>
   <string name="yir_2026_reel_and_name_is">Och %s är</string>
   <string name="yir_2026_reel_and_name_leans">Och %s lutar åt</string>

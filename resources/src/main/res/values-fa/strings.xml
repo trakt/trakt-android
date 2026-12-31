@@ -1065,6 +1065,7 @@
   <string name="header_export">خروجی</string>
   <string name="header_exporting_data">در حال صادر کردن داده‌های شما</string>
   <string name="header_filters">فیلترها</string>
+  <string name="header_first_review">اولین نفری باشید که نظر خود را به اشتراک می‌گذارد</string>
   <string name="header_follows_leaderboard">برترین‌ها</string>
   <string name="header_game_rated_higher">بالاتر رتبه‌بندی شده؟</string>
   <string name="header_genre">ژانر</string>
@@ -1284,10 +1285,10 @@
   <string name="hype_tier_cant_wait">بی‌صبرانه منتظر</string>
   <string name="hype_tier_looking_good">امیدوارکننده</string>
   <string name="image_alt_comment_gif">گیف پیوست‌شده به نظر</string>
-  <string name="image_alt_hype_score">%d%% هایپ برای شما</string>
+  <string name="image_alt_hype_score">%d% هایپ برای شما</string>
   <string name="image_alt_hype_unknown">هنوز امتیاز هایپی برای شما وجود ندارد</string>
   <string name="image_alt_list_preview_poster">پوستر برای یک ورودی در %s</string>
-  <string name="image_alt_match_score">%d%% تطابق با شما</string>
+  <string name="image_alt_match_score">%d% تطابق با شما</string>
   <string name="image_alt_match_unknown">هنوز امتیاز تطابقی برای شما وجود ندارد</string>
   <string name="image_alt_media_poster">پوستر \"%s\"</string>
   <string name="image_alt_person_headshot">عکس سر %s</string>
@@ -1716,7 +1717,7 @@
   <string name="match_label_soulmates">هم‌روح‌ها</string>
   <string name="match_label_spin_off">اسپین‌آف</string>
   <string name="match_pill_anchor">همخوانی:</string>
-  <string name="match_pill_aria_label">%1$d%% تطابق، %2$s. جزئیات تطابق را باز کنید.</string>
+  <string name="match_pill_aria_label">%1$d% تطابق، %2$s. جزئیات تطابق را باز کنید.</string>
   <string name="match_pill_loading_aria_label">در حال محاسبه امتیاز تطابق</string>
   <string name="match_tier_good_fit">همخوانی خوب</string>
   <string name="match_tier_maybe">شاید</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">کمی بیشتر از معمول طول می‌کشد</string>
   <string name="review_preparing_body">دفعات تماشا هنوز در حال جمع‌بندی هستند. این کار معمولاً چند دقیقه طول می‌کشد و مرور به محض آماده شدن در همین‌جا باز می‌شود.</string>
   <string name="review_preparing_title">این مرور در راه است</string>
-  <string name="row_label_loading_title">در حال بارگذاری نام</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt از تنظیمات زبان Apple TV شما استفاده می‌کند. برای به‌روزرسانی آن، به مسیر زیر بروید:\n\nتنظیمات Apple TV &gt; عمومی &gt; زبان‌های Apple TV</string>
   <string name="search_report_description">به ما بگویید دنبال چه چیزی بودید. ما نتایجی را که دیدید همراه با گزارشتان، به‌صورت خصوصی برای تیم ارسال خواهیم کرد.</string>
   <string name="search_report_expected_placeholder">انتظار داشتید چه چیزی پیدا کنید؟ عنوان و سال کمک می‌کنند.</string>
@@ -2085,7 +2085,7 @@
   <string name="tag_media_sync_webhook_only">فقط وب‌هوک</string>
   <string name="tag_mixtape_different_mood">حس و حال متفاوت</string>
   <string name="tag_mixtape_kept">نگه داشته شده</string>
-  <string name="tag_mixtape_match">%s%% تطابق</string>
+  <string name="tag_mixtape_match">%s% تطابق</string>
   <string name="tag_mixtape_tap_details">برای جزئیات ضربه بزنید</string>
   <string name="tag_text_award_nominee">نامزد</string>
   <string name="tag_text_award_pending">نامزدشده</string>
@@ -3688,7 +3688,7 @@
   <string name="yir_2026_persona_wildcard_name">کارت آزاد</string>
   <string name="yir_2026_persona_wildcard_tagline">هیچ قالبی به شما نمی‌خورد. نکته همین است.</string>
   <string name="yir_2026_persona_year_so_far">مشاهده سال شما تا به امروز</string>
-  <string name="yir_2026_rarity">فقط %1$d%% %2$s هستند</string>
+  <string name="yir_2026_rarity">فقط %1$d% %2$s هستند</string>
   <string name="yir_2026_reel_a_little_bit">کمی %s</string>
   <string name="yir_2026_reel_and_name_is">و %s است</string>
   <string name="yir_2026_reel_and_name_leans">و %s متمایل است به</string>
