@@ -83,7 +83,6 @@ internal class ShowDetailsViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val infoState = MutableStateFlow(initialState.info)
     private val notePromptState = MutableStateFlow(initialState.notePrompt)
-    private val watchlistPromptState = MutableStateFlow(initialState.watchlistPrompt)
     private val errorState = MutableStateFlow(initialState.error)
     private val lightsaberState = MutableStateFlow(initialState.lightsaber)
 
@@ -92,7 +91,6 @@ internal class ShowDetailsViewModel(
         showId = showId,
         origin = origin,
         onInfo = { info -> infoState.update { info } },
-        onWatchlistAdded = { watchlistPromptState.update { true } },
         onError = { error -> errorState.update { error } },
         currentShow = { showState.value },
     )
@@ -315,10 +313,6 @@ internal class ShowDetailsViewModel(
         notePromptState.update { false }
     }
 
-    fun clearWatchlistPrompt() {
-        watchlistPromptState.update { false }
-    }
-
     fun clearNavigation() {
         navigateEpisodeState.update { null }
     }
@@ -342,7 +336,6 @@ internal class ShowDetailsViewModel(
         sessionManager.observeProfile(),
         lightsaberState,
         notePromptState,
-        watchlistPromptState,
     ) { state ->
         ShowDetailsState(
             show = state[0] as Show?,
@@ -362,7 +355,6 @@ internal class ShowDetailsViewModel(
             user = state[14] as User?,
             lightsaber = state[15] as Boolean,
             notePrompt = state[16] as Boolean,
-            watchlistPrompt = state[17] as Boolean,
         )
     }.stateIn(
         scope = viewModelScope,

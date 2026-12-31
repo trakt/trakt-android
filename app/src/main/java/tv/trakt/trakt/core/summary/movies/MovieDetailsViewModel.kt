@@ -79,7 +79,6 @@ internal class MovieDetailsViewModel(
     private val loadingState = MutableStateFlow(initialState.loading)
     private val infoState = MutableStateFlow(initialState.info)
     private val notePromptState = MutableStateFlow(initialState.notePrompt)
-    private val watchlistPromptState = MutableStateFlow(initialState.watchlistPrompt)
     private val errorState = MutableStateFlow(initialState.error)
     private val lightsaberState = MutableStateFlow(initialState.lightsaber)
 
@@ -88,7 +87,6 @@ internal class MovieDetailsViewModel(
         movieId = movieId,
         origin = origin,
         onInfo = { info -> infoState.update { info } },
-        onWatchlistAdded = { watchlistPromptState.update { true } },
         onError = { error -> errorState.update { error } },
     )
     private val ratings = ratingsFactory.create(
@@ -300,10 +298,6 @@ internal class MovieDetailsViewModel(
         notePromptState.update { false }
     }
 
-    fun clearWatchlistPrompt() {
-        watchlistPromptState.update { false }
-    }
-
     @Suppress("UNCHECKED_CAST")
     val state = combine(
         movieState,
@@ -322,7 +316,6 @@ internal class MovieDetailsViewModel(
         sessionManager.observeProfile(),
         lightsaberState,
         notePromptState,
-        watchlistPromptState,
     ) { state ->
         MovieDetailsState(
             movie = state[0] as Movie?,
@@ -341,7 +334,6 @@ internal class MovieDetailsViewModel(
             user = state[13] as User?,
             lightsaber = state[14] as Boolean,
             notePrompt = state[15] as Boolean,
-            watchlistPrompt = state[16] as Boolean,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -59,7 +59,6 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tv.trakt.trakt.LocalRatePromptVisibility
 import tv.trakt.trakt.LocalSnackbarState
-import tv.trakt.trakt.LocalWatchlistPromptState
 import tv.trakt.trakt.common.core.lists.manage.ManageListsTarget
 import tv.trakt.trakt.common.helpers.DynamicStringResource
 import tv.trakt.trakt.common.helpers.LoadingState
@@ -171,7 +170,6 @@ internal fun ShowDetailsScreen(
     val openShare = LocalOpenShare.current
     val haptic = LocalHapticFeedback.current
     val snack = LocalSnackbarState.current
-    val watchlistPrompt = LocalWatchlistPromptState.current
     val localRateVisibility = LocalRatePromptVisibility.current
 
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -575,24 +573,6 @@ internal fun ShowDetailsScreen(
             snack.showFavoriteNotePrompt(context.resources) {
                 notesViewModel.addNote(NoteType.Favorites)
             }
-        }
-    }
-
-    LaunchedEffect(state.watchlistPrompt) {
-        val show = state.show
-        if (!state.watchlistPrompt || show == null) {
-            return@LaunchedEffect
-        }
-        haptic.performHapticFeedback(Confirm)
-        viewModel.clearWatchlistPrompt()
-        if (listsSheet != null) {
-            return@LaunchedEffect
-        }
-        scope.launch {
-            watchlistPrompt.show(
-                show = show,
-                onChangeList = { listsSheet = show },
-            )
         }
     }
 
