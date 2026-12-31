@@ -45,6 +45,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 import tv.trakt.trakt.common.model.livingposter.LivingPoster
 import tv.trakt.trakt.common.model.livingposter.LivingPosterEffect
 import tv.trakt.trakt.core.summary.livingposter.model.LayerMotion
@@ -60,6 +61,7 @@ import tv.trakt.trakt.core.summary.livingposter.ui.painters.MotionSources
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.SkySample
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.UNIT_WIDTH
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.createEffectPainter
+import tv.trakt.trakt.core.summary.livingposter.ui.painters.createNeonHalo
 import tv.trakt.trakt.core.summary.livingposter.ui.painters.sampleLuminance
 
 private val cardShape = RoundedCornerShape(24.dp)
@@ -119,24 +121,12 @@ internal fun LivingPosterStage(
     val motionShaders by produceState<Map<String, LayerMotionShader>?>(initialValue = null, stack) {
         value = withContext(Dispatchers.Default) { stack.toMotionShaders() }
     }
-    val ready = layersLoaded && masksSettled && motionMapSettled && paintersPrepared && motionShaders != null
-    val currentOnReady by rememberUpdatedState(onReady)
-    LaunchedEffect(ready) { currentOnReady(ready) }
-    DisposableEffect(Unit) { onDispose { currentOnReady(false) } }
-
     val backdropKey = remember(stack) {
         stack.firstNotNullOfOrNull { (it as? LivingPosterStackItem.Painted)?.sources?.backdrop }
     }
     val backdropState = backdropKey?.let { layerStates[it] } as? AsyncImagePainter.State.Success
     val backdropBitmap = remember(backdropState) { backdropState?.result?.image?.toBitmap() }
     val sky by rememberSkySample(stack, backdropState)
-    val motion = rememberLivingPosterMotion(tiltEnabled)
-    var motionStart by rememberSaveable(stack) { mutableStateOf<Float?>(null) }
-    LaunchedEffect(ready) {
-        if (ready && motionStart == null) {
-            motionStart = motion.seconds
-        }
-    }
     val motionLayerBitmaps = remember(layerStates, motionShaders) {
         motionShaders.orEmpty().keys.associateWith { itemKey ->
             (layerStates[itemKey] as? AsyncImagePainter.State.Success)?.result?.image?.toBitmap()
@@ -144,6 +134,23 @@ internal fun LivingPosterStage(
     }
     val motionMapBitmap = remember(motionMapState) {
         (motionMapState as? AsyncImagePainter.State.Success)?.result?.image?.toBitmap()
+    }
+    val inputsLoaded = layersLoaded && motionMapSettled && motionShaders != null
+    val neonHalos by produceState<Map<String, Bitmap>?>(initialValue = null, inputsLoaded, stack) {
+        if (!inputsLoaded) return@produceState
+        value = withContext(Dispatchers.Default) { stack.toNeonHalos(motionLayerBitmaps, motionMapBitmap) }
+    }
+    val ready = inputsLoaded && masksSettled && paintersPrepared && neonHalos != null
+    val currentOnReady by rememberUpdatedState(onReady)
+    LaunchedEffect(ready) { currentOnReady(ready) }
+    DisposableEffect(Unit) { onDispose { currentOnReady(false) } }
+
+    val motion = rememberLivingPosterMotion(tiltEnabled)
+    var motionStart by rememberSaveable(stack) { mutableStateOf<Float?>(null) }
+    LaunchedEffect(ready) {
+        if (ready && motionStart == null) {
+            motionStart = motion.seconds
+        }
     }
     val planeScale = if (tiltEnabled) PLANE_SCALE else 1F
 
@@ -174,6 +181,7 @@ internal fun LivingPosterStage(
                 shaders = motionShaders.orEmpty(),
                 layers = motionLayerBitmaps,
                 map = motionMapBitmap,
+                halos = neonHalos.orEmpty(),
                 elapsedSeconds = frame.seconds - (motionStart ?: frame.seconds),
             ),
         )
@@ -207,6 +215,7 @@ private class MotionPainting(
     val shaders: Map<String, LayerMotionShader>,
     val layers: Map<String, Bitmap?>,
     val map: Bitmap?,
+    val halos: Map<String, Bitmap>,
     val elapsedSeconds: Float,
 )
 
@@ -281,7 +290,7 @@ private fun DrawScope.drawMotion(
     val motion = painting.motion
     val shader = motion.shaders[key] ?: return false
     val brush = shader.brush(
-        sources = MotionSources(image = motion.layers[key], field = motion.map),
+        sources = MotionSources(image = motion.layers[key], field = motion.map, halo = motion.halos[key]),
         canvasSize = size,
         seconds = painting.frame.seconds,
         elapsedSeconds = motion.elapsedSeconds,
@@ -320,6 +329,23 @@ private val LivingPosterStackItem.motion: LayerMotion?
 
 private fun ImmutableList<LivingPosterStackItem>.toMotionShaders(): Map<String, LayerMotionShader> {
     return mapNotNull { item -> item.motion?.let(LayerMotionShader::create)?.let { item.key to it } }
+        .toMap()
+}
+
+private fun ImmutableList<LivingPosterStackItem>.toNeonHalos(
+    layers: Map<String, Bitmap?>,
+    map: Bitmap?,
+): Map<String, Bitmap> {
+    if (map == null) return emptyMap()
+
+    return filter { it.motion?.effect?.kind == LivingPosterEffect.Kind.Neon }
+        .mapNotNull { item ->
+            val layer = layers[item.key] ?: return@mapNotNull null
+            runCatching { createNeonHalo(layer, map) }
+                .onFailure { Timber.w(it, "Living poster neon halo unavailable") }
+                .getOrNull()
+                ?.let { item.key to it }
+        }
         .toMap()
 }
 

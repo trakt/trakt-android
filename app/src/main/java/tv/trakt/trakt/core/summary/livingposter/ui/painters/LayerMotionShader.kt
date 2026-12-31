@@ -9,6 +9,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ShaderBrush
+import androidx.core.graphics.createBitmap
 import timber.log.Timber
 import tv.trakt.trakt.common.model.livingposter.LivingPosterEffect.Kind
 import tv.trakt.trakt.core.summary.livingposter.model.LayerMotion
@@ -23,10 +24,12 @@ private val steamTint = floatArrayOf(0.55F, 0.64F, 0.74F)
 private const val LAYER_MOTION_AGSL = """
 uniform shader layerImage;
 uniform shader motionField;
+uniform shader halo;
 uniform float2 canvasSize;
 uniform float2 fit;
 uniform float2 imageSize;
 uniform float2 fieldSize;
+uniform float2 haloSize;
 uniform float t;
 uniform float amt;
 uniform float mode;
@@ -103,6 +106,7 @@ half4 main(float2 position) {
     float alpha = premultiplied.a;
     float3 c = alpha > 0.0 ? premultiplied.rgb / alpha : float3(0.0);
     float l = dot(c, float3(0.3, 0.59, 0.11));
+    float3 spill = float3(0.0);
 
     if (mode > 1.5 && mode < 2.5) {
         c *= 1.0 + w * amt * slope * 0.035;
@@ -121,6 +125,9 @@ half4 main(float2 position) {
         float3 dead = mix(c * 0.42, float3(l * 0.42), 0.35);
         c *= 1.0 - off * 0.45 * m.b * amt;
         c = mix(c, mix(lit, dead, off), clamp(m.r * amt, 0.0, 1.0));
+        float swell = 0.78 + 0.22 * sin(t * 1.3 + signId * 6.0);
+        float3 light = float3(halo.eval(uv * haloSize).rgb);
+        spill = light * smoothstep(0.0, 0.3, m.b) * swell * hum * (1.0 - off) * amt;
     }
 
     if (mode > 5.5 && mode < 6.5) {
@@ -140,14 +147,17 @@ half4 main(float2 position) {
         c += amt * ((b1 + b2) * bright * 0.7 + g * 0.75) * tint * (0.4 + l);
     }
 
-    return half4(float4(clamp(c, 0.0, 1.0) * alpha, alpha));
+    float3 surface = clamp(c, 0.0, 1.0) * alpha;
+    float coverage = mix(alpha, 1.0, max(spill.r, max(spill.g, spill.b)));
+    return half4(float4(surface + spill * (1.0 - surface), coverage));
 }
 """
 
-/** [image] is the layer being moved, [field] the poster's motion map. */
+/** [image] is the layer being moved, [field] the poster's motion map, [halo] a neon sign's spill. */
 internal class MotionSources(
     val image: Bitmap?,
     val field: Bitmap?,
+    val halo: Bitmap? = null,
 )
 
 /**
@@ -162,6 +172,7 @@ internal class LayerMotionShader(
     private val shader = RuntimeShader(LAYER_MOTION_AGSL)
     private val amount = intensityScale(motion.effect.intensity)
     private val bitmapShaders = mutableMapOf<String, Pair<Bitmap, BitmapShader>>()
+    private val noHalo = createBitmap(1, 1).apply { eraseColor(android.graphics.Color.BLACK) }
 
     init {
         val tint = when (motion.effect.kind) {
@@ -196,13 +207,16 @@ internal class LayerMotionShader(
 
         val image = sources.image ?: sources.field ?: return null
         val field = sources.field ?: image
+        val halo = sources.halo ?: noHalo
 
         shader.setInputShader("layerImage", bitmapShader("layerImage", image))
         shader.setInputShader("motionField", bitmapShader("motionField", field))
+        shader.setInputShader("halo", bitmapShader("halo", halo))
         shader.setFloatUniform("canvasSize", canvasSize.width, canvasSize.height)
         shader.setFloatUniform("fit", coverFit(image, canvasSize))
         shader.setFloatUniform("imageSize", image.width.toFloat(), image.height.toFloat())
         shader.setFloatUniform("fieldSize", field.width.toFloat(), field.height.toFloat())
+        shader.setFloatUniform("haloSize", halo.width.toFloat(), halo.height.toFloat())
         shader.setFloatUniform("t", seconds)
         shader.setFloatUniform("amt", amount * smoothstep(0F, RAMP_SECONDS, elapsedSeconds))
 
