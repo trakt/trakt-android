@@ -1,9 +1,7 @@
 package tv.trakt.trakt.core.main.ui.menubar
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement.Absolute.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -22,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -42,11 +39,9 @@ import tv.trakt.trakt.core.home.navigation.HomeDestination
 import tv.trakt.trakt.core.lists.navigation.ListsDestination
 import tv.trakt.trakt.core.main.MainSearchStateHolder
 import tv.trakt.trakt.core.main.model.NavigationItem
-import tv.trakt.trakt.core.profile.navigation.ProfileDestination
 import tv.trakt.trakt.core.search.navigation.SearchDestination
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
-import tv.trakt.trakt.ui.components.usertier.UserAvatar
 import tv.trakt.trakt.ui.theme.TraktTheme
 
 private val menuBarPillHeight = 60.dp
@@ -90,7 +85,6 @@ internal fun TraktMenuBar(
     user: User? = null,
     searchState: MainSearchStateHolder,
     onSelected: (NavigationItem) -> Unit = {},
-    onProfileSelected: () -> Unit = {},
     onReselected: () -> Unit = {},
 ) {
     TraktMenuBarContent(
@@ -100,7 +94,6 @@ internal fun TraktMenuBar(
         user = user,
         stateHolder = searchState,
         onSelected = onSelected,
-        onProfileClick = onProfileSelected,
         onReselected = onReselected,
     )
 }
@@ -113,7 +106,6 @@ private fun TraktMenuBarContent(
     enabled: Boolean = true,
     user: User? = null,
     onSelected: (NavigationItem) -> Unit = {},
-    onProfileClick: () -> Unit = {},
     onReselected: () -> Unit = {},
 ) {
     val onItemClick: (NavigationItem) -> Unit = { item ->
@@ -165,25 +157,6 @@ private fun TraktMenuBarContent(
                         modifier = Modifier.weight(1f),
                     )
                 }
-
-                val profileSelected = destination
-                    ?.hierarchy
-                    ?.any { it.hasRoute(ProfileDestination::class) } == true
-
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.weight(1f),
-                ) {
-                    ProfileItem(
-                        user = user,
-                        selected = profileSelected,
-                        onClick = {
-                            if (enabled && !profileSelected) {
-                                onProfileClick()
-                            }
-                        },
-                    )
-                }
             }
 
             if (user != null) {
@@ -228,52 +201,6 @@ private fun NavigationTab(
                 else -> TraktTheme.colors.navigationContent
             },
         )
-    }
-}
-
-@Composable
-fun ProfileItem(
-    modifier: Modifier = Modifier,
-    user: User? = null,
-    selected: Boolean = false,
-    onClick: () -> Unit = {},
-) {
-    val size = 26.dp
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier
-            .size(size)
-            .onClick(onClick = onClick),
-    ) {
-        val vipAccent = TraktTheme.colors.vipAccent
-        val accent = TraktTheme.colors.accent
-
-        val borderColor = remember(user?.isAnyVip, selected) {
-            when {
-                selected -> accent
-                user?.isAnyVip == true -> vipAccent
-                else -> White
-            }
-        }
-
-        if (user != null) {
-            UserAvatar(
-                user = user,
-                borderWidth = 2.dp,
-                borderColor = borderColor,
-                ringColor = if (selected) accent else null,
-                modifier = Modifier.size(size),
-            )
-        } else {
-            Image(
-                painter = painterResource(R.drawable.ic_person_placeholder),
-                contentDescription = null,
-                modifier = Modifier
-                    .size(size)
-                    .border(2.dp, borderColor, CircleShape)
-                    .clip(CircleShape),
-            )
-        }
     }
 }
 

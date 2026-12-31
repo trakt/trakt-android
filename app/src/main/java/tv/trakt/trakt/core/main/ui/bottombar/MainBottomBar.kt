@@ -70,7 +70,6 @@ internal fun MainBottomBar(
     onCheckInMediaClick: () -> Unit = {},
     onCheckInDismiss: () -> Unit = {},
     onMenuSelected: (NavigationItem) -> Unit = {},
-    onProfileSelected: () -> Unit = {},
     onMenuReselected: () -> Unit = {},
 ) {
     AnimatedVisibility(
@@ -145,7 +144,6 @@ internal fun MainBottomBar(
                 user = state.user,
                 searchState = searchState,
                 onSelected = onMenuSelected,
-                onProfileSelected = onProfileSelected,
                 onReselected = onMenuReselected,
             )
         }

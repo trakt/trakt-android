@@ -99,6 +99,8 @@ import tv.trakt.trakt.core.summary.shows.navigation.navigateToShow
 import tv.trakt.trakt.core.vipveteran.model.LocalUserTierState
 import tv.trakt.trakt.core.welcome.WelcomeScreen
 import tv.trakt.trakt.core.welcome.onboarding.OnboardingScreen
+import tv.trakt.trakt.ui.components.headerbar.HeaderProfile
+import tv.trakt.trakt.ui.components.headerbar.LocalHeaderProfile
 import tv.trakt.trakt.ui.components.seasonal.SeasonalDecor
 import tv.trakt.trakt.ui.snackbar.MainSnackbarHost
 import tv.trakt.trakt.ui.theme.TraktTheme
@@ -320,7 +322,25 @@ private fun MainScreenContent(
         ).takeIf { state.user != null && gettingStartedState.visible }
     }
 
-    CompositionLocalProvider(LocalGettingStartedHeader provides gettingStartedHeader) {
+    val profileSelected = currentDestination?.hasRoute(ProfileDestination::class) == true
+    val headerProfile = remember(state.user, profileSelected, navController, startAuthorization) {
+        HeaderProfile(
+            user = state.user,
+            selected = profileSelected,
+            onClick = {
+                if (state.user != null) {
+                    navController.navigateToMainDestination(ProfileDestination)
+                } else {
+                    startAuthorization(LoginSource.Gated)
+                }
+            },
+        )
+    }
+
+    CompositionLocalProvider(
+        LocalGettingStartedHeader provides gettingStartedHeader,
+        LocalHeaderProfile provides headerProfile,
+    ) {
         Box(
             modifier = modifier.fillMaxSize(),
         ) {
@@ -388,13 +408,6 @@ private fun MainScreenContent(
                             onMenuSelected = {
                                 if (state.user != null || it.destination == HomeDestination) {
                                     navController.navigateToMainDestination(it.destination)
-                                } else {
-                                    startAuthorization(LoginSource.Gated)
-                                }
-                            },
-                            onProfileSelected = {
-                                if (state.user != null) {
-                                    navController.navigateToMainDestination(ProfileDestination)
                                 } else {
                                     startAuthorization(LoginSource.Gated)
                                 }
