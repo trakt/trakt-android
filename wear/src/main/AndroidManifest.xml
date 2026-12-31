@@ -18,6 +18,12 @@
       android:value="false"
       />
 
+    <!-- Firebase is here for crash reports only. Watch sessions must not count as phone usage. -->
+    <meta-data
+      android:name="firebase_analytics_collection_deactivated"
+      android:value="true"
+      />
+
     <activity
       android:name=".MainActivity"
       android:exported="true"

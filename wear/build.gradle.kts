@@ -1,8 +1,11 @@
 import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
+import com.google.gms.googleservices.GoogleServicesTask
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 // Google Play needs a unique code for every upload, shared by the phone and the watch app.
@@ -91,6 +94,16 @@ android {
     }
 }
 
+// The watch app shares the application ids of the phone app, so it reports to the same Firebase apps.
+androidComponents {
+    onVariants { variant ->
+        val variantName = variant.name.replaceFirstChar(Char::uppercase)
+        tasks.named<GoogleServicesTask>("process${variantName}GoogleServices") {
+            googleServicesJsonFiles.set(listOf(rootProject.file("app/google-services.json")))
+        }
+    }
+}
+
 dependencies {
     implementation(project(":resources"))
     implementation(project(":common"))
@@ -112,6 +125,9 @@ dependencies {
     implementation(project.dependencies.platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.android.compose)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
 
     implementation(libs.timber)
 }
