@@ -2,7 +2,6 @@ package tv.trakt.trakt.core.summary.movies.features.actors
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -15,8 +14,8 @@ import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
-import tv.trakt.trakt.common.model.CastPerson
 import tv.trakt.trakt.common.model.Movie
+import tv.trakt.trakt.core.summary.credits.model.CastOrCrew
 import tv.trakt.trakt.core.summary.movies.features.actors.usecases.GetMovieActorsUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
@@ -29,7 +28,7 @@ internal class MovieActorsViewModel(
 ) : ViewModel() {
     private val initialState = MovieActorsState()
 
-    private val itemsState = MutableStateFlow(initialState.items)
+    private val peopleState = MutableStateFlow(initialState.people)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val collapse = CollapseDelegate(
         manager = collapsingManager,
@@ -47,7 +46,7 @@ internal class MovieActorsViewModel(
             try {
                 loadingState.update { Loading }
 
-                itemsState.update {
+                peopleState.update {
                     getActorsUseCase.getCastCrew(movie.ids.trakt)
                 }
             } catch (error: Exception) {
@@ -65,15 +64,14 @@ internal class MovieActorsViewModel(
         collapse.set(collapsed)
     }
 
-    @Suppress("UNCHECKED_CAST")
     val state = combine(
-        itemsState,
+        peopleState,
         loadingState,
         collapse.state,
         errorState,
     ) { state ->
         MovieActorsState(
-            items = state[0] as ImmutableList<CastPerson>?,
+            people = state[0] as CastOrCrew?,
             loading = state[1] as LoadingState,
             collapsed = state[2] as Boolean,
             error = state[3] as Exception?,

@@ -40,14 +40,21 @@ import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Idle
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
+import tv.trakt.trakt.common.helpers.extensions.EmptyImmutableList
 import tv.trakt.trakt.common.helpers.extensions.onClick
+import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.CastPerson
+import tv.trakt.trakt.common.model.CrewPerson
 import tv.trakt.trakt.common.model.Person
 import tv.trakt.trakt.common.ui.composables.rememberCacheWindow
+import tv.trakt.trakt.core.summary.credits.model.CastOrCrew
+import tv.trakt.trakt.core.summary.credits.model.CrewCredit
+import tv.trakt.trakt.core.summary.people.model.PersonCreditsRole
+import tv.trakt.trakt.core.summary.ui.views.CrewCreditsRow
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.components.TraktSectionHeader
 import tv.trakt.trakt.ui.components.mediacards.VerticalMediaCard
@@ -59,7 +66,7 @@ internal fun MovieActorsView(
     viewModel: MovieActorsViewModel,
     headerPadding: PaddingValues,
     contentPadding: PaddingValues,
-    onPersonClick: (Person) -> Unit,
+    onPersonClick: (Person, PersonCreditsRole) -> Unit,
     onMoreClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -83,9 +90,14 @@ private fun MovieActorsContent(
     headerPadding: PaddingValues = PaddingValues(),
     contentPadding: PaddingValues = PaddingValues(),
     onCollapse: (collapsed: Boolean) -> Unit = {},
-    onPersonClick: ((Person) -> Unit)? = null,
+    onPersonClick: (Person, PersonCreditsRole) -> Unit = { _, _ -> },
     onMoreClick: (() -> Unit)? = null,
 ) {
+    val people = state.people
+    if (people?.isEmpty == true && state.loading == Done) {
+        return
+    }
+
     var animateCollapse by rememberSaveable { mutableStateOf(false) }
 
     Column(
@@ -96,7 +108,12 @@ private fun MovieActorsContent(
             ),
     ) {
         TraktSectionHeader(
-            title = stringResource(R.string.list_title_actors),
+            title = stringResource(
+                when {
+                    people?.crew.isNullOrEmpty() -> R.string.list_title_actors
+                    else -> R.string.drawer_meta_info_crew
+                },
+            ),
             collapsed = state.collapsed ?: false,
             onCollapseClick = {
                 animateCollapse = true
@@ -125,13 +142,15 @@ private fun MovieActorsContent(
                     }
 
                     Done -> {
-                        if (state.items?.isEmpty() == true) {
-                            ContentEmpty(
-                                contentPadding = headerPadding,
+                        if (people?.crew.isNullOrEmpty()) {
+                            ContentList(
+                                listItems = people?.cast ?: EmptyImmutableList,
+                                contentPadding = contentPadding,
+                                onPersonClick = { onPersonClick(it, PersonCreditsRole.Acting) },
                             )
                         } else {
-                            ContentList(
-                                listItems = (state.items ?: emptyList()).toImmutableList(),
+                            CrewCreditsRow(
+                                credits = people.crew,
                                 contentPadding = contentPadding,
                                 onPersonClick = onPersonClick,
                             )
@@ -147,7 +166,7 @@ private fun MovieActorsContent(
 private fun ContentList(
     listItems: ImmutableList<CastPerson>,
     contentPadding: PaddingValues,
-    onPersonClick: ((Person) -> Unit)? = null,
+    onPersonClick: (Person) -> Unit,
 ) {
     val listState = rememberLazyListState()
 
@@ -167,11 +186,11 @@ private fun ContentList(
                 more = false,
                 imageUrl = item.images?.getPortraitUrl() ?: item.person.images?.getHeadshotUrl(),
                 fallbackImageUrl = item.person.images?.getHeadshotUrl(),
-                onClick = { onPersonClick?.invoke(item.person) },
+                onClick = { onPersonClick(item.person) },
                 chipContent = {
                     Column(
                         verticalArrangement = Arrangement.Absolute.spacedBy(1.dp),
-                        modifier = Modifier.onClick { onPersonClick?.invoke(item.person) },
+                        modifier = Modifier.onClick { onPersonClick(item.person) },
                     ) {
                         Text(
                             text = item.person.name,
@@ -220,16 +239,6 @@ private fun ContentLoading(
     }
 }
 
-@Composable
-private fun ContentEmpty(contentPadding: PaddingValues) {
-    Text(
-        text = stringResource(R.string.list_placeholder_empty),
-        color = TraktTheme.colors.textSecondary,
-        style = TraktTheme.typography.heading6,
-        modifier = Modifier.padding(contentPadding),
-    )
-}
-
 @OptIn(ExperimentalCoilApi::class)
 @Preview(
     device = "id:pixel_5",
@@ -265,7 +274,6 @@ private fun Preview2() {
         CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
             MovieActorsContent(
                 state = MovieActorsState(
-                    items = emptyList<CastPerson>().toImmutableList(),
                     loading = Loading,
                 ),
             )
@@ -288,7 +296,18 @@ private fun Preview3() {
         CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
             MovieActorsContent(
                 state = MovieActorsState(
-                    items = emptyList<CastPerson>().toImmutableList(),
+                    people = CastOrCrew(
+                        crew = persistentListOf(
+                            CrewCredit(
+                                crew = CrewPerson(
+                                    person = PreviewData.person1,
+                                    jobs = persistentListOf("Creator", "Director"),
+                                    episodesCount = 6,
+                                ),
+                                firstRole = PersonCreditsRole.CreatedBy,
+                            ),
+                        ),
+                    ),
                     loading = Done,
                 ),
             )

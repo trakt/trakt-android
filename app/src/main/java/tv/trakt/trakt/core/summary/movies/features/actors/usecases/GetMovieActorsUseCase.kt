@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.summary.movies.features.actors.usecases
 
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import tv.trakt.trakt.common.data.local.PeopleLocalSource
 import tv.trakt.trakt.common.data.remote.MoviesRemoteSource
@@ -13,20 +12,24 @@ import tv.trakt.trakt.common.model.fromDto
 import tv.trakt.trakt.common.model.toTraktId
 import tv.trakt.trakt.core.featureflags.model.FeatureFlag
 import tv.trakt.trakt.core.featureflags.usecases.FeatureFlagsUseCase
+import tv.trakt.trakt.core.summary.credits.helpers.toCrewCredits
+import tv.trakt.trakt.core.summary.credits.model.CastOrCrew
+
+private const val MAX_PEOPLE = 30
 
 internal class GetMovieActorsUseCase(
     private val remoteSource: MoviesRemoteSource,
     private val peopleLocalSource: PeopleLocalSource,
     private val featureFlagsUseCase: FeatureFlagsUseCase,
 ) {
-    suspend fun getCastCrew(movieId: TraktId): ImmutableList<CastPerson> {
+    suspend fun getCastCrew(movieId: TraktId): CastOrCrew {
         val portraits = featureFlagsUseCase.isEnabled(FeatureFlag.CharacterPortraits)
 
         val castCrew = remoteSource.getCastCrew(movieId)
 
         val cast = (castCrew.cast ?: emptyList())
             .distinctBy { it.person.ids.trakt }
-            .take(30)
+            .take(MAX_PEOPLE)
             .map { person ->
                 CastPerson(
                     characters = person.characters,
@@ -39,8 +42,14 @@ internal class GetMovieActorsUseCase(
                 )
             }
 
-        peopleLocalSource.upsertPeople(cast.map { it.person })
+        if (cast.isNotEmpty()) {
+            peopleLocalSource.upsertPeople(cast.map { it.person })
+            return CastOrCrew(cast = cast.toImmutableList())
+        }
 
-        return cast.toImmutableList()
+        val crew = castCrew.crew.orEmpty().toCrewCredits(MAX_PEOPLE)
+        peopleLocalSource.upsertPeople(crew.map { it.crew.person })
+
+        return CastOrCrew(crew = crew)
     }
 }

@@ -2,7 +2,6 @@ package tv.trakt.trakt.core.summary.shows.features.actors
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,9 +21,9 @@ import tv.trakt.trakt.common.helpers.LoadingState.Done
 import tv.trakt.trakt.common.helpers.LoadingState.Loading
 import tv.trakt.trakt.common.helpers.extensions.recordError
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
-import tv.trakt.trakt.common.model.CastPerson
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.core.summary.credits.model.CastOrCrew
 import tv.trakt.trakt.core.summary.shows.features.actors.usecases.GetShowActorsUseCase
 import tv.trakt.trakt.helpers.collapsing.CollapseDelegate
 import tv.trakt.trakt.helpers.collapsing.CollapsingManager
@@ -39,7 +38,7 @@ internal class ShowActorsViewModel(
 ) : ViewModel() {
     private val initialState = ShowActorsState()
 
-    private val itemsState = MutableStateFlow(initialState.items)
+    private val peopleState = MutableStateFlow(initialState.people)
     private val loadingState = MutableStateFlow(initialState.loading)
     private val errorState = MutableStateFlow(initialState.error)
     private val collapse = CollapseDelegate(
@@ -67,10 +66,10 @@ internal class ShowActorsViewModel(
                 loadingState.update { Loading }
 
                 val spoilersHidden = async { loadSpoilersHidden() }
-                val items = getActorsUseCase.getCastCrew(show.ids.trakt)
+                val people = getActorsUseCase.getCastCrew(show.ids.trakt)
 
                 spoilersHiddenState.update { spoilersHidden.await() }
-                itemsState.update { items }
+                peopleState.update { people }
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     errorState.update { error }
@@ -102,16 +101,15 @@ internal class ShowActorsViewModel(
         collapse.set(collapsed)
     }
 
-    @Suppress("UNCHECKED_CAST")
     val state = combine(
-        itemsState,
+        peopleState,
         loadingState,
         errorState,
         collapse.state,
         spoilersHiddenState,
     ) { state ->
         ShowActorsState(
-            items = state[0] as ImmutableList<CastPerson>?,
+            people = state[0] as CastOrCrew?,
             loading = state[1] as LoadingState,
             error = state[2] as Exception?,
             collapsed = state[3] as Boolean,
