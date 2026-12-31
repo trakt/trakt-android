@@ -5,6 +5,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Google Play needs a unique code for every upload, shared by the phone and the watch app.
+private val wearVersionCodeOffset = 10_000_000
+
 private val localProperties = gradleLocalProperties(rootDir, providers)
 
 android {
@@ -23,7 +26,7 @@ android {
         minSdk = libs.versions.minSdkWear.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
 
-        versionCode = libs.versions.versionCode.get().toInt()
+        versionCode = wearVersionCodeOffset + libs.versions.versionCode.get().toInt()
         versionName = libs.versions.versionName.get()
     }
 
