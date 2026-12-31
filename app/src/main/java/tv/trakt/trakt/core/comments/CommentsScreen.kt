@@ -451,7 +451,6 @@ private fun ContentList(
                 FirstReviewBanner(
                     language = listLanguage,
                     coverUrl = coverUrl,
-                    authenticated = user != null,
                     onAddReviewClick = { onFirstReviewClick?.invoke() },
                 )
             }

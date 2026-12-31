@@ -323,7 +323,6 @@ private fun ShowCommentsContent(
                                 FirstReviewBanner(
                                     language = state.language,
                                     coverUrl = state.show?.images?.getFanartUrl(),
-                                    authenticated = state.user != null,
                                     onAddReviewClick = { onFirstReviewClick?.invoke() },
                                     modifier = Modifier.padding(contentPadding),
                                 )

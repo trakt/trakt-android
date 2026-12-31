@@ -324,7 +324,6 @@ private fun MovieCommentsContent(
                                 FirstReviewBanner(
                                     language = state.language,
                                     coverUrl = state.movie?.images?.getFanartUrl(),
-                                    authenticated = state.user != null,
                                     onAddReviewClick = { onFirstReviewClick?.invoke() },
                                     modifier = Modifier.padding(contentPadding),
                                 )

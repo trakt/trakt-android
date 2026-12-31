@@ -231,7 +231,6 @@ internal fun LazyListScope.ReviewsSection(
                 FirstReviewBanner(
                     language = state.language,
                     coverUrl = state.coverUrl,
-                    authenticated = state.user != null,
                     onAddReviewClick = { onFirstReviewClick?.invoke() },
                     modifier = Modifier
                         .padding(contentPadding)
