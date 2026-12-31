@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
@@ -61,12 +62,21 @@ private val navigationItems = listOf(
         label = R.string.page_title_shows,
         iconOn = R.drawable.ic_discover_on,
         iconOff = R.drawable.ic_discover_off,
+        iconSize = 26.dp,
     ),
     NavigationItem(
         destination = ListsDestination,
         label = R.string.page_title_lists,
         iconOn = R.drawable.ic_lists_on,
-        iconOff = R.drawable.ic_lists_off,
+        iconOff = R.drawable.ic_menu_lists_off,
+        iconSize = 23.dp,
+    ),
+    NavigationItem(
+        destination = HomeDestination,
+        label = R.string.page_title_social_hub,
+        iconOn = R.drawable.ic_person_double,
+        iconOff = R.drawable.ic_person_double,
+        iconSize = 21.dp,
     ),
 )
 
@@ -148,6 +158,7 @@ private fun TraktMenuBarContent(
                     NavigationTab(
                         icon = item.iconOn,
                         iconOff = item.iconOff,
+                        iconSize = item.iconSize,
                         throttle = when {
                             item.destination is ListsDestination -> false
                             else -> true
@@ -163,6 +174,7 @@ private fun TraktMenuBarContent(
                 NavigationTab(
                     icon = searchItem.iconOn,
                     iconOff = searchItem.iconOff,
+                    iconSize = searchItem.iconSize,
                     throttle = false,
                     selected = destination.isInHierarchy(searchItem),
                     onClick = { onItemClick(searchItem) },
@@ -179,6 +191,7 @@ private fun TraktMenuBarContent(
 private fun NavigationTab(
     @DrawableRes icon: Int,
     @DrawableRes iconOff: Int,
+    iconSize: Dp,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -200,6 +213,7 @@ private fun NavigationTab(
                 selected -> TraktTheme.colors.accent
                 else -> TraktTheme.colors.navigationContent
             },
+            modifier = Modifier.size(iconSize),
         )
     }
 }
