@@ -148,7 +148,8 @@ half4 main(float2 position) {
     }
 
     float3 surface = clamp(c, 0.0, 1.0) * alpha;
-    return half4(float4(surface + spill * (1.0 - surface), alpha));
+    float coverage = mix(alpha, 1.0, max(spill.r, max(spill.g, spill.b)));
+    return half4(float4(surface + spill * (1.0 - surface), coverage));
 }
 """
 
