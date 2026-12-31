@@ -18,6 +18,7 @@ import org.openapitools.client.infrastructure.ApiClient
 import tv.trakt.trakt.common.model.pagination.Pagination
 import tv.trakt.trakt.common.networking.api.v3.model.V3ClientStateRequest
 import tv.trakt.trakt.common.networking.api.v3.model.V3DeletePushTokenRequest
+import tv.trakt.trakt.common.networking.api.v3.model.V3EmailRequest
 import tv.trakt.trakt.common.networking.api.v3.model.V3LeaderboardEntryResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3LeaderboardResponse
 import tv.trakt.trakt.common.networking.api.v3.model.V3NudgeResponse
@@ -87,6 +88,16 @@ class V3UserApi(
             setBody(
                 V3UsernameSettingsRequest(
                     user = V3UsernameSettingsRequest.User(username = username),
+                ),
+            )
+        }
+    }
+
+    suspend fun putEmail(email: String) {
+        client.put("${baseUrl}users/email") {
+            setBody(
+                V3EmailRequest(
+                    account = V3EmailRequest.Account(email = email),
                 ),
             )
         }

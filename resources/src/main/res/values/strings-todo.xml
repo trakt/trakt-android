@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="error_text_email_rate_limited">Too many email change requests. Please wait a minute and try again.</string>
+  <string name="text_info_email_check_inbox">Check your current inbox and approve the change. The link works for one hour.</string>
+  <string name="text_info_email_unverified">Email change sent. If it needs approval, you\'ll find a link in your current inbox.</string>
   <string name="tag_text_user_tier_elite">Elite</string>
   <string name="tag_text_user_tier_legend">Legend</string>
   <string name="tag_text_user_tier_pro">Pro</string>
