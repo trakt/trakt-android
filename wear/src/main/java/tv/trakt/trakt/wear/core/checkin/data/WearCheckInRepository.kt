@@ -17,7 +17,7 @@ import tv.trakt.trakt.common.core.wear.WearCheckIn
 import tv.trakt.trakt.common.helpers.extensions.rethrowCancellation
 import kotlin.time.Duration.Companion.seconds
 
-private val REACTIONS_TIMEOUT = 10.seconds
+private val REPLY_TIMEOUT = 10.seconds
 
 internal class WearCheckInRepository(
     context: Context,
@@ -57,27 +57,31 @@ internal class WearCheckInRepository(
         send(WearCheckIn.PATH_STOP)
     }
 
-    suspend fun requestRate(rating: Int) {
-        send(WearCheckIn.PATH_RATE, byteArrayOf(rating.toByte()))
+    /** Returns whether the phone accepted the rating. */
+    suspend fun requestRate(rating: Int): Boolean {
+        val reply = request(WearCheckIn.PATH_RATE, byteArrayOf(rating.toByte()))
+        return reply != null && WearCheckIn.decodeReply(reply)
     }
 
-    suspend fun requestFavorite(favorite: Boolean) {
-        send(WearCheckIn.PATH_FAVORITE, byteArrayOf(if (favorite) 1 else 0))
+    /** Returns whether the phone accepted the change. */
+    suspend fun requestFavorite(favorite: Boolean): Boolean {
+        val reply = request(WearCheckIn.PATH_FAVORITE, byteArrayOf(if (favorite) 1 else 0))
+        return reply != null && WearCheckIn.decodeReply(reply)
     }
 
     /** Returns the reactions the phone holds after the change, or null when it was not applied. */
     suspend fun requestReactions(reactions: List<String>): List<String>? {
+        return request(WearCheckIn.PATH_REACTIONS, WearCheckIn.encodeReactions(reactions))
+            ?.let(WearCheckIn::decodeReactionsReply)
+    }
+
+    /** Returns the check-in as the phone last sent it, without changes it has not confirmed. */
+    suspend fun getSyncedCheckIn(): WearCheckIn? {
         return try {
-            val node = nodeClient.connectedNodes.await().firstOrNull() ?: return null
-            val reply = withTimeoutOrNull(REACTIONS_TIMEOUT) {
-                messageClient
-                    .sendRequest(node.id, WearCheckIn.PATH_REACTIONS, WearCheckIn.encodeReactions(reactions))
-                    .await()
-            }
-            reply?.let(WearCheckIn::decodeReactionsReply)
+            getCheckIn()
         } catch (error: Exception) {
             error.rethrowCancellation {
-                Timber.w(error, "Reactions not confirmed by the phone")
+                Timber.w(error, "Synced check-in is not available")
             }
             null
         }
@@ -92,13 +96,27 @@ internal class WearCheckInRepository(
         }
     }
 
-    private suspend fun send(
+    private suspend fun request(
         path: String,
-        data: ByteArray? = null,
-    ) {
+        data: ByteArray,
+    ): ByteArray? {
+        return try {
+            val node = nodeClient.connectedNodes.await().firstOrNull() ?: return null
+            withTimeoutOrNull(REPLY_TIMEOUT) {
+                messageClient.sendRequest(node.id, path, data).await()
+            }
+        } catch (error: Exception) {
+            error.rethrowCancellation {
+                Timber.w(error, "Request not confirmed by the phone: %s", path)
+            }
+            null
+        }
+    }
+
+    private suspend fun send(path: String) {
         try {
             nodeClient.connectedNodes.await().forEach { node ->
-                messageClient.sendMessage(node.id, path, data).await()
+                messageClient.sendMessage(node.id, path, null).await()
             }
         } catch (error: Exception) {
             error.rethrowCancellation {

@@ -81,6 +81,7 @@ internal class DefaultCheckInManager(
 ) : CheckInManager {
     private val state = MutableStateFlow<CheckInState>(CheckInState.Idle)
     private var lastCheckAt: Instant? = null
+    private var lastCheckSucceeded = false
 
     private val mutex = Mutex()
 
@@ -273,32 +274,43 @@ internal class DefaultCheckInManager(
         return state.value as? ActiveMovie
     }
 
-    override suspend fun checkActive() {
+    override suspend fun checkActive(): Boolean {
         if (!sessionManager.isAuthenticated()) {
             Timber.d("Not authenticated, skipping check-in stop.")
-            return
+            return true
         }
 
         if (mutex.isLocked) {
             Timber.d("Check-in operation in progress, skipping active check.")
-            return
+            return false
         }
 
-        mutex.withLock {
+        return mutex.withLock {
             checkActiveLocked()
         }
     }
 
-    private suspend fun checkActiveLocked() {
+    override suspend fun restoreActive(): CheckInState {
+        return mutex.withLock {
+            if (!isActive() && sessionManager.isAuthenticated()) {
+                checkActiveLocked()
+            }
+            state.value
+        }
+    }
+
+    private suspend fun checkActiveLocked(): Boolean {
         lastCheckAt?.let { lastCheck ->
             if (now().minus(ACTIVE_CHECK_COOLDOWN) < lastCheck) {
                 Timber.d("Last check-in check was too recent, skipping redundant check.")
-                return
+                return lastCheckSucceeded
             }
         }
 
         try {
             val response = userRemoteSource.getWatchingNow()
+            lastCheckSucceeded = true
+
             if (response == null) {
                 cacheMarkerProvider.invalidate()
 
@@ -309,7 +321,7 @@ internal class DefaultCheckInManager(
 
                 stopLocked(origin = null)
                 Timber.d("No active check-ins / scrobbles found.")
-                return
+                return true
             }
 
             if (response.endsAt() <= nowUtcInstant()) {
@@ -320,7 +332,7 @@ internal class DefaultCheckInManager(
                     isMovie = response.movie != null,
                 )
                 Timber.d("Active check-in already ended, ignoring it.")
-                return
+                return true
             }
 
             response.movie?.let { dto ->
@@ -382,12 +394,15 @@ internal class DefaultCheckInManager(
                 }
             }
         } catch (error: Exception) {
+            lastCheckSucceeded = false
             error.rethrowCancellation {
                 Timber.recordError(error)
             }
         } finally {
             lastCheckAt = now()
         }
+
+        return lastCheckSucceeded
     }
 
     override suspend fun stop(origin: ChangeOrigin?) {

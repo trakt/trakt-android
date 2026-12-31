@@ -48,7 +48,14 @@ internal class CheckInViewModel(
     fun rate(rating: Int) {
         checkInState.update { it?.copy(rating = rating) }
         viewModelScope.launch {
-            repository.requestRate(rating)
+            if (repository.requestRate(rating)) {
+                return@launch
+            }
+
+            val synced = repository.getSyncedCheckIn() ?: return@launch
+            checkInState.update {
+                if (it?.rating == rating) it.copy(rating = synced.rating) else it
+            }
         }
     }
 
@@ -57,7 +64,14 @@ internal class CheckInViewModel(
 
         checkInState.update { it?.copy(favorite = favorite) }
         viewModelScope.launch {
-            repository.requestFavorite(favorite)
+            if (repository.requestFavorite(favorite)) {
+                return@launch
+            }
+
+            val synced = repository.getSyncedCheckIn() ?: return@launch
+            checkInState.update {
+                if (it?.favorite == favorite) it.copy(favorite = synced.favorite) else it
+            }
         }
     }
 

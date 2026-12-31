@@ -1,6 +1,5 @@
 package tv.trakt.trakt.core.checkin.data.wear
 
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
@@ -37,14 +36,15 @@ internal class WearCheckInActions(
     // Every message starts its own coroutine, and two writes to one title must not interleave.
     private val writeMutex = Mutex()
 
-    suspend fun rate(rating: Int) {
+    /** Returns whether the rating was accepted. */
+    suspend fun rate(rating: Int): Boolean {
         // A rating of 0 removes the rating.
         if (rating !in 0..WearCheckIn.RATING_MAX) {
             Timber.w("Invalid rating from the watch: %s", rating)
-            return
+            return false
         }
 
-        when (val state = checkInManager.observe().first()) {
+        return when (val state = checkInManager.restoreActive()) {
             is CheckInState.ActiveMovie -> {
                 scheduleRatingUseCase.schedule(
                     mediaId = state.movie.ids.trakt,
@@ -52,6 +52,7 @@ internal class WearCheckInActions(
                     rating = rating,
                     source = SOURCE,
                 )
+                true
             }
             is CheckInState.ActiveEpisode -> {
                 scheduleRatingUseCase.schedule(
@@ -60,21 +61,24 @@ internal class WearCheckInActions(
                     rating = rating,
                     source = SOURCE,
                 )
+                true
             }
             CheckInState.Idle, CheckInState.Loading, is CheckInState.Error -> {
                 Timber.d("No active check-in to rate")
+                false
             }
         }
     }
 
-    suspend fun setFavorite(favorite: Boolean) {
-        val movie = (checkInManager.observe().first() as? CheckInState.ActiveMovie)?.movie
+    /** Returns whether the change was saved, or queued until the phone is online. */
+    suspend fun setFavorite(favorite: Boolean): Boolean {
+        val movie = (checkInManager.restoreActive() as? CheckInState.ActiveMovie)?.movie
         if (movie == null) {
             Timber.d("No active movie check-in to favorite")
-            return
+            return false
         }
 
-        writeMutex.withLock {
+        return writeMutex.withLock {
             try {
                 if (favorite) {
                     updateMovieFavoritesUseCase.addToFavorites(movie)
@@ -86,19 +90,21 @@ internal class WearCheckInActions(
                         source = SOURCE,
                     )
                 }
+                true
             } catch (error: Exception) {
                 error.rethrowCancellation {
                     if (error !is OfflineQueuedException) {
                         Timber.recordError(error)
                     }
                 }
+                error is OfflineQueuedException
             }
         }
     }
 
     /** Returns the reactions held after the change, or null when it could not be applied. */
     suspend fun setReactions(values: List<String>): List<String>? {
-        val target = checkInManager.observe().first().reactionsTarget
+        val target = checkInManager.restoreActive().reactionsTarget
         if (target == null) {
             Timber.d("No check-in that takes reactions")
             return null

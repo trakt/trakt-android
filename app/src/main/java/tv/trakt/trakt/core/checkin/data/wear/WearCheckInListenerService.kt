@@ -27,24 +27,14 @@ internal class WearCheckInListenerService : WearableListenerService() {
             WearCheckIn.PATH_STOP -> {
                 scope.launch {
                     checkInManager.stop()
+                    wearCheckInSync.clearIfIdle()
                 }
             }
             WearCheckIn.PATH_REFRESH -> {
                 scope.launch {
-                    checkInManager.checkActive()
-                    wearCheckInSync.clearIfIdle()
-                }
-            }
-            WearCheckIn.PATH_RATE -> {
-                val rating = event.data.firstOrNull()?.toInt() ?: return
-                scope.launch {
-                    wearCheckInActions.rate(rating)
-                }
-            }
-            WearCheckIn.PATH_FAVORITE -> {
-                val favorite = event.data.firstOrNull() ?: return
-                scope.launch {
-                    wearCheckInActions.setFavorite(favorite != 0.toByte())
+                    if (checkInManager.checkActive()) {
+                        wearCheckInSync.clearIfIdle()
+                    }
                 }
             }
         }
@@ -55,18 +45,31 @@ internal class WearCheckInListenerService : WearableListenerService() {
         path: String,
         request: ByteArray,
     ): Task<ByteArray>? {
-        if (path != WearCheckIn.PATH_REACTIONS) {
-            return super.onRequest(nodeId, path, request)
+        val handler: suspend () -> ByteArray = when (path) {
+            WearCheckIn.PATH_RATE -> {
+                val rating = request.firstOrNull()?.toInt() ?: return null
+                suspend { WearCheckIn.encodeReply(wearCheckInActions.rate(rating)) }
+            }
+            WearCheckIn.PATH_FAVORITE -> {
+                val favorite = request.firstOrNull() ?: return null
+                suspend { WearCheckIn.encodeReply(wearCheckInActions.setFavorite(favorite != 0.toByte())) }
+            }
+            WearCheckIn.PATH_REACTIONS -> {
+                suspend {
+                    val reactions = wearCheckInActions.setReactions(WearCheckIn.decodeReactions(request))
+                    WearCheckIn.encodeReactionsReply(reactions)
+                }
+            }
+            else -> {
+                return super.onRequest(nodeId, path, request)
+            }
         }
 
         Timber.d("Watch request received: %s", path)
 
-        // The watch waits for this reply before it lets the user pick another reaction.
+        // The watch keeps a change only when this reply confirms it.
         return ProcessLifecycleOwner.get().lifecycleScope
-            .async {
-                val reactions = wearCheckInActions.setReactions(WearCheckIn.decodeReactions(request))
-                WearCheckIn.encodeReactionsReply(reactions)
-            }
+            .async { handler() }
             .asTask()
     }
 }

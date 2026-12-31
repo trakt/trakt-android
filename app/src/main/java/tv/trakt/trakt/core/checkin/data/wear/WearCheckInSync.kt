@@ -2,11 +2,17 @@ package tv.trakt.trakt.core.checkin.data.wear
 
 import android.content.Context
 import android.net.Uri
+import com.google.android.gms.wearable.CapabilityClient
 import com.google.android.gms.wearable.PutDataRequest
 import com.google.android.gms.wearable.Wearable
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.map
@@ -56,7 +62,6 @@ internal class WearCheckInSync(
         .path(WearCheckIn.PATH)
         .build()
 
-    @OptIn(FlowPreview::class)
     suspend fun observe() {
         checkInManager.observe()
             // A fresh process starts idle before it knows about a running check-in,
@@ -70,20 +75,54 @@ internal class WearCheckInSync(
                     return@collectLatest
                 }
 
-                push(checkIn.withUserData(state))
-
-                val trivia = getTrivia(state)
-                merge(
-                    dataChanges.observe(Kind.Ratings, Kind.Favorites).map { },
-                    userReactionsLocalSource.observeUpdates().map { },
-                )
-                    // One action on the watch can write twice, and the watch should only see the result.
-                    .debounce(CHANGES_DEBOUNCE)
-                    .onStart { emit(Unit) }
-                    .collect {
-                        push(checkIn.copy(trivia = trivia).withUserData(state))
+                // User data and trivia cost requests, so they load only for phones paired with the watch app.
+                observeWatchApp().collectLatest { installed ->
+                    if (installed) {
+                        syncActive(checkIn, state)
                     }
+                }
             }
+    }
+
+    @OptIn(FlowPreview::class)
+    private suspend fun syncActive(
+        checkIn: WearCheckIn,
+        state: CheckInState,
+    ) {
+        push(checkIn.withUserData(state))
+
+        val trivia = getTrivia(state)
+        merge(
+            dataChanges.observe(Kind.Ratings, Kind.Favorites).map { },
+            userReactionsLocalSource.observeUpdates().map { },
+        )
+            // One action on the watch can write twice, and the watch should only see the result.
+            .debounce(CHANGES_DEBOUNCE)
+            .onStart { emit(Unit) }
+            .collect {
+                push(checkIn.copy(trivia = trivia).withUserData(state))
+            }
+    }
+
+    private fun observeWatchApp(): Flow<Boolean> {
+        val capabilityClient = Wearable.getCapabilityClient(appContext)
+        return callbackFlow {
+            val listener = CapabilityClient.OnCapabilityChangedListener { trySend(Unit) }
+            capabilityClient.addListener(listener, WearCheckIn.CAPABILITY).await()
+            trySend(Unit)
+
+            awaitClose { capabilityClient.removeListener(listener) }
+        }.map {
+            // Watches out of reach count too, because data items reach them once they reconnect.
+            capabilityClient
+                .getCapability(WearCheckIn.CAPABILITY, CapabilityClient.FILTER_ALL)
+                .await()
+                .nodes
+                .isNotEmpty()
+        }.catch { error ->
+            Timber.d(error, "Watch lookup is not available")
+            emit(false)
+        }.distinctUntilChanged()
     }
 
     suspend fun clearIfIdle() {

@@ -33,6 +33,9 @@ data class WearCheckIn(
     fun encode(): ByteArray = ProtoBuf.encodeToByteArray(this)
 
     companion object {
+        // Matches the name in android_wear_capabilities of the watch app.
+        const val CAPABILITY = "trakt_check_in"
+
         const val PATH = "/checkin"
         const val PATH_STOP = "/checkin/stop"
         const val PATH_REFRESH = "/checkin/refresh"
@@ -45,6 +48,12 @@ data class WearCheckIn(
         private const val REACTIONS_SEPARATOR = ","
 
         private const val REPLY_APPLIED: Byte = 1
+
+        fun encodeReply(applied: Boolean): ByteArray {
+            return if (applied) byteArrayOf(REPLY_APPLIED) else byteArrayOf()
+        }
+
+        fun decodeReply(bytes: ByteArray): Boolean = bytes.firstOrNull() == REPLY_APPLIED
 
         /** The whole picked set travels in one request, so a repeated request cannot skew it. */
         fun encodeReactions(reactions: List<String>): ByteArray {
