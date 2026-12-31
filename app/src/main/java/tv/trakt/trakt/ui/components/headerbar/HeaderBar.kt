@@ -66,6 +66,7 @@ internal fun HeaderBar(
     showFilters: Boolean = false,
     filtersEnabled: Boolean = true,
     showSeason: Boolean = false,
+    showProfile: Boolean = true,
     showLogin: Boolean = false,
     showVip: Boolean = false,
     showWhatsNew: Boolean = false,
@@ -84,6 +85,7 @@ internal fun HeaderBar(
             containerColor = containerColor,
             containerAlpha = containerAlpha,
             filter = GlobalFilter.Default,
+            showProfile = showProfile,
             showLogin = showLogin,
             showVip = showVip,
             showFilters = showFilters,
@@ -106,6 +108,7 @@ internal fun HeaderBar(
         containerColor = containerColor,
         containerAlpha = containerAlpha,
         filter = state.filter,
+        showProfile = showProfile,
         showLogin = showLogin,
         showVip = showVip,
         showFilters = showFilters,
@@ -132,6 +135,7 @@ private fun HeaderBar(
     containerColor: Color = TraktTheme.colors.navigationHeaderContainer,
     containerAlpha: Float = 0.98F,
     filter: GlobalFilter,
+    showProfile: Boolean = true,
     showLogin: Boolean = false,
     showVip: Boolean = false,
     showFilters: Boolean = false,
@@ -151,7 +155,7 @@ private fun HeaderBar(
     onSeasonClick: () -> Unit = {},
 ) {
     val startAuthorization = LocalStartAuthorization.current
-    val profile = LocalHeaderProfile.current
+    val profile = LocalHeaderProfile.current.takeIf { showProfile }
     val actionCount = listOf(
         todayContent != null,
         leadingActions != null,
@@ -480,29 +484,29 @@ private fun PreviewNewYear() {
 @Preview(widthDp = 360)
 @Composable
 private fun PreviewProfileNarrow() {
-    PreviewProfile(selected = false)
+    PreviewProfile(showProfile = true)
 }
 
 @Preview(widthDp = 412)
 @Composable
-private fun PreviewProfileSelected() {
-    PreviewProfile(selected = true)
+private fun PreviewProfileHidden() {
+    PreviewProfile(showProfile = false)
 }
 
 @Composable
-private fun PreviewProfile(selected: Boolean) {
+private fun PreviewProfile(showProfile: Boolean) {
     TraktTheme {
         CompositionLocalProvider(
             LocalHeaderProfile provides HeaderProfile(
                 user = PreviewData.user1,
-                selected = selected,
                 onClick = {},
             ),
         ) {
             HeaderBar(
                 filter = GlobalFilter.Default,
                 showFilters = true,
-                showWhatsNew = !selected,
+                showProfile = showProfile,
+                showWhatsNew = showProfile,
                 todayContent = {
                     TodayPillContent(
                         posters = persistentListOf("a", "b"),

@@ -322,11 +322,9 @@ private fun MainScreenContent(
         ).takeIf { state.user != null && gettingStartedState.visible }
     }
 
-    val profileSelected = currentDestination?.hasRoute(ProfileDestination::class) == true
-    val headerProfile = remember(state.user, profileSelected, navController, startAuthorization) {
+    val headerProfile = remember(state.user, navController, startAuthorization) {
         HeaderProfile(
             user = state.user,
-            selected = profileSelected,
             onClick = {
                 if (state.user != null) {
                     navController.navigateToMainDestination(ProfileDestination)

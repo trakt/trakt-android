@@ -30,7 +30,6 @@ private val borderWidth = 2.dp
 @Immutable
 internal data class HeaderProfile(
     val user: User?,
-    val selected: Boolean,
     val onClick: () -> Unit,
 )
 
@@ -42,18 +41,10 @@ internal fun HeaderProfileIcon(
     size: Dp,
     modifier: Modifier = Modifier,
 ) {
-    val accent = TraktTheme.colors.accent
-    val borderColor = when {
-        profile.selected -> accent
-        profile.user?.isAnyVip == true -> TraktTheme.colors.vipAccent
-        else -> Color.White
-    }
+    val borderColor = if (profile.user?.isAnyVip == true) TraktTheme.colors.vipAccent else Color.White
     val iconModifier = modifier
         .size(size)
-        .onClick(
-            enabled = !profile.selected,
-            onClick = profile.onClick,
-        )
+        .onClick(onClick = profile.onClick)
 
     if (profile.user != null) {
         UserAvatar(
@@ -61,7 +52,6 @@ internal fun HeaderProfileIcon(
             borderWidth = borderWidth,
             borderColor = borderColor,
             ringGap = false,
-            ringColor = if (profile.selected) accent else null,
             modifier = iconModifier,
         )
     } else {
@@ -84,9 +74,8 @@ private fun Preview() {
             modifier = Modifier.padding(16.dp),
         ) {
             listOf(
-                HeaderProfile(user = PreviewData.user1, selected = false, onClick = {}),
-                HeaderProfile(user = PreviewData.user1, selected = true, onClick = {}),
-                HeaderProfile(user = null, selected = false, onClick = {}),
+                HeaderProfile(user = PreviewData.user1, onClick = {}),
+                HeaderProfile(user = null, onClick = {}),
             ).forEach {
                 HeaderProfileIcon(profile = it, size = 36.dp)
             }
