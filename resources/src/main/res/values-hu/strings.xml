@@ -1065,6 +1065,7 @@
   <string name="header_export">Exportálás</string>
   <string name="header_exporting_data">Adataid exportálása</string>
   <string name="header_filters">Szűrők</string>
+  <string name="header_first_review">Oszd meg elsőként a véleményed</string>
   <string name="header_follows_leaderboard">Ranglista</string>
   <string name="header_game_rated_higher">Magasabb pontszámú?</string>
   <string name="header_genre">Műfaj</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">A szokásosnál kicsit tovább tart</string>
   <string name="review_preparing_body">A megtekintések összesítése még folyamatban van. Ez általában néhány percet vesz igénybe, és amint elkészül, az összefoglaló itt azonnal megnyílik.</string>
   <string name="review_preparing_title">Ez az összefoglaló már készül</string>
-  <string name="row_label_loading_title">Név betöltése</string>
   <string name="screen_account_settings_language_system_message_tvos">A Trakt az Apple TV nyelvi beállításait használja. A frissítéshez lépjen ide:\n\nApple TV Beállítások &gt; Általános &gt; Apple TV Nyelvek</string>
   <string name="search_report_description">Mondd el, mit kerestél. A látott eredményeket a jelentéseddel együtt elküldjük, privát módon a csapatnak.</string>
   <string name="search_report_expected_placeholder">Milyen találatra számítottál? A cím és az évszám segít.</string>

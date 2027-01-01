@@ -1065,6 +1065,7 @@
   <string name="header_export">Exporta</string>
   <string name="header_exporting_data">Exportant les teves dades</string>
   <string name="header_filters">Filtres</string>
+  <string name="header_first_review">Sigues el primer a compartir la teva opinió</string>
   <string name="header_follows_leaderboard">Classificació</string>
   <string name="header_game_rated_higher">Puntuat més alt?</string>
   <string name="header_genre">Gènere</string>
@@ -1636,7 +1637,7 @@
   <string name="list_title_anticipated_shows">Sèries anticipades</string>
   <string name="list_title_awards">Premis</string>
   <string name="list_title_birthdays_this_month">Aniversaris aquest mes</string>
-  <string name="list_title_cast_crew">Repartiment i Equip</string>
+  <string name="list_title_cast_crew">Repartiment i equip</string>
   <string name="list_title_cast_crew_popular">Repartiment i equip populars</string>
   <string name="list_title_cast_crew_suggested">Suggerits per a tu</string>
   <string name="list_title_collaborative_lists">Col·laboracions</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Triga una mica més de l\'habitual</string>
   <string name="review_preparing_body">Encara s\'estan sumant les reproduccions. Normalment triga uns minuts i el resum s\'obrirà aquí mateix quan estigui a punt.</string>
   <string name="review_preparing_title">Aquest resum està en camí</string>
-  <string name="row_label_loading_title">Carregant el nom</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt utilitza la configuració d\'idioma de l\'Apple TV. Per actualitzar-la, ves a:\nAjustos de l\'Apple TV &gt; General &gt; Idiomes de l\'Apple TV</string>
   <string name="search_report_description">Digueu-nos què buscàveu. Enviarem els resultats que heu vist juntament amb el vostre informe, de manera privada a l\'equip.</string>
   <string name="search_report_expected_placeholder">Què esperàveu trobar? Un títol i un any ajuden.</string>

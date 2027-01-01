@@ -1065,6 +1065,7 @@
   <string name="header_export">Eksportuj</string>
   <string name="header_exporting_data">Eksportowanie Twoich danych</string>
   <string name="header_filters">Filtry</string>
+  <string name="header_first_review">Bądź pierwszą osobą, która podzieli się opinią</string>
   <string name="header_follows_leaderboard">Ranking</string>
   <string name="header_game_rated_higher">Ocena wyżej?</string>
   <string name="header_genre">Gatunek</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Trwa to trochę dłużej niż zwykle</string>
   <string name="review_preparing_body">Odtworzenia są wciąż podliczane. Zwykle zajmuje to kilka minut i podsumowanie otworzy się tutaj, gdy tylko będzie gotowe.</string>
   <string name="review_preparing_title">To podsumowanie jest w drodze</string>
-  <string name="row_label_loading_title">Ładowanie nazwy</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt używa ustawień języka z Apple TV. Aby je zaktualizować, przejdź do:\n\nUstawienia Apple TV &gt; Ogólne &gt; Języki Apple TV</string>
   <string name="search_report_description">Opisz, czego szukasz. Prześlemy wyświetlone wyniki wraz z Twoim zgłoszeniem – prywatnie do zespołu.</string>
   <string name="search_report_expected_placeholder">Czego oczekiwano? Tytuł i rok produkcji będą pomocne.</string>

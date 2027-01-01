@@ -1065,6 +1065,7 @@
   <string name="header_export">Export</string>
   <string name="header_exporting_data">Exporting your data</string>
   <string name="header_filters">Filters</string>
+  <string name="header_first_review">Be the first to share your take</string>
   <string name="header_follows_leaderboard">Leaderboard</string>
   <string name="header_game_rated_higher">Rated Higher?</string>
   <string name="header_genre">Genre</string>
@@ -1636,8 +1637,8 @@
   <string name="list_title_anticipated_shows">Anticipated Shows</string>
   <string name="list_title_awards">Awards</string>
   <string name="list_title_birthdays_this_month">Birthdays This Month</string>
-  <string name="list_title_cast_crew">Cast &amp; crew</string>
-  <string name="list_title_cast_crew_popular">Popular cast &amp; crew</string>
+  <string name="list_title_cast_crew">Cast &amp; Crew</string>
+  <string name="list_title_cast_crew_popular">Popular Cast &amp; Crew</string>
   <string name="list_title_cast_crew_suggested">Suggested for you</string>
   <string name="list_title_collaborative_lists">Collaborations</string>
   <string name="list_title_collaborators">Collaborators</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Taking a little longer than usual</string>
   <string name="review_preparing_body">The plays are still being added up. This usually takes a few minutes, and the review opens right here when it\'s ready.</string>
   <string name="review_preparing_title">This review is on its way</string>
-  <string name="row_label_loading_title">Loading name</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt uses your Apple TV language settings. To update it, go to:\n\nApple TV Settings &gt; General &gt; Apple TV Languages</string>
   <string name="search_report_description">Tell us what you were looking for. We\'ll send the results you saw along with your report, privately to the team.</string>
   <string name="search_report_expected_placeholder">What did you expect to find? A title and year help.</string>

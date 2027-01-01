@@ -1065,6 +1065,7 @@
   <string name="header_export">Εξαγωγή</string>
   <string name="header_exporting_data">Εξαγωγή των δεδομένων σας</string>
   <string name="header_filters">Φίλτρα</string>
+  <string name="header_first_review">Γίνε ο πρώτος που θα μοιραστεί την άποψή του</string>
   <string name="header_follows_leaderboard">Πίνακας Κατάταξης</string>
   <string name="header_game_rated_higher">Βαθμολογήθηκε υψηλότερα;</string>
   <string name="header_genre">Είδος</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Χρειάζεται λίγο περισσότερο χρόνο από το συνηθισμένο</string>
   <string name="review_preparing_body">Οι προβολές καταμετρώνται ακόμα. Αυτό συνήθως διαρκεί λίγα λεπτά και η ανασκόπηση θα ανοίξει εδώ μόλις είναι έτοιμη.</string>
   <string name="review_preparing_title">Αυτή η ανασκόπηση ετοιμάζεται</string>
-  <string name="row_label_loading_title">Φόρτωση ονόματος</string>
   <string name="screen_account_settings_language_system_message_tvos">Το Trakt χρησιμοποιεί τις ρυθμίσεις γλώσσας του Apple TV σας. Για να την ενημερώσετε, μεταβείτε σε:\n\nΡυθμίσεις Apple TV &gt; Γενικά &gt; Γλώσσες Apple TV</string>
   <string name="search_report_description">Πείτε μας τι ψάχνατε. Θα στείλουμε τα αποτελέσματα που είδατε μαζί με την αναφορά σας, ιδιωτικά στην ομάδα.</string>
   <string name="search_report_expected_placeholder">Τι περιμένατε να βρείτε; Ένας τίτλος και ένα έτος βοηθούν.</string>

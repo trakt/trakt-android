@@ -1065,6 +1065,7 @@
   <string name="header_export">Експортиране</string>
   <string name="header_exporting_data">Експортиране на вашите данни</string>
   <string name="header_filters">Филтри</string>
+  <string name="header_first_review">Бъди първият, който ще сподели мнението си</string>
   <string name="header_follows_leaderboard">Класация</string>
   <string name="header_game_rated_higher">По-висок рейтинг?</string>
   <string name="header_genre">Жанр</string>
@@ -1636,7 +1637,7 @@
   <string name="list_title_anticipated_shows">Очаквани сериали</string>
   <string name="list_title_awards">Награди</string>
   <string name="list_title_birthdays_this_month">Рождени дни този месец</string>
-  <string name="list_title_cast_crew">Актьорски състав и екип</string>
+  <string name="list_title_cast_crew">Актьорски състав и Екип</string>
   <string name="list_title_cast_crew_popular">Популярни актьори и екип</string>
   <string name="list_title_cast_crew_suggested">Предложения за вас</string>
   <string name="list_title_collaborative_lists">Сътрудничества</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Отнема малко повече време от обикновено</string>
   <string name="review_preparing_body">Гледанията все още се изчисляват. Това обикновено отнема няколко минути и обзорът ще се отвори точно тук, щом е готов.</string>
   <string name="review_preparing_title">Този обзор е напът</string>
-  <string name="row_label_loading_title">Зареждане на име</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt използва езиковите настройки на вашия Apple TV. За да ги актуализирате, отидете на:\n\nНастройки на Apple TV &gt; Общи &gt; Езици на Apple TV</string>
   <string name="search_report_description">Кажете ни какво търсехте. Ще изпратим резултатите, които видяхте, заедно с вашия доклад, лично до екипа.</string>
   <string name="search_report_expected_placeholder">Какво очаквахте да намерите? Заглавие и година биха помогнали.</string>

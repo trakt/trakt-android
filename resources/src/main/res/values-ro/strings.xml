@@ -1065,6 +1065,7 @@
   <string name="header_export">Exportă</string>
   <string name="header_exporting_data">Exportarea datelor tale</string>
   <string name="header_filters">Filtre</string>
+  <string name="header_first_review">Fii primul care își spune părerea</string>
   <string name="header_follows_leaderboard">Clasament</string>
   <string name="header_game_rated_higher">Mai bine cotat?</string>
   <string name="header_genre">Gen</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Durează puțin mai mult decât de obicei</string>
   <string name="review_preparing_body">Vizionările încă se calculează. De obicei durează câteva minute și retrospectiva se va deschide chiar aici când este gata.</string>
   <string name="review_preparing_title">Această retrospectivă este pe drum</string>
-  <string name="row_label_loading_title">Se încarcă numele</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt folosește setările de limbă ale Apple TV-ului tău. Pentru a le actualiza, mergi la:\n\nSetări Apple TV &gt; General &gt; Limbi Apple TV</string>
   <string name="search_report_description">Spune-ne ce căutai. Vom trimite rezultatele pe care le-ai văzut împreună cu raportul tău, privat echipei.</string>
   <string name="search_report_expected_placeholder">Ce te așteptai să găsești? Un titlu și anul ajută.</string>

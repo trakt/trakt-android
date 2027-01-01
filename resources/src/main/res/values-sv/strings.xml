@@ -1065,6 +1065,7 @@
   <string name="header_export">Exportera</string>
   <string name="header_exporting_data">Exporterar dina data</string>
   <string name="header_filters">Filter</string>
+  <string name="header_first_review">Bli först med att dela din åsikt</string>
   <string name="header_follows_leaderboard">Topplista</string>
   <string name="header_game_rated_higher">Betygsatt högre?</string>
   <string name="header_genre">Genre</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Det tar lite längre tid än vanligt</string>
   <string name="review_preparing_body">Spelningarna räknas fortfarande ihop. Det tar vanligtvis några minuter och sammanfattningen öppnas här så fort den är klar.</string>
   <string name="review_preparing_title">Den här sammanfattningen är på väg</string>
-  <string name="row_label_loading_title">Laddar namn</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt använder dina Apple TV-språkinställningar. För att uppdatera dem, gå till:\n\nApple TV Inställningar &gt; Allmänt &gt; Apple TV-språk</string>
   <string name="search_report_description">Berätta vad du letade efter. Vi skickar resultaten du såg tillsammans med din rapport privat till teamet.</string>
   <string name="search_report_expected_placeholder">Vad förväntade du dig att hitta? Titel och årtal underlättar.</string>

@@ -1065,6 +1065,7 @@
   <string name="header_export">خروجی</string>
   <string name="header_exporting_data">در حال صادر کردن داده‌های شما</string>
   <string name="header_filters">فیلترها</string>
+  <string name="header_first_review">اولین نفری باشید که نظر خود را به اشتراک می‌گذارد</string>
   <string name="header_follows_leaderboard">برترین‌ها</string>
   <string name="header_game_rated_higher">بالاتر رتبه‌بندی شده؟</string>
   <string name="header_genre">ژانر</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">کمی بیشتر از معمول طول می‌کشد</string>
   <string name="review_preparing_body">دفعات تماشا هنوز در حال جمع‌بندی هستند. این کار معمولاً چند دقیقه طول می‌کشد و مرور به محض آماده شدن در همین‌جا باز می‌شود.</string>
   <string name="review_preparing_title">این مرور در راه است</string>
-  <string name="row_label_loading_title">در حال بارگذاری نام</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt از تنظیمات زبان Apple TV شما استفاده می‌کند. برای به‌روزرسانی آن، به مسیر زیر بروید:\n\nتنظیمات Apple TV &gt; عمومی &gt; زبان‌های Apple TV</string>
   <string name="search_report_description">به ما بگویید دنبال چه چیزی بودید. ما نتایجی را که دیدید همراه با گزارشتان، به‌صورت خصوصی برای تیم ارسال خواهیم کرد.</string>
   <string name="search_report_expected_placeholder">انتظار داشتید چه چیزی پیدا کنید؟ عنوان و سال کمک می‌کنند.</string>

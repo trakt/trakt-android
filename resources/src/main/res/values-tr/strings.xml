@@ -1065,6 +1065,7 @@
   <string name="header_export">Dışa Aktar</string>
   <string name="header_exporting_data">Verileriniz dışa aktarılıyor</string>
   <string name="header_filters">Filtreler</string>
+  <string name="header_first_review">Görüşünü ilk paylaşan sen ol</string>
   <string name="header_follows_leaderboard">Liderlik Tablosu</string>
   <string name="header_game_rated_higher">Daha Yüksek Puanlı mı?</string>
   <string name="header_genre">Tür</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Normalden biraz daha uzun sürüyor</string>
   <string name="review_preparing_body">İzlemeler toplanmaya devam ediyor. Bu işlem genellikle birkaç dakika sürer ve özet hazır olduğunda tam burada açılır.</string>
   <string name="review_preparing_title">Bu özet yolda</string>
-  <string name="row_label_loading_title">İsim yükleniyor</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt, Apple TV dil ayarlarınızı kullanır. Güncellemek için şu adrese gidin:\n\nApple TV Ayarları &gt; Genel &gt; Apple TV Dilleri</string>
   <string name="search_report_description">Ne aradığınızı bize anlatın. Gördüğünüz sonuçları raporunuzla birlikte ekibe özel olarak göndereceğiz.</string>
   <string name="search_report_expected_placeholder">Ne bulmayı bekliyordunuz? Başlık ve yıl belirtmek yardımcı olur.</string>

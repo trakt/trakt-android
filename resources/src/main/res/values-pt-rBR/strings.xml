@@ -1065,6 +1065,7 @@
   <string name="header_export">Exportar</string>
   <string name="header_exporting_data">Exportando seus dados</string>
   <string name="header_filters">Filtros</string>
+  <string name="header_first_review">Seja o primeiro a compartilhar sua opinião</string>
   <string name="header_follows_leaderboard">Classificação</string>
   <string name="header_game_rated_higher">Avaliado Mais Alto?</string>
   <string name="header_genre">Gênero</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Demorando um pouco mais do que o normal</string>
   <string name="review_preparing_body">As reproduções ainda estão sendo contabilizadas. Isso geralmente leva alguns minutos e a retrospectiva abrirá aqui mesmo quando estiver pronta.</string>
   <string name="review_preparing_title">Esta retrospectiva está a caminho</string>
-  <string name="row_label_loading_title">Carregando nome</string>
   <string name="screen_account_settings_language_system_message_tvos">O Trakt usa as configurações de idioma da sua Apple TV. Para atualizá-las, vá para:\n\nAjustes da Apple TV &gt; Geral &gt; Idiomas da Apple TV</string>
   <string name="search_report_description">Conte-nos o que você estava procurando. Enviaremos os resultados que você viu junto com seu relatório, de forma privada para a equipe.</string>
   <string name="search_report_expected_placeholder">O que você esperava encontrar? Um título e ano ajudam.</string>

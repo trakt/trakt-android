@@ -1065,6 +1065,7 @@
   <string name="header_export">Експорт</string>
   <string name="header_exporting_data">Експорт ваших даних</string>
   <string name="header_filters">Фільтри</string>
+  <string name="header_first_review">Будьте першим, хто поділиться враженнями</string>
   <string name="header_follows_leaderboard">Таблиця лідерів</string>
   <string name="header_game_rated_higher">Оцінено вище?</string>
   <string name="header_genre">Жанр</string>
@@ -1959,7 +1960,6 @@
   <string name="review_delayed_title">Це займає трохи більше часу, ніж зазвичай</string>
   <string name="review_preparing_body">Перегляди все ще підраховуються. Зазвичай це займає кілька хвилин, і підсумок відкриється просто тут, коли буде готовий.</string>
   <string name="review_preparing_title">Цей підсумок уже готується</string>
-  <string name="row_label_loading_title">Завантаження назви</string>
   <string name="screen_account_settings_language_system_message_tvos">Trakt використовує мовні налаштування вашого Apple TV. Щоб оновити їх, перейдіть до:\n\nНалаштування Apple TV &gt; Загальні &gt; Мови Apple TV</string>
   <string name="search_report_description">Розкажіть нам, що ви шукали. Ми надішлемо результати, які ви бачили, разом із вашим звітом приватно команді.</string>
   <string name="search_report_expected_placeholder">Що ви очікували знайти? Назва та рік допоможуть.</string>
