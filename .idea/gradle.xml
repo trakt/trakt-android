@@ -36,6 +36,7 @@
             <option value="$PROJECT_DIR$/lint/rules" />
             <option value="$PROJECT_DIR$/resources" />
             <option value="$PROJECT_DIR$/tv" />
+            <option value="$PROJECT_DIR$/wear" />
           </set>
         </option>
       </GradleProjectSettings>

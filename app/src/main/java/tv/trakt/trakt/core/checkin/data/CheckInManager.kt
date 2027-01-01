@@ -18,7 +18,11 @@ internal interface CheckInManager {
         origin: ChangeOrigin? = null,
     )
 
-    suspend fun checkActive()
+    /** Returns false when it could not be determined whether a check-in is active. */
+    suspend fun checkActive(): Boolean
+
+    /** Waits for a running operation, then looks up the check-in when this process does not hold one yet. */
+    suspend fun restoreActive(): CheckInState
 
     fun isActive(): Boolean
 

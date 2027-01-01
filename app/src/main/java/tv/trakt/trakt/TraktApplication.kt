@@ -45,6 +45,7 @@ import tv.trakt.trakt.core.applinks.di.appLinksModule
 import tv.trakt.trakt.core.auth.di.authModule
 import tv.trakt.trakt.core.billing.di.billingModule
 import tv.trakt.trakt.core.calendar.di.calendarModule
+import tv.trakt.trakt.core.checkin.data.wear.WearCheckInSync
 import tv.trakt.trakt.core.checkin.di.checkInModule
 import tv.trakt.trakt.core.comments.di.commentsDataModule
 import tv.trakt.trakt.core.comments.di.commentsModule
@@ -131,6 +132,7 @@ internal class TraktApplication : Application() {
 
         registerCoilImageLoader { get() }
         observeExpiredSession()
+        observeWearCheckIn()
     }
 
     fun setupFirebaseCrashlytics() {
@@ -246,6 +248,16 @@ internal class TraktApplication : Application() {
 
         ProcessLifecycleOwner.get().lifecycleScope.launch {
             get<LogoutExpiredSessionUseCase>().observe()
+        }
+    }
+
+    private fun observeWearCheckIn() {
+        if (isTelevision()) {
+            return
+        }
+
+        ProcessLifecycleOwner.get().lifecycleScope.launch {
+            get<WearCheckInSync>().observe()
         }
     }
 

@@ -54,12 +54,12 @@ import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.common.helpers.extensions.DevicePreview
 import tv.trakt.trakt.common.helpers.extensions.onClick
 import tv.trakt.trakt.common.model.ratings.UserRating
+import tv.trakt.trakt.common.ui.composables.RatingDelight
+import tv.trakt.trakt.common.ui.composables.ratingDelight
 import tv.trakt.trakt.common.ui.theme.colors.Red500
-import tv.trakt.trakt.core.ratings.ui.RatingDelight
 import tv.trakt.trakt.core.ratings.ui.RatingDelightOverlay
 import tv.trakt.trakt.core.ratings.ui.RatingSeparator
 import tv.trakt.trakt.core.ratings.ui.RatingSeparatorWidth
-import tv.trakt.trakt.core.ratings.ui.ratingDelight
 import tv.trakt.trakt.helpers.extensions.TraktThemeLightDark
 import tv.trakt.trakt.resources.R
 import tv.trakt.trakt.ui.theme.TraktTheme

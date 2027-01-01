@@ -6,6 +6,7 @@ import tv.trakt.trakt.common.model.Images.Size
 import tv.trakt.trakt.common.model.MediaType
 import tv.trakt.trakt.common.model.Movie
 import tv.trakt.trakt.common.model.Show
+import tv.trakt.trakt.common.model.reactions.MediaReactionsTarget
 import tv.trakt.trakt.core.checkin.model.CheckInState.ActiveEpisode
 import tv.trakt.trakt.core.checkin.model.CheckInState.ActiveMovie
 import java.time.Instant
@@ -63,6 +64,14 @@ val CheckInState.type: MediaType?
         return when (this) {
             is ActiveMovie -> MediaType.Movie
             is ActiveEpisode -> MediaType.Episode
+            else -> null
+        }
+    }
+
+val CheckInState.reactionsTarget: MediaReactionsTarget?
+    get() {
+        return when (this) {
+            is ActiveMovie -> MediaReactionsTarget(MediaType.Movie, movie.ids.trakt)
             else -> null
         }
     }

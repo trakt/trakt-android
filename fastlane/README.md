@@ -55,6 +55,22 @@ Promote PlayStore Internal Track to Production
 
 Upload to PlayStore Internal Track and promote to Production
 
+### android playstore_upload_wear_internal
+
+```sh
+[bundle exec] fastlane android playstore_upload_wear_internal
+```
+
+Upload Wear OS version to PlayStore Internal Track
+
+### android playstore_promote_wear_internal_to_production
+
+```sh
+[bundle exec] fastlane android playstore_promote_wear_internal_to_production
+```
+
+Promote Wear OS version from PlayStore Internal Track to Production
+
 ### android build_apk
 
 ```sh
