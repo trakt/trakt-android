@@ -452,6 +452,7 @@ private fun ProfileScreenHeader(
 ) {
     HeaderBar(
         containerAlpha = if (headerState.scrolled && !isScrolledToTop) 0.98F else 0F,
+        showProfile = false,
         showVip = state.user?.isVip == false,
         onVipSeen = onVipSeen,
         onVipClick = onVipClick,

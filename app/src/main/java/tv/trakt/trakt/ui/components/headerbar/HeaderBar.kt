@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,6 +33,7 @@ import kotlinx.collections.immutable.persistentListOf
 import org.koin.androidx.compose.koinViewModel
 import tv.trakt.trakt.LocalStartAuthorization
 import tv.trakt.trakt.common.helpers.extensions.PreviewTraktLightDark
+import tv.trakt.trakt.common.helpers.preview.PreviewData
 import tv.trakt.trakt.common.model.MediaMode
 import tv.trakt.trakt.common.model.globalfilter.GlobalFilter
 import tv.trakt.trakt.common.ui.theme.colors.HalloweenDarkColors
@@ -41,6 +43,7 @@ import tv.trakt.trakt.core.gettingstarted.ui.GettingStartedHeaderIcon
 import tv.trakt.trakt.core.today.pill.TodayPillContent
 import tv.trakt.trakt.helpers.extensions.TraktThemePreview
 import tv.trakt.trakt.resources.R
+import tv.trakt.trakt.ui.components.HeaderButtonHeight
 import tv.trakt.trakt.ui.components.MediaFilterIcon
 import tv.trakt.trakt.ui.components.MediaModeButtons
 import tv.trakt.trakt.ui.components.buttons.TertiaryButton
@@ -63,6 +66,7 @@ internal fun HeaderBar(
     showFilters: Boolean = false,
     filtersEnabled: Boolean = true,
     showSeason: Boolean = false,
+    showProfile: Boolean = true,
     showLogin: Boolean = false,
     showVip: Boolean = false,
     showWhatsNew: Boolean = false,
@@ -81,6 +85,7 @@ internal fun HeaderBar(
             containerColor = containerColor,
             containerAlpha = containerAlpha,
             filter = GlobalFilter.Default,
+            showProfile = showProfile,
             showLogin = showLogin,
             showVip = showVip,
             showFilters = showFilters,
@@ -103,6 +108,7 @@ internal fun HeaderBar(
         containerColor = containerColor,
         containerAlpha = containerAlpha,
         filter = state.filter,
+        showProfile = showProfile,
         showLogin = showLogin,
         showVip = showVip,
         showFilters = showFilters,
@@ -129,6 +135,7 @@ private fun HeaderBar(
     containerColor: Color = TraktTheme.colors.navigationHeaderContainer,
     containerAlpha: Float = 0.98F,
     filter: GlobalFilter,
+    showProfile: Boolean = true,
     showLogin: Boolean = false,
     showVip: Boolean = false,
     showFilters: Boolean = false,
@@ -148,6 +155,7 @@ private fun HeaderBar(
     onSeasonClick: () -> Unit = {},
 ) {
     val startAuthorization = LocalStartAuthorization.current
+    val profile = LocalHeaderProfile.current.takeIf { showProfile }
     val actionCount = listOf(
         todayContent != null,
         leadingActions != null,
@@ -157,7 +165,6 @@ private fun HeaderBar(
         actions != null,
     ).count { it }
 
-    val contentHeight = 36.dp
     val headerBarHeight = WindowInsets.statusBars.asPaddingValues()
         .calculateTopPadding()
         .plus(TraktTheme.size.navigationHeaderHeight)
@@ -187,16 +194,29 @@ private fun HeaderBar(
                     end = TraktTheme.spacing.mainPageHorizontalSpace,
                     bottom = TraktTheme.spacing.mainPageHorizontalSpace,
                 )
-                .sizeIn(minHeight = contentHeight),
+                .sizeIn(minHeight = HeaderButtonHeight),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             if (!showLogin) {
-                MediaModeButtons(
-                    mode = filter.mode,
-                    height = contentHeight,
-                    onModeSelect = onMediaModeSelect,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .weight(1F)
+                        .padding(end = 8.dp),
+                ) {
+                    if (profile != null) {
+                        HeaderProfileIcon(
+                            profile = profile,
+                            size = HeaderButtonHeight,
+                        )
+                    }
+                    MediaModeButtons(
+                        mode = filter.mode,
+                        onModeSelect = onMediaModeSelect,
+                    )
+                }
             }
 
             Row(
@@ -207,7 +227,7 @@ private fun HeaderBar(
                     TertiaryButton(
                         text = stringResource(R.string.button_text_login),
                         icon = painterResource(R.drawable.ic_trakt_icon),
-                        height = contentHeight,
+                        height = HeaderButtonHeight,
                         loading = userLoading,
                         enabled = !userLoading,
                         onClick = { startAuthorization(LoginSource.HeaderBar) },
@@ -458,5 +478,43 @@ private fun PreviewNewYear() {
             season = SeasonalTheme.NewYear,
             seasonEnabled = true,
         )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun PreviewProfileNarrow() {
+    PreviewProfile(showProfile = true)
+}
+
+@Preview(widthDp = 412)
+@Composable
+private fun PreviewProfileHidden() {
+    PreviewProfile(showProfile = false)
+}
+
+@Composable
+private fun PreviewProfile(showProfile: Boolean) {
+    TraktTheme {
+        CompositionLocalProvider(
+            LocalHeaderProfile provides HeaderProfile(
+                user = PreviewData.user1,
+                onClick = {},
+            ),
+        ) {
+            HeaderBar(
+                filter = GlobalFilter.Default,
+                showFilters = true,
+                showProfile = showProfile,
+                showWhatsNew = showProfile,
+                todayContent = {
+                    TodayPillContent(
+                        posters = persistentListOf("a", "b"),
+                        unseenCount = 3,
+                        onClick = {},
+                    )
+                },
+            )
+        }
     }
 }
